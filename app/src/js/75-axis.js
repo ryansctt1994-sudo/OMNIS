@@ -84,7 +84,7 @@
     host.innerHTML = `<div class="cgrid"><div class="cdraw">${fig}</div><div class="cmeas"><h3>${esc(label)}</h3>${extra}
       <table class="mtab"><thead><tr><th>Measurement</th><th>Exact</th><th>Value</th></tr></thead><tbody>
       ${meas.map((r) => `<tr><td>${esc(r.name)}${r.note ? `<span class="note">${esc(r.note)}</span>` : ""}</td><td>${esc(r.exact)}</td><td class="num">${fmt(r.value)}</td></tr>`).join("")}
-      <tr><td>Symmetry group</td><td>${esc(sym.group)}</td><td class="num">${sym.order}</td></tr></tbody></table></div></div>
+      <tr><td>Symmetry group${sym.of ? `<span class="note">of ${esc(sym.of)}</span>` : ""}</td><td>${esc(sym.group)}</td><td class="num">${sym.order}</td></tr></tbody></table></div></div>
       ${layers(gst.id)}`;
     wire(host);
     if ($("#solid-pick")) {
@@ -105,19 +105,43 @@
   const HR = LUX.node.get(AX.harmonia.ratios.node).attributes.ratios;
   const COMMON = [["2/1", "octave"], ["3/2", "perfect fifth"], ["4/3", "perfect fourth"], ["5/4", "major third"], ["6/5", "minor third"], ["5/3", "major sixth"], ["9/8", "major tone"], ["16/15", "diatonic semitone"]];
   const hst = { f: 256, r: "3/2", vol: 0.05 };
+  // v0.6: one shared tone for HARMONIA and the Sanctuary's Quiet Room. Nothing is created before a person presses a
+  // button; sine waves only, 20 Hz – 4 kHz, at most 60 seconds, volume at most 25% (gain 0.125), and it stops on request,
+  // on leaving the view, or when another tone starts.
   let audio = null;
-  function stopAudio() { if (audio) { const { ctx, g, t } = audio; clearTimeout(t); try { g.gain.setTargetAtTime(0, ctx.currentTime, 0.03); setTimeout(() => ctx.close(), 200); } catch (e) { /* closed */ } audio = null; } const b = $("#h-play"); if (b) { b.textContent = "Play 3 s"; b.setAttribute("aria-pressed", "false"); } }
-  function play() {
-    if (audio) return stopAudio();
+  const TONE = { MIN_HZ: 20, MAX_HZ: 4000, MAX_SECONDS: 60, MAX_VOL: 0.25, DEFAULT_VOL: 0.05 };
+  function toneStop() {
+    if (!audio) return;
+    const { ctx, g, t, onstop } = audio; audio = null; clearTimeout(t);
+    try { g.gain.setTargetAtTime(0, ctx.currentTime, 0.03); setTimeout(() => ctx.close(), 200); } catch (e) { /* already closed */ }
+    if (onstop) onstop();
+  }
+  function toneStart({ freqs, seconds = 3, vol = TONE.DEFAULT_VOL, onstop = null }) {
+    toneStop();
     const Ctx = window.AudioContext || window.webkitAudioContext;
-    if (!Ctx) { $("#h-audio-msg").textContent = "This browser has no Web Audio."; return; }
-    const iv = M.interval(hst.f, hst.r);
-    if (iv.f2 > 4000 || iv.f1 < 20) { $("#h-audio-msg").textContent = "Sound plays only between 20 Hz and 4 kHz."; return; }
+    if (!Ctx) return "This browser has no Web Audio.";
+    try { freqs.forEach((f) => M.hz(f)); } catch (e) { return e.message; }
+    if (!freqs.length || freqs.some((f) => f < TONE.MIN_HZ || f > TONE.MAX_HZ)) return "Sound plays only between 20 Hz and 4 kHz.";
+    const secs = Math.min(Math.max(+seconds || 0, 1), TONE.MAX_SECONDS), v = Math.min(Math.max(+vol || 0, 0), TONE.MAX_VOL);
     const ctx = new Ctx(), g = ctx.createGain(); g.gain.value = 0; g.connect(ctx.destination);
-    for (const f of [iv.f1, iv.f2]) { const o = ctx.createOscillator(); o.type = "sine"; o.frequency.value = f; o.connect(g); o.start(); o.stop(ctx.currentTime + 3.1); }
-    g.gain.setTargetAtTime(Math.min(hst.vol, 0.25) / 2, ctx.currentTime, 0.04);
-    g.gain.setTargetAtTime(0, ctx.currentTime + 2.85, 0.05);
-    audio = { ctx, g, t: setTimeout(stopAudio, 3200) };
+    for (const f of freqs) { const o = ctx.createOscillator(); o.type = "sine"; o.frequency.value = f; o.connect(g); o.start(); o.stop(ctx.currentTime + secs + 0.1); }
+    g.gain.setTargetAtTime(v / 2, ctx.currentTime, 0.04);
+    g.gain.setTargetAtTime(0, ctx.currentTime + secs - 0.15, 0.05);
+    audio = { ctx, g, onstop, t: setTimeout(toneStop, secs * 1000 + 200) };
+    return null;
+  }
+  LUX.tone = { start: toneStart, stop: toneStop, setVolume: (v) => { if (audio) audio.g.gain.setTargetAtTime(Math.min(Math.max(+v || 0, 0), TONE.MAX_VOL) / 2, audio.ctx.currentTime, 0.04); },
+               get active() { return !!audio; }, LIMITS: TONE };
+
+  const AUDIO_NOTE = "Sound plays only when you press Play, for three seconds, quietly by default, between 20 Hz and 4 kHz.";
+  const resetPlay = () => { const b = $("#h-play"); if (b) { b.textContent = "Play 3 s"; b.setAttribute("aria-pressed", "false"); } };
+  function stopAudio() { if (audio && audio.owner === "harmonia") toneStop(); resetPlay(); }
+  function play() {
+    if (audio && audio.owner === "harmonia") return stopAudio();
+    let iv; try { iv = M.interval(hst.f, hst.r); } catch (e) { $("#h-audio-msg").textContent = "Nothing to play: " + e.message; return; }
+    const err = toneStart({ freqs: [iv.f1, iv.f2], seconds: 3, vol: hst.vol, onstop: resetPlay });
+    if (err) { $("#h-audio-msg").textContent = err; return; }
+    audio.owner = "harmonia"; $("#h-audio-msg").textContent = AUDIO_NOTE;
     $("#h-play").textContent = "Stop"; $("#h-play").setAttribute("aria-pressed", "true");
   }
   function drawWave(iv) {
@@ -134,7 +158,8 @@
   }
   function harmonia() {
     let iv; const msg = $("#h-msg");
-    try { iv = M.interval(hst.f, hst.r); msg.textContent = ""; } catch (e) { msg.textContent = e.message; return; }
+    try { iv = M.interval(hst.f, hst.r); msg.textContent = ""; }
+    catch (e) { msg.textContent = e.message; $("#h-read").innerHTML = ""; $("#h-wave-cap").textContent = "No result: the input was rejected."; return; }
     const rows = [["Ratio", iv.ratio], ["Second frequency", `${fmt(iv.f2)} Hz`], ["Interval size", `${fmt(iv.cents)} cents`], ["Within one octave", iv.octave_reduced],
       ["Difference", `${fmt(iv.difference_hz)} Hz`], ["Periods", `${iv.period_ms.join(" ms · ")} ms`], ["Wavelengths in air", `${iv.wavelength_m.join(" m · ")} m`],
       ["Nearest equal-tempered notes", `${iv.notes.map((n) => `${n.name} (${n.cents_off > 0 ? "+" : ""}${n.cents_off}¢)`).join(" · ")}`]];
@@ -176,7 +201,7 @@
       <p class="note" id="h-msg" role="status"></p>
       <div class="audio"><button class="btn" id="h-play" type="button" aria-pressed="false">Play 3 s</button>
         <label for="h-vol">Volume <span class="valnum" id="h-volv">5%</span></label><input id="h-vol" type="range" min="0" max="25" value="5">
-        <p class="note" id="h-audio-msg">Sound plays only when you press Play, for three seconds, quietly by default, between 20 Hz and 4 kHz.</p></div>
+        <p class="note" id="h-audio-msg">${AUDIO_NOTE}</p></div>
     </div><div class="hout"><div class="readout hread" id="h-read"></div>
       <canvas id="h-wave" width="1200" height="320" aria-label="Waveform of the two tones and their sum"></canvas><p class="note" id="h-wave-cap"></p><p class="note" id="h-conv"></p></div></div>
     <div id="h-records"></div>`;
@@ -184,7 +209,7 @@
   $("#h-ratio").addEventListener("input", (e) => { hst.r = e.target.value; stopAudio(); harmonia(); });
   $$("#h-ratios button").forEach((b) => (b.onclick = () => { hst.r = b.dataset.r; $("#h-ratio").value = hst.r; stopAudio(); harmonia(); }));
   $("#h-play").onclick = play;
-  $("#h-vol").oninput = (e) => { hst.vol = +e.target.value / 100; $("#h-volv").textContent = e.target.value + "%"; if (audio) audio.g.gain.setTargetAtTime(hst.vol / 2, audio.ctx.currentTime, 0.04); };
+  $("#h-vol").oninput = (e) => { hst.vol = +e.target.value / 100; $("#h-volv").textContent = e.target.value + "%"; if (audio && audio.owner === "harmonia") LUX.tone.setVolume(hst.vol); };
   wire($("#harmonia-body"));
   LUX.views.harmonia = { show() { document.title = "Harmonia · Hermetic Axis · LUX ORDO"; harmonia(); if (!$("#h-records").innerHTML) motifs(); }, hide: stopAudio };
   addEventListener("hashchange", () => { if (location.hash !== "#harmonia") stopAudio(); });

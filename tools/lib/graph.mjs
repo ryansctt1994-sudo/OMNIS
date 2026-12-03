@@ -55,6 +55,7 @@ export function load() {
   }
   const { interpretations } = read("data/graph/interpretations.json");
   const axis = read("data/schema/hermetic-axis.json");
+  const sanctuary = existsSync(join(ROOT, "data/schema/sanctuary.json")) ? read("data/schema/sanctuary.json") : null;
   const seed = importSeed();
   const nodes = [...domains.flatMap((d) => d.nodes.map((n) => ({ ...n, domain: d.domain }))),
                  ...seed.nodes.map((n) => ({ ...n, domain: "symbolica-seed" }))];
@@ -66,7 +67,7 @@ export function load() {
     const t = nodes.find((n) => n.id === i.subject) || edges.find((e) => e.id === i.subject);
     if (t) (t.interpretations ||= []).push(i.id);
   }
-  return { vocab, sources, extracts, exclusions, nodes, edges, interpretations, axis,
+  return { vocab, sources, extracts, exclusions, nodes, edges, interpretations, axis, sanctuary,
            domains: domains.map((d) => ({ id: d.domain, title: d.title })).concat([{ id: "symbolica-seed", title: "SYMBOLICA seed (imported)" }]) };
 }
 
@@ -245,6 +246,26 @@ export function validate(g, { checkFiles = true } = {}) {
       }
     }
   }
+  // ---- SANCTUARY configuration (v0.6): pointers and labelled editorial prompts only; never personal data
+  if (g.sanctuary) {
+    const N = new Set(g.nodes.map((n) => n.id)), X = new Map(g.extracts.map((x) => [x.id, x]));
+    const sa = g.sanctuary;
+    const KINDS = ["chronicle", "dream", "work", "peniel"];
+    for (const c of sa.chambers) {
+      for (const n of c.nodes) if (!N.has(n)) err(`sanctuary: chamber ${c.id} names missing node ${n}`);
+      for (const x of c.extracts) if (!X.has(x)) err(`sanctuary: chamber ${c.id} names missing passage ${x}`);
+      if (c.kind !== null && !KINDS.includes(c.kind)) err(`sanctuary: chamber ${c.id} has unknown kind ${c.kind}`);
+    }
+    for (const st of sa.great_work) {
+      const x = X.get(st.extract);
+      if (!x) err(`sanctuary: stage ${st.id} passage ${st.extract} missing`);
+      // the proposal's own label must be literally in its passage; the brief's label is shown as a separate version
+      else if (!x.text.includes(st.proposal_label) || !x.text.toLowerCase().includes(st.id)) err(`sanctuary: stage ${st.id} label “${st.proposal_label}” is not literally in ${st.extract}`);
+    }
+    if (sa.great_work.map((s) => s.id).join() !== "nigredo,albedo,citrinitas,rubedo") err("sanctuary: Great Work themes must be the four named in the proposal");
+    if (sa.peniel.map((s) => s.id).join() !== "boundaries,responsibility,repair,reconciliation") err("sanctuary: PENIEL themes changed");
+    if (!/not a source/i.test(sa.prompts_label)) err("sanctuary: prompts must be labelled as not a source");
+  }
   return { errors, warnings };
 }
 
@@ -291,6 +312,7 @@ export function bundle(g) {
     extracts: g.extracts.map((x) => ({ ...x, cited: used.has(x.id) })),
     nodes: g.nodes, edges: g.edges, interpretations: g.interpretations,
     axis: g.axis,
+    ...(g.sanctuary ? { sanctuary: g.sanctuary } : {}),
     exclusions_summary: Object.entries(g.exclusions.reduce((m, x) => ((m[x.source] = (m[x.source] || 0) + 1), m), {})).map(([source, count]) => ({ source, count })),
     stats: stats(g),
   };

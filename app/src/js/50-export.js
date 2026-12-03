@@ -20,7 +20,7 @@
     const ints = G.interpretations.filter((i) => ids.has(i.subject) || edges.some((e) => e.id === i.subject));
     const st = LUX.libState;
     return {
-      format: G.format, exported_from: "LUX ORDO OS v0.5", scope: mode, focus: id || null,
+      format: G.format, exported_from: "LUX ORDO OS v0.5.1", scope: mode, focus: id || null,
       filters: mode === "all" ? null : { registers: [...st.registers], evidence: [...st.evidence], relation: st.relation, canon_standing: st.standing, hide_editorial: st.hideEditorial },
       vocab: G.vocab, sources: G.sources.filter((s) => srcIds.has(s.id)), nodes, edges, interpretations: ints, extracts,
     };
@@ -29,7 +29,7 @@
   LUX.exportGraph = function (mode, id) {
     const data = subgraph(mode, id);
     const text = JSON.stringify(data, null, 1);
-    const local = location.protocol === "file:";
+    const local = LUX.canSave;
     const name = `lux-ordo-${mode}${id ? "-" + id.replace(/[^a-z0-9]+/gi, "-") : ""}.json`;
     $("#drawer-wrap").innerHTML = `<div class="scrim" data-close></div><aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="ex-h">
       <header><div><p class="eyebrow">Export · ${esc(mode === "node" ? "entry and neighbours" : mode === "filtered" ? "current filters" : "whole graph")}</p>
@@ -48,9 +48,7 @@
       try { navigator.clipboard.writeText(text).then(done, fallback); } catch (e) { fallback(); }
     };
     if (local) $("#ex-save").onclick = () => {
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(new Blob([text], { type: "application/json" })); a.download = name; a.click();
-      setTimeout(() => URL.revokeObjectURL(a.href), 2000); $("#ex-msg").textContent = "Saved";
+      LUX.saveFile(name, text); $("#ex-msg").textContent = "Saved";
     };
   };
   LUX.subgraph = subgraph;

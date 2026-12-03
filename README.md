@@ -1,4 +1,4 @@
-# LUX ORDO OS · v0.5 Hermetic Axis
+# LUX ORDO OS · v0.5.1 Hermetic Axis
 
 A local-first, source-backed knowledge graph of the CATHEDRAL corpus, with a deterministic inquiry engine, a council of nine interpretive lenses
 and three studios for geometry, harmony and correspondence, inside the First Light interface (Cathedral mandala, Seven Spheres, Geometria).
@@ -14,6 +14,7 @@ Open `dist/index.html` directly in a browser. No server, build or network is nee
 | v0.4 Celestial Choir | Review fixes (literal quotes, wider boundary, offline fonts, well-formed page); the Council of Nine |
 | v0.4.1 Corrective | Claimed words tied to their spans; title-only words named; three inquiry modes and a frame on every answer; explicit selection; packaging runs build and tests |
 | v0.5 Hermetic Axis | GEOMETRIA constructions, HARMONIA intervals, CORRESPONDENTIA comparison; four layers kept apart |
+| v0.5.1 Corrective | Flower of Life incidence vs containment; mandala D144 vs D12; frequencies checked at the engine; browser suite pinned and reproducible |
 
 Current graph: 295 entries, 462 typed links (42 of them editorial), 405 passages from 18 source files in hand, 13 versioned readings.
 
@@ -123,6 +124,34 @@ is empty. Nothing claims that a form, number or frequency confers an ability or 
   editorial status. LUX ORDO's own mythology is shown in its own section, never as a tradition. Buttons pass the symbol to
   ORACULUM and to the Choir.
 
+### v0.5.1 corrections (from the independent v0.5 examination)
+
+- **Flower of Life.** v0.5 reported "7 circles through each inner centre". Six circumferences pass through a fully surrounded
+  centre; seven closed discs contain it (its own circle contains its centre but does not pass through it). Both are now
+  counted from coordinates, at every fully surrounded centre, and shown as separate rows.
+- **144-point mandala.** v0.5 reported D144 (288 symmetries) for the drawn construction. The 144 points alone have 288; the
+  construction as drawn marks every twelfth point and joins them by a {12/5} star, which leaves 24 (D12). Both are found
+  by brute force and shown: distinguishing points removes symmetries. That is a fact about the figure, not a principle.
+- **Frequencies.** `frequency`, `interval` and `waveform` reject anything but a finite number of hertz above zero (and a
+  ratio of positive integers) at the engine boundary, instead of returning null or NaN. The studio clears its readout and
+  refuses to play on rejected input. `tests/regression-v051.test.mjs` fails on the v0.5 engine and passes now.
+
+### Reproducing the browser suite
+
+The suite needs Playwright 1.63.0 (pinned in `package.json` and `package-lock.json`) and a Chromium it can launch.
+
+```
+npm ci                              # installs the pinned Playwright, nothing else
+npx playwright install chromium     # once; downloads Playwright's own Chromium build
+npm run test:e2e                    # opens dist/index.html from file://
+npm run test:e2e:http               # the same checks, served from a loopback-only server (127.0.0.1), for
+                                    # environments that block file:// navigation
+LUX_CHROMIUM=/path/to/chrome npm run test:e2e   # use another Chromium binary instead
+```
+
+The first line of the output names the Playwright, Chromium and Node versions and the mode, and the packaging log keeps it.
+The loopback server serves only `dist/`, only GET, and listens only on 127.0.0.1; any other request is still an error.
+
 ## Layout
 
 ```
@@ -148,8 +177,8 @@ release/               npm run package: the full repository ZIP and the portable
 ```
 npm run extract      re-extract passages from both corpus folders (Python 3 standard library only)
 npm run build        validate the graph, then write dist/ (writes nothing if validation fails)
-npm test             extraction check + 76 tests: graph integrity, provenance, corpus expansion, Oraculum, Choir, v0.4 baseline, Hermetic Axis mathematics
-npm run test:e2e     build, then 44 browser checks at desktop and 390px phone width, offline
+npm test             extraction check + 79 tests: graph integrity, provenance, corpus expansion, Oraculum, Choir, v0.4 baseline, Hermetic Axis mathematics, v0.5.1 regressions
+npm run test:e2e     build, then 44 browser checks (test:e2e:http: the same over loopback) at desktop and 390px phone width, offline
 npm run export -- --node concept:sophia --depth 2 --out sophia.json
 npm run ask -- "Did Jewish Wisdom influence the Johannine Logos?"
 npm run choir -- "Can reconciliation preserve freedom without abandoning justice?"

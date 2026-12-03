@@ -28,6 +28,15 @@
   LUX.esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   LUX.$ = (sel, root = document) => root.querySelector(sel);
   LUX.$$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+  // ---------- saving a file the person asked for. Offered when the page is opened from a file, or served at the top level;
+  // inside a host's frame a download may be refused, so callers always offer copy and paste as well.
+  LUX.canSave = location.protocol === "file:" || (/^https?:$/.test(location.protocol) && window.top === window);
+  LUX.saveFile = (name, text, type = "application/json") => {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; a.rel = "noopener";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  };
   LUX.css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 
   // ---------- labels

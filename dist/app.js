@@ -29,6 +29,15 @@
   LUX.esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   LUX.$ = (sel, root = document) => root.querySelector(sel);
   LUX.$$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+  // ---------- saving a file the person asked for. Offered when the page is opened from a file, or served at the top level;
+  // inside a host's frame a download may be refused, so callers always offer copy and paste as well.
+  LUX.canSave = location.protocol === "file:" || (/^https?:$/.test(location.protocol) && window.top === window);
+  LUX.saveFile = (name, text, type = "application/json") => {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; a.rel = "noopener";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  };
   LUX.css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 
   // ---------- labels
@@ -1323,7 +1332,7 @@ LUX.views.geometria = { show: drawGeo };
     const ints = G.interpretations.filter((i) => ids.has(i.subject) || edges.some((e) => e.id === i.subject));
     const st = LUX.libState;
     return {
-      format: G.format, exported_from: "LUX ORDO OS v0.5", scope: mode, focus: id || null,
+      format: G.format, exported_from: "LUX ORDO OS v0.5.1", scope: mode, focus: id || null,
       filters: mode === "all" ? null : { registers: [...st.registers], evidence: [...st.evidence], relation: st.relation, canon_standing: st.standing, hide_editorial: st.hideEditorial },
       vocab: G.vocab, sources: G.sources.filter((s) => srcIds.has(s.id)), nodes, edges, interpretations: ints, extracts,
     };
@@ -1332,7 +1341,7 @@ LUX.views.geometria = { show: drawGeo };
   LUX.exportGraph = function (mode, id) {
     const data = subgraph(mode, id);
     const text = JSON.stringify(data, null, 1);
-    const local = location.protocol === "file:";
+    const local = LUX.canSave;
     const name = `lux-ordo-${mode}${id ? "-" + id.replace(/[^a-z0-9]+/gi, "-") : ""}.json`;
     $("#drawer-wrap").innerHTML = `<div class="scrim" data-close></div><aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="ex-h">
       <header><div><p class="eyebrow">Export · ${esc(mode === "node" ? "entry and neighbours" : mode === "filtered" ? "current filters" : "whole graph")}</p>
@@ -1351,9 +1360,7 @@ LUX.views.geometria = { show: drawGeo };
       try { navigator.clipboard.writeText(text).then(done, fallback); } catch (e) { fallback(); }
     };
     if (local) $("#ex-save").onclick = () => {
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(new Blob([text], { type: "application/json" })); a.download = name; a.click();
-      setTimeout(() => URL.revokeObjectURL(a.href), 2000); $("#ex-msg").textContent = "Saved";
+      LUX.saveFile(name, text); $("#ex-msg").textContent = "Saved";
     };
   };
   LUX.subgraph = subgraph;
@@ -1620,12 +1627,24 @@ LUX.views.geometria = { show: drawGeo };
       cs.push([k * Math.cos(a) + j * Math.cos(b), k * Math.sin(a) + j * Math.sin(b)].map((v) => round(v, 9)));
     }
     const count = cs.length, expected = 1 + 3 * rings * (rings + 1);
+    // v0.5.1: incidence counted from coordinates, at every centre whose six neighbours are all present.
+    // A circumference passes through a point at distance exactly r; a closed disc contains it at distance ≤ r.
+    // A circle's own centre lies inside its disc but not on its circumference, so the two counts differ by one.
+    const EPS = 1e-9, near = (a, b) => Math.abs(a - b) < EPS;
+    const inner = cs.filter((c) => cs.filter((d) => near(dist(c, d), 1)).length === 6);
+    const through = inner.map((c) => cs.filter((d) => near(dist(c, d), 1)).length);
+    const inside = inner.map((c) => cs.filter((d) => dist(c, d) <= 1 + EPS).length);
+    const one = (xs) => (xs.every((x) => x === xs[0]) ? xs[0] : null);
     return { id: "flower-of-life", label: rings === 1 ? "Seed of Life (7 circles)" : `Flower of Life (${count} circles)`, symmetry: { group: "D6", order: 12 },
       shapes: [...cs.map((c) => ({ circle: [c, 1] })), { circle: [[0, 0], rings + 1] }],
       measurements: [
         m("Circles", `1 + 3k(k+1) for k = ${rings} rings`, count, `Centred hexagonal number; the formula gives ${expected}.`),
         m("Distance between neighbouring centres / radius", "1", 1),
-        m("Circles through each inner centre", "7 (itself and six neighbours)", 7),
+        m("Fully surrounded centres", "1 + 3(k−1)k", inner.length, "Centres whose six neighbouring circles are all drawn."),
+        m("Circumferences passing through each fully surrounded centre", "6 (the six neighbours)", one(through),
+          "Counted from coordinates: circles whose centre lies exactly one radius away."),
+        m("Closed discs containing each fully surrounded centre", "7 (the six neighbours, plus its own circle)", one(inside),
+          "Its own circle contains the centre but does not pass through it. Containment and incidence are different counts."),
         m("Angle between neighbouring centres, seen from a centre", "60°", 60),
       ] };
   }
@@ -1702,9 +1721,23 @@ LUX.views.geometria = { show: drawGeo };
   function mandala144() {
     const n = 144, divisors = []; for (let d = 1; d <= n; d++) if (n % d === 0) divisors.push(d);
     const pts = Array.from({ length: n }, (_, k) => [Math.cos(-Math.PI / 2 + (TAU * k) / n), Math.sin(-Math.PI / 2 + (TAU * k) / n)]);
-    return { id: "mandala-144", label: "144-point mandala", symmetry: { group: "D144", order: 288 },
+    // v0.5.1: two structures, two symmetry groups, both found by brute force over D144 acting on point indices.
+    // The 144 points alone are preserved by all 288 elements. The construction as drawn marks every twelfth point and
+    // joins the marked points by a {12/5} star; only the elements that send marked points to marked points survive.
+    const G144 = dihedral(n), marked = Array.from({ length: 12 }, (_, i) => 12 * i);
+    const star = marked.map((v, i) => [v, marked[(i + 5) % 12]]);
+    const unmarked = G144.filter((g) => preserves(g, [Array.from({ length: n }, (_, k) => k)])).length;
+    const keepMarks = G144.filter((g) => preserves(g, [marked])).length;
+    const keepDrawn = G144.filter((g) => preserves(g, [marked]) && preserves(g, star)).length;
+    return { id: "mandala-144", label: "144-point mandala",
+      symmetry: { group: keepDrawn === 24 ? "D12" : `order ${keepDrawn}`, order: keepDrawn, of: "the construction as drawn: 12 marked points and the {12/5} star" },
+      symmetries: { unmarked_points: unmarked, marked_points: keepMarks, as_drawn: keepDrawn },
       shapes: [{ circle: [[0, 0], 1] }, ...pts.map((p, k) => ({ dot: [p, k % 12 === 0 ? 0.018 : 0.008] })), ...poly(12).map((p, i, P) => ({ line: [p, P[(i + 5) % 12]] }))],
-      measurements: [m("Angle between neighbouring points", "360° / 144 = 2.5°", 360 / n), m("Prime factorisation", "144 = 2⁴ · 3²", 2 ** 4 * 3 ** 2),
+      measurements: [
+        m("Symmetries of the 144 points, unmarked", "D144: 144 rotations + 144 reflections = 288", unmarked),
+        m("…that also keep the 12 marked points marked", "D12: 12 rotations + 12 reflections = 24", keepMarks,
+          "Distinguishing twelve points removes every symmetry that would move a marked point onto an unmarked one."),
+        m("…that also keep the {12/5} star", "D12 = 24", keepDrawn, "Adding distinctions to a symmetric figure can only keep or shrink its symmetry group. That is a fact about the figure, not a principle about anything else."),m("Angle between neighbouring points", "360° / 144 = 2.5°", 360 / n), m("Prime factorisation", "144 = 2⁴ · 3²", 2 ** 4 * 3 ** 2),
         m("Number of divisors", "(4+1)(2+1) = 15", divisors.length), m("Regular polygons drawable from these points", `one per divisor ≥ 3: ${divisors.filter((d) => d >= 3).join(", ")}`, divisors.filter((d) => d >= 3).length),
         m("12 threads × 12", "144", 12 * 12), m("432 / 144", "3", 432 / 144, "Arithmetic only. GOD / LOGOS CANON §6.2: each mathematical subclaim of the 144/432 artifact must be checked individually; the artifact itself is not in the corpus.")],
       divisors };
@@ -1730,9 +1763,21 @@ LUX.views.geometria = { show: drawGeo };
     return { name: NOTES[((midi % 12) + 12) % 12] + (Math.floor(midi / 12) - 1), cents_off: round((semis - k) * 100, 2), reference: `A4 = ${a4} Hz, twelve-tone equal temperament (a convention)` };
   }
   const SPEED = 343;                                                   // m/s in dry air at 20 °C
+  // v0.5.1: every frequency is checked at the engine boundary: a finite number of hertz, greater than zero.
+  // Nothing is coerced: a string, NaN, ±Infinity, zero or a negative number is rejected, never turned into null or NaN output.
+  function hz(f, what = "frequency", max = Infinity) {
+    if (typeof f !== "number" || !Number.isFinite(f)) throw new Error(`${what} must be a finite number of hertz`);
+    if (!(f > 0)) throw new Error(`${what} must be greater than 0 Hz`);
+    if (f > max) throw new Error(`${what} must be at most ${max} Hz`);
+    return f;
+  }
+  const a4Of = (opts) => (opts && opts.a4 !== undefined ? hz(opts.a4, "reference A4") : 440);
   function interval(f1, r, opts = {}) {
-    if (!(f1 >= 1 && f1 <= 20000)) throw new Error("fundamental must be between 1 and 20000 Hz");
-    const R = typeof r === "string" ? ratio(r) : r, f2 = (f1 * R[0]) / R[1];
+    hz(f1, "fundamental", 20000);
+    if (f1 < 1) throw new Error("fundamental must be between 1 and 20000 Hz");
+    const R = typeof r === "string" ? ratio(r) : r;
+    if (!Array.isArray(R) || R.length !== 2 || !R.every((v) => Number.isInteger(v) && v > 0)) throw new Error(`not a ratio: ${r}`);
+    const f2 = (f1 * R[0]) / R[1]; opts = { ...opts, a4: a4Of(opts) };
     return { f1: round(f1, 4), ratio: rstr(R), f2: round(f2, 4), cents: round(cents(R), 3), octave_reduced: rstr(octaveReduce(R)),
       difference_hz: round(Math.abs(f2 - f1), 4), period_ms: [round(1000 / f1, 4), round(1000 / f2, 4)],
       wavelength_m: [round(SPEED / f1, 4), round(SPEED / f2, 4)], speed_of_sound: `${SPEED} m/s (dry air, 20 °C)`,
@@ -1740,6 +1785,7 @@ LUX.views.geometria = { show: drawGeo };
       common_period_ms: round((1000 * R[1]) / f1, 4) };
   }
   function frequency(f, opts = {}) {
+    hz(f); opts = { ...opts, a4: a4Of(opts) };
     return { hz: f, period_ms: round(1000 / f, 4), wavelength_m: round(SPEED / f, 4), speed_of_sound: `${SPEED} m/s (dry air, 20 °C)`,
              note: nearestNote(f, opts.a4), octaves: [-2, -1, 1, 2].map((k) => round(f * 2 ** k, 4)),
              audible: f >= 20 && f <= 20000 ? "within the nominal range of human hearing (20 Hz – 20 kHz)" : "outside the nominal range of human hearing" };
@@ -1754,12 +1800,15 @@ LUX.views.geometria = { show: drawGeo };
   }
   // waveform samples for the sum of two sines (deterministic), t in ms
   function waveform(f1, f2, ms, n = 600) {
+    hz(f1); hz(f2);
+    if (typeof ms !== "number" || !Number.isFinite(ms) || !(ms > 0)) throw new Error("duration must be a finite number of milliseconds greater than 0");
+    if (!Number.isInteger(n) || n < 2 || n > 100000) throw new Error("sample count must be an integer from 2 to 100000");
     const out = []; for (let i = 0; i < n; i++) { const t = (ms * i) / (n - 1) / 1000; out.push(round((Math.sin(TAU * f1 * t) + Math.sin(TAU * f2 * t)) / 2, 5)); }
     return out;
   }
 
   return { PHI, constructions: { vesica, flower, pentagram, hexagram, ninefold, mandala144 }, solids, platonicCondition, dihedral,
-           ratio, rstr, cents, octaveReduce, interval, frequency, harmoniaChecks, waveform, nearestNote, gcd };
+           ratio, rstr, cents, octaveReduce, interval, frequency, hz, harmoniaChecks, waveform, nearestNote, gcd };
 });
 
 /* ---- 71-correspondentia-engine.js ---- */
@@ -1970,7 +2019,7 @@ LUX.views.geometria = { show: drawGeo };
     host.innerHTML = `<div class="cgrid"><div class="cdraw">${fig}</div><div class="cmeas"><h3>${esc(label)}</h3>${extra}
       <table class="mtab"><thead><tr><th>Measurement</th><th>Exact</th><th>Value</th></tr></thead><tbody>
       ${meas.map((r) => `<tr><td>${esc(r.name)}${r.note ? `<span class="note">${esc(r.note)}</span>` : ""}</td><td>${esc(r.exact)}</td><td class="num">${fmt(r.value)}</td></tr>`).join("")}
-      <tr><td>Symmetry group</td><td>${esc(sym.group)}</td><td class="num">${sym.order}</td></tr></tbody></table></div></div>
+      <tr><td>Symmetry group${sym.of ? `<span class="note">of ${esc(sym.of)}</span>` : ""}</td><td>${esc(sym.group)}</td><td class="num">${sym.order}</td></tr></tbody></table></div></div>
       ${layers(gst.id)}`;
     wire(host);
     if ($("#solid-pick")) {
@@ -1991,19 +2040,43 @@ LUX.views.geometria = { show: drawGeo };
   const HR = LUX.node.get(AX.harmonia.ratios.node).attributes.ratios;
   const COMMON = [["2/1", "octave"], ["3/2", "perfect fifth"], ["4/3", "perfect fourth"], ["5/4", "major third"], ["6/5", "minor third"], ["5/3", "major sixth"], ["9/8", "major tone"], ["16/15", "diatonic semitone"]];
   const hst = { f: 256, r: "3/2", vol: 0.05 };
+  // v0.6: one shared tone for HARMONIA and the Sanctuary's Quiet Room. Nothing is created before a person presses a
+  // button; sine waves only, 20 Hz – 4 kHz, at most 60 seconds, volume at most 25% (gain 0.125), and it stops on request,
+  // on leaving the view, or when another tone starts.
   let audio = null;
-  function stopAudio() { if (audio) { const { ctx, g, t } = audio; clearTimeout(t); try { g.gain.setTargetAtTime(0, ctx.currentTime, 0.03); setTimeout(() => ctx.close(), 200); } catch (e) { /* closed */ } audio = null; } const b = $("#h-play"); if (b) { b.textContent = "Play 3 s"; b.setAttribute("aria-pressed", "false"); } }
-  function play() {
-    if (audio) return stopAudio();
+  const TONE = { MIN_HZ: 20, MAX_HZ: 4000, MAX_SECONDS: 60, MAX_VOL: 0.25, DEFAULT_VOL: 0.05 };
+  function toneStop() {
+    if (!audio) return;
+    const { ctx, g, t, onstop } = audio; audio = null; clearTimeout(t);
+    try { g.gain.setTargetAtTime(0, ctx.currentTime, 0.03); setTimeout(() => ctx.close(), 200); } catch (e) { /* already closed */ }
+    if (onstop) onstop();
+  }
+  function toneStart({ freqs, seconds = 3, vol = TONE.DEFAULT_VOL, onstop = null }) {
+    toneStop();
     const Ctx = window.AudioContext || window.webkitAudioContext;
-    if (!Ctx) { $("#h-audio-msg").textContent = "This browser has no Web Audio."; return; }
-    const iv = M.interval(hst.f, hst.r);
-    if (iv.f2 > 4000 || iv.f1 < 20) { $("#h-audio-msg").textContent = "Sound plays only between 20 Hz and 4 kHz."; return; }
+    if (!Ctx) return "This browser has no Web Audio.";
+    try { freqs.forEach((f) => M.hz(f)); } catch (e) { return e.message; }
+    if (!freqs.length || freqs.some((f) => f < TONE.MIN_HZ || f > TONE.MAX_HZ)) return "Sound plays only between 20 Hz and 4 kHz.";
+    const secs = Math.min(Math.max(+seconds || 0, 1), TONE.MAX_SECONDS), v = Math.min(Math.max(+vol || 0, 0), TONE.MAX_VOL);
     const ctx = new Ctx(), g = ctx.createGain(); g.gain.value = 0; g.connect(ctx.destination);
-    for (const f of [iv.f1, iv.f2]) { const o = ctx.createOscillator(); o.type = "sine"; o.frequency.value = f; o.connect(g); o.start(); o.stop(ctx.currentTime + 3.1); }
-    g.gain.setTargetAtTime(Math.min(hst.vol, 0.25) / 2, ctx.currentTime, 0.04);
-    g.gain.setTargetAtTime(0, ctx.currentTime + 2.85, 0.05);
-    audio = { ctx, g, t: setTimeout(stopAudio, 3200) };
+    for (const f of freqs) { const o = ctx.createOscillator(); o.type = "sine"; o.frequency.value = f; o.connect(g); o.start(); o.stop(ctx.currentTime + secs + 0.1); }
+    g.gain.setTargetAtTime(v / 2, ctx.currentTime, 0.04);
+    g.gain.setTargetAtTime(0, ctx.currentTime + secs - 0.15, 0.05);
+    audio = { ctx, g, onstop, t: setTimeout(toneStop, secs * 1000 + 200) };
+    return null;
+  }
+  LUX.tone = { start: toneStart, stop: toneStop, setVolume: (v) => { if (audio) audio.g.gain.setTargetAtTime(Math.min(Math.max(+v || 0, 0), TONE.MAX_VOL) / 2, audio.ctx.currentTime, 0.04); },
+               get active() { return !!audio; }, LIMITS: TONE };
+
+  const AUDIO_NOTE = "Sound plays only when you press Play, for three seconds, quietly by default, between 20 Hz and 4 kHz.";
+  const resetPlay = () => { const b = $("#h-play"); if (b) { b.textContent = "Play 3 s"; b.setAttribute("aria-pressed", "false"); } };
+  function stopAudio() { if (audio && audio.owner === "harmonia") toneStop(); resetPlay(); }
+  function play() {
+    if (audio && audio.owner === "harmonia") return stopAudio();
+    let iv; try { iv = M.interval(hst.f, hst.r); } catch (e) { $("#h-audio-msg").textContent = "Nothing to play: " + e.message; return; }
+    const err = toneStart({ freqs: [iv.f1, iv.f2], seconds: 3, vol: hst.vol, onstop: resetPlay });
+    if (err) { $("#h-audio-msg").textContent = err; return; }
+    audio.owner = "harmonia"; $("#h-audio-msg").textContent = AUDIO_NOTE;
     $("#h-play").textContent = "Stop"; $("#h-play").setAttribute("aria-pressed", "true");
   }
   function drawWave(iv) {
@@ -2020,7 +2093,8 @@ LUX.views.geometria = { show: drawGeo };
   }
   function harmonia() {
     let iv; const msg = $("#h-msg");
-    try { iv = M.interval(hst.f, hst.r); msg.textContent = ""; } catch (e) { msg.textContent = e.message; return; }
+    try { iv = M.interval(hst.f, hst.r); msg.textContent = ""; }
+    catch (e) { msg.textContent = e.message; $("#h-read").innerHTML = ""; $("#h-wave-cap").textContent = "No result: the input was rejected."; return; }
     const rows = [["Ratio", iv.ratio], ["Second frequency", `${fmt(iv.f2)} Hz`], ["Interval size", `${fmt(iv.cents)} cents`], ["Within one octave", iv.octave_reduced],
       ["Difference", `${fmt(iv.difference_hz)} Hz`], ["Periods", `${iv.period_ms.join(" ms · ")} ms`], ["Wavelengths in air", `${iv.wavelength_m.join(" m · ")} m`],
       ["Nearest equal-tempered notes", `${iv.notes.map((n) => `${n.name} (${n.cents_off > 0 ? "+" : ""}${n.cents_off}¢)`).join(" · ")}`]];
@@ -2062,7 +2136,7 @@ LUX.views.geometria = { show: drawGeo };
       <p class="note" id="h-msg" role="status"></p>
       <div class="audio"><button class="btn" id="h-play" type="button" aria-pressed="false">Play 3 s</button>
         <label for="h-vol">Volume <span class="valnum" id="h-volv">5%</span></label><input id="h-vol" type="range" min="0" max="25" value="5">
-        <p class="note" id="h-audio-msg">Sound plays only when you press Play, for three seconds, quietly by default, between 20 Hz and 4 kHz.</p></div>
+        <p class="note" id="h-audio-msg">${AUDIO_NOTE}</p></div>
     </div><div class="hout"><div class="readout hread" id="h-read"></div>
       <canvas id="h-wave" width="1200" height="320" aria-label="Waveform of the two tones and their sum"></canvas><p class="note" id="h-wave-cap"></p><p class="note" id="h-conv"></p></div></div>
     <div id="h-records"></div>`;
@@ -2070,7 +2144,7 @@ LUX.views.geometria = { show: drawGeo };
   $("#h-ratio").addEventListener("input", (e) => { hst.r = e.target.value; stopAudio(); harmonia(); });
   $$("#h-ratios button").forEach((b) => (b.onclick = () => { hst.r = b.dataset.r; $("#h-ratio").value = hst.r; stopAudio(); harmonia(); }));
   $("#h-play").onclick = play;
-  $("#h-vol").oninput = (e) => { hst.vol = +e.target.value / 100; $("#h-volv").textContent = e.target.value + "%"; if (audio) audio.g.gain.setTargetAtTime(hst.vol / 2, audio.ctx.currentTime, 0.04); };
+  $("#h-vol").oninput = (e) => { hst.vol = +e.target.value / 100; $("#h-volv").textContent = e.target.value + "%"; if (audio && audio.owner === "harmonia") LUX.tone.setVolume(hst.vol); };
   wire($("#harmonia-body"));
   LUX.views.harmonia = { show() { document.title = "Harmonia · Hermetic Axis · LUX ORDO"; harmonia(); if (!$("#h-records").innerHTML) motifs(); }, hide: stopAudio };
   addEventListener("hashchange", () => { if (location.hash !== "#harmonia") stopAudio(); });

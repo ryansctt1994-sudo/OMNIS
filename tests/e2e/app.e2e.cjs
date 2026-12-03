@@ -1,12 +1,31 @@
 // End-to-end test of the built app (dist/) in Chromium, opened from file:// exactly as a user would.
 // Run with: npm run test:e2e   (builds first). Screenshots go to tests/e2e/shots/.
+// v0.5.1, for independent reproduction (see README, "Reproducing the browser suite"):
+//   LUX_E2E_HTTP=1    serve dist/ from a loopback-only static server instead of file:// (for environments that block file://)
+//   LUX_CHROMIUM=path launch this Chromium binary instead of Playwright's own
+// Playwright is pinned in package.json and package-lock.json.
 const { chromium } = require("playwright");
+const http = require("node:http");
 const assert = require("node:assert/strict");
 const path = require("node:path");
 const fs = require("node:fs");
 
 const ROOT = path.join(__dirname, "..", "..");
-const URL = "file://" + path.join(ROOT, "dist", "index.html");
+const HTTP = process.env.LUX_E2E_HTTP === "1";
+let URL = "file://" + path.join(ROOT, "dist", "index.html");
+let ORIGIN = "file:";
+const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8",
+                ".json": "application/json", ".woff2": "font/woff2", ".txt": "text/plain; charset=utf-8" };
+function serve() {   // dist/ only, GET only, no directory listing, no path escape, loopback only
+  const DIST = path.join(ROOT, "dist");
+  const srv = http.createServer((req, res) => {
+    const u = decodeURIComponent(new globalThis.URL(req.url, "http://x").pathname);
+    const f = path.normalize(path.join(DIST, u));
+    if (req.method !== "GET" || !f.startsWith(DIST + path.sep) || !fs.existsSync(f) || !fs.statSync(f).isFile()) { res.writeHead(404); return res.end(); }
+    res.writeHead(200, { "content-type": TYPES[path.extname(f)] || "application/octet-stream" }); fs.createReadStream(f).pipe(res);
+  });
+  return new Promise((ok) => srv.listen(0, "127.0.0.1", () => ok(srv)));
+}
 const SHOTS = path.join(__dirname, "shots");
 fs.mkdirSync(SHOTS, { recursive: true });
 const graph = JSON.parse(fs.readFileSync(path.join(ROOT, "dist", "graph.json"), "utf8"));
@@ -24,7 +43,7 @@ async function open(browser, opts, hash = "") {
   page.on("pageerror", (e) => errors.push(e.message));
   page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
   // v0.4: fonts are bundled, so any request off the local disk is an error
-  page.on("request", (r) => { if (!r.url().startsWith("file:") && !r.url().startsWith("data:")) errors.push("unexpected request " + r.url()); });
+  page.on("request", (r) => { if (!r.url().startsWith(ORIGIN) && !r.url().startsWith("data:")) errors.push("unexpected request " + r.url()); });
   await page.goto(URL + hash);
   await page.waitForSelector("html[data-ready='1']");
   return { ctx, page, errors };
@@ -34,7 +53,10 @@ async function open(browser, opts, hash = "") {
 const noHScroll = (page) => page.evaluate(() => innerWidth <= 400 && document.documentElement.scrollWidth <= innerWidth + 1);
 
 (async () => {
-  const browser = await chromium.launch();
+  let server = null;
+  if (HTTP) { server = await serve(); ORIGIN = `http://127.0.0.1:${server.address().port}/`; URL = ORIGIN + "index.html"; }
+  const browser = await chromium.launch(process.env.LUX_CHROMIUM ? { executablePath: process.env.LUX_CHROMIUM } : {});
+  console.log(`# playwright ${require("playwright/package.json").version} · chromium ${browser.version()} · node ${process.version} · ${HTTP ? "http://127.0.0.1 (loopback)" : "file://"}`);
   const { page, errors, ctx } = await open(browser, { viewport: { width: 1280, height: 900 } });
 
   await step("Cathedral: 7 spheres, 12 threads, 9 order points, 144 points, Monad", async () => {
@@ -306,7 +328,9 @@ const noHScroll = (page) => page.evaluate(() => innerWidth <= 400 && document.do
   await step("Geometria: the First Light generator is unchanged, and constructions show four separate layers", async () => {
     await page.goto(URL + "#geometria");
     assert.equal(await page.locator("#oV").innerText(), "9"); assert.equal(await page.locator("#oC").innerText(), "36");
-    for (const [name, row, want] of [["Pentagram", "Diagonal", "1.618034"], ["Vesica piscis", "Lens height", "1.732051"], ["Ninefold lattice", "…preserving each named triad", "3"]]) {
+    for (const [name, row, want] of [["Pentagram", "Diagonal", "1.618034"], ["Vesica piscis", "Lens height", "1.732051"], ["Ninefold lattice", "…preserving each named triad", "3"],
+      ["Flower of Life", "Circumferences passing through", "6"], ["Flower of Life", "Closed discs containing", "7"],
+      ["144-point", "Symmetries of the 144 points", "288"], ["144-point", "…that also keep the {12/5} star", "24"]]) {
       await page.locator("#constr-pick button", { hasText: name }).click();
       const v = await page.locator("#constr-out .mtab tr", { hasText: row }).locator("td.num").innerText();
       assert.equal(v, want, name);
@@ -337,7 +361,16 @@ const noHScroll = (page) => page.evaluate(() => innerWidth <= 400 && document.do
     await page.fill("#h-ratio", "nonsense");
     assert.match(await page.locator("#h-msg").innerText(), /not a ratio/);
     await page.fill("#h-ratio", "5/4");
-    assert.equal(await page.evaluate(() => window.__audio.made), 0, "audio started without a click");
+    for (const bad of ["0", "-440", "1e400", ""]) {           // v0.5.1: rejected at the engine, no stale or null readout
+      await page.fill("#h-f", bad);
+      assert.match(await page.locator("#h-msg").innerText(), /hertz|greater than 0/, bad);
+      assert.equal(await page.locator("#h-read").innerText(), "", bad);
+      await page.locator("#h-play").click();
+      assert.match(await page.locator("#h-audio-msg").innerText(), /Nothing to play/);
+    }
+    await page.fill("#h-f", "256");
+    assert.match(await page.locator("#h-read").innerText(), /320 Hz/);
+    assert.equal(await page.evaluate(() => window.__audio.made), 0, "audio started without a valid click");
     await page.locator("#h-play").click();
     assert.equal(await page.evaluate(() => window.__audio.made), 1);
     const gains = await page.evaluate(() => window.__audio.gains);
@@ -430,6 +463,7 @@ const noHScroll = (page) => page.evaluate(() => innerWidth <= 400 && document.do
   });
   await step("No console errors (phone)", async () => assert.deepEqual(phone.errors, []));
   await browser.close();
+  if (server) server.close();
 
   const failed = results.filter((r) => r[0] === "FAIL").length;
   console.log(`\n${results.length - failed} passed, ${failed} failed`);

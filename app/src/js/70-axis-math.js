@@ -47,12 +47,24 @@
       cs.push([k * Math.cos(a) + j * Math.cos(b), k * Math.sin(a) + j * Math.sin(b)].map((v) => round(v, 9)));
     }
     const count = cs.length, expected = 1 + 3 * rings * (rings + 1);
+    // v0.5.1: incidence counted from coordinates, at every centre whose six neighbours are all present.
+    // A circumference passes through a point at distance exactly r; a closed disc contains it at distance ≤ r.
+    // A circle's own centre lies inside its disc but not on its circumference, so the two counts differ by one.
+    const EPS = 1e-9, near = (a, b) => Math.abs(a - b) < EPS;
+    const inner = cs.filter((c) => cs.filter((d) => near(dist(c, d), 1)).length === 6);
+    const through = inner.map((c) => cs.filter((d) => near(dist(c, d), 1)).length);
+    const inside = inner.map((c) => cs.filter((d) => dist(c, d) <= 1 + EPS).length);
+    const one = (xs) => (xs.every((x) => x === xs[0]) ? xs[0] : null);
     return { id: "flower-of-life", label: rings === 1 ? "Seed of Life (7 circles)" : `Flower of Life (${count} circles)`, symmetry: { group: "D6", order: 12 },
       shapes: [...cs.map((c) => ({ circle: [c, 1] })), { circle: [[0, 0], rings + 1] }],
       measurements: [
         m("Circles", `1 + 3k(k+1) for k = ${rings} rings`, count, `Centred hexagonal number; the formula gives ${expected}.`),
         m("Distance between neighbouring centres / radius", "1", 1),
-        m("Circles through each inner centre", "7 (itself and six neighbours)", 7),
+        m("Fully surrounded centres", "1 + 3(k−1)k", inner.length, "Centres whose six neighbouring circles are all drawn."),
+        m("Circumferences passing through each fully surrounded centre", "6 (the six neighbours)", one(through),
+          "Counted from coordinates: circles whose centre lies exactly one radius away."),
+        m("Closed discs containing each fully surrounded centre", "7 (the six neighbours, plus its own circle)", one(inside),
+          "Its own circle contains the centre but does not pass through it. Containment and incidence are different counts."),
         m("Angle between neighbouring centres, seen from a centre", "60°", 60),
       ] };
   }
@@ -129,9 +141,23 @@
   function mandala144() {
     const n = 144, divisors = []; for (let d = 1; d <= n; d++) if (n % d === 0) divisors.push(d);
     const pts = Array.from({ length: n }, (_, k) => [Math.cos(-Math.PI / 2 + (TAU * k) / n), Math.sin(-Math.PI / 2 + (TAU * k) / n)]);
-    return { id: "mandala-144", label: "144-point mandala", symmetry: { group: "D144", order: 288 },
+    // v0.5.1: two structures, two symmetry groups, both found by brute force over D144 acting on point indices.
+    // The 144 points alone are preserved by all 288 elements. The construction as drawn marks every twelfth point and
+    // joins the marked points by a {12/5} star; only the elements that send marked points to marked points survive.
+    const G144 = dihedral(n), marked = Array.from({ length: 12 }, (_, i) => 12 * i);
+    const star = marked.map((v, i) => [v, marked[(i + 5) % 12]]);
+    const unmarked = G144.filter((g) => preserves(g, [Array.from({ length: n }, (_, k) => k)])).length;
+    const keepMarks = G144.filter((g) => preserves(g, [marked])).length;
+    const keepDrawn = G144.filter((g) => preserves(g, [marked]) && preserves(g, star)).length;
+    return { id: "mandala-144", label: "144-point mandala",
+      symmetry: { group: keepDrawn === 24 ? "D12" : `order ${keepDrawn}`, order: keepDrawn, of: "the construction as drawn: 12 marked points and the {12/5} star" },
+      symmetries: { unmarked_points: unmarked, marked_points: keepMarks, as_drawn: keepDrawn },
       shapes: [{ circle: [[0, 0], 1] }, ...pts.map((p, k) => ({ dot: [p, k % 12 === 0 ? 0.018 : 0.008] })), ...poly(12).map((p, i, P) => ({ line: [p, P[(i + 5) % 12]] }))],
-      measurements: [m("Angle between neighbouring points", "360° / 144 = 2.5°", 360 / n), m("Prime factorisation", "144 = 2⁴ · 3²", 2 ** 4 * 3 ** 2),
+      measurements: [
+        m("Symmetries of the 144 points, unmarked", "D144: 144 rotations + 144 reflections = 288", unmarked),
+        m("…that also keep the 12 marked points marked", "D12: 12 rotations + 12 reflections = 24", keepMarks,
+          "Distinguishing twelve points removes every symmetry that would move a marked point onto an unmarked one."),
+        m("…that also keep the {12/5} star", "D12 = 24", keepDrawn, "Adding distinctions to a symmetric figure can only keep or shrink its symmetry group. That is a fact about the figure, not a principle about anything else."),m("Angle between neighbouring points", "360° / 144 = 2.5°", 360 / n), m("Prime factorisation", "144 = 2⁴ · 3²", 2 ** 4 * 3 ** 2),
         m("Number of divisors", "(4+1)(2+1) = 15", divisors.length), m("Regular polygons drawable from these points", `one per divisor ≥ 3: ${divisors.filter((d) => d >= 3).join(", ")}`, divisors.filter((d) => d >= 3).length),
         m("12 threads × 12", "144", 12 * 12), m("432 / 144", "3", 432 / 144, "Arithmetic only. GOD / LOGOS CANON §6.2: each mathematical subclaim of the 144/432 artifact must be checked individually; the artifact itself is not in the corpus.")],
       divisors };
@@ -157,9 +183,21 @@
     return { name: NOTES[((midi % 12) + 12) % 12] + (Math.floor(midi / 12) - 1), cents_off: round((semis - k) * 100, 2), reference: `A4 = ${a4} Hz, twelve-tone equal temperament (a convention)` };
   }
   const SPEED = 343;                                                   // m/s in dry air at 20 °C
+  // v0.5.1: every frequency is checked at the engine boundary: a finite number of hertz, greater than zero.
+  // Nothing is coerced: a string, NaN, ±Infinity, zero or a negative number is rejected, never turned into null or NaN output.
+  function hz(f, what = "frequency", max = Infinity) {
+    if (typeof f !== "number" || !Number.isFinite(f)) throw new Error(`${what} must be a finite number of hertz`);
+    if (!(f > 0)) throw new Error(`${what} must be greater than 0 Hz`);
+    if (f > max) throw new Error(`${what} must be at most ${max} Hz`);
+    return f;
+  }
+  const a4Of = (opts) => (opts && opts.a4 !== undefined ? hz(opts.a4, "reference A4") : 440);
   function interval(f1, r, opts = {}) {
-    if (!(f1 >= 1 && f1 <= 20000)) throw new Error("fundamental must be between 1 and 20000 Hz");
-    const R = typeof r === "string" ? ratio(r) : r, f2 = (f1 * R[0]) / R[1];
+    hz(f1, "fundamental", 20000);
+    if (f1 < 1) throw new Error("fundamental must be between 1 and 20000 Hz");
+    const R = typeof r === "string" ? ratio(r) : r;
+    if (!Array.isArray(R) || R.length !== 2 || !R.every((v) => Number.isInteger(v) && v > 0)) throw new Error(`not a ratio: ${r}`);
+    const f2 = (f1 * R[0]) / R[1]; opts = { ...opts, a4: a4Of(opts) };
     return { f1: round(f1, 4), ratio: rstr(R), f2: round(f2, 4), cents: round(cents(R), 3), octave_reduced: rstr(octaveReduce(R)),
       difference_hz: round(Math.abs(f2 - f1), 4), period_ms: [round(1000 / f1, 4), round(1000 / f2, 4)],
       wavelength_m: [round(SPEED / f1, 4), round(SPEED / f2, 4)], speed_of_sound: `${SPEED} m/s (dry air, 20 °C)`,
@@ -167,6 +205,7 @@
       common_period_ms: round((1000 * R[1]) / f1, 4) };
   }
   function frequency(f, opts = {}) {
+    hz(f); opts = { ...opts, a4: a4Of(opts) };
     return { hz: f, period_ms: round(1000 / f, 4), wavelength_m: round(SPEED / f, 4), speed_of_sound: `${SPEED} m/s (dry air, 20 °C)`,
              note: nearestNote(f, opts.a4), octaves: [-2, -1, 1, 2].map((k) => round(f * 2 ** k, 4)),
              audible: f >= 20 && f <= 20000 ? "within the nominal range of human hearing (20 Hz – 20 kHz)" : "outside the nominal range of human hearing" };
@@ -181,10 +220,13 @@
   }
   // waveform samples for the sum of two sines (deterministic), t in ms
   function waveform(f1, f2, ms, n = 600) {
+    hz(f1); hz(f2);
+    if (typeof ms !== "number" || !Number.isFinite(ms) || !(ms > 0)) throw new Error("duration must be a finite number of milliseconds greater than 0");
+    if (!Number.isInteger(n) || n < 2 || n > 100000) throw new Error("sample count must be an integer from 2 to 100000");
     const out = []; for (let i = 0; i < n; i++) { const t = (ms * i) / (n - 1) / 1000; out.push(round((Math.sin(TAU * f1 * t) + Math.sin(TAU * f2 * t)) / 2, 5)); }
     return out;
   }
 
   return { PHI, constructions: { vesica, flower, pentagram, hexagram, ninefold, mandala144 }, solids, platonicCondition, dihedral,
-           ratio, rstr, cents, octaveReduce, interval, frequency, harmoniaChecks, waveform, nearestNote, gcd };
+           ratio, rstr, cents, octaveReduce, interval, frequency, hz, harmoniaChecks, waveform, nearestNote, gcd };
 });

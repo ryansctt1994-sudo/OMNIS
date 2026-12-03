@@ -23,10 +23,12 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const [cmd, ...rest] = process.argv.slice(2);
   const A = axis(graphBundle());
   let r;
+  try {
   if (cmd === "compare") r = A.compare(rest.join(" "));
   else if (cmd === "interval") r = A.interval(+rest[0], rest[1]);
   else if (cmd === "frequency") r = A.frequency(+rest[0]);
   else if (cmd === "construct" && A.construct[rest[0]]) r = A.construct[rest[0]]();
   else { console.error("usage: node tools/axis.mjs compare <symbol> | interval <hz> <p/q> | frequency <hz> | construct <id>"); process.exit(2); }
+  } catch (e) { console.error(`axis: ${e.message}`); process.exit(2); }
   console.log(JSON.stringify(r, (k, v) => (k === "shapes" || k === "vertices" || k === "edges" ? undefined : v), 1));
 }
