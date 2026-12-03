@@ -44,6 +44,8 @@
   }
   function date(v, name) {
     if (typeof v !== "string" || !DATE.test(v) || Number.isNaN(Date.parse(v))) throw new Error(`${name} must be an ISO 8601 UTC time`);
+    const input = v.slice(0, 19) + "." + (v.slice(19, -1).slice(1)).padEnd(3, "0") + "Z";
+    if (new Date(v).toISOString() !== input) throw new Error(`${name} must be a valid ISO 8601 UTC calendar time`);
     return v;
   }
   function onlyKeys(o, allowed, what) {
@@ -113,12 +115,12 @@
     if (entries.size >= LIMITS.entries) throw new Error(`the vault holds at most ${LIMITS.entries} entries`);
     const t = now();
     const r = entryRecord({ ...pick(fields, kind), id: newId("ent", entries), kind, created: t, updated: t });
-    entries.set(r.id, r); dirty = true; return clone(r);
+    store(entries, r); return clone(r);
   }
   function update(id, fields) {
     const old = entries.get(id); if (!old) throw new Error("no such entry");
     const r = entryRecord({ ...strip(old), ...pick(fields, old.kind), id, kind: old.kind, created: old.created, updated: later(old.updated) });
-    entries.set(id, r); dirty = true; return clone(r);
+    store(entries, r); return clone(r);
   }
   function remove(id) { const had = entries.delete(id); if (had) dirty = true; return had; }
   function addBookmark(type, refId, note) {
@@ -126,11 +128,11 @@
     if (!knows(type, refId)) throw new Error(`${type} ${refId} is not in the library`);
     const t = now();
     const r = bookmarkRecord({ id: newId("bm", bookmarks), ref: { type, id: refId }, note: note || "", created: t, updated: t });
-    bookmarks.set(r.id, r); dirty = true; return clone(r);
+    store(bookmarks, r); return clone(r);
   }
   function annotate(id, note) {
     const old = bookmarks.get(id); if (!old) throw new Error("no such bookmark");
-    const r = bookmarkRecord({ ...old, note, updated: later(old.updated) }); bookmarks.set(id, r); dirty = true; return clone(r);
+    const r = bookmarkRecord({ ...old, note, updated: later(old.updated) }); store(bookmarks, r); return clone(r);
   }
   function unbookmark(id) { const had = bookmarks.delete(id); if (had) dirty = true; return had; }
   function clear() { entries.clear(); bookmarks.clear(); dirty = false; }
@@ -160,23 +162,39 @@
   const listBookmarks = () => [...bookmarks.values()].sort(order).map(clone);
 
   // ---------------------------------------------------------------- export and import
-  function exportText(at) {
-    const doc = { format: FORMAT, version: VERSION, notice: NOTICE, exported: at || now(),
-                  entries: list(), bookmarks: listBookmarks() };
-    return JSON.stringify(doc, null, 2) + "\n";
+  const encoder = new TextEncoder();
+  const bytes = (text) => encoder.encode(text).length;
+  const budgetTimestamp = "2000-01-01T00:00:00.000Z";
+  const serialize = (exported, entries, bookmarks) =>
+    JSON.stringify({ format: FORMAT, version: VERSION, notice: NOTICE, exported, entries, bookmarks }) + "\n";
+  function checkBudget(nextEntries, nextBookmarks) {
+    if (bytes(serialize(budgetTimestamp, nextEntries, nextBookmarks)) > LIMITS.file_bytes) {
+      throw new Error("The vault would exceed the 5 MiB export limit");
+    }
+  }
+  function store(map, record) {
+    const next = new Map(map).set(record.id, record);
+    checkBudget([...(map === entries ? next : entries).values()], [...(map === bookmarks ? next : bookmarks).values()]);
+    map.set(record.id, record);
+    dirty = true;
+  }
+  function exportText(at = now()) {
+    return serialize(date(at, "exported"), list(), listBookmarks());
   }
   function markSaved() { dirty = false; }
   // parse never touches the vault; load() replaces the vault with a parse result
   function parse(text) {
     const res = { ok: false, error: null, entries: [], bookmarks: [], rejected: [], warnings: [] };
     if (typeof text !== "string") { res.error = "The file could not be read as text."; return res; }
-    const bytes = typeof TextEncoder !== "undefined" ? new TextEncoder().encode(text).length : text.length;
-    if (bytes > LIMITS.file_bytes) { res.error = `The file is larger than ${LIMITS.file_bytes / 1024 / 1024} MB.`; return res; }
+    if (bytes(text) > LIMITS.file_bytes) { res.error = `The file is larger than ${LIMITS.file_bytes / 1024 / 1024} MB.`; return res; }
     let doc;
     try { doc = JSON.parse(text.replace(/^﻿/, "")); } catch (e) { res.error = "The file is not valid JSON."; return res; }
     if (!isObj(doc) || doc.format !== FORMAT) { res.error = "This is not a LUX ORDO Sanctuary vault file."; return res; }
     if (doc.version !== VERSION) { res.error = `Vault format version ${JSON.stringify(doc.version)} is not supported (this release reads version ${VERSION}).`; return res; }
-    try { onlyKeys(doc, ["format", "version", "notice", "exported", "entries", "bookmarks"], "vault"); } catch (e) { res.error = e.message + "."; return res; }
+    try {
+      onlyKeys(doc, ["format", "version", "notice", "exported", "entries", "bookmarks"], "vault");
+      date(doc.exported, "exported");
+    } catch (e) { res.error = e.message + "."; return res; }
     if (!Array.isArray(doc.entries) || !Array.isArray(doc.bookmarks)) { res.error = "The vault must contain an entries list and a bookmarks list."; return res; }
     if (doc.entries.length > LIMITS.entries || doc.bookmarks.length > LIMITS.bookmarks) { res.error = `The vault holds more than ${LIMITS.entries} entries or bookmarks.`; return res; }
     const take = (arr, kind, fn, out) => {
@@ -192,14 +210,18 @@
     };
     take(doc.entries, "entry", entryRecord, res.entries);
     take(doc.bookmarks, "bookmark", bookmarkRecord, res.bookmarks);
+    try { checkBudget(res.entries, res.bookmarks); } catch (e) { res.error = e.message; return res; }
     res.ok = true; return res;
   }
   function load(parsed) {
     if (!parsed || !parsed.ok) throw new Error("nothing valid to load");
+    const nextEntries = parsed.entries.map((r) => entryRecord(r));
+    const nextBookmarks = parsed.bookmarks.map((r) => bookmarkRecord(r));
+    checkBudget(nextEntries, nextBookmarks);
     clear();
-    for (const r of parsed.entries) entries.set(r.id, clone(r));
-    for (const r of parsed.bookmarks) bookmarks.set(r.id, clone(r));
-    dirty = false;
+    for (const r of nextEntries) entries.set(r.id, r);
+    for (const r of nextBookmarks) bookmarks.set(r.id, r);
+    dirty = Boolean(parsed.rejected?.length);
     return { entries: entries.size, bookmarks: bookmarks.size };
   }
 

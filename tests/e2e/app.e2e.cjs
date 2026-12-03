@@ -501,7 +501,7 @@ const noHScroll = (page) => page.evaluate(() => innerWidth <= 400 && document.do
     assert.equal(await P.locator(".ent b").innerText(), XSS, "markup shown as text");
     assert.equal(await P.locator("#sanct-chamber img").count(), 0);
     assert.equal(await P.evaluate(() => window.__xss), undefined, "no script ran");
-    assert.match(await P.locator("#vault-status").innerText(), /1 entry .* not exported since the last change/);
+    assert.match(await P.locator("#vault-status").innerText(), /1 entry .* backup unconfirmed/);
     await P.locator("#ent-new").click();
     await P.fill("#ent-title", "Evening"); await P.fill("#ent-body", "Unrelated"); await P.locator("#ent-save").click();
     await P.locator("#ent-new").click();
@@ -619,7 +619,10 @@ const noHScroll = (page) => page.evaluate(() => innerWidth <= 400 && document.do
     assert.equal(doc.format, "lux-ordo-sanctuary-vault"); assert.match(doc.notice, /unencrypted/);
     assert.equal(doc.entries.length, 4); assert.equal(doc.bookmarks.length, 2);     // chronicle, dream, work, peniel
     assert.match(await P.locator("#vault-msg").innerText(), /unencrypted/);
-    assert.doesNotMatch(await P.locator("#vault-status").innerText(), /not exported/);
+    assert.match(await P.locator("#vault-msg").innerText(), /Download requested/);
+    assert.match(await P.locator("#vault-status").innerText(), /backup unconfirmed/);
+    await P.locator("#vault-confirm-file").click();
+    assert.doesNotMatch(await P.locator("#vault-status").innerText(), /backup unconfirmed/);
     await P.locator("#vault-clear").click(); await P.locator("#vault-clear-go").click();
     assert.match(await P.locator("#vault-status").innerText(), /0 entries · 0 bookmarks/);
     await P.setInputFiles("#vault-file", { name: "v.json", mimeType: "application/json", buffer: Buffer.from(exported) });
@@ -665,11 +668,67 @@ const noHScroll = (page) => page.evaluate(() => innerWidth <= 400 && document.do
     assert.deepEqual(sp.errors, [], "console errors or network requests");
   });
 
+  await step("Drafts survive entry switching, hash history, cancellation and bookmark redraws", async () => {
+    await go("#sanctuary/chronicle");
+    await P.fill("#ent-body", "unsubmitted synthetic draft");
+    await P.locator(".ent").first().click();
+    await P.fill("#ent-body", "a different editor draft");
+    await P.locator("#ent-delete").click();
+    await P.locator("#ent-delete-no").click();
+    assert.equal(await P.inputValue("#ent-body"), "a different editor draft");
+    await P.locator("#ent-new").click();
+    assert.equal(await P.inputValue("#ent-body"), "unsubmitted synthetic draft");
+    await P.locator('a[href="#sanctuary/library"]').click();
+    await P.locator("[data-bmnote]").first().fill("unsubmitted annotation");
+    await P.locator("[data-bmdel]").first().click();
+    await P.locator("[data-bmdelno]").click();
+    assert.equal(await P.locator("[data-bmnote]").first().inputValue(), "unsubmitted annotation");
+    await P.goBack();
+    assert.equal(await P.inputValue("#ent-body"), "unsubmitted synthetic draft");
+    await P.goForward();
+    assert.equal(await P.locator("[data-bmnote]").first().inputValue(), "unsubmitted annotation");
+    await P.setInputFiles("#vault-file", { name: "v.json", mimeType: "application/json", buffer: Buffer.from(exported) });
+    await P.locator("#vault-dialog [data-vclose]").click();
+    await P.locator("#vault-text-btn").click();
+    assert.doesNotMatch(await P.inputValue("#vault-text"), /unsubmitted/);
+    await P.locator("#vault-copy").click();
+    await P.locator("#vault-dialog [data-vclose]").click();
+    assert.equal(await P.locator("[data-bmnote]").first().inputValue(), "unsubmitted annotation");
+  });
+
+  await step("An export failure and a cancelled download leave the backup unconfirmed", async () => {
+    await go("#sanctuary/chronicle");
+    await P.fill("#ent-body", "saved before export");
+    await P.locator("#ent-save").click();
+    const restore = await P.evaluateHandle(() => {
+      const original = LUX.saveFile;
+      LUX.saveFile = () => { throw new Error("synthetic download failure"); };
+      return original;
+    });
+    await P.locator("#vault-export").click();
+    assert.match(await P.locator("#vault-msg").innerText(), /could not be initiated/);
+    await P.evaluate((original) => { LUX.saveFile = original; }, restore);
+    await restore.dispose();
+    const [download] = await Promise.all([P.waitForEvent("download"), P.locator("#vault-export").click()]);
+    await download.cancel();
+    assert.match(await P.locator("#vault-status").innerText(), /backup unconfirmed/);
+    await P.fill("#ent-body", "new saved revision");
+    await P.locator("#ent-save").click();
+    await P.locator("#vault-confirm-file").click();
+    assert.match(await P.locator("#vault-msg").innerText(), /changed after/);
+  });
+
   await step("Unsaved writing: leaving asks first; after reload nothing remains (memory only)", async () => {
     await go("#sanctuary/chronicle");
-    await P.fill("#ent-body", "one more"); await P.locator("#ent-save").click();
+    await P.setInputFiles("#vault-file", { name: "v.json", mimeType: "application/json", buffer: Buffer.from(exported) });
+    await P.locator("#vault-import-go").click();
+    assert.doesNotMatch(await P.locator("#vault-status").innerText(), /backup unconfirmed/);
+    await P.fill("#ent-body", "draft only");
+    await go("#cathedral");
+    unloads.length = 0;
     await P.reload(); await P.waitForSelector("html[data-ready='1']");
     assert.ok(unloads.includes("beforeunload"), "the browser asked before discarding unexported writing");
+    await go("#sanctuary/chronicle");
     assert.match(await P.locator("#vault-status").innerText(), /0 entries · 0 bookmarks/);
   });
 
@@ -681,7 +740,11 @@ const noHScroll = (page) => page.evaluate(() => innerWidth <= 400 && document.do
     await phone.page.fill("#ent-body", "phone entry"); await phone.page.locator("#ent-save").tap();
     assert.ok(await noHScroll(phone.page));
     await phone.page.screenshot({ path: path.join(SHOTS, "sanctuary-phone.png"), fullPage: true });
-    await phone.page.goto(URL + "#sanctuary/quiet");
+    await phone.page.fill("#ent-body", "phone draft");
+    await phone.page.locator('a[href="#sanctuary/quiet"]').tap();
+    await phone.page.locator('a[href="#sanctuary/peniel"]').tap();
+    assert.equal(await phone.page.inputValue("#ent-body"), "phone draft");
+    await phone.page.locator('a[href="#sanctuary/quiet"]').tap();
     await phone.page.locator("[data-quiet]").first().tap();
     assert.ok(await noHScroll(phone.page));
     await phone.page.waitForTimeout(600);                                // let the tap highlight fade before the picture
@@ -690,6 +753,85 @@ const noHScroll = (page) => page.evaluate(() => innerWidth <= 400 && document.do
     phone.page.on("dialog", (d) => d.accept());
   });
   await P.goto(URL + "#sanctuary/work"); await P.screenshot({ path: path.join(SHOTS, "sanctuary-desktop.png"), fullPage: true });
+  await step("Atlantis Prime opens from Sphere III and labels its mirrors and assumptions as editorial fiction", async () => {
+    await go("#cathedral");
+    await P.locator("#mandala g.sphere").nth(2).click();
+    await P.locator("#enter-atlantis").click();
+    await P.waitForSelector("#v-atlantis:not([hidden])");
+    assert.equal(await P.locator(".mirror", { hasText: "The Unfilled Fourth" }).count(), 1);
+    assert.match(await P.locator(".mirror-open").innerText(), /identity and organizing principle remain open/);
+    assert.match(await P.locator(".atlantis-provenance").innerText(), /Editorial fiction.*manuscripts remain unrecovered/);
+    assert.equal(await P.locator("[data-scenario]").count(), 3);
+    await P.locator("#atlantis-rules summary").click();
+    assert.match(await P.locator("#atlantis-rules").innerText(), /Publication widens scrutiny and exposes witnesses/);
+    await P.screenshot({ path: path.join(SHOTS, "atlantis-desktop.png"), fullPage: true });
+  });
+
+  await step("Atlantis choices, undo, replay and branching preserve independent investigations across hash history", async () => {
+    await P.locator('[data-choice="publish"]').click();
+    assert.match(await P.locator(".atlantis-state").innerText(), /Both accounts public/);
+    await P.locator('[data-choice="revise"]').click();
+    const snapshot = await P.locator(".atlantis-state").innerText();
+    assert.equal(await P.locator("#atlantis-prompt").innerText(), "A revisable record");
+    await P.locator("#atlantis-undo").click();
+    await P.locator("#atlantis-redo").click();
+    assert.equal(await P.locator(".atlantis-state").innerText(), snapshot);
+    await P.locator("#atlantis-undo").click();
+    await P.locator('[data-choice="defer"]').click();
+    assert.equal(await P.locator("#atlantis-prompt").innerText(), "An open archive");
+    assert.ok(await P.locator("#atlantis-redo").isDisabled());
+    await P.locator('[data-scenario="thanatos"]').click();
+    assert.match(await P.locator(".atlantis-state").innerText(), /Emergency plan pending/);
+    await P.locator('[data-choice="opt-in"]').click();
+    await P.goBack();
+    assert.equal(await P.locator("#atlantis-prompt").innerText(), "An open archive");
+    await P.goForward();
+    assert.match(await P.locator(".atlantis-state").innerText(), /Protected slots alongside independent travel/);
+    await P.locator("#atlantis-reset").click();
+    assert.match(await P.locator(".atlantis-state").innerText(), /Emergency plan pending/);
+    assert.ok(await P.locator("#atlantis-undo").isDisabled());
+    assert.ok(await P.locator("#atlantis-redo").isDisabled());
+  });
+
+  await step("Atlantis passes only curated prompts to citation views and keeps scenario text out of research and private writing out of fiction", async () => {
+    await go("#sanctuary/chronicle");
+    await P.fill("#ent-body", MARK);
+    await P.locator("#ent-save").click();
+    await go("#atlantis/eleutheria");
+    const requests = [];
+    const trackRequest = (r) => requests.push(r.url());
+    P.on("request", trackRequest);
+    try {
+      const publicQuery = await P.locator(".atlantis-query").innerText();
+      await P.locator('[data-choice="compact"]').click();
+      assert.doesNotMatch(await P.locator("#atlantis-run").innerText(), new RegExp(MARK));
+      await P.locator("#atlantis-orac").click();
+      assert.equal(await P.inputValue("#orac-q"), publicQuery);
+      assert.ok(await P.locator("#orac-out [data-extract]").count() > 0);
+      assert.doesNotMatch(await P.locator("#orac-out").innerText(), /The unfinished compact/);
+      await P.goBack();
+      await P.locator("#atlantis-choir").click();
+      assert.equal(await P.inputValue("#choir-q"), publicQuery);
+      assert.doesNotMatch(await P.locator("#choir-out").innerText(), new RegExp(MARK));
+      assert.deepEqual(requests, []);
+      assert.deepEqual(sp.errors, []);
+    } finally {
+      P.off("request", trackRequest);
+    }
+  });
+
+  await step("Phone: Atlantis supports touch, readable narrow layout and reversible choices", async () => {
+    const mobile = phone.page;
+    await mobile.goto(URL + "#atlantis/eleutheria");
+    await mobile.locator('[data-choice="talks"]').tap();
+    assert.match(await mobile.locator(".atlantis-state").innerText(), /remain in talks/);
+    await mobile.locator('[data-choice="watch"]').tap();
+    assert.equal(await mobile.locator("#atlantis-prompt").innerText(), "A compact left open");
+    await mobile.locator("#atlantis-undo").tap();
+    assert.match(await mobile.locator("#atlantis-prompt").innerText(), /repairs proceed/);
+    assert.ok(await noHScroll(mobile));
+    await mobile.screenshot({ path: path.join(SHOTS, "atlantis-phone.png"), fullPage: true });
+  });
   await sp.ctx.close();
 
   await browser.close();

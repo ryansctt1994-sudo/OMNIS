@@ -85,7 +85,7 @@
                         e.evidence === "interpretive" ? "1 4" : e.evidence === "rejected" ? "8 3 1 3" : null);
 
   // ---------- views and routing (plain hash names only)
-  const VIEWS = ["cathedral", "library", "oraculum", "choir", "sources", "geometria", "harmonia", "correspondentia", "sanctuary"];
+  const VIEWS = ["cathedral", "library", "oraculum", "choir", "sources", "geometria", "harmonia", "correspondentia", "sanctuary", "atlantis"];
   const AXIS = ["geometria", "harmonia", "correspondentia"];          // the three studios of Sphere VI, one nav entry
   LUX.views = {};
   LUX.go = (hash) => { if (location.hash !== "#" + hash) location.hash = hash; else LUX.route(); };
@@ -93,7 +93,7 @@
   LUX.route = () => {
     const h = (location.hash || "").slice(1);
     // v0.6: the Sanctuary's chambers are #sanctuary/<chamber>. The hash names a chamber only, never anything written there.
-    const [base, sub] = h.startsWith("sanctuary/") ? ["sanctuary", h.slice(10)] : [h, null];
+    const [base, sub] = /^(sanctuary|atlantis)\//.test(h) ? h.split("/", 2) : [h, null];
     let view = VIEWS.includes(base) ? base : "cathedral", nodeId = null;
     if (LUX.bySlug.has(h)) { view = "library"; nodeId = LUX.bySlug.get(h); }
     for (const v of VIEWS) LUX.$("#v-" + v).hidden = v !== view;

@@ -12,7 +12,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const JS = join(ROOT, "app", "src", "js");
 const G = graphBundle();
 const N = new Set(G.nodes.map((n) => n.id)), X = new Set(G.extracts.map((x) => x.id));
-const createVault = loadFactory("80-vault-engine.js", {});
+const createVault = loadFactory("80-vault-engine.js", { TextEncoder });
 // deterministic clock and ids for tests: each call advances one second
 function fresh(start = Date.UTC(2026, 11, 3, 9, 0, 0)) {
   let t = start, k = 0;
@@ -221,4 +221,81 @@ test("the knowledge graph is unchanged by v0.6: no entry, link, passage or readi
   const base = JSON.parse(readFileSync(join(ROOT, "tests", "baseline", "v0.4-graph.json"), "utf8"));
   assert.equal(G.nodes.length, 295); assert.equal(G.edges.length, 462); assert.equal(G.extracts.length, 405);
   assert.ok(base, "the v0.4 record hashes are checked record by record in regression-v04.test.mjs");
+});
+
+test("vault: exact UTF-8 export budget includes Unicode, JSON escaping and bookmark notes", () => {
+  const V = fresh(), at = "2026-12-03T10:00:00.000Z";
+  const body = '界"\\\n'.repeat(25000);
+  const max = V.LIMITS.file_bytes;
+  const size = () => Buffer.byteLength(V.exportText(at));
+  const bm = V.addBookmark("entry", "concept:sophia", "");
+  do {
+    V.create("chronicle", { body });
+  } while (max - size() > 350000);
+  const entry = V.create("chronicle", { title: "boundary" });
+  let remaining = max - size();
+  while (remaining > 65000) {
+    V.create("chronicle", { body: "x".repeat(Math.min(100000, remaining - 1000)) });
+    remaining = max - size();
+  }
+  V.update(entry.id, { body: "x".repeat(remaining - 1) });
+  assert.equal(size(), max - 1);
+  V.annotate(bm.id, "x");
+  const exact = V.exportText(at);
+  assert.equal(Buffer.byteLength(exact), max);
+  const W = fresh();
+  W.load(W.parse(exact));
+  assert.equal(W.exportText(at), exact);
+  assert.match(W.parse(exact + " ").error, /larger than 5 MB/);
+  for (const mutate of [
+    () => V.create("chronicle", { title: "too large" }),
+    () => V.update(entry.id, { title: "boundary!" }),
+    () => V.addBookmark("entry", "concept:sophia", ""),
+    () => V.annotate(bm.id, "xx"),
+  ]) {
+    V.markSaved();
+    assert.throws(mutate, /5 MiB export limit/);
+    assert.equal(V.exportText(at), exact);
+    assert.equal(V.dirty, false);
+  }
+});
+
+test("vault: canonical budget rejects a compact import that would expand past the limit", () => {
+  const V = fresh();
+  const current = V.create("chronicle", { body: "keep this" });
+  const doc = JSON.parse(V.exportText());
+  doc.entries = Array.from({ length: 53 }, (_, i) => ({
+    id: "ent-" + i.toString(16).padStart(16, "0"), kind: "chronicle",
+    created: doc.exported, updated: doc.exported, body: "x".repeat(i === 52 ? 0 : 100000),
+    title: "entry",
+  }));
+  const raw = JSON.stringify(doc);
+  doc.entries.at(-1).body = "x".repeat(V.LIMITS.file_bytes - Buffer.byteLength(raw));
+  doc.notice = "x";
+  // Fill the input exactly while leaving normalization overhead for the mandatory notice and tags.
+  const input = JSON.stringify(doc);
+  doc.entries.at(-1).body += "x".repeat(V.LIMITS.file_bytes - Buffer.byteLength(input));
+  const result = V.parse(JSON.stringify(doc));
+  assert.equal(result.ok, false);
+  assert.match(result.error, /export limit/);
+  assert.deepEqual(V.list(), [current]);
+});
+
+test("vault: validates real UTC calendar dates in the envelope, entries and bookmarks", () => {
+  const V = fresh();
+  V.create("chronicle", { title: "calendar" });
+  V.addBookmark("entry", "concept:sophia", "");
+  const doc = JSON.parse(V.exportText());
+  for (const bad of ["2026-02-30T00:00:00Z", "1900-02-29T00:00:00Z", "2024-04-31T00:00:00Z", "2024-01-01T24:00:00Z", "2024-01-01T01:60:00Z", "2024-01-01T01:00:60Z"]) {
+    assert.equal(V.parse(JSON.stringify({ ...doc, exported: bad })).ok, false, bad);
+    const records = {
+      ...doc, entries: [{ ...doc.entries[0], created: bad }],
+      bookmarks: [{ ...doc.bookmarks[0], updated: bad }],
+    };
+    assert.equal(V.parse(JSON.stringify(records)).rejected.length, 2, bad);
+    assert.throws(() => V.exportText(bad), /ISO 8601/);
+  }
+  for (const good of ["0000-01-01T00:00:00Z", "2000-02-29T23:59:59.1Z", "2024-02-29T00:00:00.01Z", "9999-12-31T23:59:59.999Z"]) {
+    assert.equal(V.parse(V.exportText(good)).ok, true, good);
+  }
 });

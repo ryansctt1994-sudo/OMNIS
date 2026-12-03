@@ -1,7 +1,7 @@
-# LUX ORDO OS · v0.6 Sanctuary
+# LUX ORDO OS · v0.7 Atlantis Prime
 
 A local-first, source-backed knowledge graph of the CATHEDRAL corpus, with a deterministic inquiry engine, a council of nine interpretive lenses
-three studios for geometry, harmony and correspondence, and a private Sanctuary for reflection, inside the First Light interface
+three studios for geometry, harmony and correspondence, a private Sanctuary for reflection, and an editorial fiction studio inside the First Light interface
 (Cathedral mandala, Seven Spheres, Geometria).
 
 Open `dist/index.html` directly in a browser. No server, build or network is needed: the fonts (SIL Open Font License) are bundled, and the page makes no network request.
@@ -16,7 +16,9 @@ Open `dist/index.html` directly in a browser. No server, build or network is nee
 | v0.4.1 Corrective | Claimed words tied to their spans; title-only words named; three inquiry modes and a frame on every answer; explicit selection; packaging runs build and tests |
 | v0.5 Hermetic Axis | GEOMETRIA constructions, HARMONIA intervals, CORRESPONDENTIA comparison; four layers kept apart |
 | v0.5.1 Corrective | Flower of Life incidence vs containment; mandala D144 vs D12; frequencies checked at the engine; browser suite pinned and reproducible |
-| v0.6 Sanctuary | Six private chambers over an in-memory vault; explicit file import and export; nothing written enters the graph |
+| v0.6 Sanctuary | Six private chambers over an in-memory vault; explicit file import and export |
+| v0.6.1 Corrective | Consistent vault size, calendar validation, memory-only drafts and explicit backup acknowledgement |
+| v0.7 Atlantis Prime | Four civilizational mirrors and three reversible editorial investigations |
 
 Current graph: 295 entries, 462 typed links (42 of them editorial), 405 passages from 18 source files in hand, 13 versioned readings.
 
@@ -173,18 +175,24 @@ it adds no inquiry engine and no knowledge record.
 engine that never receives the graph). It is not written to browser storage, cookies or the URL; it is not added to the
 library; it is not in research exports or the published page; it is never passed to ORACULUM, the Choir or Correspondentia
 (PENIEL's Choir button sends only the theme word); and the page makes no network request. Close or reload the page and it is
-gone: the browser asks first if anything has not been exported. The only way out is **Export vault**: a JSON file you save,
-or text you copy. **Exported files are plain and unencrypted; anyone who can open the file can read it.** Nothing is
+gone. The browser can warn about unsubmitted drafts and unconfirmed backups. This warning is best effort.
+Drafts stay with each entry editor or bookmark as you navigate, including browser history. Export includes submitted
+records only. Clear and confirmed replacement discard every draft. Deleting an entry or bookmark discards its own draft.
+**Export vault** requests a JSON download. If you verify that you have the file, use **Confirm I have the downloaded file**.
+Copying JSON and starting a download leave the backup status unchanged. **Exported files are plain and unencrypted; anyone who can open the file can read it.** Nothing is
 encrypted, and deleting an entry removes it from the page's memory only: it cannot reach copies already exported, and it is
 not a secure erase.
 
-**Imported files are untrusted.** A file over 5 MB, not JSON, not a Sanctuary vault, of another format version, or with an
+**Imported files are untrusted.** A file over 5 MiB, not JSON, not a Sanctuary vault, of another format version, or with an
 unknown top-level field is refused whole and the vault is left unchanged. Each record is then checked on its own: identifier
-shape, kind, every field's type and length, ISO 8601 times, no control characters, no unknown fields (including
+shape, kind, every field's type and length, valid ISO 8601 UTC calendar timestamps, no control characters, no unknown fields (including
 `__proto__`), kind-specific fields only (a stage only on Great Work entries, a theme only on PENIEL entries, associations
 only on dreams), no duplicates. A malformed record is rejected with its reason, never repaired. A reference to a library
 entry or passage that is not in this version is kept as written and flagged. Nothing is loaded until you confirm, and import
-replaces the vault. Export, import and export again is byte-identical. All text is rendered as text.
+replaces the vault. The vault format remains v1. Previously valid files produced by the app still import if they fit the limit and
+contain real UTC calendar dates. The export timestamp is also checked. New exports use compact JSON and preserve all records
+on round trip. A 5 MiB UTF-8 budget includes JSON overhead and escaping. An edit or a normalized import that would exceed
+the budget is rejected before the vault changes. All text is rendered as text.
 
 **No guidance is claimed.** Nothing interprets a dream, predicts, diagnoses, scores, ranks, unlocks or initiates. The Great
 Work has no sequence or progress; the themes can be used in any order or not at all. The corpus has no historical alchemical
@@ -196,6 +204,28 @@ editorial writing for this release, labelled "Editorial prompt (v0.6), not a sou
 **Quiet Room tone.** It uses the same guarded tone as HARMONIA (`LUX.tone`): nothing is created before you press Play; sine
 waves between 20 Hz and 4 kHz; up to 60 seconds; 5% volume by default and at most 25%; it stops on Escape, on leaving the
 room, or on leaving the view. No effect on body or mind is claimed.
+
+## Atlantis Prime
+
+Enter from Sphere III in the Cathedral or from **Atlantis Prime** in the navigation. The four mirrors frame
+civilizational tradeoffs in memory, life and form. The Unfilled Fourth deliberately has no identity or organizing
+principle. The mirrors and all playable material are editorial fiction. The original manuscripts remain unrecovered.
+
+MNEMOSYNE examines contested testimony, THANATOS considers security under mortal risk, and ELEUTHERIA explores
+cooperation with dissent. Each scenario has two decisions with two options each. Each step updates its own
+qualitative state field, carries the earlier decision forward, and shows its modeled consequence. The second
+decision supplies the closing heading. Both choices remain visible in the decision log. The assumption panel
+shows the rules and alternatives, including the consequences of options you did not take.
+
+Undo moves the cursor back one decision. Replay next choice reapplies the undone decision using the same rules.
+Choosing a different option from an earlier step replaces the remaining path. Reset clears the current
+investigation. Each scenario has its own run, which survives navigation in the same page and clears on reload.
+
+The fictional model lives in `app/src/js/86-atlantis-engine.js`. It has no scores, randomness or library dependency.
+Its only inputs are the scenario identifier and a list of choice identifiers. The view holds runs in memory and
+uses the hash only to select a scenario. ORACULUM and CHOIR receive the scenario's public theme question.
+The source citation engines, source classifications and versioned interpretations remain intact. Sanctuary
+writing and the historical source archive are outside the model.
 
 ## Layout
 
@@ -224,8 +254,8 @@ release/               npm run package: the full repository ZIP and the portable
 ```
 npm run extract      re-extract passages from both corpus folders (Python 3 standard library only)
 npm run build        validate the graph, then write dist/ (writes nothing if validation fails)
-npm test             extraction check + 87 tests: graph integrity, provenance, corpus expansion, Oraculum, Choir, v0.4 baseline, Hermetic Axis mathematics, v0.5.1 regressions, Sanctuary vault and separation
-npm run test:e2e     build, then 56 browser checks (test:e2e:http: the same over loopback) at desktop and 390px phone width, offline
+npm test             extraction check + data tests: graph integrity, provenance, corpus expansion, Oraculum, Choir, v0.4 baseline, Hermetic Axis mathematics, v0.5.1 regressions, Sanctuary vault and separation
+npm run test:e2e     build, then browser checks (test:e2e:http: the same over loopback) at desktop and 390px phone width, offline
 npm run export -- --node concept:sophia --depth 2 --out sophia.json
 npm run ask -- "Did Jewish Wisdom influence the Johannine Logos?"
 npm run choir -- "Can reconciliation preserve freedom without abandoning justice?"
@@ -271,9 +301,9 @@ npm run package      build, npm test and the browser suite (stops on any failure
 ## Limitations
 
 - **The Sanctuary keeps nothing on its own.** Memory only, by design for this release: a reload or a closed tab loses anything
-  not exported (the browser warns first). Exported files are unencrypted. An encrypted persistent vault is not implemented.
+  without a separate copy (a browser warning is best effort). Exported files are unencrypted. An encrypted persistent vault is not implemented.
 - **Inside the claude.ai artifact host**, a file download may be refused by the host's frame; use "Copy or paste as text"
-  there. Opened from the portable folder or the repository, export saves a file.
+  there. From the portable folder or repository, export requests a file download.
 - **Deletion is not secure erasure.** JavaScript cannot guarantee that the browser's memory is overwritten.
 
 - **Hermetic Axis sources.** SacredGeoCore is registered but not supplied, and Joy Baseline, Jasmine Pulse and CODEX369 are

@@ -10,6 +10,42 @@
   const V = window.LUX_VAULT({ knows });
   const CH = new Map(SA.chambers.map((c) => [c.id, c]));
   const st = { chamber: "chronicle", editing: null, q: "", draftAssoc: [], confirm: null, pendingImport: null };
+  // Drafts are keyed by the editor they belong to and live in this closure only.
+  const drafts = new Map(), selection = new Map();
+  const fieldIds = ["ent-title", "ent-body", "ent-tags", "ent-stage", "ent-theme"];
+  let currentEditor = null, baseline = new Map();
+  const entryKey = () => `entry:${st.chamber}:${st.editing || "new"}`;
+  const bookmarkKey = (id) => "bookmark:" + id;
+  const fields = () => Object.fromEntries(fieldIds.filter((id) => $("#" + id)).map((id) => [id, $("#" + id).value]));
+  const entryDraft = () => ({ fields: fields(), associations: st.draftAssoc.map((a) => ({ ...a })) });
+  function track(key, value) {
+    if (JSON.stringify(value) === baseline.get(key)) drafts.delete(key);
+    else drafts.set(key, value);
+  }
+  function capture() {
+    if (currentEditor) track(currentEditor, entryDraft());
+    $$("[data-bmnote]", $("#sanct-chamber")).forEach((t) => track(bookmarkKey(t.dataset.bmnote), t.value));
+  }
+  function bindDrafts(c) {
+    baseline = new Map();
+    currentEditor = c.kind ? entryKey() : null;
+    if (currentEditor) {
+      baseline.set(currentEditor, JSON.stringify(entryDraft()));
+      const saved = drafts.get(currentEditor);
+      if (saved) {
+        for (const [id, value] of Object.entries(saved.fields)) $("#" + id).value = value;
+        st.draftAssoc = saved.associations.map((a) => ({ ...a }));
+      }
+    }
+    $$("[data-bmnote]").forEach((t) => {
+      const key = bookmarkKey(t.dataset.bmnote);
+      baseline.set(key, JSON.stringify(t.value));
+      if (drafts.has(key)) t.value = drafts.get(key);
+    });
+  }
+  function resetDrafts() {
+    drafts.clear(); selection.clear(); st.editing = null; st.draftAssoc = []; st.draftAssocFor = null;
+  }
   const day = (iso) => iso.slice(0, 10);
   const when = (iso) => iso.slice(0, 16).replace("T", " ") + " UTC";
   const xbtn = (xid) => { const x = LUX.extract.get(xid); return x ? `<button class="loc" data-extract="${esc(xid)}">${esc(LUX.source.get(x.source).title)} · ${esc(x.locator)}</button>` : ""; };
@@ -35,6 +71,7 @@
         <button class="btn quiet" type="button" id="vault-text-btn">Copy or paste as text</button>
         <button class="btn quiet" type="button" id="vault-clear">Clear vault</button>
       </div>
+      <button class="btn quiet" type="button" id="vault-confirm-file" hidden>Confirm I have the downloaded file</button>
       <p class="note" id="vault-msg" role="status" aria-live="polite"></p>
       <div id="vault-dialog"></div>
     </section>
@@ -44,21 +81,45 @@
     <div id="quiet" hidden></div>`;
 
   function status() {
-    const n = V.list().length, b = V.listBookmarks().length;
-    $("#vault-status").textContent = `In this page's memory only · ${n} ${n === 1 ? "entry" : "entries"} · ${b} ${b === 1 ? "bookmark" : "bookmarks"}${V.dirty ? " · not exported since the last change" : ""}`;
+    const b = V.listBookmarks().length, n = V.size - b;
+    $("#vault-status").textContent = `In this page's memory only · ${n} ${n === 1 ? "entry" : "entries"} · ${b} ${b === 1 ? "bookmark" : "bookmarks"}${V.dirty ? " · backup unconfirmed" : ""}`;
     $("#vault-status").classList.toggle("dirty", V.dirty);
   }
   // leaving with unexported writing: the browser asks first. Nothing is saved on the way out.
-  addEventListener("beforeunload", (e) => { if (V.dirty) { e.preventDefault(); e.returnValue = ""; } });
+  addEventListener("beforeunload", (e) => { capture(); if (V.dirty || drafts.size) { e.preventDefault(); e.returnValue = ""; } });
 
   // ---------------------------------------------------------------- export and import
   const fileName = () => `lux-ordo-sanctuary-${day(new Date().toISOString())}.json`;
   $("#vault-export").onclick = () => {
     if (!V.size) { say("The vault is empty. There is nothing to export."); return; }
     if (!LUX.canSave) { textDialog(); return; }
-    LUX.saveFile(fileName(), V.exportText()); V.markSaved(); status();
-    say(`Exported ${fileName()}. ${SA.privacy.export}`);
+    const confirm = $("#vault-confirm-file");
+    confirm.hidden = true;
+    try {
+      const at = new Date().toISOString();
+      const text = V.exportText(at);
+      LUX.saveFile(fileName(), text);
+      capture();
+      say(`Download requested for ${fileName()}. ${SA.privacy.export}${drafts.size ? " Unsubmitted drafts are excluded." : ""}`);
+      confirm.hidden = false;
+      confirm.onclick = () => {
+        if (V.exportText(at) !== text) {
+          say("The vault changed after this download request. Export again to back up the current vault.");
+        } else {
+          V.markSaved(); status(); capture();
+          say("You confirmed the downloaded file." + (drafts.size ? " Unsubmitted drafts are still only in this page." : ""));
+        }
+        confirm.hidden = true;
+        confirm.onclick = null;
+      };
+    } catch {
+      say("The download could not be initiated. You can copy the vault as text.");
+    }
   };
+  function clearFileConfirmation() {
+    $("#vault-confirm-file").hidden = true;
+    $("#vault-confirm-file").onclick = null;
+  }
   $("#vault-import-btn").onclick = () => $("#vault-file").click();
   $("#vault-file").onchange = (e) => {
     const f = e.target.files && e.target.files[0]; e.target.value = "";
@@ -73,24 +134,25 @@
     const box = $("#vault-dialog");
     if (!res.ok) { st.pendingImport = null; box.innerHTML = `<div class="vdlg bad" role="alert"><p><b>Not imported.</b> ${esc(res.error)}</p><p class="note">Your current vault is unchanged.</p><button class="btn quiet" type="button" data-vclose>Close</button></div>`; wireDlg(); return; }
     st.pendingImport = res;
-    const lose = V.size && V.dirty;
+
     box.innerHTML = `<div class="vdlg" role="dialog" aria-label="Import vault">
       <p><b>${res.entries.length} ${res.entries.length === 1 ? "entry" : "entries"} and ${res.bookmarks.length} ${res.bookmarks.length === 1 ? "bookmark" : "bookmarks"} can be imported.</b></p>
       ${res.rejected.length ? `<p>${res.rejected.length} ${res.rejected.length === 1 ? "record was" : "records were"} rejected and will not be imported:</p>
         <ul class="rej">${res.rejected.slice(0, 20).map((r) => `<li>${esc(r.kind)} ${r.index + 1}: ${esc(r.reason)}</li>`).join("")}${res.rejected.length > 20 ? `<li>… and ${res.rejected.length - 20} more</li>` : ""}</ul>` : ""}
       ${res.warnings.length ? `<ul class="warn">${res.warnings.slice(0, 20).map((w) => `<li>${esc(w)}</li>`).join("")}</ul>` : ""}
-      <p class="note">Importing replaces what is in the Sanctuary now.${lose ? " <b>Your current changes have not been exported and will be lost.</b>" : ""}</p>
+      <p class="note">Importing replaces the current vault and discards all unsubmitted drafts.</p>
       <div class="row"><button class="btn" type="button" id="vault-import-go">Replace and import</button><button class="btn quiet" type="button" data-vclose>Cancel</button></div></div>`;
     $("#vault-import-go").onclick = () => {
-      const n = V.load(st.pendingImport); st.pendingImport = null; st.editing = null; st.draftAssoc = [];
-      box.innerHTML = ""; status(); render(); say(`Imported ${n.entries} entries and ${n.bookmarks} bookmarks into this page's memory.`);
+      const n = V.load(st.pendingImport); st.pendingImport = null; resetDrafts(); clearFileConfirmation();
+      box.innerHTML = ""; status(); render(false); say(`Imported ${n.entries} entries and ${n.bookmarks} bookmarks into this page's memory.`);
     };
     wireDlg();
   }
   function textDialog() {
+    capture();
     const box = $("#vault-dialog");
     box.innerHTML = `<div class="vdlg" role="dialog" aria-label="Vault as text">
-      <p class="note">${esc(SA.privacy.export)} Anywhere you paste it can read it.</p>
+      <p class="note">${esc(SA.privacy.export)} Anywhere you paste it can read it. Unsubmitted drafts are excluded.</p>
       <label class="lbl" for="vault-text">Vault as JSON</label>
       <textarea id="vault-text" class="json" spellcheck="false"></textarea>
       <div class="row"><button class="btn quiet" type="button" id="vault-copy">Copy</button>
@@ -109,10 +171,11 @@
   $("#vault-text-btn").onclick = textDialog;
   $("#vault-clear").onclick = () => {
     const box = $("#vault-dialog");
-    if (!V.size) { say("The vault is already empty."); return; }
-    box.innerHTML = `<div class="vdlg" role="alertdialog" aria-label="Clear vault"><p><b>Clear everything in the Sanctuary?</b> ${V.dirty ? "Your changes have not been exported. " : ""}Files you exported earlier are not affected.</p>
+    capture();
+    if (!V.size && !drafts.size) { say("The vault is already empty."); return; }
+    box.innerHTML = `<div class="vdlg" role="alertdialog" aria-label="Clear vault"><p><b>Clear everything in the Sanctuary?</b> ${V.dirty ? "Your current backup is unconfirmed. " : ""}This discards all unsubmitted drafts. Files you exported earlier are not affected.</p>
       <div class="row"><button class="btn danger" type="button" id="vault-clear-go">Clear</button><button class="btn quiet" type="button" data-vclose>Keep</button></div></div>`;
-    $("#vault-clear-go").onclick = () => { V.clear(); st.editing = null; st.draftAssoc = []; box.innerHTML = ""; status(); render(); say("Cleared from this page's memory."); };
+    $("#vault-clear-go").onclick = () => { V.clear(); resetDrafts(); clearFileConfirmation(); box.innerHTML = ""; status(); render(false); say("Cleared from this page's memory."); };
     wireDlg();
   };
 
@@ -201,6 +264,7 @@
     $$("[data-usestage]").forEach((b) => (b.onclick = () => { $("#ent-stage").value = b.dataset.usestage; $("#ent-body").placeholder = SA.great_work.find((s) => s.id === b.dataset.usestage).prompt; $("#ent-body").focus(); }));
     $$("[data-usetheme]").forEach((b) => (b.onclick = () => { $("#ent-theme").value = b.dataset.usetheme; $("#ent-body").placeholder = SA.peniel.find((t) => t.id === b.dataset.usetheme).prompt; $("#ent-body").focus(); }));
     $$("[data-choir]").forEach((b) => (b.onclick = () => LUX.convene(`What does ${b.dataset.choir} ask of us?`)));
+    bindDrafts(c);
     if (kind === "dream") wireAssoc();
     $("#ent-form").onsubmit = (ev) => {
       ev.preventDefault();
@@ -210,15 +274,15 @@
       if (kind === "dream") f.associations = st.draftAssoc.map((a) => ({ node: a.node, note: a.note || "" }));
       try {
         const r = st.editing ? V.update(st.editing, f) : V.create(kind, f);
-        st.editing = r.id; st.draftAssocFor = null; status(); render(); $("#ent-msg").textContent = "Saved in this page's memory. Export the vault to keep it.";
+        drafts.delete(currentEditor); st.editing = r.id; st.draftAssocFor = null; status(); render(false); $("#ent-msg").textContent = "Saved in this page's memory. Export the vault to keep it.";
       } catch (err) { $("#ent-msg").textContent = "Not saved: " + err.message + "."; }
     };
     if ($("#ent-new")) $("#ent-new").onclick = () => { st.editing = null; st.draftAssocFor = null; st.draftAssoc = []; render(); $("#ent-title").focus(); };
     if ($("#ent-delete")) $("#ent-delete").onclick = () => {
       const row = $("#ent-delete").parentElement;
-      row.innerHTML = `<span class="confirm" role="alert">Delete this entry from the Sanctuary? This cannot be undone here.</span>
+      row.innerHTML = `<span class="confirm" role="alert">Delete this entry and its unsubmitted draft? This cannot be undone here.</span>
         <button class="btn danger" type="button" id="ent-delete-go">Delete</button><button class="btn quiet" type="button" id="ent-delete-no">Keep</button>`;
-      $("#ent-delete-go").onclick = () => { V.remove(st.editing); st.editing = null; st.draftAssocFor = null; st.draftAssoc = []; status(); render(); $("#ent-msg").textContent = "Deleted from this page's memory. Copies you exported earlier are not affected."; };
+      $("#ent-delete-go").onclick = () => { V.remove(st.editing); drafts.delete(currentEditor); st.editing = null; st.draftAssocFor = null; st.draftAssoc = []; status(); render(false); $("#ent-msg").textContent = "Deleted from this page's memory. Copies you exported earlier are not affected."; };
       $("#ent-delete-no").onclick = () => render();
       $("#ent-delete-go").focus();
     };
@@ -274,11 +338,14 @@
   function wireLibrary() {
     const bms = new Map(V.listBookmarks().map((b) => [b.id, b]));
     $$("[data-bmnote]").forEach((t) => (t.value = bms.get(t.dataset.bmnote).note));
-    $$("[data-bmsave]").forEach((b) => (b.onclick = () => { try { V.annotate(b.dataset.bmsave, $(`#bm-note-${CSS.escape(b.dataset.bmsave)}`).value); status(); say("Note saved in this page's memory."); } catch (e) { say("Not saved: " + e.message + "."); } }));
+    bindDrafts(CH.get("library"));
+    $$("[data-bmsave]").forEach((b) => (b.onclick = () => { try { const key = bookmarkKey(b.dataset.bmsave);
+      const value = $(`#bm-note-${CSS.escape(b.dataset.bmsave)}`).value;
+      V.annotate(b.dataset.bmsave, value); drafts.delete(key); baseline.set(key, JSON.stringify(value)); status(); say("Note saved in this page's memory."); } catch (e) { say("Not saved: " + e.message + "."); } }));
     $$("[data-bmdel]").forEach((b) => (b.onclick = () => {
       const row = b.parentElement, id = b.dataset.bmdel;
-      row.innerHTML = `<span class="confirm" role="alert">Remove this bookmark and your note?</span><button class="btn danger" type="button" data-bmdelgo>Remove</button><button class="btn quiet" type="button" data-bmdelno>Keep</button>`;
-      $("[data-bmdelgo]", row).onclick = () => { V.unbookmark(id); status(); render(); say("Removed from this page's memory."); };
+      row.innerHTML = `<span class="confirm" role="alert">Remove this bookmark, its note and any unsubmitted changes?</span><button class="btn danger" type="button" data-bmdelgo>Remove</button><button class="btn quiet" type="button" data-bmdelno>Keep</button>`;
+      $("[data-bmdelgo]", row).onclick = () => { capture(); V.unbookmark(id); drafts.delete(bookmarkKey(id)); status(); render(false); say("Removed from this page's memory."); };
       $("[data-bmdelno]", row).onclick = () => render();
     }));
     $$("[data-quiet]").forEach((b) => (b.onclick = () => openQuiet(b.dataset.quiet)));
@@ -349,7 +416,11 @@
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("#quiet").hidden) closeQuiet(); });
 
   // ---------------------------------------------------------------- render and routing
-  function render() {
+  function render(preserve = true) {
+    if (preserve) capture();
+    selection.set(st.chamber, st.editing);
+    st.draftAssocFor = null; st.draftAssoc = [];
+    currentEditor = null;
     const c = CH.get(st.chamber);
     $$(".sanctnav a").forEach((a) => (a.dataset.chamber === st.chamber ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
     const host = $("#sanct-chamber");
@@ -361,7 +432,7 @@
   LUX.views.sanctuary = {
     show(_, sub) {
       const next = CH.has(sub) ? sub : st.chamber;
-      if (next !== st.chamber) { st.chamber = next; st.q = ""; st.editing = null; st.draftAssocFor = null; st.draftAssoc = []; }
+      if (next !== st.chamber) { st.chamber = next; st.q = ""; st.editing = selection.get(next) || null; }
       document.title = `${CH.get(st.chamber).label} · Sanctuary · LUX ORDO`;
       status(); render();
     },

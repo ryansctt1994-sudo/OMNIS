@@ -86,7 +86,7 @@
                         e.evidence === "interpretive" ? "1 4" : e.evidence === "rejected" ? "8 3 1 3" : null);
 
   // ---------- views and routing (plain hash names only)
-  const VIEWS = ["cathedral", "library", "oraculum", "choir", "sources", "geometria", "harmonia", "correspondentia", "sanctuary"];
+  const VIEWS = ["cathedral", "library", "oraculum", "choir", "sources", "geometria", "harmonia", "correspondentia", "sanctuary", "atlantis"];
   const AXIS = ["geometria", "harmonia", "correspondentia"];          // the three studios of Sphere VI, one nav entry
   LUX.views = {};
   LUX.go = (hash) => { if (location.hash !== "#" + hash) location.hash = hash; else LUX.route(); };
@@ -94,7 +94,7 @@
   LUX.route = () => {
     const h = (location.hash || "").slice(1);
     // v0.6: the Sanctuary's chambers are #sanctuary/<chamber>. The hash names a chamber only, never anything written there.
-    const [base, sub] = h.startsWith("sanctuary/") ? ["sanctuary", h.slice(10)] : [h, null];
+    const [base, sub] = /^(sanctuary|atlantis)\//.test(h) ? h.split("/", 2) : [h, null];
     let view = VIEWS.includes(base) ? base : "cathedral", nodeId = null;
     if (LUX.bySlug.has(h)) { view = "library"; nodeId = LUX.bySlug.get(h); }
     for (const v of VIEWS) LUX.$("#v-" + v).hidden = v !== view;
@@ -202,7 +202,7 @@
       <div class="sect"><h3>In the Golden Thread</h3>
       ${hosts.length ? `<ul class="edges" style="list-style:none;margin:0;padding:0;gap:0">${hosts.map(edgeLine).join("")}</ul>`
         : `<p class="empty">No source in the corpus yet names what this sphere holds.</p>`}</div>
-      <div class="sect"><button class="btn quiet" data-node="${esc(s.id)}">Open sphere in the library</button>${s.attributes.numeral === "VI" ? ` <a class="btn" href="#geometria" id="enter-axis">Enter the Hermetic Axis</a>` : ""}${s.attributes.numeral === "II" ? ` <a class="btn" href="#sanctuary" id="enter-sanctuary">Enter the Sanctuary</a>` : ""}</div>`;
+      <div class="sect"><button class="btn quiet" data-node="${esc(s.id)}">Open sphere in the library</button>${s.attributes.numeral === "VI" ? ` <a class="btn" href="#geometria" id="enter-axis">Enter the Hermetic Axis</a>` : ""}${s.attributes.numeral === "II" ? ` <a class="btn" href="#sanctuary" id="enter-sanctuary">Enter the Sanctuary</a>` : ""}${s.attributes.numeral === "III" ? ` <a class="btn" href="#atlantis" id="enter-atlantis">Enter Atlantis Prime</a>` : ""}</div>`;
     wire(); mark();
   }
   function showThread(id) {
@@ -2243,6 +2243,8 @@ LUX.views.geometria = { show: drawGeo };
   }
   function date(v, name) {
     if (typeof v !== "string" || !DATE.test(v) || Number.isNaN(Date.parse(v))) throw new Error(`${name} must be an ISO 8601 UTC time`);
+    const input = v.slice(0, 19) + "." + (v.slice(19, -1).slice(1)).padEnd(3, "0") + "Z";
+    if (new Date(v).toISOString() !== input) throw new Error(`${name} must be a valid ISO 8601 UTC calendar time`);
     return v;
   }
   function onlyKeys(o, allowed, what) {
@@ -2312,12 +2314,12 @@ LUX.views.geometria = { show: drawGeo };
     if (entries.size >= LIMITS.entries) throw new Error(`the vault holds at most ${LIMITS.entries} entries`);
     const t = now();
     const r = entryRecord({ ...pick(fields, kind), id: newId("ent", entries), kind, created: t, updated: t });
-    entries.set(r.id, r); dirty = true; return clone(r);
+    store(entries, r); return clone(r);
   }
   function update(id, fields) {
     const old = entries.get(id); if (!old) throw new Error("no such entry");
     const r = entryRecord({ ...strip(old), ...pick(fields, old.kind), id, kind: old.kind, created: old.created, updated: later(old.updated) });
-    entries.set(id, r); dirty = true; return clone(r);
+    store(entries, r); return clone(r);
   }
   function remove(id) { const had = entries.delete(id); if (had) dirty = true; return had; }
   function addBookmark(type, refId, note) {
@@ -2325,11 +2327,11 @@ LUX.views.geometria = { show: drawGeo };
     if (!knows(type, refId)) throw new Error(`${type} ${refId} is not in the library`);
     const t = now();
     const r = bookmarkRecord({ id: newId("bm", bookmarks), ref: { type, id: refId }, note: note || "", created: t, updated: t });
-    bookmarks.set(r.id, r); dirty = true; return clone(r);
+    store(bookmarks, r); return clone(r);
   }
   function annotate(id, note) {
     const old = bookmarks.get(id); if (!old) throw new Error("no such bookmark");
-    const r = bookmarkRecord({ ...old, note, updated: later(old.updated) }); bookmarks.set(id, r); dirty = true; return clone(r);
+    const r = bookmarkRecord({ ...old, note, updated: later(old.updated) }); store(bookmarks, r); return clone(r);
   }
   function unbookmark(id) { const had = bookmarks.delete(id); if (had) dirty = true; return had; }
   function clear() { entries.clear(); bookmarks.clear(); dirty = false; }
@@ -2359,23 +2361,39 @@ LUX.views.geometria = { show: drawGeo };
   const listBookmarks = () => [...bookmarks.values()].sort(order).map(clone);
 
   // ---------------------------------------------------------------- export and import
-  function exportText(at) {
-    const doc = { format: FORMAT, version: VERSION, notice: NOTICE, exported: at || now(),
-                  entries: list(), bookmarks: listBookmarks() };
-    return JSON.stringify(doc, null, 2) + "\n";
+  const encoder = new TextEncoder();
+  const bytes = (text) => encoder.encode(text).length;
+  const budgetTimestamp = "2000-01-01T00:00:00.000Z";
+  const serialize = (exported, entries, bookmarks) =>
+    JSON.stringify({ format: FORMAT, version: VERSION, notice: NOTICE, exported, entries, bookmarks }) + "\n";
+  function checkBudget(nextEntries, nextBookmarks) {
+    if (bytes(serialize(budgetTimestamp, nextEntries, nextBookmarks)) > LIMITS.file_bytes) {
+      throw new Error("The vault would exceed the 5 MiB export limit");
+    }
+  }
+  function store(map, record) {
+    const next = new Map(map).set(record.id, record);
+    checkBudget([...(map === entries ? next : entries).values()], [...(map === bookmarks ? next : bookmarks).values()]);
+    map.set(record.id, record);
+    dirty = true;
+  }
+  function exportText(at = now()) {
+    return serialize(date(at, "exported"), list(), listBookmarks());
   }
   function markSaved() { dirty = false; }
   // parse never touches the vault; load() replaces the vault with a parse result
   function parse(text) {
     const res = { ok: false, error: null, entries: [], bookmarks: [], rejected: [], warnings: [] };
     if (typeof text !== "string") { res.error = "The file could not be read as text."; return res; }
-    const bytes = typeof TextEncoder !== "undefined" ? new TextEncoder().encode(text).length : text.length;
-    if (bytes > LIMITS.file_bytes) { res.error = `The file is larger than ${LIMITS.file_bytes / 1024 / 1024} MB.`; return res; }
+    if (bytes(text) > LIMITS.file_bytes) { res.error = `The file is larger than ${LIMITS.file_bytes / 1024 / 1024} MB.`; return res; }
     let doc;
     try { doc = JSON.parse(text.replace(/^﻿/, "")); } catch (e) { res.error = "The file is not valid JSON."; return res; }
     if (!isObj(doc) || doc.format !== FORMAT) { res.error = "This is not a LUX ORDO Sanctuary vault file."; return res; }
     if (doc.version !== VERSION) { res.error = `Vault format version ${JSON.stringify(doc.version)} is not supported (this release reads version ${VERSION}).`; return res; }
-    try { onlyKeys(doc, ["format", "version", "notice", "exported", "entries", "bookmarks"], "vault"); } catch (e) { res.error = e.message + "."; return res; }
+    try {
+      onlyKeys(doc, ["format", "version", "notice", "exported", "entries", "bookmarks"], "vault");
+      date(doc.exported, "exported");
+    } catch (e) { res.error = e.message + "."; return res; }
     if (!Array.isArray(doc.entries) || !Array.isArray(doc.bookmarks)) { res.error = "The vault must contain an entries list and a bookmarks list."; return res; }
     if (doc.entries.length > LIMITS.entries || doc.bookmarks.length > LIMITS.bookmarks) { res.error = `The vault holds more than ${LIMITS.entries} entries or bookmarks.`; return res; }
     const take = (arr, kind, fn, out) => {
@@ -2391,14 +2409,18 @@ LUX.views.geometria = { show: drawGeo };
     };
     take(doc.entries, "entry", entryRecord, res.entries);
     take(doc.bookmarks, "bookmark", bookmarkRecord, res.bookmarks);
+    try { checkBudget(res.entries, res.bookmarks); } catch (e) { res.error = e.message; return res; }
     res.ok = true; return res;
   }
   function load(parsed) {
     if (!parsed || !parsed.ok) throw new Error("nothing valid to load");
+    const nextEntries = parsed.entries.map((r) => entryRecord(r));
+    const nextBookmarks = parsed.bookmarks.map((r) => bookmarkRecord(r));
+    checkBudget(nextEntries, nextBookmarks);
     clear();
-    for (const r of parsed.entries) entries.set(r.id, clone(r));
-    for (const r of parsed.bookmarks) bookmarks.set(r.id, clone(r));
-    dirty = false;
+    for (const r of nextEntries) entries.set(r.id, r);
+    for (const r of nextBookmarks) bookmarks.set(r.id, r);
+    dirty = Boolean(parsed.rejected?.length);
     return { entries: entries.size, bookmarks: bookmarks.size };
   }
 
@@ -2421,6 +2443,42 @@ LUX.views.geometria = { show: drawGeo };
   const V = window.LUX_VAULT({ knows });
   const CH = new Map(SA.chambers.map((c) => [c.id, c]));
   const st = { chamber: "chronicle", editing: null, q: "", draftAssoc: [], confirm: null, pendingImport: null };
+  // Drafts are keyed by the editor they belong to and live in this closure only.
+  const drafts = new Map(), selection = new Map();
+  const fieldIds = ["ent-title", "ent-body", "ent-tags", "ent-stage", "ent-theme"];
+  let currentEditor = null, baseline = new Map();
+  const entryKey = () => `entry:${st.chamber}:${st.editing || "new"}`;
+  const bookmarkKey = (id) => "bookmark:" + id;
+  const fields = () => Object.fromEntries(fieldIds.filter((id) => $("#" + id)).map((id) => [id, $("#" + id).value]));
+  const entryDraft = () => ({ fields: fields(), associations: st.draftAssoc.map((a) => ({ ...a })) });
+  function track(key, value) {
+    if (JSON.stringify(value) === baseline.get(key)) drafts.delete(key);
+    else drafts.set(key, value);
+  }
+  function capture() {
+    if (currentEditor) track(currentEditor, entryDraft());
+    $$("[data-bmnote]", $("#sanct-chamber")).forEach((t) => track(bookmarkKey(t.dataset.bmnote), t.value));
+  }
+  function bindDrafts(c) {
+    baseline = new Map();
+    currentEditor = c.kind ? entryKey() : null;
+    if (currentEditor) {
+      baseline.set(currentEditor, JSON.stringify(entryDraft()));
+      const saved = drafts.get(currentEditor);
+      if (saved) {
+        for (const [id, value] of Object.entries(saved.fields)) $("#" + id).value = value;
+        st.draftAssoc = saved.associations.map((a) => ({ ...a }));
+      }
+    }
+    $$("[data-bmnote]").forEach((t) => {
+      const key = bookmarkKey(t.dataset.bmnote);
+      baseline.set(key, JSON.stringify(t.value));
+      if (drafts.has(key)) t.value = drafts.get(key);
+    });
+  }
+  function resetDrafts() {
+    drafts.clear(); selection.clear(); st.editing = null; st.draftAssoc = []; st.draftAssocFor = null;
+  }
   const day = (iso) => iso.slice(0, 10);
   const when = (iso) => iso.slice(0, 16).replace("T", " ") + " UTC";
   const xbtn = (xid) => { const x = LUX.extract.get(xid); return x ? `<button class="loc" data-extract="${esc(xid)}">${esc(LUX.source.get(x.source).title)} · ${esc(x.locator)}</button>` : ""; };
@@ -2446,6 +2504,7 @@ LUX.views.geometria = { show: drawGeo };
         <button class="btn quiet" type="button" id="vault-text-btn">Copy or paste as text</button>
         <button class="btn quiet" type="button" id="vault-clear">Clear vault</button>
       </div>
+      <button class="btn quiet" type="button" id="vault-confirm-file" hidden>Confirm I have the downloaded file</button>
       <p class="note" id="vault-msg" role="status" aria-live="polite"></p>
       <div id="vault-dialog"></div>
     </section>
@@ -2455,21 +2514,45 @@ LUX.views.geometria = { show: drawGeo };
     <div id="quiet" hidden></div>`;
 
   function status() {
-    const n = V.list().length, b = V.listBookmarks().length;
-    $("#vault-status").textContent = `In this page's memory only · ${n} ${n === 1 ? "entry" : "entries"} · ${b} ${b === 1 ? "bookmark" : "bookmarks"}${V.dirty ? " · not exported since the last change" : ""}`;
+    const b = V.listBookmarks().length, n = V.size - b;
+    $("#vault-status").textContent = `In this page's memory only · ${n} ${n === 1 ? "entry" : "entries"} · ${b} ${b === 1 ? "bookmark" : "bookmarks"}${V.dirty ? " · backup unconfirmed" : ""}`;
     $("#vault-status").classList.toggle("dirty", V.dirty);
   }
   // leaving with unexported writing: the browser asks first. Nothing is saved on the way out.
-  addEventListener("beforeunload", (e) => { if (V.dirty) { e.preventDefault(); e.returnValue = ""; } });
+  addEventListener("beforeunload", (e) => { capture(); if (V.dirty || drafts.size) { e.preventDefault(); e.returnValue = ""; } });
 
   // ---------------------------------------------------------------- export and import
   const fileName = () => `lux-ordo-sanctuary-${day(new Date().toISOString())}.json`;
   $("#vault-export").onclick = () => {
     if (!V.size) { say("The vault is empty. There is nothing to export."); return; }
     if (!LUX.canSave) { textDialog(); return; }
-    LUX.saveFile(fileName(), V.exportText()); V.markSaved(); status();
-    say(`Exported ${fileName()}. ${SA.privacy.export}`);
+    const confirm = $("#vault-confirm-file");
+    confirm.hidden = true;
+    try {
+      const at = new Date().toISOString();
+      const text = V.exportText(at);
+      LUX.saveFile(fileName(), text);
+      capture();
+      say(`Download requested for ${fileName()}. ${SA.privacy.export}${drafts.size ? " Unsubmitted drafts are excluded." : ""}`);
+      confirm.hidden = false;
+      confirm.onclick = () => {
+        if (V.exportText(at) !== text) {
+          say("The vault changed after this download request. Export again to back up the current vault.");
+        } else {
+          V.markSaved(); status(); capture();
+          say("You confirmed the downloaded file." + (drafts.size ? " Unsubmitted drafts are still only in this page." : ""));
+        }
+        confirm.hidden = true;
+        confirm.onclick = null;
+      };
+    } catch {
+      say("The download could not be initiated. You can copy the vault as text.");
+    }
   };
+  function clearFileConfirmation() {
+    $("#vault-confirm-file").hidden = true;
+    $("#vault-confirm-file").onclick = null;
+  }
   $("#vault-import-btn").onclick = () => $("#vault-file").click();
   $("#vault-file").onchange = (e) => {
     const f = e.target.files && e.target.files[0]; e.target.value = "";
@@ -2484,24 +2567,25 @@ LUX.views.geometria = { show: drawGeo };
     const box = $("#vault-dialog");
     if (!res.ok) { st.pendingImport = null; box.innerHTML = `<div class="vdlg bad" role="alert"><p><b>Not imported.</b> ${esc(res.error)}</p><p class="note">Your current vault is unchanged.</p><button class="btn quiet" type="button" data-vclose>Close</button></div>`; wireDlg(); return; }
     st.pendingImport = res;
-    const lose = V.size && V.dirty;
+
     box.innerHTML = `<div class="vdlg" role="dialog" aria-label="Import vault">
       <p><b>${res.entries.length} ${res.entries.length === 1 ? "entry" : "entries"} and ${res.bookmarks.length} ${res.bookmarks.length === 1 ? "bookmark" : "bookmarks"} can be imported.</b></p>
       ${res.rejected.length ? `<p>${res.rejected.length} ${res.rejected.length === 1 ? "record was" : "records were"} rejected and will not be imported:</p>
         <ul class="rej">${res.rejected.slice(0, 20).map((r) => `<li>${esc(r.kind)} ${r.index + 1}: ${esc(r.reason)}</li>`).join("")}${res.rejected.length > 20 ? `<li>… and ${res.rejected.length - 20} more</li>` : ""}</ul>` : ""}
       ${res.warnings.length ? `<ul class="warn">${res.warnings.slice(0, 20).map((w) => `<li>${esc(w)}</li>`).join("")}</ul>` : ""}
-      <p class="note">Importing replaces what is in the Sanctuary now.${lose ? " <b>Your current changes have not been exported and will be lost.</b>" : ""}</p>
+      <p class="note">Importing replaces the current vault and discards all unsubmitted drafts.</p>
       <div class="row"><button class="btn" type="button" id="vault-import-go">Replace and import</button><button class="btn quiet" type="button" data-vclose>Cancel</button></div></div>`;
     $("#vault-import-go").onclick = () => {
-      const n = V.load(st.pendingImport); st.pendingImport = null; st.editing = null; st.draftAssoc = [];
-      box.innerHTML = ""; status(); render(); say(`Imported ${n.entries} entries and ${n.bookmarks} bookmarks into this page's memory.`);
+      const n = V.load(st.pendingImport); st.pendingImport = null; resetDrafts(); clearFileConfirmation();
+      box.innerHTML = ""; status(); render(false); say(`Imported ${n.entries} entries and ${n.bookmarks} bookmarks into this page's memory.`);
     };
     wireDlg();
   }
   function textDialog() {
+    capture();
     const box = $("#vault-dialog");
     box.innerHTML = `<div class="vdlg" role="dialog" aria-label="Vault as text">
-      <p class="note">${esc(SA.privacy.export)} Anywhere you paste it can read it.</p>
+      <p class="note">${esc(SA.privacy.export)} Anywhere you paste it can read it. Unsubmitted drafts are excluded.</p>
       <label class="lbl" for="vault-text">Vault as JSON</label>
       <textarea id="vault-text" class="json" spellcheck="false"></textarea>
       <div class="row"><button class="btn quiet" type="button" id="vault-copy">Copy</button>
@@ -2520,10 +2604,11 @@ LUX.views.geometria = { show: drawGeo };
   $("#vault-text-btn").onclick = textDialog;
   $("#vault-clear").onclick = () => {
     const box = $("#vault-dialog");
-    if (!V.size) { say("The vault is already empty."); return; }
-    box.innerHTML = `<div class="vdlg" role="alertdialog" aria-label="Clear vault"><p><b>Clear everything in the Sanctuary?</b> ${V.dirty ? "Your changes have not been exported. " : ""}Files you exported earlier are not affected.</p>
+    capture();
+    if (!V.size && !drafts.size) { say("The vault is already empty."); return; }
+    box.innerHTML = `<div class="vdlg" role="alertdialog" aria-label="Clear vault"><p><b>Clear everything in the Sanctuary?</b> ${V.dirty ? "Your current backup is unconfirmed. " : ""}This discards all unsubmitted drafts. Files you exported earlier are not affected.</p>
       <div class="row"><button class="btn danger" type="button" id="vault-clear-go">Clear</button><button class="btn quiet" type="button" data-vclose>Keep</button></div></div>`;
-    $("#vault-clear-go").onclick = () => { V.clear(); st.editing = null; st.draftAssoc = []; box.innerHTML = ""; status(); render(); say("Cleared from this page's memory."); };
+    $("#vault-clear-go").onclick = () => { V.clear(); resetDrafts(); clearFileConfirmation(); box.innerHTML = ""; status(); render(false); say("Cleared from this page's memory."); };
     wireDlg();
   };
 
@@ -2612,6 +2697,7 @@ LUX.views.geometria = { show: drawGeo };
     $$("[data-usestage]").forEach((b) => (b.onclick = () => { $("#ent-stage").value = b.dataset.usestage; $("#ent-body").placeholder = SA.great_work.find((s) => s.id === b.dataset.usestage).prompt; $("#ent-body").focus(); }));
     $$("[data-usetheme]").forEach((b) => (b.onclick = () => { $("#ent-theme").value = b.dataset.usetheme; $("#ent-body").placeholder = SA.peniel.find((t) => t.id === b.dataset.usetheme).prompt; $("#ent-body").focus(); }));
     $$("[data-choir]").forEach((b) => (b.onclick = () => LUX.convene(`What does ${b.dataset.choir} ask of us?`)));
+    bindDrafts(c);
     if (kind === "dream") wireAssoc();
     $("#ent-form").onsubmit = (ev) => {
       ev.preventDefault();
@@ -2621,15 +2707,15 @@ LUX.views.geometria = { show: drawGeo };
       if (kind === "dream") f.associations = st.draftAssoc.map((a) => ({ node: a.node, note: a.note || "" }));
       try {
         const r = st.editing ? V.update(st.editing, f) : V.create(kind, f);
-        st.editing = r.id; st.draftAssocFor = null; status(); render(); $("#ent-msg").textContent = "Saved in this page's memory. Export the vault to keep it.";
+        drafts.delete(currentEditor); st.editing = r.id; st.draftAssocFor = null; status(); render(false); $("#ent-msg").textContent = "Saved in this page's memory. Export the vault to keep it.";
       } catch (err) { $("#ent-msg").textContent = "Not saved: " + err.message + "."; }
     };
     if ($("#ent-new")) $("#ent-new").onclick = () => { st.editing = null; st.draftAssocFor = null; st.draftAssoc = []; render(); $("#ent-title").focus(); };
     if ($("#ent-delete")) $("#ent-delete").onclick = () => {
       const row = $("#ent-delete").parentElement;
-      row.innerHTML = `<span class="confirm" role="alert">Delete this entry from the Sanctuary? This cannot be undone here.</span>
+      row.innerHTML = `<span class="confirm" role="alert">Delete this entry and its unsubmitted draft? This cannot be undone here.</span>
         <button class="btn danger" type="button" id="ent-delete-go">Delete</button><button class="btn quiet" type="button" id="ent-delete-no">Keep</button>`;
-      $("#ent-delete-go").onclick = () => { V.remove(st.editing); st.editing = null; st.draftAssocFor = null; st.draftAssoc = []; status(); render(); $("#ent-msg").textContent = "Deleted from this page's memory. Copies you exported earlier are not affected."; };
+      $("#ent-delete-go").onclick = () => { V.remove(st.editing); drafts.delete(currentEditor); st.editing = null; st.draftAssocFor = null; st.draftAssoc = []; status(); render(false); $("#ent-msg").textContent = "Deleted from this page's memory. Copies you exported earlier are not affected."; };
       $("#ent-delete-no").onclick = () => render();
       $("#ent-delete-go").focus();
     };
@@ -2685,11 +2771,14 @@ LUX.views.geometria = { show: drawGeo };
   function wireLibrary() {
     const bms = new Map(V.listBookmarks().map((b) => [b.id, b]));
     $$("[data-bmnote]").forEach((t) => (t.value = bms.get(t.dataset.bmnote).note));
-    $$("[data-bmsave]").forEach((b) => (b.onclick = () => { try { V.annotate(b.dataset.bmsave, $(`#bm-note-${CSS.escape(b.dataset.bmsave)}`).value); status(); say("Note saved in this page's memory."); } catch (e) { say("Not saved: " + e.message + "."); } }));
+    bindDrafts(CH.get("library"));
+    $$("[data-bmsave]").forEach((b) => (b.onclick = () => { try { const key = bookmarkKey(b.dataset.bmsave);
+      const value = $(`#bm-note-${CSS.escape(b.dataset.bmsave)}`).value;
+      V.annotate(b.dataset.bmsave, value); drafts.delete(key); baseline.set(key, JSON.stringify(value)); status(); say("Note saved in this page's memory."); } catch (e) { say("Not saved: " + e.message + "."); } }));
     $$("[data-bmdel]").forEach((b) => (b.onclick = () => {
       const row = b.parentElement, id = b.dataset.bmdel;
-      row.innerHTML = `<span class="confirm" role="alert">Remove this bookmark and your note?</span><button class="btn danger" type="button" data-bmdelgo>Remove</button><button class="btn quiet" type="button" data-bmdelno>Keep</button>`;
-      $("[data-bmdelgo]", row).onclick = () => { V.unbookmark(id); status(); render(); say("Removed from this page's memory."); };
+      row.innerHTML = `<span class="confirm" role="alert">Remove this bookmark, its note and any unsubmitted changes?</span><button class="btn danger" type="button" data-bmdelgo>Remove</button><button class="btn quiet" type="button" data-bmdelno>Keep</button>`;
+      $("[data-bmdelgo]", row).onclick = () => { capture(); V.unbookmark(id); drafts.delete(bookmarkKey(id)); status(); render(false); say("Removed from this page's memory."); };
       $("[data-bmdelno]", row).onclick = () => render();
     }));
     $$("[data-quiet]").forEach((b) => (b.onclick = () => openQuiet(b.dataset.quiet)));
@@ -2760,7 +2849,11 @@ LUX.views.geometria = { show: drawGeo };
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("#quiet").hidden) closeQuiet(); });
 
   // ---------------------------------------------------------------- render and routing
-  function render() {
+  function render(preserve = true) {
+    if (preserve) capture();
+    selection.set(st.chamber, st.editing);
+    st.draftAssocFor = null; st.draftAssoc = [];
+    currentEditor = null;
     const c = CH.get(st.chamber);
     $$(".sanctnav a").forEach((a) => (a.dataset.chamber === st.chamber ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
     const host = $("#sanct-chamber");
@@ -2772,7 +2865,7 @@ LUX.views.geometria = { show: drawGeo };
   LUX.views.sanctuary = {
     show(_, sub) {
       const next = CH.has(sub) ? sub : st.chamber;
-      if (next !== st.chamber) { st.chamber = next; st.q = ""; st.editing = null; st.draftAssocFor = null; st.draftAssoc = []; }
+      if (next !== st.chamber) { st.chamber = next; st.q = ""; st.editing = selection.get(next) || null; }
       document.title = `${CH.get(st.chamber).label} · Sanctuary · LUX ORDO`;
       status(); render();
     },
@@ -2781,6 +2874,227 @@ LUX.views.geometria = { show: drawGeo };
   // the only way in from elsewhere: keep a library entry or passage (an identifier, never text)
   LUX.sanctuary = { keep: (type, id) => keep(type, id), get dirty() { return V.dirty; } };
   status();
+})();
+
+/* ---- 86-atlantis-engine.js ---- */
+/* ATLANTIS PRIME · Editorial fiction and deterministic rules. No graph or vault dependency. */
+(function (root, build) {
+  if (typeof module === "object" && module.exports) module.exports = build();
+  else root.LUX_ATLANTIS = build();
+})(typeof self !== "undefined" ? self : this, function () {
+  "use strict";
+  const provenance = "Editorial fiction · v0.7";
+  const mirrors = [
+    { name: "Atlantis", domain: "Memory", virtue: "Knowledge can outlast its keepers.", shadow: "The archive can claim ownership of memory and make correction impossible." },
+    { name: "Lemuria", domain: "Life", virtue: "Reciprocal care can sustain a community.", shadow: "Harmony can become compulsory, and care can become dependency." },
+    { name: "Tartaria", domain: "Form", virtue: "Shared rules make obligations intelligible.", shadow: "A rigid order can prevent the revisions that would keep it alive." },
+    { name: "The Unfilled Fourth", domain: "Unresolved", open: true },
+  ];
+  const scenarios = [
+    {
+      id: "mnemosyne", name: "MNEMOSYNE", theme: "Memory", title: "The flood ledger",
+      premise: "In Atlantis, the public ledger credits the old council with opening the floodgates. A salvaged witness roll credits the harbor crews. The date of the annual commemoration is approaching.",
+      query: "What does the text say about the Akashic Indexer?",
+      initial: { "Archive access": "One public ledger", "Public record": "Council account in force" },
+      steps: [
+        {
+          prompt: "Where should the conflicting roll be held?",
+          assumption: "Publication widens scrutiny and exposes witnesses. Restricted access protects witnesses and limits independent review. Neither settles which testimony is accurate.",
+          choices: [
+            { id: "publish", label: "Publish both accounts", effect: { "Archive access": "Both accounts public" }, consequence: "Harbor crews can challenge the official account in public. Witnesses whose names appear on the roll lose anonymity." },
+            { id: "protect", label: "Seal the names, share the dispute", effect: { "Archive access": "Accounts public with names withheld" }, consequence: "The public can assess the competing claims. Reviewers cannot independently interview the unnamed witnesses." },
+          ],
+        },
+        {
+          prompt: "What should the commemoration say?",
+          assumption: "A provisional wording can guide a ceremony without adjudicating the archive. Deferring the wording leaves each ward to commemorate on its own.",
+          choices: [
+            { id: "revise", label: "Adopt a provisional wording", effect: { "Public record": "Joint credit, explicitly provisional" }, consequence: "The ceremony recognizes both groups. Descendants who want an official finding must still petition for one.", ending: "A revisable record" },
+            { id: "defer", label: "Leave the account unresolved", effect: { "Public record": "Common wording deferred" }, consequence: "The wards mark the flood separately. A future assembly can revisit the wording with new testimony.", ending: "An open archive" },
+          ],
+        },
+      ],
+    },
+    {
+      id: "thanatos", name: "THANATOS", theme: "Mortality", title: "The sheltered crossing",
+      premise: "A fictional Lemurian crossing guild can move everyone away from a failing platform. Its safest plan would place the whole harbor under a strict common timetable, including where families can live and when they can travel.",
+      query: "What does protection require of a community?",
+      initial: { "Crossing access": "Emergency plan pending", "Emergency authority": "Expires at the next assembly" },
+      steps: [
+        {
+          prompt: "How should the guild allocate protected crossings?",
+          assumption: "The central plan has capacity for everyone if schedules are binding. A voluntary plan preserves choice and leaves independent travelers exposed to uncertainty.",
+          choices: [
+            { id: "schedule", label: "Use one binding timetable", effect: { "Crossing access": "Universal boarding under a binding timetable" }, consequence: "Every household receives a place. People who travel outside their assigned slot lose access to the protected crossing." },
+            { id: "opt-in", label: "Offer protected slots by consent", effect: { "Crossing access": "Protected slots alongside independent travel" }, consequence: "Households choose their route. The guild cannot promise protection for people traveling independently." },
+          ],
+        },
+        {
+          prompt: "What happens to emergency authority after the crossing?",
+          assumption: "Renewal buys time for the guild to maintain capacity. A sunset preserves the assembly's freedom to choose later and can leave future coverage uncertain.",
+          choices: [
+            { id: "renew", label: "Renew under a public review date", effect: { "Emergency authority": "Renewed with a scheduled public review" }, consequence: "The guild can keep its rescue crews on duty. Residents must wait for the review to challenge the mandate.", ending: "Protection under review" },
+            { id: "sunset", label: "Let the mandate expire", effect: { "Emergency authority": "Expired; future coverage unresolved" }, consequence: "Ordinary travel rules return. Another failure would require the assembly to agree on a new response.", ending: "An unsettled risk" },
+          ],
+        },
+      ],
+    },
+    {
+      id: "eleutheria", name: "ELEUTHERIA", theme: "Freedom", title: "The unfinished compact",
+      premise: "Three Tartarian wards draw water through a common gate. Two want a reconciliation compact after years of unequal repairs. The third rejects the terms while admitting that it relies on the gate.",
+      query: "Can reconciliation preserve freedom without abandoning justice?",
+      initial: { "Participation": "All three wards invited", "Gate maintenance": "Emergency rota" },
+      steps: [
+        {
+          prompt: "How should the compact handle dissent?",
+          assumption: "Wards can decline political membership and still use the gate. The model treats a political compact and practical repair agreements as two distinct commitments.",
+          choices: [
+            { id: "compact", label: "Offer a voluntary compact", effect: { "Participation": "Two signatories; dissenting ward outside the compact" }, consequence: "Two wards accept shared oversight. The third retains its objections, and disputes with it require a separate process." },
+            { id: "talks", label: "Keep talks open without signatures", effect: { "Participation": "All wards remain in talks; no compact signed" }, consequence: "The dissenting ward stays at the table. The two wards ready to begin shared oversight must wait." },
+          ],
+        },
+        {
+          prompt: "How should repairs proceed?",
+          assumption: "A limited repair agreement can operate during political disagreement. Using a rotating watch keeps control local but leaves long-term funding undecided.",
+          choices: [
+            { id: "repair", label: "Offer a limited repair agreement", effect: { "Gate maintenance": "Six-month repair agreement with an exit clause" }, consequence: "Independent inspectors survey the gate. Who will pay for repairs after six months is still open.", ending: "Cooperation with an exit" },
+            { id: "watch", label: "Keep the rotating watch", effect: { "Gate maintenance": "Rotating watch; long-term funding unresolved" }, consequence: "The wards keep their current duties without new obligations. Deferred repairs remain a common problem.", ending: "A compact left open" },
+          ],
+        },
+      ],
+    },
+  ];
+
+  // Each question owns its model fields. Applying a later choice preserves earlier fields.
+  function replay(scenarioId, choices = []) {
+    const scenario = scenarios.find((s) => s.id === scenarioId);
+    if (!scenario) throw new Error("Unknown scenario");
+    if (!Array.isArray(choices) || choices.length > scenario.steps.length) throw new Error("Invalid choice history");
+    const state = { ...scenario.initial }, decisions = [];
+    for (let i = 0; i < choices.length; i++) {
+      const choice = scenario.steps[i].choices.find((c) => c.id === choices[i]);
+      if (!choice) throw new Error("Choice is unavailable at this step");
+      Object.assign(state, choice.effect);
+      decisions.push(choice);
+    }
+    const step = scenario.steps[decisions.length] || null;
+    return { state, decisions, step, ending: step ? null : decisions.at(-1).ending };
+  }
+
+  function freeze(value) {
+    Object.values(value).forEach((child) => {
+      if (child && typeof child === "object") freeze(child);
+    });
+    return Object.freeze(value);
+  }
+  return freeze({ provenance, mirrors, scenarios, replay });
+});
+
+/* ---- 87-atlantis.js ---- */
+/* Atlantis Prime view. Only public theme queries leave this module. */
+(function () {
+  "use strict";
+  const { $, $$, esc } = LUX;
+  const { provenance, mirrors, scenarios, replay } = window.LUX_ATLANTIS;
+  const runs = new Map(scenarios.map((s) => [s.id, { choices: [], cursor: 0 }]));
+  const host = $("#atlantis-body");
+
+  host.innerHTML = `
+    <header class="atlantis-hero">
+      <p class="eyebrow">Sphere III · Civilization Loom</p>
+      <h2>Atlantis Prime</h2>
+      <p class="lede">Explore what a civilization preserves, what it asks of its people, and what it leaves unresolved.</p>
+      <p class="atlantis-provenance">${esc(provenance)}. These worlds are fictional. The original manuscripts remain unrecovered.</p>
+    </header>
+    <section aria-labelledby="mirrors-title">
+      <h3 class="atlantis-heading" id="mirrors-title">The Four Civilizational Mirrors</h3>
+      <div class="atlantis-mirrors">${mirrors.map((m) => `<article class="mirror${m.open ? " mirror-open" : ""}">
+        <p class="eyebrow">${esc(m.domain)}</p><h4>${esc(m.name)}</h4>
+        ${m.open ? "<p>Its identity and organizing principle remain open.</p>" :
+          `<p>${esc(m.virtue)}</p><p class="mirror-shadow"><b>Shadow</b> ${esc(m.shadow)}</p>`}
+        </article>`).join("")}</div>
+    </section>
+    <section class="atlantis-studio" aria-labelledby="investigations-title">
+      <h3 class="atlantis-heading" id="investigations-title">The Atlantean Protocol</h3>
+      <p class="note">Three editorial investigations inspired by reported trilogy themes.</p>
+      <nav class="atlantis-scenarios" aria-label="Atlantean investigations">
+        ${scenarios.map((s) => `<a class="btn quiet" data-scenario="${esc(s.id)}" href="#atlantis/${esc(s.id)}">${esc(s.name)} <small>${esc(s.theme)}</small></a>`).join("")}
+      </nav>
+      <div id="atlantis-run"></div>
+    </section>`;
+
+  let selected = scenarios[0];
+  function render({ focus = false, keepDetails = false } = {}) {
+    const s = selected, run = runs.get(s.id);
+    const reading = replay(s.id, run.choices.slice(0, run.cursor));
+    const { state, decisions, step, ending } = reading;
+    const panel = $("#atlantis-run");
+    const showRules = keepDetails && $("#atlantis-rules")?.open;
+    $$("[data-scenario]", host).forEach((a) => {
+      if (a.dataset.scenario === s.id) a.setAttribute("aria-current", "page");
+      else a.removeAttribute("aria-current");
+    });
+    panel.innerHTML = `
+      <div class="atlantis-board">
+        <div class="atlantis-story">
+          <p class="eyebrow">${esc(provenance)}</p>
+          <h4>${esc(s.title)}</h4>
+          <p>${esc(s.premise)}</p>
+          <h5 id="atlantis-prompt" tabindex="-1">${esc(step ? step.prompt : ending)}</h5>
+          ${step ? `<div class="atlantis-choices">${step.choices.map((c) => `<button class="btn" type="button" data-choice="${esc(c.id)}">${esc(c.label)}</button>`).join("")}</div>` :
+            '<p class="note">You can revisit either decision. Each outcome leaves questions open.</p>'}
+          <div class="row atlantis-actions">
+            <button class="btn quiet" type="button" id="atlantis-undo" ${run.cursor ? "" : "disabled"}>Undo</button>
+            <button class="btn quiet" type="button" id="atlantis-redo" ${run.cursor < run.choices.length ? "" : "disabled"}>Replay next choice</button>
+            <button class="btn quiet" type="button" id="atlantis-reset" ${run.choices.length ? "" : "disabled"}>Reset investigation</button>
+          </div>
+        </div>
+        <aside class="atlantis-state" aria-label="Fictional state" aria-live="polite">
+          <h4>Fictional state</h4>
+          <dl>${Object.entries(state).map(([key, value]) => `<div><dt>${esc(key)}</dt><dd>${esc(value)}</dd></div>`).join("")}</dl>
+          <h5>Decisions and modeled consequences</h5>
+          ${decisions.length ? `<ol>${decisions.map((choice) => `<li><b>${esc(choice.label)}</b><p>${esc(choice.consequence)}</p></li>`).join("")}</ol>` : '<p class="note">Your decisions and their consequences appear here.</p>'}
+        </aside>
+      </div>
+      <details class="atlantis-details" id="atlantis-rules" ${showRules ? "open" : ""}>
+        <summary>Model assumptions and alternatives</summary>
+        <p>Each decision changes the fictional state in the way listed below. Earlier decisions remain in effect. Replaying the same choices produces the same result.</p>
+        ${s.steps.map((phase) => `<section><h5>${esc(phase.prompt)}</h5><p>${esc(phase.assumption)}</p>
+          <ul>${phase.choices.map((choice) => `<li><b>${esc(choice.label)}</b> ${esc(choice.consequence)}</li>`).join("")}</ul></section>`).join("")}
+      </details>
+      <section class="atlantis-details" aria-labelledby="atlantis-reading">
+        <h4 id="atlantis-reading">Read alongside the Sacred Library</h4>
+        <p>Explore a public theme through existing source citations and interpretations. The reading receives only this question.</p>
+        <p class="atlantis-query">${esc(s.query)}</p>
+        <div class="row">
+          <button type="button" class="btn quiet" id="atlantis-orac">Ask ORACULUM</button>
+          <button type="button" class="btn quiet" id="atlantis-choir">Convene the CHOIR</button>
+        </div>
+      </section>`;
+    $$("[data-choice]", panel).forEach((button) => (button.onclick = () => {
+      const choices = [...run.choices.slice(0, run.cursor), button.dataset.choice];
+      replay(s.id, choices);
+      run.choices = choices;
+      run.cursor = choices.length;
+      render({ focus: true, keepDetails: true });
+    }));
+    $("#atlantis-undo").onclick = () => { run.cursor--; render({ focus: true, keepDetails: true }); };
+    $("#atlantis-redo").onclick = () => { run.cursor++; render({ focus: true, keepDetails: true }); };
+    $("#atlantis-reset").onclick = () => { run.choices = []; run.cursor = 0; render({ focus: true, keepDetails: true }); };
+    $("#atlantis-orac").onclick = () => LUX.askOraculum(s.query);
+    $("#atlantis-choir").onclick = () => LUX.convene(s.query);
+    if (focus) $("#atlantis-prompt").focus({ preventScroll: true });
+  }
+
+  LUX.views.atlantis = {
+    show(_, sub) {
+      const next = scenarios.find((s) => s.id === sub) || scenarios[0];
+      const changed = next !== selected;
+      selected = next;
+      document.title = `${selected.name} · ATLANTIS PRIME · LUX ORDO`;
+      render({ keepDetails: !changed });
+    },
+  };
 })();
 
 /* ---- 90-main.js ---- */
