@@ -68,7 +68,7 @@ test("source files in hand match the handoff manifest hashes", () => {
 
 test("missing manuscripts stay missing: no text from unrecovered or unsupplied sources", () => {
   const absent = g.sources.filter((s) => ["unrecovered", "not_supplied", "reference_only"].includes(s.status));
-  assert.ok(absent.length >= 17);
+  assert.ok(absent.length >= 16);
   for (const s of absent) {
     assert.equal(g.extracts.filter((x) => x.source === s.id).length, 0, `${s.id} has passages`);
     assert.ok(!s.sha256, `${s.id} claims a hash`);
@@ -80,7 +80,14 @@ test("missing manuscripts stay missing: no text from unrecovered or unsupplied s
     // only the surviving one-line beat may be cited
     for (const r of node.get(id).refs) assert.ok(extract.get(r.extract).text.length < 400, `${id} cites long text`);
   }
-  assert.equal(node.get("work:codex-sophia").status, "reference_only");
+  // v0.2.1: CODEX SOPHIA and the Loom Registry were recovered; their earlier standing stays on record
+  for (const id of ["work:codex-sophia", "work:loom-registry"]) {
+    const n = node.get(id);
+    assert.equal(n.status, "present");
+    assert.equal(n.history[0].status, "reference_only", `${id}: v0.2 standing kept in history`);
+  }
+  assert.equal(node.get("myth:reconciliation").status, "unrecovered", "Lattice Act V is not filled from the Codex");
+  assert.equal(source.get("SRC-MOM-DOSSIER").status, "unrecovered");
 });
 
 test("the SYMBOLICA seed is imported faithfully: 12 nodes, 9 edges, atlas values unchanged", () => {

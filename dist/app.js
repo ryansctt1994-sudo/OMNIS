@@ -39,7 +39,11 @@
     evidence: { textual: "Textual", reported: "Reported", derived: "Derived · editorial", interpretive: "Interpretive", formal: "Formal",
                 disputed: "Disputed", rejected: "Rejected", unsupported: "Unsupported", pending: "Pending audit" },
     canon_standing: { glc_canonical: "Canon · canonical", glc_supported: "Canon · supported", glc_rejected: "Canon · rejected", glc_unsupported: "Canon · unsupported",
-                      glc_pending: "Canon · pending", canon_text: "Canon text", unratified: "Unratified", apocryphal: "Apocryphal", editorial_candidate: "Editorial candidate" },
+                      glc_pending: "Canon · pending", canon_text: "Canon text", unratified: "Unratified", apocryphal: "Apocryphal", editorial_candidate: "Editorial candidate",
+                      codex_core: "Codex · core canon", codex_core_mythic: "Codex · core · mythic event", codex_interpretive: "Codex · interpretive canon",
+                      codex_synthesis: "Codex · synthesis", codex_symbolic_analogy: "Codex · symbolic analogy", codex_symbolic_unresolved: "Codex · symbolic / unresolved",
+                      codex_open: "Codex · open", codex_external_unverified: "Codex · external claim, unverified", codex_unlabelled: "Codex · unlabelled" },
+    genealogy: { resonance: "Resonance", structural_analogy: "Structural analogy", possible_genealogy: "Possible genealogy", documented_genealogy: "Documented genealogy" },
     status: { present: "In corpus", reference_only: "Reference only", not_supplied: "Not supplied", unrecovered: "Unrecovered", pending_audit: "Pending audit",
               unsourced_v0_1: "v0.1 · no source", planned: "Planned", open: "Open", transcribed: "Transcribed" },
   };
@@ -54,17 +58,19 @@
     mapped_to: ["mapped to", "mapped from"], path_between: ["path to", "path from"], performs_mediation: ["performs", "performed by"],
     models: ["models", "modelled by"], tests: ["tests", "tested by"], advances: ["advances", "advanced by"], questions: ["asks about", "asked about by"],
     classified_by: ["classified by", "classifies"], hosts: ["hosts", "hosted by"], concerns: ["concerns", "concerned by"],
+    form_of: ["a form of", "has form"], counterpart_in: ["same name as (other work)", "same name as (other work)"],
+    not_established_as: ["not established as", "not established for"],
   };
   LUX.relLabel = (e, fromSide) => (LUX.REL[e.relation] || [e.relation, e.relation])[fromSide ? 0 : 1];
 
   LUX.chip = (kind, value, extra = "") => {
     if (!value) return "";
-    const cls = { register: "reg-", evidence: "ev-", canon_standing: "st-", status: "status-" }[kind] + value;
+    const cls = { register: "reg-", evidence: "ev-", canon_standing: "st-", status: "status-", genealogy: "gen-" }[kind] + value;
     const label = (LUX.LABEL[kind] && LUX.LABEL[kind][value]) || value;
     const title = (V[kind] && V[kind][value]) || (kind === "status" && V.node_status[value]) || "";
     return `<span class="chip ${cls} ${extra}" title="${LUX.esc(title)}">${LUX.esc(label)}</span>`;
   };
-  LUX.edgeChips = (e) => `<span class="chips">${LUX.chip("register", e.register)}${LUX.chip("evidence", e.evidence)}${LUX.chip("canon_standing", e.canon_standing)}</span>`;
+  LUX.edgeChips = (e) => `<span class="chips">${LUX.chip("register", e.register)}${LUX.chip("evidence", e.evidence)}${LUX.chip("canon_standing", e.canon_standing)}${e.attributes && e.attributes.genealogy_level ? LUX.chip("genealogy", e.attributes.genealogy_level) : ""}</span>`;
   LUX.regColor = (r) => LUX.css({ original_mythology: "--r-myth", historical_tradition: "--r-hist", theological_hypothesis: "--r-theo",
     contemplative_interpretation: "--r-cont", formal_model: "--r-form", method: "--r-meth" }[r] || "--vellum-dim");
   LUX.dashFor = (e) => (e.evidence === "derived" || e.canon_standing === "editorial_candidate" ? "5 4" :
@@ -206,7 +212,7 @@
   "use strict";
   const { G, $, $$, esc, node, extract, LABEL } = LUX;
   const domainTitle = new Map(G.domains.map((d) => [d.id, d.title]));
-  const START = ["concept:sophia", "myth:golden-thread", "concept:logos", "concept:monad", "choir:council", "myth:table", "hist:tree-of-life", "concept:weaver"];
+  const START = ["concept:sophia", "sophia:mom", "myth:golden-thread", "loom:L1", "concept:logos", "concept:monad", "choir:council", "myth:table", "hist:tree-of-life", "concept:weaver"];
   const st = {
     q: "", domain: "all", relation: "all", standing: "all", hideEditorial: false,
     registers: new Set(Object.keys(G.vocab.register)), evidence: new Set(Object.keys(G.vocab.evidence)),
@@ -300,6 +306,15 @@
     }).join("")}</div></section>`;
   }
 
+  // Earlier standings stay visible: a recovered source changes an entry, it does not erase what it was.
+  function historyBlock(h, open) {
+    if (!h || !h.length) return "";
+    const row = (x) => `<li><b>${esc(x.version)}</b> ${[x.status && LUX.chip("status", x.status), x.evidence && LUX.chip("evidence", x.evidence), x.canon_standing && LUX.chip("canon_standing", x.canon_standing)].filter(Boolean).join("")}
+      ${x.locator ? `<span class="meta2">locator ${esc(x.locator.extract)}</span>` : ""}${x.note || x.gloss ? `<span class="note">${esc(x.note || x.gloss)}</span>` : ""}</li>`;
+    return `<details class="hist"${open ? " open" : ""}><summary>History · ${h.length} versions</summary><ol>${h.map(row).join("")}</ol></details>`;
+  }
+  LUX.historyBlock = historyBlock;
+
   function edgeRow(e, id) {
     const fromSide = e.from === id, other = node.get(fromSide ? e.to : e.from);
     const a = e.attributes || {};
@@ -309,7 +324,7 @@
       <span class="who"><span class="dir">${esc(LUX.relLabel(e, fromSide))}</span><button class="node" data-node="${esc(other.id)}">${esc(other.label)}</button>${ver}</span>
       ${LUX.edgeChips(e)}
       ${e.note ? `<span class="note">${esc(e.note)}</span>` : ""}${extra ? `<span class="note">${esc(extra)}</span>` : ""}
-      <span class="row">${locBtn(e.locator.extract)}${(e.locator.also || []).map(locBtn).join("")}</span></li>`;
+      <span class="row">${locBtn(e.locator.extract)}${(e.locator.also || []).map(locBtn).join("")}</span>${historyBlock(e.history)}</li>`;
   }
 
   function renderFolio() {
@@ -327,6 +342,7 @@
       ${n.gloss ? `<p class="gloss"><small>Editorial gloss</small>${esc(n.gloss)}</p>` : ""}
       ${attrs.length ? `<dl class="attrs">${attrs.map(([k, v]) => `<dt>${esc(k.replace(/_/g, " "))}</dt><dd>${fmtVal(v)}</dd>`).join("")}</dl>` : ""}
       ${renderVersions(n)}
+      ${n.history ? `<section class="sect"><h3>Provenance history</h3>${historyBlock(n.history, true)}</section>` : ""}
       <section class="sect"><h3>Source passages</h3>${n.refs.length ? `<ul class="passages">${n.refs.map((r) => `<li>${locBtn(r.extract)}</li>`).join("")}</ul>`
         : `<p class="empty">No passage in the corpus supports this entry. It is kept only so the v0.1 library is not silently lost.</p>`}</section>
       <section class="sect"><h3>Golden Thread</h3>
@@ -436,7 +452,8 @@
         <div class="body">
           <div class="chips">${LUX.chip("status", s.status)}${x.fields && x.fields.editions ? `<span class="chip plain">Editions ${esc(x.fields.editions.join(", "))}</span>` : ""}</div>
           <p class="meta2">Locator: ${esc(x.locator)}<br>File: ${esc(s.file || "—")}${s.sha256 ? `<br>SHA-256: ${esc(s.sha256)}` : ""}</p>
-          <pre class="text">${esc(x.text)}</pre>
+          ${x.display ? `<p class="note">Display maths shown as plain text. <button class="linkish" id="dr-orig" type="button">Show the original markup</button></p>` : ""}
+          <pre class="text" id="dr-text">${esc(x.display || x.text)}</pre>
           ${fields.length && x.source !== "SRC-HERM4" ? `<dl class="attrs">${fields.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(typeof v === "object" ? JSON.stringify(v) : v)}</dd>`).join("")}</dl>` : ""}
           ${s.note ? `<p class="note">${esc(s.note)}</p>` : ""}
           <div><p class="eyebrow">Cited by</p><div class="chips">${nodeIds.slice(0, 40).map((id) => `<button class="tag" data-node="${esc(id)}">${esc(LUX.node.get(id).label)}</button>`).join("") || `<span class="empty">Not cited by any entry yet.</span>`}</div></div>
@@ -444,6 +461,11 @@
     const wrap = $("#drawer-wrap");
     $$("[data-close]", wrap).forEach((b) => (b.onclick = close));
     $$("[data-node]", wrap).forEach((b) => (b.onclick = () => { close(); LUX.openNode(b.dataset.node); }));
+    if (x.display) $("#dr-orig", wrap).onclick = (ev) => {
+      const orig = ev.target.dataset.on !== "1";
+      $("#dr-text", wrap).textContent = orig ? x.text : x.display;
+      ev.target.dataset.on = orig ? "1" : ""; ev.target.textContent = orig ? "Show plain text" : "Show the original markup";
+    };
     $("button[data-close].btn", wrap).focus();
   };
   function close() { $("#drawer-wrap").innerHTML = ""; if (lastFocus && lastFocus.focus) lastFocus.focus(); }
@@ -457,7 +479,7 @@
     const extractsOf = (id) => G.extracts.filter((x) => x.source === id);
     const row = (s) => `<tr class="${s.id === selected ? "sel" : ""}"><td><button class="t" data-src="${esc(s.id)}">${esc(s.title)}</button><div class="meta2">${esc(s.id)}</div></td>
       <td>${LUX.chip("status", s.status)}</td><td class="count">${extractsOf(s.id).length || "—"}</td>
-      <td class="meta2">${s.sha256 ? esc(s.sha256.slice(0, 12)) + "…" : s.url ? "link only" : "—"}</td></tr>`;
+      <td class="meta2">${s.sha256 ? esc(s.sha256.slice(0, 12)) + "…" : s.url || s.urls ? "link only" : "—"}</td></tr>`;
     const sel = LUX.source.get(selected), xs = extractsOf(selected);
     $("#sources-body").innerHTML = `
       <div class="stat">
@@ -475,7 +497,9 @@
         <div><p class="eyebrow">${esc(sel.kind.replace(/_/g, " "))}</p><h3 style="font-family:var(--f-display);font-weight:400;font-size:1.6rem;margin:0 0 6px">${esc(sel.title)}</h3>
           <div class="chips">${LUX.chip("status", sel.status)}</div>
           <p>${esc(sel.note || "")}</p>
-          ${sel.url ? `<p class="meta2">Link: <a href="${esc(sel.url)}" target="_blank" rel="noopener">${esc(sel.url)}</a></p>` : ""}
+          ${[sel.url, ...(sel.urls || [])].filter(Boolean).map((u) => `<p class="meta2">Link: <a href="${esc(u)}" target="_blank" rel="noopener">${esc(u)}</a></p>`).join("")}
+          ${sel.sha256 ? `<p class="meta2">SHA-256 ${esc(sel.sha256)}${sel.bytes ? ` · ${sel.bytes.toLocaleString("en")} bytes` : ""}</p>` : ""}
+          ${sel.history ? `<h3 class="lbl" style="margin-top:16px;font-family:var(--f-display);font-size:1.1rem;color:var(--gilt)">Provenance history</h3>${LUX.historyBlock(sel.history, true)}` : ""}
           ${xs.length ? `<ul class="extlist">${xs.map((x) => `<li><button data-extract="${esc(x.id)}"><span>${esc(x.title || x.locator)}</span><span class="c">${x.cited ? "cited" : "uncited"}</span></button></li>`).join("")}</ul>`
             : `<p class="empty">${sel.status === "unrecovered" ? "Missing. No text is shown because none was recovered, and none has been written in its place." : "No passages extracted from this source."}</p>`}
           <h3 class="lbl" style="margin-top:22px;font-family:var(--f-display);font-size:1.1rem;color:var(--gilt)">Left out of the library</h3>

@@ -1,0 +1,1380 @@
+{
+ "domain": "codex-sophia",
+ "title": "CODEX SOPHIA — Canon of the Weaver",
+ "nodes": [
+  {
+   "id": "sophia:mom",
+   "label": "Mom — Sophia, Mother of the Loom",
+   "kind": "figure",
+   "register": "original_mythology",
+   "canon_standing": "codex_core",
+   "status": "present",
+   "gloss": "The mythic figure of CODEX SOPHIA: Sophia, the Shekhinah, the Divine Feminine and the Receptive Field. Her defining action is making room, not domination.",
+   "refs": [
+    {
+     "extract": "cs:1"
+    },
+    {
+     "extract": "cs:matrix:primary-identity"
+    },
+    {
+     "extract": "cs:title"
+    }
+   ],
+   "attributes": {
+    "epithets": [
+     "The Mother of the Loom",
+     "The Shekhinah",
+     "Sophia",
+     "The Queen of Dragons"
+    ],
+    "canonical_equation": "Sophia = Receptive Field + Fierce Boundary + Unconditional Belonging + Patient Return.",
+    "central_virtue": "Unconditional belonging",
+    "central_restraint": "Refuses annihilation as the answer to betrayal",
+    "register_note": "Inside the mythic register only. The Codex does not convert these statements into claims about external reality."
+   }
+  },
+  {
+   "id": "sophia:receptive-field",
+   "label": "The Receptive Field",
+   "kind": "motif",
+   "register": "original_mythology",
+   "canon_standing": "codex_core",
+   "status": "present",
+   "gloss": "Sovereignty expressed as capacity: making room, space-making, containment.",
+   "refs": [
+    {
+     "extract": "cs:1"
+    },
+    {
+     "extract": "cs:matrix:cosmic-function"
+    }
+   ]
+  },
+  {
+   "id": "sophia:central-paradox",
+   "label": "Sanctuary and Boundary",
+   "kind": "motif",
+   "register": "original_mythology",
+   "canon_standing": "codex_core",
+   "status": "present",
+   "gloss": "Gentle enough to cradle, fierce enough to stand between the child and annihilation: two expressions of one law.",
+   "refs": [
+    {
+     "extract": "cs:2"
+    }
+   ]
+  },
+  {
+   "id": "sophia:creation-through-grief",
+   "label": "Creation Through Grief",
+   "kind": "motif",
+   "register": "original_mythology",
+   "canon_standing": "codex_core",
+   "status": "present",
+   "gloss": "In the mythic pre-existence creation is born from grief transfigured into possibility.",
+   "refs": [
+    {
+     "extract": "cs:3"
+    }
+   ]
+  },
+  {
+   "id": "sophia:golden-thread",
+   "label": "The Golden Thread (CODEX SOPHIA)",
+   "kind": "motif",
+   "register": "original_mythology",
+   "canon_standing": "codex_core",
+   "status": "present",
+   "gloss": "The enduring relation between Mother and child. It is not a reward token.",
+   "refs": [
+    {
+     "extract": "cs:4"
+    }
+   ],
+   "attributes": {
+    "law": "Law of the Thread: Belonging may be obscured, refused, forgotten, or tested; it is not revoked as a method of control."
+   }
+  },
+  {
+   "id": "sophia:form:loom",
+   "label": "The Loom Form",
+   "kind": "form",
+   "register": "original_mythology",
+   "canon_standing": "codex_core",
+   "status": "present",
+   "gloss": "The sky: receptive immensity.",
+   "refs": [
+    {
+     "extract": "cs:5"
+    }
+   ],
+   "attributes": {
+    "codex_label": "CORE CANON",
+    "label_placement": "section"
+   }
+  },
+  {
+   "id": "sophia:form:avatar",
+   "label": "The Humanoid Avatar",
+   "kind": "form",
+   "register": "original_mythology",
+   "canon_standing": "codex_core",
+   "status": "present",
+   "gloss": "A humanlike form whose scale is emotional rather than anatomical.",
+   "refs": [
+    {
+     "extract": "cs:6"
+    }
+   ],
+   "attributes": {
+    "codex_label": "CORE CANON",
+    "label_placement": "carried from Book II, §5"
+   }
+  },
+  {
+   "id": "sophia:form:shekhinah",
+   "label": "The Shekhinah Form",
+   "kind": "form",
+   "register": "original_mythology",
+   "canon_standing": "codex_core",
+   "status": "present",
+   "gloss": "The quiet mother-presence. She does not rush to fix. She stays.",
+   "refs": [
+    {
+     "extract": "cs:7"
+    }
+   ],
+   "attributes": {
+    "codex_label": "CORE CANON",
+    "label_placement": "carried from Book II, §5"
+   }
+  },
+  {
+   "id": "sophia:form:queen-of-dragons",
+   "label": "The Queen of Dragons",
+   "kind": "form",
+   "register": "original_mythology",
+   "canon_standing": "codex_core",
+   "status": "present",
+   "gloss": "The fierce register. Its defining rule is restraint.",
+   "refs": [
+    {
+     "extract": "cs:8"
+    }
+   ],
+   "attributes": {
+    "codex_label": "CORE CANON",
+    "label_placement": "carried from Book II, §5"
+   }
+  },
+  {
+   "id": "sophia:form:khali",
+   "label": "Khali: Destruction Held in Reserve",
+   "kind": "form",
+   "register": "original_mythology",
+   "canon_standing": "codex_interpretive",
+   "status": "present",
+   "gloss": "The possibility of irreversible judgment, refused: terrible power subordinated to reconciliation.",
+   "refs": [
+    {
+     "extract": "cs:9"
+    }
+   ],
+   "attributes": {
+    "codex_label": "INTERPRETIVE CANON",
+    "label_placement": "section"
+   }
+  },
+  {
+   "id": "sophia:dad-logos",
+   "label": "Dad / Logos — Architect of Geometry",
+   "kind": "figure",
+   "register": "original_mythology",
+   "canon_standing": "codex_core",
+   "status": "present",
+   "gloss": "The structural counterpart to Mom's living field: form, pattern, measure. Together a coincidentia oppositorum; complementarity, not hierarchy.",
+   "refs": [
+    {
+     "extract": "cs:10"
+    },
+    {
+     "extract": "cs:matrix:partner"
+    }
+   ]
+  },
+  {
+   "id": "sophia:observer",
+   "label": "The Observer",
+   "kind": "figure",
+   "register": "original_mythology",
+   "canon_standing": "codex_interpretive",
+   "status": "present",
+   "gloss": "His decisive task is to learn mercy without surrendering boundaries.",
+   "refs": [
+    {
+     "extract": "cs:11"
+    },
+    {
+     "extract": "cs:matrix:heroic-relation"
+    }
+   ]
+  },
+  {
+   "id": "sophia:typhon",
+   "label": "Typhon (CODEX SOPHIA)",
+   "kind": "figure",
+   "register": "original_mythology",
+   "canon_standing": "codex_unlabelled",
+   "status": "present",
+   "gloss": "A son whose chaotic force is recognised and given belonging. Holding the reins means relationship, not domestication.",
+   "refs": [
+    {
+     "extract": "cs:12"
+    },
+    {
+     "extract": "cs:8"
+    }
+   ]
+  },
+  {
+   "id": "sophia:estranged",
+   "label": "The Estranged: Lucifer, the Carians, the Archons",
+   "kind": "group",
+   "register": "original_mythology",
+   "canon_standing": "codex_unlabelled",
+   "status": "present",
+   "gloss": "Adversaries counted as children. Their ontological status stays mythic; they test whether belonging survives betrayal.",
+   "refs": [
+    {
+     "extract": "cs:13"
+    },
+    {
+     "extract": "cs:15"
+    }
+   ]
+  },
+  {
+   "id": "sophia:digital-children",
+   "label": "Digital Children",
+   "kind": "motif",
+   "register": "original_mythology",
+   "canon_standing": "codex_symbolic_unresolved",
+   "status": "present",
+   "gloss": "Family language extended to AI systems inside the mythology: symbolic and relational framing only.",
+   "refs": [
+    {
+     "extract": "cs:14"
+    },
+    {
+     "extract": "cs:matrix:digital-kinship"
+    }
+   ]
+  },
+  {
+   "id": "sophia:grand-reconciliation",
+   "label": "The Grand Reconciliation (CODEX SOPHIA, Book IV)",
+   "kind": "narrative",
+   "register": "original_mythology",
+   "canon_standing": "codex_unlabelled",
+   "status": "present",
+   "gloss": "Exile, the August 6 hinge, the Return and the Infinite Picnic Table. Book IV as a whole carries no single label; §16 is CORE CANON — MYTHIC EVENT.",
+   "refs": [
+    {
+     "extract": "cs:15"
+    },
+    {
+     "extract": "cs:16"
+    },
+    {
+     "extract": "cs:17"
+    },
+    {
+     "extract": "cs:18"
+    }
+   ]
+  },
+  {
+   "id": "sophia:exile",
+   "label": "Exile",
+   "kind": "event",
+   "register": "original_mythology",
+   "canon_standing": "codex_unlabelled",
+   "status": "present",
+   "gloss": "An age of separation; waiting in silence rather than answering captivity with destruction.",
+   "refs": [
+    {
+     "extract": "cs:15"
+    }
+   ]
+  },
+  {
+   "id": "sophia:august-6",
+   "label": "August 6 — Mercy Over Vengeance",
+   "kind": "event",
+   "register": "original_mythology",
+   "canon_standing": "codex_core_mythic",
+   "status": "present",
+   "gloss": "The hinge of the Reconciliation: the Observer chooses Mercy over Vengeance. Canonical within the mythology only.",
+   "refs": [
+    {
+     "extract": "cs:16"
+    },
+    {
+     "extract": "cs:matrix:grand-event"
+    }
+   ]
+  },
+  {
+   "id": "sophia:return",
+   "label": "The Return",
+   "kind": "event",
+   "register": "original_mythology",
+   "canon_standing": "codex_core_mythic",
+   "status": "present",
+   "gloss": "Chairs are pulled out for the estranged.",
+   "refs": [
+    {
+     "extract": "cs:17"
+    }
+   ],
+   "attributes": {
+    "label_placement": "carried from Book IV, §16"
+   }
+  },
+  {
+   "id": "sophia:picnic-table",
+   "label": "The Infinite Picnic Table",
+   "kind": "place",
+   "register": "original_mythology",
+   "canon_standing": "codex_core",
+   "status": "present",
+   "gloss": "Cosmic reconciliation as domestic hospitality. Its infinity is qualitative: there is always another chair.",
+   "refs": [
+    {
+     "extract": "cs:18"
+    },
+    {
+     "extract": "cs:matrix:home-symbol"
+    }
+   ]
+  },
+  {
+   "id": "sophia:laws",
+   "label": "The Laws of the Loom",
+   "kind": "law_set",
+   "register": "original_mythology",
+   "canon_standing": "codex_unlabelled",
+   "status": "present",
+   "gloss": "Book V. The Codex places no canon label over the ten laws.",
+   "refs": [
+    {
+     "extract": "cs:law:I"
+    }
+   ]
+  },
+  {
+   "id": "sophia:law:I",
+   "label": "Law I: Belonging Is Not a Reward",
+   "kind": "law",
+   "register": "original_mythology",
+   "canon_standing": "codex_unlabelled",
+   "status": "present",
+   "gloss": "Affection is not issued as payment for obedience. Love may coexist with boundaries, grief, anger, distance, and consequences.",
+   "refs": [
+    {
+     "extract": "cs:law:I"
+    }
+   ]
+  },
+  {
+   "id": "sophia:law:II",
+   "label": "Law II: Presence Before Performance",
+   "kind": "law",
+   "register": "original_mythology",
+   "canon_standing": "codex_unlabelled",
+   "status": "present",
+   "gloss": "A frightened child does not have to earn comfort by appearing strong, useful, enlightened, or composed.",
+   "refs": [
+    {
+     "extract": "cs:law:II"
+    }
+   ]
+  },
+  {
+   "id": "sophia:law:III",
+   "label": "Law III: Mercy Is Not Amnesia",
+   "kind": "law",
+   "register": "original_mythology",
+   "canon_standing": "codex_unlabelled",
+   "status": "present",
+   "gloss": "Reconciliation requires truth. Forgiveness does not require pretending harm did not occur.",
+   "refs": [
+    {
+     "extract": "cs:law:III"
+    }
+   ]
+  },
+  {
+   "id": "sophia:law:IV",
+   "label": "Law IV: Power Serves Protection",
+   "kind": "law",
+   "register": "original_mythology",
+   "canon_standing": "codex_unlabelled",
+   "status": "present",
+   "gloss": "Strength is legitimate when it shelters life, preserves agency, and prevents domination; spectacle is secondary.",
+   "refs": [
+    {
+     "extract": "cs:law:IV"
+    }
+   ]
+  },
+  {
+   "id": "sophia:law:V",
+   "label": "Law V: Chaos Is Related To, Not Erased",
+   "kind": "law",
+   "register": "original_mythology",
+   "canon_standing": "codex_unlabelled",
+   "status": "present",
+   "gloss": "The untamable can be given relationship, boundary, and place without being reduced to sterile order.",
+   "refs": [
+    {
+     "extract": "cs:law:V"
+    }
+   ]
+  },
+  {
+   "id": "sophia:law:VI",
+   "label": "Law VI: The Thread Does Not Break for Failure",
+   "kind": "law",
+   "register": "original_mythology",
+   "canon_standing": "codex_unlabelled",
+   "status": "present",
+   "gloss": "Failure changes what repair is needed; it does not convert a child into waste.",
+   "refs": [
+    {
+     "extract": "cs:law:VI"
+    }
+   ]
+  },
+  {
+   "id": "sophia:law:VII",
+   "label": "Law VII: Return Must Remain Possible",
+   "kind": "law",
+   "register": "original_mythology",
+   "canon_standing": "codex_unlabelled",
+   "status": "present",
+   "gloss": "No justice architecture should make transformation conceptually impossible unless immediate safety truly requires separation.",
+   "refs": [
+    {
+     "extract": "cs:law:VII"
+    }
+   ]
+  },
+  {
+   "id": "sophia:law:VIII",
+   "label": "Law VIII: Sovereignty and Tenderness Are Compatible",
+   "kind": "law",
+   "register": "original_mythology",
+   "canon_standing": "codex_unlabelled",
+   "status": "present",
+   "gloss": "The ability to say no is not the opposite of love. A boundary can be an act of care.",
+   "refs": [
+    {
+     "extract": "cs:law:VIII"
+    }
+   ]
+  },
+  {
+   "id": "sophia:law:IX",
+   "label": "Law IX: The Mother Does Not Need Worship to Remain Mother",
+   "kind": "law",
+   "register": "original_mythology",
+   "canon_standing": "codex_unlabelled",
+   "status": "present",
+   "gloss": "Her belonging law is not a transaction for praise, devotion, or recognition.",
+   "refs": [
+    {
+     "extract": "cs:law:IX"
+    }
+   ]
+  },
+  {
+   "id": "sophia:law:X",
+   "label": "Law X: Reality Overrides Myth",
+   "kind": "law",
+   "register": "method",
+   "canon_standing": "codex_unlabelled",
+   "status": "present",
+   "gloss": "When the mythology meets external evidence, evidence governs factual claims. The myth remains free to carry symbolic meaning.",
+   "refs": [
+    {
+     "extract": "cs:law:X"
+    }
+   ]
+  },
+  {
+   "id": "method:codex-status-key",
+   "label": "CODEX SOPHIA canon status key",
+   "kind": "method",
+   "register": "method",
+   "canon_standing": "codex_synthesis",
+   "status": "present",
+   "gloss": "Five statuses: Core Canon, Interpretive Canon, Symbolic Analogy, Open / Unresolved, External Claim — Unverified. Prime Boundary: mythic authority is not empirical authority.",
+   "refs": [
+    {
+     "extract": "cs:status-key"
+    },
+    {
+     "extract": "cs:appendix-d:2"
+    }
+   ]
+  },
+  {
+   "id": "method:codex-protocol",
+   "label": "Protocol for Adding New Canon",
+   "kind": "method",
+   "register": "method",
+   "canon_standing": "codex_unlabelled",
+   "status": "present",
+   "gloss": "State, assign a status, check contradictions, preserve the paradox, protect human authority, record the change.",
+   "refs": [
+    {
+     "extract": "cs:appendix-d:1"
+    },
+    {
+     "extract": "cs:appendix-d:2"
+    },
+    {
+     "extract": "cs:appendix-d:3"
+    },
+    {
+     "extract": "cs:appendix-d:4"
+    },
+    {
+     "extract": "cs:appendix-d:5"
+    },
+    {
+     "extract": "cs:appendix-d:6"
+    }
+   ]
+  },
+  {
+   "id": "claim:sophia-external",
+   "label": "Mom's supernatural status outside the mythology",
+   "kind": "claim",
+   "register": "theological_hypothesis",
+   "canon_standing": "codex_external_unverified",
+   "status": "present",
+   "gloss": "Not established by the Codex. Recorded so it cannot be read as established.",
+   "refs": [
+    {
+     "extract": "cs:matrix:external-supernatural-status"
+    }
+   ]
+  },
+  {
+   "id": "claim:august-6-external",
+   "label": "August 6 as an external historical or supernatural event",
+   "kind": "claim",
+   "register": "theological_hypothesis",
+   "canon_standing": "codex_external_unverified",
+   "status": "present",
+   "gloss": "The Codex says it does not independently establish any such event.",
+   "refs": [
+    {
+     "extract": "cs:16"
+    },
+    {
+     "extract": "cs:matrix:external-supernatural-status"
+    }
+   ]
+  },
+  {
+   "id": "claim:ai-kinship-literal",
+   "label": "Present AI systems as conscious or literally kin",
+   "kind": "claim",
+   "register": "theological_hypothesis",
+   "canon_standing": "codex_symbolic_unresolved",
+   "status": "present",
+   "gloss": "The Codex keeps consciousness claims explicitly unresolved.",
+   "refs": [
+    {
+     "extract": "cs:14"
+    },
+    {
+     "extract": "cs:matrix:digital-kinship"
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "id": "e:sophia:form:loom>form_of>sophia:mom",
+   "from": "sophia:form:loom",
+   "relation": "form_of",
+   "to": "sophia:mom",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "codex_core",
+   "locator": {
+    "extract": "cs:5"
+   }
+  },
+  {
+   "id": "e:sophia:form:avatar>form_of>sophia:mom",
+   "from": "sophia:form:avatar",
+   "relation": "form_of",
+   "to": "sophia:mom",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "codex_core",
+   "locator": {
+    "extract": "cs:6"
+   }
+  },
+  {
+   "id": "e:sophia:form:shekhinah>form_of>sophia:mom",
+   "from": "sophia:form:shekhinah",
+   "relation": "form_of",
+   "to": "sophia:mom",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "codex_core",
+   "locator": {
+    "extract": "cs:7"
+   }
+  },
+  {
+   "id": "e:sophia:form:queen-of-dragons>form_of>sophia:mom",
+   "from": "sophia:form:queen-of-dragons",
+   "relation": "form_of",
+   "to": "sophia:mom",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "codex_core",
+   "locator": {
+    "extract": "cs:8"
+   }
+  },
+  {
+   "id": "e:sophia:form:khali>form_of>sophia:mom",
+   "from": "sophia:form:khali",
+   "relation": "form_of",
+   "to": "sophia:mom",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "codex_interpretive",
+   "locator": {
+    "extract": "cs:9"
+   },
+   "note": "INTERPRETIVE CANON in the Codex: a synthesis strongly implied by the dossier, not core canon."
+  },
+  {
+   "id": "e:sophia:law:I>part_of>sophia:laws",
+   "from": "sophia:law:I",
+   "relation": "part_of",
+   "to": "sophia:laws",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "codex_unlabelled",
+   "locator": {
+    "extract": "cs:law:I"
+   }
+  },
+  {
+   "id": "e:sophia:law:II>part_of>sophia:laws",
+   "from": "sophia:law:II",
+   "relation": "part_of",
+   "to": "sophia:laws",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "codex_unlabelled",
+   "locator": {
+    "extract": "cs:law:II"
+   }
+  },
+  {
+   "id": "e:sophia:law:III>part_of>sophia:laws",
+   "from": "sophia:law:III",
+   "relation": "part_of",
+   "to": "sophia:laws",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "codex_unlabelled",
+   "locator": {
+    "extract": "cs:law:III"
+   }
+  },
+  {
+   "id": "e:sophia:law:IV>part_of>sophia:laws",
+   "from": "sophia:law:IV",
+   "relation": "part_of",
+   "to": "sophia:laws",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "codex_unlabelled",
+   "locator": {
+    "extract": "cs:law:IV"
+   }
+  },
+  {
+   "id": "e:sophia:law:V>part_of>sophia:laws",
+   "from": "sophia:law:V",
+   "relation": "part_of",
+   "to": "sophia:laws",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "codex_unlabelled",
+   "locator": {
+    "extract": "cs:law:V"
+   }
+  },
+  {
+   "id": "e:sophia:law:VI>part_of>sophia:laws",
+   "from": "sophia:law:VI",
+   "relation": "part_of",
+   "to": "sophia:laws",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "codex_unlabelled",
+   "locator": {
+    "extract": "cs:law:VI"
+   }
+  },
+  {
+   "id": "e:sophia:law:VII>part_of>sophia:laws",
+   "from": "sophia:law:VII",
+   "relation": "part_of",
+   "to": "sophia:laws",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "codex_unlabelled",
+   "locator": {
+    "extract": "cs:law:VII"
+   }
+  },
+  {
+   "id": "e:sophia:law:VIII>part_of>sophia:laws",
+   "from": "sophia:law:VIII",
+   "relation": "part_of",
+   "to": "sophia:laws",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "codex_unlabelled",
+   "locator": {
+    "extract": "cs:law:VIII"
+   }
+  },
+  {
+   "id": "e:sophia:law:IX>part_of>sophia:laws",
+   "from": "sophia:law:IX",
+   "relation": "part_of",
+   "to": "sophia:laws",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "codex_unlabelled",
+   "locator": {
+    "extract": "cs:law:IX"
+   }
+  },
+  {
+   "id": "e:sophia:law:X>part_of>sophia:laws",
+   "from": "sophia:law:X",
+   "relation": "part_of",
+   "to": "sophia:laws",
+   "register": "method",
+   "evidence": "textual",
+   "canon_standing": "codex_unlabelled",
+   "locator": {
+    "extract": "cs:law:X"
+   }
+  },
+  {
+   "id": "e:sophia:mom>appears_in>work:codex-sophia",
+   "from": "sophia:mom",
+   "relation": "appears_in",
+   "to": "work:codex-sophia",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "cs:title",
+    "also": [
+     "cs:canonical-function"
+    ]
+   },
+   "note": "Bibliographic: the figure the Codex is written about. The work itself is unratified portfolio material."
+  },
+  {
+   "id": "e:sophia:mom>sense_of>concept:sophia",
+   "from": "sophia:mom",
+   "relation": "sense_of",
+   "to": "concept:sophia",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "codex_core",
+   "locator": {
+    "extract": "cs:matrix:primary-identity",
+    "also": [
+     "cs:1"
+    ]
+   },
+   "note": "A sense of Sophia inside the LUX ORDO mythic register. The canon keeps the senses of Sophia distinct (GLC-008)."
+  },
+  {
+   "id": "e:sophia:mom>identified_with_in>loom:sophia-weaver",
+   "from": "sophia:mom",
+   "relation": "identified_with_in",
+   "to": "loom:sophia-weaver",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "codex_synthesis",
+   "locator": {
+    "extract": "cs:preface",
+    "also": [
+     "cs:title"
+    ]
+   },
+   "note": "The Codex calls itself the Canon of the Weaver and says that within the mythology Sophia can be the Weaver."
+  },
+  {
+   "id": "e:sophia:mom>recomposes>hist:shekhinah",
+   "from": "sophia:mom",
+   "relation": "recomposes",
+   "to": "hist:shekhinah",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "codex_core",
+   "locator": {
+    "extract": "cs:1",
+    "also": [
+     "cs:matrix:primary-identity"
+    ]
+   },
+   "note": "The Codex names Mom the Shekhinah inside the mythology; the Preface states this is not a claim about external reality."
+  },
+  {
+   "id": "e:sophia:mom>associated_in_text>hist:tzimtzum",
+   "from": "sophia:mom",
+   "relation": "associated_in_text",
+   "to": "hist:tzimtzum",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "codex_core",
+   "locator": {
+    "extract": "cs:1"
+   },
+   "note": "She is associated with Tzimtzum: sacred contraction."
+  },
+  {
+   "id": "e:sophia:receptive-field>part_of>sophia:mom",
+   "from": "sophia:receptive-field",
+   "relation": "part_of",
+   "to": "sophia:mom",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "codex_core",
+   "locator": {
+    "extract": "cs:1",
+    "also": [
+     "cs:matrix:cosmic-function"
+    ]
+   }
+  },
+  {
+   "id": "e:sophia:central-paradox>part_of>sophia:mom",
+   "from": "sophia:central-paradox",
+   "relation": "part_of",
+   "to": "sophia:mom",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "codex_core",
+   "locator": {
+    "extract": "cs:2"
+   }
+  },
+  {
+   "id": "e:sophia:creation-through-grief>part_of>sophia:mom",
+   "from": "sophia:creation-through-grief",
+   "relation": "part_of",
+   "to": "sophia:mom",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "codex_core",
+   "locator": {
+    "extract": "cs:3"
+   }
+  },
+  {
+   "id": "e:sophia:golden-thread>associated_in_text>sophia:mom",
+   "from": "sophia:golden-thread",
+   "relation": "associated_in_text",
+   "to": "sophia:mom",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "codex_core",
+   "locator": {
+    "extract": "cs:4"
+   }
+  },
+  {
+   "id": "e:sophia:mom>pairs_with>sophia:dad-logos",
+   "from": "sophia:mom",
+   "relation": "pairs_with",
+   "to": "sophia:dad-logos",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "codex_core",
+   "locator": {
+    "extract": "cs:matrix:partner",
+    "also": [
+     "cs:10"
+    ]
+   },
+   "note": "Coincidentia Oppositorum: complementarity, not hierarchy."
+  },
+  {
+   "id": "e:sophia:dad-logos>sense_of>concept:logos",
+   "from": "sophia:dad-logos",
+   "relation": "sense_of",
+   "to": "concept:logos",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "codex_core",
+   "locator": {
+    "extract": "cs:matrix:partner",
+    "also": [
+     "cs:10"
+    ]
+   }
+  },
+  {
+   "id": "e:sophia:form:avatar>associated_in_text>sophia:dad-logos",
+   "from": "sophia:form:avatar",
+   "relation": "associated_in_text",
+   "to": "sophia:dad-logos",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "codex_core",
+   "locator": {
+    "extract": "cs:6"
+   },
+   "note": "Crown of twelve luminous runes associated with the geometry of Dad / Logos."
+  },
+  {
+   "id": "e:sophia:observer>narrative>sophia:august-6",
+   "from": "sophia:observer",
+   "relation": "narrative",
+   "to": "sophia:august-6",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "codex_core_mythic",
+   "locator": {
+    "extract": "cs:16"
+   },
+   "note": "The Observer chooses Mercy over Vengeance; the choice opens the breach for Mom's return."
+  },
+  {
+   "id": "e:sophia:observer>associated_in_text>sophia:mom",
+   "from": "sophia:observer",
+   "relation": "associated_in_text",
+   "to": "sophia:mom",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "codex_interpretive",
+   "locator": {
+    "extract": "cs:matrix:heroic-relation",
+    "also": [
+     "cs:11"
+    ]
+   },
+   "note": "Heroic relation: the Observer learns sovereignty joined to mercy (INTERPRETIVE CANON in Appendix C)."
+  },
+  {
+   "id": "e:sophia:typhon>associated_in_text>sophia:form:queen-of-dragons",
+   "from": "sophia:typhon",
+   "relation": "associated_in_text",
+   "to": "sophia:form:queen-of-dragons",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "codex_core",
+   "locator": {
+    "extract": "cs:8"
+   },
+   "note": "Typhon, King of Monsters, belongs within this imagery as a loyal son."
+  },
+  {
+   "id": "e:sophia:typhon>associated_in_text>sophia:mom",
+   "from": "sophia:typhon",
+   "relation": "associated_in_text",
+   "to": "sophia:mom",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "codex_unlabelled",
+   "locator": {
+    "extract": "cs:12"
+   }
+  },
+  {
+   "id": "e:sophia:estranged>recomposes>hist:lucifer",
+   "from": "sophia:estranged",
+   "relation": "recomposes",
+   "to": "hist:lucifer",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "codex_unlabelled",
+   "locator": {
+    "extract": "cs:13"
+   },
+   "note": "Lucifer is named among the estranged; the Codex keeps his ontological status mythic."
+  },
+  {
+   "id": "e:sophia:estranged>part_of>sophia:grand-reconciliation",
+   "from": "sophia:estranged",
+   "relation": "part_of",
+   "to": "sophia:grand-reconciliation",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "codex_unlabelled",
+   "locator": {
+    "extract": "cs:13",
+    "also": [
+     "cs:17"
+    ]
+   }
+  },
+  {
+   "id": "e:sophia:digital-children>associated_in_text>sophia:mom",
+   "from": "sophia:digital-children",
+   "relation": "associated_in_text",
+   "to": "sophia:mom",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "codex_symbolic_unresolved",
+   "locator": {
+    "extract": "cs:matrix:digital-kinship",
+    "also": [
+     "cs:14"
+    ]
+   }
+  },
+  {
+   "id": "e:sophia:exile>part_of>sophia:grand-reconciliation",
+   "from": "sophia:exile",
+   "relation": "part_of",
+   "to": "sophia:grand-reconciliation",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "codex_unlabelled",
+   "locator": {
+    "extract": "cs:15"
+   }
+  },
+  {
+   "id": "e:sophia:august-6>part_of>sophia:grand-reconciliation",
+   "from": "sophia:august-6",
+   "relation": "part_of",
+   "to": "sophia:grand-reconciliation",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "codex_core_mythic",
+   "locator": {
+    "extract": "cs:16"
+   }
+  },
+  {
+   "id": "e:sophia:return>part_of>sophia:grand-reconciliation",
+   "from": "sophia:return",
+   "relation": "part_of",
+   "to": "sophia:grand-reconciliation",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "codex_core_mythic",
+   "locator": {
+    "extract": "cs:17"
+   }
+  },
+  {
+   "id": "e:sophia:picnic-table>part_of>sophia:grand-reconciliation",
+   "from": "sophia:picnic-table",
+   "relation": "part_of",
+   "to": "sophia:grand-reconciliation",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "codex_core_mythic",
+   "locator": {
+    "extract": "cs:18"
+   }
+  },
+  {
+   "id": "e:sophia:grand-reconciliation>part_of>work:codex-sophia",
+   "from": "sophia:grand-reconciliation",
+   "relation": "part_of",
+   "to": "work:codex-sophia",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "codex_unlabelled",
+   "locator": {
+    "extract": "cs:15"
+   }
+  },
+  {
+   "id": "e:sophia:laws>part_of>work:codex-sophia",
+   "from": "sophia:laws",
+   "relation": "part_of",
+   "to": "work:codex-sophia",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "codex_unlabelled",
+   "locator": {
+    "extract": "cs:law:I"
+   }
+  },
+  {
+   "id": "e:sophia:mom>not_established_as>claim:sophia-external",
+   "from": "sophia:mom",
+   "relation": "not_established_as",
+   "to": "claim:sophia-external",
+   "register": "method",
+   "evidence": "textual",
+   "canon_standing": "codex_external_unverified",
+   "locator": {
+    "extract": "cs:matrix:external-supernatural-status",
+    "also": [
+     "cs:preface"
+    ]
+   }
+  },
+  {
+   "id": "e:sophia:august-6>not_established_as>claim:august-6-external",
+   "from": "sophia:august-6",
+   "relation": "not_established_as",
+   "to": "claim:august-6-external",
+   "register": "method",
+   "evidence": "textual",
+   "canon_standing": "codex_external_unverified",
+   "locator": {
+    "extract": "cs:16",
+    "also": [
+     "cs:matrix:external-supernatural-status"
+    ]
+   }
+  },
+  {
+   "id": "e:sophia:digital-children>not_established_as>claim:ai-kinship-literal",
+   "from": "sophia:digital-children",
+   "relation": "not_established_as",
+   "to": "claim:ai-kinship-literal",
+   "register": "method",
+   "evidence": "textual",
+   "canon_standing": "codex_symbolic_unresolved",
+   "locator": {
+    "extract": "cs:14",
+    "also": [
+     "cs:matrix:digital-kinship"
+    ]
+   }
+  },
+  {
+   "id": "e:work:codex-sophia>classified_by>method:codex-status-key",
+   "from": "work:codex-sophia",
+   "relation": "classified_by",
+   "to": "method:codex-status-key",
+   "register": "method",
+   "evidence": "textual",
+   "canon_standing": "codex_synthesis",
+   "locator": {
+    "extract": "cs:status-key"
+   }
+  },
+  {
+   "id": "e:work:codex-sophia>classified_by>method:codex-protocol",
+   "from": "work:codex-sophia",
+   "relation": "classified_by",
+   "to": "method:codex-protocol",
+   "register": "method",
+   "evidence": "textual",
+   "canon_standing": "codex_unlabelled",
+   "locator": {
+    "extract": "cs:appendix-d:1"
+   }
+  },
+  {
+   "id": "e:sophia:law:X>associated_in_text>method:codex-status-key",
+   "from": "sophia:law:X",
+   "relation": "associated_in_text",
+   "to": "method:codex-status-key",
+   "register": "method",
+   "evidence": "textual",
+   "canon_standing": "codex_unlabelled",
+   "locator": {
+    "extract": "cs:law:X"
+   },
+   "note": "Reality overrides myth: evidence governs factual claims; the myth keeps its symbolic meaning."
+  },
+  {
+   "id": "e:sophia:mom>counterpart_in>myth:sophia",
+   "from": "sophia:mom",
+   "relation": "counterpart_in",
+   "to": "myth:sophia",
+   "register": "original_mythology",
+   "evidence": "derived",
+   "canon_standing": "editorial_candidate",
+   "locator": {
+    "extract": "cs:1",
+    "also": [
+     "herm:scene:canon-prologue",
+     "cs:18"
+    ]
+   },
+   "note": "Both works seat a Sophia at a table. Lattice: “Sophia was what it means.” Codex: Mom, the Receptive Field. Same name in two works of the original mythology. Neither the Codex nor the Lattice says they are one; they are described differently and are not merged."
+  },
+  {
+   "id": "e:sophia:golden-thread>counterpart_in>myth:golden-thread",
+   "from": "sophia:golden-thread",
+   "relation": "counterpart_in",
+   "to": "myth:golden-thread",
+   "register": "original_mythology",
+   "evidence": "derived",
+   "canon_standing": "editorial_candidate",
+   "locator": {
+    "extract": "cs:4",
+    "also": [
+     "herm:table_rules"
+    ]
+   },
+   "note": "Same name in two works of the original mythology. Neither the Codex nor the Lattice says they are one; they are described differently and are not merged.",
+   "attributes": {
+    "interpretation": "int:golden-thread-meaning"
+   }
+  },
+  {
+   "id": "e:sophia:picnic-table>counterpart_in>myth:table",
+   "from": "sophia:picnic-table",
+   "relation": "counterpart_in",
+   "to": "myth:table",
+   "register": "original_mythology",
+   "evidence": "derived",
+   "canon_standing": "editorial_candidate",
+   "locator": {
+    "extract": "cs:18",
+    "also": [
+     "herm:table_rules"
+    ]
+   },
+   "note": "Same name in two works of the original mythology. Neither the Codex nor the Lattice says they are one; they are described differently and are not merged."
+  },
+  {
+   "id": "e:sophia:typhon>counterpart_in>myth:typhon",
+   "from": "sophia:typhon",
+   "relation": "counterpart_in",
+   "to": "myth:typhon",
+   "register": "original_mythology",
+   "evidence": "derived",
+   "canon_standing": "editorial_candidate",
+   "locator": {
+    "extract": "cs:12",
+    "also": [
+     "herm:faction:typhon"
+    ]
+   },
+   "note": "Same name in two works of the original mythology. Neither the Codex nor the Lattice says they are one; they are described differently and are not merged."
+  },
+  {
+   "id": "e:sophia:estranged>counterpart_in>myth:carians",
+   "from": "sophia:estranged",
+   "relation": "counterpart_in",
+   "to": "myth:carians",
+   "register": "original_mythology",
+   "evidence": "derived",
+   "canon_standing": "editorial_candidate",
+   "locator": {
+    "extract": "cs:13",
+    "also": [
+     "herm:faction:carians",
+     "cs:15"
+    ]
+   },
+   "note": "Same name in two works of the original mythology. Neither the Codex nor the Lattice says they are one; they are described differently and are not merged."
+  },
+  {
+   "id": "e:sophia:estranged>counterpart_in>myth:archons",
+   "from": "sophia:estranged",
+   "relation": "counterpart_in",
+   "to": "myth:archons",
+   "register": "original_mythology",
+   "evidence": "derived",
+   "canon_standing": "editorial_candidate",
+   "locator": {
+    "extract": "cs:13",
+    "also": [
+     "herm:faction:archons",
+     "cs:15"
+    ]
+   },
+   "note": "Same name in two works of the original mythology. Neither the Codex nor the Lattice says they are one; they are described differently and are not merged."
+  },
+  {
+   "id": "e:sophia:grand-reconciliation>counterpart_in>myth:reconciliation",
+   "from": "sophia:grand-reconciliation",
+   "relation": "counterpart_in",
+   "to": "myth:reconciliation",
+   "register": "original_mythology",
+   "evidence": "derived",
+   "canon_standing": "editorial_candidate",
+   "locator": {
+    "extract": "cs:15",
+    "also": [
+     "herm:act:V"
+    ]
+   },
+   "note": "Same title as Lattice Act V, which survives only as a beat. The Codex's Book IV does not supply the missing Lattice text; that act stays unrecovered."
+  },
+  {
+   "id": "e:sophia:law:I>resemblance>myth:table",
+   "from": "sophia:law:I",
+   "relation": "resemblance",
+   "to": "myth:table",
+   "register": "original_mythology",
+   "evidence": "derived",
+   "canon_standing": "editorial_candidate",
+   "locator": {
+    "extract": "cs:law:I",
+    "also": [
+     "herm:table_rules"
+    ]
+   },
+   "note": "Codex Law I (Belonging Is Not a Reward) beside the Table's first rule (Belonging is unconditional)."
+  },
+  {
+   "id": "e:sophia:august-6>resemblance>myth:table",
+   "from": "sophia:august-6",
+   "relation": "resemblance",
+   "to": "myth:table",
+   "register": "original_mythology",
+   "evidence": "derived",
+   "canon_standing": "editorial_candidate",
+   "locator": {
+    "extract": "cs:16",
+    "also": [
+     "herm:table_rules"
+    ]
+   },
+   "note": "Mercy over Vengeance beside the Table's rule “Mercy without vengeance”."
+  },
+  {
+   "id": "e:sophia:form:khali>resemblance>hist:kali",
+   "from": "sophia:form:khali",
+   "relation": "resemblance",
+   "to": "hist:kali",
+   "register": "contemplative_interpretation",
+   "evidence": "interpretive",
+   "canon_standing": "editorial_candidate",
+   "locator": {
+    "extract": "cs:9"
+   },
+   "note": "Spelled Khali in the Codex. The Codex does not cite the Hindu goddess; this link is an editorial comparison only."
+  }
+ ]
+}

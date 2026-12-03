@@ -24,7 +24,8 @@
         <div class="body">
           <div class="chips">${LUX.chip("status", s.status)}${x.fields && x.fields.editions ? `<span class="chip plain">Editions ${esc(x.fields.editions.join(", "))}</span>` : ""}</div>
           <p class="meta2">Locator: ${esc(x.locator)}<br>File: ${esc(s.file || "—")}${s.sha256 ? `<br>SHA-256: ${esc(s.sha256)}` : ""}</p>
-          <pre class="text">${esc(x.text)}</pre>
+          ${x.display ? `<p class="note">Display maths shown as plain text. <button class="linkish" id="dr-orig" type="button">Show the original markup</button></p>` : ""}
+          <pre class="text" id="dr-text">${esc(x.display || x.text)}</pre>
           ${fields.length && x.source !== "SRC-HERM4" ? `<dl class="attrs">${fields.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(typeof v === "object" ? JSON.stringify(v) : v)}</dd>`).join("")}</dl>` : ""}
           ${s.note ? `<p class="note">${esc(s.note)}</p>` : ""}
           <div><p class="eyebrow">Cited by</p><div class="chips">${nodeIds.slice(0, 40).map((id) => `<button class="tag" data-node="${esc(id)}">${esc(LUX.node.get(id).label)}</button>`).join("") || `<span class="empty">Not cited by any entry yet.</span>`}</div></div>
@@ -32,6 +33,11 @@
     const wrap = $("#drawer-wrap");
     $$("[data-close]", wrap).forEach((b) => (b.onclick = close));
     $$("[data-node]", wrap).forEach((b) => (b.onclick = () => { close(); LUX.openNode(b.dataset.node); }));
+    if (x.display) $("#dr-orig", wrap).onclick = (ev) => {
+      const orig = ev.target.dataset.on !== "1";
+      $("#dr-text", wrap).textContent = orig ? x.text : x.display;
+      ev.target.dataset.on = orig ? "1" : ""; ev.target.textContent = orig ? "Show plain text" : "Show the original markup";
+    };
     $("button[data-close].btn", wrap).focus();
   };
   function close() { $("#drawer-wrap").innerHTML = ""; if (lastFocus && lastFocus.focus) lastFocus.focus(); }
@@ -45,7 +51,7 @@
     const extractsOf = (id) => G.extracts.filter((x) => x.source === id);
     const row = (s) => `<tr class="${s.id === selected ? "sel" : ""}"><td><button class="t" data-src="${esc(s.id)}">${esc(s.title)}</button><div class="meta2">${esc(s.id)}</div></td>
       <td>${LUX.chip("status", s.status)}</td><td class="count">${extractsOf(s.id).length || "—"}</td>
-      <td class="meta2">${s.sha256 ? esc(s.sha256.slice(0, 12)) + "…" : s.url ? "link only" : "—"}</td></tr>`;
+      <td class="meta2">${s.sha256 ? esc(s.sha256.slice(0, 12)) + "…" : s.url || s.urls ? "link only" : "—"}</td></tr>`;
     const sel = LUX.source.get(selected), xs = extractsOf(selected);
     $("#sources-body").innerHTML = `
       <div class="stat">
@@ -63,7 +69,9 @@
         <div><p class="eyebrow">${esc(sel.kind.replace(/_/g, " "))}</p><h3 style="font-family:var(--f-display);font-weight:400;font-size:1.6rem;margin:0 0 6px">${esc(sel.title)}</h3>
           <div class="chips">${LUX.chip("status", sel.status)}</div>
           <p>${esc(sel.note || "")}</p>
-          ${sel.url ? `<p class="meta2">Link: <a href="${esc(sel.url)}" target="_blank" rel="noopener">${esc(sel.url)}</a></p>` : ""}
+          ${[sel.url, ...(sel.urls || [])].filter(Boolean).map((u) => `<p class="meta2">Link: <a href="${esc(u)}" target="_blank" rel="noopener">${esc(u)}</a></p>`).join("")}
+          ${sel.sha256 ? `<p class="meta2">SHA-256 ${esc(sel.sha256)}${sel.bytes ? ` · ${sel.bytes.toLocaleString("en")} bytes` : ""}</p>` : ""}
+          ${sel.history ? `<h3 class="lbl" style="margin-top:16px;font-family:var(--f-display);font-size:1.1rem;color:var(--gilt)">Provenance history</h3>${LUX.historyBlock(sel.history, true)}` : ""}
           ${xs.length ? `<ul class="extlist">${xs.map((x) => `<li><button data-extract="${esc(x.id)}"><span>${esc(x.title || x.locator)}</span><span class="c">${x.cited ? "cited" : "uncited"}</span></button></li>`).join("")}</ul>`
             : `<p class="empty">${sel.status === "unrecovered" ? "Missing. No text is shown because none was recovered, and none has been written in its place." : "No passages extracted from this source."}</p>`}
           <h3 class="lbl" style="margin-top:22px;font-family:var(--f-display);font-size:1.1rem;color:var(--gilt)">Left out of the library</h3>

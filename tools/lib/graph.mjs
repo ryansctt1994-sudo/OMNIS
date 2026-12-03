@@ -105,6 +105,18 @@ export function validate(g, { checkFiles = true } = {}) {
     if (!x.text || !x.text.trim()) err(`extract ${x.id}: empty text`);
   }
 
+  // CODEX SOPHIA standings copy the Codex's own label for the cited passage; nothing is raised.
+  const CODEX_LABEL = { "CORE CANON": "codex_core", "CORE CANON — MYTHIC EVENT": "codex_core_mythic", "CORE CANON — MYTHIC": "codex_core_mythic",
+    "INTERPRETIVE CANON": "codex_interpretive", SYNTHESIS: "codex_synthesis", "SYMBOLIC / UNRESOLVED": "codex_symbolic_unresolved",
+    "EXTERNAL CLAIM — UNVERIFIED": "codex_external_unverified", unlabelled: "codex_unlabelled" };
+  const checkCodex = (where, standing, cites) => {
+    if (!standing?.startsWith("codex_")) return;
+    const labels = cites.map((c) => ex.get(c)).filter((x) => x && x.source === "SRC-CODEX-SOPHIA")
+      .map((x) => CODEX_LABEL[x.fields?.matrix_status || x.fields?.canon_label]);
+    if (!labels.length) err(`${where}: ${standing} needs a CODEX SOPHIA locator`);
+    else if (!labels.includes(standing)) err(`${where}: ${standing} is not the label the Codex gives its cited passages (${labels.join(", ")})`);
+  };
+
   // nodes
   for (const n of g.nodes) {
     if (!V.register[n.register]) err(`node ${n.id}: bad register ${n.register}`);
@@ -140,6 +152,38 @@ export function validate(g, { checkFiles = true } = {}) {
       err(`edge ${e.id}: identity claims must carry their adjudication (rejected/unsupported/disputed/reported)`);
     if (e.evidence === "rejected" && !e.canon_standing.startsWith("glc_rejected")) err(`edge ${e.id}: rejected evidence needs glc_rejected standing`);
     if (e.evidence === "formal" && e.register !== "formal_model") err(`edge ${e.id}: formal evidence outside the formal register`);
+    checkCodex(`edge ${e.id}`, e.canon_standing, [e.locator?.extract, ...(e.locator?.also || [])]);
+    if (e.relation === "counterpart_in" && (e.canon_standing !== "editorial_candidate" || e.evidence !== "derived"))
+      err(`edge ${e.id}: a counterpart across works is always an editorial, derived link`);
+    if (e.relation === "not_established_as" && !["codex_external_unverified", "codex_symbolic_unresolved"].includes(byId.get(e.to)?.canon_standing))
+      err(`edge ${e.id}: the target of not_established_as must stay an unverified or unresolved claim`);
+    // genealogy: the level must be one the cited passage names, and must fit the relation
+    const lvl = e.attributes?.genealogy_level;
+    const cites = [e.locator?.extract, ...(e.locator?.also || [])];
+    if (lvl !== undefined) {
+      if (!V.genealogy?.[lvl]) err(`edge ${e.id}: unknown genealogy_level ${lvl}`);
+      else if (!cites.some((c) => ex.get(c)?.text.toUpperCase().includes(lvl.replace(/_/g, " ").toUpperCase())))
+        err(`edge ${e.id}: genealogy_level ${lvl} is not named in the cited passage`);
+      if (e.relation === "resemblance" && !["resonance", "structural_analogy"].includes(lvl)) err(`edge ${e.id}: a resemblance cannot carry ${lvl}`);
+      if (e.relation === "transmission" && !["possible_genealogy", "documented_genealogy"].includes(lvl)) err(`edge ${e.id}: a transmission needs a genealogy level`);
+    }
+    const fromLoom = cites.some((c) => c?.startsWith("lr:"));
+    if (fromLoom && e.relation === "transmission" && lvl === undefined && !(e.evidence === "disputed" && e.attributes?.interpretation))
+      err(`edge ${e.id}: a Loom transmission needs a genealogy level, or disputed evidence with versioned readings`);
+    if (fromLoom && e.relation === "resemblance" && lvl === undefined) err(`edge ${e.id}: a Loom resemblance needs its genealogy level`);
+    if (fromLoom && e.relation === "identity_claim") err(`edge ${e.id}: the Loom may not claim identity (constitutional boundary)`);
+    const iid = e.attributes?.interpretation;
+    if (iid && !g.interpretations.some((i) => i.id === iid && [e.id, e.from, e.to].includes(i.subject)))
+      err(`edge ${e.id}: interpretation ${iid} missing or about something else`);
+    for (const h of e.history || []) if (!h.version) err(`edge ${e.id}: history entry without version`);
+  }
+  for (const n of g.nodes) {
+    checkCodex(`node ${n.id}`, n.canon_standing, (n.refs || []).map((r) => r.extract));
+    for (const h of n.history || []) if (!h.version) err(`node ${n.id}: history entry without version`);
+  }
+  for (const s of g.sources) {
+    const h = s.history || [];
+    if (h.length && h[h.length - 1].status !== s.status) err(`source ${s.id}: latest history entry does not match current status`);
   }
 
   // interpretations: versioned, never silently reconciled

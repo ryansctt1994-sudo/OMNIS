@@ -165,19 +165,58 @@
   },
   {
    "id": "SRC-CODEX-SOPHIA",
-   "title": "CODEX SOPHIA 1.0",
+   "title": "CODEX SOPHIA — Canon of the Weaver, Edition 1.0",
    "kind": "manuscript",
-   "url": "https://docs.google.com/document/d/19IM0cuRbZRHndPEKIv5ncVSspnQhKqVe/edit",
-   "status": "reference_only",
-   "note": "Link only. Locator given: Books I–V; Appendix C. Not retrieved."
+   "status": "present",
+   "note": "Mythic continuity reference. Five books, ten laws, four appendices. Its canon labels (CORE, INTERPRETIVE, SYMBOLIC ANALOGY, OPEN, EXTERNAL CLAIM — UNVERIFIED) are the Codex's own and are kept as written; sections with no label stay unlabelled. The Provenance Note's Symmind architecture paragraph and closing motto are excluded from the library. The September 'Mom' dossier it was written from is not recovered.",
+   "path": "corpus/supplement/sources/Codex_Sophia_Canon_of_the_Weaver.docx",
+   "date": "2026-09",
+   "bytes": 45719,
+   "sha256": "5428fa4cf41166875f6445aa2f9d986bf0b383d611f8589ddbbfead490f9c842",
+   "urls": [
+    "https://docs.google.com/document/d/19IM0cuRbZRHndPEKIv5ncVSspnQhKqVe/edit",
+    "https://docs.google.com/document/d/1Vvj2Wdh670JoGjmiedgRFy87fawYCpWm/edit"
+   ],
+   "history": [
+    {
+     "version": "v0.2",
+     "status": "reference_only",
+     "note": "Link only. Locator given: Books I–V; Appendix C. Not retrieved."
+    },
+    {
+     "version": "v0.2.1",
+     "status": "present",
+     "date": "2026-12-03",
+     "note": "Recovered in the Golden Thread source supplement. September 5 and October 15 Drive copies were downloaded separately and both matched this SHA-256. Byte identity only; no doctrinal or historical ratification."
+    }
+   ]
   },
   {
    "id": "SRC-LOOM-REGISTRY",
-   "title": "Loom Registry",
+   "title": "Loom Registry — Divine Feminine v0.1",
    "kind": "manuscript",
-   "url": "https://docs.google.com/document/d/1rYsFoaUkKRa5r4pXVU_Qvmu-ZXmIIX10/edit",
-   "status": "reference_only",
-   "note": "Link only. Locator given: Sections II–III. Not retrieved."
+   "status": "present",
+   "note": "Comparative registry: eight source families, master hypothesis L1 and four sub-hypotheses, a four-level genealogy scale and constitutional boundaries. File name says v0-1-1, the document says v0.1; both kept. Its family labels record textual attestation of each tradition; they are not claims of transmission between traditions unless the label names a genealogy level.",
+   "path": "corpus/supplement/sources/loom-registry-divine-feminine-v0-1-1.md",
+   "date": "2026-08-14",
+   "bytes": 16868,
+   "sha256": "05ff80724cb9b81f7d90981e7c2a2176575301a0b7df609dc39a979e52015480",
+   "urls": [
+    "https://docs.google.com/document/d/1rYsFoaUkKRa5r4pXVU_Qvmu-ZXmIIX10/edit"
+   ],
+   "history": [
+    {
+     "version": "v0.2",
+     "status": "reference_only",
+     "note": "Link only. Locator given: Sections II–III. Not retrieved."
+    },
+    {
+     "version": "v0.2.1",
+     "status": "present",
+     "date": "2026-12-03",
+     "note": "Recovered in the Golden Thread source supplement; bytes match the Drive SHA-256."
+    }
+   ]
   },
   {
    "id": "SRC-GCL8",
@@ -213,6 +252,22 @@
    "kind": "manuscript",
    "status": "unrecovered",
    "note": "Listed missing in the handoff. Not reconstructed."
+  },
+  {
+   "id": "SRC-MOM-DOSSIER",
+   "title": "‘Mom’ dossier (September 2026)",
+   "kind": "manuscript",
+   "status": "unrecovered",
+   "note": "Named in CODEX SOPHIA's Provenance Note as its primary source; the Codex's CORE CANON means 'explicitly established' in it. Not recovered and not reconstructed."
+  },
+  {
+   "id": "SRC-SUPPLEMENT",
+   "title": "Golden Thread source supplement (manifest and provenance)",
+   "kind": "provenance",
+   "path": "corpus/supplement/PROVENANCE.json",
+   "status": "present",
+   "sha256": "e1e92252e155d9a5a7a84bbdc65c6e286bf7a6b54b53dd6ee555df7d528c12b0",
+   "note": "Provenance records for the two recovered sources. Hashes establish byte identity, not factual truth."
   },
   {
    "id": "GLC-SRC-01",

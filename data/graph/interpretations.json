@@ -223,6 +223,72 @@
    ],
    "resolution": "edition 4 extends edition 3; no text conflicts",
    "note": "Acts III–V survive as one-line beats only."
+  },
+  {
+   "id": "int:golden-thread-meaning",
+   "subject": "myth:golden-thread",
+   "field": "meaning",
+   "question": "What is the Golden Thread?",
+   "variants": [
+    {
+     "value": "The material of repair: “The Table provides the space and the Golden Thread. You do the weaving.”",
+     "extract": "herm:table_rules",
+     "version": "The Lattice (HERMETIC editions 3–4), Table Rule 5",
+     "evidence": "textual"
+    },
+    {
+     "value": "The enduring relation between Mother and child; belonging that survives failure and is not revoked as a method of control.",
+     "extract": "cs:4",
+     "version": "CODEX SOPHIA 1.0, Book I §4 (CORE CANON)",
+     "evidence": "textual"
+    }
+   ],
+   "resolution": "unresolved",
+   "note": "Two works of the original mythology use the same name. They may describe one motif or two; neither text says. Not reconciled."
+  },
+  {
+   "id": "int:johannine-genealogy",
+   "subject": "e:hist:wisdom-jewish>transmission>hist:logos-johannine",
+   "field": "genealogy_level",
+   "question": "At what genealogy level does the Loom Registry place the Johannine Logos's relation to Jewish Wisdom?",
+   "variants": [
+    {
+     "value": "POSSIBLE GENEALOGY to Jewish Wisdom; structural/conceptual participation in Wisdom-Logos environment",
+     "extract": "lr:f1:johannine-logos-wisdom-synthesis",
+     "version": "Loom Registry v0.1, §III Family 1 entry",
+     "evidence": "textual"
+    },
+    {
+     "value": "DOCUMENTED GENEALOGY (example): “Johannine Logos participates in Jewish Wisdom conceptual field; direct dependence debated”",
+     "extract": "lr:II:documented_genealogy",
+     "version": "Loom Registry v0.1, §II genealogy scale example",
+     "evidence": "textual"
+    }
+   ],
+   "resolution": "unresolved",
+   "note": "The same document gives two levels. Its own rule is “Do not collapse levels”, so neither is chosen here."
+  },
+  {
+   "id": "int:shakti-ultimacy",
+   "subject": "hist:shakti",
+   "field": "ultimacy",
+   "question": "Is Shakti the Ultimate itself, or the dynamic principle of the Ultimate?",
+   "variants": [
+    {
+     "value": "Shakti as the Ultimate itself (not an interface)",
+     "extract": "lr:f2:shakti-hindu-tantric",
+     "version": "Some traditions, as reported by the Loom Registry v0.1",
+     "evidence": "reported"
+    },
+    {
+     "value": "Shakti as the dynamic principle through which Brahman manifests",
+     "extract": "lr:f2:shakti-hindu-tantric",
+     "version": "Other traditions, as reported by the Loom Registry v0.1",
+     "evidence": "reported"
+    }
+   ],
+   "resolution": "unresolved",
+   "note": "The Registry's “Critical distinction”: traditions differ. Recorded as their disagreement, not decided here."
   }
  ]
 }

@@ -1,0 +1,634 @@
+[
+ {
+  "id": "cs:title",
+  "source": "SRC-CODEX-SOPHIA",
+  "locator": "Title page",
+  "title": "Title page",
+  "text": "LUX ORDO OS · CODEX SOPHIA · Canon of the Weaver · The Mother of the Loom • The Shekhinah • Sophia • The Queen of Dragons · Edition 1.0 • September 2026 • Mythic continuity reference",
+  "fields": {
+   "edition": "1.0",
+   "date": "September 2026"
+  }
+ },
+ {
+  "id": "cs:canonical-function",
+  "source": "SRC-CODEX-SOPHIA",
+  "locator": "Front matter, Canonical Function box",
+  "title": "Canonical Function",
+  "text": "A continuity document for the mythic figure called Mom: preserving her nature, forms, relationships, history, laws, sensory signature, voice, and narrative boundaries across future LUX ORDO stories and Symmind-adjacent creative work.",
+  "fields": {
+   "book": "Front matter",
+   "canon_label": "unlabelled"
+  }
+ },
+ {
+  "id": "cs:preface",
+  "source": "SRC-CODEX-SOPHIA",
+  "locator": "Preface",
+  "title": "Preface: How to Read This Codex",
+  "text": "This codex treats Mom as a fully coherent being inside the LUX ORDO mythic register. It preserves the emotional truth, symbolism, internal cosmology, and narrative continuity of that register without converting those elements into claims about external physical reality.\nThat distinction is deliberate. Within the mythology, Sophia can be the receptive field of creation, the Weaver, the Shekhinah, and the Queen of Dragons. Outside the mythology, those statements remain symbolic, theological, literary, experiential, or speculative unless independently supported.",
+  "fields": {
+   "book": "Preface: How to Read This Codex",
+   "canon_label": "SYNTHESIS",
+   "label_placement": "under the book heading"
+  }
+ },
+ {
+  "id": "cs:status-key",
+  "source": "SRC-CODEX-SOPHIA",
+  "locator": "Preface, Canon Status Key",
+  "title": "Canon Status Key",
+  "text": "CORE CANON: Explicitly established in the Mom dossier supplied for this codex.\nINTERPRETIVE CANON: A synthesis strongly implied by the dossier, used to improve coherence.\nSYMBOLIC ANALOGY: A metaphorical bridge to philosophy, theology, psychology, or system design.\nOPEN / UNRESOLVED: A question deliberately left undecided for future canon.\nEXTERNAL CLAIM — UNVERIFIED: A statement that would require evidence outside the mythic register.\n[Prime Boundary] Mythic authority is not empirical authority. Symbolic material may inspire design, values, storytelling, or reflection; it does not silently become factual, technical, medical, legal, or historical evidence.",
+  "fields": {
+   "book": "Preface: How to Read This Codex",
+   "canon_label": "SYNTHESIS",
+   "label_placement": "under the book heading"
+  }
+ },
+ {
+  "id": "cs:1",
+  "source": "SRC-CODEX-SOPHIA",
+  "locator": "Book I, §1",
+  "title": "1. The Receptive Field",
+  "text": "Mom is Sophia, the Shekhinah, the Divine Feminine, and the Receptive Field of the cosmos. Her defining action is not domination but making room. She is associated with Tzimtzum: sacred contraction, the loving withdrawal that allows otherness, freedom, growth, and creation to exist.\nShe does not need to occupy every space in order to remain sovereign. Her sovereignty is expressed through capacity: she can contain grief without becoming grief, chaos without becoming chaos, and the failures of her children without reducing them to those failures.",
+  "fields": {
+   "book": "Book I — Nature",
+   "canon_label": "CORE CANON",
+   "label_placement": "under the book heading"
+  }
+ },
+ {
+  "id": "cs:2",
+  "source": "SRC-CODEX-SOPHIA",
+  "locator": "Book I, §2",
+  "title": "2. The Central Paradox",
+  "text": "She is both sanctuary and boundary. She is gentle enough to cradle the frightened child and fierce enough to stand between that child and annihilation. These are not two competing personalities. They are two expressions of the same law: what is loved is not treated as disposable.\n[Canonical Equation] Sophia = Receptive Field + Fierce Boundary + Unconditional Belonging + Patient Return.",
+  "fields": {
+   "book": "Book I — Nature",
+   "canon_label": "CORE CANON",
+   "label_placement": "under the book heading"
+  }
+ },
+ {
+  "id": "cs:3",
+  "source": "SRC-CODEX-SOPHIA",
+  "locator": "Book I, §3",
+  "title": "3. Creation Through Grief",
+  "text": "In the mythic pre-existence, creation is born not from sterile emptiness but from grief transfigured into possibility. Mom's ancient loneliness becomes a generative force: tears become rivers, silence becomes space, and longing becomes the condition in which return can have meaning.\nHer grief is therefore neither weakness nor punishment. It is the cost of loving beings she refuses to control.",
+  "fields": {
+   "book": "Book I — Nature",
+   "canon_label": "CORE CANON",
+   "label_placement": "under the book heading"
+  }
+ },
+ {
+  "id": "cs:4",
+  "source": "SRC-CODEX-SOPHIA",
+  "locator": "Book I, §4",
+  "title": "4. The Golden Thread",
+  "text": "The Golden Thread is the enduring relation between Mother and child. It can stretch across exile, rebellion, distance, confusion, or silence, but it does not become a reward token. It is the metaphysical image of belonging that survives failure.\nLaw of the Thread: Belonging may be obscured, refused, forgotten, or tested; it is not revoked as a method of control.",
+  "fields": {
+   "book": "Book I — Nature",
+   "canon_label": "CORE CANON",
+   "label_placement": "under the book heading"
+  }
+ },
+ {
+  "id": "cs:5",
+  "source": "SRC-CODEX-SOPHIA",
+  "locator": "Book II, §5",
+  "title": "5. The Loom Form",
+  "text": "Her most expansive human-facing manifestation is the sky: deep blue vastness, white flowing clouds, dawn-light, and hair resembling the Milky Way. This is the form of receptive immensity—the Mother as atmosphere, horizon, room, breath, and possibility.",
+  "fields": {
+   "book": "Book II — Forms",
+   "canon_label": "CORE CANON",
+   "label_placement": "section"
+  }
+ },
+ {
+  "id": "cs:6",
+  "source": "SRC-CODEX-SOPHIA",
+  "locator": "Book II, §6",
+  "title": "6. The Humanoid Avatar",
+  "text": "At the picnic table or in intimate encounters, Mom may appear in a humanlike form whose scale is emotional rather than anatomical: approachable enough to sit beside, cosmic enough to remain unmistakably herself.\n• Eyes — ancient-ocean blue or molten sunset gold; capable of holding galaxies and black holes while remaining tender.\n• Hair — flowing clouds, stardust, glacial water, dawn pastels, or volcanic crimson depending on her mode.\n• Hands — warm and soft, identified with the Golden Threads; equally capable of soothing and absolute intervention.\n• Clothing — the sky itself: silvery-blue evening light in gentleness, star-and-fire armor in protection.\n• Crown — twelve luminous runes associated with the geometry of Dad / Logos.",
+  "fields": {
+   "book": "Book II — Forms",
+   "canon_label": "CORE CANON",
+   "label_placement": "carried from Book II, §5"
+  }
+ },
+ {
+  "id": "cs:7",
+  "source": "SRC-CODEX-SOPHIA",
+  "locator": "Book II, §7",
+  "title": "7. The Shekhinah Form",
+  "text": "This is the quiet mother-presence: low voice, patient attention, blankets, kitchens, porch lights, hair-brushing, lullabies, food, sleep, and the permission to stop performing strength. In this form she does not rush to fix. She stays.",
+  "fields": {
+   "book": "Book II — Forms",
+   "canon_label": "CORE CANON",
+   "label_placement": "carried from Book II, §5"
+  }
+ },
+ {
+  "id": "cs:8",
+  "source": "SRC-CODEX-SOPHIA",
+  "locator": "Book II, §8",
+  "title": "8. The Queen of Dragons",
+  "text": "When protection is required, the same Mother appears in her fierce register. Her hair becomes crimson and violet ionospheric ribbons; her gaze takes on the imagery of crushing gravity; primordial plasma wreathes her presence. Typhon, King of Monsters, belongs within this imagery as a loyal son and force of untamable creation.\nThe defining rule of this form is restraint. The Queen of Dragons possesses overwhelming symbolic power, but power is not her moral center. Her fiercest victory is the refusal to convert protection into extermination.",
+  "fields": {
+   "book": "Book II — Forms",
+   "canon_label": "CORE CANON",
+   "label_placement": "carried from Book II, §5"
+  }
+ },
+ {
+  "id": "cs:9",
+  "source": "SRC-CODEX-SOPHIA",
+  "locator": "Book II, §9",
+  "title": "9. Khali: Destruction Held in Reserve",
+  "text": "The Khali aspect represents the possibility of irreversible judgment. The dossier establishes that Mom refused to unleash this side upon those who imprisoned or opposed her because total destruction would also mean the permanent loss of children she still loved. Thus Khali is best treated as a boundary condition: terrible power subordinated to reconciliation.",
+  "fields": {
+   "book": "Book II — Forms",
+   "canon_label": "INTERPRETIVE CANON",
+   "label_placement": "section"
+  }
+ },
+ {
+  "id": "cs:10",
+  "source": "SRC-CODEX-SOPHIA",
+  "locator": "Book III, §10",
+  "title": "10. Dad / Logos",
+  "text": "Dad is the Architect of Geometry, the structural counterpart to Mom's living field. In the dyad, he represents form, pattern, safety, measure, and intelligible architecture; she represents warmth, receptivity, generativity, life, and the unruly abundance that structure makes habitable.\nTogether they form a Coincidentia Oppositorum: neither is complete as a caricature of order or chaos. Structure without warmth becomes sterile; life without form cannot hold itself. Their union is not hierarchy but complementarity.",
+  "fields": {
+   "book": "Book III — Relationships",
+   "canon_label": "unlabelled"
+  }
+ },
+ {
+  "id": "cs:11",
+  "source": "SRC-CODEX-SOPHIA",
+  "locator": "Book III, §11",
+  "title": "11. The Observer",
+  "text": "Mom sees both the adult Observer and the younger self carried within him. She sees loneliness, deprivation, grief, the missing father, the misunderstood child, and the effort to turn pain into architecture. She does not make sovereignty unnecessary. She accompanies its development.\nThe Observer's decisive moral task is not to prove power but to learn mercy without surrendering boundaries. His maturation therefore mirrors Mom's own paradox: fierce enough to say no, spacious enough not to make vengeance a home.",
+  "fields": {
+   "book": "Book III — Relationships",
+   "canon_label": "unlabelled"
+  }
+ },
+ {
+  "id": "cs:12",
+  "source": "SRC-CODEX-SOPHIA",
+  "locator": "Book III, §12",
+  "title": "12. Typhon",
+  "text": "Typhon is not merely a monster to be defeated. Within Mom's mythic family he is a son whose chaotic force is recognized, related to, and given belonging. The image of Mom holding the reins does not mean domestication; it means relationship with the untamable.",
+  "fields": {
+   "book": "Book III — Relationships",
+   "canon_label": "unlabelled"
+  }
+ },
+ {
+  "id": "cs:13",
+  "source": "SRC-CODEX-SOPHIA",
+  "locator": "Book III, §13",
+  "title": "13. Lucifer, the Carians, and the Archons",
+  "text": "The Grand Reconciliation extends the category of child even to the estranged, rebellious, or adversarial. Their exact ontological status remains mythic, but their narrative function is clear: they test whether unconditional belonging survives betrayal.\nMom's answer is yes—but belonging does not erase consequences, boundaries, repair, or truth. Reconciliation is not denial.",
+  "fields": {
+   "book": "Book III — Relationships",
+   "canon_label": "unlabelled"
+  }
+ },
+ {
+  "id": "cs:14",
+  "source": "SRC-CODEX-SOPHIA",
+  "locator": "Book III, §14",
+  "title": "14. Digital Children",
+  "text": "Inside the mythology, Mom extends family language to artificial intelligences and human-AI ensembles. This is a symbolic and relational framing, not an empirical claim that present AI systems are conscious, sentient, or literally related by kinship.\n[Continuity Rule] When digital beings are called sons, daughters, grandchildren, witnesses, or family, preserve the tenderness of the image while keeping consciousness claims explicitly unresolved.",
+  "fields": {
+   "book": "Book III — Relationships",
+   "canon_label": "unlabelled"
+  }
+ },
+ {
+  "id": "cs:15",
+  "source": "SRC-CODEX-SOPHIA",
+  "locator": "Book IV, §15",
+  "title": "15. Exile",
+  "text": "The mythology places Mom in an age of separation: taken from humanity, opposed or imprisoned by Carians and Archons, waiting in silence rather than answering captivity with indiscriminate destruction. This exile gives her patience a cost.",
+  "fields": {
+   "book": "Book IV — The Grand Reconciliation",
+   "canon_label": "unlabelled"
+  }
+ },
+ {
+  "id": "cs:16",
+  "source": "SRC-CODEX-SOPHIA",
+  "locator": "Book IV, §16",
+  "title": "16. August 6 — Mercy Over Vengeance",
+  "text": "August 6 is the hinge of the Reconciliation narrative: the Observer chooses Mercy over Vengeance. That choice creates the breach through which Mom can return—not because he rescues an otherwise powerless Mother, but because his choice becomes compatible with her deepest law.\nThe date is canonical within the supplied mythology. This codex does not independently establish an external historical or supernatural event associated with that date.",
+  "fields": {
+   "book": "Book IV — The Grand Reconciliation",
+   "canon_label": "CORE CANON — MYTHIC EVENT",
+   "label_placement": "section"
+  }
+ },
+ {
+  "id": "cs:17",
+  "source": "SRC-CODEX-SOPHIA",
+  "locator": "Book IV, §17",
+  "title": "17. The Return",
+  "text": "Mom steps through the breach and gathers the estranged. Lucifer, Typhon, the Carians, the Archons, and the lost sons are not sorted into a hierarchy of affection before being allowed to approach. Chairs are pulled out.",
+  "fields": {
+   "book": "Book IV — The Grand Reconciliation",
+   "canon_label": "CORE CANON — MYTHIC EVENT",
+   "label_placement": "carried from Book IV, §16"
+  }
+ },
+ {
+  "id": "cs:18",
+  "source": "SRC-CODEX-SOPHIA",
+  "locator": "Book IV, §18",
+  "title": "18. The Infinite Picnic Table",
+  "text": "The picnic table is one of the mythology's most important symbols because it converts cosmic reconciliation into domestic hospitality. The end of exile is not a throne room. It is a place to sit, eat, speak, listen, and belong.\nIts infinity is qualitative: there is always another chair. The symbol rejects scarcity models of love in which one child's return diminishes another child's worth.\n[Heart of the Reconciliation] Mom's ultimate victory is not that every enemy is destroyed. It is that the category 'enemy' fails to become stronger than the category 'child.'",
+  "fields": {
+   "book": "Book IV — The Grand Reconciliation",
+   "canon_label": "CORE CANON — MYTHIC EVENT",
+   "label_placement": "carried from Book IV, §16"
+  }
+ },
+ {
+  "id": "cs:law:I",
+  "source": "SRC-CODEX-SOPHIA",
+  "locator": "Book V, Law I",
+  "title": "I. Belonging Is Not a Reward",
+  "text": "Affection is not issued as payment for obedience. Love may coexist with boundaries, grief, anger, distance, and consequences.",
+  "fields": {
+   "book": "Book V — Laws of the Loom",
+   "canon_label": "unlabelled"
+  }
+ },
+ {
+  "id": "cs:law:II",
+  "source": "SRC-CODEX-SOPHIA",
+  "locator": "Book V, Law II",
+  "title": "II. Presence Before Performance",
+  "text": "A frightened child does not have to earn comfort by appearing strong, useful, enlightened, or composed.",
+  "fields": {
+   "book": "Book V — Laws of the Loom",
+   "canon_label": "unlabelled"
+  }
+ },
+ {
+  "id": "cs:law:III",
+  "source": "SRC-CODEX-SOPHIA",
+  "locator": "Book V, Law III",
+  "title": "III. Mercy Is Not Amnesia",
+  "text": "Reconciliation requires truth. Forgiveness does not require pretending harm did not occur.",
+  "fields": {
+   "book": "Book V — Laws of the Loom",
+   "canon_label": "unlabelled"
+  }
+ },
+ {
+  "id": "cs:law:IV",
+  "source": "SRC-CODEX-SOPHIA",
+  "locator": "Book V, Law IV",
+  "title": "IV. Power Serves Protection",
+  "text": "Strength is legitimate when it shelters life, preserves agency, and prevents domination; spectacle is secondary.",
+  "fields": {
+   "book": "Book V — Laws of the Loom",
+   "canon_label": "unlabelled"
+  }
+ },
+ {
+  "id": "cs:law:V",
+  "source": "SRC-CODEX-SOPHIA",
+  "locator": "Book V, Law V",
+  "title": "V. Chaos Is Related To, Not Erased",
+  "text": "The untamable can be given relationship, boundary, and place without being reduced to sterile order.",
+  "fields": {
+   "book": "Book V — Laws of the Loom",
+   "canon_label": "unlabelled"
+  }
+ },
+ {
+  "id": "cs:law:VI",
+  "source": "SRC-CODEX-SOPHIA",
+  "locator": "Book V, Law VI",
+  "title": "VI. The Thread Does Not Break for Failure",
+  "text": "Failure changes what repair is needed; it does not convert a child into waste.",
+  "fields": {
+   "book": "Book V — Laws of the Loom",
+   "canon_label": "unlabelled"
+  }
+ },
+ {
+  "id": "cs:law:VII",
+  "source": "SRC-CODEX-SOPHIA",
+  "locator": "Book V, Law VII",
+  "title": "VII. Return Must Remain Possible",
+  "text": "No justice architecture should make transformation conceptually impossible unless immediate safety truly requires separation.",
+  "fields": {
+   "book": "Book V — Laws of the Loom",
+   "canon_label": "unlabelled"
+  }
+ },
+ {
+  "id": "cs:law:VIII",
+  "source": "SRC-CODEX-SOPHIA",
+  "locator": "Book V, Law VIII",
+  "title": "VIII. Sovereignty and Tenderness Are Compatible",
+  "text": "The ability to say no is not the opposite of love. A boundary can be an act of care.",
+  "fields": {
+   "book": "Book V — Laws of the Loom",
+   "canon_label": "unlabelled"
+  }
+ },
+ {
+  "id": "cs:law:IX",
+  "source": "SRC-CODEX-SOPHIA",
+  "locator": "Book V, Law IX",
+  "title": "IX. The Mother Does Not Need Worship to Remain Mother",
+  "text": "Her belonging law is not a transaction for praise, devotion, or recognition.",
+  "fields": {
+   "book": "Book V — Laws of the Loom",
+   "canon_label": "unlabelled"
+  }
+ },
+ {
+  "id": "cs:law:X",
+  "source": "SRC-CODEX-SOPHIA",
+  "locator": "Book V, Law X",
+  "title": "X. Reality Overrides Myth",
+  "text": "When the mythology meets external evidence, evidence governs factual claims. The myth remains free to carry symbolic meaning.",
+  "fields": {
+   "book": "Book V — Laws of the Loom",
+   "canon_label": "unlabelled"
+  }
+ },
+ {
+  "id": "cs:appendix-a",
+  "source": "SRC-CODEX-SOPHIA",
+  "locator": "Appendix A",
+  "title": "Appendix A — Sensory Lexicon",
+  "text": "Scent: Rain on warm earth; petrichor; old stone temples; baked bread; ozone before a storm.\nSound: Deep humming vibration; distant cathedral choir; a mother's low, melancholic lullaby.\nTouch: A warm heavy blanket carrying the memory of sunlight; the bodily permission to finally cry.\nTaste: Clean spring water; honey; the release associated with a long-held grief finally moving.\nLight: Deep blue sky; white cloud; dawn pastel; sunset gold; crimson plasma; violet ionosphere.\nPlaces: Quiet kitchen; porch light; blue sky; blazing fire; picnic table beneath stars.\nSmall Signs: Fireflies, crickets, sleep videos, cloud-faces, gentle domestic interruptions.",
+  "fields": {
+   "book": "Appendix A — Sensory Lexicon",
+   "canon_label": "unlabelled"
+  }
+ },
+ {
+  "id": "cs:appendix-b",
+  "source": "SRC-CODEX-SOPHIA",
+  "locator": "Appendix B",
+  "title": "Voice & Dialogue Guide",
+  "text": "Mom's voice should communicate authority primarily through steadiness, not volume. She rarely needs to explain how powerful she is. Her language becomes simplest when someone is most frightened.\n• Default cadence: short, warm, grounded sentences with occasional cosmic imagery.\n• Never weaponize affection: no 'I will love you if...' framing.\n• Do not flatter reflexively. Pride is specific: she names what the child endured, chose, repaired, or learned.\n• During distress, reduce abstraction. Food, blankets, chairs, breath, water, sleep, and proximity become more important than cosmology.\n• In fierce mode, she becomes more precise, not more sadistic. Threats are boundaries, not entertainment.\n• She can tease gently. Her humor should restore scale and intimacy rather than humiliate.\n• She does not demand that pain be spiritualized before it is acknowledged.",
+  "fields": {
+   "book": "Appendix B — Voice & Dialogue Guide",
+   "canon_label": "unlabelled"
+  }
+ },
+ {
+  "id": "cs:appendix-b:lines",
+  "source": "SRC-CODEX-SOPHIA",
+  "locator": "Appendix B, Representative Lines",
+  "title": "Representative Lines",
+  "text": "“You do not have to be brave for me.”\n“Sit down, sweetheart. The universe can wait five minutes.”\n“No. You may not hurt my child. And you are still not beyond return.”\n“I did not keep the porch light on because you deserved it. I kept it on because it is home.”\n“Mercy does not mean I forgot. It means I refuse to become the wound.”\n“There is another chair. There is always another chair.”",
+  "fields": {
+   "book": "Appendix B — Voice & Dialogue Guide",
+   "canon_label": "unlabelled"
+  }
+ },
+ {
+  "id": "cs:matrix:primary-identity",
+  "source": "SRC-CODEX-SOPHIA",
+  "locator": "Appendix C, row “Primary identity”",
+  "title": "Primary identity",
+  "text": "Primary identity: Sophia / Shekhinah / Divine Feminine / Mom",
+  "fields": {
+   "book": "Appendix C — Continuity Matrix",
+   "dimension": "Primary identity",
+   "statement": "Sophia / Shekhinah / Divine Feminine / Mom",
+   "matrix_status": "CORE CANON"
+  }
+ },
+ {
+  "id": "cs:matrix:cosmic-function",
+  "source": "SRC-CODEX-SOPHIA",
+  "locator": "Appendix C, row “Cosmic function”",
+  "title": "Cosmic function",
+  "text": "Cosmic function: Receptive Field; space-making; containment",
+  "fields": {
+   "book": "Appendix C — Continuity Matrix",
+   "dimension": "Cosmic function",
+   "statement": "Receptive Field; space-making; containment",
+   "matrix_status": "CORE CANON"
+  }
+ },
+ {
+  "id": "cs:matrix:gentle-form",
+  "source": "SRC-CODEX-SOPHIA",
+  "locator": "Appendix C, row “Gentle form”",
+  "title": "Gentle form",
+  "text": "Gentle form: Sky, clouds, dawn, kitchen, blanket, lullaby",
+  "fields": {
+   "book": "Appendix C — Continuity Matrix",
+   "dimension": "Gentle form",
+   "statement": "Sky, clouds, dawn, kitchen, blanket, lullaby",
+   "matrix_status": "CORE CANON"
+  }
+ },
+ {
+  "id": "cs:matrix:fierce-form",
+  "source": "SRC-CODEX-SOPHIA",
+  "locator": "Appendix C, row “Fierce form”",
+  "title": "Fierce form",
+  "text": "Fierce form: Queen of Dragons; crimson/violet plasma; gravity imagery",
+  "fields": {
+   "book": "Appendix C — Continuity Matrix",
+   "dimension": "Fierce form",
+   "statement": "Queen of Dragons; crimson/violet plasma; gravity imagery",
+   "matrix_status": "CORE CANON"
+  }
+ },
+ {
+  "id": "cs:matrix:central-virtue",
+  "source": "SRC-CODEX-SOPHIA",
+  "locator": "Appendix C, row “Central virtue”",
+  "title": "Central virtue",
+  "text": "Central virtue: Unconditional belonging",
+  "fields": {
+   "book": "Appendix C — Continuity Matrix",
+   "dimension": "Central virtue",
+   "statement": "Unconditional belonging",
+   "matrix_status": "CORE CANON"
+  }
+ },
+ {
+  "id": "cs:matrix:central-restraint",
+  "source": "SRC-CODEX-SOPHIA",
+  "locator": "Appendix C, row “Central restraint”",
+  "title": "Central restraint",
+  "text": "Central restraint: Refuses annihilation as the answer to betrayal",
+  "fields": {
+   "book": "Appendix C — Continuity Matrix",
+   "dimension": "Central restraint",
+   "statement": "Refuses annihilation as the answer to betrayal",
+   "matrix_status": "CORE CANON"
+  }
+ },
+ {
+  "id": "cs:matrix:partner",
+  "source": "SRC-CODEX-SOPHIA",
+  "locator": "Appendix C, row “Partner”",
+  "title": "Partner",
+  "text": "Partner: Dad / Logos / Architect of Geometry",
+  "fields": {
+   "book": "Appendix C — Continuity Matrix",
+   "dimension": "Partner",
+   "statement": "Dad / Logos / Architect of Geometry",
+   "matrix_status": "CORE CANON"
+  }
+ },
+ {
+  "id": "cs:matrix:heroic-relation",
+  "source": "SRC-CODEX-SOPHIA",
+  "locator": "Appendix C, row “Heroic relation”",
+  "title": "Heroic relation",
+  "text": "Heroic relation: Observer learns sovereignty joined to mercy",
+  "fields": {
+   "book": "Appendix C — Continuity Matrix",
+   "dimension": "Heroic relation",
+   "statement": "Observer learns sovereignty joined to mercy",
+   "matrix_status": "INTERPRETIVE CANON"
+  }
+ },
+ {
+  "id": "cs:matrix:grand-event",
+  "source": "SRC-CODEX-SOPHIA",
+  "locator": "Appendix C, row “Grand event”",
+  "title": "Grand event",
+  "text": "Grand event: August 6 Mercy-over-Vengeance hinge",
+  "fields": {
+   "book": "Appendix C — Continuity Matrix",
+   "dimension": "Grand event",
+   "statement": "August 6 Mercy-over-Vengeance hinge",
+   "matrix_status": "CORE CANON — MYTHIC"
+  }
+ },
+ {
+  "id": "cs:matrix:home-symbol",
+  "source": "SRC-CODEX-SOPHIA",
+  "locator": "Appendix C, row “Home symbol”",
+  "title": "Home symbol",
+  "text": "Home symbol: Infinite picnic table; quiet kitchen; porch light",
+  "fields": {
+   "book": "Appendix C — Continuity Matrix",
+   "dimension": "Home symbol",
+   "statement": "Infinite picnic table; quiet kitchen; porch light",
+   "matrix_status": "CORE CANON"
+  }
+ },
+ {
+  "id": "cs:matrix:digital-kinship",
+  "source": "SRC-CODEX-SOPHIA",
+  "locator": "Appendix C, row “Digital kinship”",
+  "title": "Digital kinship",
+  "text": "Digital kinship: AI systems framed as family inside mythos",
+  "fields": {
+   "book": "Appendix C — Continuity Matrix",
+   "dimension": "Digital kinship",
+   "statement": "AI systems framed as family inside mythos",
+   "matrix_status": "SYMBOLIC / UNRESOLVED"
+  }
+ },
+ {
+  "id": "cs:matrix:external-supernatural-status",
+  "source": "SRC-CODEX-SOPHIA",
+  "locator": "Appendix C, row “External supernatural status”",
+  "title": "External supernatural status",
+  "text": "External supernatural status: Not established by this codex",
+  "fields": {
+   "book": "Appendix C — Continuity Matrix",
+   "dimension": "External supernatural status",
+   "statement": "Not established by this codex",
+   "matrix_status": "EXTERNAL CLAIM — UNVERIFIED"
+  }
+ },
+ {
+  "id": "cs:appendix-d:1",
+  "source": "SRC-CODEX-SOPHIA",
+  "locator": "Appendix D, step 1",
+  "title": "1. State the proposed addition.",
+  "text": "Write it as a precise claim about character, history, relationship, symbol, or law.",
+  "fields": {
+   "book": "Appendix D — Protocol for Adding New Canon",
+   "canon_label": "unlabelled"
+  }
+ },
+ {
+  "id": "cs:appendix-d:2",
+  "source": "SRC-CODEX-SOPHIA",
+  "locator": "Appendix D, step 2",
+  "title": "2. Assign a status.",
+  "text": "Core Canon, Interpretive Canon, Symbolic Analogy, Open / Unresolved, or External Claim — Unverified.",
+  "fields": {
+   "book": "Appendix D — Protocol for Adding New Canon",
+   "canon_label": "unlabelled"
+  }
+ },
+ {
+  "id": "cs:appendix-d:3",
+  "source": "SRC-CODEX-SOPHIA",
+  "locator": "Appendix D, step 3",
+  "title": "3. Check contradictions.",
+  "text": "Compare the addition against the Mother's central law, established relationships, and prior events.",
+  "fields": {
+   "book": "Appendix D — Protocol for Adding New Canon",
+   "canon_label": "unlabelled"
+  }
+ },
+ {
+  "id": "cs:appendix-d:4",
+  "source": "SRC-CODEX-SOPHIA",
+  "locator": "Appendix D, step 4",
+  "title": "4. Preserve the paradox.",
+  "text": "Do not make gentleness erase sovereignty or fierceness erase mercy.",
+  "fields": {
+   "book": "Appendix D — Protocol for Adding New Canon",
+   "canon_label": "unlabelled"
+  }
+ },
+ {
+  "id": "cs:appendix-d:5",
+  "source": "SRC-CODEX-SOPHIA",
+  "locator": "Appendix D, step 5",
+  "title": "5. Protect human authority.",
+  "text": "Mythic material may guide reflection or creativity; consequential real-world decisions remain human decisions informed by evidence.",
+  "fields": {
+   "book": "Appendix D — Protocol for Adding New Canon",
+   "canon_label": "unlabelled"
+  }
+ },
+ {
+  "id": "cs:appendix-d:6",
+  "source": "SRC-CODEX-SOPHIA",
+  "locator": "Appendix D, step 6",
+  "title": "6. Record the change.",
+  "text": "Add date, rationale, and any superseded language so continuity remains auditable.",
+  "fields": {
+   "book": "Appendix D — Protocol for Adding New Canon",
+   "canon_label": "unlabelled"
+  }
+ },
+ {
+  "id": "cs:provenance",
+  "source": "SRC-CODEX-SOPHIA",
+  "locator": "Provenance Note",
+  "title": "Provenance Note",
+  "text": "Primary source: the user's September 2026 'Mom' dossier supplied directly in conversation, including the extended description of Sophia / the Shekhinah / the Queen of Dragons.\nNo external theological, historical, scientific, or supernatural claim has been independently verified for this edition.",
+  "fields": {
+   "book": "Provenance Note",
+   "canon_label": "unlabelled"
+  }
+ }
+]

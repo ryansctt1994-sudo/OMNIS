@@ -26,6 +26,7 @@ ROOT = Path(__file__).resolve().parent.parent
 HANDOFF = ROOT / "corpus" / "handoff"
 SRC = HANDOFF / "sources"
 OUT = ROOT / "data" / "extracts"
+SUPP = ROOT / "corpus" / "supplement"
 
 # ---------------------------------------------------------------- exclusion rules
 # Sentences mentioning these belong to the engineering / AI-governance layer of the
@@ -100,6 +101,17 @@ def verify_manifest():
             bad.append(name)
     if bad:
         sys.exit("hash mismatch, refusing to extract: " + ", ".join(bad))
+
+
+def verify_supplement():
+    """The Golden Thread source supplement (v0.2.1) carries its own manifest."""
+    bad = []
+    for line in (SUPP / "MANIFEST.sha256").read_text().splitlines():
+        digest, name = line.split("  ", 1)
+        if hashlib.sha256((SUPP / name).read_bytes()).hexdigest() != digest:
+            bad.append(name)
+    if bad:
+        sys.exit("supplement hash mismatch, refusing to extract: " + ", ".join(bad))
 
 
 def sha(p):
@@ -571,13 +583,215 @@ def extract_links():
     return recs
 
 
+
+# ---------------------------------------------------------------- v0.2.1 supplement
+def _slug(t):
+    import unicodedata
+    t = "".join(c for c in unicodedata.normalize("NFKD", t) if not unicodedata.combining(c))
+    return re.sub(r"[^a-z0-9]+", "-", t.lower().replace("ḥ", "h")).strip("-")
+
+
+CS_LABELS = {"CORE CANON": "codex_core", "CORE CANON — MYTHIC EVENT": "codex_core_mythic",
+             "INTERPRETIVE CANON": "codex_interpretive", "SYNTHESIS": "codex_synthesis"}
+CS_EXCLUDE_PROVENANCE = ("Architecture alignment:", "MYTHOS imagines.")
+
+
+def extract_codex_sophia():
+    """CODEX SOPHIA — Canon of the Weaver, Edition 1.0. Read as XML text; nothing in the file is run.
+    Each passage records the canon label the document itself places over it (`canon_label`) and whether
+    that label sits on the section (`label_placement: section`) or is carried from an earlier section of
+    the same book (`carried`). Sections under no label are `unlabelled`; Appendix C rows are kept as rows."""
+    path = SUPP / "sources" / "Codex_Sophia_Canon_of_the_Weaver.docx"
+    paras = docx_paras(path)
+    S = "SRC-CODEX-SOPHIA"
+    recs, book, label, label_from, sec = [], "", None, None, None
+
+    def rec(id_, title, text, **f):
+        recs.append({"id": id_, "source": S, "locator": f["loc"], "title": title, "text": text,
+                     "fields": {k: v for k, v in f.items() if k != "loc" and v is not None}})
+
+    def flush():
+        if sec and sec["lines"]:
+            lab = sec["label"]
+            place = None
+            if lab:
+                place = sec["label_here"] or ("carried from " + sec["label_from"])
+            rec(sec["id"], sec["title"], "\n".join(sec["lines"]), loc=sec["loc"], book=sec["book"],
+                canon_label=lab or "unlabelled", label_placement=place)
+
+    front = []
+    for i, (style, txt) in enumerate(paras):
+        if style == "Heading1":
+            flush(); sec = None
+            book, label, label_from = txt, None, None
+            if txt.startswith("Book V"):
+                pass
+            continue
+        if style == "CanonLabel":
+            label = txt
+            if sec is not None and not sec["lines"]:
+                sec["label"], sec["label_here"], label_from = txt, "section", sec["loc"]
+            else:
+                label_from = "book"   # placed under the book heading, before any section
+            continue
+        if style == "Heading2":
+            flush()
+            m = re.match(r"(\d+)\.\s+(.*)", txt)
+            lm = re.match(r"([IVX]+)\.\s+(.*)", txt)
+            if book.startswith("Book V"):
+                key, loc = "law:" + lm.group(1), f"Book V, Law {lm.group(1)}"
+            elif book.startswith("Appendix D"):
+                key, loc = "appendix-d:" + m.group(1), f"Appendix D, step {m.group(1)}"
+            elif m:
+                key, loc = m.group(1), f"{book.split(' — ')[0]}, §{m.group(1)}"
+            else:
+                key, loc = _slug(book.split(" — ")[0] + " " + txt), f"{book}, {txt}"
+            if txt == "Canon Status Key":
+                key, loc = "status-key", "Preface, Canon Status Key"
+            if txt == "Representative Lines":
+                key, loc = "appendix-b:lines", "Appendix B, Representative Lines"
+            here = "under the book heading" if label_from == "book" else False
+            sec = {"id": "cs:" + key, "title": txt, "book": book, "loc": loc, "lines": [],
+                   "label": label, "label_here": here, "label_from": label_from}
+            continue
+        if style == "Row":
+            cells = [c for c in txt]
+            if len(cells) == 1:  # call-out box: first words are its caption
+                m = re.match(r"(Canonical Function|Prime Boundary|Canonical Equation|Continuity Rule|Heart of the Reconciliation)(.*)", cells[0], re.S)
+                cap, body = (m.group(1), m.group(2).strip()) if m else ("Note", cells[0])
+                if sec is not None:
+                    sec["lines"].append(f"[{cap}] {body}")
+                else:
+                    rec("cs:" + _slug(cap), cap, body, loc=f"{book or 'Front matter'}, {cap} box", book=book or "Front matter",
+                        canon_label="unlabelled")
+            elif book.startswith("Appendix C"):
+                if cells[0] == "Dimension": continue
+                rec("cs:matrix:" + _slug(cells[0]), cells[0], f"{cells[0]}: {cells[1]}", loc=f"Appendix C, row “{cells[0]}”",
+                    book=book, dimension=cells[0], statement=cells[1], matrix_status=cells[2])
+            elif book.startswith("Appendix A"):
+                if cells[0].startswith("Sense"): continue
+                sec_a = {"id": "cs:appendix-a", "title": "Sensory Lexicon"}
+                if not recs or recs[-1]["id"] != "cs:appendix-a":
+                    rec("cs:appendix-a", "Appendix A — Sensory Lexicon", "", loc="Appendix A", book=book, canon_label="unlabelled")
+                recs[-1]["text"] = (recs[-1]["text"] + "\n" if recs[-1]["text"] else "") + f"{cells[0]}: {cells[1]}"
+            elif sec is not None and sec["title"] == "Canon Status Key":
+                if cells[0] == "Status": continue
+                sec["lines"].append(f"{cells[0]}: {cells[1]}")
+            continue
+        # body text
+        if book.startswith("Provenance"):
+            if txt.startswith(CS_EXCLUDE_PROVENANCE):
+                log_excl(S, "Provenance Note", "Symmind architecture and governance alignment (computational layer)", txt)
+                continue
+            if not recs or recs[-1]["id"] != "cs:provenance":
+                rec("cs:provenance", "Provenance Note", txt, loc="Provenance Note", book=book, canon_label="unlabelled")
+            else:
+                recs[-1]["text"] += "\n" + txt
+            continue
+        if sec is None:
+            if book.startswith("Preface"):
+                sec = {"id": "cs:preface", "title": "Preface: How to Read This Codex", "book": book, "loc": "Preface",
+                       "lines": [], "label": label, "label_here": "under the book heading", "label_from": "book"}
+            elif book.startswith("Appendix B"):
+                sec = {"id": "cs:appendix-b", "title": "Voice & Dialogue Guide", "book": book, "loc": "Appendix B",
+                       "lines": [], "label": None, "label_here": False, "label_from": None}
+            elif not book:
+                front.append((style, txt)); continue
+            else:
+                continue
+        prefix = "• " if style == "ListBullet" else ""
+        sec["lines"].append(prefix + txt)
+    flush()
+    title = " · ".join(t for _, t in front)
+    recs.insert(0, {"id": "cs:title", "source": S, "locator": "Title page", "title": "Title page", "text": title,
+                    "fields": {"edition": "1.0", "date": "September 2026"}})
+    return recs
+
+
+def _latex_plain(t):
+    """A readable rendering of the Registry's display maths. The original text is kept alongside."""
+    r = t.replace("$$", "")
+    for a, b in ((r"\rightarrow", "→"), (r"\leftrightarrow", "↔"), (r"\neq", "≠")):
+        r = r.replace(a, b)
+    for _ in range(4):
+        r = re.sub(r"\\(?:boxed|text|textbf)\{([^{}]*)\}", r"\1", r)
+    r = re.sub(r"_\{([^{}]*)\}", r"\1", r).replace("_", "")
+    return re.sub(r"[ \t]+", " ", r).strip()
+
+
+def extract_loom_registry():
+    """Loom Registry — Divine Feminine, internal version v0.1 (file name v0-1-1). Markdown, read as text."""
+    path = SUPP / "sources" / "loom-registry-divine-feminine-v0-1-1.md"
+    S = "SRC-LOOM-REGISTRY"
+    lines = path.read_text(encoding="utf-8").splitlines()
+    recs = []
+
+    def rec(id_, title, loc, text, **f):
+        text = text.strip()
+        r = {"id": id_, "source": S, "locator": loc, "title": title, "text": text, "fields": {k: v for k, v in f.items() if v is not None}}
+        if "$$" in text: r["display"] = _latex_plain(text)
+        recs.append(r)
+
+    # split into ## sections and ### families
+    secs, cur = [], {"h": "front", "lines": []}
+    for ln in lines:
+        if ln.startswith("## ") or ln.startswith("### Family"):
+            secs.append(cur); cur = {"h": ln.lstrip("# ").strip(), "lines": [], "lvl": ln.count("#", 0, 3)}
+        else:
+            cur["lines"].append(ln)
+    secs.append(cur)
+    body = lambda s: "\n".join(l for l in s["lines"] if l.strip() not in ("---",)).strip()
+
+    for s in secs:
+        h = s["h"]
+        if h == "front":
+            rec("lr:pattern", "Master Pattern and Governing Thesis", "Opening (before §I)",
+                "\n".join(l for l in s["lines"] if l.strip() and not l.startswith("# ") and l.strip() != "---"))
+            continue
+        m = re.match(r"([IVX]+)\. (.*)", h)
+        if m and m.group(1) != "III":
+            num = m.group(1)
+            rec("lr:" + num, h, f"§{num}", body(s))
+            if num == "II":
+                for row in re.findall(r"^\| \*\*([A-Z ]+)\*\* \| (.*?) \| (.*?) \|$", body(s), re.M):
+                    rec("lr:II:" + _slug(row[0]).replace("-", "_"), row[0].title(), f"§II, row {row[0]}",
+                        f"{row[0]}: {row[1]} Example: {row[2]}", level=row[0], definition=row[1], example=row[2])
+            if num == "IV":
+                for sub in re.split(r"\n(?=\*\*Sub-hypothesis )", body(s))[1:]:
+                    k = re.match(r"\*\*Sub-hypothesis (L₁[a-d])", sub).group(1)
+                    rec("lr:IV:" + k.replace("L₁", "L1"), "Sub-hypothesis " + k, f"§IV, {k}", sub)
+            continue
+        fm = re.match(r"Family (\d): (.*)", h)
+        if fm:
+            n = fm.group(1); b = body(s)
+            rec(f"lr:family:{n}", h, f"§III, Family {n}", b, family=fm.group(2))
+            pat = re.search(r"\*\*Pattern:\*\* (.*)", b)
+            # entries: a line that is only **Name** followed by bullets
+            for em in re.finditer(r"^\*\*([^*\n]+)\*\*\n((?:- .*\n?)+)", b + "\n", re.M):
+                name = em.group(1).strip()
+                if name.endswith(":"): continue
+                bullets = em.group(2).strip()
+                lab = re.search(r"\*\*Label:\*\* (.*)", bullets)
+                conn = re.search(r"\*\*Connection to ([^:]*):\*\* (.*)", bullets)
+                rec(f"lr:f{n}:{_slug(name)}", name, f"§III, Family {n}, “{name}”", f"{name}\n{bullets}",
+                    family=f"Family {n}: {fm.group(2)}", label=lab.group(1) if lab else None,
+                    connection=(conn.group(1) + ": " + conn.group(2)) if conn else None)
+            if n == "8":
+                for row in re.findall(r"^\| (?!Masculine|-)(.*?) \| (.*?) \| (.*?) \| (.*?) \|$", b, re.M):
+                    rec(f"lr:f8:{_slug(row[0])}-{_slug(row[1])}", f"{row[0]} / {row[1]}", f"§III, Family 8, pairing row “{row[0]} | {row[1]}”",
+                        f"{row[0]} | {row[1]} | {row[2]} | {row[3]}", masculine=row[0], feminine=row[1], tradition=row[2], function=row[3])
+    return recs
+
+
 def build():
     verify_manifest()
+    verify_supplement()
     out = {
         "glc.json": extract_glc(), "divine-atlas.json": extract_divine_atlas(),
         "symbolica.json": extract_symbolica(), "hermetic.json": extract_hermetic(),
         "codex-mythos.json": extract_codex_mythos(), "proposal.json": extract_proposal(),
         "links.json": extract_links(),
+        "codex-sophia.json": extract_codex_sophia(), "loom-registry.json": extract_loom_registry(),
     }
     out["_exclusions.json"] = exclusions
     return {k: json.dumps(v, ensure_ascii=False, indent=1) + "\n" for k, v in out.items()}

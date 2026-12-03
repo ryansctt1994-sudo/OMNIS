@@ -424,18 +424,43 @@
   },
   {
    "id": "work:codex-sophia",
-   "label": "CODEX SOPHIA",
+   "label": "CODEX SOPHIA — Canon of the Weaver",
    "kind": "work",
    "register": "original_mythology",
    "canon_standing": "unratified",
-   "status": "reference_only",
-   "gloss": "Provides relational symbolism.",
+   "status": "present",
+   "gloss": "Edition 1.0, September 2026. A mythic continuity reference for Mom: Sophia, the Shekhinah, the Queen of Dragons. Five books, ten laws.",
    "refs": [
     {
      "extract": "os:vision:codex-sophia"
     },
     {
      "extract": "links:codex-sophia-1-0"
+    },
+    {
+     "extract": "cs:title"
+    },
+    {
+     "extract": "cs:canonical-function"
+    },
+    {
+     "extract": "cs:preface"
+    }
+   ],
+   "history": [
+    {
+     "version": "v0.2",
+     "status": "reference_only",
+     "refs": [
+      "os:vision:codex-sophia",
+      "links:codex-sophia-1-0"
+     ],
+     "gloss": "Provides relational symbolism."
+    },
+    {
+     "version": "v0.2.1",
+     "status": "present",
+     "note": "Original recovered in the Golden Thread source supplement."
     }
    ]
   },
@@ -583,15 +608,36 @@
   },
   {
    "id": "work:loom-registry",
-   "label": "Loom Registry",
+   "label": "Loom Registry — Divine Feminine v0.1",
    "kind": "work",
    "register": "original_mythology",
    "canon_standing": "unratified",
-   "status": "reference_only",
-   "gloss": "Known by link only.",
+   "status": "present",
+   "gloss": "Eight comparative source families, master hypothesis L1, a four-level genealogy scale and constitutional boundaries. Opened 2026-08-14.",
    "refs": [
     {
      "extract": "links:loom-registry"
+    },
+    {
+     "extract": "lr:pattern"
+    },
+    {
+     "extract": "lr:VIII"
+    }
+   ],
+   "history": [
+    {
+     "version": "v0.2",
+     "status": "reference_only",
+     "refs": [
+      "links:loom-registry"
+     ],
+     "gloss": "Known by link only."
+    },
+    {
+     "version": "v0.2.1",
+     "status": "present",
+     "note": "Original recovered in the Golden Thread source supplement."
     }
    ]
   },
@@ -1048,15 +1094,34 @@
    "relation": "concerns",
    "to": "concept:sophia",
    "register": "original_mythology",
-   "evidence": "derived",
-   "canon_standing": "editorial_candidate",
+   "evidence": "textual",
+   "canon_standing": "unratified",
    "locator": {
-    "extract": "links:codex-sophia-1-0",
+    "extract": "cs:title",
     "also": [
-     "os:vision:codex-sophia"
+     "cs:1",
+     "links:codex-sophia-1-0"
     ]
    },
-   "note": "By title and stated role (relational symbolism). The manuscript was not retrieved."
+   "note": "CODEX SOPHIA's subject is Sophia (title page; Book I §1). The work itself is unratified portfolio material.",
+   "history": [
+    {
+     "version": "v0.2",
+     "evidence": "derived",
+     "canon_standing": "editorial_candidate",
+     "locator": {
+      "extract": "links:codex-sophia-1-0",
+      "also": [
+       "os:vision:codex-sophia"
+      ]
+     },
+     "note": "By title and stated role (relational symbolism). The manuscript was not retrieved."
+    },
+    {
+     "version": "v0.2.1",
+     "note": "The recovered text states the concern directly; the link no longer rests on the title alone."
+    }
+   ]
   },
   {
    "id": "e:lux:sphere:I>hosts>concept:monad",

@@ -271,3 +271,18 @@ textarea.json{width:100%;min-height:260px;background:var(--lapis);color:var(--ve
 .fbox>summary{cursor:pointer;font-family:var(--f-mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gilt);padding:6px 0;list-style-position:inside}
 .fbox .fbody{display:flex;flex-direction:column;gap:12px;padding:8px 0 6px}
 #folio2{scroll-margin-top:12px}
+/* v0.2.1: Codex standings, genealogy levels, provenance history */
+.st-codex_core,.st-codex_core_mythic{color:var(--r-myth);border-color:var(--r-myth)}
+.st-codex_interpretive,.st-codex_synthesis,.st-codex_symbolic_analogy{color:var(--r-cont);border-color:var(--r-cont)}
+.st-codex_symbolic_unresolved,.st-codex_open{color:var(--vellum-dim);border-style:dotted}
+.st-codex_external_unverified{color:var(--rubric);border-color:var(--rubric);border-style:dotted}
+.st-codex_unlabelled{color:var(--vellum-dim)}
+.chip[class*="gen-"]{border-style:double;border-width:3px;padding-top:0;padding-bottom:0}
+.gen-resonance{color:var(--r-cont)}.gen-structural_analogy{color:var(--r-theo)}
+.gen-possible_genealogy{color:var(--r-hist)}.gen-documented_genealogy{color:var(--gilt)}
+details.hist{margin-top:6px;font-size:.92rem}
+details.hist summary{cursor:pointer;font-family:var(--f-mono);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gilt-dim)}
+details.hist ol{margin:6px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
+details.hist li{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+details.hist .note{flex-basis:100%;margin:0}
+button.linkish{background:none;border:0;padding:0;color:var(--gilt);text-decoration:underline;cursor:pointer;font:inherit}

@@ -616,5 +616,17 @@
   "locator": "Standing of the Apocrypha",
   "reason": "governance sentence: Fail-closed",
   "excerpt": "Fail-closed. •ㅅ•"
+ },
+ {
+  "source": "SRC-CODEX-SOPHIA",
+  "locator": "Provenance Note",
+  "reason": "Symmind architecture and governance alignment (computational layer)",
+  "excerpt": "Architecture alignment: the broader Symmind corpus distinguishes symbolic or advisory material from authority-bearing execution. The Symmind-Orion 3-6-9 handoff"
+ },
+ {
+  "source": "SRC-CODEX-SOPHIA",
+  "locator": "Provenance Note",
+  "reason": "Symmind architecture and governance alignment (computational layer)",
+  "excerpt": "MYTHOS imagines. LOGOS verifies. PRAXIS implements. SYMMIND integrates. The human decides."
  }
 ]

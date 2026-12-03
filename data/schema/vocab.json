@@ -1,5 +1,5 @@
 {
-  "about": "Controlled vocabularies for the LUX ORDO knowledge graph. Every edge carries one value from each of relation, register, evidence and canon_standing. The four are independent: a relation can be textually attested and still be a modern interpretation; an edge can be canonical in the GOD/LOGOS CANON and still be a rejected identity.",
+  "about": "Controlled vocabularies for the LUX ORDO knowledge graph. Every edge carries one value from each of relation, register, evidence and canon_standing. The four are independent: a relation can be textually attested and still be a modern interpretation; an edge can be canonical in the GOD/LOGOS CANON and still be a rejected identity. A fifth, optional field, genealogy_level, carries the Loom Registry's intensity for comparative claims; textual attestation of two traditions is never by itself a genealogy.",
   "register": {
     "original_mythology": "LUX ORDO's own sacred narrative and symbolism (the Lattice, the Table, CHOIR archetypes, the Seven Spheres). Meaning, not history.",
     "historical_tradition": "What a religious or philosophical tradition, text or school has held, as reported in the corpus. Includes doctrine recorded descriptively.",
@@ -19,7 +19,7 @@
     "pairs_with": "Syzygy or pairing reported in a source.",
     "identified_with_in": "A named tradition identifies A with B. Recorded as that tradition's claim, not the graph's.",
     "associated_in_text": "A source passage associates A with B without identifying them.",
-    "transmission": "Documented historical influence or reception.",
+    "transmission": "Historical influence or reception claimed by a source. Read genealogy_level and evidence: a possible genealogy is not a documented one.",
     "reception_of": "A later reading or reworking of an earlier text or figure.",
     "resemblance": "Structural or functional similarity. No identity, shared origin or transmission is asserted.",
     "non_identity": "The source states that A and B are distinct.",
@@ -35,7 +35,10 @@
     "questions": "An open research question concerns A.",
     "classified_by": "A method or protocol applies to A.",
     "hosts": "A sphere of the Cathedral hosts this domain of inquiry.",
-    "concerns": "A work concerns A (by title or stated scope; content may be unavailable)."
+    "concerns": "A work concerns A (by title or stated scope; content may be unavailable).",
+    "form_of": "A named form or aspect of a figure, as the source lists it.",
+    "counterpart_in": "The same name appears in another work of the original mythology. Neither work states that they are one figure; always editorial.",
+    "not_established_as": "The source states that it does not establish A as B (for example, a mythic event as an external historical event)."
   },
   "evidence": {
     "textual": "The cited passage states this directly.",
@@ -57,7 +60,16 @@
     "canon_text": "Stated in the body of GOD/LOGOS CANON v1.0 without its own ledger entry.",
     "unratified": "Portfolio material with no ratification (SYMBOLICA, HERMETIC, Divine Atlas reports, the Lattice mythology, the OS proposal).",
     "apocryphal": "Retained in the Codex Mythos apocrypha, explicitly outside the canon.",
-    "editorial_candidate": "Added during this import. Not canonical, never promoted by import."
+    "editorial_candidate": "Added during this import. Not canonical, never promoted by import.",
+    "codex_core": "CODEX SOPHIA's own label CORE CANON: established in the mythic register by the Codex (from its source dossier). Mythic standing only; not ratified by GOD/LOGOS CANON and not evidence outside the myth.",
+    "codex_core_mythic": "CODEX SOPHIA's label CORE CANON — MYTHIC EVENT: canonical inside the mythology; no external historical or supernatural event is established.",
+    "codex_interpretive": "CODEX SOPHIA's label INTERPRETIVE CANON: a synthesis strongly implied by the dossier, used for coherence. Below core canon.",
+    "codex_synthesis": "CODEX SOPHIA's label SYNTHESIS (its Preface and status key): how the Codex asks to be read.",
+    "codex_symbolic_analogy": "CODEX SOPHIA's label SYMBOLIC ANALOGY: a metaphorical bridge to philosophy, theology, psychology or design.",
+    "codex_symbolic_unresolved": "CODEX SOPHIA's Appendix C status SYMBOLIC / UNRESOLVED: symbolic framing with the factual question kept open.",
+    "codex_open": "CODEX SOPHIA's label OPEN / UNRESOLVED: deliberately left undecided for future canon.",
+    "codex_external_unverified": "CODEX SOPHIA's label EXTERNAL CLAIM — UNVERIFIED: would need evidence outside the mythic register. Not established.",
+    "codex_unlabelled": "Stated in a section of CODEX SOPHIA that carries no canon label (Book III §§12–13, Book IV §15, the ten Laws, appendices). Not promoted to core."
   },
   "node_status": {
     "present": "Content is in the corpus.",
@@ -65,6 +77,13 @@
     "not_supplied": "Cited by a source but the work itself was not supplied.",
     "unrecovered": "Listed as missing. Not reconstructed.",
     "pending_audit": "The canon marks it pending primary-source audit.",
-    "unsourced_v0_1": "Written for First Light v0.1 without a corpus source. Quarantined: no edges."
+    "unsourced_v0_1": "Written for First Light v0.1 without a corpus source. Quarantined: no edges.",
+    "open": "The source deliberately leaves this unpopulated or undecided."
+  },
+  "genealogy": {
+    "resonance": "Loom Registry level RESONANCE: structural similarity; no historical claim.",
+    "structural_analogy": "Loom Registry level STRUCTURAL ANALOGY: same problem solved by similar symbolic grammar; genealogy unresolved.",
+    "possible_genealogy": "Loom Registry level POSSIBLE GENEALOGY: documented contact, plausible transmission, but not established.",
+    "documented_genealogy": "Loom Registry level DOCUMENTED GENEALOGY: explicit textual/historical evidence of transmission."
   }
 }

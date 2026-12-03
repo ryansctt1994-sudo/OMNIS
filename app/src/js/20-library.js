@@ -3,7 +3,7 @@
   "use strict";
   const { G, $, $$, esc, node, extract, LABEL } = LUX;
   const domainTitle = new Map(G.domains.map((d) => [d.id, d.title]));
-  const START = ["concept:sophia", "myth:golden-thread", "concept:logos", "concept:monad", "choir:council", "myth:table", "hist:tree-of-life", "concept:weaver"];
+  const START = ["concept:sophia", "sophia:mom", "myth:golden-thread", "loom:L1", "concept:logos", "concept:monad", "choir:council", "myth:table", "hist:tree-of-life", "concept:weaver"];
   const st = {
     q: "", domain: "all", relation: "all", standing: "all", hideEditorial: false,
     registers: new Set(Object.keys(G.vocab.register)), evidence: new Set(Object.keys(G.vocab.evidence)),
@@ -97,6 +97,15 @@
     }).join("")}</div></section>`;
   }
 
+  // Earlier standings stay visible: a recovered source changes an entry, it does not erase what it was.
+  function historyBlock(h, open) {
+    if (!h || !h.length) return "";
+    const row = (x) => `<li><b>${esc(x.version)}</b> ${[x.status && LUX.chip("status", x.status), x.evidence && LUX.chip("evidence", x.evidence), x.canon_standing && LUX.chip("canon_standing", x.canon_standing)].filter(Boolean).join("")}
+      ${x.locator ? `<span class="meta2">locator ${esc(x.locator.extract)}</span>` : ""}${x.note || x.gloss ? `<span class="note">${esc(x.note || x.gloss)}</span>` : ""}</li>`;
+    return `<details class="hist"${open ? " open" : ""}><summary>History · ${h.length} versions</summary><ol>${h.map(row).join("")}</ol></details>`;
+  }
+  LUX.historyBlock = historyBlock;
+
   function edgeRow(e, id) {
     const fromSide = e.from === id, other = node.get(fromSide ? e.to : e.from);
     const a = e.attributes || {};
@@ -106,7 +115,7 @@
       <span class="who"><span class="dir">${esc(LUX.relLabel(e, fromSide))}</span><button class="node" data-node="${esc(other.id)}">${esc(other.label)}</button>${ver}</span>
       ${LUX.edgeChips(e)}
       ${e.note ? `<span class="note">${esc(e.note)}</span>` : ""}${extra ? `<span class="note">${esc(extra)}</span>` : ""}
-      <span class="row">${locBtn(e.locator.extract)}${(e.locator.also || []).map(locBtn).join("")}</span></li>`;
+      <span class="row">${locBtn(e.locator.extract)}${(e.locator.also || []).map(locBtn).join("")}</span>${historyBlock(e.history)}</li>`;
   }
 
   function renderFolio() {
@@ -124,6 +133,7 @@
       ${n.gloss ? `<p class="gloss"><small>Editorial gloss</small>${esc(n.gloss)}</p>` : ""}
       ${attrs.length ? `<dl class="attrs">${attrs.map(([k, v]) => `<dt>${esc(k.replace(/_/g, " "))}</dt><dd>${fmtVal(v)}</dd>`).join("")}</dl>` : ""}
       ${renderVersions(n)}
+      ${n.history ? `<section class="sect"><h3>Provenance history</h3>${historyBlock(n.history, true)}</section>` : ""}
       <section class="sect"><h3>Source passages</h3>${n.refs.length ? `<ul class="passages">${n.refs.map((r) => `<li>${locBtn(r.extract)}</li>`).join("")}</ul>`
         : `<p class="empty">No passage in the corpus supports this entry. It is kept only so the v0.1 library is not silently lost.</p>`}</section>
       <section class="sect"><h3>Golden Thread</h3>

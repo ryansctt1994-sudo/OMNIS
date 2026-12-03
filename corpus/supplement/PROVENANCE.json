@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-03",
+  "sources": [
+    {
+      "path": "sources/Codex_Sophia_Canon_of_the_Weaver.docx",
+      "sha256": "5428fa4cf41166875f6445aa2f9d986bf0b383d611f8589ddbbfead490f9c842",
+      "bytes": 45719,
+      "source_urls": [
+        "https://docs.google.com/document/d/19IM0cuRbZRHndPEKIv5ncVSspnQhKqVe/edit",
+        "https://docs.google.com/document/d/1Vvj2Wdh670JoGjmiedgRFy87fawYCpWm/edit"
+      ],
+      "status": "original stored file bytes verified against Drive checksum",
+      "scope": "source preservation; no doctrinal or historical ratification",
+      "provenance_note": "September 5 and October 15 copies separately downloaded, both matched the same provider SHA-256. September source dossier not recovered."
+    },
+    {
+      "path": "sources/loom-registry-divine-feminine-v0-1-1.md",
+      "sha256": "05ff80724cb9b81f7d90981e7c2a2176575301a0b7df609dc39a979e52015480",
+      "bytes": 16868,
+      "source_urls": [
+        "https://docs.google.com/document/d/1rYsFoaUkKRa5r4pXVU_Qvmu-ZXmIIX10/edit"
+      ],
+      "status": "original stored file bytes verified against Drive checksum",
+      "scope": "source preservation; no doctrinal or historical ratification",
+      "provenance_note": "Filename v0-1-1, internal version v0.1; retain both designations."
+    }
+  ]
+}

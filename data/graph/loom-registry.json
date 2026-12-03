@@ -1,0 +1,1631 @@
+{
+ "domain": "loom-registry",
+ "title": "Loom Registry — Divine Feminine",
+ "nodes": [
+  {
+   "id": "loom:L1",
+   "label": "L1 — Feminine symbolism and transition functions",
+   "kind": "hypothesis",
+   "register": "theological_hypothesis",
+   "canon_standing": "unratified",
+   "status": "present",
+   "gloss": "“The feminine repeatedly appears where the hidden becomes active.” Not always, not universally, and not proof of one cosmic feminine entity.",
+   "refs": [
+    {
+     "extract": "lr:I"
+    },
+    {
+     "extract": "lr:pattern"
+    },
+    {
+     "extract": "lr:V"
+    }
+   ],
+   "attributes": {
+    "does_not_require": [
+     "All traditions using feminine symbolism",
+     "One universal feminine deity",
+     "Historical genealogy between unrelated traditions",
+     "Metaphysical identity of Sophia/Shakti/Mary/Mahādevī"
+    ]
+   }
+  },
+  {
+   "id": "loom:L1a",
+   "label": "L1a — Feminine ↔ Manifestation",
+   "kind": "hypothesis",
+   "register": "theological_hypothesis",
+   "canon_standing": "unratified",
+   "status": "present",
+   "gloss": null,
+   "refs": [
+    {
+     "extract": "lr:IV:L1a"
+    },
+    {
+     "extract": "lr:I"
+    }
+   ],
+   "attributes": {
+    "forge_export": "H₅ (testable later; no result supplied)"
+   }
+  },
+  {
+   "id": "loom:L1b",
+   "label": "L1b — Feminine ↔ Intelligibility",
+   "kind": "hypothesis",
+   "register": "theological_hypothesis",
+   "canon_standing": "unratified",
+   "status": "present",
+   "gloss": null,
+   "refs": [
+    {
+     "extract": "lr:IV:L1b"
+    },
+    {
+     "extract": "lr:I"
+    }
+   ],
+   "attributes": {
+    "forge_export": "H₆ (testable later; no result supplied)"
+   }
+  },
+  {
+   "id": "loom:L1c",
+   "label": "L1c — Feminine ↔ Generation",
+   "kind": "hypothesis",
+   "register": "theological_hypothesis",
+   "canon_standing": "unratified",
+   "status": "present",
+   "gloss": null,
+   "refs": [
+    {
+     "extract": "lr:IV:L1c"
+    },
+    {
+     "extract": "lr:I"
+    }
+   ],
+   "attributes": {
+    "forge_export": "H₇ (testable later; no result supplied)"
+   }
+  },
+  {
+   "id": "loom:L1d",
+   "label": "L1d — Feminine ↔ Mediation",
+   "kind": "hypothesis",
+   "register": "theological_hypothesis",
+   "canon_standing": "unratified",
+   "status": "present",
+   "gloss": null,
+   "refs": [
+    {
+     "extract": "lr:IV:L1d"
+    },
+    {
+     "extract": "lr:I"
+    }
+   ],
+   "attributes": {
+    "forge_export": "H₈ (testable later; no result supplied)"
+   }
+  },
+  {
+   "id": "method:genealogy-scale",
+   "label": "Loom genealogy scale",
+   "kind": "method",
+   "register": "method",
+   "canon_standing": "unratified",
+   "status": "present",
+   "gloss": "Four intensities: Resonance, Structural Analogy, Possible Genealogy, Documented Genealogy. “Do not collapse levels.”",
+   "refs": [
+    {
+     "extract": "lr:II"
+    },
+    {
+     "extract": "lr:II:resonance"
+    },
+    {
+     "extract": "lr:II:structural_analogy"
+    },
+    {
+     "extract": "lr:II:possible_genealogy"
+    },
+    {
+     "extract": "lr:II:documented_genealogy"
+    }
+   ],
+   "attributes": {
+    "levels": [
+     [
+      "RESONANCE",
+      "Structural similarity; no historical claim"
+     ],
+     [
+      "STRUCTURAL ANALOGY",
+      "Same problem solved by similar symbolic grammar; genealogy unresolved"
+     ],
+     [
+      "POSSIBLE GENEALOGY",
+      "Documented contact, plausible transmission, but not established"
+     ],
+     [
+      "DOCUMENTED GENEALOGY",
+      "Explicit textual/historical evidence of transmission"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "method:loom-boundaries",
+   "label": "Loom constitutional boundaries",
+   "kind": "method",
+   "register": "method",
+   "canon_standing": "unratified",
+   "status": "present",
+   "gloss": "“The Loom may wander. The Forge keeps the receipts.”",
+   "refs": [
+    {
+     "extract": "lr:VII"
+    }
+   ],
+   "attributes": {
+    "permitted": [
+     "Speculate aggressively about symbolic correspondences",
+     "Ask “What if?” questions without immediate warrant",
+     "Explore narrative grammars and metaphysical patterns",
+     "Claim RESONANCE and STRUCTURAL ANALOGY without genealogy",
+     "Develop mythic interpretations of measured patterns"
+    ],
+    "not_permitted": [
+     "Present speculation as Forge evidence",
+     "Collapse genealogy levels (RESONANCE ≠ DOCUMENTED)",
+     "Claim metaphysical identity of symbolic figures without evidence",
+     "Assert historical transmission without documentation",
+     "Treat symbolic elegance as truth"
+    ]
+   }
+  },
+  {
+   "id": "method:loom-protocol",
+   "label": "Loom working protocol",
+   "kind": "method",
+   "register": "method",
+   "canon_standing": "unratified",
+   "status": "present",
+   "gloss": "Registry open; families specified with source material identified; each claim to be labelled at the genealogy level it survives.",
+   "refs": [
+    {
+     "extract": "lr:VI"
+    }
+   ]
+  },
+  {
+   "id": "loom:family:1",
+   "label": "Loom Family 1: Wisdom / Intelligibility",
+   "kind": "family",
+   "register": "contemplative_interpretation",
+   "canon_standing": "unratified",
+   "status": "present",
+   "gloss": "A comparative grouping made by the Registry. Membership asserts no transmission between members.",
+   "refs": [
+    {
+     "extract": "lr:family:1"
+    }
+   ]
+  },
+  {
+   "id": "loom:family:2",
+   "label": "Loom Family 2: Power / Actualization",
+   "kind": "family",
+   "register": "contemplative_interpretation",
+   "canon_standing": "unratified",
+   "status": "present",
+   "gloss": "A comparative grouping made by the Registry. Membership asserts no transmission between members.",
+   "refs": [
+    {
+     "extract": "lr:family:2"
+    }
+   ]
+  },
+  {
+   "id": "loom:family:3",
+   "label": "Loom Family 3: Sovereignty / Ultimacy",
+   "kind": "family",
+   "register": "contemplative_interpretation",
+   "canon_standing": "unratified",
+   "status": "present",
+   "gloss": "A comparative grouping made by the Registry. Membership asserts no transmission between members.",
+   "refs": [
+    {
+     "extract": "lr:family:3"
+    }
+   ]
+  },
+  {
+   "id": "loom:family:4",
+   "label": "Loom Family 4: Generation / Motherhood",
+   "kind": "family",
+   "register": "contemplative_interpretation",
+   "canon_standing": "unratified",
+   "status": "present",
+   "gloss": "A comparative grouping made by the Registry. Membership asserts no transmission between members.",
+   "refs": [
+    {
+     "extract": "lr:family:4"
+    }
+   ]
+  },
+  {
+   "id": "loom:family:5",
+   "label": "Loom Family 5: Voice / Expression",
+   "kind": "family",
+   "register": "contemplative_interpretation",
+   "canon_standing": "unratified",
+   "status": "present",
+   "gloss": "A comparative grouping made by the Registry. Membership asserts no transmission between members.",
+   "refs": [
+    {
+     "extract": "lr:family:5"
+    }
+   ]
+  },
+  {
+   "id": "loom:family:6",
+   "label": "Loom Family 6: Threshold / Mediation",
+   "kind": "family",
+   "register": "contemplative_interpretation",
+   "canon_standing": "unratified",
+   "status": "present",
+   "gloss": "A comparative grouping made by the Registry. Membership asserts no transmission between members.",
+   "refs": [
+    {
+     "extract": "lr:family:6"
+    }
+   ]
+  },
+  {
+   "id": "loom:family:7",
+   "label": "Loom Family 7: Descent / Return",
+   "kind": "family",
+   "register": "contemplative_interpretation",
+   "canon_standing": "unratified",
+   "status": "present",
+   "gloss": "A comparative grouping made by the Registry. Membership asserts no transmission between members.",
+   "refs": [
+    {
+     "extract": "lr:family:7"
+    }
+   ]
+  },
+  {
+   "id": "loom:family:8",
+   "label": "Loom Family 8: Pairing / Syzygy",
+   "kind": "family",
+   "register": "contemplative_interpretation",
+   "canon_standing": "unratified",
+   "status": "present",
+   "gloss": "A comparative grouping made by the Registry. Membership asserts no transmission between members.",
+   "refs": [
+    {
+     "extract": "lr:family:8"
+    }
+   ],
+   "attributes": {
+    "loom_label": "STRUCTURAL ANALOGY across traditions",
+    "pairings": [
+     [
+      "Brahman",
+      "Māyā/Shakti",
+      "Vedānta",
+      "absolute/manifestive"
+     ],
+     [
+      "Father",
+      "Spirit/Sophia",
+      "Christian",
+      "source/mediating"
+     ],
+     [
+      "God",
+      "Wisdom/Logos",
+      "Jewish/Christian",
+      "transcendent/revelatory"
+     ],
+     [
+      "Monad",
+      "Sophia/Barbelo",
+      "Gnostic",
+      "hidden/emanatory"
+     ],
+     [
+      "Shiva",
+      "Shakti",
+      "Hindu/Tantric",
+      "transcendent/dynamic"
+     ]
+    ],
+    "critical_note": "The pairing itself may encode the U→I→W structure … But this is a symbolic pattern, not a metaphysical claim."
+   }
+  },
+  {
+   "id": "hist:saraswati",
+   "label": "Saraswati",
+   "kind": "deity",
+   "register": "historical_tradition",
+   "canon_standing": "unratified",
+   "status": "present",
+   "gloss": "Goddess of learning, arts, sciences and knowledge (as the Registry reports).",
+   "refs": [
+    {
+     "extract": "lr:f1:saraswati-vedic-hindu"
+    }
+   ]
+  },
+  {
+   "id": "hist:vac",
+   "label": "Vāc — Vedic Speech",
+   "kind": "deity",
+   "register": "historical_tradition",
+   "canon_standing": "unratified",
+   "status": "present",
+   "gloss": "Creative utterance, speech and language itself (as the Registry reports).",
+   "refs": [
+    {
+     "extract": "lr:f5:vac-vedic-feminine-speech"
+    },
+    {
+     "extract": "lr:f1:saraswati-vedic-hindu"
+    }
+   ]
+  },
+  {
+   "id": "hist:sakti-advaita",
+   "label": "Śakti in classical Advaita",
+   "kind": "concept",
+   "register": "historical_tradition",
+   "canon_standing": "unratified",
+   "status": "present",
+   "gloss": "Brahman's power; the dynamic principle of manifestation (as the Registry reports).",
+   "refs": [
+    {
+     "extract": "lr:f2:sakti-in-classical-advaita"
+    }
+   ]
+  },
+  {
+   "id": "hist:mahadevi",
+   "label": "Mahādevī",
+   "kind": "deity",
+   "register": "historical_tradition",
+   "canon_standing": "unratified",
+   "status": "present",
+   "gloss": "The Goddess as supreme reality: “One Goddess, many forms” (Devī Māhātmya, as the Registry reports).",
+   "refs": [
+    {
+     "extract": "lr:f3:mahadevi-hindu-goddess-traditions"
+    }
+   ]
+  },
+  {
+   "id": "hist:kali",
+   "label": "Kali",
+   "kind": "deity",
+   "register": "historical_tradition",
+   "canon_standing": "unratified",
+   "status": "present",
+   "gloss": "Destroyer and creator; time and transformation (as the Registry reports).",
+   "refs": [
+    {
+     "extract": "lr:f3:kali"
+    },
+    {
+     "extract": "lr:f7:kali-destruction-renewal"
+    }
+   ],
+   "attributes": {
+    "note": "Not merely “consort of Shiva” in all interpretations; some traditions center Kali as ultimate."
+   }
+  },
+  {
+   "id": "hist:durga",
+   "label": "Durgā",
+   "kind": "deity",
+   "register": "historical_tradition",
+   "canon_standing": "unratified",
+   "status": "present",
+   "gloss": "Warrior Goddess; slayer of demons (as the Registry reports).",
+   "refs": [
+    {
+     "extract": "lr:f3:durga-durga"
+    }
+   ]
+  },
+  {
+   "id": "hist:cosmic-mother",
+   "label": "Cosmic Mother archetypes",
+   "kind": "category",
+   "register": "contemplative_interpretation",
+   "canon_standing": "unratified",
+   "status": "present",
+   "gloss": "A cross-cultural category, not one tradition: Great Mother (ancient Near East), Gaia, Prithvi, earth goddesses.",
+   "refs": [
+    {
+     "extract": "lr:f4:cosmic-mother-archetypes"
+    }
+   ]
+  },
+  {
+   "id": "hist:theotokos",
+   "label": "Mary as Theotokos (God-bearer)",
+   "kind": "figure",
+   "register": "historical_tradition",
+   "canon_standing": "unratified",
+   "status": "present",
+   "gloss": "The one through whom incarnation occurs, in Orthodox and medieval theology (as the Registry reports).",
+   "refs": [
+    {
+     "extract": "lr:f4:mary-as-theotokos-god-bearer"
+    },
+    {
+     "extract": "lr:f6:theotokos-mary-consolidating-families-4-6"
+    }
+   ]
+  },
+  {
+   "id": "hist:shiva",
+   "label": "Shiva",
+   "kind": "deity",
+   "register": "historical_tradition",
+   "canon_standing": "unratified",
+   "status": "present",
+   "gloss": "Paired with Shakti in Hindu/Tantric traditions (as the Registry reports).",
+   "refs": [
+    {
+     "extract": "lr:f8:shiva-shakti"
+    }
+   ]
+  },
+  {
+   "id": "hist:descent-myths",
+   "label": "Goddess descent myths",
+   "kind": "category",
+   "register": "contemplative_interpretation",
+   "canon_standing": "unratified",
+   "status": "present",
+   "gloss": "Inanna (Sumerian), Persephone, Amaterasu.",
+   "refs": [
+    {
+     "extract": "lr:f7:goddess-descent-myths"
+    }
+   ],
+   "attributes": {
+    "genealogy_note": "These are cross-cultural and not genealogically related."
+   }
+  },
+  {
+   "id": "loom:feminine-angels",
+   "label": "Divine feminine angels and revelatory figures",
+   "kind": "category",
+   "register": "contemplative_interpretation",
+   "canon_standing": "unratified",
+   "status": "open",
+   "gloss": "Left open by the Registry: “To be populated from source work.”",
+   "refs": [
+    {
+     "extract": "lr:f6:divine-feminine-angels-revelatory-figures"
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "id": "e:loom:L1a>part_of>loom:L1",
+   "from": "loom:L1a",
+   "relation": "part_of",
+   "to": "loom:L1",
+   "register": "theological_hypothesis",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "lr:IV:L1a",
+    "also": [
+     "lr:I"
+    ]
+   }
+  },
+  {
+   "id": "e:loom:L1a>questions>hist:shakti",
+   "from": "loom:L1a",
+   "relation": "questions",
+   "to": "hist:shakti",
+   "register": "theological_hypothesis",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "lr:IV:L1a"
+   }
+  },
+  {
+   "id": "e:loom:L1a>questions>concept:sophia",
+   "from": "loom:L1a",
+   "relation": "questions",
+   "to": "concept:sophia",
+   "register": "theological_hypothesis",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "lr:IV:L1a"
+   }
+  },
+  {
+   "id": "e:loom:L1a>questions>hist:theotokos",
+   "from": "loom:L1a",
+   "relation": "questions",
+   "to": "hist:theotokos",
+   "register": "theological_hypothesis",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "lr:IV:L1a"
+   }
+  },
+  {
+   "id": "e:loom:L1b>part_of>loom:L1",
+   "from": "loom:L1b",
+   "relation": "part_of",
+   "to": "loom:L1",
+   "register": "theological_hypothesis",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "lr:IV:L1b",
+    "also": [
+     "lr:I"
+    ]
+   }
+  },
+  {
+   "id": "e:loom:L1b>questions>concept:sophia",
+   "from": "loom:L1b",
+   "relation": "questions",
+   "to": "concept:sophia",
+   "register": "theological_hypothesis",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "lr:IV:L1b"
+   }
+  },
+  {
+   "id": "e:loom:L1b>questions>hist:vac",
+   "from": "loom:L1b",
+   "relation": "questions",
+   "to": "hist:vac",
+   "register": "theological_hypothesis",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "lr:IV:L1b"
+   }
+  },
+  {
+   "id": "e:loom:L1b>questions>hist:saraswati",
+   "from": "loom:L1b",
+   "relation": "questions",
+   "to": "hist:saraswati",
+   "register": "theological_hypothesis",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "lr:IV:L1b"
+   }
+  },
+  {
+   "id": "e:loom:L1c>part_of>loom:L1",
+   "from": "loom:L1c",
+   "relation": "part_of",
+   "to": "loom:L1",
+   "register": "theological_hypothesis",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "lr:IV:L1c",
+    "also": [
+     "lr:I"
+    ]
+   }
+  },
+  {
+   "id": "e:loom:L1c>questions>hist:cosmic-mother",
+   "from": "loom:L1c",
+   "relation": "questions",
+   "to": "hist:cosmic-mother",
+   "register": "theological_hypothesis",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "lr:IV:L1c"
+   }
+  },
+  {
+   "id": "e:loom:L1c>questions>hist:mahadevi",
+   "from": "loom:L1c",
+   "relation": "questions",
+   "to": "hist:mahadevi",
+   "register": "theological_hypothesis",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "lr:IV:L1c"
+   }
+  },
+  {
+   "id": "e:loom:L1c>questions>hist:shakti",
+   "from": "loom:L1c",
+   "relation": "questions",
+   "to": "hist:shakti",
+   "register": "theological_hypothesis",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "lr:IV:L1c"
+   }
+  },
+  {
+   "id": "e:loom:L1d>part_of>loom:L1",
+   "from": "loom:L1d",
+   "relation": "part_of",
+   "to": "loom:L1",
+   "register": "theological_hypothesis",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "lr:IV:L1d",
+    "also": [
+     "lr:I"
+    ]
+   }
+  },
+  {
+   "id": "e:loom:L1d>questions>concept:sophia",
+   "from": "loom:L1d",
+   "relation": "questions",
+   "to": "concept:sophia",
+   "register": "theological_hypothesis",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "lr:IV:L1d"
+   }
+  },
+  {
+   "id": "e:loom:L1d>questions>hist:shakti",
+   "from": "loom:L1d",
+   "relation": "questions",
+   "to": "hist:shakti",
+   "register": "theological_hypothesis",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "lr:IV:L1d"
+   }
+  },
+  {
+   "id": "e:loom:L1d>questions>hist:theotokos",
+   "from": "loom:L1d",
+   "relation": "questions",
+   "to": "hist:theotokos",
+   "register": "theological_hypothesis",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "lr:IV:L1d"
+   }
+  },
+  {
+   "id": "e:loom:L1>part_of>work:loom-registry",
+   "from": "loom:L1",
+   "relation": "part_of",
+   "to": "work:loom-registry",
+   "register": "theological_hypothesis",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "lr:I"
+   }
+  },
+  {
+   "id": "e:work:loom-registry>classified_by>method:genealogy-scale",
+   "from": "work:loom-registry",
+   "relation": "classified_by",
+   "to": "method:genealogy-scale",
+   "register": "method",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "lr:II"
+   }
+  },
+  {
+   "id": "e:work:loom-registry>classified_by>method:loom-boundaries",
+   "from": "work:loom-registry",
+   "relation": "classified_by",
+   "to": "method:loom-boundaries",
+   "register": "method",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "lr:VII"
+   }
+  },
+  {
+   "id": "e:work:loom-registry>classified_by>method:loom-protocol",
+   "from": "work:loom-registry",
+   "relation": "classified_by",
+   "to": "method:loom-protocol",
+   "register": "method",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "lr:VI"
+   }
+  },
+  {
+   "id": "e:loom:family:1>part_of>work:loom-registry",
+   "from": "loom:family:1",
+   "relation": "part_of",
+   "to": "work:loom-registry",
+   "register": "contemplative_interpretation",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "lr:family:1"
+   }
+  },
+  {
+   "id": "e:loom:family:2>part_of>work:loom-registry",
+   "from": "loom:family:2",
+   "relation": "part_of",
+   "to": "work:loom-registry",
+   "register": "contemplative_interpretation",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "lr:family:2"
+   }
+  },
+  {
+   "id": "e:loom:family:3>part_of>work:loom-registry",
+   "from": "loom:family:3",
+   "relation": "part_of",
+   "to": "work:loom-registry",
+   "register": "contemplative_interpretation",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "lr:family:3"
+   }
+  },
+  {
+   "id": "e:loom:family:4>part_of>work:loom-registry",
+   "from": "loom:family:4",
+   "relation": "part_of",
+   "to": "work:loom-registry",
+   "register": "contemplative_interpretation",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "lr:family:4"
+   }
+  },
+  {
+   "id": "e:loom:family:5>part_of>work:loom-registry",
+   "from": "loom:family:5",
+   "relation": "part_of",
+   "to": "work:loom-registry",
+   "register": "contemplative_interpretation",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "lr:family:5"
+   }
+  },
+  {
+   "id": "e:loom:family:6>part_of>work:loom-registry",
+   "from": "loom:family:6",
+   "relation": "part_of",
+   "to": "work:loom-registry",
+   "register": "contemplative_interpretation",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "lr:family:6"
+   }
+  },
+  {
+   "id": "e:loom:family:7>part_of>work:loom-registry",
+   "from": "loom:family:7",
+   "relation": "part_of",
+   "to": "work:loom-registry",
+   "register": "contemplative_interpretation",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "lr:family:7"
+   }
+  },
+  {
+   "id": "e:loom:family:8>part_of>work:loom-registry",
+   "from": "loom:family:8",
+   "relation": "part_of",
+   "to": "work:loom-registry",
+   "register": "contemplative_interpretation",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "lr:family:8"
+   }
+  },
+  {
+   "id": "e:hist:wisdom-jewish>member_of>loom:family:1",
+   "from": "hist:wisdom-jewish",
+   "relation": "member_of",
+   "to": "loom:family:1",
+   "register": "contemplative_interpretation",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "lr:f1:hokhmah-hebrew-wisdom"
+   },
+   "note": "Family membership is the Registry's comparative grouping. A DOCUMENTED label records that the tradition is attested in texts; it is not a claim of transmission between members.",
+   "attributes": {
+    "loom_label": "DOCUMENTED (biblical witness)",
+    "connection": "P4/P8: C₃ (intelligibility) ↔ M₂ (epistemic mediation)"
+   }
+  },
+  {
+   "id": "e:hist:wisdom-jewish>performs_mediation>method:mediation:m2@loom-registry",
+   "from": "hist:wisdom-jewish",
+   "relation": "performs_mediation",
+   "to": "method:mediation:m2",
+   "register": "method",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "lr:f1:hokhmah-hebrew-wisdom"
+   },
+   "note": "As connected by the Loom Registry to “P8”, a mediation framework that was not supplied."
+  },
+  {
+   "id": "e:hist:sophia-philo>member_of>loom:family:1",
+   "from": "hist:sophia-philo",
+   "relation": "member_of",
+   "to": "loom:family:1",
+   "register": "contemplative_interpretation",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "lr:f1:sophia-greek-philo"
+   },
+   "note": "Family membership is the Registry's comparative grouping. A DOCUMENTED label records that the tradition is attested in texts; it is not a claim of transmission between members.",
+   "attributes": {
+    "loom_label": "DOCUMENTED (Philo corpus; late Second Temple environment)",
+    "connection": "P8: M₁ (causal) + M₂ (epistemic mediation)"
+   }
+  },
+  {
+   "id": "e:hist:sophia-philo>performs_mediation>method:mediation:m1@loom-registry",
+   "from": "hist:sophia-philo",
+   "relation": "performs_mediation",
+   "to": "method:mediation:m1",
+   "register": "method",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "lr:f1:sophia-greek-philo"
+   },
+   "note": "As connected by the Loom Registry to “P8”, a mediation framework that was not supplied."
+  },
+  {
+   "id": "e:hist:sophia-philo>performs_mediation>method:mediation:m2@loom-registry",
+   "from": "hist:sophia-philo",
+   "relation": "performs_mediation",
+   "to": "method:mediation:m2",
+   "register": "method",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "lr:f1:sophia-greek-philo"
+   },
+   "note": "As connected by the Loom Registry to “P8”, a mediation framework that was not supplied."
+  },
+  {
+   "id": "e:hist:logos-johannine>member_of>loom:family:1",
+   "from": "hist:logos-johannine",
+   "relation": "member_of",
+   "to": "loom:family:1",
+   "register": "contemplative_interpretation",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "lr:f1:johannine-logos-wisdom-synthesis"
+   },
+   "note": "Family membership is the Registry's comparative grouping. A DOCUMENTED label records that the tradition is attested in texts; it is not a claim of transmission between members.",
+   "attributes": {
+    "loom_label": "POSSIBLE GENEALOGY to Jewish Wisdom; structural/conceptual participation in Wisdom-Logos environment",
+    "connection": "P4/P8: Ultimate intelligibility expressed through Word"
+   }
+  },
+  {
+   "id": "e:hist:sophia-gnostic>member_of>loom:family:1",
+   "from": "hist:sophia-gnostic",
+   "relation": "member_of",
+   "to": "loom:family:1",
+   "register": "contemplative_interpretation",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "lr:f1:gnostic-sophia"
+   },
+   "note": "Family membership is the Registry's comparative grouping. A DOCUMENTED label records that the tradition is attested in texts; it is not a claim of transmission between members.",
+   "attributes": {
+    "loom_label": "STRUCTURAL ANALOGY to Jewish/Christian Wisdom; Gnostic distinctiveness acknowledged",
+    "connection": "P8: M₂ (epistemic) + M₃ (relational) mediation; knowledge = realization"
+   }
+  },
+  {
+   "id": "e:hist:sophia-gnostic>performs_mediation>method:mediation:m2",
+   "from": "hist:sophia-gnostic",
+   "relation": "performs_mediation",
+   "to": "method:mediation:m2",
+   "register": "method",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "lr:f1:gnostic-sophia"
+   },
+   "note": "As connected by the Loom Registry to “P8”, a mediation framework that was not supplied."
+  },
+  {
+   "id": "e:hist:sophia-gnostic>performs_mediation>method:mediation:m3",
+   "from": "hist:sophia-gnostic",
+   "relation": "performs_mediation",
+   "to": "method:mediation:m3",
+   "register": "method",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "lr:f1:gnostic-sophia"
+   },
+   "note": "As connected by the Loom Registry to “P8”, a mediation framework that was not supplied."
+  },
+  {
+   "id": "e:hist:saraswati>member_of>loom:family:1",
+   "from": "hist:saraswati",
+   "relation": "member_of",
+   "to": "loom:family:1",
+   "register": "contemplative_interpretation",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "lr:f1:saraswati-vedic-hindu"
+   },
+   "note": "Family membership is the Registry's comparative grouping. A DOCUMENTED label records that the tradition is attested in texts; it is not a claim of transmission between members.",
+   "attributes": {
+    "loom_label": "RESONANCE with Sophia family; no genealogy established",
+    "connection": "P4/P8: Intelligence + creative utterance"
+   }
+  },
+  {
+   "id": "e:hist:shakti>member_of>loom:family:2",
+   "from": "hist:shakti",
+   "relation": "member_of",
+   "to": "loom:family:2",
+   "register": "contemplative_interpretation",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "lr:f2:shakti-hindu-tantric"
+   },
+   "note": "Family membership is the Registry's comparative grouping. A DOCUMENTED label records that the tradition is attested in texts; it is not a claim of transmission between members.",
+   "attributes": {
+    "loom_label": "DOCUMENTED (Tantric sources, Devī Māhātmya)",
+    "connection": "P8: M₁ (causal mediation) strongest; Shakti \"makes things happen\""
+   }
+  },
+  {
+   "id": "e:hist:shakti>performs_mediation>method:mediation:m1@loom-registry",
+   "from": "hist:shakti",
+   "relation": "performs_mediation",
+   "to": "method:mediation:m1",
+   "register": "method",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "lr:f2:shakti-hindu-tantric",
+    "also": [
+     "lr:f6:shakti-consolidating-families-2-6"
+    ]
+   },
+   "note": "As connected by the Loom Registry to “P8”, a mediation framework that was not supplied."
+  },
+  {
+   "id": "e:hist:sakti-advaita>member_of>loom:family:2",
+   "from": "hist:sakti-advaita",
+   "relation": "member_of",
+   "to": "loom:family:2",
+   "register": "contemplative_interpretation",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "lr:f2:sakti-in-classical-advaita"
+   },
+   "note": "Family membership is the Registry's comparative grouping. A DOCUMENTED label records that the tradition is attested in texts; it is not a claim of transmission between members.",
+   "attributes": {
+    "loom_label": "DOCUMENTED within Advaita philosophy",
+    "connection": "P8: M₁ (causation through power) + M₄ (ontological: Shakti as principle of manifestation)"
+   }
+  },
+  {
+   "id": "e:hist:sakti-advaita>performs_mediation>method:mediation:m1",
+   "from": "hist:sakti-advaita",
+   "relation": "performs_mediation",
+   "to": "method:mediation:m1",
+   "register": "method",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "lr:f2:sakti-in-classical-advaita"
+   },
+   "note": "As connected by the Loom Registry to “P8”, a mediation framework that was not supplied."
+  },
+  {
+   "id": "e:hist:sakti-advaita>performs_mediation>method:mediation:m4",
+   "from": "hist:sakti-advaita",
+   "relation": "performs_mediation",
+   "to": "method:mediation:m4",
+   "register": "method",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "lr:f2:sakti-in-classical-advaita"
+   },
+   "note": "As connected by the Loom Registry to “P8”, a mediation framework that was not supplied."
+  },
+  {
+   "id": "e:hist:mahadevi>member_of>loom:family:3",
+   "from": "hist:mahadevi",
+   "relation": "member_of",
+   "to": "loom:family:3",
+   "register": "contemplative_interpretation",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "lr:f3:mahadevi-hindu-goddess-traditions"
+   },
+   "note": "Family membership is the Registry's comparative grouping. A DOCUMENTED label records that the tradition is attested in texts; it is not a claim of transmission between members.",
+   "attributes": {
+    "loom_label": "DOCUMENTED (Devī Māhātmya, Purāṇic traditions)",
+    "connection": "P2 (One–Many): Feminine solution to unity–multiplicity problem"
+   }
+  },
+  {
+   "id": "e:hist:mahadevi>performs_mediation>method:mediation:m4",
+   "from": "hist:mahadevi",
+   "relation": "performs_mediation",
+   "to": "method:mediation:m4",
+   "register": "method",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "lr:f3:mahadevi-hindu-goddess-traditions"
+   },
+   "note": "As connected by the Loom Registry to “P8”, a mediation framework that was not supplied."
+  },
+  {
+   "id": "e:hist:kali>member_of>loom:family:3",
+   "from": "hist:kali",
+   "relation": "member_of",
+   "to": "loom:family:3",
+   "register": "contemplative_interpretation",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "lr:f3:kali"
+   },
+   "note": "Family membership is the Registry's comparative grouping. A DOCUMENTED label records that the tradition is attested in texts; it is not a claim of transmission between members.",
+   "attributes": {
+    "loom_label": "DOCUMENTED (tantric and devotional traditions)"
+   }
+  },
+  {
+   "id": "e:hist:durga>member_of>loom:family:3",
+   "from": "hist:durga",
+   "relation": "member_of",
+   "to": "loom:family:3",
+   "register": "contemplative_interpretation",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "lr:f3:durga-durga"
+   },
+   "note": "Family membership is the Registry's comparative grouping. A DOCUMENTED label records that the tradition is attested in texts; it is not a claim of transmission between members.",
+   "attributes": {
+    "loom_label": "DOCUMENTED (Devī Māhātmya, Purāṇas)"
+   }
+  },
+  {
+   "id": "e:hist:cosmic-mother>member_of>loom:family:4",
+   "from": "hist:cosmic-mother",
+   "relation": "member_of",
+   "to": "loom:family:4",
+   "register": "contemplative_interpretation",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "lr:f4:cosmic-mother-archetypes"
+   },
+   "note": "Family membership is the Registry's comparative grouping. A DOCUMENTED label records that the tradition is attested in texts; it is not a claim of transmission between members."
+  },
+  {
+   "id": "e:hist:wisdom-jewish>member_of>loom:family:4",
+   "from": "hist:wisdom-jewish",
+   "relation": "member_of",
+   "to": "loom:family:4",
+   "register": "contemplative_interpretation",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "lr:f4:jewish-wisdom-as-mother"
+   },
+   "note": "Family membership is the Registry's comparative grouping. A DOCUMENTED label records that the tradition is attested in texts; it is not a claim of transmission between members.",
+   "attributes": {
+    "loom_label": "DOCUMENTED (biblical)"
+   }
+  },
+  {
+   "id": "e:hist:theotokos>member_of>loom:family:4",
+   "from": "hist:theotokos",
+   "relation": "member_of",
+   "to": "loom:family:4",
+   "register": "contemplative_interpretation",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "lr:f4:mary-as-theotokos-god-bearer"
+   },
+   "note": "Family membership is the Registry's comparative grouping. A DOCUMENTED label records that the tradition is attested in texts; it is not a claim of transmission between members.",
+   "attributes": {
+    "loom_label": "DOCUMENTED (theological tradition); distinct from earlier pagan mother-goddess traditions",
+    "connection": "P8: M₃ (relational) + M₄ (ontological): Mary as the one through whom incarnation occurs"
+   }
+  },
+  {
+   "id": "e:hist:theotokos>performs_mediation>method:mediation:m3",
+   "from": "hist:theotokos",
+   "relation": "performs_mediation",
+   "to": "method:mediation:m3",
+   "register": "method",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "lr:f4:mary-as-theotokos-god-bearer",
+    "also": [
+     "lr:f6:theotokos-mary-consolidating-families-4-6"
+    ]
+   },
+   "note": "As connected by the Loom Registry to “P8”, a mediation framework that was not supplied."
+  },
+  {
+   "id": "e:hist:theotokos>performs_mediation>method:mediation:m4",
+   "from": "hist:theotokos",
+   "relation": "performs_mediation",
+   "to": "method:mediation:m4",
+   "register": "method",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "lr:f4:mary-as-theotokos-god-bearer",
+    "also": [
+     "lr:f6:theotokos-mary-consolidating-families-4-6"
+    ]
+   },
+   "note": "As connected by the Loom Registry to “P8”, a mediation framework that was not supplied."
+  },
+  {
+   "id": "e:hist:vac>member_of>loom:family:5",
+   "from": "hist:vac",
+   "relation": "member_of",
+   "to": "loom:family:5",
+   "register": "contemplative_interpretation",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "lr:f5:vac-vedic-feminine-speech"
+   },
+   "note": "Family membership is the Registry's comparative grouping. A DOCUMENTED label records that the tradition is attested in texts; it is not a claim of transmission between members.",
+   "attributes": {
+    "loom_label": "DOCUMENTED (Vedic hymns, Upaniṣads)",
+    "connection": "P8: M₂ (epistemic/revelatory): speech makes the hidden knowable"
+   }
+  },
+  {
+   "id": "e:hist:vac>performs_mediation>method:mediation:m2",
+   "from": "hist:vac",
+   "relation": "performs_mediation",
+   "to": "method:mediation:m2",
+   "register": "method",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "lr:f5:vac-vedic-feminine-speech"
+   },
+   "note": "As connected by the Loom Registry to “P8”, a mediation framework that was not supplied."
+  },
+  {
+   "id": "e:concept:logos>member_of>loom:family:5",
+   "from": "concept:logos",
+   "relation": "member_of",
+   "to": "loom:family:5",
+   "register": "contemplative_interpretation",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "lr:f5:logos-but-note-often-masculine-in-greek"
+   },
+   "note": "Family membership is the Registry's comparative grouping. A DOCUMENTED label records that the tradition is attested in texts; it is not a claim of transmission between members.",
+   "attributes": {
+    "loom_label": "DOCUMENTED (Greek philosophy, Christian theology)"
+   }
+  },
+  {
+   "id": "e:hist:sophia-gnostic>member_of>loom:family:5",
+   "from": "hist:sophia-gnostic",
+   "relation": "member_of",
+   "to": "loom:family:5",
+   "register": "contemplative_interpretation",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "lr:f5:sophia-as-revealer-speaker"
+   },
+   "note": "Family membership is the Registry's comparative grouping. A DOCUMENTED label records that the tradition is attested in texts; it is not a claim of transmission between members.",
+   "attributes": {
+    "loom_label": "DOCUMENTED (Nag Hammadi texts)"
+   }
+  },
+  {
+   "id": "e:concept:sophia>member_of>loom:family:6",
+   "from": "concept:sophia",
+   "relation": "member_of",
+   "to": "loom:family:6",
+   "register": "contemplative_interpretation",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "lr:f6:sophia-consolidating-families-1-5-6"
+   },
+   "note": "The Registry consolidates its Sophia entries from Families 1, 5 and 6 here. The canon's rule that the senses of Sophia are distinct (GLC-008) still applies.",
+   "attributes": {
+    "connection": "P8, M₂: Sophia is the epistemic interface par excellence"
+   }
+  },
+  {
+   "id": "e:concept:sophia>performs_mediation>method:mediation:m2",
+   "from": "concept:sophia",
+   "relation": "performs_mediation",
+   "to": "method:mediation:m2",
+   "register": "method",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "lr:f6:sophia-consolidating-families-1-5-6"
+   },
+   "note": "As connected by the Loom Registry to “P8”, a mediation framework that was not supplied."
+  },
+  {
+   "id": "e:hist:shakti>member_of>loom:family:6",
+   "from": "hist:shakti",
+   "relation": "member_of",
+   "to": "loom:family:6",
+   "register": "contemplative_interpretation",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "lr:f6:shakti-consolidating-families-2-6"
+   },
+   "note": "Family membership is the Registry's comparative grouping. A DOCUMENTED label records that the tradition is attested in texts; it is not a claim of transmission between members.",
+   "attributes": {
+    "connection": "P8, M₁/M₄: Shakti owns both causal and ontological mediation"
+   }
+  },
+  {
+   "id": "e:hist:shakti>performs_mediation>method:mediation:m4@loom-registry",
+   "from": "hist:shakti",
+   "relation": "performs_mediation",
+   "to": "method:mediation:m4",
+   "register": "method",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "lr:f6:shakti-consolidating-families-2-6"
+   },
+   "note": "As connected by the Loom Registry to “P8”, a mediation framework that was not supplied."
+  },
+  {
+   "id": "e:hist:theotokos>member_of>loom:family:6",
+   "from": "hist:theotokos",
+   "relation": "member_of",
+   "to": "loom:family:6",
+   "register": "contemplative_interpretation",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "lr:f6:theotokos-mary-consolidating-families-4-6"
+   },
+   "note": "Family membership is the Registry's comparative grouping. A DOCUMENTED label records that the tradition is attested in texts; it is not a claim of transmission between members.",
+   "attributes": {
+    "connection": "P8, M₃/M₄: relational and ontological mediation"
+   }
+  },
+  {
+   "id": "e:loom:feminine-angels>member_of>loom:family:6",
+   "from": "loom:feminine-angels",
+   "relation": "member_of",
+   "to": "loom:family:6",
+   "register": "contemplative_interpretation",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "lr:f6:divine-feminine-angels-revelatory-figures"
+   },
+   "note": "Family membership is the Registry's comparative grouping. A DOCUMENTED label records that the tradition is attested in texts; it is not a claim of transmission between members."
+  },
+  {
+   "id": "e:hist:sophia-gnostic>member_of>loom:family:7",
+   "from": "hist:sophia-gnostic",
+   "relation": "member_of",
+   "to": "loom:family:7",
+   "register": "contemplative_interpretation",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "lr:f7:sophia-s-fall-gnostic"
+   },
+   "note": "Family membership is the Registry's comparative grouping. A DOCUMENTED label records that the tradition is attested in texts; it is not a claim of transmission between members.",
+   "attributes": {
+    "loom_label": "DOCUMENTED (Apocryphon of John, Tripartite Tractate)",
+    "connection": "P5/P6: Alienation and Return"
+   }
+  },
+  {
+   "id": "e:hist:kali>member_of>loom:family:7",
+   "from": "hist:kali",
+   "relation": "member_of",
+   "to": "loom:family:7",
+   "register": "contemplative_interpretation",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "lr:f7:kali-destruction-renewal"
+   },
+   "note": "Family membership is the Registry's comparative grouping. A DOCUMENTED label records that the tradition is attested in texts; it is not a claim of transmission between members.",
+   "attributes": {
+    "loom_label": "DOCUMENTED (Tantric sources)"
+   }
+  },
+  {
+   "id": "e:hist:descent-myths>member_of>loom:family:7",
+   "from": "hist:descent-myths",
+   "relation": "member_of",
+   "to": "loom:family:7",
+   "register": "contemplative_interpretation",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "lr:f7:goddess-descent-myths"
+   },
+   "note": "Family membership is the Registry's comparative grouping. A DOCUMENTED label records that the tradition is attested in texts; it is not a claim of transmission between members.",
+   "attributes": {
+    "loom_label": "DOCUMENTED (ancient Near Eastern, Mediterranean, Japanese traditions)"
+   }
+  },
+  {
+   "id": "e:hist:shiva>pairs_with>hist:shakti",
+   "from": "hist:shiva",
+   "relation": "pairs_with",
+   "to": "hist:shakti",
+   "register": "historical_tradition",
+   "evidence": "reported",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "lr:f8:shiva-shakti"
+   },
+   "note": "transcendent/dynamic (Hindu/Tantric)"
+  },
+  {
+   "id": "e:hist:brahman>pairs_with>hist:shakti",
+   "from": "hist:brahman",
+   "relation": "pairs_with",
+   "to": "hist:shakti",
+   "register": "historical_tradition",
+   "evidence": "reported",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "lr:f8:brahman-maya-shakti"
+   },
+   "note": "absolute/manifestive (Vedānta); the Registry writes Māyā/Shakti"
+  },
+  {
+   "id": "e:hist:monad-gnostic>pairs_with>hist:sophia-gnostic",
+   "from": "hist:monad-gnostic",
+   "relation": "pairs_with",
+   "to": "hist:sophia-gnostic",
+   "register": "historical_tradition",
+   "evidence": "reported",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "lr:f8:monad-sophia-barbelo"
+   },
+   "note": "hidden/emanatory (Gnostic); the Registry writes Sophia/Barbelo"
+  },
+  {
+   "id": "e:hist:sakti-advaita>associated_in_text>hist:brahman",
+   "from": "hist:sakti-advaita",
+   "relation": "associated_in_text",
+   "to": "hist:brahman",
+   "register": "historical_tradition",
+   "evidence": "reported",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "lr:f2:sakti-in-classical-advaita"
+   }
+  },
+  {
+   "id": "e:hist:vac>associated_in_text>hist:saraswati",
+   "from": "hist:vac",
+   "relation": "associated_in_text",
+   "to": "hist:saraswati",
+   "register": "historical_tradition",
+   "evidence": "reported",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "lr:f1:saraswati-vedic-hindu"
+   }
+  },
+  {
+   "id": "e:hist:mahadevi>associated_in_text>hist:kali",
+   "from": "hist:mahadevi",
+   "relation": "associated_in_text",
+   "to": "hist:kali",
+   "register": "historical_tradition",
+   "evidence": "reported",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "lr:f3:mahadevi-hindu-goddess-traditions"
+   },
+   "note": "“One Goddess, many forms”: Kali, Durga, Saraswati, Lakshmi"
+  },
+  {
+   "id": "e:hist:mahadevi>associated_in_text>hist:durga",
+   "from": "hist:mahadevi",
+   "relation": "associated_in_text",
+   "to": "hist:durga",
+   "register": "historical_tradition",
+   "evidence": "reported",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "lr:f3:mahadevi-hindu-goddess-traditions"
+   }
+  },
+  {
+   "id": "e:hist:mahadevi>associated_in_text>hist:saraswati",
+   "from": "hist:mahadevi",
+   "relation": "associated_in_text",
+   "to": "hist:saraswati",
+   "register": "historical_tradition",
+   "evidence": "reported",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "lr:f3:mahadevi-hindu-goddess-traditions"
+   }
+  },
+  {
+   "id": "e:hist:theotokos>non_identity>hist:cosmic-mother",
+   "from": "hist:theotokos",
+   "relation": "non_identity",
+   "to": "hist:cosmic-mother",
+   "register": "historical_tradition",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "lr:f4:mary-as-theotokos-god-bearer"
+   },
+   "note": "“Distinct from earlier pagan mother-goddess traditions.”"
+  },
+  {
+   "id": "e:hist:saraswati>resemblance>loom:family:1",
+   "from": "hist:saraswati",
+   "relation": "resemblance",
+   "to": "loom:family:1",
+   "register": "contemplative_interpretation",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "lr:f1:saraswati-vedic-hindu"
+   },
+   "note": "RESONANCE with the Sophia family; no genealogy established.",
+   "attributes": {
+    "genealogy_level": "resonance"
+   }
+  },
+  {
+   "id": "e:hist:sophia-gnostic>resemblance>hist:wisdom-jewish",
+   "from": "hist:sophia-gnostic",
+   "relation": "resemblance",
+   "to": "hist:wisdom-jewish",
+   "register": "contemplative_interpretation",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "lr:f1:gnostic-sophia"
+   },
+   "note": "STRUCTURAL ANALOGY to Jewish/Christian Wisdom; Gnostic distinctiveness acknowledged.",
+   "attributes": {
+    "genealogy_level": "structural_analogy"
+   }
+  },
+  {
+   "id": "e:hist:shakti>resemblance>concept:sophia@loom-registry",
+   "from": "hist:shakti",
+   "relation": "resemblance",
+   "to": "concept:sophia",
+   "register": "contemplative_interpretation",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "lr:II:resonance"
+   },
+   "note": "The Registry's own example of RESONANCE: alike in function, unrelated histories. The rejected identity claim (GLC-027) is a separate record.",
+   "attributes": {
+    "genealogy_level": "resonance"
+   }
+  },
+  {
+   "id": "e:hist:wisdom-jewish>transmission>hist:sophia-philo",
+   "from": "hist:wisdom-jewish",
+   "relation": "transmission",
+   "to": "hist:sophia-philo",
+   "register": "historical_tradition",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "lr:II:possible_genealogy"
+   },
+   "note": "POSSIBLE GENEALOGY: documented contact, plausible transmission, not established. The Registry's example continues to early Christian Logos traditions.",
+   "attributes": {
+    "genealogy_level": "possible_genealogy"
+   }
+  },
+  {
+   "id": "e:hist:wisdom-jewish>transmission>hist:logos-johannine",
+   "from": "hist:wisdom-jewish",
+   "relation": "transmission",
+   "to": "hist:logos-johannine",
+   "register": "historical_tradition",
+   "evidence": "disputed",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "lr:f1:johannine-logos-wisdom-synthesis",
+    "also": [
+     "lr:II:documented_genealogy"
+    ]
+   },
+   "note": "The Registry labels this POSSIBLE GENEALOGY in Family 1 but uses it as its example of DOCUMENTED GENEALOGY in §II (“direct dependence debated”). Kept as two versions.",
+   "attributes": {
+    "interpretation": "int:johannine-genealogy"
+   }
+  }
+ ]
+}

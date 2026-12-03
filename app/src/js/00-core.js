@@ -38,7 +38,11 @@
     evidence: { textual: "Textual", reported: "Reported", derived: "Derived · editorial", interpretive: "Interpretive", formal: "Formal",
                 disputed: "Disputed", rejected: "Rejected", unsupported: "Unsupported", pending: "Pending audit" },
     canon_standing: { glc_canonical: "Canon · canonical", glc_supported: "Canon · supported", glc_rejected: "Canon · rejected", glc_unsupported: "Canon · unsupported",
-                      glc_pending: "Canon · pending", canon_text: "Canon text", unratified: "Unratified", apocryphal: "Apocryphal", editorial_candidate: "Editorial candidate" },
+                      glc_pending: "Canon · pending", canon_text: "Canon text", unratified: "Unratified", apocryphal: "Apocryphal", editorial_candidate: "Editorial candidate",
+                      codex_core: "Codex · core canon", codex_core_mythic: "Codex · core · mythic event", codex_interpretive: "Codex · interpretive canon",
+                      codex_synthesis: "Codex · synthesis", codex_symbolic_analogy: "Codex · symbolic analogy", codex_symbolic_unresolved: "Codex · symbolic / unresolved",
+                      codex_open: "Codex · open", codex_external_unverified: "Codex · external claim, unverified", codex_unlabelled: "Codex · unlabelled" },
+    genealogy: { resonance: "Resonance", structural_analogy: "Structural analogy", possible_genealogy: "Possible genealogy", documented_genealogy: "Documented genealogy" },
     status: { present: "In corpus", reference_only: "Reference only", not_supplied: "Not supplied", unrecovered: "Unrecovered", pending_audit: "Pending audit",
               unsourced_v0_1: "v0.1 · no source", planned: "Planned", open: "Open", transcribed: "Transcribed" },
   };
@@ -53,17 +57,19 @@
     mapped_to: ["mapped to", "mapped from"], path_between: ["path to", "path from"], performs_mediation: ["performs", "performed by"],
     models: ["models", "modelled by"], tests: ["tests", "tested by"], advances: ["advances", "advanced by"], questions: ["asks about", "asked about by"],
     classified_by: ["classified by", "classifies"], hosts: ["hosts", "hosted by"], concerns: ["concerns", "concerned by"],
+    form_of: ["a form of", "has form"], counterpart_in: ["same name as (other work)", "same name as (other work)"],
+    not_established_as: ["not established as", "not established for"],
   };
   LUX.relLabel = (e, fromSide) => (LUX.REL[e.relation] || [e.relation, e.relation])[fromSide ? 0 : 1];
 
   LUX.chip = (kind, value, extra = "") => {
     if (!value) return "";
-    const cls = { register: "reg-", evidence: "ev-", canon_standing: "st-", status: "status-" }[kind] + value;
+    const cls = { register: "reg-", evidence: "ev-", canon_standing: "st-", status: "status-", genealogy: "gen-" }[kind] + value;
     const label = (LUX.LABEL[kind] && LUX.LABEL[kind][value]) || value;
     const title = (V[kind] && V[kind][value]) || (kind === "status" && V.node_status[value]) || "";
     return `<span class="chip ${cls} ${extra}" title="${LUX.esc(title)}">${LUX.esc(label)}</span>`;
   };
-  LUX.edgeChips = (e) => `<span class="chips">${LUX.chip("register", e.register)}${LUX.chip("evidence", e.evidence)}${LUX.chip("canon_standing", e.canon_standing)}</span>`;
+  LUX.edgeChips = (e) => `<span class="chips">${LUX.chip("register", e.register)}${LUX.chip("evidence", e.evidence)}${LUX.chip("canon_standing", e.canon_standing)}${e.attributes && e.attributes.genealogy_level ? LUX.chip("genealogy", e.attributes.genealogy_level) : ""}</span>`;
   LUX.regColor = (r) => LUX.css({ original_mythology: "--r-myth", historical_tradition: "--r-hist", theological_hypothesis: "--r-theo",
     contemplative_interpretation: "--r-cont", formal_model: "--r-form", method: "--r-meth" }[r] || "--vellum-dim");
   LUX.dashFor = (e) => (e.evidence === "derived" || e.canon_standing === "editorial_candidate" ? "5 4" :

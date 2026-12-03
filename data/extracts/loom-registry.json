@@ -1,0 +1,564 @@
+[
+ {
+  "id": "lr:pattern",
+  "source": "SRC-LOOM-REGISTRY",
+  "locator": "Opening (before §I)",
+  "title": "Master Pattern and Governing Thesis",
+  "text": "**Master Pattern:** Feminine symbolism is preferentially associated with metaphysical transition functions, particularly where the hidden/latent becomes visible/actual.\n**Governing Thesis:**\n$$\\boxed{\\text{The feminine repeatedly appears where the hidden becomes active.}}$$\nNot always. Not universally. Not proof of one cosmic feminine entity. A symbolic grammar worth pursuing.",
+  "fields": {},
+  "display": "**Master Pattern:** Feminine symbolism is preferentially associated with metaphysical transition functions, particularly where the hidden/latent becomes visible/actual.\n**Governing Thesis:**\nThe feminine repeatedly appears where the hidden becomes active.\nNot always. Not universally. Not proof of one cosmic feminine entity. A symbolic grammar worth pursuing."
+ },
+ {
+  "id": "lr:I",
+  "source": "SRC-LOOM-REGISTRY",
+  "locator": "§I",
+  "title": "I. MASTER HYPOTHESES (LOOM FAMILY L₁)",
+  "text": "$$\\boxed{L_1: \\text{Feminine symbolism preferentially associated with metaphysical transition functions}}$$\n\nSub-hypotheses:\n\n$$L_{1a}: \\text{feminine} \\leftrightarrow \\text{manifestation (U} \\rightarrow \\text{I} \\rightarrow \\text{W)}$$\n\n$$L_{1b}: \\text{feminine} \\leftrightarrow \\text{intelligibility (hidden} \\rightarrow \\text{knowable)}$$\n\n$$L_{1c}: \\text{feminine} \\leftrightarrow \\text{generation (unity} \\rightarrow \\text{multiplicity)}$$\n\n$$L_{1d}: \\text{feminine} \\leftrightarrow \\text{mediation (transcendence} \\rightarrow \\text{presence)}$$",
+  "fields": {},
+  "display": "L1: Feminine symbolism preferentially associated with metaphysical transition functions\n\nSub-hypotheses:\n\nL1a: feminine ↔ manifestation (U → I → W)\n\nL1b: feminine ↔ intelligibility (hidden → knowable)\n\nL1c: feminine ↔ generation (unity → multiplicity)\n\nL1d: feminine ↔ mediation (transcendence → presence)"
+ },
+ {
+  "id": "lr:II",
+  "source": "SRC-LOOM-REGISTRY",
+  "locator": "§II",
+  "title": "II. GENEALOGY SCALE",
+  "text": "Every Loom entry is labeled with one of four intensities:\n\n| Level | Definition | Example |\n|-------|-----------|---------|\n| **RESONANCE** | Structural similarity; no historical claim | Sophia ↔ Shakti in function, though unrelated histories |\n| **STRUCTURAL ANALOGY** | Same problem solved by similar symbolic grammar; genealogy unresolved | Both pair inaccessible ultimate with intelligible interface |\n| **POSSIBLE GENEALOGY** | Documented contact, plausible transmission, but not established | Jewish Wisdom → Philo → early Christian Logos traditions |\n| **DOCUMENTED GENEALOGY** | Explicit textual/historical evidence of transmission | Johannine Logos participates in Jewish Wisdom conceptual field; direct dependence debated |\n\n**Critical rule:** Do not collapse levels. RESONANCE ≠ STRUCTURAL ANALOGY ≠ POSSIBLE GENEALOGY ≠ DOCUMENTED GENEALOGY. Label each claim at the level it survives.",
+  "fields": {}
+ },
+ {
+  "id": "lr:II:resonance",
+  "source": "SRC-LOOM-REGISTRY",
+  "locator": "§II, row RESONANCE",
+  "title": "Resonance",
+  "text": "RESONANCE: Structural similarity; no historical claim Example: Sophia ↔ Shakti in function, though unrelated histories",
+  "fields": {
+   "level": "RESONANCE",
+   "definition": "Structural similarity; no historical claim",
+   "example": "Sophia ↔ Shakti in function, though unrelated histories"
+  }
+ },
+ {
+  "id": "lr:II:structural_analogy",
+  "source": "SRC-LOOM-REGISTRY",
+  "locator": "§II, row STRUCTURAL ANALOGY",
+  "title": "Structural Analogy",
+  "text": "STRUCTURAL ANALOGY: Same problem solved by similar symbolic grammar; genealogy unresolved Example: Both pair inaccessible ultimate with intelligible interface",
+  "fields": {
+   "level": "STRUCTURAL ANALOGY",
+   "definition": "Same problem solved by similar symbolic grammar; genealogy unresolved",
+   "example": "Both pair inaccessible ultimate with intelligible interface"
+  }
+ },
+ {
+  "id": "lr:II:possible_genealogy",
+  "source": "SRC-LOOM-REGISTRY",
+  "locator": "§II, row POSSIBLE GENEALOGY",
+  "title": "Possible Genealogy",
+  "text": "POSSIBLE GENEALOGY: Documented contact, plausible transmission, but not established Example: Jewish Wisdom → Philo → early Christian Logos traditions",
+  "fields": {
+   "level": "POSSIBLE GENEALOGY",
+   "definition": "Documented contact, plausible transmission, but not established",
+   "example": "Jewish Wisdom → Philo → early Christian Logos traditions"
+  }
+ },
+ {
+  "id": "lr:II:documented_genealogy",
+  "source": "SRC-LOOM-REGISTRY",
+  "locator": "§II, row DOCUMENTED GENEALOGY",
+  "title": "Documented Genealogy",
+  "text": "DOCUMENTED GENEALOGY: Explicit textual/historical evidence of transmission Example: Johannine Logos participates in Jewish Wisdom conceptual field; direct dependence debated",
+  "fields": {
+   "level": "DOCUMENTED GENEALOGY",
+   "definition": "Explicit textual/historical evidence of transmission",
+   "example": "Johannine Logos participates in Jewish Wisdom conceptual field; direct dependence debated"
+  }
+ },
+ {
+  "id": "lr:family:1",
+  "source": "SRC-LOOM-REGISTRY",
+  "locator": "§III, Family 1",
+  "title": "Family 1: Wisdom / Intelligibility",
+  "text": "**Pattern:** Feminine principle makes the divine order knowable, articulable, creative, transmissible.\n\n**Structural function:**\n$$\\text{Transcendence} \\rightarrow \\text{Intelligibility} \\rightarrow \\text{Manifest Order}$$\n\n**Primary sources:**\n\n**Ḥokhmāh (Hebrew Wisdom)**\n- Proverbs 8:22–31: Wisdom as first creation, present at the beginning, mediator of divine order\n- Wisdom as hypostasis: personified agent of divine will\n- Wisdom as teacher, revealer, maker of covenant\n- **Label:** DOCUMENTED (biblical witness)\n- **Connection to P4/P8:** C₃ (intelligibility) ↔ M₂ (epistemic mediation)\n\n**Sophia (Greek/Philo)**\n- Philo's Logos/Sophia distinction and identity (varies by text)\n- Sophia as divine power, wisdom, creative agent\n- Sophia as image and mediator between God and creation\n- **Label:** DOCUMENTED (Philo corpus; late Second Temple environment)\n- **Connection to P8:** M₁ (causal) + M₂ (epistemic mediation)\n\n**Johannine Logos/Wisdom synthesis**\n- John 1:1–18: Logos as divine, creative, revelatory\n- Logos as \"light\" and \"life\"\n- Logos as the principle that makes God known\n- **Label:** POSSIBLE GENEALOGY to Jewish Wisdom; structural/conceptual participation in Wisdom-Logos environment\n- **Connection to P4/P8:** Ultimate intelligibility expressed through Word\n\n**Gnostic Sophia**\n- Apocryphon of John: Sophia as Aeon, source of knowing\n- Sophia's emanation and fall; knowledge as liberation\n- Sophia as agent within divine pleroma\n- **Label:** STRUCTURAL ANALOGY to Jewish/Christian Wisdom; Gnostic distinctiveness acknowledged\n- **Connection to P8:** M₂ (epistemic) + M₃ (relational) mediation; knowledge = realization\n\n**Saraswati (Vedic/Hindu)**\n- Vāc (Vedic): speech, knowledge, creative utterance\n- Saraswati: Goddess of learning, arts, sciences, knowledge\n- Associated with Brahman and creative wisdom\n- **Label:** RESONANCE with Sophia family; no genealogy established\n- **Connection to P4/P8:** Intelligence + creative utterance",
+  "fields": {
+   "family": "Wisdom / Intelligibility"
+  },
+  "display": "**Pattern:** Feminine principle makes the divine order knowable, articulable, creative, transmissible.\n\n**Structural function:**\nTranscendence → Intelligibility → Manifest Order\n\n**Primary sources:**\n\n**Ḥokhmāh (Hebrew Wisdom)**\n- Proverbs 8:22–31: Wisdom as first creation, present at the beginning, mediator of divine order\n- Wisdom as hypostasis: personified agent of divine will\n- Wisdom as teacher, revealer, maker of covenant\n- **Label:** DOCUMENTED (biblical witness)\n- **Connection to P4/P8:** C₃ (intelligibility) ↔ M₂ (epistemic mediation)\n\n**Sophia (Greek/Philo)**\n- Philo's Logos/Sophia distinction and identity (varies by text)\n- Sophia as divine power, wisdom, creative agent\n- Sophia as image and mediator between God and creation\n- **Label:** DOCUMENTED (Philo corpus; late Second Temple environment)\n- **Connection to P8:** M₁ (causal) + M₂ (epistemic mediation)\n\n**Johannine Logos/Wisdom synthesis**\n- John 1:1–18: Logos as divine, creative, revelatory\n- Logos as \"light\" and \"life\"\n- Logos as the principle that makes God known\n- **Label:** POSSIBLE GENEALOGY to Jewish Wisdom; structural/conceptual participation in Wisdom-Logos environment\n- **Connection to P4/P8:** Ultimate intelligibility expressed through Word\n\n**Gnostic Sophia**\n- Apocryphon of John: Sophia as Aeon, source of knowing\n- Sophia's emanation and fall; knowledge as liberation\n- Sophia as agent within divine pleroma\n- **Label:** STRUCTURAL ANALOGY to Jewish/Christian Wisdom; Gnostic distinctiveness acknowledged\n- **Connection to P8:** M₂ (epistemic) + M₃ (relational) mediation; knowledge = realization\n\n**Saraswati (Vedic/Hindu)**\n- Vāc (Vedic): speech, knowledge, creative utterance\n- Saraswati: Goddess of learning, arts, sciences, knowledge\n- Associated with Brahman and creative wisdom\n- **Label:** RESONANCE with Sophia family; no genealogy established\n- **Connection to P4/P8:** Intelligence + creative utterance"
+ },
+ {
+  "id": "lr:f1:hokhmah-hebrew-wisdom",
+  "source": "SRC-LOOM-REGISTRY",
+  "locator": "§III, Family 1, “Ḥokhmāh (Hebrew Wisdom)”",
+  "title": "Ḥokhmāh (Hebrew Wisdom)",
+  "text": "Ḥokhmāh (Hebrew Wisdom)\n- Proverbs 8:22–31: Wisdom as first creation, present at the beginning, mediator of divine order\n- Wisdom as hypostasis: personified agent of divine will\n- Wisdom as teacher, revealer, maker of covenant\n- **Label:** DOCUMENTED (biblical witness)\n- **Connection to P4/P8:** C₃ (intelligibility) ↔ M₂ (epistemic mediation)",
+  "fields": {
+   "family": "Family 1: Wisdom / Intelligibility",
+   "label": "DOCUMENTED (biblical witness)",
+   "connection": "P4/P8: C₃ (intelligibility) ↔ M₂ (epistemic mediation)"
+  }
+ },
+ {
+  "id": "lr:f1:sophia-greek-philo",
+  "source": "SRC-LOOM-REGISTRY",
+  "locator": "§III, Family 1, “Sophia (Greek/Philo)”",
+  "title": "Sophia (Greek/Philo)",
+  "text": "Sophia (Greek/Philo)\n- Philo's Logos/Sophia distinction and identity (varies by text)\n- Sophia as divine power, wisdom, creative agent\n- Sophia as image and mediator between God and creation\n- **Label:** DOCUMENTED (Philo corpus; late Second Temple environment)\n- **Connection to P8:** M₁ (causal) + M₂ (epistemic mediation)",
+  "fields": {
+   "family": "Family 1: Wisdom / Intelligibility",
+   "label": "DOCUMENTED (Philo corpus; late Second Temple environment)",
+   "connection": "P8: M₁ (causal) + M₂ (epistemic mediation)"
+  }
+ },
+ {
+  "id": "lr:f1:johannine-logos-wisdom-synthesis",
+  "source": "SRC-LOOM-REGISTRY",
+  "locator": "§III, Family 1, “Johannine Logos/Wisdom synthesis”",
+  "title": "Johannine Logos/Wisdom synthesis",
+  "text": "Johannine Logos/Wisdom synthesis\n- John 1:1–18: Logos as divine, creative, revelatory\n- Logos as \"light\" and \"life\"\n- Logos as the principle that makes God known\n- **Label:** POSSIBLE GENEALOGY to Jewish Wisdom; structural/conceptual participation in Wisdom-Logos environment\n- **Connection to P4/P8:** Ultimate intelligibility expressed through Word",
+  "fields": {
+   "family": "Family 1: Wisdom / Intelligibility",
+   "label": "POSSIBLE GENEALOGY to Jewish Wisdom; structural/conceptual participation in Wisdom-Logos environment",
+   "connection": "P4/P8: Ultimate intelligibility expressed through Word"
+  }
+ },
+ {
+  "id": "lr:f1:gnostic-sophia",
+  "source": "SRC-LOOM-REGISTRY",
+  "locator": "§III, Family 1, “Gnostic Sophia”",
+  "title": "Gnostic Sophia",
+  "text": "Gnostic Sophia\n- Apocryphon of John: Sophia as Aeon, source of knowing\n- Sophia's emanation and fall; knowledge as liberation\n- Sophia as agent within divine pleroma\n- **Label:** STRUCTURAL ANALOGY to Jewish/Christian Wisdom; Gnostic distinctiveness acknowledged\n- **Connection to P8:** M₂ (epistemic) + M₃ (relational) mediation; knowledge = realization",
+  "fields": {
+   "family": "Family 1: Wisdom / Intelligibility",
+   "label": "STRUCTURAL ANALOGY to Jewish/Christian Wisdom; Gnostic distinctiveness acknowledged",
+   "connection": "P8: M₂ (epistemic) + M₃ (relational) mediation; knowledge = realization"
+  }
+ },
+ {
+  "id": "lr:f1:saraswati-vedic-hindu",
+  "source": "SRC-LOOM-REGISTRY",
+  "locator": "§III, Family 1, “Saraswati (Vedic/Hindu)”",
+  "title": "Saraswati (Vedic/Hindu)",
+  "text": "Saraswati (Vedic/Hindu)\n- Vāc (Vedic): speech, knowledge, creative utterance\n- Saraswati: Goddess of learning, arts, sciences, knowledge\n- Associated with Brahman and creative wisdom\n- **Label:** RESONANCE with Sophia family; no genealogy established\n- **Connection to P4/P8:** Intelligence + creative utterance",
+  "fields": {
+   "family": "Family 1: Wisdom / Intelligibility",
+   "label": "RESONANCE with Sophia family; no genealogy established",
+   "connection": "P4/P8: Intelligence + creative utterance"
+  }
+ },
+ {
+  "id": "lr:family:2",
+  "source": "SRC-LOOM-REGISTRY",
+  "locator": "§III, Family 2",
+  "title": "Family 2: Power / Actualization",
+  "text": "**Pattern:** Feminine principle is dynamic creative force, making the potential actual, the transcendent manifest.\n\n**Structural function:**\n$$\\text{Transcendent Potential} \\rightarrow \\text{Feminine Dynamic} \\rightarrow \\text{Manifest World}$$\n\n**Primary sources:**\n\n**Shakti (Hindu/Tantric)**\n- Shakti as supreme power (not subordinate consort in all traditions)\n- Shakti as kundalini, cosmic energy, creative force\n- Shakti as simultaneously transcendent and immanent\n- Shakti as the actualizing principle through which Brahman manifests\n- **Key Shakta text:** Devī Māhātmya: Goddess as supreme reality, source of all power\n- **Label:** DOCUMENTED (Tantric sources, Devī Māhātmya)\n- **Connection to P8:** M₁ (causal mediation) strongest; Shakti \"makes things happen\"\n- **Critical distinction:** Some traditions treat Shakti as Ultimate itself (not interface); others as dynamic principle of Brahman\n\n**Śakti in classical Advaita**\n- Brahman's power; the dynamic principle of manifestation\n- Māyā as Shakti (though distinctions exist)\n- **Label:** DOCUMENTED within Advaita philosophy\n- **Connection to P8:** M₁ (causation through power) + M₄ (ontological: Shakti as principle of manifestation)",
+  "fields": {
+   "family": "Power / Actualization"
+  },
+  "display": "**Pattern:** Feminine principle is dynamic creative force, making the potential actual, the transcendent manifest.\n\n**Structural function:**\nTranscendent Potential → Feminine Dynamic → Manifest World\n\n**Primary sources:**\n\n**Shakti (Hindu/Tantric)**\n- Shakti as supreme power (not subordinate consort in all traditions)\n- Shakti as kundalini, cosmic energy, creative force\n- Shakti as simultaneously transcendent and immanent\n- Shakti as the actualizing principle through which Brahman manifests\n- **Key Shakta text:** Devī Māhātmya: Goddess as supreme reality, source of all power\n- **Label:** DOCUMENTED (Tantric sources, Devī Māhātmya)\n- **Connection to P8:** M₁ (causal mediation) strongest; Shakti \"makes things happen\"\n- **Critical distinction:** Some traditions treat Shakti as Ultimate itself (not interface); others as dynamic principle of Brahman\n\n**Śakti in classical Advaita**\n- Brahman's power; the dynamic principle of manifestation\n- Māyā as Shakti (though distinctions exist)\n- **Label:** DOCUMENTED within Advaita philosophy\n- **Connection to P8:** M₁ (causation through power) + M₄ (ontological: Shakti as principle of manifestation)"
+ },
+ {
+  "id": "lr:f2:shakti-hindu-tantric",
+  "source": "SRC-LOOM-REGISTRY",
+  "locator": "§III, Family 2, “Shakti (Hindu/Tantric)”",
+  "title": "Shakti (Hindu/Tantric)",
+  "text": "Shakti (Hindu/Tantric)\n- Shakti as supreme power (not subordinate consort in all traditions)\n- Shakti as kundalini, cosmic energy, creative force\n- Shakti as simultaneously transcendent and immanent\n- Shakti as the actualizing principle through which Brahman manifests\n- **Key Shakta text:** Devī Māhātmya: Goddess as supreme reality, source of all power\n- **Label:** DOCUMENTED (Tantric sources, Devī Māhātmya)\n- **Connection to P8:** M₁ (causal mediation) strongest; Shakti \"makes things happen\"\n- **Critical distinction:** Some traditions treat Shakti as Ultimate itself (not interface); others as dynamic principle of Brahman",
+  "fields": {
+   "family": "Family 2: Power / Actualization",
+   "label": "DOCUMENTED (Tantric sources, Devī Māhātmya)",
+   "connection": "P8: M₁ (causal mediation) strongest; Shakti \"makes things happen\""
+  }
+ },
+ {
+  "id": "lr:f2:sakti-in-classical-advaita",
+  "source": "SRC-LOOM-REGISTRY",
+  "locator": "§III, Family 2, “Śakti in classical Advaita”",
+  "title": "Śakti in classical Advaita",
+  "text": "Śakti in classical Advaita\n- Brahman's power; the dynamic principle of manifestation\n- Māyā as Shakti (though distinctions exist)\n- **Label:** DOCUMENTED within Advaita philosophy\n- **Connection to P8:** M₁ (causation through power) + M₄ (ontological: Shakti as principle of manifestation)",
+  "fields": {
+   "family": "Family 2: Power / Actualization",
+   "label": "DOCUMENTED within Advaita philosophy",
+   "connection": "P8: M₁ (causation through power) + M₄ (ontological: Shakti as principle of manifestation)"
+  }
+ },
+ {
+  "id": "lr:family:3",
+  "source": "SRC-LOOM-REGISTRY",
+  "locator": "§III, Family 3",
+  "title": "Family 3: Sovereignty / Ultimacy",
+  "text": "**Pattern:** Feminine divinity as supreme reality itself, not merely intermediary.\n\n**Structural function:**\n$$\\boxed{\\text{One Feminine Ultimate} \\rightarrow \\text{Many Feminine Forms/Functions}}$$\n\n**Primary sources:**\n\n**Mahādevī (Hindu Goddess traditions)**\n- Devī Māhātmya: Goddess as Paraśakti, supreme power, ultimate reality\n- \"One Goddess, many forms\": Kali, Durga, Saraswati, Lakshmi as manifestations of one divine feminine\n- Mahādevī as mother of gods, source, supreme\n- **Label:** DOCUMENTED (Devī Māhātmya, Purāṇic traditions)\n- **Connection to P2 (One–Many):** Feminine solution to unity–multiplicity problem\n- **Connection to P8:** M₄ (ontological): Mahādevī is the ultimate ontological principle\n\n**Kali**\n- Destroyer and creator; time and transformation\n- Kali as fierce, liberating, ultimate reality\n- Kali beyond dualism\n- **Label:** DOCUMENTED (tantric and devotional traditions)\n- **Note:** Not merely \"consort of Shiva\" in all interpretations; some traditions center Kali as ultimate\n\n**Durga/Durgā**\n- Slayer of demons; warrior Goddess\n- Source of cosmic order; triumph of divine feminine over chaos\n- **Label:** DOCUMENTED (Devī Māhātmya, Purāṇas)",
+  "fields": {
+   "family": "Sovereignty / Ultimacy"
+  },
+  "display": "**Pattern:** Feminine divinity as supreme reality itself, not merely intermediary.\n\n**Structural function:**\nOne Feminine Ultimate → Many Feminine Forms/Functions\n\n**Primary sources:**\n\n**Mahādevī (Hindu Goddess traditions)**\n- Devī Māhātmya: Goddess as Paraśakti, supreme power, ultimate reality\n- \"One Goddess, many forms\": Kali, Durga, Saraswati, Lakshmi as manifestations of one divine feminine\n- Mahādevī as mother of gods, source, supreme\n- **Label:** DOCUMENTED (Devī Māhātmya, Purāṇic traditions)\n- **Connection to P2 (One–Many):** Feminine solution to unity–multiplicity problem\n- **Connection to P8:** M₄ (ontological): Mahādevī is the ultimate ontological principle\n\n**Kali**\n- Destroyer and creator; time and transformation\n- Kali as fierce, liberating, ultimate reality\n- Kali beyond dualism\n- **Label:** DOCUMENTED (tantric and devotional traditions)\n- **Note:** Not merely \"consort of Shiva\" in all interpretations; some traditions center Kali as ultimate\n\n**Durga/Durgā**\n- Slayer of demons; warrior Goddess\n- Source of cosmic order; triumph of divine feminine over chaos\n- **Label:** DOCUMENTED (Devī Māhātmya, Purāṇas)"
+ },
+ {
+  "id": "lr:f3:mahadevi-hindu-goddess-traditions",
+  "source": "SRC-LOOM-REGISTRY",
+  "locator": "§III, Family 3, “Mahādevī (Hindu Goddess traditions)”",
+  "title": "Mahādevī (Hindu Goddess traditions)",
+  "text": "Mahādevī (Hindu Goddess traditions)\n- Devī Māhātmya: Goddess as Paraśakti, supreme power, ultimate reality\n- \"One Goddess, many forms\": Kali, Durga, Saraswati, Lakshmi as manifestations of one divine feminine\n- Mahādevī as mother of gods, source, supreme\n- **Label:** DOCUMENTED (Devī Māhātmya, Purāṇic traditions)\n- **Connection to P2 (One–Many):** Feminine solution to unity–multiplicity problem\n- **Connection to P8:** M₄ (ontological): Mahādevī is the ultimate ontological principle",
+  "fields": {
+   "family": "Family 3: Sovereignty / Ultimacy",
+   "label": "DOCUMENTED (Devī Māhātmya, Purāṇic traditions)",
+   "connection": "P2 (One–Many): Feminine solution to unity–multiplicity problem"
+  }
+ },
+ {
+  "id": "lr:f3:kali",
+  "source": "SRC-LOOM-REGISTRY",
+  "locator": "§III, Family 3, “Kali”",
+  "title": "Kali",
+  "text": "Kali\n- Destroyer and creator; time and transformation\n- Kali as fierce, liberating, ultimate reality\n- Kali beyond dualism\n- **Label:** DOCUMENTED (tantric and devotional traditions)\n- **Note:** Not merely \"consort of Shiva\" in all interpretations; some traditions center Kali as ultimate",
+  "fields": {
+   "family": "Family 3: Sovereignty / Ultimacy",
+   "label": "DOCUMENTED (tantric and devotional traditions)"
+  }
+ },
+ {
+  "id": "lr:f3:durga-durga",
+  "source": "SRC-LOOM-REGISTRY",
+  "locator": "§III, Family 3, “Durga/Durgā”",
+  "title": "Durga/Durgā",
+  "text": "Durga/Durgā\n- Slayer of demons; warrior Goddess\n- Source of cosmic order; triumph of divine feminine over chaos\n- **Label:** DOCUMENTED (Devī Māhātmya, Purāṇas)",
+  "fields": {
+   "family": "Family 3: Sovereignty / Ultimacy",
+   "label": "DOCUMENTED (Devī Māhātmya, Purāṇas)"
+  }
+ },
+ {
+  "id": "lr:family:4",
+  "source": "SRC-LOOM-REGISTRY",
+  "locator": "§III, Family 4",
+  "title": "Family 4: Generation / Motherhood",
+  "text": "**Pattern:** Feminine as source of multiplicity through generative act. Encodes the One–Many transition through biological/cosmic metaphor.\n\n**Structural function:**\n$$\\boxed{\\text{One Source (Mother)} \\rightarrow \\text{Birth} \\rightarrow \\text{Many Beings}}$$\n\n**Primary sources:**\n\n**Cosmic Mother archetypes**\n- Mother as womb, matrix, fertile source\n- Generation without ceasing to be source\n- Nourishment, protection, creative power through birth\n- **Cross-cultural examples:** Great Mother (ancient Near East), Gaia (Hellenic), Prithvi (Vedic), Earth goddesses\n\n**Jewish Wisdom as Mother**\n- Proverbs 8: Wisdom as mother, nurturer\n- Wisdom as life-giver\n- **Label:** DOCUMENTED (biblical)\n\n**Mary as Theotokos (God-bearer)**\n- Not merely mother in biological sense\n- Cosmic significance in Orthodox/medieval theology\n- Mary as matrix through which the divine enters manifestation\n- Mary as threshold between transcendence and incarnation\n- **Label:** DOCUMENTED (theological tradition); distinct from earlier pagan mother-goddess traditions\n- **Connection to P8:** M₃ (relational) + M₄ (ontological): Mary as the one through whom incarnation occurs",
+  "fields": {
+   "family": "Generation / Motherhood"
+  },
+  "display": "**Pattern:** Feminine as source of multiplicity through generative act. Encodes the One–Many transition through biological/cosmic metaphor.\n\n**Structural function:**\nOne Source (Mother) → Birth → Many Beings\n\n**Primary sources:**\n\n**Cosmic Mother archetypes**\n- Mother as womb, matrix, fertile source\n- Generation without ceasing to be source\n- Nourishment, protection, creative power through birth\n- **Cross-cultural examples:** Great Mother (ancient Near East), Gaia (Hellenic), Prithvi (Vedic), Earth goddesses\n\n**Jewish Wisdom as Mother**\n- Proverbs 8: Wisdom as mother, nurturer\n- Wisdom as life-giver\n- **Label:** DOCUMENTED (biblical)\n\n**Mary as Theotokos (God-bearer)**\n- Not merely mother in biological sense\n- Cosmic significance in Orthodox/medieval theology\n- Mary as matrix through which the divine enters manifestation\n- Mary as threshold between transcendence and incarnation\n- **Label:** DOCUMENTED (theological tradition); distinct from earlier pagan mother-goddess traditions\n- **Connection to P8:** M₃ (relational) + M₄ (ontological): Mary as the one through whom incarnation occurs"
+ },
+ {
+  "id": "lr:f4:cosmic-mother-archetypes",
+  "source": "SRC-LOOM-REGISTRY",
+  "locator": "§III, Family 4, “Cosmic Mother archetypes”",
+  "title": "Cosmic Mother archetypes",
+  "text": "Cosmic Mother archetypes\n- Mother as womb, matrix, fertile source\n- Generation without ceasing to be source\n- Nourishment, protection, creative power through birth\n- **Cross-cultural examples:** Great Mother (ancient Near East), Gaia (Hellenic), Prithvi (Vedic), Earth goddesses",
+  "fields": {
+   "family": "Family 4: Generation / Motherhood"
+  }
+ },
+ {
+  "id": "lr:f4:jewish-wisdom-as-mother",
+  "source": "SRC-LOOM-REGISTRY",
+  "locator": "§III, Family 4, “Jewish Wisdom as Mother”",
+  "title": "Jewish Wisdom as Mother",
+  "text": "Jewish Wisdom as Mother\n- Proverbs 8: Wisdom as mother, nurturer\n- Wisdom as life-giver\n- **Label:** DOCUMENTED (biblical)",
+  "fields": {
+   "family": "Family 4: Generation / Motherhood",
+   "label": "DOCUMENTED (biblical)"
+  }
+ },
+ {
+  "id": "lr:f4:mary-as-theotokos-god-bearer",
+  "source": "SRC-LOOM-REGISTRY",
+  "locator": "§III, Family 4, “Mary as Theotokos (God-bearer)”",
+  "title": "Mary as Theotokos (God-bearer)",
+  "text": "Mary as Theotokos (God-bearer)\n- Not merely mother in biological sense\n- Cosmic significance in Orthodox/medieval theology\n- Mary as matrix through which the divine enters manifestation\n- Mary as threshold between transcendence and incarnation\n- **Label:** DOCUMENTED (theological tradition); distinct from earlier pagan mother-goddess traditions\n- **Connection to P8:** M₃ (relational) + M₄ (ontological): Mary as the one through whom incarnation occurs",
+  "fields": {
+   "family": "Family 4: Generation / Motherhood",
+   "label": "DOCUMENTED (theological tradition); distinct from earlier pagan mother-goddess traditions",
+   "connection": "P8: M₃ (relational) + M₄ (ontological): Mary as the one through whom incarnation occurs"
+  }
+ },
+ {
+  "id": "lr:family:5",
+  "source": "SRC-LOOM-REGISTRY",
+  "locator": "§III, Family 5",
+  "title": "Family 5: Voice / Expression",
+  "text": "**Pattern:** Feminine as the utterance through which silent intelligence becomes manifest reality.\n\n**Structural function:**\n$$\\boxed{\\text{Silence} \\rightarrow \\text{Voice} \\rightarrow \\text{Form}}$$\n\nor:\n\n$$\\boxed{\\text{Intelligence} \\rightarrow \\text{Word} \\rightarrow \\text{Creation}}$$\n\n**Primary sources:**\n\n**Vāc (Vedic Feminine Speech)**\n- Vāc as creative utterance, speech, language itself\n- Vāc as intermediary between divine thought and manifest world\n- Vāc as the power through which creation occurs\n- Vāc present at cosmic origin; Vāc as gateway to the divine\n- **Label:** DOCUMENTED (Vedic hymns, Upaniṣads)\n- **Connection to P8:** M₂ (epistemic/revelatory): speech makes the hidden knowable\n\n**Logos (but note: often masculine in Greek)**\n- Logos as word, reason, creative principle\n- Logos as intermediary between the intelligible and sensible\n- **Note:** Logos is typically masculine in Greek sources but sometimes paired with or mediated through feminine figures\n- **Label:** DOCUMENTED (Greek philosophy, Christian theology)\n\n**Sophia as Revealer/Speaker**\n- Sophia in Gnostic texts as speaker of revelation\n- Sophia's words as salvific\n- **Label:** DOCUMENTED (Nag Hammadi texts)",
+  "fields": {
+   "family": "Voice / Expression"
+  },
+  "display": "**Pattern:** Feminine as the utterance through which silent intelligence becomes manifest reality.\n\n**Structural function:**\nSilence → Voice → Form\n\nor:\n\nIntelligence → Word → Creation\n\n**Primary sources:**\n\n**Vāc (Vedic Feminine Speech)**\n- Vāc as creative utterance, speech, language itself\n- Vāc as intermediary between divine thought and manifest world\n- Vāc as the power through which creation occurs\n- Vāc present at cosmic origin; Vāc as gateway to the divine\n- **Label:** DOCUMENTED (Vedic hymns, Upaniṣads)\n- **Connection to P8:** M₂ (epistemic/revelatory): speech makes the hidden knowable\n\n**Logos (but note: often masculine in Greek)**\n- Logos as word, reason, creative principle\n- Logos as intermediary between the intelligible and sensible\n- **Note:** Logos is typically masculine in Greek sources but sometimes paired with or mediated through feminine figures\n- **Label:** DOCUMENTED (Greek philosophy, Christian theology)\n\n**Sophia as Revealer/Speaker**\n- Sophia in Gnostic texts as speaker of revelation\n- Sophia's words as salvific\n- **Label:** DOCUMENTED (Nag Hammadi texts)"
+ },
+ {
+  "id": "lr:f5:vac-vedic-feminine-speech",
+  "source": "SRC-LOOM-REGISTRY",
+  "locator": "§III, Family 5, “Vāc (Vedic Feminine Speech)”",
+  "title": "Vāc (Vedic Feminine Speech)",
+  "text": "Vāc (Vedic Feminine Speech)\n- Vāc as creative utterance, speech, language itself\n- Vāc as intermediary between divine thought and manifest world\n- Vāc as the power through which creation occurs\n- Vāc present at cosmic origin; Vāc as gateway to the divine\n- **Label:** DOCUMENTED (Vedic hymns, Upaniṣads)\n- **Connection to P8:** M₂ (epistemic/revelatory): speech makes the hidden knowable",
+  "fields": {
+   "family": "Family 5: Voice / Expression",
+   "label": "DOCUMENTED (Vedic hymns, Upaniṣads)",
+   "connection": "P8: M₂ (epistemic/revelatory): speech makes the hidden knowable"
+  }
+ },
+ {
+  "id": "lr:f5:logos-but-note-often-masculine-in-greek",
+  "source": "SRC-LOOM-REGISTRY",
+  "locator": "§III, Family 5, “Logos (but note: often masculine in Greek)”",
+  "title": "Logos (but note: often masculine in Greek)",
+  "text": "Logos (but note: often masculine in Greek)\n- Logos as word, reason, creative principle\n- Logos as intermediary between the intelligible and sensible\n- **Note:** Logos is typically masculine in Greek sources but sometimes paired with or mediated through feminine figures\n- **Label:** DOCUMENTED (Greek philosophy, Christian theology)",
+  "fields": {
+   "family": "Family 5: Voice / Expression",
+   "label": "DOCUMENTED (Greek philosophy, Christian theology)"
+  }
+ },
+ {
+  "id": "lr:f5:sophia-as-revealer-speaker",
+  "source": "SRC-LOOM-REGISTRY",
+  "locator": "§III, Family 5, “Sophia as Revealer/Speaker”",
+  "title": "Sophia as Revealer/Speaker",
+  "text": "Sophia as Revealer/Speaker\n- Sophia in Gnostic texts as speaker of revelation\n- Sophia's words as salvific\n- **Label:** DOCUMENTED (Nag Hammadi texts)",
+  "fields": {
+   "family": "Family 5: Voice / Expression",
+   "label": "DOCUMENTED (Nag Hammadi texts)"
+  }
+ },
+ {
+  "id": "lr:family:6",
+  "source": "SRC-LOOM-REGISTRY",
+  "locator": "§III, Family 6",
+  "title": "Family 6: Threshold / Mediation",
+  "text": "**Pattern:** Feminine figure occupies the exact border between transcendence and manifestation, inaccessible and knowable, ultimate and finite.\n\n**Structural function:**\n$$\\boxed{U \\rightarrow F \\rightarrow W}$$\n\nwhere F = feminized threshold principle.\n\n**Primary sources:**\n\n**Sophia (consolidating Families 1, 5, 6)**\n- Wisdom as intelligibility bridge\n- Sophia as revealable (unlike the utterly transcendent God/Monad)\n- Sophia as the most specific mediation function available in Jewish/Christian thought\n- **Connection to P8, M₂:** Sophia is the epistemic interface par excellence\n\n**Shakti (consolidating Families 2, 6)**\n- Shakti as the point where transcendent Brahman becomes creative power\n- Shakti as simultaneously with and distinct from Shiva\n- Shakti as the active principle at the transcendence–manifestation boundary\n- **Connection to P8, M₁/M₄:** Shakti owns both causal and ontological mediation\n\n**Theotokos (Mary, consolidating Families 4, 6)**\n- Mary as the one who bears/contains the divine\n- Mary as the threshold between heaven and earth, transcendence and incarnation\n- Mary as fully human and yet vessel of ultimate\n- **Connection to P8, M₃/M₄:** relational and ontological mediation\n\n**Divine Feminine Angels/Revelatory Figures**\n- Where feminine figures function as direct mediators of revelation (where applicable in traditions)\n- **Note:** To be populated from source work; tradition-dependent",
+  "fields": {
+   "family": "Threshold / Mediation"
+  },
+  "display": "**Pattern:** Feminine figure occupies the exact border between transcendence and manifestation, inaccessible and knowable, ultimate and finite.\n\n**Structural function:**\nU → F → W\n\nwhere F = feminized threshold principle.\n\n**Primary sources:**\n\n**Sophia (consolidating Families 1, 5, 6)**\n- Wisdom as intelligibility bridge\n- Sophia as revealable (unlike the utterly transcendent God/Monad)\n- Sophia as the most specific mediation function available in Jewish/Christian thought\n- **Connection to P8, M₂:** Sophia is the epistemic interface par excellence\n\n**Shakti (consolidating Families 2, 6)**\n- Shakti as the point where transcendent Brahman becomes creative power\n- Shakti as simultaneously with and distinct from Shiva\n- Shakti as the active principle at the transcendence–manifestation boundary\n- **Connection to P8, M₁/M₄:** Shakti owns both causal and ontological mediation\n\n**Theotokos (Mary, consolidating Families 4, 6)**\n- Mary as the one who bears/contains the divine\n- Mary as the threshold between heaven and earth, transcendence and incarnation\n- Mary as fully human and yet vessel of ultimate\n- **Connection to P8, M₃/M₄:** relational and ontological mediation\n\n**Divine Feminine Angels/Revelatory Figures**\n- Where feminine figures function as direct mediators of revelation (where applicable in traditions)\n- **Note:** To be populated from source work; tradition-dependent"
+ },
+ {
+  "id": "lr:f6:sophia-consolidating-families-1-5-6",
+  "source": "SRC-LOOM-REGISTRY",
+  "locator": "§III, Family 6, “Sophia (consolidating Families 1, 5, 6)”",
+  "title": "Sophia (consolidating Families 1, 5, 6)",
+  "text": "Sophia (consolidating Families 1, 5, 6)\n- Wisdom as intelligibility bridge\n- Sophia as revealable (unlike the utterly transcendent God/Monad)\n- Sophia as the most specific mediation function available in Jewish/Christian thought\n- **Connection to P8, M₂:** Sophia is the epistemic interface par excellence",
+  "fields": {
+   "family": "Family 6: Threshold / Mediation",
+   "connection": "P8, M₂: Sophia is the epistemic interface par excellence"
+  }
+ },
+ {
+  "id": "lr:f6:shakti-consolidating-families-2-6",
+  "source": "SRC-LOOM-REGISTRY",
+  "locator": "§III, Family 6, “Shakti (consolidating Families 2, 6)”",
+  "title": "Shakti (consolidating Families 2, 6)",
+  "text": "Shakti (consolidating Families 2, 6)\n- Shakti as the point where transcendent Brahman becomes creative power\n- Shakti as simultaneously with and distinct from Shiva\n- Shakti as the active principle at the transcendence–manifestation boundary\n- **Connection to P8, M₁/M₄:** Shakti owns both causal and ontological mediation",
+  "fields": {
+   "family": "Family 6: Threshold / Mediation",
+   "connection": "P8, M₁/M₄: Shakti owns both causal and ontological mediation"
+  }
+ },
+ {
+  "id": "lr:f6:theotokos-mary-consolidating-families-4-6",
+  "source": "SRC-LOOM-REGISTRY",
+  "locator": "§III, Family 6, “Theotokos (Mary, consolidating Families 4, 6)”",
+  "title": "Theotokos (Mary, consolidating Families 4, 6)",
+  "text": "Theotokos (Mary, consolidating Families 4, 6)\n- Mary as the one who bears/contains the divine\n- Mary as the threshold between heaven and earth, transcendence and incarnation\n- Mary as fully human and yet vessel of ultimate\n- **Connection to P8, M₃/M₄:** relational and ontological mediation",
+  "fields": {
+   "family": "Family 6: Threshold / Mediation",
+   "connection": "P8, M₃/M₄: relational and ontological mediation"
+  }
+ },
+ {
+  "id": "lr:f6:divine-feminine-angels-revelatory-figures",
+  "source": "SRC-LOOM-REGISTRY",
+  "locator": "§III, Family 6, “Divine Feminine Angels/Revelatory Figures”",
+  "title": "Divine Feminine Angels/Revelatory Figures",
+  "text": "Divine Feminine Angels/Revelatory Figures\n- Where feminine figures function as direct mediators of revelation (where applicable in traditions)\n- **Note:** To be populated from source work; tradition-dependent",
+  "fields": {
+   "family": "Family 6: Threshold / Mediation"
+  }
+ },
+ {
+  "id": "lr:family:7",
+  "source": "SRC-LOOM-REGISTRY",
+  "locator": "§III, Family 7",
+  "title": "Family 7: Descent / Return",
+  "text": "**Pattern:** Feminine figure in cycles of descent, fall, exile, or necessary limitation, followed by ascent, return, or redemptive realization.\n\n**Structural function:**\n$$\\boxed{\\text{Fullness} \\rightarrow \\text{Descent/Fall} \\rightarrow \\text{Knowledge/Realization} \\rightarrow \\text{Return}}$$\n\n**Primary sources:**\n\n**Sophia's Fall (Gnostic)**\n- Sophia's descent into lower worlds\n- Sophia's ignorance or passion causing the fall\n- Sophia's eventual realization and return\n- Sophia as redeemed and redeemer\n- **Label:** DOCUMENTED (Apocryphon of John, Tripartite Tractate)\n- **Connection to P5/P6:** Alienation and Return\n\n**Kali / Destruction–Renewal**\n- Kali's destruction of illusion\n- Kali's fierce descent necessary for renewal\n- Kali as simultaneously destroyer and liberator\n- **Label:** DOCUMENTED (Tantric sources)\n\n**Goddess Descent Myths**\n- Inanna's descent and return (Sumerian)\n- Persephone's descent and seasonal return\n- Amaterasu's concealment and revelation\n- **Label:** DOCUMENTED (ancient Near Eastern, Mediterranean, Japanese traditions)\n- **Genealogy note:** These are cross-cultural and not genealogically related",
+  "fields": {
+   "family": "Descent / Return"
+  },
+  "display": "**Pattern:** Feminine figure in cycles of descent, fall, exile, or necessary limitation, followed by ascent, return, or redemptive realization.\n\n**Structural function:**\nFullness → Descent/Fall → Knowledge/Realization → Return\n\n**Primary sources:**\n\n**Sophia's Fall (Gnostic)**\n- Sophia's descent into lower worlds\n- Sophia's ignorance or passion causing the fall\n- Sophia's eventual realization and return\n- Sophia as redeemed and redeemer\n- **Label:** DOCUMENTED (Apocryphon of John, Tripartite Tractate)\n- **Connection to P5/P6:** Alienation and Return\n\n**Kali / Destruction–Renewal**\n- Kali's destruction of illusion\n- Kali's fierce descent necessary for renewal\n- Kali as simultaneously destroyer and liberator\n- **Label:** DOCUMENTED (Tantric sources)\n\n**Goddess Descent Myths**\n- Inanna's descent and return (Sumerian)\n- Persephone's descent and seasonal return\n- Amaterasu's concealment and revelation\n- **Label:** DOCUMENTED (ancient Near Eastern, Mediterranean, Japanese traditions)\n- **Genealogy note:** These are cross-cultural and not genealogically related"
+ },
+ {
+  "id": "lr:f7:sophia-s-fall-gnostic",
+  "source": "SRC-LOOM-REGISTRY",
+  "locator": "§III, Family 7, “Sophia's Fall (Gnostic)”",
+  "title": "Sophia's Fall (Gnostic)",
+  "text": "Sophia's Fall (Gnostic)\n- Sophia's descent into lower worlds\n- Sophia's ignorance or passion causing the fall\n- Sophia's eventual realization and return\n- Sophia as redeemed and redeemer\n- **Label:** DOCUMENTED (Apocryphon of John, Tripartite Tractate)\n- **Connection to P5/P6:** Alienation and Return",
+  "fields": {
+   "family": "Family 7: Descent / Return",
+   "label": "DOCUMENTED (Apocryphon of John, Tripartite Tractate)",
+   "connection": "P5/P6: Alienation and Return"
+  }
+ },
+ {
+  "id": "lr:f7:kali-destruction-renewal",
+  "source": "SRC-LOOM-REGISTRY",
+  "locator": "§III, Family 7, “Kali / Destruction–Renewal”",
+  "title": "Kali / Destruction–Renewal",
+  "text": "Kali / Destruction–Renewal\n- Kali's destruction of illusion\n- Kali's fierce descent necessary for renewal\n- Kali as simultaneously destroyer and liberator\n- **Label:** DOCUMENTED (Tantric sources)",
+  "fields": {
+   "family": "Family 7: Descent / Return",
+   "label": "DOCUMENTED (Tantric sources)"
+  }
+ },
+ {
+  "id": "lr:f7:goddess-descent-myths",
+  "source": "SRC-LOOM-REGISTRY",
+  "locator": "§III, Family 7, “Goddess Descent Myths”",
+  "title": "Goddess Descent Myths",
+  "text": "Goddess Descent Myths\n- Inanna's descent and return (Sumerian)\n- Persephone's descent and seasonal return\n- Amaterasu's concealment and revelation\n- **Label:** DOCUMENTED (ancient Near Eastern, Mediterranean, Japanese traditions)\n- **Genealogy note:** These are cross-cultural and not genealogically related",
+  "fields": {
+   "family": "Family 7: Descent / Return",
+   "label": "DOCUMENTED (ancient Near Eastern, Mediterranean, Japanese traditions)"
+  }
+ },
+ {
+  "id": "lr:family:8",
+  "source": "SRC-LOOM-REGISTRY",
+  "locator": "§III, Family 8",
+  "title": "Family 8: Pairing / Syzygy",
+  "text": "**Pattern:** Feminine paired with masculine in complementary dyads where feminine represents the active, dynamic, or manifest pole.\n\n**Structural function:**\n$$\\boxed{\\text{Masculine/Static} \\leftrightarrow \\text{Feminine/Dynamic}}$$\n\n**Examples of pairings:**\n\n| Masculine | Feminine | Tradition | Function |\n|-----------|----------|-----------|----------|\n| Shiva | Shakti | Hindu/Tantric | transcendent/dynamic |\n| Brahman | Māyā/Shakti | Vedānta | absolute/manifestive |\n| Monad | Sophia/Barbelo | Gnostic | hidden/emanatory |\n| God | Wisdom/Logos | Jewish/Christian | transcendent/revelatory |\n| Father | Spirit/Sophia | Christian | source/mediating |\n\n**Critical note:** The pairing itself may encode the U→I→W structure. The \"masculine\" pole is often treated as prior/transcendent, the \"feminine\" as dynamic/actualizing. But this is a symbolic pattern, not a metaphysical claim.\n\n**Label:** STRUCTURAL ANALOGY across traditions",
+  "fields": {
+   "family": "Pairing / Syzygy"
+  },
+  "display": "**Pattern:** Feminine paired with masculine in complementary dyads where feminine represents the active, dynamic, or manifest pole.\n\n**Structural function:**\nMasculine/Static ↔ Feminine/Dynamic\n\n**Examples of pairings:**\n\n| Masculine | Feminine | Tradition | Function |\n|-----------|----------|-----------|----------|\n| Shiva | Shakti | Hindu/Tantric | transcendent/dynamic |\n| Brahman | Māyā/Shakti | Vedānta | absolute/manifestive |\n| Monad | Sophia/Barbelo | Gnostic | hidden/emanatory |\n| God | Wisdom/Logos | Jewish/Christian | transcendent/revelatory |\n| Father | Spirit/Sophia | Christian | source/mediating |\n\n**Critical note:** The pairing itself may encode the U→I→W structure. The \"masculine\" pole is often treated as prior/transcendent, the \"feminine\" as dynamic/actualizing. But this is a symbolic pattern, not a metaphysical claim.\n\n**Label:** STRUCTURAL ANALOGY across traditions"
+ },
+ {
+  "id": "lr:f8:shiva-shakti",
+  "source": "SRC-LOOM-REGISTRY",
+  "locator": "§III, Family 8, pairing row “Shiva | Shakti”",
+  "title": "Shiva / Shakti",
+  "text": "Shiva | Shakti | Hindu/Tantric | transcendent/dynamic",
+  "fields": {
+   "masculine": "Shiva",
+   "feminine": "Shakti",
+   "tradition": "Hindu/Tantric",
+   "function": "transcendent/dynamic"
+  }
+ },
+ {
+  "id": "lr:f8:brahman-maya-shakti",
+  "source": "SRC-LOOM-REGISTRY",
+  "locator": "§III, Family 8, pairing row “Brahman | Māyā/Shakti”",
+  "title": "Brahman / Māyā/Shakti",
+  "text": "Brahman | Māyā/Shakti | Vedānta | absolute/manifestive",
+  "fields": {
+   "masculine": "Brahman",
+   "feminine": "Māyā/Shakti",
+   "tradition": "Vedānta",
+   "function": "absolute/manifestive"
+  }
+ },
+ {
+  "id": "lr:f8:monad-sophia-barbelo",
+  "source": "SRC-LOOM-REGISTRY",
+  "locator": "§III, Family 8, pairing row “Monad | Sophia/Barbelo”",
+  "title": "Monad / Sophia/Barbelo",
+  "text": "Monad | Sophia/Barbelo | Gnostic | hidden/emanatory",
+  "fields": {
+   "masculine": "Monad",
+   "feminine": "Sophia/Barbelo",
+   "tradition": "Gnostic",
+   "function": "hidden/emanatory"
+  }
+ },
+ {
+  "id": "lr:f8:god-wisdom-logos",
+  "source": "SRC-LOOM-REGISTRY",
+  "locator": "§III, Family 8, pairing row “God | Wisdom/Logos”",
+  "title": "God / Wisdom/Logos",
+  "text": "God | Wisdom/Logos | Jewish/Christian | transcendent/revelatory",
+  "fields": {
+   "masculine": "God",
+   "feminine": "Wisdom/Logos",
+   "tradition": "Jewish/Christian",
+   "function": "transcendent/revelatory"
+  }
+ },
+ {
+  "id": "lr:f8:father-spirit-sophia",
+  "source": "SRC-LOOM-REGISTRY",
+  "locator": "§III, Family 8, pairing row “Father | Spirit/Sophia”",
+  "title": "Father / Spirit/Sophia",
+  "text": "Father | Spirit/Sophia | Christian | source/mediating",
+  "fields": {
+   "masculine": "Father",
+   "feminine": "Spirit/Sophia",
+   "tradition": "Christian",
+   "function": "source/mediating"
+  }
+ },
+ {
+  "id": "lr:IV",
+  "source": "SRC-LOOM-REGISTRY",
+  "locator": "§IV",
+  "title": "IV. LOOM HYPOTHESES (TESTABLE LATER BY FORGE)",
+  "text": "### L₁ (Master): Feminine symbolism preferentially associated with transition functions\n\n**Sub-hypothesis L₁a:** Feminine ↔ Manifestation\n- Feminine appears where transcendent becomes manifest\n- Shakti, Sophia, Mary at U→I→W\n- **Forge export:** H₅ (correlate apophaticism with feminine mediation specificity)\n\n**Sub-hypothesis L₁b:** Feminine ↔ Intelligibility\n- Feminine appears where hidden order becomes knowable\n- Sophia, Vāc, Saraswati at U→I→W (epistemic function)\n- **Forge export:** H₆ (correlate apophaticism with feminine interface)\n\n**Sub-hypothesis L₁c:** Feminine ↔ Generation\n- Feminine appears where unity generates multiplicity\n- Mother archetype, Mahādevī, Shakti as creative source\n- **Forge export:** H₇ (One–Many problem solutions; feminine frequency in emanation systems)\n\n**Sub-hypothesis L₁d:** Feminine ↔ Mediation\n- Feminine preferentially occupies the threshold\n- Sophia, Shakti, Theotokos at the exact U↔I and I↔W boundaries\n- **Forge export:** H₈ (mediation specificity correlates with feminine form)",
+  "fields": {}
+ },
+ {
+  "id": "lr:IV:L1a",
+  "source": "SRC-LOOM-REGISTRY",
+  "locator": "§IV, L₁a",
+  "title": "Sub-hypothesis L₁a",
+  "text": "**Sub-hypothesis L₁a:** Feminine ↔ Manifestation\n- Feminine appears where transcendent becomes manifest\n- Shakti, Sophia, Mary at U→I→W\n- **Forge export:** H₅ (correlate apophaticism with feminine mediation specificity)",
+  "fields": {}
+ },
+ {
+  "id": "lr:IV:L1b",
+  "source": "SRC-LOOM-REGISTRY",
+  "locator": "§IV, L₁b",
+  "title": "Sub-hypothesis L₁b",
+  "text": "**Sub-hypothesis L₁b:** Feminine ↔ Intelligibility\n- Feminine appears where hidden order becomes knowable\n- Sophia, Vāc, Saraswati at U→I→W (epistemic function)\n- **Forge export:** H₆ (correlate apophaticism with feminine interface)",
+  "fields": {}
+ },
+ {
+  "id": "lr:IV:L1c",
+  "source": "SRC-LOOM-REGISTRY",
+  "locator": "§IV, L₁c",
+  "title": "Sub-hypothesis L₁c",
+  "text": "**Sub-hypothesis L₁c:** Feminine ↔ Generation\n- Feminine appears where unity generates multiplicity\n- Mother archetype, Mahādevī, Shakti as creative source\n- **Forge export:** H₇ (One–Many problem solutions; feminine frequency in emanation systems)",
+  "fields": {}
+ },
+ {
+  "id": "lr:IV:L1d",
+  "source": "SRC-LOOM-REGISTRY",
+  "locator": "§IV, L₁d",
+  "title": "Sub-hypothesis L₁d",
+  "text": "**Sub-hypothesis L₁d:** Feminine ↔ Mediation\n- Feminine preferentially occupies the threshold\n- Sophia, Shakti, Theotokos at the exact U↔I and I↔W boundaries\n- **Forge export:** H₈ (mediation specificity correlates with feminine form)",
+  "fields": {}
+ },
+ {
+  "id": "lr:V",
+  "source": "SRC-LOOM-REGISTRY",
+  "locator": "§V",
+  "title": "V. PATTERN SUMMARY",
+  "text": "The most compelling Loom narrative:\n\n$$\\boxed{\\textbf{The feminine repeatedly appears where the hidden becomes active.}}$$\n\nThis is true across multiple traditions and symbolic families:\n- Wisdom making the divine intelligible\n- Shakti making transcendent potential actual\n- Mother generating multiplicity from unity\n- Voice converting silence into manifest creation\n- Goddess at the threshold between transcendence and presence\n\nThe pattern does NOT require:\n- All traditions using feminine symbolism\n- One universal feminine deity\n- Historical genealogy between unrelated traditions\n- Metaphysical identity of Sophia/Shakti/Mary/Mahādevī\n\nThe pattern DOES suggest:\n- A cognitively available symbolic grammar\n- A solution to recurrent metaphysical problems\n- A correspondence between structural function and symbolic form\n- Worth mapping aggressively and testing empirically",
+  "fields": {},
+  "display": "The most compelling Loom narrative:\n\nThe feminine repeatedly appears where the hidden becomes active.\n\nThis is true across multiple traditions and symbolic families:\n- Wisdom making the divine intelligible\n- Shakti making transcendent potential actual\n- Mother generating multiplicity from unity\n- Voice converting silence into manifest creation\n- Goddess at the threshold between transcendence and presence\n\nThe pattern does NOT require:\n- All traditions using feminine symbolism\n- One universal feminine deity\n- Historical genealogy between unrelated traditions\n- Metaphysical identity of Sophia/Shakti/Mary/Mahādevī\n\nThe pattern DOES suggest:\n- A cognitively available symbolic grammar\n- A solution to recurrent metaphysical problems\n- A correspondence between structural function and symbolic form\n- Worth mapping aggressively and testing empirically"
+ },
+ {
+  "id": "lr:VI",
+  "source": "SRC-LOOM-REGISTRY",
+  "locator": "§VI",
+  "title": "VI. WORKING PROTOCOL",
+  "text": "**Current status:** v0.1 Registry open; Family 1–8 architecturally specified with source material identified.\n\n**Next Loom work:**\n1. Populate each family with detailed entries (primary texts, secondary sources, symbolic functions)\n2. Cross-map symbols (light, water, breath, speech, power, wisdom, generation, mediation) across families\n3. Identify sub-patterns (e.g., does \"light\" symbolism cluster with Wisdom? Does \"serpent\" appear near Shakti?)\n4. Develop speculative narrative grammars (e.g., \"What mythic structures emerge from U→I→W architecture?\")\n5. Generate candidate Forge hypotheses from Loom patterns\n6. Label each claim at appropriate genealogy level (RESONANCE/ANALOGY/POSSIBLE/DOCUMENTED)\n\n**Parallel Forge work:** Protocol v0.1.1 repair, pilot preparation, eventual hypothesis testing\n\n**Interface:** Loom patterns → Forge operationalization → Forge measurement → Result returns → Loom reinterpretation",
+  "fields": {}
+ },
+ {
+  "id": "lr:VII",
+  "source": "SRC-LOOM-REGISTRY",
+  "locator": "§VII",
+  "title": "VII. CONSTITUTIONAL BOUNDARIES",
+  "text": "**Loom is permitted to:**\n- Speculate aggressively about symbolic correspondences\n- Ask \"What if?\" questions without immediate warrant\n- Explore narrative grammars and metaphysical patterns\n- Claim RESONANCE and STRUCTURAL ANALOGY without genealogy\n- Develop mythic interpretations of measured patterns\n\n**Loom is NOT permitted to:**\n- Present speculation as Forge evidence\n- Collapse genealogy levels (RESONANCE ≠ DOCUMENTED)\n- Claim metaphysical identity of symbolic figures without evidence\n- Assert historical transmission without documentation\n- Treat symbolic elegance as truth\n\n**The Loom may wander. The Forge keeps the receipts.**",
+  "fields": {}
+ },
+ {
+  "id": "lr:VIII",
+  "source": "SRC-LOOM-REGISTRY",
+  "locator": "§VIII",
+  "title": "VIII. DOCUMENT HISTORY",
+  "text": "| Version | Date | Status | Notes |\n|---------|------|--------|-------|\n| v0.1 | 2026-08-14 | LOOM REGISTRY OPEN | Eight source families architecturally specified; master hypothesis L₁ formulated; working protocol established |\n\n\n**End of Registry v0.1**\n\nThis Registry is a living Loom document. It will grow as patterns are discovered, sources populated, and speculative hypotheses developed. It exists in parallel with the Forge, independent of hypothesis test results, ready to reinterpret findings without defensive rewriting.",
+  "fields": {}
+ }
+]

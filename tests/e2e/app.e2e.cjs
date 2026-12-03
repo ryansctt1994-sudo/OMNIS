@@ -88,23 +88,27 @@ const noHScroll = (page) => page.evaluate(() => innerWidth <= 400 && document.do
   });
 
   await step("Filters: hiding editorial links and narrowing register change what is shown", async () => {
+    // Mom (CODEX SOPHIA) has editorial counterpart links to the Lattice, so hiding them must change the list
+    await page.goto(URL + "#n-sophia-mom");
+    await page.locator("#folio2 .erow").first().waitFor();
     const rows = () => page.locator("#folio2 .erow").count();
     const before = await rows();
     await page.check("#f-ed");
     const noEd = await rows();
     assert.ok(noEd < before, `editorial hide: ${before} -> ${noEd}`);
     await page.uncheck("#f-ed");
-    await page.locator("#f-reg [data-v='historical_tradition']").click({ modifiers: ["Alt"] });
+    await page.locator("#f-reg [data-v='original_mythology']").click({ modifiers: ["Alt"] });
     const hist = await rows();
     assert.ok(hist < before && hist > 0, `register only: ${before} -> ${hist}`);
     assert.equal(await page.locator("#f-reg [aria-pressed='true']").count(), 1);
-    await page.selectOption("#f-rel", "identity_claim");
-    assert.equal(await rows(), 1);
+    await page.selectOption("#f-rel", "form_of");
+    assert.equal(await rows(), 5, "four core forms and Khali");
     await page.click("#f-reset");
     assert.equal(await rows(), before);
   });
 
   await step("Source inspection: a locator opens the passage with its hash, and Escape closes it", async () => {
+    await page.goto(URL + "#n-concept-sophia");
     await page.locator("#folio2 button.loc[data-extract='glc:2.4']").first().click();
     const d = page.locator("#drawer-wrap .drawer");
     await d.waitFor();
