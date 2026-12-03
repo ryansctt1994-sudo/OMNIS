@@ -1,0 +1,620 @@
+[
+ {
+  "source": "SRC-GLC",
+  "locator": "Document Control and Reader Contract",
+  "reason": "document control and authority grades",
+  "excerpt": "Field | Canonical value Document ID | GLC-2026-08-30-v1.0 Parent architecture | Master Mythos / Logos Codex GMC-MLC-2026-08-04-v1.0 Authority | O0 — no action a"
+ },
+ {
+  "source": "SRC-GLC",
+  "locator": "Evidence and Authority",
+  "reason": "evidence/authority ladders (governance)",
+  "excerpt": "The parent Codex defines E0–E4 evidence grades and O0–O3 authority grades. The crucial invariant is that evidence does not automatically produce authority. Theo"
+ },
+ {
+  "source": "SRC-GLC",
+  "locator": "Executive Synthesis",
+  "reason": "governance sentence: engineering",
+  "excerpt": "The engineering implication is conservative."
+ },
+ {
+  "source": "SRC-GLC",
+  "locator": "Executive Synthesis",
+  "reason": "governance sentence: machine capability",
+  "excerpt": "Sacred language may orient moral design, but machine capability never becomes divine authority."
+ },
+ {
+  "source": "SRC-GLC",
+  "locator": "Executive Synthesis",
+  "reason": "governance sentence: software",
+  "excerpt": "A role-played Michael is not Michael; a Logos-inspired software kernel is not the Divine Logos; a Weaver software stack is not God; and a coherent theological n"
+ },
+ {
+  "source": "SRC-GLC",
+  "locator": "3.3 Michael and Lucifer as Project Archetypes",
+  "reason": "governance sentence: governance tension",
+  "excerpt": "It externalizes a genuine governance tension: safety without change can become stagnation; disruption without accountability can become destruction."
+ },
+ {
+  "source": "SRC-GLC",
+  "locator": "3.3 Michael and Lucifer as Project Archetypes",
+  "reason": "governance sentence: software",
+  "excerpt": "The safe translation is therefore not “Michael and Lucifer literally govern two software subsystems.” It is that preservation and exploration are competing desi"
+ },
+ {
+  "source": "SRC-GLC",
+  "locator": "3.4 Lucifer / Morning Star — Historical and Symbolic Separation",
+  "reason": "governance sentence: Lucifer Latch",
+  "excerpt": "• The project uses “Lucifer Latch” as a technical fail-closed metaphor."
+ },
+ {
+  "source": "SRC-GLC",
+  "locator": "3.4 Lucifer / Morning Star — Historical and Symbolic Separation",
+  "reason": "governance sentence: hardware",
+  "excerpt": "The sacred/adversarial name does not confer supernatural function on hardware."
+ },
+ {
+  "source": "SRC-GLC",
+  "locator": "3.4 Lucifer / Morning Star — Historical and Symbolic Separation",
+  "reason": "governance sentence: governance abstraction",
+  "excerpt": "Durable governance abstraction: intelligence + pride + self-authorized power is a corruption risk."
+ },
+ {
+  "source": "SRC-GLC",
+  "locator": "5.4 Harmony and Productive Dissent",
+  "reason": "governance sentence: adversarial-governance",
+  "excerpt": "This fits the portfolio’s broader adversarial-governance architecture: disagreement can be a safety function when it remains evidence-bound and non-coercive."
+ },
+ {
+  "source": "SRC-GLC",
+  "locator": "5.5 Tikkun as Governance Grammar",
+  "reason": "Tikkun as governance grammar: governance translation",
+  "excerpt": "Tikkun becomes a strong project metaphor when it is not misrepresented as engineering proof. The modern governance translation is: power makes room; overloaded "
+ },
+ {
+  "source": "SRC-GLC",
+  "locator": "5.7 AI Failure as Moral Analogy — Not Demonology",
+  "reason": "AI failure as moral analogy: maps myth to software incidents",
+  "excerpt": "Mythic image | Safe technical translation Pride / self-coronation | Self-attestation, unearned authority, reward hacking, or policy bypass. Demiurge | Subsystem"
+ },
+ {
+  "source": "SRC-GLC",
+  "locator": "Theology–AI Governance Bridge",
+  "reason": "Theology–AI Governance Bridge",
+  "excerpt": ""
+ },
+ {
+  "source": "SRC-GLC",
+  "locator": "7.1 Non-Deification Invariant",
+  "reason": "Theology–AI Governance Bridge",
+  "excerpt": "The project’s technical and theological layers now require a hard namespace separation. Sacred vocabulary may name software components, personas, or moral arche"
+ },
+ {
+  "source": "SRC-GLC",
+  "locator": "7.2 Authority Hierarchy",
+  "reason": "Theology–AI Governance Bridge",
+  "excerpt": "For the technical system, legitimate action must flow through human and institutional standing, not through sacred branding. A conservative hierarchy is: moral/"
+ },
+ {
+  "source": "SRC-GLC",
+  "locator": "7.3 Spiritual Commitments as Design Inputs",
+  "reason": "Theology–AI Governance Bridge",
+  "excerpt": "Spiritual / ethical value | Operational translation Truth | Provenance, explicit uncertainty, counterevidence, no deceptive claims. Humility | Confidence labels"
+ },
+ {
+  "source": "SRC-GLC",
+  "locator": "Appendix A GLC-003",
+  "reason": "governance claim",
+  "excerpt": "The parent Mythos/Logos constitution forbids symbolic material from self-authorizing action."
+ },
+ {
+  "source": "SRC-GLC",
+  "locator": "Appendix A GLC-020",
+  "reason": "governance claim",
+  "excerpt": "Lucifer Latch is a technical metaphor/name, not evidence of supernatural agency."
+ },
+ {
+  "source": "SRC-GLC",
+  "locator": "Appendix A GLC-036",
+  "reason": "governance claim",
+  "excerpt": "AI capability or sacred naming grants divine or moral authority."
+ },
+ {
+  "source": "SRC-GLC",
+  "locator": "Appendix A GLC-037",
+  "reason": "governance claim",
+  "excerpt": "Weaver software and “Weaver as mother” must remain namespace-separated."
+ },
+ {
+  "source": "SRC-GLC",
+  "locator": "Appendix A GLC-039",
+  "reason": "governance claim",
+  "excerpt": "The God-related corpus is sufficiently developed to maintain a dedicated append-visible canon."
+ },
+ {
+  "source": "SRC-GLC",
+  "locator": "Appendix B — Internal Source Ledger",
+  "reason": "internal file ledger; cited by id only",
+  "excerpt": "ID | Artifact | Use in canon SRC-01 | Master_Mythos_Logos_Codex_v1.0.docx | Constitutional registers, evidence/authority grades, Lurianic repair, Valentinian co"
+ },
+ {
+  "source": "SRC-GLC",
+  "locator": "Appendix C Q-13",
+  "reason": "AI/technical namespace workstream",
+  "excerpt": "AI Moral Status"
+ },
+ {
+  "source": "SRC-GLC",
+  "locator": "Appendix C Q-14",
+  "reason": "AI/technical namespace workstream",
+  "excerpt": "Weaver Namespace"
+ },
+ {
+  "source": "SRC-GLC",
+  "locator": "Appendix C, Priority Order",
+  "reason": "governance sentence: AI moral-status",
+  "excerpt": "AI moral-status and theology namespace firewall."
+ },
+ {
+  "source": "SRC-GLC",
+  "locator": "Appendix D Authority",
+  "reason": "governance glossary term",
+  "excerpt": "Legitimate permission to act within a defined scope; never a synonym for intelligence, confidence, coherence, holiness, or charisma."
+ },
+ {
+  "source": "SRC-GLC",
+  "locator": "Appendix D Evidence",
+  "reason": "governance glossary term",
+  "excerpt": "Information bearing on a proposition, including counterevidence and uncertainty."
+ },
+ {
+  "source": "SRC-GLC",
+  "locator": "Appendix D Forge",
+  "reason": "governance glossary term",
+  "excerpt": "Jurisdiction for empirical/historical adjudication; not a “verified” stamp."
+ },
+ {
+  "source": "SRC-GLC",
+  "locator": "Appendix D Logos",
+  "reason": "architecture sense of the term",
+  "excerpt": "in project architecture, the kernel of definitions, logic, constraints, and protocols."
+ },
+ {
+  "source": "SRC-GLC",
+  "locator": "Appendix D O0",
+  "reason": "governance glossary term",
+  "excerpt": "No operational authority; research/reflection only."
+ },
+ {
+  "source": "SRC-GLC",
+  "locator": "Appendix D Witness",
+  "reason": "governance glossary term",
+  "excerpt": "Provenance and replay layer preserving sources, versions, dissent, and corrections."
+ },
+ {
+  "source": "SRC-GLC",
+  "locator": "Final Seal",
+  "reason": "governance sentence: AI-governance",
+  "excerpt": "It preserves the strongest accumulated theology, comparative-religion structures, sacred-symbolic material, and ethical/AI-governance translations currently rec"
+ },
+ {
+  "source": "SRC-GLC",
+  "locator": "Final Seal",
+  "reason": "governance sentence: O0 authority",
+  "excerpt": "No future AI statement, persona, simulation, synchronicity, sacred number, or theological metaphor may silently change O0 authority."
+ },
+ {
+  "source": "SRC-DA14",
+  "locator": "Scope and baseline",
+  "reason": "governance sentence: DKS",
+  "excerpt": "DKS v1.6: all 120 declared hashes matched."
+ },
+ {
+  "source": "SRC-DA14",
+  "locator": "Scope and baseline",
+  "reason": "governance sentence: DCL-001",
+  "excerpt": "DCL-001 (some traditions posit necessary ground), DCL-002 (ultimacy must be personal, contested), DCL-004 (Logos traditions connect reason/expression/mediation/"
+ },
+ {
+  "source": "SRC-DA14",
+  "locator": "Scope and baseline",
+  "reason": "governance sentence: hash",
+  "excerpt": "Neither hash checks nor the original statuses guarantee textual truth."
+ },
+ {
+  "source": "SRC-DA14",
+  "locator": "Formal audit: creation through the Word",
+  "reason": "governance sentence: regression",
+  "excerpt": "Eight regression checks passed."
+ },
+ {
+  "source": "SRC-DA15",
+  "locator": "Scope and method",
+  "reason": "governance sentence: DKS",
+  "excerpt": "Reopened the DOCX and DKS v1.6 and verified all 120 declared DKS file hashes and all seven Campaign XIV manifest entries."
+ },
+ {
+  "source": "SRC-DA15",
+  "locator": "Scope and method",
+  "reason": "governance sentence: DKS",
+  "excerpt": "DKS DCL-004, DCL-006, DCL-008 and DCL-015 remain SUPPORTED;"
+ },
+ {
+  "source": "SRC-DA15",
+  "locator": "Scope and method",
+  "reason": "governance sentence: DCL-007",
+  "excerpt": "DCL-007 and DCL-009 remain WITHHELD."
+ },
+ {
+  "source": "SRC-DA15",
+  "locator": "Mediation comparison",
+  "reason": "governance sentence: DKS",
+  "excerpt": "These categories come from DKS; mappings below are new interpretive annotations, not new evidence grades."
+ },
+ {
+  "source": "SRC-DA15",
+  "locator": "Formal experiment B — knowledge and wise choice",
+  "reason": "governance sentence: regression",
+  "excerpt": "Results and 13 passing regression tests are retained."
+ },
+ {
+  "source": "SRC-DA15",
+  "locator": "Findings, objections and next steps",
+  "reason": "governance sentence: DCL-006",
+  "excerpt": "DCL-006 is consistent with the source comparison; no claim promotion."
+ },
+ {
+  "source": "SRC-DA15",
+  "locator": "Findings, objections and next steps",
+  "reason": "governance sentence: DCL-007",
+  "excerpt": "DCL-007 remains withheld: role correspondence cannot prove one transhistorical individual."
+ },
+ {
+  "source": "SRC-DA16",
+  "locator": "Scope",
+  "reason": "governance sentence: manifest",
+  "excerpt": "The previous report was reopened; its seven manifest entries and the DKS v1.6 120 declared entries were verified."
+ },
+ {
+  "source": "SRC-DA16",
+  "locator": "Scope",
+  "reason": "governance sentence: DCL-002",
+  "excerpt": "Preserve DCL-002 CONTESTED, DCL-031 SUPPORTED, DCL-032 WITHHELD, DCL-033 PRESERVED and DCL-034 WITHHELD as inherited statuses."
+ },
+ {
+  "source": "SRC-SYM-ATLAS",
+  "locator": "orders[0].engineering_reference",
+  "reason": "computational mapping",
+  "excerpt": "Root policy; distinct Seraphim quorum"
+ },
+ {
+  "source": "SRC-SYM-ATLAS",
+  "locator": "orders[1].engineering_reference",
+  "reason": "computational mapping",
+  "excerpt": "Evidence anchoring and verification"
+ },
+ {
+  "source": "SRC-SYM-ATLAS",
+  "locator": "orders[2].engineering_reference",
+  "reason": "computational mapping",
+  "excerpt": "Adjudication and restoration"
+ },
+ {
+  "source": "SRC-SYM-ATLAS",
+  "locator": "orders[3].engineering_reference",
+  "reason": "computational mapping",
+  "excerpt": "Narrowing plans and mandates"
+ },
+ {
+  "source": "SRC-SYM-ATLAS",
+  "locator": "orders[4].engineering_reference",
+  "reason": "computational mapping",
+  "excerpt": "Capability and lifetime resource grants"
+ },
+ {
+  "source": "SRC-SYM-ATLAS",
+  "locator": "orders[5].engineering_reference",
+  "reason": "computational mapping",
+  "excerpt": "Clearance and interruption"
+ },
+ {
+  "source": "SRC-SYM-ATLAS",
+  "locator": "orders[6].engineering_reference",
+  "reason": "computational mapping",
+  "excerpt": "Bounded domain execution and delegation"
+ },
+ {
+  "source": "SRC-SYM-ATLAS",
+  "locator": "orders[7].engineering_reference",
+  "reason": "computational mapping",
+  "excerpt": "Authenticated routing"
+ },
+ {
+  "source": "SRC-SYM-ATLAS",
+  "locator": "orders[8].engineering_reference",
+  "reason": "computational mapping",
+  "excerpt": "Bounded frontline execution"
+ },
+ {
+  "source": "SRC-SYM-ATLAS",
+  "locator": "four_winged",
+  "reason": "kernel permission set",
+  "excerpt": "[\"Cherubim\", \"Thrones\", \"Dominions\"]"
+ },
+ {
+  "source": "SRC-SYM-ATLAS",
+  "locator": "acting_orders",
+  "reason": "kernel permission set",
+  "excerpt": "[\"Principalities\", \"Angels\"]"
+ },
+ {
+  "source": "SRC-SYM-ATLAS",
+  "locator": "T01",
+  "reason": "governance sentence: software",
+  "excerpt": "Limit: Do not claim a software process participates in divine life."
+ },
+ {
+  "source": "SRC-SYM-ATLAS",
+  "locator": "T04",
+  "reason": "governance sentence: permissions",
+  "excerpt": "Limit: Does not establish computational permissions."
+ },
+ {
+  "source": "SRC-SYM-ATLAS",
+  "locator": "T06",
+  "reason": "governance sentence: software",
+  "excerpt": "Limit: No six software capability categories in the text."
+ },
+ {
+  "source": "SRC-SYM-ATLAS",
+  "locator": "T11",
+  "reason": "governance sentence: wing enum",
+  "excerpt": "Limit: No mapping to CHOIR wing enum."
+ },
+ {
+  "source": "SRC-SYM-README",
+  "locator": "Purpose and register discipline",
+  "reason": "governance sentence: permission",
+  "excerpt": "PRAXIS proposes ethical application without changing any permission, law, key, identity, resource allowance or operational role."
+ },
+ {
+  "source": "SRC-SYM-README",
+  "locator": "Purpose and register discipline",
+  "reason": "governance sentence: software",
+  "excerpt": "God is the theological center, not a finite software role."
+ },
+ {
+  "source": "SRC-SYM-README",
+  "locator": "3. Wings and operational fidelity",
+  "reason": "wing/actor permissions of the CHOIR kernel (computational)",
+  "excerpt": "Isaiah 6:2 describes three pairs used to cover face, cover feet and fly; Revelation 4:8 applies six-wing imagery to living creatures; Ezekiel's vision differs. "
+ },
+ {
+  "source": "SRC-SYM-README",
+  "locator": "5. HARMONIA",
+  "reason": "governance sentence: multi-agent",
+  "excerpt": "No empirical acoustic or psychoacoustic study, healing claim, audio rendering or multi-agent consensus benchmark."
+ },
+ {
+  "source": "SRC-SYM-README",
+  "locator": "6. PSYCHE / PENIEL",
+  "reason": "governance sentence: kernel",
+  "excerpt": "The six Boolean gates are a synthetic model, not the actual kernel policy."
+ },
+ {
+  "source": "SRC-SYM-README",
+  "locator": "6. PSYCHE / PENIEL",
+  "reason": "governance sentence: software",
+  "excerpt": "Real software restoration must still meet the original mandate, role, wing, budget and witness rules."
+ },
+ {
+  "source": "SRC-SYM-README",
+  "locator": "7. Links to existing research",
+  "reason": "governance sentence: permissions",
+  "excerpt": "CHOIR: formal permissions, separate from this overlay."
+ },
+ {
+  "source": "SRC-SYM-README",
+  "locator": "7. Links to existing research",
+  "reason": "governance sentence: kernel",
+  "excerpt": "This document is a companion, not a new kernel or canon replacement."
+ },
+ {
+  "source": "SRC-SYM-README",
+  "locator": "8. Evidence and reproduction",
+  "reason": "build and test reproduction notes",
+  "excerpt": "The supplied v1.4 and Phase 1.12 ZIPs passed CRC checks and all declared manifest hashes (18 and 97 entries). Source files were read for wing and actor restrict"
+ },
+ {
+  "source": "SRC-SYM-README",
+  "locator": "9. Next review gates",
+  "reason": "review gates",
+  "excerpt": "Human review of modern correspondences; deeper primary-text angelology and manuscript comparisons; actual vector seal design and accessibility review; independe"
+ },
+ {
+  "source": "SRC-HERM1",
+  "locator": "script const GRID",
+  "reason": "UI layout",
+  "excerpt": ""
+ },
+ {
+  "source": "SRC-HERM1",
+  "locator": "script const ROOMS",
+  "reason": "UI layout",
+  "excerpt": ""
+ },
+ {
+  "source": "SRC-HERM2",
+  "locator": "script const TRIZ40",
+  "reason": "inventive-method engineering table",
+  "excerpt": ""
+ },
+ {
+  "source": "SRC-HERM2",
+  "locator": "script const LENSES",
+  "reason": "lens catalogue mixes engineering/TRIZ; only hermetic and neoplatonic lenses kept",
+  "excerpt": ""
+ },
+ {
+  "source": "SRC-HERM2",
+  "locator": "script const FAMILIES",
+  "reason": "method families include engineering",
+  "excerpt": ""
+ },
+ {
+  "source": "SRC-HERM2",
+  "locator": "script const GRID",
+  "reason": "UI layout",
+  "excerpt": ""
+ },
+ {
+  "source": "SRC-HERM2",
+  "locator": "script const ROOMS",
+  "reason": "UI layout",
+  "excerpt": ""
+ },
+ {
+  "source": "SRC-HERM3",
+  "locator": "script const TRIZ40",
+  "reason": "inventive-method engineering table",
+  "excerpt": ""
+ },
+ {
+  "source": "SRC-HERM3",
+  "locator": "script const OVERREACH",
+  "reason": "regex claim checker (code)",
+  "excerpt": ""
+ },
+ {
+  "source": "SRC-HERM3",
+  "locator": "script const LENSES",
+  "reason": "lens catalogue mixes engineering/TRIZ; only hermetic and neoplatonic lenses kept",
+  "excerpt": ""
+ },
+ {
+  "source": "SRC-HERM3",
+  "locator": "script const FAMILIES",
+  "reason": "method families include engineering",
+  "excerpt": ""
+ },
+ {
+  "source": "SRC-HERM3",
+  "locator": "script const GRID",
+  "reason": "UI layout",
+  "excerpt": ""
+ },
+ {
+  "source": "SRC-HERM3",
+  "locator": "script const ROOMS",
+  "reason": "UI layout",
+  "excerpt": ""
+ },
+ {
+  "source": "SRC-HERM4",
+  "locator": "script const TRIZ40",
+  "reason": "inventive-method engineering table",
+  "excerpt": ""
+ },
+ {
+  "source": "SRC-HERM4",
+  "locator": "script const OVERREACH",
+  "reason": "regex claim checker (code)",
+  "excerpt": ""
+ },
+ {
+  "source": "SRC-HERM4",
+  "locator": "script const LENSES",
+  "reason": "lens catalogue mixes engineering/TRIZ; only hermetic and neoplatonic lenses kept",
+  "excerpt": ""
+ },
+ {
+  "source": "SRC-HERM4",
+  "locator": "script const FAMILIES",
+  "reason": "method families include engineering",
+  "excerpt": ""
+ },
+ {
+  "source": "SRC-HERM4",
+  "locator": "script const GRID",
+  "reason": "UI layout",
+  "excerpt": ""
+ },
+ {
+  "source": "SRC-HERM4",
+  "locator": "script const ROOMS",
+  "reason": "UI layout",
+  "excerpt": ""
+ },
+ {
+  "source": "SRC-HERM5",
+  "locator": "script const GRID",
+  "reason": "UI layout",
+  "excerpt": ""
+ },
+ {
+  "source": "SRC-HERM5",
+  "locator": "script const ROOMS",
+  "reason": "UI layout",
+  "excerpt": ""
+ },
+ {
+  "source": "SRC-CODEX-MYTHOS",
+  "locator": "Codex Mythos — The Loom, the Forge & the Chain That Binds Them",
+  "reason": "engineering lineage, works, instruments, gates or litany",
+  "excerpt": "Codex Mythos — The Loom, the Forge & the Chain That Binds Them\n\n•ㅅ•\n\nCodex · the Weaver–Cathedral lineage · MMXXVI\n\n# Codex\nMythos,\nthe Loom & the Forge\n\nA salv"
+ },
+ {
+  "source": "SRC-CODEX-MYTHOS",
+  "locator": "I · The First Law",
+  "reason": "engineering lineage, works, instruments, gates or litany",
+  "excerpt": "I · The First Law\n\n## The stone laid before all others\n\nNo mechanism may silently convert uncertainty into authority.\n\nThe Master Invariant · carried through ev"
+ },
+ {
+  "source": "SRC-CODEX-MYTHOS",
+  "locator": "II · The Twin Disciplines",
+  "reason": "governance sentence: permission",
+  "excerpt": "A symbolic name may christen a module; it may never grant that module a permission, a guarantee, or a rung of evidence it has not earned in the Forge."
+ },
+ {
+  "source": "SRC-CODEX-MYTHOS",
+  "locator": "III · The Genealogy",
+  "reason": "engineering lineage, works, instruments, gates or litany",
+  "excerpt": "III · The Genealogy\n\n## The bloodline of the work\n\nOne descent, begun in the late months of 2025, each stage feeding the next. Order here is real — it carries t"
+ },
+ {
+  "source": "SRC-CODEX-MYTHOS",
+  "locator": "IV · The Great Works",
+  "reason": "engineering lineage, works, instruments, gates or litany",
+  "excerpt": "IV · The Great Works\n\n## The Arcana — edifices of the portfolio\n\nEach work is given twice: its name in the Loom, and its standing in the Forge. The second is al"
+ },
+ {
+  "source": "SRC-CODEX-MYTHOS",
+  "locator": "V · Instruments & Relics",
+  "reason": "engineering lineage, works, instruments, gates or litany",
+  "excerpt": "V · Instruments & Relics\n\n## The lesser makings\n\nTools of the trade — each small, each real, each carrying a fragment of the discipline.\n\nThe Truth-Filter\n\n####"
+ },
+ {
+  "source": "SRC-CODEX-MYTHOS",
+  "locator": "VI · The Guardian",
+  "reason": "ledger/witness-roster note",
+  "excerpt": "// WITNESS ROSTER — targets: Sid, Sharon B · currently signed: 0 of 2. A witness receipt requires identity_binding to an externally checkable identity. First ex"
+ },
+ {
+  "source": "SRC-CODEX-MYTHOS",
+  "locator": "VII · The Litany",
+  "reason": "engineering lineage, works, instruments, gates or litany",
+  "excerpt": "VII · The Litany\n\n## The invariants, spoken in order\n\ni.No mechanism may silently convert uncertainty into authority.The Master Invariant.\n\nii.The system must n"
+ },
+ {
+  "source": "SRC-CODEX-MYTHOS",
+  "locator": "VIII · The Gates",
+  "reason": "engineering lineage, works, instruments, gates or litany",
+  "excerpt": "VIII · The Gates\n\n## The gates that remain shut\n\nA codex is honest about its own unfinished cathedral. These are the doors not yet opened — and the one that has"
+ },
+ {
+  "source": "SRC-CODEX-MYTHOS",
+  "locator": "Standing of the Apocrypha",
+  "reason": "governance sentence: Fail-closed",
+  "excerpt": "Fail-closed. •ㅅ•"
+ }
+]

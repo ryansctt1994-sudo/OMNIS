@@ -1,0 +1,506 @@
+[
+ {
+  "id": "da14:scope-and-baseline",
+  "source": "SRC-DA14",
+  "locator": "DIVINE ATLAS — Campaign XIV: THEOS–LOGOS · “Scope and baseline”",
+  "title": "Scope and baseline",
+  "text": "Question: How do biblical divine names and Johannine Logos language relate identity, being, creation and revelation? This is a preliminary primary-text and translation audit, not a critical edition, historical reconstruction or decision to adopt a confessional baseline.\n\nReopened GOD/LOGOS CANON v1.0, Book I §§1.1–1.2, Book II §§2.1–2.6, Appendix C Q-01 and Q-02. Q-01 specifies the Hebrew name audit; Q-02 leaves the descriptive versus Nicene confessional choice open. GLC-004 and GLC-005 remain unchanged."
+ },
+ {
+  "id": "da14:YHWH",
+  "source": "SRC-DA14",
+  "locator": "DIVINE ATLAS — Campaign XIV: THEOS–LOGOS · “Q-01 preliminary name audit” · row YHWH",
+  "title": "YHWH",
+  "text": "Hebrew: יהוה; Transliteration: YHWH; Type and passage: Proper divine name; Exodus 3:15; Textual reading: Identifies speaker as ancestral God; Unresolved boundary: Original pronunciation and historical etymology",
+  "fields": {
+   "Hebrew": "יהוה",
+   "Transliteration": "YHWH",
+   "Type and passage": "Proper divine name; Exodus 3:15",
+   "Textual reading": "Identifies speaker as ancestral God",
+   "Unresolved boundary": "Original pronunciation and historical etymology"
+  }
+ },
+ {
+  "id": "da14:Ehyeh",
+  "source": "SRC-DA14",
+  "locator": "DIVINE ATLAS — Campaign XIV: THEOS–LOGOS · “Q-01 preliminary name audit” · row Ehyeh",
+  "title": "Ehyeh",
+  "text": "Hebrew: אהיה; Transliteration: Ehyeh; Type and passage: Qal prefix conjugation, first person singular of hayah; Exodus 3:12,14; Textual reading: Being/becoming/presence, including promise of presence; Unresolved boundary: Precise force of 3:14; no deduction of aseity from grammar alone",
+  "fields": {
+   "Hebrew": "אהיה",
+   "Transliteration": "Ehyeh",
+   "Type and passage": "Qal prefix conjugation, first person singular of hayah; Exodus 3:12,14",
+   "Textual reading": "Being/becoming/presence, including promise of presence",
+   "Unresolved boundary": "Precise force of 3:14; no deduction of aseity from grammar alone"
+  }
+ },
+ {
+  "id": "da14:Elohim",
+  "source": "SRC-DA14",
+  "locator": "DIVINE ATLAS — Campaign XIV: THEOS–LOGOS · “Q-01 preliminary name audit” · row Elohim",
+  "title": "Elohim",
+  "text": "Hebrew: אלהים; Transliteration: Elohim; Type and passage: Morphologically plural noun; Genesis 1:1; Psalm 82:1; Textual reading: Singular creator in Genesis; contextual meanings in Psalms; Unresolved boundary: Grammatical number not a proof of Trinity or polytheism",
+  "fields": {
+   "Hebrew": "אלהים",
+   "Transliteration": "Elohim",
+   "Type and passage": "Morphologically plural noun; Genesis 1:1; Psalm 82:1",
+   "Textual reading": "Singular creator in Genesis; contextual meanings in Psalms",
+   "Unresolved boundary": "Grammatical number not a proof of Trinity or polytheism"
+  }
+ },
+ {
+  "id": "da14:El",
+  "source": "SRC-DA14",
+  "locator": "DIVINE ATLAS — Campaign XIV: THEOS–LOGOS · “Q-01 preliminary name audit” · row El",
+  "title": "El",
+  "text": "Hebrew: אל; Transliteration: El; Type and passage: Noun/title; Genesis 14:18–22; Textual reading: God, also a divine designation in West Semitic contexts; Unresolved boundary: History of El and YHWH not settled by one passage",
+  "fields": {
+   "Hebrew": "אל",
+   "Transliteration": "El",
+   "Type and passage": "Noun/title; Genesis 14:18–22",
+   "Textual reading": "God, also a divine designation in West Semitic contexts",
+   "Unresolved boundary": "History of El and YHWH not settled by one passage"
+  }
+ },
+ {
+  "id": "da14:El Elyon",
+  "source": "SRC-DA14",
+  "locator": "DIVINE ATLAS — Campaign XIV: THEOS–LOGOS · “Q-01 preliminary name audit” · row El Elyon",
+  "title": "El Elyon",
+  "text": "Hebrew: אל עליון; Transliteration: El Elyon; Type and passage: Noun + adjective; Genesis 14:18–22; Textual reading: God Most High; MT 14:22 associates title with YHWH; Unresolved boundary: Earlier cult history and textual variants not settled",
+  "fields": {
+   "Hebrew": "אל עליון",
+   "Transliteration": "El Elyon",
+   "Type and passage": "Noun + adjective; Genesis 14:18–22",
+   "Textual reading": "God Most High; MT 14:22 associates title with YHWH",
+   "Unresolved boundary": "Earlier cult history and textual variants not settled"
+  }
+ },
+ {
+  "id": "da14:El Shaddai",
+  "source": "SRC-DA14",
+  "locator": "DIVINE ATLAS — Campaign XIV: THEOS–LOGOS · “Q-01 preliminary name audit” · row El Shaddai",
+  "title": "El Shaddai",
+  "text": "Hebrew: אל שדי; Transliteration: El Shaddai; Type and passage: Title; Genesis 17:1; Exodus 6:2–3; Textual reading: Conventionally God Almighty; patriarchal covenant context; Unresolved boundary: Etymology of Shaddai not resolved",
+  "fields": {
+   "Hebrew": "אל שדי",
+   "Transliteration": "El Shaddai",
+   "Type and passage": "Title; Genesis 17:1; Exodus 6:2–3",
+   "Textual reading": "Conventionally God Almighty; patriarchal covenant context",
+   "Unresolved boundary": "Etymology of Shaddai not resolved"
+  }
+ },
+ {
+  "id": "da14:Adonai",
+  "source": "SRC-DA14",
+  "locator": "DIVINE ATLAS — Campaign XIV: THEOS–LOGOS · “Q-01 preliminary name audit” · row Adonai",
+  "title": "Adonai",
+  "text": "Hebrew: אדני; Transliteration: Adonai; Type and passage: Lord/master title; Genesis 15:2; Textual reading: Reverential address; also traditional reading substitute for YHWH; Unresolved boundary: Substitution does not make the written words identical",
+  "fields": {
+   "Hebrew": "אדני",
+   "Transliteration": "Adonai",
+   "Type and passage": "Lord/master title; Genesis 15:2",
+   "Textual reading": "Reverential address; also traditional reading substitute for YHWH",
+   "Unresolved boundary": "Substitution does not make the written words identical"
+  }
+ },
+ {
+  "id": "da14:q-01-preliminary-name-audit",
+  "source": "SRC-DA14",
+  "locator": "DIVINE ATLAS — Campaign XIV: THEOS–LOGOS · “Q-01 preliminary name audit”",
+  "title": "Q-01 preliminary name audit",
+  "text": "Exodus 3:12–15 relates divine self-designation to Moses' mission and promise of presence. The Greek Septuagint's ego eimi ho on emphasizes being; Aquinas later takes the name as especially appropriate to God (ST I.13.11). This is a theological reception history, not a unique lexical derivation. Exodus 6:2–3 contrasts knowledge of the name with ancestral encounters; Genesis 17:1 already uses YHWH in the narrator's wording. Narrative disclosure and compositional history are different questions. USCCB notes present source-critical explanation; a theological harmonization by progressive knowledge is also possible but not proved. Deut 6:4–5 joins divine unity/exclusive allegiance to love. No specific metaphysical theory of divine simplicity follows from the grammar alone."
+ },
+ {
+  "id": "da14:q-02-johannine-logos-and-christian-recep",
+  "source": "SRC-DA14",
+  "locator": "DIVINE ATLAS — Campaign XIV: THEOS–LOGOS · “Q-02 Johannine Logos and Christian reception”",
+  "title": "Q-02 Johannine Logos and Christian reception",
+  "text": "John 1:1–3 presents the Word at the beginning, in relation to God, described as God, and as mediator of the coming-to-be of all created things. John 1:14 presents incarnation. John 1:18 presents disclosure of the unseen God; its textual variants (monogenes theos / monogenes huios) require separate manuscript assessment. NET's grammatical commentary reads the anarthrous predicate theos qualitatively; absence of the article alone is not decisive. John 8:58 contrasts Abraham's coming into being with Jesus' self-designation; the NET notes read divine resonance, but exact dependence on Exodus 3:14 is interpretive, not a mere word match. The 381 creed explicitly confesses the Son as uncreated and sharing the Father's essence. This is a documented doctrinal position rather than a historical proof of incarnation. The larger Trinity doctrine is not derived from a single verse."
+ },
+ {
+  "id": "da14:mediation-framework",
+  "source": "SRC-DA14",
+  "locator": "DIVINE ATLAS — Campaign XIV: THEOS–LOGOS · “Mediation framework”",
+  "title": "Mediation framework",
+  "text": "M1 causal: John 1:3. M2 epistemic: John 1:18. M3 relational: John 1:12–14. M4 ontological dependence: a theological interpretation of John 1:3, distinguishable from a complete metaphysics of sustaining causation. M5 institutional transmission: testimony/text/tradition convey claims; the medium does not certify a divine origin. These are analytical mappings, not equivalences with other traditions."
+ },
+ {
+  "id": "da14:formal-audit-creation-through-the-word",
+  "source": "SRC-DA14",
+  "locator": "DIVINE ATLAS — Campaign XIV: THEOS–LOGOS · “Formal audit: creation through the Word”",
+  "title": "Formal audit: creation through the Word",
+  "text": "Let C(x) mean x was created, M(x) mean x came into being through Logos, and L denote Logos. From forall x (C(x) -> M(x)) and not M(L), infer not C(L) by modus tollens. The no-self-mediation premise is additional and not proved by the experiment. A finite model enumerates 64 assignments to C and M on three named beings. Under the first premise alone, 27 assignments remain, including 9 with Logos created; with both premises, 9 remain, none with Logos created. This illustrates the logical dependency behind an uncreated-Logos reading; it cannot verify theology or assign probabilities. See experiment.py/results.json."
+ },
+ {
+  "id": "da14:findings-and-next-steps",
+  "source": "SRC-DA14",
+  "locator": "DIVINE ATLAS — Campaign XIV: THEOS–LOGOS · “Findings and next steps”",
+  "title": "Findings and next steps",
+  "text": "Strong textual scope: names are context-dependent; Exodus relates name, presence and covenant; John presents creation and disclosure through the incarnate Word. Strong doctrinal scope: Nicene Christianity confesses the uncreated Son. Interpretive scope: God as necessary being, relation of Hebrew and Greek naming to later metaphysics. Open: existence of God, personal ultimacy, actual incarnation, exact historical origins of names, full manuscript variants, interreligious identity. Q-01 partially advanced, not closed; Q-02 remains a decision for human review. Next: Q-03 Wisdom genealogy (Proverbs 8, Sirach 24, Wisdom 7–9, Philo, John, patristic and Gnostic reception). Preserve Jewish readings as distinct from Christian reception; do not treat symbolic correspondences as literal identity."
+ },
+ {
+  "id": "da14:sources",
+  "source": "SRC-DA14",
+  "locator": "DIVINE ATLAS — Campaign XIV: THEOS–LOGOS · “Source registry”",
+  "title": "Sources consulted",
+  "text": "16 online text witnesses listed.",
+  "fields": {
+   "urls": [
+    "https://www.sefaria.org/Exodus.3.13-15?aliyot=0",
+    "https://biblehub.com/text/exodus/3-12.htm",
+    "https://bible.usccb.org/bible/exodus/3",
+    "https://classic.net.bible.org/passage.php?mode=print&passage=Gen+1%3A1-3",
+    "https://www.sefaria.org/Psalms.82.1?lang=en&with=Translations",
+    "https://bible.usccb.org/bible/genesis/14",
+    "https://www.sefaria.org/Genesis.1-22",
+    "https://bible.usccb.org/bible/exodus/6",
+    "https://classic.net.bible.org/passage.php?passage=Gen+15%3A2",
+    "https://bible.usccb.org/bible/deuteronomy/6",
+    "https://www.biblegateway.com/passage/?search=John.1.1-John.1.18&version=NET",
+    "https://www.biblegateway.com/passage/?search=John+8%3A58&version=NET",
+    "https://www.newadvent.org/fathers/3808.htm",
+    "https://www.newadvent.org/summa/1013.htm",
+    "https://www.cambridge.org/core/journals/scottish-journal-of-theology/article/divine-simplicity-and-scripture-a-theological-reading-of-exodus-314/BD04A47CA1C5327A44E7908A916E6534",
+    "https://www.cambridge.org/core/journals/scottish-journal-of-theology/article/gods-pronouns/9DE1514A0851A0024E32FE3EBC71B062"
+   ]
+  }
+ },
+ {
+  "id": "da15:scope-and-method",
+  "source": "SRC-DA15",
+  "locator": "DIVINE ATLAS — Campaign XV: SOPHIA · “Scope and method”",
+  "title": "Scope and method",
+  "text": "Execute GOD/LOGOS CANON v1.0 Appendix C Q-03 (Wisdom Genealogy), Book II §§2.4–2.5 and Book IV §4.3. GLC-008, GLC-010 and GLC-011 remain unchanged. These are inherited statuses, not newly adjudicated truth claims. No canon amendment. Q-03 advanced, not closed; modern Sophiology, full philological audit and manuscript collation deferred. Use primary texts and translations, distinguish the textual account, historical reception, theological commitment and contemporary symbolic interpretation."
+ },
+ {
+  "id": "da15:XV-01",
+  "source": "SRC-DA15",
+  "locator": "DIVINE ATLAS — Campaign XV: SOPHIA · “Source-bound findings” · row XV-01",
+  "title": "XV-01",
+  "text": "ID: XV-01; Locator: Proverbs 8:1–21,22–31; Textual or historical finding: Wisdom speaks, connects righteous judgment with order, and precedes world formation. Hebrew qanani has competing readings; Greek ektisen supports a creation rendering.; Boundary: Poetry does not by itself establish a distinct divine person or settle created/uncreated status in later Christology.",
+  "fields": {
+   "ID": "XV-01",
+   "Locator": "Proverbs 8:1–21,22–31",
+   "Textual or historical finding": "Wisdom speaks, connects righteous judgment with order, and precedes world formation. Hebrew qanani has competing readings; Greek ektisen supports a creation rendering.",
+   "Boundary": "Poetry does not by itself establish a distinct divine person or settle created/uncreated status in later Christology."
+  }
+ },
+ {
+  "id": "da15:XV-02",
+  "source": "SRC-DA15",
+  "locator": "DIVINE ATLAS — Campaign XV: SOPHIA · “Source-bound findings” · row XV-02",
+  "title": "XV-02",
+  "text": "ID: XV-02; Locator: Sirach 24:3–12,19–23,28–29; Textual or historical finding: Wisdom originates from God, is described as created before ages, dwells among Israel and is associated with Mosaic instruction. Human comprehension remains limited.; Boundary: The Jewish covenantal context is not an implicit assertion of incarnation.",
+  "fields": {
+   "ID": "XV-02",
+   "Locator": "Sirach 24:3–12,19–23,28–29",
+   "Textual or historical finding": "Wisdom originates from God, is described as created before ages, dwells among Israel and is associated with Mosaic instruction. Human comprehension remains limited.",
+   "Boundary": "The Jewish covenantal context is not an implicit assertion of incarnation."
+  }
+ },
+ {
+  "id": "da15:XV-03",
+  "source": "SRC-DA15",
+  "locator": "DIVINE ATLAS — Campaign XV: SOPHIA · “Source-bound findings” · row XV-03",
+  "title": "XV-03",
+  "text": "ID: XV-03; Locator: Wisdom 7:22–30; 8:1–7; 9:1–18; Textual or historical finding: Wisdom participates in divine ordering, moral formation, knowledge and human discernment. The prayer links word, wisdom and spirit with God's activity; seeks justice rather than mere knowledge.; Boundary: Literary predicates and metaphors do not determine the number or identity of divine persons.",
+  "fields": {
+   "ID": "XV-03",
+   "Locator": "Wisdom 7:22–30; 8:1–7; 9:1–18",
+   "Textual or historical finding": "Wisdom participates in divine ordering, moral formation, knowledge and human discernment. The prayer links word, wisdom and spirit with God's activity; seeks justice rather than mere knowledge.",
+   "Boundary": "Literary predicates and metaphors do not determine the number or identity of divine persons."
+  }
+ },
+ {
+  "id": "da15:XV-04",
+  "source": "SRC-DA15",
+  "locator": "DIVINE ATLAS — Campaign XV: SOPHIA · “Source-bound findings” · row XV-04",
+  "title": "XV-04",
+  "text": "ID: XV-04; Locator: Philo, On Creation §§16–25; Flight and Finding §§50,109–110; Textual or historical finding: Intelligible archetype in divine reason; Wisdom portrayed in daughter and mother imagery in different allegorical settings.; Boundary: No incarnation of the Logos as Jesus asserted in these passages. Metaphors are contextual rather than fixed genealogical facts.",
+  "fields": {
+   "ID": "XV-04",
+   "Locator": "Philo, On Creation §§16–25; Flight and Finding §§50,109–110",
+   "Textual or historical finding": "Intelligible archetype in divine reason; Wisdom portrayed in daughter and mother imagery in different allegorical settings.",
+   "Boundary": "No incarnation of the Logos as Jesus asserted in these passages. Metaphors are contextual rather than fixed genealogical facts."
+  }
+ },
+ {
+  "id": "da15:XV-05",
+  "source": "SRC-DA15",
+  "locator": "DIVINE ATLAS — Campaign XV: SOPHIA · “Source-bound findings” · row XV-05",
+  "title": "XV-05",
+  "text": "ID: XV-05; Locator: John 1:1–18; Textual or historical finding: Word in relation to God, creation through Word, incarnation and revelation. Parallels with Wisdom include pre-world presence, disclosure and dwelling.; Boundary: No simple direct dependence on Philo established; Word is not explicitly named Sophia in this passage.",
+  "fields": {
+   "ID": "XV-05",
+   "Locator": "John 1:1–18",
+   "Textual or historical finding": "Word in relation to God, creation through Word, incarnation and revelation. Parallels with Wisdom include pre-world presence, disclosure and dwelling.",
+   "Boundary": "No simple direct dependence on Philo established; Word is not explicitly named Sophia in this passage."
+  }
+ },
+ {
+  "id": "da15:XV-06",
+  "source": "SRC-DA15",
+  "locator": "DIVINE ATLAS — Campaign XV: SOPHIA · “Source-bound findings” · row XV-06",
+  "title": "XV-06",
+  "text": "ID: XV-06; Locator: 1 Corinthians 1:18–25,30; Textual or historical finding: Paul associates crucified Christ with divine wisdom and power, contrasting the cross with conventional human judgments of wisdom.; Boundary: The title alone does not settle every predication of Lady Wisdom.",
+  "fields": {
+   "ID": "XV-06",
+   "Locator": "1 Corinthians 1:18–25,30",
+   "Textual or historical finding": "Paul associates crucified Christ with divine wisdom and power, contrasting the cross with conventional human judgments of wisdom.",
+   "Boundary": "The title alone does not settle every predication of Lady Wisdom."
+  }
+ },
+ {
+  "id": "da15:XV-07",
+  "source": "SRC-DA15",
+  "locator": "DIVINE ATLAS — Campaign XV: SOPHIA · “Source-bound findings” · row XV-07",
+  "title": "XV-07",
+  "text": "ID: XV-07; Locator: Irenaeus, Against Heresies IV.20.1; Textual or historical finding: Word and Wisdom correspond to Son and Spirit in this passage.; Boundary: Do not erase the Spirit identification to force a uniform patristic mapping.",
+  "fields": {
+   "ID": "XV-07",
+   "Locator": "Irenaeus, Against Heresies IV.20.1",
+   "Textual or historical finding": "Word and Wisdom correspond to Son and Spirit in this passage.",
+   "Boundary": "Do not erase the Spirit identification to force a uniform patristic mapping."
+  }
+ },
+ {
+  "id": "da15:XV-08",
+  "source": "SRC-DA15",
+  "locator": "DIVINE ATLAS — Campaign XV: SOPHIA · “Source-bound findings” · row XV-08",
+  "title": "XV-08",
+  "text": "ID: XV-08; Locator: Athanasius, Against Arians II.44 onward (ch. 19), II.57; Textual or historical finding: Identifies Son with divine Wisdom; reads Proverbs 8:22 in light of incarnation and economy, rather than creation of the divine essence.; Boundary: A documented doctrinal argument; not the unique historical meaning of Hebrew Proverbs. The rival created-Son reading is encountered through Athanasius's polemical account.",
+  "fields": {
+   "ID": "XV-08",
+   "Locator": "Athanasius, Against Arians II.44 onward (ch. 19), II.57",
+   "Textual or historical finding": "Identifies Son with divine Wisdom; reads Proverbs 8:22 in light of incarnation and economy, rather than creation of the divine essence.",
+   "Boundary": "A documented doctrinal argument; not the unique historical meaning of Hebrew Proverbs. The rival created-Son reading is encountered through Athanasius's polemical account."
+  }
+ },
+ {
+  "id": "da15:XV-09",
+  "source": "SRC-DA15",
+  "locator": "DIVINE ATLAS — Campaign XV: SOPHIA · “Source-bound findings” · row XV-09",
+  "title": "XV-09",
+  "text": "ID: XV-09; Locator: Apocryphon of John, NHC II,1 9.25–10.23; Textual or historical finding: Sophia, an Aeon, generates without concurrence; the deficient offspring is Yaldabaoth.; Boundary: A specific mythic cosmology, not all Gnosticism or a verified supernatural history.",
+  "fields": {
+   "ID": "XV-09",
+   "Locator": "Apocryphon of John, NHC II,1 9.25–10.23",
+   "Textual or historical finding": "Sophia, an Aeon, generates without concurrence; the deficient offspring is Yaldabaoth.",
+   "Boundary": "A specific mythic cosmology, not all Gnosticism or a verified supernatural history."
+  }
+ },
+ {
+  "id": "da15:XV-10",
+  "source": "SRC-DA15",
+  "locator": "DIVINE ATLAS — Campaign XV: SOPHIA · “Source-bound findings” · row XV-10",
+  "title": "XV-10",
+  "text": "ID: XV-10; Locator: Irenaeus, Against Heresies I.1.1–2; Textual or historical finding: Reports a scheme with Logos–Zoe and Theletos–Sophia as distinct pairs.; Boundary: A hostile historical witness to a particular scheme, not a neutral record or universal Valentinian teaching. Supports the limited wording of GLC-010.",
+  "fields": {
+   "ID": "XV-10",
+   "Locator": "Irenaeus, Against Heresies I.1.1–2",
+   "Textual or historical finding": "Reports a scheme with Logos–Zoe and Theletos–Sophia as distinct pairs.",
+   "Boundary": "A hostile historical witness to a particular scheme, not a neutral record or universal Valentinian teaching. Supports the limited wording of GLC-010."
+  }
+ },
+ {
+  "id": "da15:mediation-comparison",
+  "source": "SRC-DA15",
+  "locator": "DIVINE ATLAS — Campaign XV: SOPHIA · “Mediation comparison”",
+  "title": "Mediation comparison",
+  "text": "M1 causal production/sustaining; M2 epistemic disclosure; M3 relational participation; M4 ontological mediation; M5 institutional transmission. Proverbs: M2 moral instruction, M1 creative association (exact role disputed). Sirach: M2/M3/M5 covenant and Torah; preexistence language not sufficient for M4 as a separate hypostasis. Wisdom of Solomon: M1 ordering, M2 discernment, M3 friendship with God; M4 imagery not a complete ontology. Philo: M1/M4 archetype and mediation, M2 intelligibility. John: M1 creation, M2 disclosure, M3 divine filiation; M4 theological interpretation. Paul: M2/M3 cross and salvation. Apocryphon: M1/M4 mythic generation; distinguish from historical M5 transmission of its account. Similarity of role does not establish historical dependence, literal identity or shared doctrinal truth."
+ },
+ {
+  "id": "da15:formal-experiment-a-shared-predicates-an",
+  "source": "SRC-DA15",
+  "locator": "DIVINE ATLAS — Campaign XV: SOPHIA · “Formal experiment A — shared predicates and identity”",
+  "title": "Formal experiment A — shared predicates and identity",
+  "text": "Two named referents S and L have three Boolean predicates (creative role, disclosure, guidance) and a fourth (created status). Equality is represented by a Boolean; equality requires matching values on all predicates. There are 512 raw assignments, 272 consistent with this equality condition. Shared positive roles leave six models (two identical, four distinct). Adding equal created status leaves four (two identical, two distinct). Stipulating created S and uncreated L leaves one distinct model; also asserting identity leaves zero. The finite models are countermodels to inference from matching selected predicates to identity, not evidence against theological identity claims. The contradictory created/uncreated combination must refer to the same sense and respect; economy or incarnation predicates may differ from essential predicates. This is not a full model of classical identity, hypostasis or Trinity, nor a probability estimate. No assumption asserts that the texts actually mean the same predicates."
+ },
+ {
+  "id": "da15:formal-experiment-b-knowledge-and-wise-c",
+  "source": "SRC-DA15",
+  "locator": "DIVINE ATLAS — Campaign XV: SOPHIA · “Formal experiment B — knowledge and wise choice”",
+  "title": "Formal experiment B — knowledge and wise choice",
+  "text": "Four fully known situations, each with two actions yielding stipulated two-person welfare vectors. All 16 deterministic policies are enumerated. Using maximin per situation, exactly one policy (1,0,1,0) is optimal in every state; 15 fail at least one state. Example policy (0,0,0,0) has summed maximin regret 6. This is a synthetic illustration that complete access to a finite payoff table does not force a particular choice or guarantee conformity to a declared normative criterion. It does not define divine wisdom, prove moral realism, or show that omniscient divine agents are defective. The selected criterion is a modeling choice; maximizing total welfare could select differently."
+ },
+ {
+  "id": "da15:findings-objections-and-next-steps",
+  "source": "SRC-DA15",
+  "locator": "DIVINE ATLAS — Campaign XV: SOPHIA · “Findings, objections and next steps”",
+  "title": "Findings, objections and next steps",
+  "text": "Conversely, differing representations do not by themselves prove distinct supernatural referents. The comparison of Irenaeus IV.20 and Athanasius II illustrates diversity even within Christian reception. GLC-008 is preserved as a warning against uniformity, not a declaration that all theological identity claims are false. GLC-011 remains a modern ethical synthesis: structure joined to life and will joined to wisdom; do not attribute these engineering formulations to ancient authors. Strong descriptive conclusion: wisdom is associated with knowledge, creation, ethics and relationship. Open: metaphysical status of Wisdom, precise historical links between sources, normative grounding, modern Sophiology, manuscript and translation controversies. Next research: investigate divine consciousness and self-knowledge (NOUS–OMNIS), preserve alternatives to classical theism and do not infer consciousness from intelligibility alone."
+ },
+ {
+  "id": "da15:sources",
+  "source": "SRC-DA15",
+  "locator": "DIVINE ATLAS — Campaign XV: SOPHIA · “Source registry”",
+  "title": "Sources consulted",
+  "text": "16 online text witnesses listed.",
+  "fields": {
+   "urls": [
+    "https://www.sefaria.org/Proverbs.8",
+    "https://classic.net.bible.org/verse.php?book=Pro&chapter=8&verse=22",
+    "https://bible.usccb.org/bible/sirach/24",
+    "https://www.biblegateway.com/passage/?search=Wisdom+of+Solomon+7%3A22-8%3A2&version=NRSVUE",
+    "https://bible.usccb.org/bible/wisdom/8",
+    "https://bible.usccb.org/bible/wisdom/9",
+    "https://plato-scroll.netlify.app/s/philo-on-the-creation/",
+    "https://www.cuhk.edu.hk/crs/tobias/primary_docs_ch04.html",
+    "https://plato-scroll.netlify.app/s/philo-on-flight-and-finding/",
+    "https://bible.usccb.org/bible/john/1",
+    "https://bible.usccb.org/bible/1corinthians/1",
+    "https://www.newadvent.org/fathers/0103420.htm",
+    "https://www.newadvent.org/fathers/28162.htm",
+    "https://marcion.sourceforge.net/nag-hammadi-library/apocryphon-of-john-nh2-en.html",
+    "https://www.newadvent.org/fathers/0103101.htm",
+    "https://academic.oup.com/edited-volume/38583/chapter-abstract/334610066"
+   ]
+  }
+ },
+ {
+  "id": "da16:scope",
+  "source": "SRC-DA16",
+  "locator": "DIVINE ATLAS — Campaign XVI: NOUS–OMNIS · “Scope”",
+  "title": "Scope",
+  "text": "Continue Campaign XV's unresolved inquiry into divine consciousness and knowledge. The canon DOCX was fingerprinted only; no fresh canon-content audit is claimed. See baseline.json for exact records. No corpus or canon modification, no authorization, no independent theological review."
+ },
+ {
+  "id": "da16:XVI-01",
+  "source": "SRC-DA16",
+  "locator": "DIVINE ATLAS — Campaign XVI: NOUS–OMNIS · “Source-bound findings” · row XVI-01",
+  "title": "XVI-01",
+  "text": "ID: XVI-01; Locator: Aristotle, Metaphysics XII.7,9 (1072b,1074b–1075a); Finding: Divine actuality is self-contemplating intellect; thinker and object of thought coincide in immaterial cognition.; Limit: The argument does not alone establish exhaustive knowledge of particulars or biblical personal creation.",
+  "fields": {
+   "ID": "XVI-01",
+   "Locator": "Aristotle, Metaphysics XII.7,9 (1072b,1074b–1075a)",
+   "Finding": "Divine actuality is self-contemplating intellect; thinker and object of thought coincide in immaterial cognition.",
+   "Limit": "The argument does not alone establish exhaustive knowledge of particulars or biblical personal creation."
+  }
+ },
+ {
+  "id": "da16:XVI-02",
+  "source": "SRC-DA16",
+  "locator": "DIVINE ATLAS — Campaign XVI: NOUS–OMNIS · “Source-bound findings” · row XVI-02",
+  "title": "XVI-02",
+  "text": "ID: XVI-02; Locator: Plotinus, Enneads V.3.1–5, V.3.13; Finding: Intellect knows itself with its intelligible content; the supreme One transcends intellection because intellection introduces multiplicity.; Limit: Beyond intellect does not simply mean an unconscious physical object. Do not identify the One with Nous.",
+  "fields": {
+   "ID": "XVI-02",
+   "Locator": "Plotinus, Enneads V.3.1–5, V.3.13",
+   "Finding": "Intellect knows itself with its intelligible content; the supreme One transcends intellection because intellection introduces multiplicity.",
+   "Limit": "Beyond intellect does not simply mean an unconscious physical object. Do not identify the One with Nous."
+  }
+ },
+ {
+  "id": "da16:XVI-03",
+  "source": "SRC-DA16",
+  "locator": "DIVINE ATLAS — Campaign XVI: NOUS–OMNIS · “Source-bound findings” · row XVI-03",
+  "title": "XVI-03",
+  "text": "ID: XVI-03; Locator: Aquinas, Summa Theologiae I.14.2–6; Finding: God knows and comprehends himself, his understanding is his substance, and creatures are known through the divine essence with proper knowledge.; Limit: Depends upon the Thomistic account of simplicity, actuality and causation. Not empirical evidence of consciousness.",
+  "fields": {
+   "ID": "XVI-03",
+   "Locator": "Aquinas, Summa Theologiae I.14.2–6",
+   "Finding": "God knows and comprehends himself, his understanding is his substance, and creatures are known through the divine essence with proper knowledge.",
+   "Limit": "Depends upon the Thomistic account of simplicity, actuality and causation. Not empirical evidence of consciousness."
+  }
+ },
+ {
+  "id": "da16:XVI-04",
+  "source": "SRC-DA16",
+  "locator": "DIVINE ATLAS — Campaign XVI: NOUS–OMNIS · “Source-bound findings” · row XVI-04",
+  "title": "XVI-04",
+  "text": "ID: XVI-04; Locator: Aquinas I.14.7–9,13; Finding: Divine knowing is not discursive; causal efficacy of knowledge is joined to will; possibles are known without all being actualized; future contingents are considered in eternity.; Limit: Knowledge alone is not a sufficient cause in this account. The broader foreknowledge/free-will controversy remains open.",
+  "fields": {
+   "ID": "XVI-04",
+   "Locator": "Aquinas I.14.7–9,13",
+   "Finding": "Divine knowing is not discursive; causal efficacy of knowledge is joined to will; possibles are known without all being actualized; future contingents are considered in eternity.",
+   "Limit": "Knowledge alone is not a sufficient cause in this account. The broader foreknowledge/free-will controversy remains open."
+  }
+ },
+ {
+  "id": "da16:XVI-05",
+  "source": "SRC-DA16",
+  "locator": "DIVINE ATLAS — Campaign XVI: NOUS–OMNIS · “Source-bound findings” · row XVI-05",
+  "title": "XVI-05",
+  "text": "ID: XVI-05; Locator: Psalm 139:1–18; Finding: God knows human thought, action and life; divine presence exceeds spatial escape; human comprehension is limited.; Limit: Poetic and devotional text; not a formal mechanism of cognition.",
+  "fields": {
+   "ID": "XVI-05",
+   "Locator": "Psalm 139:1–18",
+   "Finding": "God knows human thought, action and life; divine presence exceeds spatial escape; human comprehension is limited.",
+   "Limit": "Poetic and devotional text; not a formal mechanism of cognition."
+  }
+ },
+ {
+  "id": "da16:XVI-06",
+  "source": "SRC-DA16",
+  "locator": "DIVINE ATLAS — Campaign XVI: NOUS–OMNIS · “Source-bound findings” · row XVI-06",
+  "title": "XVI-06",
+  "text": "ID: XVI-06; Locator: 1 Corinthians 2:10–12; Finding: The Spirit knows the depths of God and discloses what God gives.; Limit: Revelation of truth does not establish exhaustive comprehension by its human recipients.",
+  "fields": {
+   "ID": "XVI-06",
+   "Locator": "1 Corinthians 2:10–12",
+   "Finding": "The Spirit knows the depths of God and discloses what God gives.",
+   "Limit": "Revelation of truth does not establish exhaustive comprehension by its human recipients."
+  }
+ },
+ {
+  "id": "da16:XVI-07",
+  "source": "SRC-DA16",
+  "locator": "DIVINE ATLAS — Campaign XVI: NOUS–OMNIS · “Source-bound findings” · row XVI-07",
+  "title": "XVI-07",
+  "text": "ID: XVI-07; Locator: SEP Omniscience §§1–3; Consciousness; Finding: Propositional completeness, indexical/self-locating knowledge and phenomenal experience raise distinct questions.; Limit: A partition model represents information, not experience or a proof of metaphysical possibility.",
+  "fields": {
+   "ID": "XVI-07",
+   "Locator": "SEP Omniscience §§1–3; Consciousness",
+   "Finding": "Propositional completeness, indexical/self-locating knowledge and phenomenal experience raise distinct questions.",
+   "Limit": "A partition model represents information, not experience or a proof of metaphysical possibility."
+  }
+ },
+ {
+  "id": "da16:philosophical-synthesis",
+  "source": "SRC-DA16",
+  "locator": "DIVINE ATLAS — Campaign XVI: NOUS–OMNIS · “Philosophical synthesis”",
+  "title": "Philosophical synthesis",
+  "text": "Distinguish necessary existence, intelligibility, intellect, self-location, reflexive knowledge, phenomenal consciousness, omniscience, will and personal relationship. Necessity does not establish awareness without a bridge argument. The Aristotle/Plotinus/Aquinas comparison illustrates disagreement about the relationship of ultimate reality and intellect. Plotinus's transcendence should not be interpreted as mere absence of capacity; Aquinas argues that divine simplicity and perfect knowledge are compatible. The finite model does not resolve either metaphysics. Propositional omniscience is typically defined as knowledge of every truth; if the relevant truths include self-locating truths, complete knowledge entails knowledge of those truths by definition. Our external-only model is deliberately weaker, not a counterexample to this definition. Knowing a fact about pain is distinct from the disputed question of whether perfect knowledge includes experiential acquaintance. Do not infer that God must experience every creature's suffering, or cannot know it, without further argument. Truthful representation does not alone demonstrate subjectivity, in a machine or a divine metaphysics."
+ },
+ {
+  "id": "da16:experiment-a-centered-epistemic-states",
+  "source": "SRC-DA16",
+  "locator": "DIVINE ATLAS — Campaign XVI: NOUS–OMNIS · “Experiment A: centered epistemic states”",
+  "title": "Experiment A: centered epistemic states",
+  "text": "W={(x,y,s): x,y,s in {0,1}}. x,y are all external facts in the model, s is a centered identity bit, not a divine attribute or proof of self-awareness. A partition of W represents possible states indistinguishable to a knower. Knowledge is truth throughout the current cell (factive, equivalence relation; logical idealization). External completeness: both x,y constant in every cell. Self-location completeness: s constant in every cell. Exhaustively enumerate all 4,140 partitions. Neither:3900; self only:224; external only:15; both:1. External completeness 16, self completeness 225. Analytic checks: 2^4 partitions refining four external cells of size two; B4^2=225 refining two self cells of size four. Only singleton partition refines both. Example external-only: four cells {(x,y,0),(x,y,1)}. Counterexample is to an inference from external information to self-location, not to all-truth omniscience or God's self-knowledge. No phenomenal consciousness is represented."
+ },
+ {
+  "id": "da16:experiment-b-disclosure-and-recipient-kn",
+  "source": "SRC-DA16",
+  "locator": "DIVINE ATLAS — Campaign XVI: NOUS–OMNIS · “Experiment B: disclosure and recipient knowledge”",
+  "title": "Experiment B: disclosure and recipient knowledge",
+  "text": "Source is modeled by singleton partition (all three bits known). Recipient knows deterministic message function, receives one symbol and may have prior self-location information s. Exhaustively enumerate 2^8=256 binary channels and 4^8=65,536 four-symbol channels. All nonconstant channels narrow possible states at least somewhere; no channel of either alphabet identifies all eight states everywhere without side information. Binary: 2 identify s everywhere, 0 identify both external bits everywhere. Four-symbol: 24 identify both external bits everywhere, 1812 identify s everywhere, 0 identify all three bits everywhere; 576 identify all three with known s. Independent analytic counts: 4! external encodings; (4!)^2 encodings injective within each s-class. Example f(x,y,s)=2x+y yields all external facts but not s. With s known it identifies full state. A truthful public message is modeled as the set of states consistent with its received symbol; the model does not imply that actual revelation uses this encoding, a finite channel, or any assumed sender. This strengthens the earlier non-exhaustive knowledge distinction: full knowledge at a source does not imply full access by a recipient. Side information matters. No inference about motives for divine hiddenness or the truth of claimed revelation."
+ },
+ {
+  "id": "da16:objections-and-unresolved-questions",
+  "source": "SRC-DA16",
+  "locator": "DIVINE ATLAS — Campaign XVI: NOUS–OMNIS · “Objections and unresolved questions”",
+  "title": "Objections and unresolved questions",
+  "text": "1. An omniscience definition including all truths already includes true self-knowledge propositions; acknowledge rather than equivocate.\n2. A defender of absolute simplicity can deny that divine knowing requires an internal partition or informational computation. This is an abstraction of distinguishability only.\n3. A source could disclose everything over a larger alphabet or successive messages; the finite channel bound is conditional, not a necessary limitation on divine revelation.\n4. Necessity-to-intellect arguments (pure actuality, intelligible causation, perfection) require independent defense; non-entailment in a weak model is not their refutation.\n5. Personal identity, experiential acquaintance, timelessness and freedom are distinct unresolved problems. Next campaign PSYCHE: compare soul, embodied personhood, psychological and numerical identity; distinguish theological resurrection from information restoration."
+ },
+ {
+  "id": "da16:sources",
+  "source": "SRC-DA16",
+  "locator": "DIVINE ATLAS — Campaign XVI: NOUS–OMNIS · “Sources consulted 2026-12-01”",
+  "title": "Sources consulted",
+  "text": "8 online text witnesses listed.",
+  "fields": {
+   "urls": [
+    "https://classics.mit.edu/Aristotle/metaphysics.12.xii.html",
+    "https://classics.mit.edu/Plotinus/enneads.5.fifth.html",
+    "https://www.newadvent.org/summa/1014.htm",
+    "https://bible.usccb.org/bible/psalms/139",
+    "https://bible.usccb.org/bible/1corinthians/2",
+    "https://plato.stanford.edu/entries/omniscience/",
+    "https://plato.stanford.edu/entries/consciousness/",
+    "https://plato.stanford.edu/entries/divine-simplicity/"
+   ]
+  }
+ }
+]

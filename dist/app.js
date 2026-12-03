@@ -1,0 +1,598 @@
+/* ---- 00-core.js ---- */
+/* LUX ORDO OS — core: data access, small DOM helpers, labels and routing.
+   Classic script (no modules) so the built app also runs from file:// with no server. */
+(function () {
+  "use strict";
+  const G = window.LUX_GRAPH;
+  const LUX = (window.LUX = { G });
+
+  // ---------- indexes
+  LUX.node = new Map(G.nodes.map((n) => [n.id, n]));
+  LUX.extract = new Map(G.extracts.map((x) => [x.id, x]));
+  LUX.source = new Map(G.sources.map((s) => [s.id, s]));
+  LUX.interp = new Map(G.interpretations.map((i) => [i.id, i]));
+  LUX.out = new Map(); LUX.inc = new Map();
+  for (const e of G.edges) {
+    (LUX.out.get(e.from) || LUX.out.set(e.from, []).get(e.from)).push(e);
+    (LUX.inc.get(e.to) || LUX.inc.set(e.to, []).get(e.to)).push(e);
+  }
+  LUX.edgesOf = (id) => [...(LUX.out.get(id) || []), ...(LUX.inc.get(id) || [])];
+
+  // ---------- hash-safe node slugs (#n-concept-sophia)
+  LUX.slug = new Map(); LUX.bySlug = new Map();
+  for (const n of G.nodes) {
+    const s = "n-" + n.id.replace(/[^A-Za-z0-9]+/g, "-").replace(/-+$/, "");
+    LUX.slug.set(n.id, s); LUX.bySlug.set(s, n.id);
+  }
+
+  // ---------- DOM helpers
+  LUX.esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  LUX.$ = (sel, root = document) => root.querySelector(sel);
+  LUX.$$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+  LUX.css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+
+  // ---------- labels
+  const V = G.vocab;
+  LUX.LABEL = {
+    register: { original_mythology: "Original mythology", historical_tradition: "Historical tradition", theological_hypothesis: "Theological hypothesis",
+                contemplative_interpretation: "Contemplative interpretation", formal_model: "Formal model", method: "Method" },
+    evidence: { textual: "Textual", reported: "Reported", derived: "Derived · editorial", interpretive: "Interpretive", formal: "Formal",
+                disputed: "Disputed", rejected: "Rejected", unsupported: "Unsupported", pending: "Pending audit" },
+    canon_standing: { glc_canonical: "Canon · canonical", glc_supported: "Canon · supported", glc_rejected: "Canon · rejected", glc_unsupported: "Canon · unsupported",
+                      glc_pending: "Canon · pending", canon_text: "Canon text", unratified: "Unratified", apocryphal: "Apocryphal", editorial_candidate: "Editorial candidate" },
+    status: { present: "In corpus", reference_only: "Reference only", not_supplied: "Not supplied", unrecovered: "Unrecovered", pending_audit: "Pending audit",
+              unsourced_v0_1: "v0.1 · no source", planned: "Planned", open: "Open", transcribed: "Transcribed" },
+  };
+  // relation phrasing from each end
+  LUX.REL = {
+    part_of: ["part of", "has part"], member_of: ["member of", "has member"], sense_of: ["a sense of", "has sense"], appears_in: ["appears in", "features"],
+    seated_at: ["seated at", "seats"], located_at: ["stationed at", "station of"], narrative: ["in the story, acts on", "in the story, acted on by"],
+    pairs_with: ["paired with", "paired with"], identified_with_in: ["identified with (in tradition)", "identified with (in tradition)"],
+    associated_in_text: ["associated in text with", "associated in text with"], transmission: ["transmitted to", "received from"],
+    reception_of: ["a reception of", "received by"], resemblance: ["resembles", "resembles"], non_identity: ["distinct from", "distinct from"],
+    identity_claim: ["claimed identical to", "claimed identical to"], recomposes: ["recomposes", "recomposed by"], interprets: ["interprets", "interpreted by"],
+    mapped_to: ["mapped to", "mapped from"], path_between: ["path to", "path from"], performs_mediation: ["performs", "performed by"],
+    models: ["models", "modelled by"], tests: ["tests", "tested by"], advances: ["advances", "advanced by"], questions: ["asks about", "asked about by"],
+    classified_by: ["classified by", "classifies"], hosts: ["hosts", "hosted by"], concerns: ["concerns", "concerned by"],
+  };
+  LUX.relLabel = (e, fromSide) => (LUX.REL[e.relation] || [e.relation, e.relation])[fromSide ? 0 : 1];
+
+  LUX.chip = (kind, value, extra = "") => {
+    if (!value) return "";
+    const cls = { register: "reg-", evidence: "ev-", canon_standing: "st-", status: "status-" }[kind] + value;
+    const label = (LUX.LABEL[kind] && LUX.LABEL[kind][value]) || value;
+    const title = (V[kind] && V[kind][value]) || (kind === "status" && V.node_status[value]) || "";
+    return `<span class="chip ${cls} ${extra}" title="${LUX.esc(title)}">${LUX.esc(label)}</span>`;
+  };
+  LUX.edgeChips = (e) => `<span class="chips">${LUX.chip("register", e.register)}${LUX.chip("evidence", e.evidence)}${LUX.chip("canon_standing", e.canon_standing)}</span>`;
+  LUX.regColor = (r) => LUX.css({ original_mythology: "--r-myth", historical_tradition: "--r-hist", theological_hypothesis: "--r-theo",
+    contemplative_interpretation: "--r-cont", formal_model: "--r-form", method: "--r-meth" }[r] || "--vellum-dim");
+  LUX.dashFor = (e) => (e.evidence === "derived" || e.canon_standing === "editorial_candidate" ? "5 4" :
+                        e.evidence === "interpretive" ? "1 4" : e.evidence === "rejected" ? "8 3 1 3" : null);
+
+  // ---------- views and routing (plain hash names only)
+  const VIEWS = ["cathedral", "library", "sources", "geometria"];
+  LUX.views = {};
+  LUX.go = (hash) => { if (location.hash !== "#" + hash) location.hash = hash; else LUX.route(); };
+  LUX.openNode = (id) => LUX.go(LUX.slug.get(id));
+  LUX.route = () => {
+    const h = (location.hash || "").slice(1);
+    let view = VIEWS.includes(h) ? h : "cathedral", nodeId = null;
+    if (LUX.bySlug.has(h)) { view = "library"; nodeId = LUX.bySlug.get(h); }
+    for (const v of VIEWS) LUX.$("#v-" + v).hidden = v !== view;
+    LUX.$$("nav.views a").forEach((a) => a.dataset.view === view ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+    const mod = LUX.views[view];
+    if (mod && mod.show) mod.show(nodeId);
+    if (nodeId) {
+      // on narrow screens the folio sits below the shelf, so bring it into view
+      if (matchMedia("(max-width:900px)").matches) LUX.$("#folio2").scrollIntoView({ block: "start" });
+      else window.scrollTo({ top: 0 });
+    }
+  };
+})();
+
+/* ---- 10-cathedral.js ---- */
+/* The Living Cathedral: the v0.1 mandala, now reading spheres, threads and orders from the graph. */
+(function () {
+  "use strict";
+  const { G, $, esc, node, extract } = LUX;
+  const NS = "http://www.w3.org/2000/svg", C = 500;
+  const svg = $("#mandala");
+  const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); (parent || svg).appendChild(e); return e; };
+  const pt = (r, deg) => { const a = (deg - 90) * Math.PI / 180; return [C + r * Math.cos(a), C + r * Math.sin(a)]; };
+
+  const SPHERES = ["I", "II", "III", "IV", "V", "VI", "VII"].map((n) => node.get(`lux:sphere:${n}`));
+  const SHORT = { I: "Origin", II: "Flesh", III: "Ancestors", IV: "Forge", V: "Shadow", VI: "Axis", VII: "Void" };
+  const THREADS = G.nodes.filter((n) => n.kind === "thread");
+  const ORDERS = ["seraphim", "cherubim", "thrones", "dominions", "virtues", "powers", "principalities", "archangels", "angels"].map((o) => node.get("symbolica:" + o));
+  let active = { sphere: 0, thread: null };
+
+  const activate = (g, fn) => {
+    g.addEventListener("click", fn);
+    g.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fn(); } });
+  };
+
+  function build() {
+    const gilt = LUX.css("--gilt"), dim = LUX.css("--gilt-dim"), stone = LUX.css("--lapis-3"), vel = LUX.css("--vellum-dim");
+    for (let i = 0; i < 144; i++) { const [x, y] = pt(478, i * 2.5); el("circle", { cx: x, cy: y, r: i % 12 === 0 ? 3.2 : 1.4, fill: i % 12 === 0 ? gilt : dim, class: "p144" }); }
+    el("circle", { cx: C, cy: C, r: 462, fill: "none", stroke: stone, "stroke-width": 1 });
+    const tg = el("g", {});
+    THREADS.forEach((t, i) => {
+      const deg = i * 30 + 15;
+      const g = el("g", { class: "thread", tabindex: 0, role: "button", "aria-label": t.label, "data-id": t.id }, tg);
+      const [x1, y1] = pt(462, i * 30), [x2, y2] = pt(400, i * 30); el("line", { x1, y1, x2, y2, stroke: stone, "stroke-width": 1 }, g);
+      const id = "arc" + i, r = 425, flip = deg > 90 && deg < 270;
+      const [sx, sy] = pt(r, flip ? deg + 14 : deg - 14), [ex, ey] = pt(r, flip ? deg - 14 : deg + 14);
+      el("path", { id, d: `M${sx},${sy} A${r},${r} 0 0 ${flip ? 0 : 1} ${ex},${ey}`, fill: "none" }, g);
+      el("path", { d: `M${pt(462, deg - 14).join(",")} A462,462 0 0 1 ${pt(462, deg + 14).join(",")} L${pt(400, deg + 14).join(",")} A400,400 0 0 0 ${pt(400, deg - 14).join(",")}Z`, fill: "transparent" }, g);
+      const tx = el("text", { "text-anchor": "middle", dy: flip ? "10" : "4" }, g);
+      el("textPath", { href: "#" + id, startOffset: "50%" }, tx).textContent = t.label.split(" ")[0].toUpperCase();
+      activate(g, () => showThread(t.id));
+    });
+    el("circle", { cx: C, cy: C, r: 400, fill: "none", stroke: stone, "stroke-width": 1 });
+    const nine = [...Array(9)].map((_, i) => pt(380, i * 40));
+    el("polygon", { points: nine.map((p) => p.join(",")).join(" "), fill: "none", stroke: stone, "stroke-width": 1 });
+    nine.forEach(([x, y], i) => {
+      const g = el("g", { class: "order", tabindex: 0, role: "button", "aria-label": ORDERS[i].label });
+      el("title", {}, g).textContent = ORDERS[i].label;
+      el("circle", { cx: x, cy: y, r: 9, fill: "transparent" }, g);
+      el("circle", { cx: x, cy: y, r: 4, fill: dim }, g);
+      activate(g, () => LUX.openNode(ORDERS[i].id));
+    });
+    const R7 = 290, seven = [...Array(7)].map((_, i) => pt(R7, i * 360 / 7));
+    el("path", { d: seven.map((p, i) => (i ? "L" : "M") + seven[(i * 3) % 7].join(",")).join("") + "Z", fill: "none", stroke: dim, "stroke-width": 1, "stroke-opacity": 0.55 });
+    const five = [...Array(5)].map((_, i) => pt(120, i * 72));
+    el("polygon", { points: five.map((p) => p.join(",")).join(" "), fill: "none", stroke: dim, "stroke-width": 1 });
+    five.forEach(([x, y]) => el("circle", { cx: x, cy: y, r: 5, fill: "none", stroke: gilt, "stroke-width": 1.5 }));
+    const mg = el("g", { class: "monad", tabindex: 0, role: "button", "aria-label": "Monad" });
+    el("circle", { cx: C, cy: C, r: 46, fill: "transparent", stroke: gilt, "stroke-width": 1 }, mg);
+    el("circle", { cx: C, cy: C, r: 7, fill: gilt }, mg);
+    const mt = el("text", { x: C, y: C + 74, "text-anchor": "middle", "font-size": 15, fill: vel, "letter-spacing": "4" }, mg); mt.textContent = "MONAD";
+    activate(mg, () => LUX.openNode("concept:monad"));
+    SPHERES.forEach((s, i) => {
+      const [x, y] = seven[i], n = s.attributes.numeral;
+      const g = el("g", { class: "sphere", tabindex: 0, role: "button", "aria-label": `Sphere ${s.label}`, "data-i": i });
+      el("circle", { class: "body", cx: x, cy: y, r: 52 }, g);
+      el("text", { class: "num", x, y: y + 10, "text-anchor": "middle" }, g).textContent = n;
+      el("text", { class: "lbl", x, y: y > C - 40 ? y + 80 : y - 66, "text-anchor": "middle" }, g).textContent = SHORT[n];
+      activate(g, () => showSphere(i));
+    });
+  }
+
+  function mark() {
+    LUX.$$("#mandala .sphere").forEach((g) => g.classList.toggle("active", +g.dataset.i === active.sphere && !active.thread));
+    LUX.$$("#mandala .thread").forEach((g) => g.classList.toggle("active", g.dataset.id === active.thread));
+  }
+
+  const lectern = $("#lectern");
+  const edgeLine = (e) => {
+    const other = node.get(e.to);
+    return `<li class="erow ${e.canon_standing === "editorial_candidate" ? "editorial" : ""}">
+      <span class="who"><button class="node" data-node="${esc(other.id)}">${esc(other.label)}</button> ${LUX.edgeChips(e)}</span>
+      ${e.note ? `<span class="note">${esc(e.note)}</span>` : ""}</li>`;
+  };
+  function showSphere(i) {
+    active = { sphere: i, thread: null };
+    const s = SPHERES[i], text = extract.get(s.refs[0].extract);
+    const hosts = (LUX.out.get(s.id) || []).filter((e) => e.relation === "hosts");
+    const name = s.label.split(" — ")[1];
+    lectern.innerHTML = `<p class="eyebrow">Sphere ${s.attributes.numeral} of VII</p><h2>${esc(name)}</h2>
+      <p>${esc(text.text)}</p>
+      <p class="note">From the LUX ORDO OS proposal, ${esc(text.locator.replace("Proposal ", ""))}.</p>
+      <div class="sect"><h3>In the Golden Thread</h3>
+      ${hosts.length ? `<ul class="edges" style="list-style:none;margin:0;padding:0;gap:0">${hosts.map(edgeLine).join("")}</ul>`
+        : `<p class="empty">No source in the corpus yet names what this sphere holds.</p>`}</div>
+      <div class="sect"><button class="btn quiet" data-node="${esc(s.id)}">Open sphere in the library</button></div>`;
+    wire(); mark();
+  }
+  function showThread(id) {
+    active = { sphere: null, thread: id };
+    const t = node.get(id), x = extract.get(t.refs[0].extract);
+    lectern.innerHTML = `<p class="eyebrow">Thread ${THREADS.indexOf(t) + 1} of XII · Native application</p><h2>${esc(t.label)}</h2>
+      <p class="sub">${esc(x.text)}</p>
+      <p>${esc(t.gloss)}</p>
+      <div class="sect"><h3>Status</h3><p class="note">Planned. Not built yet. The proposal does not place threads in particular spheres, so v0.2 no longer does either.</p></div>`;
+    wire(); mark();
+  }
+  function wire() { LUX.$$("[data-node]", lectern).forEach((b) => (b.onclick = () => LUX.openNode(b.dataset.node))); }
+
+  build(); showSphere(0);
+  LUX.views.cathedral = { show() {} };
+})();
+
+/* ---- 20-library.js ---- */
+/* The Sacred Library: search, filter and traverse the Golden Thread graph. */
+(function () {
+  "use strict";
+  const { G, $, $$, esc, node, extract, LABEL } = LUX;
+  const domainTitle = new Map(G.domains.map((d) => [d.id, d.title]));
+  const START = ["concept:sophia", "myth:golden-thread", "concept:logos", "concept:monad", "choir:council", "myth:table", "hist:tree-of-life", "concept:weaver"];
+  const st = {
+    q: "", domain: "all", relation: "all", standing: "all", hideEditorial: false,
+    registers: new Set(Object.keys(G.vocab.register)), evidence: new Set(Object.keys(G.vocab.evidence)),
+    current: "concept:sophia",
+  };
+  LUX.libState = st;
+
+  // ---------- shelf controls
+  const shelf = $("#shelf");
+  const opt = (v, l, sel) => `<option value="${esc(v)}"${v === sel ? " selected" : ""}>${esc(l)}</option>`;
+  shelf.innerHTML = `
+    <div><label class="lbl" for="q">Search</label><input id="q" type="search" placeholder="Sophia, Golden Thread, Tzimtzum…" autocomplete="off"></div>
+    <details class="fbox" id="fbox" open><summary>Filters</summary><div class="fbody">
+    <div><span class="lbl">Interpretive register</span><div class="toggles" id="f-reg">${Object.keys(G.vocab.register).map((r) =>
+      `<button class="reg-${r}" data-v="${r}" aria-pressed="true" title="${esc(G.vocab.register[r])}">${esc(LABEL.register[r])}</button>`).join("")}</div></div>
+    <div><span class="lbl">Evidence</span><div class="toggles" id="f-ev">${Object.keys(G.vocab.evidence).map((r) =>
+      `<button class="ev-${r}" data-v="${r}" aria-pressed="true" title="${esc(G.vocab.evidence[r])}">${esc(LABEL.evidence[r])}</button>`).join("")}</div></div>
+    <div><label class="lbl" for="f-rel">Relationship</label><select id="f-rel">${opt("all", "All relationships", "all")}${Object.keys(G.vocab.relation).sort().map((r) => opt(r, r.replace(/_/g, " "), "")).join("")}</select></div>
+    <div><label class="lbl" for="f-st">Canon standing</label><select id="f-st">${opt("all", "Any standing", "all")}${Object.keys(G.vocab.canon_standing).map((r) => opt(r, LABEL.canon_standing[r], "")).join("")}</select></div>
+    <div><label class="lbl" for="f-dom">Shelf</label><select id="f-dom">${opt("all", "Every shelf", "all")}${G.domains.map((d) => opt(d.id, d.title, "")).join("")}</select></div>
+    <label class="check" for="f-ed"><input id="f-ed" type="checkbox"> Hide editorial links added in this import</label></div></details>
+    <div class="row"><span class="count" id="rcount"></span><button class="btn quiet" id="f-reset" type="button">Reset filters</button></div>
+    <ul class="results" id="results" aria-label="Matching entries"></ul>`;
+  if (matchMedia("(max-width:900px)").matches) $("#fbox").open = false;
+  const toggleGroup = (id, set) => $(id).addEventListener("click", (e) => {
+    const b = e.target.closest("[data-v]"); if (!b) return;
+    const v = b.dataset.v;
+    if (e.altKey || e.shiftKey) { set.clear(); set.add(v); } else set.has(v) ? set.delete(v) : set.add(v);
+    $$(id + " [data-v]").forEach((x) => x.setAttribute("aria-pressed", set.has(x.dataset.v)));
+    refresh();
+  });
+  toggleGroup("#f-reg", st.registers); toggleGroup("#f-ev", st.evidence);
+  $("#q").addEventListener("input", (e) => { st.q = e.target.value.trim().toLowerCase(); renderResults(); });
+  $("#f-rel").onchange = (e) => { st.relation = e.target.value; refresh(); };
+  $("#f-st").onchange = (e) => { st.standing = e.target.value; refresh(); };
+  $("#f-dom").onchange = (e) => { st.domain = e.target.value; renderResults(); };
+  $("#f-ed").onchange = (e) => { st.hideEditorial = e.target.checked; refresh(); };
+  $("#f-reset").onclick = () => {
+    Object.assign(st, { q: "", domain: "all", relation: "all", standing: "all", hideEditorial: false });
+    Object.keys(G.vocab.register).forEach((r) => st.registers.add(r)); Object.keys(G.vocab.evidence).forEach((r) => st.evidence.add(r));
+    $("#q").value = ""; $("#f-rel").value = "all"; $("#f-st").value = "all"; $("#f-dom").value = "all"; $("#f-ed").checked = false;
+    $$("#f-reg [data-v], #f-ev [data-v]").forEach((x) => x.setAttribute("aria-pressed", "true"));
+    refresh();
+  };
+
+  // ---------- filtering
+  LUX.edgePasses = (e) => st.registers.has(e.register) && st.evidence.has(e.evidence) &&
+    (st.relation === "all" || e.relation === st.relation) && (st.standing === "all" || e.canon_standing === st.standing) &&
+    !(st.hideEditorial && e.canon_standing === "editorial_candidate");
+  const filtersActive = () => st.relation !== "all" || st.standing !== "all" || st.hideEditorial ||
+    st.registers.size < Object.keys(G.vocab.register).length || st.evidence.size < Object.keys(G.vocab.evidence).length;
+
+  function matches(n) {
+    if (st.domain !== "all" && n.domain !== st.domain) return false;
+    if (!st.registers.has(n.register)) return false;
+    if (filtersActive() && !LUX.edgesOf(n.id).some(LUX.edgePasses)) return false;
+    if (!st.q) return true;
+    const hay = [n.label, n.id, n.gloss, n.kind, JSON.stringify(n.attributes || {})].join(" ").toLowerCase();
+    return st.q.split(/\s+/).every((w) => hay.includes(w));
+  }
+  function renderResults() {
+    let list = G.nodes.filter(matches);
+    if (!st.q && st.domain === "all" && !filtersActive()) list = START.map((id) => node.get(id)).concat(list.filter((n) => !START.includes(n.id)));
+    else list.sort((a, b) => (b.label.toLowerCase().startsWith(st.q) - a.label.toLowerCase().startsWith(st.q)) || a.label.localeCompare(b.label));
+    const shown = list.slice(0, 120);
+    $("#rcount").textContent = `${list.length} of ${G.nodes.length} entries`;
+    $("#results").innerHTML = shown.length ? shown.map((n) => `<li><button data-node="${esc(n.id)}" aria-current="${n.id === st.current}">
+        <span class="nm">${esc(n.label)}</span><span class="sub">${esc(n.kind.replace(/_/g, " "))} · ${esc(LABEL.register[n.register])}${n.status !== "present" ? " · " + esc(LABEL.status[n.status] || n.status) : ""}</span></button></li>`).join("")
+      + (list.length > shown.length ? `<li class="count" style="padding:8px 4px">${list.length - shown.length} more. Narrow the search to see them.</li>` : "")
+      : `<li class="empty" style="padding:10px 4px">Nothing matches. Clear the search or reset the filters.</li>`;
+    $$("#results [data-node]").forEach((b) => (b.onclick = () => LUX.openNode(b.dataset.node)));
+  }
+
+  // ---------- folio
+  const fmtVal = (v) => Array.isArray(v) ? (v.every((x) => Array.isArray(x)) ? v.map((x) => `<div>${esc(x.join(". "))}</div>`).join("") : esc(v.join(", ")))
+    : typeof v === "object" && v ? Object.entries(v).map(([k, x]) => `${esc(k)}: ${esc(Array.isArray(x) ? x.join(" / ") : x)}`).join("<br>") : esc(v);
+  const locBtn = (xid) => {
+    const x = extract.get(xid); if (!x) return "";
+    return `<button class="loc" data-extract="${esc(xid)}"><span class="src">${esc(x.source)}</span>${esc(x.locator)}</button>`;
+  };
+  LUX.locBtn = locBtn;
+
+  function renderVersions(n) {
+    if (!n.interpretations || !n.interpretations.length) return "";
+    return `<section class="sect"><h3>Versioned interpretations</h3><div class="versions">${n.interpretations.map((id) => {
+      const i = LUX.interp.get(id);
+      return `<div class="version"><h4>${esc(i.question)}</h4><div class="vgrid">${i.variants.map((v) => `<div><b>${esc(v.value)}</b>
+        <span class="ver">${esc(v.version)}</span>${LUX.chip("evidence", v.evidence)}${v.note ? `<p class="note" style="margin:6px 0 4px">${esc(v.note)}</p>` : ""}
+        <div style="margin-top:6px">${locBtn(v.extract)}</div></div>`).join("")}</div>
+        <p class="note" style="margin:8px 0 0">${esc(i.resolution === "unresolved" ? "Unresolved. Both readings are kept; neither overwrites the other." : "Resolution: " + i.resolution + ".")} ${esc(i.note || "")}</p></div>`;
+    }).join("")}</div></section>`;
+  }
+
+  function edgeRow(e, id) {
+    const fromSide = e.from === id, other = node.get(fromSide ? e.to : e.from);
+    const a = e.attributes || {};
+    const extra = a.path ? `Path ${a.path} · ${a.letter} · ${a.trump} · ${a.attribution}` : "";
+    const ver = a.interpretation ? ` <span class="chip status-unrecovered plain">versioned</span>` : "";
+    return `<li class="erow ${e.canon_standing === "editorial_candidate" ? "editorial" : ""} ${e.evidence === "rejected" ? "rejected" : ""}">
+      <span class="who"><span class="dir">${esc(LUX.relLabel(e, fromSide))}</span><button class="node" data-node="${esc(other.id)}">${esc(other.label)}</button>${ver}</span>
+      ${LUX.edgeChips(e)}
+      ${e.note ? `<span class="note">${esc(e.note)}</span>` : ""}${extra ? `<span class="note">${esc(extra)}</span>` : ""}
+      <span class="row">${locBtn(e.locator.extract)}${(e.locator.also || []).map(locBtn).join("")}</span></li>`;
+  }
+
+  function renderFolio() {
+    const n = node.get(st.current); if (!n) return;
+    const all = LUX.edgesOf(n.id), shown = all.filter(LUX.edgePasses);
+    const groups = {};
+    for (const e of shown) (groups[e.relation] ||= []).push(e);
+    const order = ["sense_of", "identity_claim", "non_identity", "pairs_with", "identified_with_in", "transmission", "reception_of", "recomposes", "resemblance", "associated_in_text"];
+    const rels = Object.keys(groups).sort((a, b) => ((order.indexOf(a) + 1 || 99) - (order.indexOf(b) + 1 || 99)) || a.localeCompare(b));
+    const attrs = Object.entries(n.attributes || {}).filter(([k]) => !k.startsWith("seed_"));
+    $("#folio2").innerHTML = `
+      <header><p class="eyebrow">${esc(n.kind.replace(/_/g, " "))} · ${esc(domainTitle.get(n.domain) || n.domain)}</p>
+        <h2>${esc(n.label)}</h2>
+        <div class="chips" style="margin-top:10px">${LUX.chip("register", n.register)}${LUX.chip("canon_standing", n.canon_standing)}${n.status !== "present" ? LUX.chip("status", n.status) : ""}${n.imported_from ? `<span class="chip plain">Imported from SYMBOLICA seed</span>` : ""}</div></header>
+      ${n.gloss ? `<p class="gloss"><small>Editorial gloss</small>${esc(n.gloss)}</p>` : ""}
+      ${attrs.length ? `<dl class="attrs">${attrs.map(([k, v]) => `<dt>${esc(k.replace(/_/g, " "))}</dt><dd>${fmtVal(v)}</dd>`).join("")}</dl>` : ""}
+      ${renderVersions(n)}
+      <section class="sect"><h3>Source passages</h3>${n.refs.length ? `<ul class="passages">${n.refs.map((r) => `<li>${locBtn(r.extract)}</li>`).join("")}</ul>`
+        : `<p class="empty">No passage in the corpus supports this entry. It is kept only so the v0.1 library is not silently lost.</p>`}</section>
+      <section class="sect"><h3>Golden Thread</h3>
+        <svg id="nbhd" viewBox="0 0 800 460" role="img" aria-label="Connections of ${esc(n.label)}"></svg>
+        <div class="legend2">${Object.keys(G.vocab.register).map((r) => `<span><svg width="22" height="6"><line x1="0" y1="3" x2="22" y2="3" stroke="${LUX.regColor(r)}" stroke-width="2"/></svg>${esc(LABEL.register[r])}</span>`).join("")}
+          <span><svg width="22" height="6"><line x1="0" y1="3" x2="22" y2="3" stroke="${LUX.css("--vellum-dim")}" stroke-width="2" stroke-dasharray="5 4"/></svg>Derived or editorial</span>
+          <span><svg width="22" height="6"><line x1="0" y1="3" x2="22" y2="3" stroke="${LUX.css("--vellum-dim")}" stroke-width="2" stroke-dasharray="1 4"/></svg>Interpretive</span>
+          <span><svg width="22" height="6"><line x1="0" y1="3" x2="22" y2="3" stroke="${LUX.css("--rubric")}" stroke-width="2" stroke-dasharray="8 3 1 3"/></svg>Rejected</span></div></section>
+      <section class="sect"><h3>Correspondences <span class="count">${shown.length}${shown.length < all.length ? ` of ${all.length}, filtered` : ""}</span></h3>
+        ${rels.length ? `<div class="edges">${rels.map((r) => `<div class="relgroup"><h4>${esc(r.replace(/_/g, " "))} · ${groups[r].length}</h4>
+          <ul style="list-style:none;margin:0;padding:0">${groups[r].map((e) => edgeRow(e, n.id)).join("")}</ul></div>`).join("")}</div>`
+          : `<p class="empty">${all.length ? "Every connection is hidden by the current filters." : "No connections."}</p>`}</section>
+      <section class="sect"><h3>Export</h3><div class="row">
+        <button class="btn quiet" data-export="node">This entry and its neighbours</button>
+        <button class="btn quiet" data-export="filtered">Everything the filters show</button>
+        <button class="btn quiet" data-export="all">The whole graph</button></div></section>`;
+    LUX.drawNeighbourhood(n, shown);
+    $$("#folio2 [data-node]").forEach((b) => (b.onclick = () => LUX.openNode(b.dataset.node)));
+    $$("#folio2 [data-extract]").forEach((b) => (b.onclick = () => LUX.inspect(b.dataset.extract)));
+    $$("#folio2 [data-export]").forEach((b) => (b.onclick = () => LUX.exportGraph(b.dataset.export, n.id)));
+  }
+
+  function refresh() { renderResults(); renderFolio(); }
+  LUX.views.library = {
+    show(id) {
+      if (id) st.current = id;
+      document.title = `${node.get(st.current).label} · LUX ORDO`;
+      refresh();
+    },
+  };
+})();
+
+/* ---- 25-graphview.js ---- */
+/* Radial neighbourhood drawing for the library folio. */
+(function () {
+  "use strict";
+  const { esc, node } = LUX;
+  const trim = (s, n) => (s.length > n ? s.slice(0, n - 1) + "…" : s);
+
+  LUX.drawNeighbourhood = function (hub, edges) {
+    const svg = LUX.$("#nbhd"); if (!svg) return;
+    const W = 800, H = 460, cx = W / 2, cy = H / 2;
+    const others = []; const seen = new Map();
+    for (const e of edges) {
+      const o = e.from === hub.id ? e.to : e.from;
+      if (!seen.has(o)) { seen.set(o, []); others.push(o); }
+      seen.get(o).push(e);
+    }
+    const narrow = svg.clientWidth && svg.clientWidth < 480;
+    const n = others.length, rings = n > 14 ? 2 : 1;
+    const rx = narrow ? 190 : 220, ry = 165;
+    let h = "";
+    const pos = others.map((id, i) => {
+      const a = (-90 + (i * 360) / Math.max(n, 1)) * Math.PI / 180;
+      const k = rings === 2 && i % 2 ? 0.62 : 1;
+      return [cx + rx * k * Math.cos(a), cy + ry * k * Math.sin(a)];
+    });
+    others.forEach((id, i) => {
+      for (const e of seen.get(id)) {
+        const dash = LUX.dashFor(e);
+        const col = e.evidence === "rejected" ? LUX.css("--rubric") : LUX.regColor(e.register);
+        h += `<line x1="${cx}" y1="${cy}" x2="${pos[i][0].toFixed(1)}" y2="${pos[i][1].toFixed(1)}" stroke="${col}" stroke-width="1.4" stroke-opacity=".85"${dash ? ` stroke-dasharray="${dash}"` : ""}><title>${esc(e.relation.replace(/_/g, " "))} · ${esc(e.evidence)}</title></line>`;
+      }
+    });
+    const maxLab = n > 20 ? 16 : 24;
+    others.forEach((id, i) => {
+      const o = node.get(id), [x, y] = pos[i];
+      const anchor = Math.abs(x - cx) < 24 ? "middle" : x > cx ? "start" : "end";
+      const dx = anchor === "start" ? 9 : anchor === "end" ? -9 : 0, dy = anchor === "middle" ? (y < cy ? -11 : 19) : 4;
+      h += `<g class="n" data-node="${esc(id)}" tabindex="0" role="button" aria-label="${esc(o.label)}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5" fill="${LUX.css("--lapis")}" stroke="${LUX.regColor(o.register)}" stroke-width="1.6"/>
+        <text x="${(x + dx).toFixed(1)}" y="${(y + dy).toFixed(1)}" text-anchor="${anchor}">${esc(trim(o.label, maxLab))}</text><title>${esc(o.label)}</title></g>`;
+    });
+    h += `<g class="hub"><circle cx="${cx}" cy="${cy}" r="11" fill="${LUX.regColor(hub.register)}"/></g>`;
+    if (!n) h += `<text x="${cx}" y="${cy + 34}" text-anchor="middle" fill="${LUX.css("--vellum-dim")}">No visible connections</text>`;
+    svg.innerHTML = h;
+    LUX.$$("g.n", svg).forEach((g) => {
+      g.addEventListener("click", () => LUX.openNode(g.dataset.node));
+      g.addEventListener("keydown", (e) => { if (e.key === "Enter") LUX.openNode(g.dataset.node); });
+    });
+  };
+})();
+
+/* ---- 30-sources.js ---- */
+/* Source inspection: the drawer that opens any cited passage, and the Sources view. */
+(function () {
+  "use strict";
+  const { G, $, $$, esc, extract, source, LABEL } = LUX;
+
+  // which nodes and edges cite each extract
+  const citedBy = new Map();
+  const cite = (xid, what) => (citedBy.get(xid) || citedBy.set(xid, []).get(xid)).push(what);
+  for (const n of G.nodes) for (const r of n.refs) cite(r.extract, { node: n.id });
+  for (const e of G.edges) { cite(e.locator.extract, { edge: e }); for (const a of e.locator.also || []) cite(a, { edge: e }); }
+
+  let lastFocus = null;
+  LUX.inspect = function (xid) {
+    const x = extract.get(xid); if (!x) return;
+    const s = source.get(x.source);
+    const users = citedBy.get(xid) || [];
+    const nodeIds = [...new Set(users.flatMap((u) => (u.node ? [u.node] : [u.edge.from, u.edge.to])))];
+    const fields = x.fields && Object.keys(x.fields).length ? Object.entries(x.fields).filter(([k]) => !["editions"].includes(k)) : [];
+    lastFocus = document.activeElement;
+    $("#drawer-wrap").innerHTML = `<div class="scrim" data-close></div>
+      <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="dr-h">
+        <header><div><p class="eyebrow">${esc(s.title)}</p><h3 id="dr-h">${esc(x.title || x.locator)}</h3></div>
+          <button class="btn quiet" data-close aria-label="Close passage">Close</button></header>
+        <div class="body">
+          <div class="chips">${LUX.chip("status", s.status)}${x.fields && x.fields.editions ? `<span class="chip plain">Editions ${esc(x.fields.editions.join(", "))}</span>` : ""}</div>
+          <p class="meta2">Locator: ${esc(x.locator)}<br>File: ${esc(s.file || "—")}${s.sha256 ? `<br>SHA-256: ${esc(s.sha256)}` : ""}</p>
+          <pre class="text">${esc(x.text)}</pre>
+          ${fields.length && x.source !== "SRC-HERM4" ? `<dl class="attrs">${fields.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(typeof v === "object" ? JSON.stringify(v) : v)}</dd>`).join("")}</dl>` : ""}
+          ${s.note ? `<p class="note">${esc(s.note)}</p>` : ""}
+          <div><p class="eyebrow">Cited by</p><div class="chips">${nodeIds.slice(0, 40).map((id) => `<button class="tag" data-node="${esc(id)}">${esc(LUX.node.get(id).label)}</button>`).join("") || `<span class="empty">Not cited by any entry yet.</span>`}</div></div>
+        </div></aside>`;
+    const wrap = $("#drawer-wrap");
+    $$("[data-close]", wrap).forEach((b) => (b.onclick = close));
+    $$("[data-node]", wrap).forEach((b) => (b.onclick = () => { close(); LUX.openNode(b.dataset.node); }));
+    $("button[data-close].btn", wrap).focus();
+  };
+  function close() { $("#drawer-wrap").innerHTML = ""; if (lastFocus && lastFocus.focus) lastFocus.focus(); }
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && $("#drawer-wrap").innerHTML) close(); });
+
+  // ---------- Sources view
+  let selected = "SRC-GLC";
+  const byStatus = (st) => G.sources.filter((s) => s.status === st);
+  function render() {
+    const S = G.stats;
+    const extractsOf = (id) => G.extracts.filter((x) => x.source === id);
+    const row = (s) => `<tr class="${s.id === selected ? "sel" : ""}"><td><button class="t" data-src="${esc(s.id)}">${esc(s.title)}</button><div class="meta2">${esc(s.id)}</div></td>
+      <td>${LUX.chip("status", s.status)}</td><td class="count">${extractsOf(s.id).length || "—"}</td>
+      <td class="meta2">${s.sha256 ? esc(s.sha256.slice(0, 12)) + "…" : s.url ? "link only" : "—"}</td></tr>`;
+    const sel = LUX.source.get(selected), xs = extractsOf(selected);
+    $("#sources-body").innerHTML = `
+      <div class="stat">
+        <div><b>${S.nodes}</b><span>entries</span></div><div><b>${S.edges}</b><span>typed links</span></div>
+        <div><b>${S.extracts}</b><span>source passages</span></div><div><b>${S.sources_by_status.present || 0}</b><span>sources in hand</span></div>
+        <div><b>${(S.sources_by_status.unrecovered || 0)}</b><span>unrecovered</span></div><div><b>${S.interpretations}</b><span>versioned readings</span></div>
+        <div><b>${S.by_standing.editorial_candidate || 0}</b><span>editorial links</span></div><div><b>${S.exclusions}</b><span>exclusions logged</span></div>
+      </div>
+      <div class="srcgrid" style="margin-top:24px">
+        <div><h3 class="lbl" style="font-family:var(--f-display);font-size:1.2rem;color:var(--gilt);letter-spacing:.06em;margin:0 0 8px">Source register</h3>
+          <div class="tablewrap"><table class="srctable"><thead><tr><th>Source</th><th>Status</th><th>Passages</th><th>SHA-256</th></tr></thead>
+          <tbody>${["present", "transcribed", "reference_only", "unrecovered", "not_supplied"].flatMap(byStatus).map(row).join("")}</tbody></table></div>
+          <p class="note">Hashes are checked against the handoff manifest at every build. A hash proves the copy is unchanged; it says nothing about whether the text is true.</p>
+        </div>
+        <div><p class="eyebrow">${esc(sel.kind.replace(/_/g, " "))}</p><h3 style="font-family:var(--f-display);font-weight:400;font-size:1.6rem;margin:0 0 6px">${esc(sel.title)}</h3>
+          <div class="chips">${LUX.chip("status", sel.status)}</div>
+          <p>${esc(sel.note || "")}</p>
+          ${sel.url ? `<p class="meta2">Link: <a href="${esc(sel.url)}" target="_blank" rel="noopener">${esc(sel.url)}</a></p>` : ""}
+          ${xs.length ? `<ul class="extlist">${xs.map((x) => `<li><button data-extract="${esc(x.id)}"><span>${esc(x.title || x.locator)}</span><span class="c">${x.cited ? "cited" : "uncited"}</span></button></li>`).join("")}</ul>`
+            : `<p class="empty">${sel.status === "unrecovered" ? "Missing. No text is shown because none was recovered, and none has been written in its place." : "No passages extracted from this source."}</p>`}
+          <h3 class="lbl" style="margin-top:22px;font-family:var(--f-display);font-size:1.1rem;color:var(--gilt)">Left out of the library</h3>
+          <p class="note">Computational-governance material in mixed documents is excluded and logged, never silently dropped.</p>
+          <ul class="extlist">${G.exclusions_summary.map((x) => `<li><span style="display:flex;justify-content:space-between;padding:6px 2px"><span>${esc(LUX.source.get(x.source)?.title || x.source)}</span><span class="c">${x.count} excluded</span></span></li>`).join("")}</ul>
+        </div></div>`;
+    $$("#sources-body [data-src]").forEach((b) => (b.onclick = () => { selected = b.dataset.src; render(); }));
+    $$("#sources-body [data-extract]").forEach((b) => (b.onclick = () => LUX.inspect(b.dataset.extract)));
+  }
+  LUX.views.sources = { show: render };
+})();
+
+/* ---- 40-geometria.js ---- */
+/* Geometria: the First Light v0.1 sacred form generator, carried over unchanged.
+   Defaults stay 9 vertices, 36 pairwise connections, 40.00 degrees. */
+(function () {
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+/* ================= GEOMETRIA ================= */
+const ORDERS=[3,6,9,12,27,81]; let order=9;
+const ordersEl=document.getElementById("orders");
+ordersEl.innerHTML=ORDERS.map(o=>`<button data-o="${o}" aria-pressed="${o===order}">${o}</button>`).join("");
+ordersEl.onclick=e=>{const b=e.target.closest("[data-o]");if(!b)return;order=+b.dataset.o;ordersEl.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));drawGeo();};
+["rot","rings","allc"].forEach(id=>document.getElementById(id).addEventListener("input",drawGeo));
+const NOTES={3:"The triangle: the first closed figure. Euclid I.1 builds it from the vesica piscis.",
+  6:"The hexagon's side equals its circumradius, which is why six circles pack around a seventh.",
+  9:"Nine vertices: the angelic orders in CHOIR, and the enneagon that frames the Cathedral's ninth ring.",
+  12:"Twelve vertices: the Twelve Threads. 66 chords, and 30° between neighbours.",
+  27:"27 = 3³. 351 chords; the full web becomes a dense rosette.",
+  81:"81 = 3⁴ = 9². 3,240 chords; the web resolves into a field of nested caustic circles."};
+function drawGeo(){
+  const cv=document.getElementById("geoCanvas"), x=cv.getContext("2d"), W=cv.width, c=W/2, R=W*0.42;
+  const rot=+document.getElementById("rot").value, rings=+document.getElementById("rings").value, all=document.getElementById("allc").checked;
+  document.getElementById("rotV").textContent=rot+"°"; document.getElementById("ringsV").textContent=rings;
+  x.fillStyle=css("--lapis"); x.fillRect(0,0,W,W);
+  x.strokeStyle=css("--lapis-3"); x.lineWidth=2;
+  for(let i=1;i<=rings;i++){x.beginPath();x.arc(c,c,R*i/rings,0,Math.PI*2);x.stroke();}
+  const P=[...Array(order)].map((_,i)=>{const a=(rot-90+i*360/order)*Math.PI/180;return [c+R*Math.cos(a),c+R*Math.sin(a)];});
+  if(all){
+    x.strokeStyle=css("--gilt"); x.globalAlpha=Math.max(.08,Math.min(.7,6/order)); x.lineWidth=order>27?1:1.6;
+    x.beginPath(); for(let i=0;i<order;i++)for(let j=i+1;j<order;j++){x.moveTo(...P[i]);x.lineTo(...P[j]);} x.stroke(); x.globalAlpha=1;
+  }
+  x.strokeStyle=css("--gilt"); x.lineWidth=3; x.beginPath(); P.forEach((p,i)=>i?x.lineTo(...p):x.moveTo(...p)); x.closePath(); x.stroke();
+  x.fillStyle=css("--vellum"); const r=order>27?4:8; P.forEach(p=>{x.beginPath();x.arc(...p,r,0,Math.PI*2);x.fill();});
+  x.fillStyle=css("--gilt"); x.beginPath(); x.arc(c,c,9,0,Math.PI*2); x.fill();
+  document.getElementById("oV").textContent=order;
+  document.getElementById("oC").textContent=(order*(order-1)/2).toLocaleString("en");
+  document.getElementById("oA").textContent=(360/order).toFixed(2)+"°";
+  document.getElementById("geoNote").textContent=NOTES[order];
+}
+
+LUX.views.geometria = { show: drawGeo };
+})();
+
+/* ---- 50-export.js ---- */
+/* JSON export. Copy works everywhere; a file download is offered only when the app runs from
+   a local file, because hosted viewers block page-started downloads. */
+(function () {
+  "use strict";
+  const { G, $, esc } = LUX;
+
+  function subgraph(mode, id) {
+    let edges;
+    if (mode === "all") edges = G.edges;
+    else if (mode === "filtered") edges = G.edges.filter(LUX.edgePasses);
+    else edges = LUX.edgesOf(id).filter(LUX.edgePasses);
+    const ids = new Set(mode === "all" ? G.nodes.map((n) => n.id) : edges.flatMap((e) => [e.from, e.to]));
+    if (id) ids.add(id);
+    const nodes = G.nodes.filter((n) => ids.has(n.id));
+    const xs = new Set();
+    nodes.forEach((n) => n.refs.forEach((r) => xs.add(r.extract)));
+    edges.forEach((e) => { xs.add(e.locator.extract); (e.locator.also || []).forEach((a) => xs.add(a)); });
+    const extracts = G.extracts.filter((x) => xs.has(x.id));
+    const srcIds = new Set(extracts.map((x) => x.source));
+    const ints = G.interpretations.filter((i) => ids.has(i.subject) || edges.some((e) => e.id === i.subject));
+    const st = LUX.libState;
+    return {
+      format: G.format, exported_from: "LUX ORDO OS v0.2 Golden Thread", scope: mode, focus: id || null,
+      filters: mode === "all" ? null : { registers: [...st.registers], evidence: [...st.evidence], relation: st.relation, canon_standing: st.standing, hide_editorial: st.hideEditorial },
+      vocab: G.vocab, sources: G.sources.filter((s) => srcIds.has(s.id)), nodes, edges, interpretations: ints, extracts,
+    };
+  }
+
+  LUX.exportGraph = function (mode, id) {
+    const data = subgraph(mode, id);
+    const text = JSON.stringify(data, null, 1);
+    const local = location.protocol === "file:";
+    const name = `lux-ordo-${mode}${id ? "-" + id.replace(/[^a-z0-9]+/gi, "-") : ""}.json`;
+    $("#drawer-wrap").innerHTML = `<div class="scrim" data-close></div><aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="ex-h">
+      <header><div><p class="eyebrow">Export · ${esc(mode === "node" ? "entry and neighbours" : mode === "filtered" ? "current filters" : "whole graph")}</p>
+      <h3 id="ex-h">${data.nodes.length} entries · ${data.edges.length} links · ${data.extracts.length} passages</h3></div>
+      <button class="btn quiet" data-close>Close</button></header>
+      <div class="body"><p class="note">Every link carries its locator, register, relationship, evidence and canon standing. Cited passages and their sources travel with it.</p>
+      <div class="row"><button class="btn" id="ex-copy">Copy JSON</button>${local ? `<button class="btn quiet" id="ex-save">Save ${esc(name)}</button>` : ""}<span class="toast" id="ex-msg" role="status"></span></div>
+      <label class="lbl" for="ex-text" style="font-family:var(--f-mono);font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gilt-dim)">JSON (${(text.length / 1024).toFixed(0)} KB)</label>
+      <textarea id="ex-text" class="json" readonly spellcheck="false"></textarea>
+      ${local ? "" : `<p class="note">To write a file, run <code>npm run export</code> in the project folder.</p>`}</div></aside>`;
+    const ta = $("#ex-text"); ta.value = text;
+    LUX.$$("#drawer-wrap [data-close]").forEach((b) => (b.onclick = () => ($("#drawer-wrap").innerHTML = "")));
+    $("#ex-copy").onclick = () => {
+      const done = () => ($("#ex-msg").textContent = "Copied");
+      const fallback = () => { ta.focus(); ta.select(); $("#ex-msg").textContent = "Selected. Press Ctrl+C or ⌘C to copy."; };
+      try { navigator.clipboard.writeText(text).then(done, fallback); } catch (e) { fallback(); }
+    };
+    if (local) $("#ex-save").onclick = () => {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([text], { type: "application/json" })); a.download = name; a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 2000); $("#ex-msg").textContent = "Saved";
+    };
+  };
+  LUX.subgraph = subgraph;
+})();
+
+/* ---- 90-main.js ---- */
+/* Boot. */
+(function () {
+  "use strict";
+  addEventListener("hashchange", LUX.route);
+  LUX.route();
+  document.documentElement.dataset.ready = "1";
+})();

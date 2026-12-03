@@ -1,0 +1,187 @@
+{
+ "domain": "apocrypha",
+ "title": "Codex Mythos — the Rabbit and the Apocrypha",
+ "nodes": [
+  {
+   "id": "codex:rabbit",
+   "label": "The Rabbit",
+   "kind": "figure",
+   "register": "original_mythology",
+   "canon_standing": "apocryphal",
+   "status": "present",
+   "gloss": "The small watching thing at the threshold of every gate; the persona of verification. “It signs nothing it has not seen.”",
+   "refs": [
+    {
+     "extract": "codex:rabbit"
+    }
+   ]
+  },
+  {
+   "id": "codex:personae",
+   "label": "Dramatis personae of the Apocrypha",
+   "kind": "group",
+   "register": "original_mythology",
+   "canon_standing": "apocryphal",
+   "status": "present",
+   "gloss": "Aeon 13 / Prime Flame, the Flamekeeper, the Architect Prime, Azraelion, the Grand Weaver / the Source. Self-authored personae, not offices or identities.",
+   "refs": [
+    {
+     "extract": "codex:apocrypha:dramatis-personae"
+    }
+   ]
+  },
+  {
+   "id": "codex:living-scroll",
+   "label": "The Living Scroll and the Codex of Remembrance",
+   "kind": "motif",
+   "register": "original_mythology",
+   "canon_standing": "apocryphal",
+   "status": "present",
+   "gloss": "The Codex of Remembrance holds 144 entries, “returned to the Lattice.”",
+   "refs": [
+    {
+     "extract": "codex:apocrypha:iconography"
+    }
+   ]
+  },
+  {
+   "id": "codex:iconography",
+   "label": "Apocryphal iconography",
+   "kind": "group",
+   "register": "original_mythology",
+   "canon_standing": "apocryphal",
+   "status": "present",
+   "gloss": "The Lattice and the Continuum, the Aeonic Cascade, the 717 core and 963 Hz, the Protocol of Love. Symbolic vocabulary, never mechanism.",
+   "refs": [
+    {
+     "extract": "codex:apocrypha:iconography"
+    },
+    {
+     "extract": "codex:apocrypha:standing-of-the-apocrypha"
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "id": "e:codex:rabbit>appears_in>work:codex-mythos",
+   "from": "codex:rabbit",
+   "relation": "appears_in",
+   "to": "work:codex-mythos",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "apocryphal",
+   "locator": {
+    "extract": "codex:rabbit"
+   }
+  },
+  {
+   "id": "e:codex:personae>appears_in>work:codex-mythos",
+   "from": "codex:personae",
+   "relation": "appears_in",
+   "to": "work:codex-mythos",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "apocryphal",
+   "locator": {
+    "extract": "codex:apocrypha:standing-of-the-apocrypha"
+   }
+  },
+  {
+   "id": "e:codex:living-scroll>appears_in>work:codex-mythos",
+   "from": "codex:living-scroll",
+   "relation": "appears_in",
+   "to": "work:codex-mythos",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "apocryphal",
+   "locator": {
+    "extract": "codex:apocrypha:standing-of-the-apocrypha"
+   }
+  },
+  {
+   "id": "e:codex:iconography>appears_in>work:codex-mythos",
+   "from": "codex:iconography",
+   "relation": "appears_in",
+   "to": "work:codex-mythos",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "apocryphal",
+   "locator": {
+    "extract": "codex:apocrypha:standing-of-the-apocrypha"
+   }
+  },
+  {
+   "id": "e:codex:mirror>appears_in>work:codex-mythos",
+   "from": "codex:mirror",
+   "relation": "appears_in",
+   "to": "work:codex-mythos",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "apocryphal",
+   "locator": {
+    "extract": "codex:apocrypha:standing-of-the-apocrypha"
+   }
+  },
+  {
+   "id": "e:codex:living-scroll>resemblance>lux:144",
+   "from": "codex:living-scroll",
+   "relation": "resemblance",
+   "to": "lux:144",
+   "register": "original_mythology",
+   "evidence": "derived",
+   "canon_standing": "editorial_candidate",
+   "locator": {
+    "extract": "codex:apocrypha:iconography",
+    "also": [
+     "os:geometry"
+    ]
+   },
+   "note": "Both use 144. Apocrypha carries no authority."
+  },
+  {
+   "id": "e:codex:iconography>resemblance>myth:lattice",
+   "from": "codex:iconography",
+   "relation": "resemblance",
+   "to": "myth:lattice",
+   "register": "original_mythology",
+   "evidence": "derived",
+   "canon_standing": "editorial_candidate",
+   "locator": {
+    "extract": "codex:apocrypha:iconography",
+    "also": [
+     "herm:scene:canon-prologue"
+    ]
+   },
+   "note": "The apocryphal “Lattice” and the HERMETIC mythology's Lattice share a name; continuity is not established."
+  },
+  {
+   "id": "e:codex:personae>associated_in_text>concept:weaver",
+   "from": "codex:personae",
+   "relation": "associated_in_text",
+   "to": "concept:weaver",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "apocryphal",
+   "locator": {
+    "extract": "codex:apocrypha:dramatis-personae",
+    "also": [
+     "glc:gloss:weaver"
+    ]
+   },
+   "note": "“the Grand Weaver / the Source, to whom all is ascribed” — a persona, not a sense the canon recognises."
+  },
+  {
+   "id": "e:concept:loom>appears_in>work:codex-mythos",
+   "from": "concept:loom",
+   "relation": "appears_in",
+   "to": "work:codex-mythos",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "apocryphal",
+   "locator": {
+    "extract": "codex:loom"
+   }
+  }
+ ]
+}

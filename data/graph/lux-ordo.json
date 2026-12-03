@@ -1,0 +1,1227 @@
+{
+ "domain": "lux-ordo",
+ "title": "LUX ORDO — Cathedral, Spheres, Threads, Works",
+ "nodes": [
+  {
+   "id": "lux:cathedral",
+   "label": "The Living Cathedral",
+   "kind": "structure",
+   "register": "original_mythology",
+   "canon_standing": "unratified",
+   "status": "present",
+   "gloss": "The symbolic interface that gathers the portfolio: a mandala of domains, spheres, orders and threads.",
+   "refs": [
+    {
+     "extract": "os:geometry"
+    }
+   ]
+  },
+  {
+   "id": "lux:five-domains",
+   "label": "The five sacred domains",
+   "kind": "structure",
+   "register": "original_mythology",
+   "canon_standing": "unratified",
+   "status": "not_supplied",
+   "gloss": "Named in the inherited geometry. The corpus supplied here does not name the five.",
+   "refs": [
+    {
+     "extract": "os:geometry"
+    }
+   ]
+  },
+  {
+   "id": "lux:144",
+   "label": "The 144-point motif",
+   "kind": "motif",
+   "register": "original_mythology",
+   "canon_standing": "unratified",
+   "status": "present",
+   "gloss": "The outer ring of the Cathedral mandala.",
+   "refs": [
+    {
+     "extract": "os:geometry"
+    },
+    {
+     "extract": "glc:6.2"
+    }
+   ]
+  },
+  {
+   "id": "lux:sphere:I",
+   "label": "I — Etheric Origin",
+   "kind": "sphere",
+   "register": "original_mythology",
+   "canon_standing": "unratified",
+   "status": "present",
+   "gloss": null,
+   "refs": [
+    {
+     "extract": "os:sphere:I"
+    }
+   ],
+   "attributes": {
+    "numeral": "I"
+   }
+  },
+  {
+   "id": "lux:sphere:II",
+   "label": "II — Temple of the Flesh",
+   "kind": "sphere",
+   "register": "original_mythology",
+   "canon_standing": "unratified",
+   "status": "present",
+   "gloss": null,
+   "refs": [
+    {
+     "extract": "os:sphere:II"
+    }
+   ],
+   "attributes": {
+    "numeral": "II"
+   }
+  },
+  {
+   "id": "lux:sphere:III",
+   "label": "III — Stones of the Ancestors",
+   "kind": "sphere",
+   "register": "original_mythology",
+   "canon_standing": "unratified",
+   "status": "present",
+   "gloss": null,
+   "refs": [
+    {
+     "extract": "os:sphere:III"
+    }
+   ],
+   "attributes": {
+    "numeral": "III"
+   }
+  },
+  {
+   "id": "lux:sphere:IV",
+   "label": "IV — Forge of the New Human",
+   "kind": "sphere",
+   "register": "original_mythology",
+   "canon_standing": "unratified",
+   "status": "present",
+   "gloss": null,
+   "refs": [
+    {
+     "extract": "os:sphere:IV"
+    }
+   ],
+   "attributes": {
+    "numeral": "IV"
+   }
+  },
+  {
+   "id": "lux:sphere:V",
+   "label": "V — Shadow Archive",
+   "kind": "sphere",
+   "register": "original_mythology",
+   "canon_standing": "unratified",
+   "status": "present",
+   "gloss": null,
+   "refs": [
+    {
+     "extract": "os:sphere:V"
+    }
+   ],
+   "attributes": {
+    "numeral": "V"
+   }
+  },
+  {
+   "id": "lux:sphere:VI",
+   "label": "VI — Hermetic Axis",
+   "kind": "sphere",
+   "register": "original_mythology",
+   "canon_standing": "unratified",
+   "status": "present",
+   "gloss": null,
+   "refs": [
+    {
+     "extract": "os:sphere:VI"
+    }
+   ],
+   "attributes": {
+    "numeral": "VI"
+   }
+  },
+  {
+   "id": "lux:sphere:VII",
+   "label": "VII — Infinite Void & Meta-Logos",
+   "kind": "sphere",
+   "register": "original_mythology",
+   "canon_standing": "unratified",
+   "status": "present",
+   "gloss": null,
+   "refs": [
+    {
+     "extract": "os:sphere:VII"
+    }
+   ],
+   "attributes": {
+    "numeral": "VII"
+   }
+  },
+  {
+   "id": "lux:thread:oneiric-switchboard",
+   "label": "Oneiric Switchboard",
+   "kind": "thread",
+   "register": "original_mythology",
+   "canon_standing": "unratified",
+   "status": "planned",
+   "gloss": "One of the Twelve Threads. The name is kept; the function claims no supernatural perception.",
+   "refs": [
+    {
+     "extract": "os:thread:oneiric-switchboard"
+    }
+   ]
+  },
+  {
+   "id": "lux:thread:semantic-telepathy",
+   "label": "Semantic Telepathy",
+   "kind": "thread",
+   "register": "original_mythology",
+   "canon_standing": "unratified",
+   "status": "planned",
+   "gloss": "One of the Twelve Threads. The name is kept; the function claims no supernatural perception.",
+   "refs": [
+    {
+     "extract": "os:thread:semantic-telepathy"
+    }
+   ]
+  },
+  {
+   "id": "lux:thread:entangled-empathy",
+   "label": "Entangled Empathy",
+   "kind": "thread",
+   "register": "original_mythology",
+   "canon_standing": "unratified",
+   "status": "planned",
+   "gloss": "One of the Twelve Threads. The name is kept; the function claims no supernatural perception.",
+   "refs": [
+    {
+     "extract": "os:thread:entangled-empathy"
+    }
+   ]
+  },
+  {
+   "id": "lux:thread:akashic-indexer",
+   "label": "Akashic Indexer",
+   "kind": "thread",
+   "register": "original_mythology",
+   "canon_standing": "unratified",
+   "status": "planned",
+   "gloss": "One of the Twelve Threads. The name is kept; the function claims no supernatural perception.",
+   "refs": [
+    {
+     "extract": "os:thread:akashic-indexer"
+    }
+   ]
+  },
+  {
+   "id": "lux:thread:scrying-pools",
+   "label": "Scrying Pools",
+   "kind": "thread",
+   "register": "original_mythology",
+   "canon_standing": "unratified",
+   "status": "planned",
+   "gloss": "One of the Twelve Threads. The name is kept; the function claims no supernatural perception.",
+   "refs": [
+    {
+     "extract": "os:thread:scrying-pools"
+    }
+   ]
+  },
+  {
+   "id": "lux:thread:neuromorphic-sigils",
+   "label": "Neuromorphic Sigils",
+   "kind": "thread",
+   "register": "original_mythology",
+   "canon_standing": "unratified",
+   "status": "planned",
+   "gloss": "One of the Twelve Threads. The name is kept; the function claims no supernatural perception.",
+   "refs": [
+    {
+     "extract": "os:thread:neuromorphic-sigils"
+    }
+   ]
+  },
+  {
+   "id": "lux:thread:chrono-psychometry",
+   "label": "Chrono-Psychometry",
+   "kind": "thread",
+   "register": "original_mythology",
+   "canon_standing": "unratified",
+   "status": "planned",
+   "gloss": "One of the Twelve Threads. The name is kept; the function claims no supernatural perception.",
+   "refs": [
+    {
+     "extract": "os:thread:chrono-psychometry"
+    }
+   ]
+  },
+  {
+   "id": "lux:thread:astral-interface",
+   "label": "Astral Interface",
+   "kind": "thread",
+   "register": "original_mythology",
+   "canon_standing": "unratified",
+   "status": "planned",
+   "gloss": "One of the Twelve Threads. The name is kept; the function claims no supernatural perception.",
+   "refs": [
+    {
+     "extract": "os:thread:astral-interface"
+    }
+   ]
+  },
+  {
+   "id": "lux:thread:algorithmic-channeling",
+   "label": "Algorithmic Channeling",
+   "kind": "thread",
+   "register": "original_mythology",
+   "canon_standing": "unratified",
+   "status": "planned",
+   "gloss": "One of the Twelve Threads. The name is kept; the function claims no supernatural perception.",
+   "refs": [
+    {
+     "extract": "os:thread:algorithmic-channeling"
+    }
+   ]
+  },
+  {
+   "id": "lux:thread:cognitive-alchemy",
+   "label": "Cognitive Alchemy",
+   "kind": "thread",
+   "register": "original_mythology",
+   "canon_standing": "unratified",
+   "status": "planned",
+   "gloss": "One of the Twelve Threads. The name is kept; the function claims no supernatural perception.",
+   "refs": [
+    {
+     "extract": "os:thread:cognitive-alchemy"
+    }
+   ]
+  },
+  {
+   "id": "lux:thread:precognitive-engine",
+   "label": "Precognitive Engine",
+   "kind": "thread",
+   "register": "original_mythology",
+   "canon_standing": "unratified",
+   "status": "planned",
+   "gloss": "One of the Twelve Threads. The name is kept; the function claims no supernatural perception.",
+   "refs": [
+    {
+     "extract": "os:thread:precognitive-engine"
+    }
+   ]
+  },
+  {
+   "id": "lux:thread:aura-spectrometry",
+   "label": "Aura Spectrometry",
+   "kind": "thread",
+   "register": "original_mythology",
+   "canon_standing": "unratified",
+   "status": "planned",
+   "gloss": "One of the Twelve Threads. The name is kept; the function claims no supernatural perception.",
+   "refs": [
+    {
+     "extract": "os:thread:aura-spectrometry"
+    }
+   ]
+  },
+  {
+   "id": "lux:great-work",
+   "label": "The Great Work",
+   "kind": "practice",
+   "register": "contemplative_interpretation",
+   "canon_standing": "unratified",
+   "status": "present",
+   "gloss": "A private workspace in four stages, with no ranking or compulsory progression.",
+   "refs": [
+    {
+     "extract": "os:greatwork:nigredo"
+    },
+    {
+     "extract": "os:greatwork:albedo"
+    },
+    {
+     "extract": "os:greatwork:citrinitas"
+    },
+    {
+     "extract": "os:greatwork:rubedo"
+    }
+   ],
+   "attributes": {
+    "stages": {
+     "Nigredo": "Confrontation",
+     "Albedo": "Clarification",
+     "Citrinitas": "Illumination",
+     "Rubedo": "Integration"
+    }
+   }
+  },
+  {
+   "id": "work:cathedral",
+   "label": "CATHEDRAL",
+   "kind": "work",
+   "register": "method",
+   "canon_standing": "unratified",
+   "status": "present",
+   "gloss": "Provides the research corpus.",
+   "refs": [
+    {
+     "extract": "os:vision:cathedral"
+    },
+    {
+     "extract": "glc:Final Seal"
+    }
+   ]
+  },
+  {
+   "id": "work:grand-cosmic-loom",
+   "label": "The Grand Cosmic Loom",
+   "kind": "work",
+   "register": "original_mythology",
+   "canon_standing": "unratified",
+   "status": "unrecovered",
+   "gloss": "Provides the cosmology.",
+   "refs": [
+    {
+     "extract": "os:vision:grand-cosmic-loom"
+    },
+    {
+     "extract": "links:missing:grand-cosmic-loom-viii-exact-frozen-text"
+    }
+   ]
+  },
+  {
+   "id": "work:divine-atlas",
+   "label": "Divine Atlas",
+   "kind": "work",
+   "register": "original_mythology",
+   "canon_standing": "unratified",
+   "status": "present",
+   "gloss": "Provides the theological inquiry.",
+   "refs": [
+    {
+     "extract": "os:vision:divine-atlas"
+    },
+    {
+     "extract": "da14:scope-and-baseline"
+    },
+    {
+     "extract": "da15:scope-and-method"
+    },
+    {
+     "extract": "da16:scope"
+    }
+   ]
+  },
+  {
+   "id": "work:codex-sophia",
+   "label": "CODEX SOPHIA",
+   "kind": "work",
+   "register": "original_mythology",
+   "canon_standing": "unratified",
+   "status": "reference_only",
+   "gloss": "Provides relational symbolism.",
+   "refs": [
+    {
+     "extract": "os:vision:codex-sophia"
+    },
+    {
+     "extract": "links:codex-sophia-1-0"
+    }
+   ]
+  },
+  {
+   "id": "work:choir",
+   "label": "CHOIR SYMBOLICA",
+   "kind": "work",
+   "register": "original_mythology",
+   "canon_standing": "unratified",
+   "status": "present",
+   "gloss": "Provides the celestial perspectives.",
+   "refs": [
+    {
+     "extract": "os:vision:choir"
+    },
+    {
+     "extract": "sym:readme:purpose"
+    },
+    {
+     "extract": "sym:readme:2"
+    }
+   ]
+  },
+  {
+   "id": "work:hermetic",
+   "label": "HERMETIC",
+   "kind": "work",
+   "register": "original_mythology",
+   "canon_standing": "unratified",
+   "status": "present",
+   "gloss": "Provides the language of correspondence.",
+   "refs": [
+    {
+     "extract": "os:vision:hermetic"
+    },
+    {
+     "extract": "herm:lens:hermetic"
+    }
+   ]
+  },
+  {
+   "id": "work:sacredgeocore",
+   "label": "SacredGeoCore",
+   "kind": "work",
+   "register": "original_mythology",
+   "canon_standing": "unratified",
+   "status": "not_supplied",
+   "gloss": "Provides the geometry.",
+   "refs": [
+    {
+     "extract": "os:vision:sacredgeocore"
+    },
+    {
+     "extract": "sym:readme:4"
+    }
+   ]
+  },
+  {
+   "id": "work:atlantis-prime",
+   "label": "ATLANTIS PRIME",
+   "kind": "work",
+   "register": "original_mythology",
+   "canon_standing": "unratified",
+   "status": "unrecovered",
+   "gloss": "Provides the mythological worlds.",
+   "refs": [
+    {
+     "extract": "os:vision:atlantis-prime"
+    },
+    {
+     "extract": "links:missing:atlantis-prime-original-artifacts"
+    }
+   ]
+  },
+  {
+   "id": "work:peniel",
+   "label": "PENIEL",
+   "kind": "work",
+   "register": "original_mythology",
+   "canon_standing": "unratified",
+   "status": "present",
+   "gloss": "Provides the restorative philosophy.",
+   "refs": [
+    {
+     "extract": "os:vision:peniel"
+    },
+    {
+     "extract": "sym:readme:6"
+    },
+    {
+     "extract": "sym:readme:7"
+    }
+   ]
+  },
+  {
+   "id": "work:silent-throne",
+   "label": "The Silent Throne",
+   "kind": "work",
+   "register": "original_mythology",
+   "canon_standing": "unratified",
+   "status": "unrecovered",
+   "gloss": "Provides freedom and restraint.",
+   "refs": [
+    {
+     "extract": "os:vision:silent-throne"
+    },
+    {
+     "extract": "links:missing:silent-throne-original-manuscript"
+    }
+   ]
+  },
+  {
+   "id": "work:glc",
+   "label": "GOD / LOGOS CANON v1.0",
+   "kind": "work",
+   "register": "method",
+   "canon_standing": "canon_text",
+   "status": "present",
+   "gloss": "Consolidated working canon of theology, comparative religion and sacred symbolism. Authority O0.",
+   "refs": [
+    {
+     "extract": "glc:axioms"
+    },
+    {
+     "extract": "glc:Final Seal"
+    }
+   ]
+  },
+  {
+   "id": "work:codex-mythos",
+   "label": "Codex Mythos",
+   "kind": "work",
+   "register": "original_mythology",
+   "canon_standing": "apocryphal",
+   "status": "present",
+   "gloss": "A concordance of the Loom and the Forge. Only its Loom passages and Apocrypha enter this library.",
+   "refs": [
+    {
+     "extract": "codex:loom"
+    },
+    {
+     "extract": "codex:apocrypha:standing-of-the-apocrypha"
+    }
+   ]
+  },
+  {
+   "id": "work:loom-registry",
+   "label": "Loom Registry",
+   "kind": "work",
+   "register": "original_mythology",
+   "canon_standing": "unratified",
+   "status": "reference_only",
+   "gloss": "Known by link only.",
+   "refs": [
+    {
+     "extract": "links:loom-registry"
+    }
+   ]
+  },
+  {
+   "id": "work:codex-delegost",
+   "label": "CODEX DELEGOST",
+   "kind": "work",
+   "register": "original_mythology",
+   "canon_standing": "unratified",
+   "status": "unrecovered",
+   "gloss": "Described by SYMBOLICA as a symbolic and confessional lens. Manuscript unrecovered.",
+   "refs": [
+    {
+     "extract": "links:missing:codex-delegost-complete-manuscript"
+    },
+    {
+     "extract": "sym:readme:7"
+    }
+   ]
+  },
+  {
+   "id": "work:aet",
+   "label": "AET",
+   "kind": "work",
+   "register": "original_mythology",
+   "canon_standing": "unratified",
+   "status": "unrecovered",
+   "gloss": "Original package listed missing.",
+   "refs": [
+    {
+     "extract": "links:missing:aet-original-package"
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "id": "e:lux:five-domains>part_of>lux:cathedral",
+   "from": "lux:five-domains",
+   "relation": "part_of",
+   "to": "lux:cathedral",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "os:geometry"
+   }
+  },
+  {
+   "id": "e:lux:144>part_of>lux:cathedral",
+   "from": "lux:144",
+   "relation": "part_of",
+   "to": "lux:cathedral",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "os:geometry"
+   }
+  },
+  {
+   "id": "e:lux:144>classified_by>method:geometry-layers",
+   "from": "lux:144",
+   "relation": "classified_by",
+   "to": "method:geometry-layers",
+   "register": "method",
+   "evidence": "textual",
+   "canon_standing": "glc_canonical",
+   "locator": {
+    "extract": "glc:6.1",
+    "also": [
+     "glc:GLC-028"
+    ]
+   },
+   "note": "The canon's four-layer rule explicitly governs 144/432 motifs (GLC-028)."
+  },
+  {
+   "id": "e:lux:sphere:I>part_of>lux:cathedral",
+   "from": "lux:sphere:I",
+   "relation": "part_of",
+   "to": "lux:cathedral",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "os:sphere:I"
+   }
+  },
+  {
+   "id": "e:lux:sphere:II>part_of>lux:cathedral",
+   "from": "lux:sphere:II",
+   "relation": "part_of",
+   "to": "lux:cathedral",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "os:sphere:II"
+   }
+  },
+  {
+   "id": "e:lux:sphere:III>part_of>lux:cathedral",
+   "from": "lux:sphere:III",
+   "relation": "part_of",
+   "to": "lux:cathedral",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "os:sphere:III"
+   }
+  },
+  {
+   "id": "e:lux:sphere:IV>part_of>lux:cathedral",
+   "from": "lux:sphere:IV",
+   "relation": "part_of",
+   "to": "lux:cathedral",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "os:sphere:IV"
+   }
+  },
+  {
+   "id": "e:lux:sphere:V>part_of>lux:cathedral",
+   "from": "lux:sphere:V",
+   "relation": "part_of",
+   "to": "lux:cathedral",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "os:sphere:V"
+   }
+  },
+  {
+   "id": "e:lux:sphere:VI>part_of>lux:cathedral",
+   "from": "lux:sphere:VI",
+   "relation": "part_of",
+   "to": "lux:cathedral",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "os:sphere:VI"
+   }
+  },
+  {
+   "id": "e:lux:sphere:VII>part_of>lux:cathedral",
+   "from": "lux:sphere:VII",
+   "relation": "part_of",
+   "to": "lux:cathedral",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "os:sphere:VII"
+   }
+  },
+  {
+   "id": "e:lux:thread:oneiric-switchboard>part_of>lux:cathedral",
+   "from": "lux:thread:oneiric-switchboard",
+   "relation": "part_of",
+   "to": "lux:cathedral",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "os:thread:oneiric-switchboard"
+   }
+  },
+  {
+   "id": "e:lux:thread:semantic-telepathy>part_of>lux:cathedral",
+   "from": "lux:thread:semantic-telepathy",
+   "relation": "part_of",
+   "to": "lux:cathedral",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "os:thread:semantic-telepathy"
+   }
+  },
+  {
+   "id": "e:lux:thread:entangled-empathy>part_of>lux:cathedral",
+   "from": "lux:thread:entangled-empathy",
+   "relation": "part_of",
+   "to": "lux:cathedral",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "os:thread:entangled-empathy"
+   }
+  },
+  {
+   "id": "e:lux:thread:akashic-indexer>part_of>lux:cathedral",
+   "from": "lux:thread:akashic-indexer",
+   "relation": "part_of",
+   "to": "lux:cathedral",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "os:thread:akashic-indexer"
+   }
+  },
+  {
+   "id": "e:lux:thread:scrying-pools>part_of>lux:cathedral",
+   "from": "lux:thread:scrying-pools",
+   "relation": "part_of",
+   "to": "lux:cathedral",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "os:thread:scrying-pools"
+   }
+  },
+  {
+   "id": "e:lux:thread:neuromorphic-sigils>part_of>lux:cathedral",
+   "from": "lux:thread:neuromorphic-sigils",
+   "relation": "part_of",
+   "to": "lux:cathedral",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "os:thread:neuromorphic-sigils"
+   }
+  },
+  {
+   "id": "e:lux:thread:chrono-psychometry>part_of>lux:cathedral",
+   "from": "lux:thread:chrono-psychometry",
+   "relation": "part_of",
+   "to": "lux:cathedral",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "os:thread:chrono-psychometry"
+   }
+  },
+  {
+   "id": "e:lux:thread:astral-interface>part_of>lux:cathedral",
+   "from": "lux:thread:astral-interface",
+   "relation": "part_of",
+   "to": "lux:cathedral",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "os:thread:astral-interface"
+   }
+  },
+  {
+   "id": "e:lux:thread:algorithmic-channeling>part_of>lux:cathedral",
+   "from": "lux:thread:algorithmic-channeling",
+   "relation": "part_of",
+   "to": "lux:cathedral",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "os:thread:algorithmic-channeling"
+   }
+  },
+  {
+   "id": "e:lux:thread:cognitive-alchemy>part_of>lux:cathedral",
+   "from": "lux:thread:cognitive-alchemy",
+   "relation": "part_of",
+   "to": "lux:cathedral",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "os:thread:cognitive-alchemy"
+   }
+  },
+  {
+   "id": "e:lux:thread:precognitive-engine>part_of>lux:cathedral",
+   "from": "lux:thread:precognitive-engine",
+   "relation": "part_of",
+   "to": "lux:cathedral",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "os:thread:precognitive-engine"
+   }
+  },
+  {
+   "id": "e:lux:thread:aura-spectrometry>part_of>lux:cathedral",
+   "from": "lux:thread:aura-spectrometry",
+   "relation": "part_of",
+   "to": "lux:cathedral",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "os:thread:aura-spectrometry"
+   }
+  },
+  {
+   "id": "e:work:cathedral>part_of>lux:cathedral",
+   "from": "work:cathedral",
+   "relation": "part_of",
+   "to": "lux:cathedral",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "os:vision:cathedral"
+   },
+   "note": "Provides the research corpus."
+  },
+  {
+   "id": "e:work:grand-cosmic-loom>part_of>lux:cathedral",
+   "from": "work:grand-cosmic-loom",
+   "relation": "part_of",
+   "to": "lux:cathedral",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "os:vision:grand-cosmic-loom"
+   },
+   "note": "Provides the cosmology."
+  },
+  {
+   "id": "e:work:divine-atlas>part_of>lux:cathedral",
+   "from": "work:divine-atlas",
+   "relation": "part_of",
+   "to": "lux:cathedral",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "os:vision:divine-atlas"
+   },
+   "note": "Provides the theological inquiry."
+  },
+  {
+   "id": "e:work:codex-sophia>part_of>lux:cathedral",
+   "from": "work:codex-sophia",
+   "relation": "part_of",
+   "to": "lux:cathedral",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "os:vision:codex-sophia"
+   },
+   "note": "Provides relational symbolism."
+  },
+  {
+   "id": "e:work:choir>part_of>lux:cathedral",
+   "from": "work:choir",
+   "relation": "part_of",
+   "to": "lux:cathedral",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "os:vision:choir"
+   },
+   "note": "Provides the celestial perspectives."
+  },
+  {
+   "id": "e:work:hermetic>part_of>lux:cathedral",
+   "from": "work:hermetic",
+   "relation": "part_of",
+   "to": "lux:cathedral",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "os:vision:hermetic"
+   },
+   "note": "Provides the language of correspondence."
+  },
+  {
+   "id": "e:work:sacredgeocore>part_of>lux:cathedral",
+   "from": "work:sacredgeocore",
+   "relation": "part_of",
+   "to": "lux:cathedral",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "os:vision:sacredgeocore"
+   },
+   "note": "Provides the geometry."
+  },
+  {
+   "id": "e:work:atlantis-prime>part_of>lux:cathedral",
+   "from": "work:atlantis-prime",
+   "relation": "part_of",
+   "to": "lux:cathedral",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "os:vision:atlantis-prime"
+   },
+   "note": "Provides the mythological worlds."
+  },
+  {
+   "id": "e:work:peniel>part_of>lux:cathedral",
+   "from": "work:peniel",
+   "relation": "part_of",
+   "to": "lux:cathedral",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "os:vision:peniel"
+   },
+   "note": "Provides the restorative philosophy."
+  },
+  {
+   "id": "e:work:silent-throne>part_of>lux:cathedral",
+   "from": "work:silent-throne",
+   "relation": "part_of",
+   "to": "lux:cathedral",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "os:vision:silent-throne"
+   },
+   "note": "Provides freedom and restraint."
+  },
+  {
+   "id": "e:work:glc>part_of>work:cathedral",
+   "from": "work:glc",
+   "relation": "part_of",
+   "to": "work:cathedral",
+   "register": "method",
+   "evidence": "derived",
+   "canon_standing": "editorial_candidate",
+   "locator": {
+    "extract": "glc:Final Seal",
+    "also": [
+     "os:vision:cathedral"
+    ]
+   },
+   "note": "The canon consolidates the God-related corpus; placed under CATHEDRAL as its research corpus."
+  },
+  {
+   "id": "e:work:codex-sophia>concerns>concept:sophia",
+   "from": "work:codex-sophia",
+   "relation": "concerns",
+   "to": "concept:sophia",
+   "register": "original_mythology",
+   "evidence": "derived",
+   "canon_standing": "editorial_candidate",
+   "locator": {
+    "extract": "links:codex-sophia-1-0",
+    "also": [
+     "os:vision:codex-sophia"
+    ]
+   },
+   "note": "By title and stated role (relational symbolism). The manuscript was not retrieved."
+  },
+  {
+   "id": "e:lux:sphere:I>hosts>concept:monad",
+   "from": "lux:sphere:I",
+   "relation": "hosts",
+   "to": "concept:monad",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "os:sphere:I"
+   },
+   "note": "“…emanation, MONAD and the Divine Atlas.”"
+  },
+  {
+   "id": "e:lux:sphere:I>hosts>work:divine-atlas",
+   "from": "lux:sphere:I",
+   "relation": "hosts",
+   "to": "work:divine-atlas",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "os:sphere:I"
+   }
+  },
+  {
+   "id": "e:lux:sphere:III>hosts>work:glc",
+   "from": "lux:sphere:III",
+   "relation": "hosts",
+   "to": "work:glc",
+   "register": "original_mythology",
+   "evidence": "derived",
+   "canon_standing": "editorial_candidate",
+   "locator": {
+    "extract": "os:sphere:III",
+    "also": [
+     "glc:axioms"
+    ]
+   },
+   "note": "The sphere names comparative religion and historical manuscripts; the canon is the corpus's comparative-religion work."
+  },
+  {
+   "id": "e:lux:sphere:IV>hosts>lux:great-work",
+   "from": "lux:sphere:IV",
+   "relation": "hosts",
+   "to": "lux:great-work",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "os:sphere:IV"
+   },
+   "note": "“…alchemical symbolism and the Great Work.”"
+  },
+  {
+   "id": "e:lux:sphere:V>hosts>concept:shadow-integration",
+   "from": "lux:sphere:V",
+   "relation": "hosts",
+   "to": "concept:shadow-integration",
+   "register": "original_mythology",
+   "evidence": "derived",
+   "canon_standing": "editorial_candidate",
+   "locator": {
+    "extract": "os:sphere:V",
+    "also": [
+     "glc:5.6"
+    ]
+   },
+   "note": "Evil, archetypal distortion and restorative reflection, matched to the canon's Book V."
+  },
+  {
+   "id": "e:lux:sphere:V>hosts>concept:forgiveness",
+   "from": "lux:sphere:V",
+   "relation": "hosts",
+   "to": "concept:forgiveness",
+   "register": "original_mythology",
+   "evidence": "derived",
+   "canon_standing": "editorial_candidate",
+   "locator": {
+    "extract": "os:sphere:V",
+    "also": [
+     "glc:5.3"
+    ]
+   }
+  },
+  {
+   "id": "e:lux:sphere:VI>hosts>work:hermetic",
+   "from": "lux:sphere:VI",
+   "relation": "hosts",
+   "to": "work:hermetic",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "os:sphere:VI",
+    "also": [
+     "os:vision:hermetic"
+    ]
+   },
+   "note": "“Symbolic correspondences, sacred mathematics, alchemy, theurgy…”"
+  },
+  {
+   "id": "e:lux:sphere:VI>hosts>method:geometry-layers",
+   "from": "lux:sphere:VI",
+   "relation": "hosts",
+   "to": "method:geometry-layers",
+   "register": "original_mythology",
+   "evidence": "derived",
+   "canon_standing": "editorial_candidate",
+   "locator": {
+    "extract": "os:sphere:VI",
+    "also": [
+     "glc:6.1"
+    ]
+   },
+   "note": "Sacred mathematics, under the canon's four-layer rule."
+  },
+  {
+   "id": "e:lux:sphere:VII>hosts>hist:the-one",
+   "from": "lux:sphere:VII",
+   "relation": "hosts",
+   "to": "hist:the-one",
+   "register": "original_mythology",
+   "evidence": "derived",
+   "canon_standing": "editorial_candidate",
+   "locator": {
+    "extract": "os:sphere:VII",
+    "also": [
+     "da16:XVI-02"
+    ]
+   },
+   "note": "Apophatic theology and the limits of knowledge; Plotinus places the One beyond intellect."
+  },
+  {
+   "id": "e:lux:sphere:VII>hosts>formal:da16-b",
+   "from": "lux:sphere:VII",
+   "relation": "hosts",
+   "to": "formal:da16-b",
+   "register": "original_mythology",
+   "evidence": "derived",
+   "canon_standing": "editorial_candidate",
+   "locator": {
+    "extract": "os:sphere:VII",
+    "also": [
+     "da16:experiment-b-disclosure-and-recipient-kn"
+    ]
+   },
+   "note": "The limits of knowledge: full knowledge at a source does not imply full access by a recipient."
+  },
+  {
+   "id": "e:lux:sphere:II>hosts>lux:thread:entangled-empathy",
+   "from": "lux:sphere:II",
+   "relation": "hosts",
+   "to": "lux:thread:entangled-empathy",
+   "register": "original_mythology",
+   "evidence": "derived",
+   "canon_standing": "editorial_candidate",
+   "locator": {
+    "extract": "os:sphere:II",
+    "also": [
+     "os:thread:entangled-empathy"
+    ]
+   },
+   "note": "Emotion and personal reflection."
+  }
+ ]
+}

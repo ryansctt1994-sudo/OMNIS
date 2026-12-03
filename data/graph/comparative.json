@@ -1,0 +1,688 @@
+{
+ "domain": "comparative",
+ "title": "Comparative divine structures",
+ "nodes": [
+  {
+   "id": "hist:shekhinah",
+   "label": "Shekhinah",
+   "kind": "concept",
+   "register": "historical_tradition",
+   "canon_standing": "canon_text",
+   "status": "present",
+   "gloss": "Divine indwelling presence. Named in the canon's comparative firewall.",
+   "refs": [
+    {
+     "extract": "glc:4.2"
+    }
+   ]
+  },
+  {
+   "id": "hist:shakti",
+   "label": "Shakti",
+   "kind": "concept",
+   "register": "historical_tradition",
+   "canon_standing": "canon_text",
+   "status": "present",
+   "gloss": "Active divine power or manifestation principle in Shakta/Tantric traditions.",
+   "refs": [
+    {
+     "extract": "glc:4.6"
+    }
+   ]
+  },
+  {
+   "id": "hist:maat",
+   "label": "Maat",
+   "kind": "concept",
+   "register": "historical_tradition",
+   "canon_standing": "glc_supported",
+   "status": "present",
+   "gloss": "Truth, justice, order, right relationship and cosmic balance (historical-tradition descriptors).",
+   "refs": [
+    {
+     "extract": "glc:4.7"
+    },
+    {
+     "extract": "glc:GLC-014"
+    }
+   ]
+  },
+  {
+   "id": "loom:maat-weaving",
+   "label": "“Maat weaves chaos with love”",
+   "kind": "teaching",
+   "register": "contemplative_interpretation",
+   "canon_standing": "glc_rejected",
+   "status": "present",
+   "gloss": "A modern Loom ethic. Rejected as ancient Egyptian doctrine (GLC-015).",
+   "refs": [
+    {
+     "extract": "glc:GLC-015"
+    },
+    {
+     "extract": "glc:4.7"
+    }
+   ]
+  },
+  {
+   "id": "hist:ptah",
+   "label": "Ptah",
+   "kind": "figure",
+   "register": "historical_tradition",
+   "canon_standing": "glc_pending",
+   "status": "pending_audit",
+   "gloss": "Active research subject (creation, heart/intellect, speech/tongue). Not source-closed; nothing reconstructed.",
+   "refs": [
+    {
+     "extract": "glc:4.7"
+    },
+    {
+     "extract": "glc:GLC-016"
+    },
+    {
+     "extract": "glc:Q-06"
+    }
+   ]
+  },
+  {
+   "id": "hist:neith",
+   "label": "Neith",
+   "kind": "figure",
+   "register": "historical_tradition",
+   "canon_standing": "glc_pending",
+   "status": "pending_audit",
+   "gloss": "Active research subject (creation, generation, weaving). Not source-closed; nothing reconstructed.",
+   "refs": [
+    {
+     "extract": "glc:4.7"
+    },
+    {
+     "extract": "glc:GLC-016"
+    },
+    {
+     "extract": "glc:Q-07"
+    }
+   ]
+  },
+  {
+   "id": "hist:brahman",
+   "label": "Brahman / Cit (Advaita)",
+   "kind": "concept",
+   "register": "historical_tradition",
+   "canon_standing": "canon_text",
+   "status": "present",
+   "gloss": "Ultimate reality identified with consciousness, beyond subject–object distinction.",
+   "refs": [
+    {
+     "extract": "glc:4.5"
+    }
+   ]
+  },
+  {
+   "id": "hist:personal-creator",
+   "label": "Personal intentional creator",
+   "kind": "concept",
+   "register": "theological_hypothesis",
+   "canon_standing": "canon_text",
+   "status": "present",
+   "gloss": "A deliberating creator acting by will. Distinct from fundamental consciousness (GLC-024).",
+   "refs": [
+    {
+     "extract": "glc:GLC-024"
+    },
+    {
+     "extract": "glc:4.5"
+    }
+   ]
+  },
+  {
+   "id": "hist:lurianic",
+   "label": "Lurianic Kabbalah",
+   "kind": "tradition",
+   "register": "historical_tradition",
+   "canon_standing": "glc_supported",
+   "status": "present",
+   "gloss": "Organised around contraction, the breaking of the vessels and repair.",
+   "refs": [
+    {
+     "extract": "glc:4.2"
+    },
+    {
+     "extract": "glc:GLC-012"
+    }
+   ]
+  },
+  {
+   "id": "hist:tzimtzum",
+   "label": "Tzimtzum — contraction",
+   "kind": "concept",
+   "register": "historical_tradition",
+   "canon_standing": "glc_supported",
+   "status": "present",
+   "gloss": "Historical motif. Project reading: Power makes room rather than occupying every space.",
+   "refs": [
+    {
+     "extract": "glc:4.2"
+    },
+    {
+     "extract": "glc:GLC-012"
+    }
+   ]
+  },
+  {
+   "id": "hist:shevirah",
+   "label": "Shevirat ha-kelim — breaking of the vessels",
+   "kind": "concept",
+   "register": "historical_tradition",
+   "canon_standing": "glc_supported",
+   "status": "present",
+   "gloss": "Historical motif. Project reading: Structures can fail when they cannot contain what they channel.",
+   "refs": [
+    {
+     "extract": "glc:4.2"
+    },
+    {
+     "extract": "glc:GLC-012"
+    }
+   ]
+  },
+  {
+   "id": "hist:tikkun",
+   "label": "Tikkun — repair",
+   "kind": "concept",
+   "register": "historical_tradition",
+   "canon_standing": "glc_supported",
+   "status": "present",
+   "gloss": "Historical motif. Project reading: Repair is participatory, distributed and incomplete.",
+   "refs": [
+    {
+     "extract": "glc:4.2"
+    },
+    {
+     "extract": "glc:gloss:tikkun"
+    }
+   ]
+  },
+  {
+   "id": "loom:repair-grammar",
+   "label": "The repair translation of Lurianic motifs",
+   "kind": "teaching",
+   "register": "contemplative_interpretation",
+   "canon_standing": "glc_canonical",
+   "status": "present",
+   "gloss": "A modern analogy, not physical cosmology (GLC-013).",
+   "refs": [
+    {
+     "extract": "glc:GLC-013"
+    },
+    {
+     "extract": "glc:4.2"
+    }
+   ]
+  },
+  {
+   "id": "concept:shadow-integration",
+   "label": "Friendship with the monster",
+   "kind": "teaching",
+   "register": "contemplative_interpretation",
+   "canon_standing": "canon_text",
+   "status": "present",
+   "gloss": "Integration of feared or disowned aspects without surrendering boundaries. Never a romance of violence.",
+   "refs": [
+    {
+     "extract": "glc:5.6"
+    }
+   ]
+  },
+  {
+   "id": "concept:forgiveness",
+   "label": "Forgiveness, accountability and grace",
+   "kind": "teaching",
+   "register": "contemplative_interpretation",
+   "canon_standing": "glc_canonical",
+   "status": "present",
+   "gloss": "Forgiveness refuses vengeance and stays open to repair; trust is earned separately; grace is never a licence for continuing harm.",
+   "refs": [
+    {
+     "extract": "glc:5.3"
+    },
+    {
+     "extract": "glc:GLC-021"
+    }
+   ]
+  },
+  {
+   "id": "concept:harmony",
+   "label": "Harmony",
+   "kind": "teaching",
+   "register": "contemplative_interpretation",
+   "canon_standing": "glc_canonical",
+   "status": "present",
+   "gloss": "Coordination that preserves difference and dissent, not forced unanimity.",
+   "refs": [
+    {
+     "extract": "glc:5.4"
+    },
+    {
+     "extract": "glc:GLC-022"
+    }
+   ]
+  },
+  {
+   "id": "concept:free-will",
+   "label": "Free will and consent",
+   "kind": "teaching",
+   "register": "theological_hypothesis",
+   "canon_standing": "canon_text",
+   "status": "present",
+   "gloss": "Whether love and responsibility require freedom; the project's narrower reading is informed, specific, revocable consent.",
+   "refs": [
+    {
+     "extract": "glc:5.2"
+    }
+   ]
+  },
+  {
+   "id": "concept:evil",
+   "label": "Evil as disordered relationship",
+   "kind": "teaching",
+   "register": "theological_hypothesis",
+   "canon_standing": "canon_text",
+   "status": "present",
+   "gloss": "Power without wisdom, control without consent, local authority mistaking itself for the whole.",
+   "refs": [
+    {
+     "extract": "glc:5.1"
+    },
+    {
+     "extract": "glc:1.6"
+    }
+   ]
+  },
+  {
+   "id": "hist:jewish-christian-angels",
+   "label": "Angels as created messengers",
+   "kind": "tradition",
+   "register": "historical_tradition",
+   "canon_standing": "glc_supported",
+   "status": "present",
+   "gloss": "Jewish/Christian angels are created servants and messengers, not Gnostic Aeons.",
+   "refs": [
+    {
+     "extract": "glc:3.1"
+    },
+    {
+     "extract": "glc:GLC-017"
+    }
+   ]
+  },
+  {
+   "id": "hist:the-one",
+   "label": "The One (Plotinus)",
+   "kind": "concept",
+   "register": "historical_tradition",
+   "canon_standing": "canon_text",
+   "status": "present",
+   "gloss": "Beyond intellect and being; intellection would introduce multiplicity.",
+   "refs": [
+    {
+     "extract": "da16:XVI-02"
+    },
+    {
+     "extract": "glc:4.4"
+    },
+    {
+     "extract": "sym:T13"
+    }
+   ]
+  },
+  {
+   "id": "hist:nous",
+   "label": "Nous / Intellect (Neoplatonic)",
+   "kind": "concept",
+   "register": "historical_tradition",
+   "canon_standing": "canon_text",
+   "status": "present",
+   "gloss": "The second principle, containing the intelligible Forms; knows itself with its content.",
+   "refs": [
+    {
+     "extract": "da16:XVI-02"
+    },
+    {
+     "extract": "glc:4.4"
+    }
+   ]
+  },
+  {
+   "id": "hist:world-soul",
+   "label": "Soul / World-Soul (Neoplatonic)",
+   "kind": "concept",
+   "register": "historical_tradition",
+   "canon_standing": "canon_text",
+   "status": "present",
+   "gloss": "The third principle of the Neoplatonic procession. The canon notes: World-Soul ≠ Holy Spirit.",
+   "refs": [
+    {
+     "extract": "glc:4.4"
+    },
+    {
+     "extract": "sym:T13"
+    }
+   ]
+  },
+  {
+   "id": "hist:nature",
+   "label": "Nature (Neoplatonic)",
+   "kind": "concept",
+   "register": "historical_tradition",
+   "canon_standing": "canon_text",
+   "status": "present",
+   "gloss": "The lowest stage of the procession in the HERMETIC Neoplatonic lens.",
+   "refs": [
+    {
+     "extract": "herm:lens:neoplatonic"
+    }
+   ]
+  },
+  {
+   "id": "hist:aristotle-nous",
+   "label": "Self-thinking intellect (Aristotle)",
+   "kind": "concept",
+   "register": "historical_tradition",
+   "canon_standing": "unratified",
+   "status": "present",
+   "gloss": "Divine actuality as intellect thinking itself (Metaphysics XII.7, 9).",
+   "refs": [
+    {
+     "extract": "da16:XVI-01"
+    }
+   ]
+  },
+  {
+   "id": "hist:aquinas-knowledge",
+   "label": "Divine knowledge (Aquinas)",
+   "kind": "concept",
+   "register": "theological_hypothesis",
+   "canon_standing": "unratified",
+   "status": "present",
+   "gloss": "God's understanding is his substance; creatures are known through the divine essence (ST I.14).",
+   "refs": [
+    {
+     "extract": "da16:XVI-03"
+    },
+    {
+     "extract": "da16:XVI-04"
+    }
+   ]
+  },
+  {
+   "id": "hist:omniscience",
+   "label": "Omniscience",
+   "kind": "concept",
+   "register": "theological_hypothesis",
+   "canon_standing": "unratified",
+   "status": "present",
+   "gloss": "Knowledge of every truth. Propositional completeness, self-location and experience raise distinct questions.",
+   "refs": [
+    {
+     "extract": "da16:XVI-07"
+    },
+    {
+     "extract": "da16:philosophical-synthesis"
+    },
+    {
+     "extract": "glc:1.3"
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "id": "e:hist:shakti>identity_claim>concept:sophia",
+   "from": "hist:shakti",
+   "relation": "identity_claim",
+   "to": "concept:sophia",
+   "register": "historical_tradition",
+   "evidence": "rejected",
+   "canon_standing": "glc_rejected",
+   "locator": {
+    "extract": "glc:GLC-027",
+    "also": [
+     "glc:4.6"
+    ]
+   },
+   "note": "“Shakti is identical to Sophia because both can be feminine mediating principles.” REJECTED."
+  },
+  {
+   "id": "e:hist:shakti>resemblance>concept:sophia",
+   "from": "hist:shakti",
+   "relation": "resemblance",
+   "to": "concept:sophia",
+   "register": "historical_tradition",
+   "evidence": "reported",
+   "canon_standing": "canon_text",
+   "locator": {
+    "extract": "glc:4.6"
+   },
+   "note": "The canon's comparative question: how traditions symbolise generation, manifestation, wisdom, presence and power."
+  },
+  {
+   "id": "e:hist:shekhinah>non_identity>hist:wisdom-jewish",
+   "from": "hist:shekhinah",
+   "relation": "non_identity",
+   "to": "hist:wisdom-jewish",
+   "register": "historical_tradition",
+   "evidence": "textual",
+   "canon_standing": "canon_text",
+   "locator": {
+    "extract": "glc:4.2"
+   },
+   "note": "“Proverbs 8 Wisdom, Shekhinah, Lurianic symbols, and Valentinian Sophia are historically distinct constructs.”"
+  },
+  {
+   "id": "e:hist:shekhinah>non_identity>hist:sophia-gnostic",
+   "from": "hist:shekhinah",
+   "relation": "non_identity",
+   "to": "hist:sophia-gnostic",
+   "register": "historical_tradition",
+   "evidence": "textual",
+   "canon_standing": "canon_text",
+   "locator": {
+    "extract": "glc:4.2"
+   }
+  },
+  {
+   "id": "e:loom:maat-weaving>recomposes>hist:maat",
+   "from": "loom:maat-weaving",
+   "relation": "recomposes",
+   "to": "hist:maat",
+   "register": "contemplative_interpretation",
+   "evidence": "interpretive",
+   "canon_standing": "glc_rejected",
+   "locator": {
+    "extract": "glc:GLC-015",
+    "also": [
+     "glc:4.7"
+    ]
+   },
+   "note": "Rejected as ancient doctrine; kept as a modern Loom ethic (“MODERN LOOM ONLY”)."
+  },
+  {
+   "id": "e:hist:brahman>identity_claim>hist:personal-creator",
+   "from": "hist:brahman",
+   "relation": "identity_claim",
+   "to": "hist:personal-creator",
+   "register": "theological_hypothesis",
+   "evidence": "rejected",
+   "canon_standing": "glc_rejected",
+   "locator": {
+    "extract": "glc:GLC-025"
+   },
+   "note": "“Advaita’s fundamental consciousness thesis automatically entails a personal creator.” REJECTED."
+  },
+  {
+   "id": "e:hist:tzimtzum>part_of>hist:lurianic",
+   "from": "hist:tzimtzum",
+   "relation": "part_of",
+   "to": "hist:lurianic",
+   "register": "historical_tradition",
+   "evidence": "reported",
+   "canon_standing": "glc_supported",
+   "locator": {
+    "extract": "glc:GLC-012"
+   }
+  },
+  {
+   "id": "e:hist:shevirah>part_of>hist:lurianic",
+   "from": "hist:shevirah",
+   "relation": "part_of",
+   "to": "hist:lurianic",
+   "register": "historical_tradition",
+   "evidence": "reported",
+   "canon_standing": "glc_supported",
+   "locator": {
+    "extract": "glc:GLC-012"
+   }
+  },
+  {
+   "id": "e:hist:tikkun>part_of>hist:lurianic",
+   "from": "hist:tikkun",
+   "relation": "part_of",
+   "to": "hist:lurianic",
+   "register": "historical_tradition",
+   "evidence": "reported",
+   "canon_standing": "glc_supported",
+   "locator": {
+    "extract": "glc:GLC-012"
+   }
+  },
+  {
+   "id": "e:loom:repair-grammar>interprets>hist:lurianic",
+   "from": "loom:repair-grammar",
+   "relation": "interprets",
+   "to": "hist:lurianic",
+   "register": "contemplative_interpretation",
+   "evidence": "interpretive",
+   "canon_standing": "glc_canonical",
+   "locator": {
+    "extract": "glc:GLC-013"
+   }
+  },
+  {
+   "id": "e:hist:jewish-christian-angels>non_identity>hist:aeons",
+   "from": "hist:jewish-christian-angels",
+   "relation": "non_identity",
+   "to": "hist:aeons",
+   "register": "historical_tradition",
+   "evidence": "textual",
+   "canon_standing": "glc_supported",
+   "locator": {
+    "extract": "glc:GLC-017",
+    "also": [
+     "glc:3.1"
+    ]
+   },
+   "note": "Resemblance as intermediaries does not erase the ontological distinction."
+  },
+  {
+   "id": "e:hist:nous>part_of>hist:the-one",
+   "from": "hist:nous",
+   "relation": "part_of",
+   "to": "hist:the-one",
+   "register": "historical_tradition",
+   "evidence": "derived",
+   "canon_standing": "editorial_candidate",
+   "locator": {
+    "extract": "glc:4.4",
+    "also": [
+     "glc:1.4"
+    ]
+   },
+   "note": "Procession: the One → Nous → Soul (canon 1.4)."
+  },
+  {
+   "id": "e:hist:world-soul>part_of>hist:nous",
+   "from": "hist:world-soul",
+   "relation": "part_of",
+   "to": "hist:nous",
+   "register": "historical_tradition",
+   "evidence": "derived",
+   "canon_standing": "editorial_candidate",
+   "locator": {
+    "extract": "glc:1.4"
+   },
+   "note": "Procession: the One → Nous → Soul."
+  },
+  {
+   "id": "e:hist:nous>identity_claim>hist:logos-johannine",
+   "from": "hist:nous",
+   "relation": "identity_claim",
+   "to": "hist:logos-johannine",
+   "register": "historical_tradition",
+   "evidence": "rejected",
+   "canon_standing": "glc_rejected",
+   "locator": {
+    "extract": "glc:GLC-026"
+   },
+   "note": "“Neoplatonic Nous is identical to the Christian Logos.” REJECTED."
+  },
+  {
+   "id": "e:hist:the-one>non_identity>hist:nous",
+   "from": "hist:the-one",
+   "relation": "non_identity",
+   "to": "hist:nous",
+   "register": "historical_tradition",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "da16:XVI-02"
+   },
+   "note": "“Do not identify the One with Nous.”"
+  },
+  {
+   "id": "e:hist:aristotle-nous>resemblance>hist:nous",
+   "from": "hist:aristotle-nous",
+   "relation": "resemblance",
+   "to": "hist:nous",
+   "register": "historical_tradition",
+   "evidence": "reported",
+   "canon_standing": "canon_text",
+   "locator": {
+    "extract": "glc:4.4",
+    "also": [
+     "da16:XVI-01"
+    ]
+   },
+   "note": "Both make intellect central; they disagree about whether intellect is ultimate."
+  },
+  {
+   "id": "e:hist:aquinas-knowledge>reception_of>hist:aristotle-nous",
+   "from": "hist:aquinas-knowledge",
+   "relation": "reception_of",
+   "to": "hist:aristotle-nous",
+   "register": "historical_tradition",
+   "evidence": "derived",
+   "canon_standing": "editorial_candidate",
+   "locator": {
+    "extract": "da16:philosophical-synthesis",
+    "also": [
+     "da16:XVI-03"
+    ]
+   },
+   "note": "Compared in the same synthesis; the report records disagreement, not dependence."
+  },
+  {
+   "id": "e:hist:aquinas-knowledge>questions>hist:omniscience",
+   "from": "hist:aquinas-knowledge",
+   "relation": "questions",
+   "to": "hist:omniscience",
+   "register": "theological_hypothesis",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "da16:XVI-04"
+   },
+   "note": "Future contingents and freedom remain open."
+  }
+ ]
+}

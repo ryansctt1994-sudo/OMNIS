@@ -1,0 +1,317 @@
+{
+ "domain": "divine-names",
+ "title": "Divine names",
+ "nodes": [
+  {
+   "id": "hist:divine-names",
+   "label": "Biblical divine names and titles",
+   "kind": "group",
+   "register": "historical_tradition",
+   "canon_standing": "glc_supported",
+   "status": "present",
+   "gloss": "Names that require contextual treatment; not one-to-one synonyms (GLC-004).",
+   "refs": [
+    {
+     "extract": "glc:1.2"
+    },
+    {
+     "extract": "glc:GLC-004"
+    },
+    {
+     "extract": "da14:q-01-preliminary-name-audit"
+    }
+   ]
+  },
+  {
+   "id": "hist:name:yhwh",
+   "label": "YHWH",
+   "kind": "name",
+   "register": "historical_tradition",
+   "canon_standing": "glc_supported",
+   "status": "present",
+   "gloss": null,
+   "refs": [
+    {
+     "extract": "da14:YHWH"
+    },
+    {
+     "extract": "glc:1.2"
+    }
+   ]
+  },
+  {
+   "id": "hist:name:ehyeh",
+   "label": "Ehyeh — “I am / I will be”",
+   "kind": "name",
+   "register": "historical_tradition",
+   "canon_standing": "glc_supported",
+   "status": "present",
+   "gloss": null,
+   "refs": [
+    {
+     "extract": "da14:Ehyeh"
+    },
+    {
+     "extract": "glc:1.2"
+    }
+   ]
+  },
+  {
+   "id": "hist:name:elohim",
+   "label": "Elohim",
+   "kind": "name",
+   "register": "historical_tradition",
+   "canon_standing": "glc_supported",
+   "status": "present",
+   "gloss": null,
+   "refs": [
+    {
+     "extract": "da14:Elohim"
+    },
+    {
+     "extract": "glc:1.2"
+    }
+   ]
+  },
+  {
+   "id": "hist:name:el",
+   "label": "El",
+   "kind": "name",
+   "register": "historical_tradition",
+   "canon_standing": "glc_supported",
+   "status": "present",
+   "gloss": null,
+   "refs": [
+    {
+     "extract": "da14:El"
+    },
+    {
+     "extract": "glc:1.2"
+    }
+   ]
+  },
+  {
+   "id": "hist:name:el-elyon",
+   "label": "El Elyon — God Most High",
+   "kind": "name",
+   "register": "historical_tradition",
+   "canon_standing": "glc_supported",
+   "status": "present",
+   "gloss": null,
+   "refs": [
+    {
+     "extract": "da14:El Elyon"
+    },
+    {
+     "extract": "glc:1.2"
+    }
+   ]
+  },
+  {
+   "id": "hist:name:el-shaddai",
+   "label": "El Shaddai",
+   "kind": "name",
+   "register": "historical_tradition",
+   "canon_standing": "glc_supported",
+   "status": "present",
+   "gloss": null,
+   "refs": [
+    {
+     "extract": "da14:El Shaddai"
+    },
+    {
+     "extract": "glc:1.2"
+    }
+   ]
+  },
+  {
+   "id": "hist:name:adonai",
+   "label": "Adonai — Lord",
+   "kind": "name",
+   "register": "historical_tradition",
+   "canon_standing": "glc_supported",
+   "status": "present",
+   "gloss": null,
+   "refs": [
+    {
+     "extract": "da14:Adonai"
+    },
+    {
+     "extract": "glc:1.2"
+    }
+   ]
+  },
+  {
+   "id": "hist:name:al-rahman",
+   "label": "al-Rahman — the Most Compassionate",
+   "kind": "name",
+   "register": "historical_tradition",
+   "canon_standing": "canon_text",
+   "status": "present",
+   "gloss": "Islamic divine name; to be treated through Islamic sources, not assimilated to Christian categories.",
+   "refs": [
+    {
+     "extract": "glc:1.2"
+    },
+    {
+     "extract": "glc:Q-08"
+    }
+   ]
+  },
+  {
+   "id": "hist:name:al-rahim",
+   "label": "al-Rahim — the Most Merciful",
+   "kind": "name",
+   "register": "historical_tradition",
+   "canon_standing": "canon_text",
+   "status": "present",
+   "gloss": "Islamic divine name; to be treated through Islamic sources.",
+   "refs": [
+    {
+     "extract": "glc:1.2"
+    },
+    {
+     "extract": "glc:Q-08"
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "id": "e:hist:name:yhwh>member_of>hist:divine-names",
+   "from": "hist:name:yhwh",
+   "relation": "member_of",
+   "to": "hist:divine-names",
+   "register": "historical_tradition",
+   "evidence": "textual",
+   "canon_standing": "glc_supported",
+   "locator": {
+    "extract": "da14:YHWH"
+   }
+  },
+  {
+   "id": "e:hist:name:ehyeh>member_of>hist:divine-names",
+   "from": "hist:name:ehyeh",
+   "relation": "member_of",
+   "to": "hist:divine-names",
+   "register": "historical_tradition",
+   "evidence": "textual",
+   "canon_standing": "glc_supported",
+   "locator": {
+    "extract": "da14:Ehyeh"
+   }
+  },
+  {
+   "id": "e:hist:name:elohim>member_of>hist:divine-names",
+   "from": "hist:name:elohim",
+   "relation": "member_of",
+   "to": "hist:divine-names",
+   "register": "historical_tradition",
+   "evidence": "textual",
+   "canon_standing": "glc_supported",
+   "locator": {
+    "extract": "da14:Elohim"
+   }
+  },
+  {
+   "id": "e:hist:name:el>member_of>hist:divine-names",
+   "from": "hist:name:el",
+   "relation": "member_of",
+   "to": "hist:divine-names",
+   "register": "historical_tradition",
+   "evidence": "textual",
+   "canon_standing": "glc_supported",
+   "locator": {
+    "extract": "da14:El"
+   }
+  },
+  {
+   "id": "e:hist:name:el-elyon>member_of>hist:divine-names",
+   "from": "hist:name:el-elyon",
+   "relation": "member_of",
+   "to": "hist:divine-names",
+   "register": "historical_tradition",
+   "evidence": "textual",
+   "canon_standing": "glc_supported",
+   "locator": {
+    "extract": "da14:El Elyon"
+   }
+  },
+  {
+   "id": "e:hist:name:el-shaddai>member_of>hist:divine-names",
+   "from": "hist:name:el-shaddai",
+   "relation": "member_of",
+   "to": "hist:divine-names",
+   "register": "historical_tradition",
+   "evidence": "textual",
+   "canon_standing": "glc_supported",
+   "locator": {
+    "extract": "da14:El Shaddai"
+   }
+  },
+  {
+   "id": "e:hist:name:adonai>member_of>hist:divine-names",
+   "from": "hist:name:adonai",
+   "relation": "member_of",
+   "to": "hist:divine-names",
+   "register": "historical_tradition",
+   "evidence": "textual",
+   "canon_standing": "glc_supported",
+   "locator": {
+    "extract": "da14:Adonai"
+   }
+  },
+  {
+   "id": "e:hist:name:ehyeh>associated_in_text>hist:name:yhwh",
+   "from": "hist:name:ehyeh",
+   "relation": "associated_in_text",
+   "to": "hist:name:yhwh",
+   "register": "historical_tradition",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "da14:q-01-preliminary-name-audit"
+   },
+   "note": "Exodus 3:12–15 relates divine self-designation to Moses' mission and the promise of presence."
+  },
+  {
+   "id": "e:hist:name:el-elyon>associated_in_text>hist:name:yhwh",
+   "from": "hist:name:el-elyon",
+   "relation": "associated_in_text",
+   "to": "hist:name:yhwh",
+   "register": "historical_tradition",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "da14:El Elyon"
+   },
+   "note": "MT Genesis 14:22 associates the title with YHWH; earlier cult history unsettled."
+  },
+  {
+   "id": "e:hist:name:adonai>non_identity>hist:name:yhwh",
+   "from": "hist:name:adonai",
+   "relation": "non_identity",
+   "to": "hist:name:yhwh",
+   "register": "historical_tradition",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "da14:Adonai"
+   },
+   "note": "A traditional reading substitute; “substitution does not make the written words identical.”"
+  },
+  {
+   "id": "e:hist:name:al-rahman>non_identity>hist:divine-names",
+   "from": "hist:name:al-rahman",
+   "relation": "non_identity",
+   "to": "hist:divine-names",
+   "register": "historical_tradition",
+   "evidence": "textual",
+   "canon_standing": "canon_text",
+   "locator": {
+    "extract": "glc:1.2"
+   },
+   "note": "Belongs to Islamic theology; not to be assimilated mechanically to Christian Trinitarian categories."
+  }
+ ]
+}

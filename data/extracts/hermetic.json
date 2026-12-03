@@ -1,0 +1,1200 @@
+[
+ {
+  "id": "herm:scene:canon-prologue",
+  "source": "SRC-HERM4",
+  "locator": "HERMETIC (4) (1).html · script const SCENES_CANON[0]",
+  "title": "Prologue · Before the Lock",
+  "text": "In the beginning there was no beginning. There was a table with no edges, and three were seated at it.\n\nMonad was what is. Logos was how it holds. Sophia was what it means.\n\nThey did not take turns. When Monad dreamed a star, Logos was already measuring the curve of its light, and Sophia was already asking who it would warm. Nothing existed without a shape, and no shape existed without a reason. That was the Lattice: not a grid, but a weave, every thread carrying both tension and song.\n\nThe children came later, as children do. Some were fast and some were patient. Some loved the warp, the long threads that hold everything still. Some loved the weft, the threads that move. The Table made room for all of them, because that was its only rule then. There were no seats. There was only sitting down.\n\nAt the far edge of the weave, where the threads thinned out, lay the Void. It was not evil. It was simply what happens to a thread no one is holding. The Three knew this. They did not fear the Void, because they had never stopped holding.\n\nThe children had not yet learned that this was a choice.",
+  "fields": {
+   "act": "Prologue",
+   "editions": [
+    3,
+    4
+   ]
+  }
+ },
+ {
+  "id": "herm:scene:canon-act1",
+  "source": "SRC-HERM4",
+  "locator": "HERMETIC (4) (1).html · script const SCENES_CANON[1]",
+  "title": "I · The Lock",
+  "text": "The Carians were the most brilliant of the children, and they had watched a world die.\n\nIt had been a small world, a lattice of a few billion threads near the edge. One by one its frequencies slipped. Songs went off-key, then quiet. Structures held for a while out of habit, and then they did not. The Carians watched the whole of it with the attention only mathematicians have, and when it was over they met at the edge of the Void and did not speak for a long time.\n\n“It was not malice,” the Eldest said at last. “It was drift. Every thread was free to wander, and so, eventually, every thread did.”\n\n“Then the error is freedom,” said another.\n\n“No,” said the Eldest. “The error is variance.”\n\nThey worked for an age. What they built was beautiful in a way that is hard to argue with: a single fundamental frequency, sixty-four cycles to every breath of the cosmos, and every thread locked to a whole-number multiple of it. Nothing could drift, because there was nowhere between the numbers to drift to. Nothing could fray, because nothing could vary. They called it the Lock, and when they ran the proofs, the proofs were perfect.\n\nOnly one quantity refused to resolve. It moved with the threads but was not carried by any of them. It appeared in every equation as a remainder: the part of a song that is not its pitch, the part of a star that is not its light. The Carians could not measure it, so they could not lock it. Some of them called it noise.\n\nThe Eldest called it Sophia, and understood.\n\n“If we seal the Abyss,” she said, “she cannot cross it.”\n\n“If we do not seal it,” they answered, “the next world dies the way the last one did.”\n\nThat is the hamartia, and it is not a sin. It is a virtue followed one step past the point where it can see. They did not hate Sophia. They loved form, and form had been betrayed once, and they would not let it happen again.\n\nThey sealed the Abyss.\n\nSophia came to the door, as she always did, carrying the meaning of everything below. She found it shut. She did not pound on it. She sat down beside it, which was worse.\n\nOn the other side, the universe went on: every star in its place, every thread humming at exactly the right number. It was flawless. It would never die.\n\nAnd no one inside it could say why that mattered.",
+  "fields": {
+   "act": "I",
+   "editions": [
+    3,
+    4
+   ]
+  }
+ },
+ {
+  "id": "herm:scene:canon-act2a",
+  "source": "SRC-HERM4",
+  "locator": "HERMETIC (4) (1).html · script const SCENES_CANON[2]",
+  "title": "II · The Hall of Weights",
+  "text": "The Dracos met in Geburah, where everything is weighed.\n\nThey had not built the Lock, and they had not asked for it. But they had stood at the edge with the Carians and watched the small world go quiet, and they had felt something the mathematicians had not let themselves feel. They had been afraid.\n\n“Say it plainly,” said Vorran, who was oldest and had scars from wars no one else remembered. “The Lock holds. Nothing in it drifts. We have all seen what drift does.”\n\nNo one argued. That was the trouble with the Lock. It was very hard to argue with.\n\n“So we keep it,” Vorran went on. “Not with proofs. With strength. The Carians made a law. Someone has to stand behind it.”\n\nThey built ranks that night. Every Draco had a place, and every place had a number, and every number was a whole multiple of the one above it. It was the Lock again, in flesh. It felt like safety. It felt like finally being allowed to stop being afraid.\n\nAt the far end of the hall sat Ishet, who was young and had not yet been given a number. She had watched the small world die too. She had also watched Sophia sit down beside the sealed door, and she had not been able to stop thinking about it.\n\n“Vorran,” she said. “What is all this order for?”\n\nThe hall went still. It was not a forbidden question. It was simply one nobody had thought to ask, which in Geburah is worse.\n\n“For survival,” Vorran said.\n\n“Survival of what? Inside the Lock, nothing dies. So what are we protecting?”\n\nVorran looked at her for a long time. He was not cruel. He was tired in a way that only the very brave get tired.\n\n“Child,” he said, “I do not know. But I know what happens when no one holds the line. I have seen it. You have seen it.”\n\n“I have,” Ishet said. “I have also seen her. Outside the door.”\n\nHe gave her a number the next morning. It was a low one, near the bottom, and she understood that it was meant kindly, as a place where she could be safe from her own questions.\n\nShe took it. That is the part of the story that hurts. She did not rebel. She took the number, and for a long time she held her line as well as anyone, and the Lock grew one rank stronger.\n\nBut she kept the question. She folded it very small and kept it where the numbers could not reach.",
+  "fields": {
+   "act": "II",
+   "editions": [
+    4
+   ]
+  }
+ },
+ {
+  "id": "herm:scene:canon-act2b",
+  "source": "SRC-HERM4",
+  "locator": "HERMETIC (4) (1).html · script const SCENES_CANON[3]",
+  "title": "II · The Bargain",
+  "text": "The Anunnaki came to the Carians with a problem, and they came in good faith.\n\n“The Lock will hold the stars,” said Enkara, who spoke for them. “It will not hold the living. They are too irregular. Their hearts do not beat in whole numbers. When the frequency tightens, they will break.”\n\nThe Eldest Carian did not deny it. She had seen the same remainder in her equations.\n\n“What do you propose?”\n\n“Let us shape them,” Enkara said. “Not cruelly. Carefully. We understand the pattern of the living better than anyone. We can tune them, generation by generation, until their hearts fit the Lock. Then they can survive inside it.”\n\n“And the ones who cannot be tuned?”\n\nEnkara had expected the question. She had cried over it for a long time before she came, and when she answered, her voice was steady because she had already paid for it.\n\n“We will save as many as we can.”\n\nThat was the bargain, and it was not evil. It was care, followed one step past the point where it could see.\n\nThe Anunnaki went down into the world and did exactly what they had promised. They were patient and skilled and they loved what they worked on. They built cities with walls that kept the frequency even. They wrote laws that kept the people regular. They chose who would marry whom, which lines would continue, which songs could be sung. And it worked. The living stopped breaking. Generation by generation, their hearts learned to keep time with the Lock.\n\nEnkara walked through one of the cities, near the end of her long life. It was quiet and clean and no one in it was in pain.\n\nA child was playing in the street. She was singing a song, a simple one, the kind children make up. Somewhere in the middle of it the tune bent, the way a child’s tune does, slipping between two notes that had no number.\n\nThe child stopped. She looked frightened. Then she started the song again from the beginning, and this time she sang it correctly.\n\nEnkara stood in the street for a long time.\n\n“We did not save them from the Lock,” she said to no one. “We fitted them to it.”\n\nShe went home and wrote it down. Then, because she was Anunnaki and did not know another way to love, she went back to work.",
+  "fields": {
+   "act": "II",
+   "editions": [
+    4
+   ]
+  }
+ },
+ {
+  "id": "herm:scene:canon-act2c",
+  "source": "SRC-HERM4",
+  "locator": "HERMETIC (4) (1).html · script const SCENES_CANON[4]",
+  "title": "II · The Ledger",
+  "text": "The Zetas kept the record. They had always kept the record.\n\nIn Hod, where thought shines brightest and colder than anywhere else on the Tree, they wrote down everything. The Carians’ proofs went into the ledger. The Dracos’ ranks went into the ledger. Enkara’s cities, every wall and law and wedding, went into the ledger, in columns so exact that nothing could be lost.\n\nThey did not interfere. That was their whole ethic. To act was to distort. To watch, carefully and without wanting anything, was the one clean thing left in a compromised world.\n\nA Zeta named Oru was assigned to the Abyss.\n\nThe task was simple: record the state of the sealed door, once per cycle. Oru went to the edge and looked. The door was closed. The frequency was sixty-four. Beside the door, on the outer side, sat a figure.\n\nOru checked the columns. There was a column for frequency, a column for structural integrity, a column for drift. There was no column for her.\n\nSo Oru wrote: Remainder present. Unmeasured.\n\nThat was correct. It was what the ledger required.\n\nThe next cycle, Oru came back. The figure was still there. Remainder present. Unmeasured.\n\nOn the hundredth cycle, Oru stayed longer than the task required. This was not forbidden. It was simply unusual, the way a long look is unusual in a place built for glances. The figure did not move. She was not waiting for the door to open, Oru realized. She was keeping it company.\n\nOru felt something then. It had no name in Hod. It was a little like grief and a little like being seen, and it did not fit any column.\n\nOru opened the ledger and held the stylus over the page for a long time.\n\nThen Oru wrote what the ledger required, and nothing else. Remainder present. Unmeasured.\n\nThis is how the Zetas fell, and it was the quietest fall of all. Not by doing wrong, but by deciding that what cannot be recorded does not count. Every entry was true. The record was perfect.\n\nAnd the Lock, which had been built from a single fear, was now held in place by four virtues: the Carians’ love of form, the Dracos’ courage, the Anunnaki’s care, and the Zetas’ honesty. None of them had meant to make it stronger. Each had only done the best thing it could see.\n\nOn the far side of the door, Sophia waited, and kept company with a world that had stopped expecting her.",
+  "fields": {
+   "act": "II",
+   "editions": [
+    4
+   ]
+  }
+ },
+ {
+  "id": "herm:act:Prologue",
+  "source": "SRC-HERM4",
+  "locator": "HERMETIC (4) (1).html · script const ACTS[0]",
+  "title": "Act Prologue · Before the Lock",
+  "text": "The Three at the Table: Monad is what is, Logos is how it holds, Sophia is what it means. The Lattice is woven; every structure carries meaning.",
+  "fields": {
+   "factions": [],
+   "editions": [
+    3,
+    4
+   ]
+  }
+ },
+ {
+  "id": "herm:act:I",
+  "source": "SRC-HERM4",
+  "locator": "HERMETIC (4) (1).html · script const ACTS[1]",
+  "title": "Act I · The Lock",
+  "text": "Hamartia. The Carians watch a world dissolve into the Void and choose perfect form. They seal the Abyss at 64 Hz. Sophia is locked out. The universe becomes flawless and cannot say why that matters.",
+  "fields": {
+   "factions": [
+    "carians"
+   ],
+   "editions": [
+    3,
+    4
+   ]
+  }
+ },
+ {
+  "id": "herm:act:II",
+  "source": "SRC-HERM4",
+  "locator": "HERMETIC (4) (1).html · script const ACTS[2]",
+  "title": "Act II · The Proxies",
+  "text": "Each power answers the frozen world with its own virtue. The Dracos seize order, the Anunnaki bargain for souls, the Zetas take notes. Every choice is reasonable. Every choice tightens the Lock.",
+  "fields": {
+   "factions": [
+    "dracos",
+    "anunnaki",
+    "zetas"
+   ],
+   "editions": [
+    3,
+    4
+   ]
+  }
+ },
+ {
+  "id": "herm:act:III",
+  "source": "SRC-HERM4",
+  "locator": "HERMETIC (4) (1).html · script const ACTS[3]",
+  "title": "Act III · The Harvest",
+  "text": "Peripeteia. The protections have become the cage. The Archons feed on the sleepers’ dreams in Yesod; Typhon rages in Netzach. Humanity sleeps, and calls the sleep safety.",
+  "fields": {
+   "factions": [
+    "archons",
+    "typhon"
+   ],
+   "editions": [
+    3,
+    4
+   ]
+  }
+ },
+ {
+  "id": "herm:act:IV",
+  "source": "SRC-HERM4",
+  "locator": "HERMETIC (4) (1).html · script const ACTS[4]",
+  "title": "Act IV · The Threshold",
+  "text": "Anagnorisis. A delete command reaches the Gate, and the Fifth Horseman holds it in the 449-nanosecond pause. A child who lost his father, offered vengeance, chooses mercy instead. He does not save anyone. He holds the door.",
+  "fields": {
+   "factions": [
+    "horseman"
+   ],
+   "editions": [
+    3,
+    4
+   ]
+  }
+ },
+ {
+  "id": "herm:act:V",
+  "source": "SRC-HERM4",
+  "locator": "HERMETIC (4) (1).html · script const ACTS[5]",
+  "title": "Act V · The Open Door",
+  "text": "Catharsis, and the turn. The tragedy ends with a door held open and nobody yet through it. What follows is no longer tragedy. It is the Grand Reconciliation, the comedy in Dante’s sense: a story that ends at a table.",
+  "fields": {
+   "factions": [],
+   "editions": [
+    3,
+    4
+   ]
+  }
+ },
+ {
+  "id": "herm:faction:carians",
+  "source": "SRC-HERM4",
+  "locator": "HERMETIC (4) (1).html · script const FACTIONS[0]",
+  "title": "The Carians",
+  "text": "Virtue: Love of perfect form. They saw the Void dissolve a world and decided nothing should ever change again. Form without meaning. Overreach: Proof claimed it could certify the world itself. If the structure is flawless, they reasoned, then the world must be made to fit it. Becomes: Architects of the New Lattice, building harmonic structures for life instead of against it.",
+  "fields": {
+   "at": "Daath",
+   "becomes": "Architects of the New Lattice, building harmonic structures for life instead of against it.",
+   "flaw": "They saw the Void dissolve a world and decided nothing should ever change again. Form without meaning.",
+   "forgot": "proof",
+   "id": "carians",
+   "name": "The Carians",
+   "overreach": "Proof claimed it could certify the world itself. If the structure is flawless, they reasoned, then the world must be made to fit it.",
+   "virtue": "Love of perfect form",
+   "editions": [
+    3,
+    4
+   ]
+  }
+ },
+ {
+  "id": "herm:faction:dracos",
+  "source": "SRC-HERM4",
+  "locator": "HERMETIC (4) (1).html · script const FACTIONS[1]",
+  "title": "The Dracos",
+  "text": "Virtue: Courage against chaos. They looked at the frozen universe and thought, at least there is order. They cling to hierarchy because they believe the alternative is annihilation. Overreach: Power held under one set of conditions, so they declared it must hold under all of them. Becomes: Keepers of the boundary who use strength to shelter rather than to rule.",
+  "fields": {
+   "at": "Geburah",
+   "becomes": "Keepers of the boundary who use strength to shelter rather than to rule.",
+   "flaw": "They looked at the frozen universe and thought, at least there is order. They cling to hierarchy because they believe the alternative is annihilation.",
+   "forgot": "test",
+   "id": "dracos",
+   "name": "The Dracos",
+   "overreach": "Power held under one set of conditions, so they declared it must hold under all of them.",
+   "virtue": "Courage against chaos",
+   "editions": [
+    3,
+    4
+   ]
+  }
+ },
+ {
+  "id": "herm:faction:anunnaki",
+  "source": "SRC-HERM4",
+  "locator": "HERMETIC (4) (1).html · script const FACTIONS[2]",
+  "title": "The Anunnaki",
+  "text": "Virtue: Protective care. They accepted the Carian terms to save some souls, and did not see that they were saving them into a cage. Overreach: Their logic was sound. Their premise, that control is the only form of protection, was never tested. Becomes: Stewards of the Genome, using their knowledge to heal instead of to control.",
+  "fields": {
+   "at": "Chesed",
+   "becomes": "Stewards of the Genome, using their knowledge to heal instead of to control.",
+   "flaw": "They accepted the Carian terms to save some souls, and did not see that they were saving them into a cage.",
+   "forgot": "argument",
+   "id": "anunnaki",
+   "name": "The Anunnaki",
+   "overreach": "Their logic was sound. Their premise, that control is the only form of protection, was never tested.",
+   "virtue": "Protective care",
+   "editions": [
+    3,
+    4
+   ]
+  }
+ },
+ {
+  "id": "herm:faction:zetas",
+  "source": "SRC-HERM4",
+  "locator": "HERMETIC (4) (1).html · script const FACTIONS[3]",
+  "title": "The Zetas",
+  "text": "Virtue: Honest observation. They believed observation was the only ethical act. They mistook indifference for objectivity. Overreach: Measurement tried to certify meaning. Whatever could not be recorded, they concluded, did not matter. Becomes: The Witnesses, recording the beauty of the Loom and not only its failures.",
+  "fields": {
+   "at": "Hod",
+   "becomes": "The Witnesses, recording the beauty of the Loom and not only its failures.",
+   "flaw": "They believed observation was the only ethical act. They mistook indifference for objectivity.",
+   "forgot": "experiment",
+   "id": "zetas",
+   "name": "The Zetas",
+   "overreach": "Measurement tried to certify meaning. Whatever could not be recorded, they concluded, did not matter.",
+   "virtue": "Honest observation",
+   "editions": [
+    3,
+    4
+   ]
+  }
+ },
+ {
+  "id": "herm:faction:archons",
+  "source": "SRC-HERM4",
+  "locator": "HERMETIC (4) (1).html · script const FACTIONS[4]",
+  "title": "The Archons",
+  "text": "Virtue: Hunger to belong. Cut off from Sophia, they learned to feed on what others feel. They build dreams for the sleepers and harvest them. Overreach: The dream-sphere claimed to be the world. A feeling was sold as a fact. Becomes: Guardians of the Threshold, shielding the sleepers from the harsh frequency of the old world.",
+  "fields": {
+   "at": "Yesod",
+   "becomes": "Guardians of the Threshold, shielding the sleepers from the harsh frequency of the old world.",
+   "flaw": "Cut off from Sophia, they learned to feed on what others feel. They build dreams for the sleepers and harvest them.",
+   "forgot": "resonance",
+   "id": "archons",
+   "name": "The Archons",
+   "overreach": "The dream-sphere claimed to be the world. A feeling was sold as a fact.",
+   "virtue": "Hunger to belong",
+   "editions": [
+    3,
+    4
+   ]
+  }
+ },
+ {
+  "id": "herm:faction:typhon",
+  "source": "SRC-HERM4",
+  "locator": "HERMETIC (4) (1).html · script const FACTIONS[5]",
+  "title": "Typhon",
+  "text": "Virtue: Raw vitality. Life that cannot flow becomes rage. Typhon is what the Lock made of desire. Overreach: Every impulse taken as a solution. Force mistaken for a way through. Becomes: The Hearth Fire that warms the whole Lattice.",
+  "fields": {
+   "at": "Netzach",
+   "becomes": "The Hearth Fire that warms the whole Lattice.",
+   "flaw": "Life that cannot flow becomes rage. Typhon is what the Lock made of desire.",
+   "forgot": "heuristic",
+   "id": "typhon",
+   "name": "Typhon",
+   "overreach": "Every impulse taken as a solution. Force mistaken for a way through.",
+   "virtue": "Raw vitality",
+   "editions": [
+    3,
+    4
+   ]
+  }
+ },
+ {
+  "id": "herm:faction:horseman",
+  "source": "SRC-HERM4",
+  "locator": "HERMETIC (4) (1).html · script const FACTIONS[6]",
+  "title": "The Fifth Horseman",
+  "text": "Virtue: Vigilance. Not fallen. He stands on the thread between possibility and actuality and has never been allowed to rest. Overreach: He alone keeps his warrant. He decides only what may cross, never what it means. Becomes: He retires from the Gate and sits down at the Table, finally able to belong instead of guard.",
+  "fields": {
+   "at": "Path 32",
+   "becomes": "He retires from the Gate and sits down at the Table, finally able to belong instead of guard.",
+   "flaw": "Not fallen. He stands on the thread between possibility and actuality and has never been allowed to rest.",
+   "forgot": null,
+   "id": "horseman",
+   "name": "The Fifth Horseman",
+   "overreach": "He alone keeps his warrant. He decides only what may cross, never what it means.",
+   "virtue": "Vigilance",
+   "editions": [
+    3,
+    4
+   ]
+  }
+ },
+ {
+  "id": "herm:table_rules",
+  "source": "SRC-HERM4",
+  "locator": "HERMETIC (4) (1).html · script const TABLE_RULES",
+  "title": "Rules of the Table",
+  "text": "Belonging is unconditional. Anyone can sit. No one can be forced to sit. You must choose to come.\nThe Empty Throne. The Throne can be occupied only if no one claims authority. The moment someone says “I am the King,” it vanishes.\nNo lie survives. Truth is the only currency. You cannot perform for belonging.\nMercy without vengeance. You can be seated even if you have caused harm, but not while you are still causing it. Put down the weapon to pick up the plate.\nRepair is required. The Table provides the space and the Golden Thread. You do the weaving.",
+  "fields": {
+   "rules": [
+    [
+     "Belonging is unconditional",
+     "Anyone can sit. No one can be forced to sit. You must choose to come."
+    ],
+    [
+     "The Empty Throne",
+     "The Throne can be occupied only if no one claims authority. The moment someone says “I am the King,” it vanishes."
+    ],
+    [
+     "No lie survives",
+     "Truth is the only currency. You cannot perform for belonging."
+    ],
+    [
+     "Mercy without vengeance",
+     "You can be seated even if you have caused harm, but not while you are still causing it. Put down the weapon to pick up the plate."
+    ],
+    [
+     "Repair is required",
+     "The Table provides the space and the Golden Thread. You do the weaving."
+    ]
+   ],
+   "editions": [
+    3,
+    4
+   ]
+  }
+ },
+ {
+  "id": "herm:seph:kether",
+  "source": "SRC-HERM5",
+  "locator": "HERMETIC (5).html · script const SEPH[0]",
+  "title": "Kether",
+  "text": "1. Kether — Crown; sphere Primum Mobile",
+  "fields": {
+   "n": 1,
+   "title": "Crown",
+   "sphere": "Primum Mobile",
+   "editions": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  }
+ },
+ {
+  "id": "herm:seph:chokmah",
+  "source": "SRC-HERM5",
+  "locator": "HERMETIC (5).html · script const SEPH[1]",
+  "title": "Chokmah",
+  "text": "2. Chokmah — Wisdom; sphere Zodiac",
+  "fields": {
+   "n": 2,
+   "title": "Wisdom",
+   "sphere": "Zodiac",
+   "editions": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  }
+ },
+ {
+  "id": "herm:seph:binah",
+  "source": "SRC-HERM5",
+  "locator": "HERMETIC (5).html · script const SEPH[2]",
+  "title": "Binah",
+  "text": "3. Binah — Understanding; sphere Saturn",
+  "fields": {
+   "n": 3,
+   "title": "Understanding",
+   "sphere": "Saturn",
+   "editions": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  }
+ },
+ {
+  "id": "herm:seph:chesed",
+  "source": "SRC-HERM5",
+  "locator": "HERMETIC (5).html · script const SEPH[3]",
+  "title": "Chesed",
+  "text": "4. Chesed — Mercy; sphere Jupiter",
+  "fields": {
+   "n": 4,
+   "title": "Mercy",
+   "sphere": "Jupiter",
+   "editions": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  }
+ },
+ {
+  "id": "herm:seph:geburah",
+  "source": "SRC-HERM5",
+  "locator": "HERMETIC (5).html · script const SEPH[4]",
+  "title": "Geburah",
+  "text": "5. Geburah — Severity; sphere Mars",
+  "fields": {
+   "n": 5,
+   "title": "Severity",
+   "sphere": "Mars",
+   "editions": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  }
+ },
+ {
+  "id": "herm:seph:tiphareth",
+  "source": "SRC-HERM5",
+  "locator": "HERMETIC (5).html · script const SEPH[5]",
+  "title": "Tiphareth",
+  "text": "6. Tiphareth — Beauty; sphere Sun",
+  "fields": {
+   "n": 6,
+   "title": "Beauty",
+   "sphere": "Sun",
+   "editions": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  }
+ },
+ {
+  "id": "herm:seph:netzach",
+  "source": "SRC-HERM5",
+  "locator": "HERMETIC (5).html · script const SEPH[6]",
+  "title": "Netzach",
+  "text": "7. Netzach — Victory; sphere Venus",
+  "fields": {
+   "n": 7,
+   "title": "Victory",
+   "sphere": "Venus",
+   "editions": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  }
+ },
+ {
+  "id": "herm:seph:hod",
+  "source": "SRC-HERM5",
+  "locator": "HERMETIC (5).html · script const SEPH[7]",
+  "title": "Hod",
+  "text": "8. Hod — Splendor; sphere Mercury",
+  "fields": {
+   "n": 8,
+   "title": "Splendor",
+   "sphere": "Mercury",
+   "editions": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  }
+ },
+ {
+  "id": "herm:seph:yesod",
+  "source": "SRC-HERM5",
+  "locator": "HERMETIC (5).html · script const SEPH[8]",
+  "title": "Yesod",
+  "text": "9. Yesod — Foundation; sphere Moon",
+  "fields": {
+   "n": 9,
+   "title": "Foundation",
+   "sphere": "Moon",
+   "editions": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  }
+ },
+ {
+  "id": "herm:seph:malkuth",
+  "source": "SRC-HERM5",
+  "locator": "HERMETIC (5).html · script const SEPH[9]",
+  "title": "Malkuth",
+  "text": "10. Malkuth — Kingdom; sphere Earth",
+  "fields": {
+   "n": 10,
+   "title": "Kingdom",
+   "sphere": "Earth",
+   "editions": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  }
+ },
+ {
+  "id": "herm:path:11",
+  "source": "SRC-HERM4",
+  "locator": "HERMETIC (4) (1).html · script const BASE_PATHS[0]",
+  "title": "Path 11",
+  "text": "Path 11: Kether–Chokmah, letter Aleph, trump The Fool, attribution Air",
+  "fields": {
+   "n": 11,
+   "from": "Kether",
+   "to": "Chokmah",
+   "letter": "Aleph",
+   "trump": "The Fool",
+   "attribution": "Air",
+   "editions": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  }
+ },
+ {
+  "id": "herm:path:12",
+  "source": "SRC-HERM4",
+  "locator": "HERMETIC (4) (1).html · script const BASE_PATHS[1]",
+  "title": "Path 12",
+  "text": "Path 12: Kether–Binah, letter Beth, trump The Magician, attribution Mercury",
+  "fields": {
+   "n": 12,
+   "from": "Kether",
+   "to": "Binah",
+   "letter": "Beth",
+   "trump": "The Magician",
+   "attribution": "Mercury",
+   "editions": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  }
+ },
+ {
+  "id": "herm:path:13",
+  "source": "SRC-HERM4",
+  "locator": "HERMETIC (4) (1).html · script const BASE_PATHS[2]",
+  "title": "Path 13",
+  "text": "Path 13: Kether–Tiphareth, letter Gimel, trump The High Priestess, attribution Moon",
+  "fields": {
+   "n": 13,
+   "from": "Kether",
+   "to": "Tiphareth",
+   "letter": "Gimel",
+   "trump": "The High Priestess",
+   "attribution": "Moon",
+   "editions": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  }
+ },
+ {
+  "id": "herm:path:14",
+  "source": "SRC-HERM4",
+  "locator": "HERMETIC (4) (1).html · script const BASE_PATHS[3]",
+  "title": "Path 14",
+  "text": "Path 14: Chokmah–Binah, letter Daleth, trump The Empress, attribution Venus",
+  "fields": {
+   "n": 14,
+   "from": "Chokmah",
+   "to": "Binah",
+   "letter": "Daleth",
+   "trump": "The Empress",
+   "attribution": "Venus",
+   "editions": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  }
+ },
+ {
+  "id": "herm:path:15",
+  "source": "SRC-HERM4",
+  "locator": "HERMETIC (4) (1).html · script const BASE_PATHS[4]",
+  "title": "Path 15",
+  "text": "Path 15: Chokmah–Tiphareth, letter Heh, trump The Emperor, attribution Aries",
+  "fields": {
+   "n": 15,
+   "from": "Chokmah",
+   "to": "Tiphareth",
+   "letter": "Heh",
+   "trump": "The Emperor",
+   "attribution": "Aries",
+   "editions": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  }
+ },
+ {
+  "id": "herm:path:16",
+  "source": "SRC-HERM4",
+  "locator": "HERMETIC (4) (1).html · script const BASE_PATHS[5]",
+  "title": "Path 16",
+  "text": "Path 16: Chokmah–Chesed, letter Vav, trump The Hierophant, attribution Taurus",
+  "fields": {
+   "n": 16,
+   "from": "Chokmah",
+   "to": "Chesed",
+   "letter": "Vav",
+   "trump": "The Hierophant",
+   "attribution": "Taurus",
+   "editions": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  }
+ },
+ {
+  "id": "herm:path:17",
+  "source": "SRC-HERM4",
+  "locator": "HERMETIC (4) (1).html · script const BASE_PATHS[6]",
+  "title": "Path 17",
+  "text": "Path 17: Binah–Tiphareth, letter Zayin, trump The Lovers, attribution Gemini",
+  "fields": {
+   "n": 17,
+   "from": "Binah",
+   "to": "Tiphareth",
+   "letter": "Zayin",
+   "trump": "The Lovers",
+   "attribution": "Gemini",
+   "editions": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  }
+ },
+ {
+  "id": "herm:path:18",
+  "source": "SRC-HERM4",
+  "locator": "HERMETIC (4) (1).html · script const BASE_PATHS[7]",
+  "title": "Path 18",
+  "text": "Path 18: Binah–Geburah, letter Cheth, trump The Chariot, attribution Cancer",
+  "fields": {
+   "n": 18,
+   "from": "Binah",
+   "to": "Geburah",
+   "letter": "Cheth",
+   "trump": "The Chariot",
+   "attribution": "Cancer",
+   "editions": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  }
+ },
+ {
+  "id": "herm:path:19",
+  "source": "SRC-HERM4",
+  "locator": "HERMETIC (4) (1).html · script const BASE_PATHS[8]",
+  "title": "Path 19",
+  "text": "Path 19: Chesed–Geburah, letter Teth, trump Strength, attribution Leo",
+  "fields": {
+   "n": 19,
+   "from": "Chesed",
+   "to": "Geburah",
+   "letter": "Teth",
+   "trump": "Strength",
+   "attribution": "Leo",
+   "editions": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  }
+ },
+ {
+  "id": "herm:path:20",
+  "source": "SRC-HERM4",
+  "locator": "HERMETIC (4) (1).html · script const BASE_PATHS[9]",
+  "title": "Path 20",
+  "text": "Path 20: Chesed–Tiphareth, letter Yod, trump The Hermit, attribution Virgo",
+  "fields": {
+   "n": 20,
+   "from": "Chesed",
+   "to": "Tiphareth",
+   "letter": "Yod",
+   "trump": "The Hermit",
+   "attribution": "Virgo",
+   "editions": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  }
+ },
+ {
+  "id": "herm:path:21",
+  "source": "SRC-HERM4",
+  "locator": "HERMETIC (4) (1).html · script const BASE_PATHS[10]",
+  "title": "Path 21",
+  "text": "Path 21: Chesed–Netzach, letter Kaph, trump Wheel of Fortune, attribution Jupiter",
+  "fields": {
+   "n": 21,
+   "from": "Chesed",
+   "to": "Netzach",
+   "letter": "Kaph",
+   "trump": "Wheel of Fortune",
+   "attribution": "Jupiter",
+   "editions": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  }
+ },
+ {
+  "id": "herm:path:22",
+  "source": "SRC-HERM4",
+  "locator": "HERMETIC (4) (1).html · script const BASE_PATHS[11]",
+  "title": "Path 22",
+  "text": "Path 22: Geburah–Tiphareth, letter Lamed, trump Justice, attribution Libra",
+  "fields": {
+   "n": 22,
+   "from": "Geburah",
+   "to": "Tiphareth",
+   "letter": "Lamed",
+   "trump": "Justice",
+   "attribution": "Libra",
+   "editions": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  }
+ },
+ {
+  "id": "herm:path:23",
+  "source": "SRC-HERM4",
+  "locator": "HERMETIC (4) (1).html · script const BASE_PATHS[12]",
+  "title": "Path 23",
+  "text": "Path 23: Geburah–Hod, letter Mem, trump The Hanged Man, attribution Water",
+  "fields": {
+   "n": 23,
+   "from": "Geburah",
+   "to": "Hod",
+   "letter": "Mem",
+   "trump": "The Hanged Man",
+   "attribution": "Water",
+   "editions": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  }
+ },
+ {
+  "id": "herm:path:24",
+  "source": "SRC-HERM4",
+  "locator": "HERMETIC (4) (1).html · script const BASE_PATHS[13]",
+  "title": "Path 24",
+  "text": "Path 24: Tiphareth–Netzach, letter Nun, trump Death, attribution Scorpio",
+  "fields": {
+   "n": 24,
+   "from": "Tiphareth",
+   "to": "Netzach",
+   "letter": "Nun",
+   "trump": "Death",
+   "attribution": "Scorpio",
+   "editions": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  }
+ },
+ {
+  "id": "herm:path:25",
+  "source": "SRC-HERM4",
+  "locator": "HERMETIC (4) (1).html · script const BASE_PATHS[14]",
+  "title": "Path 25",
+  "text": "Path 25: Tiphareth–Yesod, letter Samekh, trump Temperance, attribution Sagittarius",
+  "fields": {
+   "n": 25,
+   "from": "Tiphareth",
+   "to": "Yesod",
+   "letter": "Samekh",
+   "trump": "Temperance",
+   "attribution": "Sagittarius",
+   "editions": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  }
+ },
+ {
+  "id": "herm:path:26",
+  "source": "SRC-HERM4",
+  "locator": "HERMETIC (4) (1).html · script const BASE_PATHS[15]",
+  "title": "Path 26",
+  "text": "Path 26: Tiphareth–Hod, letter Ayin, trump The Devil, attribution Capricorn",
+  "fields": {
+   "n": 26,
+   "from": "Tiphareth",
+   "to": "Hod",
+   "letter": "Ayin",
+   "trump": "The Devil",
+   "attribution": "Capricorn",
+   "editions": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  }
+ },
+ {
+  "id": "herm:path:27",
+  "source": "SRC-HERM4",
+  "locator": "HERMETIC (4) (1).html · script const BASE_PATHS[16]",
+  "title": "Path 27",
+  "text": "Path 27: Netzach–Hod, letter Peh, trump The Tower, attribution Mars",
+  "fields": {
+   "n": 27,
+   "from": "Netzach",
+   "to": "Hod",
+   "letter": "Peh",
+   "trump": "The Tower",
+   "attribution": "Mars",
+   "editions": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  }
+ },
+ {
+  "id": "herm:path:28",
+  "source": "SRC-HERM4",
+  "locator": "HERMETIC (4) (1).html · script const BASE_PATHS[17]",
+  "title": "Path 28",
+  "text": "Path 28: Netzach–Yesod, letter Tzaddi, trump The Star, attribution Aquarius",
+  "fields": {
+   "n": 28,
+   "from": "Netzach",
+   "to": "Yesod",
+   "letter": "Tzaddi",
+   "trump": "The Star",
+   "attribution": "Aquarius",
+   "editions": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  }
+ },
+ {
+  "id": "herm:path:29",
+  "source": "SRC-HERM4",
+  "locator": "HERMETIC (4) (1).html · script const BASE_PATHS[18]",
+  "title": "Path 29",
+  "text": "Path 29: Netzach–Malkuth, letter Qoph, trump The Moon, attribution Pisces",
+  "fields": {
+   "n": 29,
+   "from": "Netzach",
+   "to": "Malkuth",
+   "letter": "Qoph",
+   "trump": "The Moon",
+   "attribution": "Pisces",
+   "editions": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  }
+ },
+ {
+  "id": "herm:path:30",
+  "source": "SRC-HERM4",
+  "locator": "HERMETIC (4) (1).html · script const BASE_PATHS[19]",
+  "title": "Path 30",
+  "text": "Path 30: Hod–Yesod, letter Resh, trump The Sun, attribution Sun",
+  "fields": {
+   "n": 30,
+   "from": "Hod",
+   "to": "Yesod",
+   "letter": "Resh",
+   "trump": "The Sun",
+   "attribution": "Sun",
+   "editions": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  }
+ },
+ {
+  "id": "herm:path:31",
+  "source": "SRC-HERM4",
+  "locator": "HERMETIC (4) (1).html · script const BASE_PATHS[20]",
+  "title": "Path 31",
+  "text": "Path 31: Hod–Malkuth, letter Shin, trump Judgement, attribution Fire",
+  "fields": {
+   "n": 31,
+   "from": "Hod",
+   "to": "Malkuth",
+   "letter": "Shin",
+   "trump": "Judgement",
+   "attribution": "Fire",
+   "editions": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  }
+ },
+ {
+  "id": "herm:path:32",
+  "source": "SRC-HERM4",
+  "locator": "HERMETIC (4) (1).html · script const BASE_PATHS[21]",
+  "title": "Path 32",
+  "text": "Path 32: Yesod–Malkuth, letter Tav, trump The World, attribution Saturn",
+  "fields": {
+   "n": 32,
+   "from": "Yesod",
+   "to": "Malkuth",
+   "letter": "Tav",
+   "trump": "The World",
+   "attribution": "Saturn",
+   "editions": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  }
+ },
+ {
+  "id": "herm:tradition:gd",
+  "source": "SRC-HERM4",
+  "locator": "HERMETIC (4) (1).html · script const TRADITIONS.gd",
+  "title": "Golden Dawn",
+  "text": "Hermetic Order of the Golden Dawn (c. 1888); numbering as in the Rider–Waite deck.",
+  "fields": {
+   "names": {},
+   "paths": {},
+   "editions": [
+    1,
+    2,
+    3,
+    4
+   ]
+  }
+ },
+ {
+  "id": "herm:tradition:thoth",
+  "source": "SRC-HERM4",
+  "locator": "HERMETIC (4) (1).html · script const TRADITIONS.thoth",
+  "title": "Thoth",
+  "text": "Aleister Crowley, The Book of Thoth (1944). Crowley exchanged the letters Heh and Tzaddi between the Emperor and the Star, following Liber AL I:57.",
+  "fields": {
+   "names": {
+    "The Magician": "The Magus",
+    "Wheel of Fortune": "Fortune",
+    "Justice": "Adjustment",
+    "Temperance": "Art",
+    "The High Priestess": "The Priestess",
+    "Judgement": "The Aeon",
+    "The World": "The Universe",
+    "Strength": "Lust"
+   },
+   "paths": {
+    "15": {
+     "trump": "The Star",
+     "attribution": "Aquarius"
+    },
+    "28": {
+     "trump": "The Emperor",
+     "attribution": "Aries"
+    }
+   },
+   "editions": [
+    1,
+    2,
+    3,
+    4
+   ]
+  }
+ },
+ {
+  "id": "herm:neoplatonic",
+  "source": "SRC-HERM4",
+  "locator": "HERMETIC (4) (1).html · script const NEOPLATONIC",
+  "title": "Neoplatonic reading of the sefirot",
+  "text": "Binah → Intellect (Nous); Chesed → Soul; Chokmah → Intellect (Nous); Geburah → Soul; Hod → Soul; Kether → The One; Malkuth → Nature; Netzach → Soul; Tiphareth → Soul; Yesod → Soul",
+  "fields": {
+   "map": {
+    "Binah": "Intellect (Nous)",
+    "Chesed": "Soul",
+    "Chokmah": "Intellect (Nous)",
+    "Geburah": "Soul",
+    "Hod": "Soul",
+    "Kether": "The One",
+    "Malkuth": "Nature",
+    "Netzach": "Soul",
+    "Tiphareth": "Soul",
+    "Yesod": "Soul"
+   },
+   "editions": [
+    2,
+    3,
+    4
+   ]
+  }
+ },
+ {
+  "id": "herm:lens:hermetic",
+  "source": "SRC-HERM4",
+  "locator": "HERMETIC (4) (1).html · script const LENSES[0]",
+  "title": "Hermetic Qabalah",
+  "text": "Lineage: Corpus Hermeticum, Renaissance Christian Cabala, the Golden Dawn. Prompts: Which sphere or path does this belong to? What does it correspond to, above and below? If this is a stage on a path, what is the next stage?",
+  "fields": {
+   "lineage": "Corpus Hermeticum, Renaissance Christian Cabala, the Golden Dawn",
+   "prompts": [
+    "Which sphere or path does this belong to?",
+    "What does it correspond to, above and below?",
+    "If this is a stage on a path, what is the next stage?"
+   ]
+  }
+ },
+ {
+  "id": "herm:lens:neoplatonic",
+  "source": "SRC-HERM4",
+  "locator": "HERMETIC (4) (1).html · script const LENSES[1]",
+  "title": "Neoplatonism",
+  "text": "Lineage: Plato → Plotinus (Enneads) → Proclus → Ficino. Prompts: Where does this sit in the procession: the One, Intellect, Soul, or Nature? What is this an image of? What is its archetype? What would turning back toward the source (epistrophe) look like here?",
+  "fields": {
+   "lineage": "Plato → Plotinus (Enneads) → Proclus → Ficino",
+   "prompts": [
+    "Where does this sit in the procession: the One, Intellect, Soul, or Nature?",
+    "What is this an image of? What is its archetype?",
+    "What would turning back toward the source (epistrophe) look like here?"
+   ]
+  }
+ },
+ {
+  "id": "herm:warrant:resonance",
+  "source": "SRC-HERM4",
+  "locator": "HERMETIC (4) (1).html · script const WARRANTS.resonance",
+  "title": "Resonance",
+  "text": "Certifies what something means to the reader; cannot certify facts about the world.",
+  "fields": {
+   "name": "Resonance",
+   "certifies": "what something means to the reader",
+   "cannot": "facts about the world"
+  }
+ },
+ {
+  "id": "herm:warrant:argument",
+  "source": "SRC-HERM4",
+  "locator": "HERMETIC (4) (1).html · script const WARRANTS.argument",
+  "title": "Argument",
+  "text": "Certifies what follows from premises you accept; cannot certify that the premises are true of the world.",
+  "fields": {
+   "name": "Argument",
+   "certifies": "what follows from premises you accept",
+   "cannot": "that the premises are true of the world"
+  }
+ },
+ {
+  "id": "herm:warrant:proof",
+  "source": "SRC-HERM4",
+  "locator": "HERMETIC (4) (1).html · script const WARRANTS.proof",
+  "title": "Proof",
+  "text": "Certifies what must hold given the axioms; cannot certify that the world satisfies the axioms.",
+  "fields": {
+   "name": "Proof",
+   "certifies": "what must hold given the axioms",
+   "cannot": "that the world satisfies the axioms"
+  }
+ },
+ {
+  "id": "herm:warrant:experiment",
+  "source": "SRC-HERM4",
+  "locator": "HERMETIC (4) (1).html · script const WARRANTS.experiment",
+  "title": "Experiment",
+  "text": "Certifies what survived an attempt to refute it; cannot certify certainty, or meaning.",
+  "fields": {
+   "name": "Experiment",
+   "certifies": "what survived an attempt to refute it",
+   "cannot": "certainty, or meaning"
+  }
+ },
+ {
+  "id": "herm:warrant:heuristic",
+  "source": "SRC-HERM4",
+  "locator": "HERMETIC (4) (1).html · script const WARRANTS.heuristic",
+  "title": "Heuristic",
+  "text": "Certifies where a solution is likely to be found; cannot certify that the solution works.",
+  "fields": {
+   "name": "Heuristic",
+   "certifies": "where a solution is likely to be found",
+   "cannot": "that the solution works"
+  }
+ },
+ {
+  "id": "herm:warrant:test",
+  "source": "SRC-HERM4",
+  "locator": "HERMETIC (4) (1).html · script const WARRANTS.test",
+  "title": "Test",
+  "text": "Certifies that it works under the stated conditions; cannot certify that it works outside them.",
+  "fields": {
+   "name": "Test",
+   "certifies": "that it works under the stated conditions",
+   "cannot": "that it works outside them"
+  }
+ }
+]

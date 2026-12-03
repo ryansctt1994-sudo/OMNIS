@@ -1,0 +1,15 @@
+{
+  "name": "lux-ordo-os",
+  "version": "0.2.0",
+  "description": "LUX ORDO OS v0.2 Golden Thread: a local-first, source-backed symbolic knowledge graph of the CATHEDRAL corpus.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "extract": "python3 -I tools/extract_corpus.py",
+    "build": "node tools/build.mjs",
+    "test": "python3 -I tools/extract_corpus.py --check && node --test tests/*.test.mjs",
+    "test:e2e": "node tools/build.mjs && node tests/e2e/app.e2e.cjs",
+    "export": "node tools/export.mjs"
+  },
+  "engines": { "node": ">=20" }
+}

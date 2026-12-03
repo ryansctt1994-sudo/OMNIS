@@ -1,0 +1,992 @@
+{
+ "domain": "tree-of-life",
+ "title": "The Tree of Life in HERMETIC",
+ "nodes": [
+  {
+   "id": "hist:tree-of-life",
+   "label": "The Tree of Life",
+   "kind": "structure",
+   "register": "historical_tradition",
+   "canon_standing": "unratified",
+   "status": "present",
+   "gloss": "Ten sefirot and twenty-two paths, as tabulated in HERMETIC with Golden Dawn attributions.",
+   "refs": [
+    {
+     "extract": "herm:lens:hermetic"
+    },
+    {
+     "extract": "herm:tradition:gd"
+    }
+   ]
+  },
+  {
+   "id": "hist:golden-dawn",
+   "label": "Hermetic Order of the Golden Dawn",
+   "kind": "tradition",
+   "register": "historical_tradition",
+   "canon_standing": "unratified",
+   "status": "present",
+   "gloss": "c. 1888. HERMETIC's base attribution table; trump numbering as in the Rider–Waite deck.",
+   "refs": [
+    {
+     "extract": "herm:tradition:gd"
+    },
+    {
+     "extract": "herm:lens:hermetic"
+    }
+   ]
+  },
+  {
+   "id": "hist:thoth",
+   "label": "Thoth (Crowley)",
+   "kind": "tradition",
+   "register": "historical_tradition",
+   "canon_standing": "unratified",
+   "status": "present",
+   "gloss": "Aleister Crowley, The Book of Thoth (1944). Exchanges Heh and Tzaddi between the Emperor and the Star, following Liber AL I:57.",
+   "refs": [
+    {
+     "extract": "herm:tradition:thoth"
+    }
+   ]
+  },
+  {
+   "id": "hist:corpus-hermeticum",
+   "label": "Corpus Hermeticum",
+   "kind": "text",
+   "register": "historical_tradition",
+   "canon_standing": "unratified",
+   "status": "present",
+   "gloss": "Named first in the lineage of HERMETIC's Hermetic Qabalah lens.",
+   "refs": [
+    {
+     "extract": "herm:lens:hermetic"
+    }
+   ]
+  },
+  {
+   "id": "seph:kether",
+   "label": "Kether — Crown",
+   "kind": "sefirah",
+   "register": "historical_tradition",
+   "canon_standing": "unratified",
+   "status": "present",
+   "gloss": null,
+   "refs": [
+    {
+     "extract": "herm:seph:kether"
+    }
+   ],
+   "attributes": {
+    "number": 1,
+    "sphere": "Primum Mobile"
+   }
+  },
+  {
+   "id": "seph:chokmah",
+   "label": "Chokmah — Wisdom",
+   "kind": "sefirah",
+   "register": "historical_tradition",
+   "canon_standing": "unratified",
+   "status": "present",
+   "gloss": null,
+   "refs": [
+    {
+     "extract": "herm:seph:chokmah"
+    }
+   ],
+   "attributes": {
+    "number": 2,
+    "sphere": "Zodiac"
+   }
+  },
+  {
+   "id": "seph:binah",
+   "label": "Binah — Understanding",
+   "kind": "sefirah",
+   "register": "historical_tradition",
+   "canon_standing": "unratified",
+   "status": "present",
+   "gloss": null,
+   "refs": [
+    {
+     "extract": "herm:seph:binah"
+    }
+   ],
+   "attributes": {
+    "number": 3,
+    "sphere": "Saturn"
+   }
+  },
+  {
+   "id": "seph:chesed",
+   "label": "Chesed — Mercy",
+   "kind": "sefirah",
+   "register": "historical_tradition",
+   "canon_standing": "unratified",
+   "status": "present",
+   "gloss": null,
+   "refs": [
+    {
+     "extract": "herm:seph:chesed"
+    }
+   ],
+   "attributes": {
+    "number": 4,
+    "sphere": "Jupiter"
+   }
+  },
+  {
+   "id": "seph:geburah",
+   "label": "Geburah — Severity",
+   "kind": "sefirah",
+   "register": "historical_tradition",
+   "canon_standing": "unratified",
+   "status": "present",
+   "gloss": null,
+   "refs": [
+    {
+     "extract": "herm:seph:geburah"
+    }
+   ],
+   "attributes": {
+    "number": 5,
+    "sphere": "Mars"
+   }
+  },
+  {
+   "id": "seph:tiphareth",
+   "label": "Tiphareth — Beauty",
+   "kind": "sefirah",
+   "register": "historical_tradition",
+   "canon_standing": "unratified",
+   "status": "present",
+   "gloss": null,
+   "refs": [
+    {
+     "extract": "herm:seph:tiphareth"
+    }
+   ],
+   "attributes": {
+    "number": 6,
+    "sphere": "Sun"
+   }
+  },
+  {
+   "id": "seph:netzach",
+   "label": "Netzach — Victory",
+   "kind": "sefirah",
+   "register": "historical_tradition",
+   "canon_standing": "unratified",
+   "status": "present",
+   "gloss": null,
+   "refs": [
+    {
+     "extract": "herm:seph:netzach"
+    }
+   ],
+   "attributes": {
+    "number": 7,
+    "sphere": "Venus"
+   }
+  },
+  {
+   "id": "seph:hod",
+   "label": "Hod — Splendor",
+   "kind": "sefirah",
+   "register": "historical_tradition",
+   "canon_standing": "unratified",
+   "status": "present",
+   "gloss": null,
+   "refs": [
+    {
+     "extract": "herm:seph:hod"
+    }
+   ],
+   "attributes": {
+    "number": 8,
+    "sphere": "Mercury"
+   }
+  },
+  {
+   "id": "seph:yesod",
+   "label": "Yesod — Foundation",
+   "kind": "sefirah",
+   "register": "historical_tradition",
+   "canon_standing": "unratified",
+   "status": "present",
+   "gloss": null,
+   "refs": [
+    {
+     "extract": "herm:seph:yesod"
+    }
+   ],
+   "attributes": {
+    "number": 9,
+    "sphere": "Moon"
+   }
+  },
+  {
+   "id": "seph:malkuth",
+   "label": "Malkuth — Kingdom",
+   "kind": "sefirah",
+   "register": "historical_tradition",
+   "canon_standing": "unratified",
+   "status": "present",
+   "gloss": null,
+   "refs": [
+    {
+     "extract": "herm:seph:malkuth"
+    }
+   ],
+   "attributes": {
+    "number": 10,
+    "sphere": "Earth"
+   }
+  },
+  {
+   "id": "hist:daath",
+   "label": "Daath",
+   "kind": "sefirah",
+   "register": "historical_tradition",
+   "canon_standing": "unratified",
+   "status": "present",
+   "gloss": "Not in HERMETIC's ten-sefirot table; appears only as the Carians' station in the Lattice mythology.",
+   "refs": [
+    {
+     "extract": "herm:faction:carians"
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "id": "e:hist:golden-dawn>reception_of>hist:corpus-hermeticum",
+   "from": "hist:golden-dawn",
+   "relation": "reception_of",
+   "to": "hist:corpus-hermeticum",
+   "register": "historical_tradition",
+   "evidence": "reported",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "herm:lens:hermetic"
+   },
+   "note": "Lineage as HERMETIC gives it: Corpus Hermeticum → Renaissance Christian Cabala → Golden Dawn."
+  },
+  {
+   "id": "e:hist:thoth>reception_of>hist:golden-dawn",
+   "from": "hist:thoth",
+   "relation": "reception_of",
+   "to": "hist:golden-dawn",
+   "register": "historical_tradition",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "herm:tradition:thoth"
+   }
+  },
+  {
+   "id": "e:hist:tree-of-life>classified_by>hist:golden-dawn",
+   "from": "hist:tree-of-life",
+   "relation": "classified_by",
+   "to": "hist:golden-dawn",
+   "register": "historical_tradition",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "herm:tradition:gd"
+   },
+   "note": "Attributions of letters, trumps and signs."
+  },
+  {
+   "id": "e:seph:kether>part_of>hist:tree-of-life",
+   "from": "seph:kether",
+   "relation": "part_of",
+   "to": "hist:tree-of-life",
+   "register": "historical_tradition",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "herm:seph:kether"
+   }
+  },
+  {
+   "id": "e:seph:chokmah>part_of>hist:tree-of-life",
+   "from": "seph:chokmah",
+   "relation": "part_of",
+   "to": "hist:tree-of-life",
+   "register": "historical_tradition",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "herm:seph:chokmah"
+   }
+  },
+  {
+   "id": "e:seph:binah>part_of>hist:tree-of-life",
+   "from": "seph:binah",
+   "relation": "part_of",
+   "to": "hist:tree-of-life",
+   "register": "historical_tradition",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "herm:seph:binah"
+   }
+  },
+  {
+   "id": "e:seph:chesed>part_of>hist:tree-of-life",
+   "from": "seph:chesed",
+   "relation": "part_of",
+   "to": "hist:tree-of-life",
+   "register": "historical_tradition",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "herm:seph:chesed"
+   }
+  },
+  {
+   "id": "e:seph:geburah>part_of>hist:tree-of-life",
+   "from": "seph:geburah",
+   "relation": "part_of",
+   "to": "hist:tree-of-life",
+   "register": "historical_tradition",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "herm:seph:geburah"
+   }
+  },
+  {
+   "id": "e:seph:tiphareth>part_of>hist:tree-of-life",
+   "from": "seph:tiphareth",
+   "relation": "part_of",
+   "to": "hist:tree-of-life",
+   "register": "historical_tradition",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "herm:seph:tiphareth"
+   }
+  },
+  {
+   "id": "e:seph:netzach>part_of>hist:tree-of-life",
+   "from": "seph:netzach",
+   "relation": "part_of",
+   "to": "hist:tree-of-life",
+   "register": "historical_tradition",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "herm:seph:netzach"
+   }
+  },
+  {
+   "id": "e:seph:hod>part_of>hist:tree-of-life",
+   "from": "seph:hod",
+   "relation": "part_of",
+   "to": "hist:tree-of-life",
+   "register": "historical_tradition",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "herm:seph:hod"
+   }
+  },
+  {
+   "id": "e:seph:yesod>part_of>hist:tree-of-life",
+   "from": "seph:yesod",
+   "relation": "part_of",
+   "to": "hist:tree-of-life",
+   "register": "historical_tradition",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "herm:seph:yesod"
+   }
+  },
+  {
+   "id": "e:seph:malkuth>part_of>hist:tree-of-life",
+   "from": "seph:malkuth",
+   "relation": "part_of",
+   "to": "hist:tree-of-life",
+   "register": "historical_tradition",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "herm:seph:malkuth"
+   }
+  },
+  {
+   "id": "e:seph:kether>path_between>seph:chokmah",
+   "from": "seph:kether",
+   "relation": "path_between",
+   "to": "seph:chokmah",
+   "register": "historical_tradition",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "herm:path:11"
+   },
+   "note": "Path 11: Aleph, The Fool, Air (Golden Dawn).",
+   "attributes": {
+    "path": 11,
+    "letter": "Aleph",
+    "trump": "The Fool",
+    "attribution": "Air",
+    "interpretation": null
+   }
+  },
+  {
+   "id": "e:seph:kether>path_between>seph:binah",
+   "from": "seph:kether",
+   "relation": "path_between",
+   "to": "seph:binah",
+   "register": "historical_tradition",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "herm:path:12"
+   },
+   "note": "Path 12: Beth, The Magician, Mercury (Golden Dawn).",
+   "attributes": {
+    "path": 12,
+    "letter": "Beth",
+    "trump": "The Magician",
+    "attribution": "Mercury",
+    "interpretation": null
+   }
+  },
+  {
+   "id": "e:seph:kether>path_between>seph:tiphareth",
+   "from": "seph:kether",
+   "relation": "path_between",
+   "to": "seph:tiphareth",
+   "register": "historical_tradition",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "herm:path:13"
+   },
+   "note": "Path 13: Gimel, The High Priestess, Moon (Golden Dawn).",
+   "attributes": {
+    "path": 13,
+    "letter": "Gimel",
+    "trump": "The High Priestess",
+    "attribution": "Moon",
+    "interpretation": null
+   }
+  },
+  {
+   "id": "e:seph:chokmah>path_between>seph:binah",
+   "from": "seph:chokmah",
+   "relation": "path_between",
+   "to": "seph:binah",
+   "register": "historical_tradition",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "herm:path:14"
+   },
+   "note": "Path 14: Daleth, The Empress, Venus (Golden Dawn).",
+   "attributes": {
+    "path": 14,
+    "letter": "Daleth",
+    "trump": "The Empress",
+    "attribution": "Venus",
+    "interpretation": null
+   }
+  },
+  {
+   "id": "e:seph:chokmah>path_between>seph:tiphareth",
+   "from": "seph:chokmah",
+   "relation": "path_between",
+   "to": "seph:tiphareth",
+   "register": "historical_tradition",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "herm:path:15"
+   },
+   "note": "Path 15: Heh, The Emperor, Aries (Golden Dawn).",
+   "attributes": {
+    "path": 15,
+    "letter": "Heh",
+    "trump": "The Emperor",
+    "attribution": "Aries",
+    "interpretation": "int:path-15"
+   }
+  },
+  {
+   "id": "e:seph:chokmah>path_between>seph:chesed",
+   "from": "seph:chokmah",
+   "relation": "path_between",
+   "to": "seph:chesed",
+   "register": "historical_tradition",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "herm:path:16"
+   },
+   "note": "Path 16: Vav, The Hierophant, Taurus (Golden Dawn).",
+   "attributes": {
+    "path": 16,
+    "letter": "Vav",
+    "trump": "The Hierophant",
+    "attribution": "Taurus",
+    "interpretation": null
+   }
+  },
+  {
+   "id": "e:seph:binah>path_between>seph:tiphareth",
+   "from": "seph:binah",
+   "relation": "path_between",
+   "to": "seph:tiphareth",
+   "register": "historical_tradition",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "herm:path:17"
+   },
+   "note": "Path 17: Zayin, The Lovers, Gemini (Golden Dawn).",
+   "attributes": {
+    "path": 17,
+    "letter": "Zayin",
+    "trump": "The Lovers",
+    "attribution": "Gemini",
+    "interpretation": null
+   }
+  },
+  {
+   "id": "e:seph:binah>path_between>seph:geburah",
+   "from": "seph:binah",
+   "relation": "path_between",
+   "to": "seph:geburah",
+   "register": "historical_tradition",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "herm:path:18"
+   },
+   "note": "Path 18: Cheth, The Chariot, Cancer (Golden Dawn).",
+   "attributes": {
+    "path": 18,
+    "letter": "Cheth",
+    "trump": "The Chariot",
+    "attribution": "Cancer",
+    "interpretation": null
+   }
+  },
+  {
+   "id": "e:seph:chesed>path_between>seph:geburah",
+   "from": "seph:chesed",
+   "relation": "path_between",
+   "to": "seph:geburah",
+   "register": "historical_tradition",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "herm:path:19"
+   },
+   "note": "Path 19: Teth, Strength, Leo (Golden Dawn).",
+   "attributes": {
+    "path": 19,
+    "letter": "Teth",
+    "trump": "Strength",
+    "attribution": "Leo",
+    "interpretation": null
+   }
+  },
+  {
+   "id": "e:seph:chesed>path_between>seph:tiphareth",
+   "from": "seph:chesed",
+   "relation": "path_between",
+   "to": "seph:tiphareth",
+   "register": "historical_tradition",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "herm:path:20"
+   },
+   "note": "Path 20: Yod, The Hermit, Virgo (Golden Dawn).",
+   "attributes": {
+    "path": 20,
+    "letter": "Yod",
+    "trump": "The Hermit",
+    "attribution": "Virgo",
+    "interpretation": null
+   }
+  },
+  {
+   "id": "e:seph:chesed>path_between>seph:netzach",
+   "from": "seph:chesed",
+   "relation": "path_between",
+   "to": "seph:netzach",
+   "register": "historical_tradition",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "herm:path:21"
+   },
+   "note": "Path 21: Kaph, Wheel of Fortune, Jupiter (Golden Dawn).",
+   "attributes": {
+    "path": 21,
+    "letter": "Kaph",
+    "trump": "Wheel of Fortune",
+    "attribution": "Jupiter",
+    "interpretation": null
+   }
+  },
+  {
+   "id": "e:seph:geburah>path_between>seph:tiphareth",
+   "from": "seph:geburah",
+   "relation": "path_between",
+   "to": "seph:tiphareth",
+   "register": "historical_tradition",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "herm:path:22"
+   },
+   "note": "Path 22: Lamed, Justice, Libra (Golden Dawn).",
+   "attributes": {
+    "path": 22,
+    "letter": "Lamed",
+    "trump": "Justice",
+    "attribution": "Libra",
+    "interpretation": null
+   }
+  },
+  {
+   "id": "e:seph:geburah>path_between>seph:hod",
+   "from": "seph:geburah",
+   "relation": "path_between",
+   "to": "seph:hod",
+   "register": "historical_tradition",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "herm:path:23"
+   },
+   "note": "Path 23: Mem, The Hanged Man, Water (Golden Dawn).",
+   "attributes": {
+    "path": 23,
+    "letter": "Mem",
+    "trump": "The Hanged Man",
+    "attribution": "Water",
+    "interpretation": null
+   }
+  },
+  {
+   "id": "e:seph:tiphareth>path_between>seph:netzach",
+   "from": "seph:tiphareth",
+   "relation": "path_between",
+   "to": "seph:netzach",
+   "register": "historical_tradition",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "herm:path:24"
+   },
+   "note": "Path 24: Nun, Death, Scorpio (Golden Dawn).",
+   "attributes": {
+    "path": 24,
+    "letter": "Nun",
+    "trump": "Death",
+    "attribution": "Scorpio",
+    "interpretation": null
+   }
+  },
+  {
+   "id": "e:seph:tiphareth>path_between>seph:yesod",
+   "from": "seph:tiphareth",
+   "relation": "path_between",
+   "to": "seph:yesod",
+   "register": "historical_tradition",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "herm:path:25"
+   },
+   "note": "Path 25: Samekh, Temperance, Sagittarius (Golden Dawn).",
+   "attributes": {
+    "path": 25,
+    "letter": "Samekh",
+    "trump": "Temperance",
+    "attribution": "Sagittarius",
+    "interpretation": null
+   }
+  },
+  {
+   "id": "e:seph:tiphareth>path_between>seph:hod",
+   "from": "seph:tiphareth",
+   "relation": "path_between",
+   "to": "seph:hod",
+   "register": "historical_tradition",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "herm:path:26"
+   },
+   "note": "Path 26: Ayin, The Devil, Capricorn (Golden Dawn).",
+   "attributes": {
+    "path": 26,
+    "letter": "Ayin",
+    "trump": "The Devil",
+    "attribution": "Capricorn",
+    "interpretation": null
+   }
+  },
+  {
+   "id": "e:seph:netzach>path_between>seph:hod",
+   "from": "seph:netzach",
+   "relation": "path_between",
+   "to": "seph:hod",
+   "register": "historical_tradition",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "herm:path:27"
+   },
+   "note": "Path 27: Peh, The Tower, Mars (Golden Dawn).",
+   "attributes": {
+    "path": 27,
+    "letter": "Peh",
+    "trump": "The Tower",
+    "attribution": "Mars",
+    "interpretation": null
+   }
+  },
+  {
+   "id": "e:seph:netzach>path_between>seph:yesod",
+   "from": "seph:netzach",
+   "relation": "path_between",
+   "to": "seph:yesod",
+   "register": "historical_tradition",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "herm:path:28"
+   },
+   "note": "Path 28: Tzaddi, The Star, Aquarius (Golden Dawn).",
+   "attributes": {
+    "path": 28,
+    "letter": "Tzaddi",
+    "trump": "The Star",
+    "attribution": "Aquarius",
+    "interpretation": "int:path-28"
+   }
+  },
+  {
+   "id": "e:seph:netzach>path_between>seph:malkuth",
+   "from": "seph:netzach",
+   "relation": "path_between",
+   "to": "seph:malkuth",
+   "register": "historical_tradition",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "herm:path:29"
+   },
+   "note": "Path 29: Qoph, The Moon, Pisces (Golden Dawn).",
+   "attributes": {
+    "path": 29,
+    "letter": "Qoph",
+    "trump": "The Moon",
+    "attribution": "Pisces",
+    "interpretation": null
+   }
+  },
+  {
+   "id": "e:seph:hod>path_between>seph:yesod",
+   "from": "seph:hod",
+   "relation": "path_between",
+   "to": "seph:yesod",
+   "register": "historical_tradition",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "herm:path:30"
+   },
+   "note": "Path 30: Resh, The Sun, Sun (Golden Dawn).",
+   "attributes": {
+    "path": 30,
+    "letter": "Resh",
+    "trump": "The Sun",
+    "attribution": "Sun",
+    "interpretation": null
+   }
+  },
+  {
+   "id": "e:seph:hod>path_between>seph:malkuth",
+   "from": "seph:hod",
+   "relation": "path_between",
+   "to": "seph:malkuth",
+   "register": "historical_tradition",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "herm:path:31"
+   },
+   "note": "Path 31: Shin, Judgement, Fire (Golden Dawn).",
+   "attributes": {
+    "path": 31,
+    "letter": "Shin",
+    "trump": "Judgement",
+    "attribution": "Fire",
+    "interpretation": null
+   }
+  },
+  {
+   "id": "e:seph:yesod>path_between>seph:malkuth",
+   "from": "seph:yesod",
+   "relation": "path_between",
+   "to": "seph:malkuth",
+   "register": "historical_tradition",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "herm:path:32"
+   },
+   "note": "Path 32: Tav, The World, Saturn (Golden Dawn).",
+   "attributes": {
+    "path": 32,
+    "letter": "Tav",
+    "trump": "The World",
+    "attribution": "Saturn",
+    "interpretation": null
+   }
+  },
+  {
+   "id": "e:seph:binah>mapped_to>hist:nous",
+   "from": "seph:binah",
+   "relation": "mapped_to",
+   "to": "hist:nous",
+   "register": "contemplative_interpretation",
+   "evidence": "interpretive",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "herm:neoplatonic"
+   },
+   "note": "HERMETIC's Neoplatonic lens: Binah → Intellect (Nous)."
+  },
+  {
+   "id": "e:seph:chesed>mapped_to>hist:world-soul",
+   "from": "seph:chesed",
+   "relation": "mapped_to",
+   "to": "hist:world-soul",
+   "register": "contemplative_interpretation",
+   "evidence": "interpretive",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "herm:neoplatonic"
+   },
+   "note": "HERMETIC's Neoplatonic lens: Chesed → Soul."
+  },
+  {
+   "id": "e:seph:chokmah>mapped_to>hist:nous",
+   "from": "seph:chokmah",
+   "relation": "mapped_to",
+   "to": "hist:nous",
+   "register": "contemplative_interpretation",
+   "evidence": "interpretive",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "herm:neoplatonic"
+   },
+   "note": "HERMETIC's Neoplatonic lens: Chokmah → Intellect (Nous)."
+  },
+  {
+   "id": "e:seph:geburah>mapped_to>hist:world-soul",
+   "from": "seph:geburah",
+   "relation": "mapped_to",
+   "to": "hist:world-soul",
+   "register": "contemplative_interpretation",
+   "evidence": "interpretive",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "herm:neoplatonic"
+   },
+   "note": "HERMETIC's Neoplatonic lens: Geburah → Soul."
+  },
+  {
+   "id": "e:seph:hod>mapped_to>hist:world-soul",
+   "from": "seph:hod",
+   "relation": "mapped_to",
+   "to": "hist:world-soul",
+   "register": "contemplative_interpretation",
+   "evidence": "interpretive",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "herm:neoplatonic"
+   },
+   "note": "HERMETIC's Neoplatonic lens: Hod → Soul."
+  },
+  {
+   "id": "e:seph:kether>mapped_to>hist:the-one",
+   "from": "seph:kether",
+   "relation": "mapped_to",
+   "to": "hist:the-one",
+   "register": "contemplative_interpretation",
+   "evidence": "interpretive",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "herm:neoplatonic"
+   },
+   "note": "HERMETIC's Neoplatonic lens: Kether → The One."
+  },
+  {
+   "id": "e:seph:malkuth>mapped_to>hist:nature",
+   "from": "seph:malkuth",
+   "relation": "mapped_to",
+   "to": "hist:nature",
+   "register": "contemplative_interpretation",
+   "evidence": "interpretive",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "herm:neoplatonic"
+   },
+   "note": "HERMETIC's Neoplatonic lens: Malkuth → Nature."
+  },
+  {
+   "id": "e:seph:netzach>mapped_to>hist:world-soul",
+   "from": "seph:netzach",
+   "relation": "mapped_to",
+   "to": "hist:world-soul",
+   "register": "contemplative_interpretation",
+   "evidence": "interpretive",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "herm:neoplatonic"
+   },
+   "note": "HERMETIC's Neoplatonic lens: Netzach → Soul."
+  },
+  {
+   "id": "e:seph:tiphareth>mapped_to>hist:world-soul",
+   "from": "seph:tiphareth",
+   "relation": "mapped_to",
+   "to": "hist:world-soul",
+   "register": "contemplative_interpretation",
+   "evidence": "interpretive",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "herm:neoplatonic"
+   },
+   "note": "HERMETIC's Neoplatonic lens: Tiphareth → Soul."
+  },
+  {
+   "id": "e:seph:yesod>mapped_to>hist:world-soul",
+   "from": "seph:yesod",
+   "relation": "mapped_to",
+   "to": "hist:world-soul",
+   "register": "contemplative_interpretation",
+   "evidence": "interpretive",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "herm:neoplatonic"
+   },
+   "note": "HERMETIC's Neoplatonic lens: Yesod → Soul."
+  }
+ ]
+}

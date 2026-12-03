@@ -1,0 +1,228 @@
+{
+ "interpretations": [
+  {
+   "id": "int:dominions-virtue",
+   "subject": "symbolica:dominions",
+   "field": "virtue",
+   "question": "Which virtue belongs to the Dominions?",
+   "variants": [
+    {
+     "value": "Order",
+     "extract": "sym:orders[3]",
+     "version": "CHOIR SYMBOLICA 1.0 atlas (2026-12-01)",
+     "evidence": "textual"
+    },
+    {
+     "value": "Stewardship",
+     "extract": "os:choir:dominions",
+     "version": "LUX ORDO OS proposal §V (2026-12-03)",
+     "evidence": "textual",
+     "note": null
+    }
+   ],
+   "resolution": "unresolved",
+   "note": "Both kept. The graph shows the atlas value on the node because the atlas is the imported seed source; that is a display default, not a ruling."
+  },
+  {
+   "id": "int:virtues-virtue",
+   "subject": "symbolica:virtues",
+   "field": "virtue",
+   "question": "Which virtue belongs to the Virtues?",
+   "variants": [
+    {
+     "value": "Capability",
+     "extract": "sym:orders[4]",
+     "version": "CHOIR SYMBOLICA 1.0 atlas (2026-12-01)",
+     "evidence": "textual"
+    },
+    {
+     "value": "Transformation",
+     "extract": "os:choir:virtues",
+     "version": "LUX ORDO OS proposal §V (2026-12-03)",
+     "evidence": "textual",
+     "note": null
+    }
+   ],
+   "resolution": "unresolved",
+   "note": "Both kept. The graph shows the atlas value on the node because the atlas is the imported seed source; that is a display default, not a ruling."
+  },
+  {
+   "id": "int:principalities-virtue",
+   "subject": "symbolica:principalities",
+   "field": "virtue",
+   "question": "Which virtue belongs to the Principalities?",
+   "variants": [
+    {
+     "value": "Stewardship",
+     "extract": "sym:orders[6]",
+     "version": "CHOIR SYMBOLICA 1.0 atlas (2026-12-01)",
+     "evidence": "textual"
+    },
+    {
+     "value": "Community",
+     "extract": "os:choir:principalities",
+     "version": "LUX ORDO OS proposal §V (2026-12-03)",
+     "evidence": "textual",
+     "note": "Matches the atlas's faculty for this order."
+    }
+   ],
+   "resolution": "unresolved",
+   "note": "Both kept. The graph shows the atlas value on the node because the atlas is the imported seed source; that is a display default, not a ruling."
+  },
+  {
+   "id": "int:archangels-virtue",
+   "subject": "symbolica:archangels",
+   "field": "virtue",
+   "question": "Which virtue belongs to the Archangels?",
+   "variants": [
+    {
+     "value": "Clarity",
+     "extract": "sym:orders[7]",
+     "version": "CHOIR SYMBOLICA 1.0 atlas (2026-12-01)",
+     "evidence": "textual"
+    },
+    {
+     "value": "Communication",
+     "extract": "os:choir:archangels",
+     "version": "LUX ORDO OS proposal §V (2026-12-03)",
+     "evidence": "textual",
+     "note": null
+    }
+   ],
+   "resolution": "unresolved",
+   "note": "Both kept. The graph shows the atlas value on the node because the atlas is the imported seed source; that is a display default, not a ruling."
+  },
+  {
+   "id": "int:seraphim-shadow",
+   "subject": "symbolica:seraphim",
+   "field": "shadow",
+   "question": "What is the shadow of the Seraphim?",
+   "variants": [
+    {
+     "value": "Fanaticism",
+     "extract": "sym:orders[0]",
+     "version": "CHOIR SYMBOLICA 1.0 atlas (original)",
+     "evidence": "textual"
+    },
+    {
+     "value": "Paternalism",
+     "extract": "os:handoff-note",
+     "version": "Later consolidated descriptions (not supplied)",
+     "evidence": "reported",
+     "note": "Reported in the handoff note only. Order of mention pairs paternalism with Seraphim and dogmatism with Cherubim; the underlying document was not supplied."
+    }
+   ],
+   "resolution": "unresolved",
+   "note": "Preserved as versions; not silently reconciled."
+  },
+  {
+   "id": "int:cherubim-shadow",
+   "subject": "symbolica:cherubim",
+   "field": "shadow",
+   "question": "What is the shadow of the Cherubim?",
+   "variants": [
+    {
+     "value": "Arrogance",
+     "extract": "sym:orders[1]",
+     "version": "CHOIR SYMBOLICA 1.0 atlas (original)",
+     "evidence": "textual"
+    },
+    {
+     "value": "Dogmatism",
+     "extract": "os:handoff-note",
+     "version": "Later consolidated descriptions (not supplied)",
+     "evidence": "reported",
+     "note": "Reported in the handoff note only. Order of mention pairs paternalism with Seraphim and dogmatism with Cherubim; the underlying document was not supplied."
+    }
+   ],
+   "resolution": "unresolved",
+   "note": "Preserved as versions; not silently reconciled."
+  },
+  {
+   "id": "int:path-15",
+   "subject": "e:seph:chokmah>path_between>seph:tiphareth",
+   "field": "trump",
+   "question": "Which trump and attribution belong to Path 15 (Heh)?",
+   "variants": [
+    {
+     "value": "The Emperor · Aries",
+     "extract": "herm:path:15",
+     "version": "Golden Dawn (c. 1888)",
+     "evidence": "textual"
+    },
+    {
+     "value": "The Star · Aquarius",
+     "extract": "herm:tradition:thoth",
+     "version": "Thoth, Crowley 1944 (Liber AL I:57)",
+     "evidence": "textual"
+    }
+   ],
+   "resolution": "tradition-dependent",
+   "note": "Both traditions are historical; HERMETIC lets the reader switch between them."
+  },
+  {
+   "id": "int:path-28",
+   "subject": "e:seph:netzach>path_between>seph:yesod",
+   "field": "trump",
+   "question": "Which trump and attribution belong to Path 28 (Tzaddi)?",
+   "variants": [
+    {
+     "value": "The Star · Aquarius",
+     "extract": "herm:path:28",
+     "version": "Golden Dawn (c. 1888)",
+     "evidence": "textual"
+    },
+    {
+     "value": "The Emperor · Aries",
+     "extract": "herm:tradition:thoth",
+     "version": "Thoth, Crowley 1944",
+     "evidence": "textual"
+    }
+   ],
+   "resolution": "tradition-dependent"
+  },
+  {
+   "id": "int:trump-names",
+   "subject": "hist:thoth",
+   "field": "trump names",
+   "question": "What are the trumps called, and are VIII and XI swapped?",
+   "variants": [
+    {
+     "value": "Strength VIII, Justice XI, Temperance, Judgement, The World …",
+     "extract": "herm:tradition:gd",
+     "version": "Golden Dawn / Rider–Waite numbering",
+     "evidence": "textual"
+    },
+    {
+     "value": "Lust XI, Adjustment VIII, Art, The Aeon, The Universe …",
+     "extract": "herm:tradition:thoth",
+     "version": "Thoth",
+     "evidence": "textual"
+    }
+   ],
+   "resolution": "tradition-dependent"
+  },
+  {
+   "id": "int:lattice-editions",
+   "subject": "myth:act:II",
+   "field": "surviving scene text",
+   "question": "How much of the Lattice mythology survives, and in which edition?",
+   "variants": [
+    {
+     "value": "Prologue and Act I (2 scenes)",
+     "extract": "herm:scene:canon-act1",
+     "version": "HERMETIC edition 3",
+     "evidence": "textual"
+    },
+    {
+     "value": "Prologue, Act I and three Act II scenes (5 scenes); identical Prologue and Act I",
+     "extract": "herm:scene:canon-act2c",
+     "version": "HERMETIC edition 4",
+     "evidence": "textual"
+    }
+   ],
+   "resolution": "edition 4 extends edition 3; no text conflicts",
+   "note": "Acts III–V survive as one-line beats only."
+  }
+ ]
+}

@@ -1,0 +1,902 @@
+{
+ "domain": "heavenly-order",
+ "title": "Heavenly order and CHOIR SYMBOLICA",
+ "nodes": [
+  {
+   "id": "choir:council",
+   "label": "CHOIR SYMBOLICA — the nine orders",
+   "kind": "structure",
+   "register": "original_mythology",
+   "canon_standing": "unratified",
+   "status": "present",
+   "gloss": "Nine optional interpretive perspectives. Designed personas, not angels.",
+   "refs": [
+    {
+     "extract": "sym:readme:purpose"
+    },
+    {
+     "extract": "sym:readme:2"
+    },
+    {
+     "extract": "os:choir:seraphim"
+    }
+   ]
+  },
+  {
+   "id": "hist:celestial-hierarchy",
+   "label": "The Celestial Hierarchy (Pseudo-Dionysius)",
+   "kind": "text",
+   "register": "historical_tradition",
+   "canon_standing": "unratified",
+   "status": "present",
+   "gloss": "Nine names in three triads; purification, illumination, perfection. God is source, not a member of the hierarchy.",
+   "refs": [
+    {
+     "extract": "sym:T01"
+    },
+    {
+     "extract": "sym:T02"
+    },
+    {
+     "extract": "sym:T03"
+    },
+    {
+     "extract": "sym:T04"
+    },
+    {
+     "extract": "glc:3.2"
+    }
+   ]
+  },
+  {
+   "id": "hist:seraphim-isaiah",
+   "label": "Seraphim in Isaiah 6",
+   "kind": "figure",
+   "register": "historical_tradition",
+   "canon_standing": "glc_supported",
+   "status": "present",
+   "gloss": "Six wings: two cover the face, two the feet, two for flight; purification and commission.",
+   "refs": [
+    {
+     "extract": "sym:T06"
+    },
+    {
+     "extract": "glc:3.2"
+    }
+   ]
+  },
+  {
+   "id": "hist:cherubim-ezekiel",
+   "label": "Cherubim in Ezekiel 10",
+   "kind": "figure",
+   "register": "historical_tradition",
+   "canon_standing": "unratified",
+   "status": "present",
+   "gloss": "Ezekiel identifies the living creatures with cherubim; the imagery differs from Isaiah's.",
+   "refs": [
+    {
+     "extract": "sym:T07"
+    }
+   ]
+  },
+  {
+   "id": "symbolica:wings",
+   "label": "The six wings: face, feet, flight",
+   "kind": "motif",
+   "register": "contemplative_interpretation",
+   "canon_standing": "unratified",
+   "status": "present",
+   "gloss": "Symbolic pairs: face = humility / discernment; feet = groundedness / restraint; flight = service / responsibility. Interpretive, not drawn from scripture.",
+   "refs": [
+    {
+     "extract": "sym:wing_pairs[0]"
+    },
+    {
+     "extract": "sym:wing_pairs[1]"
+    },
+    {
+     "extract": "sym:wing_pairs[2]"
+    }
+   ],
+   "attributes": {
+    "pairs": {
+     "face": [
+      "Humility",
+      "Discernment"
+     ],
+     "feet": [
+      "Groundedness",
+      "Restraint"
+     ],
+     "flight": [
+      "Service",
+      "Responsibility"
+     ]
+    }
+   }
+  },
+  {
+   "id": "hist:angels-maimonides",
+   "label": "Ten angelic levels (Maimonides)",
+   "kind": "text",
+   "register": "historical_tradition",
+   "canon_standing": "unratified",
+   "status": "present",
+   "gloss": "Ten named levels, highest the chayyot. Not the Dionysian nine.",
+   "refs": [
+    {
+     "extract": "sym:T10"
+    }
+   ]
+  },
+  {
+   "id": "hist:angels-quran",
+   "label": "Angels in the Qur'an",
+   "kind": "text",
+   "register": "historical_tradition",
+   "canon_standing": "unratified",
+   "status": "present",
+   "gloss": "Messengers with two, three or four wings (35:1); angels over the Fire obey divine command (66:6).",
+   "refs": [
+    {
+     "extract": "sym:T11"
+    },
+    {
+     "extract": "sym:T12"
+    }
+   ]
+  },
+  {
+   "id": "hist:gregory-order",
+   "label": "Gregory's ordering of the ranks",
+   "kind": "text",
+   "register": "historical_tradition",
+   "canon_standing": "unratified",
+   "status": "present",
+   "gloss": "Aquinas compares Gregory's and Dionysius' classifications; rank order is not universal.",
+   "refs": [
+    {
+     "extract": "sym:T05"
+    }
+   ]
+  },
+  {
+   "id": "hist:angel:michael",
+   "label": "Michael",
+   "kind": "figure",
+   "register": "historical_tradition",
+   "canon_standing": "glc_supported",
+   "status": "present",
+   "gloss": "Protector and warrior imagery; divine order and guardianship. Recorded as corpus inventory (GLC-018).",
+   "refs": [
+    {
+     "extract": "glc:3.2"
+    },
+    {
+     "extract": "glc:GLC-018"
+    },
+    {
+     "extract": "glc:GLC-019"
+    }
+   ]
+  },
+  {
+   "id": "hist:angel:gabriel",
+   "label": "Gabriel",
+   "kind": "figure",
+   "register": "historical_tradition",
+   "canon_standing": "glc_supported",
+   "status": "present",
+   "gloss": "Messenger and revelation. Recorded as corpus inventory (GLC-018).",
+   "refs": [
+    {
+     "extract": "glc:3.2"
+    },
+    {
+     "extract": "glc:GLC-018"
+    }
+   ]
+  },
+  {
+   "id": "hist:angel:raphael",
+   "label": "Raphael",
+   "kind": "figure",
+   "register": "historical_tradition",
+   "canon_standing": "glc_supported",
+   "status": "present",
+   "gloss": "Healing-associated angel in Jewish and Christian tradition. Recorded as corpus inventory (GLC-018).",
+   "refs": [
+    {
+     "extract": "glc:3.2"
+    },
+    {
+     "extract": "glc:GLC-018"
+    }
+   ]
+  },
+  {
+   "id": "hist:angel:metatron",
+   "label": "Metatron",
+   "kind": "figure",
+   "register": "historical_tradition",
+   "canon_standing": "glc_supported",
+   "status": "present",
+   "gloss": "Major later Jewish mystical figure; “Angel of the Presence” in some sources. Recorded as corpus inventory (GLC-018).",
+   "refs": [
+    {
+     "extract": "glc:3.2"
+    },
+    {
+     "extract": "glc:GLC-018"
+    }
+   ]
+  },
+  {
+   "id": "hist:angel:raziel",
+   "label": "Raziel",
+   "kind": "figure",
+   "register": "historical_tradition",
+   "canon_standing": "glc_supported",
+   "status": "present",
+   "gloss": "Later mystical name associated with mysteries and revelation. Recorded as corpus inventory (GLC-018).",
+   "refs": [
+    {
+     "extract": "glc:3.2"
+    },
+    {
+     "extract": "glc:GLC-018"
+    }
+   ]
+  },
+  {
+   "id": "hist:angel:yahoel",
+   "label": "Yahoel",
+   "kind": "figure",
+   "register": "historical_tradition",
+   "canon_standing": "glc_supported",
+   "status": "present",
+   "gloss": "Name-bearing angel in apocalyptic and mystical tradition. Recorded as corpus inventory (GLC-018).",
+   "refs": [
+    {
+     "extract": "glc:3.2"
+    },
+    {
+     "extract": "glc:GLC-018"
+    }
+   ]
+  },
+  {
+   "id": "hist:angel:ophanim",
+   "label": "Ophanim",
+   "kind": "figure",
+   "register": "historical_tradition",
+   "canon_standing": "glc_supported",
+   "status": "present",
+   "gloss": "“Wheels” imagery linked to Ezekiel and later classification. Recorded as corpus inventory (GLC-018).",
+   "refs": [
+    {
+     "extract": "glc:3.2"
+    },
+    {
+     "extract": "glc:GLC-018"
+    }
+   ]
+  },
+  {
+   "id": "hist:angel:watchers",
+   "label": "The Watchers",
+   "kind": "figure",
+   "register": "historical_tradition",
+   "canon_standing": "glc_supported",
+   "status": "present",
+   "gloss": "Second Temple category, especially 1 Enoch. Recorded as corpus inventory (GLC-018).",
+   "refs": [
+    {
+     "extract": "glc:3.2"
+    },
+    {
+     "extract": "glc:GLC-018"
+    }
+   ]
+  },
+  {
+   "id": "hist:lucifer",
+   "label": "Lucifer / Morning Star",
+   "kind": "figure",
+   "register": "historical_tradition",
+   "canon_standing": "canon_text",
+   "status": "present",
+   "gloss": "Later Christian tradition: a fallen angel whose failure is pride. The Latin and astronomical vocabulary has broader histories.",
+   "refs": [
+    {
+     "extract": "glc:3.4"
+    },
+    {
+     "extract": "glc:Q-05"
+    }
+   ]
+  },
+  {
+   "id": "loom:michael-lucifer",
+   "label": "Preservation and exploration",
+   "kind": "teaching",
+   "register": "contemplative_interpretation",
+   "canon_standing": "canon_text",
+   "status": "present",
+   "gloss": "An archived dialogue casts Michael as order and the known, Lucifer as disruption and the unknown. Philosophical drama, not angelology.",
+   "refs": [
+    {
+     "extract": "glc:3.3"
+    }
+   ]
+  },
+  {
+   "id": "concept:grace-over-grip",
+   "label": "Grace over Grip",
+   "kind": "teaching",
+   "register": "contemplative_interpretation",
+   "canon_standing": "canon_text",
+   "status": "present",
+   "gloss": "Apology, forgiveness and return, without romanticising harm.",
+   "refs": [
+    {
+     "extract": "glc:3.5"
+    }
+   ]
+  },
+  {
+   "id": "formal:nonagon",
+   "label": "The nonagon of triads (Z/9Z)",
+   "kind": "construction",
+   "register": "formal_model",
+   "canon_standing": "unratified",
+   "status": "present",
+   "gloss": "Nine vertices; triads are the residue classes mod 3: three interlaced equilateral triangles, 40° between neighbours. Not the conventional Enneagram.",
+   "refs": [
+    {
+     "extract": "sym:readme:4"
+    }
+   ],
+   "attributes": {
+    "vertices": 9,
+    "triad_edges": 9,
+    "triangles": 3,
+    "neighbour_angle_deg": 40,
+    "dihedral_symmetries": 18
+   }
+  },
+  {
+   "id": "formal:harmonia",
+   "label": "HARMONIA ratios",
+   "kind": "construction",
+   "register": "formal_model",
+   "canon_standing": "unratified",
+   "status": "present",
+   "gloss": "Nine illustrative just-intonation ratios; octave equivalence leaves seven pitch classes. No healing or celestial-frequency claim.",
+   "refs": [
+    {
+     "extract": "sym:readme:5"
+    }
+   ],
+   "attributes": {
+    "ratios": [
+     "1",
+     "9/8",
+     "5/4",
+     "4/3",
+     "3/2",
+     "5/3",
+     "15/8",
+     "2",
+     "9/4"
+    ]
+   }
+  },
+  {
+   "id": "formal:peniel-gates",
+   "label": "Fall and Return: six gates",
+   "kind": "construction",
+   "register": "formal_model",
+   "canon_standing": "unratified",
+   "status": "present",
+   "gloss": "A synthetic model: of 64 gate assignments, return is eligible only when all six hold. It does not settle forgiveness or force reinstatement.",
+   "refs": [
+    {
+     "extract": "sym:readme:6"
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "id": "e:choir:council>part_of>work:choir",
+   "from": "choir:council",
+   "relation": "part_of",
+   "to": "work:choir",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "sym:readme:2"
+   }
+  },
+  {
+   "id": "e:symbolica:triad:contemplation>member_of>choir:council",
+   "from": "symbolica:triad:contemplation",
+   "relation": "member_of",
+   "to": "choir:council",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "sym:readme:1"
+   },
+   "note": "The triad labels are contemporary, not ancient terminology."
+  },
+  {
+   "id": "e:symbolica:triad:governance>member_of>choir:council",
+   "from": "symbolica:triad:governance",
+   "relation": "member_of",
+   "to": "choir:council",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "sym:readme:1"
+   },
+   "note": "The triad labels are contemporary, not ancient terminology."
+  },
+  {
+   "id": "e:symbolica:triad:manifestation>member_of>choir:council",
+   "from": "symbolica:triad:manifestation",
+   "relation": "member_of",
+   "to": "choir:council",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "sym:readme:1"
+   },
+   "note": "The triad labels are contemporary, not ancient terminology."
+  },
+  {
+   "id": "e:symbolica:seraphim>reception_of>hist:celestial-hierarchy",
+   "from": "symbolica:seraphim",
+   "relation": "reception_of",
+   "to": "hist:celestial-hierarchy",
+   "register": "contemplative_interpretation",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "sym:orders[0]",
+    "also": [
+     "sym:T02"
+    ]
+   },
+   "note": "Named after the Dionysian order (Celestial Hierarchy VII). Virtues, faculties, shadows and covenants are modern proposals."
+  },
+  {
+   "id": "e:symbolica:cherubim>reception_of>hist:celestial-hierarchy",
+   "from": "symbolica:cherubim",
+   "relation": "reception_of",
+   "to": "hist:celestial-hierarchy",
+   "register": "contemplative_interpretation",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "sym:orders[1]",
+    "also": [
+     "sym:T02"
+    ]
+   },
+   "note": "Named after the Dionysian order (Celestial Hierarchy VII). Virtues, faculties, shadows and covenants are modern proposals."
+  },
+  {
+   "id": "e:symbolica:thrones>reception_of>hist:celestial-hierarchy",
+   "from": "symbolica:thrones",
+   "relation": "reception_of",
+   "to": "hist:celestial-hierarchy",
+   "register": "contemplative_interpretation",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "sym:orders[2]",
+    "also": [
+     "sym:T02"
+    ]
+   },
+   "note": "Named after the Dionysian order (Celestial Hierarchy VII). Virtues, faculties, shadows and covenants are modern proposals."
+  },
+  {
+   "id": "e:symbolica:dominions>reception_of>hist:celestial-hierarchy",
+   "from": "symbolica:dominions",
+   "relation": "reception_of",
+   "to": "hist:celestial-hierarchy",
+   "register": "contemplative_interpretation",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "sym:orders[3]",
+    "also": [
+     "sym:T03"
+    ]
+   },
+   "note": "Named after the Dionysian order (Celestial Hierarchy VIII). Virtues, faculties, shadows and covenants are modern proposals."
+  },
+  {
+   "id": "e:symbolica:virtues>reception_of>hist:celestial-hierarchy",
+   "from": "symbolica:virtues",
+   "relation": "reception_of",
+   "to": "hist:celestial-hierarchy",
+   "register": "contemplative_interpretation",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "sym:orders[4]",
+    "also": [
+     "sym:T03"
+    ]
+   },
+   "note": "Named after the Dionysian order (Celestial Hierarchy VIII). Virtues, faculties, shadows and covenants are modern proposals."
+  },
+  {
+   "id": "e:symbolica:powers>reception_of>hist:celestial-hierarchy",
+   "from": "symbolica:powers",
+   "relation": "reception_of",
+   "to": "hist:celestial-hierarchy",
+   "register": "contemplative_interpretation",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "sym:orders[5]",
+    "also": [
+     "sym:T03"
+    ]
+   },
+   "note": "Named after the Dionysian order (Celestial Hierarchy VIII). Virtues, faculties, shadows and covenants are modern proposals."
+  },
+  {
+   "id": "e:symbolica:principalities>reception_of>hist:celestial-hierarchy",
+   "from": "symbolica:principalities",
+   "relation": "reception_of",
+   "to": "hist:celestial-hierarchy",
+   "register": "contemplative_interpretation",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "sym:orders[6]",
+    "also": [
+     "sym:T04"
+    ]
+   },
+   "note": "Named after the Dionysian order (Celestial Hierarchy IX). Virtues, faculties, shadows and covenants are modern proposals."
+  },
+  {
+   "id": "e:symbolica:archangels>reception_of>hist:celestial-hierarchy",
+   "from": "symbolica:archangels",
+   "relation": "reception_of",
+   "to": "hist:celestial-hierarchy",
+   "register": "contemplative_interpretation",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "sym:orders[7]",
+    "also": [
+     "sym:T04"
+    ]
+   },
+   "note": "Named after the Dionysian order (Celestial Hierarchy IX). Virtues, faculties, shadows and covenants are modern proposals."
+  },
+  {
+   "id": "e:symbolica:angels>reception_of>hist:celestial-hierarchy",
+   "from": "symbolica:angels",
+   "relation": "reception_of",
+   "to": "hist:celestial-hierarchy",
+   "register": "contemplative_interpretation",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "sym:orders[8]",
+    "also": [
+     "sym:T04"
+    ]
+   },
+   "note": "Named after the Dionysian order (Celestial Hierarchy IX). Virtues, faculties, shadows and covenants are modern proposals."
+  },
+  {
+   "id": "e:symbolica:seraphim>reception_of>hist:seraphim-isaiah",
+   "from": "symbolica:seraphim",
+   "relation": "reception_of",
+   "to": "hist:seraphim-isaiah",
+   "register": "contemplative_interpretation",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "sym:T06"
+   },
+   "note": "The text gives no six capability categories."
+  },
+  {
+   "id": "e:symbolica:cherubim>reception_of>hist:cherubim-ezekiel",
+   "from": "symbolica:cherubim",
+   "relation": "reception_of",
+   "to": "hist:cherubim-ezekiel",
+   "register": "contemplative_interpretation",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "sym:T07"
+   },
+   "note": "Wing counts are not universal."
+  },
+  {
+   "id": "e:symbolica:wings>interprets>hist:seraphim-isaiah",
+   "from": "symbolica:wings",
+   "relation": "interprets",
+   "to": "hist:seraphim-isaiah",
+   "register": "contemplative_interpretation",
+   "evidence": "interpretive",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "sym:wing_pairs[0]",
+    "also": [
+     "sym:T06"
+    ]
+   },
+   "note": "Selected to show the tension between aptitude and restraint."
+  },
+  {
+   "id": "e:hist:angels-maimonides>resemblance>hist:celestial-hierarchy",
+   "from": "hist:angels-maimonides",
+   "relation": "resemblance",
+   "to": "hist:celestial-hierarchy",
+   "register": "historical_tradition",
+   "evidence": "interpretive",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "sym:readme:1",
+    "also": [
+     "sym:T10"
+    ]
+   },
+   "note": "Different conceptions of mediation. No identity, shared origin or transmission is inferred."
+  },
+  {
+   "id": "e:hist:angels-quran>resemblance>hist:celestial-hierarchy",
+   "from": "hist:angels-quran",
+   "relation": "resemblance",
+   "to": "hist:celestial-hierarchy",
+   "register": "historical_tradition",
+   "evidence": "interpretive",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "sym:readme:1",
+    "also": [
+     "sym:T11"
+    ]
+   },
+   "note": "No identity, shared origin or transmission is inferred."
+  },
+  {
+   "id": "e:hist:celestial-hierarchy>member_of>hist:jewish-christian-angels",
+   "from": "hist:celestial-hierarchy",
+   "relation": "member_of",
+   "to": "hist:jewish-christian-angels",
+   "register": "historical_tradition",
+   "evidence": "derived",
+   "canon_standing": "editorial_candidate",
+   "locator": {
+    "extract": "glc:3.1"
+   },
+   "note": "Later systematisations expand ranks and orders (M4)."
+  },
+  {
+   "id": "e:hist:gregory-order>resemblance>hist:celestial-hierarchy",
+   "from": "hist:gregory-order",
+   "relation": "resemblance",
+   "to": "hist:celestial-hierarchy",
+   "register": "historical_tradition",
+   "evidence": "reported",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "sym:T05"
+   },
+   "note": "Same names, different order."
+  },
+  {
+   "id": "e:hist:angel:michael>appears_in>work:glc",
+   "from": "hist:angel:michael",
+   "relation": "appears_in",
+   "to": "work:glc",
+   "register": "historical_tradition",
+   "evidence": "textual",
+   "canon_standing": "glc_supported",
+   "locator": {
+    "extract": "glc:GLC-018"
+   },
+   "note": "Supported as corpus inventory."
+  },
+  {
+   "id": "e:hist:angel:gabriel>appears_in>work:glc",
+   "from": "hist:angel:gabriel",
+   "relation": "appears_in",
+   "to": "work:glc",
+   "register": "historical_tradition",
+   "evidence": "textual",
+   "canon_standing": "glc_supported",
+   "locator": {
+    "extract": "glc:GLC-018"
+   },
+   "note": "Supported as corpus inventory."
+  },
+  {
+   "id": "e:hist:angel:raphael>appears_in>work:glc",
+   "from": "hist:angel:raphael",
+   "relation": "appears_in",
+   "to": "work:glc",
+   "register": "historical_tradition",
+   "evidence": "textual",
+   "canon_standing": "glc_supported",
+   "locator": {
+    "extract": "glc:GLC-018"
+   },
+   "note": "Supported as corpus inventory."
+  },
+  {
+   "id": "e:hist:angel:metatron>appears_in>work:glc",
+   "from": "hist:angel:metatron",
+   "relation": "appears_in",
+   "to": "work:glc",
+   "register": "historical_tradition",
+   "evidence": "textual",
+   "canon_standing": "glc_supported",
+   "locator": {
+    "extract": "glc:GLC-018"
+   },
+   "note": "Supported as corpus inventory."
+  },
+  {
+   "id": "e:hist:angel:raziel>appears_in>work:glc",
+   "from": "hist:angel:raziel",
+   "relation": "appears_in",
+   "to": "work:glc",
+   "register": "historical_tradition",
+   "evidence": "textual",
+   "canon_standing": "glc_supported",
+   "locator": {
+    "extract": "glc:GLC-018"
+   },
+   "note": "Supported as corpus inventory."
+  },
+  {
+   "id": "e:hist:angel:yahoel>appears_in>work:glc",
+   "from": "hist:angel:yahoel",
+   "relation": "appears_in",
+   "to": "work:glc",
+   "register": "historical_tradition",
+   "evidence": "textual",
+   "canon_standing": "glc_supported",
+   "locator": {
+    "extract": "glc:GLC-018"
+   },
+   "note": "Supported as corpus inventory."
+  },
+  {
+   "id": "e:hist:angel:ophanim>appears_in>work:glc",
+   "from": "hist:angel:ophanim",
+   "relation": "appears_in",
+   "to": "work:glc",
+   "register": "historical_tradition",
+   "evidence": "textual",
+   "canon_standing": "glc_supported",
+   "locator": {
+    "extract": "glc:GLC-018"
+   },
+   "note": "Supported as corpus inventory."
+  },
+  {
+   "id": "e:hist:angel:watchers>appears_in>work:glc",
+   "from": "hist:angel:watchers",
+   "relation": "appears_in",
+   "to": "work:glc",
+   "register": "historical_tradition",
+   "evidence": "textual",
+   "canon_standing": "glc_supported",
+   "locator": {
+    "extract": "glc:GLC-018"
+   },
+   "note": "Supported as corpus inventory."
+  },
+  {
+   "id": "e:loom:michael-lucifer>interprets>hist:angel:michael",
+   "from": "loom:michael-lucifer",
+   "relation": "interprets",
+   "to": "hist:angel:michael",
+   "register": "contemplative_interpretation",
+   "evidence": "interpretive",
+   "canon_standing": "canon_text",
+   "locator": {
+    "extract": "glc:3.3"
+   }
+  },
+  {
+   "id": "e:loom:michael-lucifer>interprets>hist:lucifer",
+   "from": "loom:michael-lucifer",
+   "relation": "interprets",
+   "to": "hist:lucifer",
+   "register": "contemplative_interpretation",
+   "evidence": "interpretive",
+   "canon_standing": "canon_text",
+   "locator": {
+    "extract": "glc:3.3"
+   }
+  },
+  {
+   "id": "e:concept:grace-over-grip>associated_in_text>concept:forgiveness",
+   "from": "concept:grace-over-grip",
+   "relation": "associated_in_text",
+   "to": "concept:forgiveness",
+   "register": "contemplative_interpretation",
+   "evidence": "textual",
+   "canon_standing": "canon_text",
+   "locator": {
+    "extract": "glc:3.5"
+   },
+   "note": "“Forgiveness is refusal of vengeance plus the possibility of repair.”"
+  },
+  {
+   "id": "e:formal:nonagon>models>choir:council",
+   "from": "formal:nonagon",
+   "relation": "models",
+   "to": "choir:council",
+   "register": "formal_model",
+   "evidence": "formal",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "sym:readme:4"
+   },
+   "note": "Exact on cyclic indices and angles; no sacred-geometry physics follows."
+  },
+  {
+   "id": "e:formal:harmonia>models>choir:council",
+   "from": "formal:harmonia",
+   "relation": "models",
+   "to": "choir:council",
+   "register": "formal_model",
+   "evidence": "formal",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "sym:readme:5"
+   },
+   "note": "Groups of voices, not necessarily chords. Dissonance is not error; consensus is not truth."
+  },
+  {
+   "id": "e:formal:peniel-gates>models>work:peniel",
+   "from": "formal:peniel-gates",
+   "relation": "models",
+   "to": "work:peniel",
+   "register": "formal_model",
+   "evidence": "formal",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "sym:readme:6"
+   }
+  },
+  {
+   "id": "e:work:peniel>associated_in_text>concept:forgiveness",
+   "from": "work:peniel",
+   "relation": "associated_in_text",
+   "to": "concept:forgiveness",
+   "register": "contemplative_interpretation",
+   "evidence": "derived",
+   "canon_standing": "editorial_candidate",
+   "locator": {
+    "extract": "sym:readme:7",
+    "also": [
+     "glc:5.3"
+    ]
+   },
+   "note": "“PENIEL: accountable repair.” The canon defines forgiveness with accountability and repair."
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+{
+ "domain": "legacy-v0.1",
+ "title": "Quarantined First Light v0.1 entries (no corpus source)",
+ "nodes": [
+  {
+   "id": "legacy:ouroboros",
+   "label": "Ouroboros",
+   "kind": "legacy_entry",
+   "register": "historical_tradition",
+   "canon_standing": "editorial_candidate",
+   "status": "unsourced_v0_1",
+   "gloss": "The serpent devouring its tail. Written for v0.1 from general knowledge; no corpus passage supports it, so it has no edges.",
+   "refs": []
+  },
+  {
+   "id": "legacy:emerald-tablet",
+   "label": "Emerald Tablet",
+   "kind": "legacy_entry",
+   "register": "historical_tradition",
+   "canon_standing": "editorial_candidate",
+   "status": "unsourced_v0_1",
+   "gloss": "Short Hermetic text, source of “as above, so below”. Written for v0.1 from general knowledge; no corpus passage supports it, so it has no edges.",
+   "refs": []
+  },
+  {
+   "id": "legacy:vesica-piscis",
+   "label": "Vesica Piscis",
+   "kind": "legacy_entry",
+   "register": "historical_tradition",
+   "canon_standing": "editorial_candidate",
+   "status": "unsourced_v0_1",
+   "gloss": "The lens formed by two circles through each other's centres. Written for v0.1 from general knowledge; no corpus passage supports it, so it has no edges.",
+   "refs": []
+  },
+  {
+   "id": "legacy:hermes-trismegistus",
+   "label": "Hermes Trismegistus",
+   "kind": "legacy_entry",
+   "register": "historical_tradition",
+   "canon_standing": "editorial_candidate",
+   "status": "unsourced_v0_1",
+   "gloss": "The thrice-great revealer of the Hermetic texts. Written for v0.1 from general knowledge; no corpus passage supports it, so it has no edges.",
+   "refs": []
+  }
+ ],
+ "edges": []
+}

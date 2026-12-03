@@ -1,0 +1,68 @@
+[
+ {
+  "id": "links:codex-sophia-1-0",
+  "source": "SRC-LINKS",
+  "locator": "import/source-links.json · CODEX SOPHIA 1.0",
+  "title": "CODEX SOPHIA 1.0",
+  "text": "Reference only; document bytes not included. Locator: Books I–V; Appendix C.",
+  "fields": {
+   "title": "CODEX SOPHIA 1.0",
+   "url": "https://docs.google.com/document/d/19IM0cuRbZRHndPEKIv5ncVSspnQhKqVe/edit",
+   "locator": "Books I–V; Appendix C"
+  }
+ },
+ {
+  "id": "links:loom-registry",
+  "source": "SRC-LINKS",
+  "locator": "import/source-links.json · Loom Registry",
+  "title": "Loom Registry",
+  "text": "Reference only; document bytes not included. Locator: Sections II–III.",
+  "fields": {
+   "title": "Loom Registry",
+   "url": "https://docs.google.com/document/d/1rYsFoaUkKRa5r4pXVU_Qvmu-ZXmIIX10/edit",
+   "locator": "Sections II–III"
+  }
+ },
+ {
+  "id": "links:missing:grand-cosmic-loom-viii-exact-frozen-text",
+  "source": "SRC-LINKS",
+  "locator": "import/source-links.json · missing",
+  "title": "Grand Cosmic Loom VIII exact frozen text",
+  "text": "Listed as missing: Grand Cosmic Loom VIII exact frozen text."
+ },
+ {
+  "id": "links:missing:codex-delegost-complete-manuscript",
+  "source": "SRC-LINKS",
+  "locator": "import/source-links.json · missing",
+  "title": "CODEX DELEGOST complete manuscript",
+  "text": "Listed as missing: CODEX DELEGOST complete manuscript."
+ },
+ {
+  "id": "links:missing:atlantis-prime-original-artifacts",
+  "source": "SRC-LINKS",
+  "locator": "import/source-links.json · missing",
+  "title": "ATLANTIS PRIME original artifacts",
+  "text": "Listed as missing: ATLANTIS PRIME original artifacts."
+ },
+ {
+  "id": "links:missing:aet-original-package",
+  "source": "SRC-LINKS",
+  "locator": "import/source-links.json · missing",
+  "title": "AET original package",
+  "text": "Listed as missing: AET original package."
+ },
+ {
+  "id": "links:missing:silent-throne-original-manuscript",
+  "source": "SRC-LINKS",
+  "locator": "import/source-links.json · missing",
+  "title": "Silent Throne original manuscript",
+  "text": "Listed as missing: Silent Throne original manuscript."
+ },
+ {
+  "id": "links:missing:lux-ordo-first-light-index-html",
+  "source": "SRC-LINKS",
+  "locator": "import/source-links.json · missing",
+  "title": "LUX ORDO First Light index.html",
+  "text": "Listed as missing: LUX ORDO First Light index.html."
+ }
+]

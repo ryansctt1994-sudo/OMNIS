@@ -1,0 +1,70 @@
+{
+  "about": "Controlled vocabularies for the LUX ORDO knowledge graph. Every edge carries one value from each of relation, register, evidence and canon_standing. The four are independent: a relation can be textually attested and still be a modern interpretation; an edge can be canonical in the GOD/LOGOS CANON and still be a rejected identity.",
+  "register": {
+    "original_mythology": "LUX ORDO's own sacred narrative and symbolism (the Lattice, the Table, CHOIR archetypes, the Seven Spheres). Meaning, not history.",
+    "historical_tradition": "What a religious or philosophical tradition, text or school has held, as reported in the corpus. Includes doctrine recorded descriptively.",
+    "theological_hypothesis": "A theological or metaphysical proposition under examination, not established and not yet anyone's settled doctrine within the corpus.",
+    "contemplative_interpretation": "A modern reading, ethical translation or correspondence proposed by the project. It is not recovered ancient doctrine.",
+    "formal_model": "A mathematical or logical construction. Exact inside its stated model and silent about the world outside it.",
+    "method": "A rule of inquiry: registers, warrants, mediation categories, protocols, open research questions."
+  },
+  "relation": {
+    "part_of": "Structural or narrative part of a larger whole.",
+    "member_of": "Member of a group the source defines.",
+    "sense_of": "One historically distinct sense of a shared term. Senses of one term are not one entity.",
+    "appears_in": "A figure or motif appears in a scene, text or work.",
+    "seated_at": "Narrative placement at the Table.",
+    "located_at": "Mythic location on the Tree of Life.",
+    "narrative": "An event or act inside a story (the note says what happens).",
+    "pairs_with": "Syzygy or pairing reported in a source.",
+    "identified_with_in": "A named tradition identifies A with B. Recorded as that tradition's claim, not the graph's.",
+    "associated_in_text": "A source passage associates A with B without identifying them.",
+    "transmission": "Documented historical influence or reception.",
+    "reception_of": "A later reading or reworking of an earlier text or figure.",
+    "resemblance": "Structural or functional similarity. No identity, shared origin or transmission is asserted.",
+    "non_identity": "The source states that A and B are distinct.",
+    "identity_claim": "A claim that A is B. Read its evidence field: most identity claims in the corpus are recorded in order to reject them.",
+    "recomposes": "Project mythology deliberately reworks a historical figure or motif.",
+    "interprets": "A modern interpretation or ethical translation of A.",
+    "mapped_to": "A correspondence table maps A onto B.",
+    "path_between": "A path of the Tree of Life connecting two sefirot (attributes carry letter, trump and attribution).",
+    "performs_mediation": "Mediation function (M1–M5) the source assigns to a figure or tradition.",
+    "models": "A formal construction models a symbolic structure.",
+    "tests": "A formal experiment tests an inference about A.",
+    "advances": "A research report advances an open question.",
+    "questions": "An open research question concerns A.",
+    "classified_by": "A method or protocol applies to A.",
+    "hosts": "A sphere of the Cathedral hosts this domain of inquiry.",
+    "concerns": "A work concerns A (by title or stated scope; content may be unavailable)."
+  },
+  "evidence": {
+    "textual": "The cited passage states this directly.",
+    "reported": "The cited passage reports a tradition's or scholar's claim at second hand.",
+    "derived": "Combines two or more located statements. Editorial; check both locators.",
+    "interpretive": "A meaning assignment. Makes no historical or empirical claim.",
+    "formal": "Holds inside the stated formal model.",
+    "disputed": "The source records disagreement.",
+    "rejected": "The source rejects this claim. Kept for provenance.",
+    "unsupported": "The source marks this claim unsupported.",
+    "pending": "The source marks this as awaiting primary-source audit."
+  },
+  "canon_standing": {
+    "glc_canonical": "Ledger status CANONICAL (or canonical project synthesis / protocol) in GOD/LOGOS CANON v1.0.",
+    "glc_supported": "Ledger status SUPPORTED in GOD/LOGOS CANON v1.0, with any caveat the ledger gives.",
+    "glc_rejected": "Ledger status REJECTED in GOD/LOGOS CANON v1.0.",
+    "glc_unsupported": "Ledger status UNSUPPORTED in GOD/LOGOS CANON v1.0.",
+    "glc_pending": "Marked pending primary-source audit in GOD/LOGOS CANON v1.0.",
+    "canon_text": "Stated in the body of GOD/LOGOS CANON v1.0 without its own ledger entry.",
+    "unratified": "Portfolio material with no ratification (SYMBOLICA, HERMETIC, Divine Atlas reports, the Lattice mythology, the OS proposal).",
+    "apocryphal": "Retained in the Codex Mythos apocrypha, explicitly outside the canon.",
+    "editorial_candidate": "Added during this import. Not canonical, never promoted by import."
+  },
+  "node_status": {
+    "present": "Content is in the corpus.",
+    "reference_only": "Known by link or title; text not supplied.",
+    "not_supplied": "Cited by a source but the work itself was not supplied.",
+    "unrecovered": "Listed as missing. Not reconstructed.",
+    "pending_audit": "The canon marks it pending primary-source audit.",
+    "unsourced_v0_1": "Written for First Light v0.1 without a corpus source. Quarantined: no edges."
+  }
+}

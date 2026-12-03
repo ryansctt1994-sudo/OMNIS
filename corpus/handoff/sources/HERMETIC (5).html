@@ -1,0 +1,600 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>HERMETIC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one-column instrument. Sticky nav of five "rooms"; each room is a single scrolling plate. */
+:root{
+  --bg:#E8EBF1; --plate:#F4F6FA; --ink:#1A1F33; --muted:#5B627A; --rule:#CBD1DE;
+  --verd:#2B7A69; --verd-soft:#D3E8E2; --brass:#94742A; --brass-soft:#EFE5CB; --warn:#A2452F;
+  --f-display:"Marcellus","Trajan Pro",Georgia,serif;
+  --f-body:"Spectral",Georgia,"Times New Roman",serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0E1220; --plate:#161B2C; --ink:#DCE0EC; --muted:#8E95AE; --rule:#2A3149;
+  --verd:#5DBBA6; --verd-soft:#173A35; --brass:#D2B058; --brass-soft:#3A3220; --warn:#E08A70; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0E1220; --plate:#161B2C; --ink:#DCE0EC; --muted:#8E95AE; --rule:#2A3149;
+  --verd:#5DBBA6; --verd-soft:#173A35; --brass:#D2B058; --brass-soft:#3A3220; --warn:#E08A70; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.55}
+.wrap{max-width:760px;margin:0 auto;padding-inline:16px;padding-block:0 48px}
+header.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
+.bar-in{max-width:760px;margin:0 auto;padding-inline:16px;padding-block:12px 0}
+.brand{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.brand h1{font-family:var(--f-display);font-weight:400;font-size:1.5rem;letter-spacing:.32em;margin:0}
+.brand .now{font-family:var(--f-mono);font-size:.72rem;color:var(--muted);text-align:right}
+nav.rooms{display:flex;gap:4px;overflow-x:auto;margin-top:10px;scrollbar-width:none}
+nav.rooms button{flex:1 0 auto;background:none;border:0;border-bottom:2px solid transparent;color:var(--muted);font-family:var(--f-display);font-size:.95rem;letter-spacing:.08em;padding:8px 10px 10px;cursor:pointer}
+nav.rooms button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--brass)}
+button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--verd);outline-offset:2px}
+h2{font-family:var(--f-display);font-weight:400;font-size:1.6rem;letter-spacing:.04em;margin:28px 0 4px;text-wrap:balance}
+h3{font-family:var(--f-display);font-weight:400;font-size:1.15rem;letter-spacing:.04em;margin:0 0 6px}
+.lede{color:var(--muted);margin:0 0 18px;max-width:62ch}
+.label{font-family:var(--f-mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.mono{font-family:var(--f-mono);font-size:.8rem;font-variant-numeric:tabular-nums}
+.plate{background:var(--plate);border:1px solid var(--rule);border-radius:6px;padding:16px}
+.stack{display:grid;gap:14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{background:var(--ink);color:var(--bg);border:0;border-radius:4px;padding:9px 14px;cursor:pointer;font-size:.92rem}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--rule)}
+.btn.brass{background:var(--brass);color:var(--plate)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.chip{display:inline-flex;align-items:center;gap:4px;font-family:var(--f-mono);font-size:.72rem;padding:3px 8px;border-radius:999px;border:1px solid var(--rule);background:transparent;cursor:pointer;color:var(--ink)}
+.chip.on{background:var(--verd-soft);border-color:var(--verd)}
+.chip .x{color:var(--muted)}
+.pill{font-family:var(--f-mono);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;padding:2px 7px;border-radius:3px}
+.pill.open{background:var(--brass-soft);color:var(--brass)}
+.pill.sealed{background:var(--verd-soft);color:var(--verd)}
+.pill.ex{border:1px dashed var(--muted);color:var(--muted)}
+input[type=text],input[type=number],textarea,select{width:100%;background:var(--bg);border:1px solid var(--rule);border-radius:4px;padding:8px 10px}
+textarea{min-height:76px;resize:vertical}
+.field{display:grid;gap:4px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:480px){.two{grid-template-columns:1fr}}
+
+/* Tree */
+.tree-grid{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:640px){.tree-grid{grid-template-columns:1fr}}
+.tree-svg{width:100%;max-width:320px;height:auto;display:block;margin:0 auto}
+.tree-svg .path line.vis{stroke:var(--rule);stroke-width:3}
+.tree-svg .path line.hit{stroke:transparent;stroke-width:16;cursor:pointer}
+.tree-svg .path.lit line.vis{stroke:var(--verd)}
+.tree-svg .path.sel line.vis{stroke:var(--brass);stroke-width:5}
+.tree-svg .path text{font-family:var(--f-mono);font-size:9px;fill:var(--muted);pointer-events:none}
+.tree-svg .path rect{fill:var(--bg)}
+.tree-svg .node{cursor:pointer}
+.tree-svg .node circle.disc{fill:var(--plate);stroke:var(--ink);stroke-width:1.2}
+.tree-svg .node.lit circle.disc{stroke:var(--verd);stroke-width:2}
+.tree-svg .node.sel circle.disc{fill:var(--brass-soft);stroke:var(--brass);stroke-width:2.5}
+.tree-svg .node text{font-family:var(--f-display);font-size:8.6px;fill:var(--ink);text-anchor:middle;pointer-events:none}
+.tree-svg .node text.n{font-family:var(--f-mono);font-size:7px;fill:var(--muted)}
+.tree-svg .badge{fill:var(--verd)}
+.tree-svg .badge-t{font-family:var(--f-mono);font-size:7.5px;fill:var(--plate);text-anchor:middle}
+.trail{font-family:var(--f-mono);font-size:.74rem;color:var(--muted);overflow-x:auto;white-space:nowrap;padding-bottom:4px}
+.corr{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:10px 0}
+.corr dt{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding-top:3px}
+.corr dd{margin:0}
+
+/* Entries */
+.entry{border-top:1px solid var(--rule);padding:14px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px}
+.entry:first-child{border-top:0}
+.entry .meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.entry .title{font-weight:600}
+.entry .body{grid-column:1/-1;white-space:pre-wrap;min-width:0}
+.entry .tags{grid-column:1/-1}
+.entry .seal{grid-column:1/-1;display:flex;gap:12px;align-items:center;min-width:0}
+.entry .seal .mono{overflow-wrap:anywhere;color:var(--muted);font-size:.7rem}
+.sigil{width:56px;height:56px;flex:0 0 56px}
+.sigil *{fill:none;stroke:var(--brass);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.phase{grid-column:1/-1;display:grid;gap:8px;border-left:2px solid var(--brass);padding-left:12px}
+.phase p{margin:0}
+.kind{font-family:var(--f-mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--brass)}
+
+/* Oracle */
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:4px;overflow:hidden}
+.seg button{background:transparent;border:0;padding:7px 14px;cursor:pointer;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.hex{display:grid;gap:7px;width:150px}
+.hex .ln{height:12px;display:flex;gap:16px;align-items:center;position:relative}
+.hex .ln i{display:block;height:12px;background:var(--ink);flex:1;border-radius:1px}
+.hex .ln.ch i{background:var(--brass)}
+.hex .ln b{position:absolute;right:-26px;font-family:var(--f-mono);font-size:.7rem;font-weight:400;color:var(--brass)}
+.hexes{display:flex;flex-wrap:wrap;gap:36px;align-items:flex-start}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.card{border:1px solid var(--rule);border-radius:6px;padding:14px;background:var(--bg);display:grid;gap:6px;align-content:start}
+.card .numeral{font-family:var(--f-display);font-size:2rem;line-height:1;color:var(--brass)}
+.card.rev .numeral{transform:rotate(180deg);display:inline-block;width:max-content}
+.receipt{font-family:var(--f-mono);font-size:.7rem;color:var(--muted);overflow-wrap:anywhere;border-top:1px dashed var(--rule);padding-top:10px}
+
+/* Sky */
+.hour-now{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;align-items:center}
+.glyph{font-size:3.2rem;line-height:1;color:var(--brass);font-family:"Segoe UI Symbol","Noto Sans Symbols","Apple Symbols",var(--f-body)}
+.hours{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:6px}
+.hr{border:1px solid var(--rule);border-radius:4px;padding:6px 8px;font-size:.85rem;display:grid}
+.hr.now{border-color:var(--brass);background:var(--brass-soft)}
+.hr.past{opacity:.5}
+.hr .mono{font-size:.68rem;color:var(--muted)}
+.moon{display:flex;gap:16px;align-items:center}
+.moon canvas{width:64px;height:64px;flex:0 0 64px}
+
+/* Daemon */
+.q{border-left:3px solid var(--verd);padding:4px 0 4px 14px}
+.q p{margin:0 0 8px;font-style:italic;max-width:60ch}
+.bars{display:grid;grid-template-columns:minmax(0,max-content) 1fr auto;gap:6px 10px;align-items:center}
+.bars .b{height:8px;background:var(--verd);border-radius:2px}
+.bars span{font-size:.85rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.notice{font-size:.85rem;color:var(--muted);border:1px dashed var(--rule);border-radius:4px;padding:8px 12px}
+footer.layers{margin-top:40px;display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center}
+.toast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:4px;font-size:.88rem;z-index:9}
+@media (prefers-reduced-motion:no-preference){.room{animation:fade .25s ease}@keyframes fade{from{opacity:.4}to{opacity:1}}}
+</style>
+
+<header class="bar"><div class="bar-in">
+  <div class="brand"><h1>HERMETIC</h1><div class="now" id="nowline">—</div></div>
+  <nav class="rooms" role="tablist" id="rooms"></nav>
+</div></header>
+<main class="wrap" id="app"></main>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+/* ---------- Correspondence tables (Golden Dawn attributions) ---------- */
+const PLANETS=['Saturn','Jupiter','Mars','Sun','Venus','Mercury','Moon']; // Chaldean order
+const GLYPH={Saturn:'♄',Jupiter:'♃',Mars:'♂',Sun:'☉',Venus:'♀',Mercury:'☿',Moon:'☽'};
+const VS='︎';
+const ELEMENTS=['Fire','Water','Air','Earth'];
+const SIGNS=['Aries','Taurus','Gemini','Cancer','Leo','Virgo','Libra','Scorpio','Sagittarius','Capricorn','Aquarius','Pisces'];
+const SEPH=[
+ {id:'Kether',n:1,title:'Crown',sphere:'Primum Mobile',x:150,y:40},
+ {id:'Chokmah',n:2,title:'Wisdom',sphere:'Zodiac',x:240,y:95},
+ {id:'Binah',n:3,title:'Understanding',sphere:'Saturn',x:60,y:95},
+ {id:'Chesed',n:4,title:'Mercy',sphere:'Jupiter',x:240,y:215},
+ {id:'Geburah',n:5,title:'Severity',sphere:'Mars',x:60,y:215},
+ {id:'Tiphareth',n:6,title:'Beauty',sphere:'Sun',x:150,y:270},
+ {id:'Netzach',n:7,title:'Victory',sphere:'Venus',x:240,y:375},
+ {id:'Hod',n:8,title:'Splendor',sphere:'Mercury',x:60,y:375},
+ {id:'Yesod',n:9,title:'Foundation',sphere:'Moon',x:150,y:440},
+ {id:'Malkuth',n:10,title:'Kingdom',sphere:'Earth',x:150,y:520}];
+const TRUMPS=['The Fool','The Magician','The High Priestess','The Empress','The Emperor','The Hierophant','The Lovers','The Chariot','Strength','The Hermit','Wheel of Fortune','Justice','The Hanged Man','Death','Temperance','The Devil','The Tower','The Star','The Moon','The Sun','Judgement','The World'];
+const ROMAN=['0','I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV','XVI','XVII','XVIII','XIX','XX','XXI'];
+// [path, from, to, Hebrew letter, trump index, attribution, label t]
+const PATHS=[
+ [11,'Kether','Chokmah','Aleph',0,'Air'],[12,'Kether','Binah','Beth',1,'Mercury'],[13,'Kether','Tiphareth','Gimel',2,'Moon',.5],
+ [14,'Chokmah','Binah','Daleth',3,'Venus'],[15,'Chokmah','Tiphareth','Heh',4,'Aries'],[16,'Chokmah','Chesed','Vav',5,'Taurus'],
+ [17,'Binah','Tiphareth','Zayin',6,'Gemini'],[18,'Binah','Geburah','Cheth',7,'Cancer'],[19,'Chesed','Geburah','Teth',8,'Leo'],
+ [20,'Chesed','Tiphareth','Yod',9,'Virgo'],[21,'Chesed','Netzach','Kaph',10,'Jupiter'],[22,'Geburah','Tiphareth','Lamed',11,'Libra'],
+ [23,'Geburah','Hod','Mem',12,'Water'],[24,'Tiphareth','Netzach','Nun',13,'Scorpio'],[25,'Tiphareth','Yesod','Samekh',14,'Sagittarius',.35],
+ [26,'Tiphareth','Hod','Ayin',15,'Capricorn'],[27,'Netzach','Hod','Peh',16,'Mars',.3],[28,'Netzach','Yesod','Tzaddi',17,'Aquarius'],
+ [29,'Netzach','Malkuth','Qoph',18,'Pisces'],[30,'Hod','Yesod','Resh',19,'Sun'],[31,'Hod','Malkuth','Shin',20,'Fire'],
+ [32,'Yesod','Malkuth','Tav',21,'Saturn']
+].map(p=>({n:p[0],a:p[1],b:p[2],letter:p[3],trump:TRUMPS[p[4]],ti:p[4],attr:p[5],t:p[6]||.5}));
+const sephById=Object.fromEntries(SEPH.map(s=>[s.id,s]));
+const pathByTrump=Object.fromEntries(PATHS.map(p=>[p.trump,p]));
+const VOCAB=[...SEPH.map(s=>s.id),...PLANETS,...ELEMENTS,...SIGNS,...TRUMPS];
+
+function sephKeys(s){const k=[s.id];if(PLANETS.includes(s.sphere)||s.sphere==='Earth')k.push(s.sphere);if(s.id==='Chokmah')k.push(...SIGNS);return k}
+function pathKeys(p){return ['Path '+p.n,p.trump,p.attr]}
+
+/* ---------- I Ching ---------- */
+const TRI=['111','100','010','001','000','011','101','110']; // Qian Zhen Kan Gen Kun Xun Li Dui (bottom->top)
+const TRI_NAME=['Heaven','Thunder','Water','Mountain','Earth','Wind','Fire','Lake'];
+const KW=[[1,34,5,26,11,9,14,43],[25,51,3,27,24,42,21,17],[6,40,29,4,7,59,64,47],[33,62,39,52,15,53,56,31],[12,16,8,23,2,20,35,45],[44,32,48,18,46,57,50,28],[13,55,63,22,36,37,30,49],[10,54,60,41,19,61,38,58]];
+const HEX_NAMES=['','The Creative','The Receptive','Difficulty at the Beginning','Youthful Folly','Waiting','Conflict','The Army','Holding Together','Small Taming','Treading','Peace','Standstill','Fellowship','Great Possession','Modesty','Enthusiasm','Following','Work on the Decayed','Approach','Contemplation','Biting Through','Grace','Splitting Apart','Return','Innocence','Great Taming','Nourishment','Great Exceeding','The Abysmal','The Clinging','Influence','Duration','Retreat','Great Power','Progress','Darkening of the Light','The Family','Opposition','Obstruction','Deliverance','Decrease','Increase','Breakthrough','Coming to Meet','Gathering Together','Pushing Upward','Oppression','The Well','Revolution','The Cauldron','The Arousing','Keeping Still','Development','The Marrying Maiden','Abundance','The Wanderer','The Gentle','The Joyous','Dispersion','Limitation','Inner Truth','Small Exceeding','After Completion','Before Completion'];
+function hexOf(bits){const lo=TRI.indexOf(bits.slice(0,3).join('')),up=TRI.indexOf(bits.slice(3).join(''));return {n:KW[lo][up],lower:TRI_NAME[lo],upper:TRI_NAME[up]}}
+
+/* ---------- Entropy ---------- */
+function bytes(n){const b=new Uint8Array(n);crypto.getRandomValues(b);return b}
+function hex(b){return [...b].map(x=>x.toString(16).padStart(2,'0')).join('')}
+function randInt(n,log){const lim=256-(256%n);for(;;){const b=bytes(1)[0];log.push(b);if(b<lim)return b%n}}
+async function sha256(str){
+  try{const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(str));return hex(new Uint8Array(d))}
+  catch{let h=2166136261>>>0,out='';for(let r=0;r<8;r++){for(const c of str+r){h^=c.charCodeAt(0);h=Math.imul(h,16777619)>>>0}out+=h.toString(16).padStart(8,'0')}return out}
+}
+
+/* ---------- Sky: sunrise, planetary hours, moon ---------- */
+const RAD=Math.PI/180;
+function sunTimes(y,m,d,lat,lon){
+  const J=Date.UTC(y,m,d,12)/864e5+2440587.5;
+  const n=Math.round(J-2451545);
+  const Js=n-lon/360;
+  const M=(357.5291+0.98560028*Js)%360;
+  const C=1.9148*Math.sin(M*RAD)+0.02*Math.sin(2*M*RAD)+0.0003*Math.sin(3*M*RAD);
+  const L=(M+C+180+102.9372)%360;
+  const Jt=2451545+Js+0.0053*Math.sin(M*RAD)-0.0069*Math.sin(2*L*RAD);
+  const sd=Math.sin(L*RAD)*Math.sin(23.4397*RAD),cd=Math.cos(Math.asin(sd));
+  let cw=(Math.sin(-0.833*RAD)-Math.sin(lat*RAD)*sd)/(Math.cos(lat*RAD)*cd);
+  cw=Math.max(-1,Math.min(1,cw));
+  const w=Math.acos(cw)/RAD;
+  const ms=j=>(j-2440587.5)*864e5;
+  return {rise:ms(Jt-w/360),set:ms(Jt+w/360)};
+}
+const DAY_RULER=['Sun','Moon','Mars','Mercury','Jupiter','Venus','Saturn'];
+function planetaryDay(date,loc){ // date = local calendar day
+  const y=date.getFullYear(),m=date.getMonth(),d=date.getDate();
+  const t=sunTimes(y,m,d,loc.lat,loc.lon);
+  const nd=new Date(y,m,d+1),t2=sunTimes(nd.getFullYear(),nd.getMonth(),nd.getDate(),loc.lat,loc.lon);
+  const ruler=DAY_RULER[date.getDay()],start=PLANETS.indexOf(ruler);
+  const dl=(t.set-t.rise)/12,nl=(t2.rise-t.set)/12,slots=[];
+  for(let i=0;i<24;i++){
+    const s=i<12?t.rise+i*dl:t.set+(i-12)*nl;
+    slots.push({i,start:s,end:s+(i<12?dl:nl),planet:PLANETS[(start+i)%7],night:i>=12});
+  }
+  return {ruler,rise:t.rise,set:t.set,slots,date:new Date(y,m,d)};
+}
+function currentPlanetaryDay(now,loc){
+  const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  const pd=planetaryDay(today,loc);
+  if(now.getTime()<pd.rise)return planetaryDay(new Date(today.getFullYear(),today.getMonth(),today.getDate()-1),loc);
+  return pd;
+}
+function nextPlanetHour(planet,loc){
+  const now=new Date(),base=currentPlanetaryDay(now,loc).date;
+  for(let k=0;k<4;k++){const pd=planetaryDay(new Date(base.getFullYear(),base.getMonth(),base.getDate()+k),loc);
+    const s=pd.slots.find(x=>x.planet===planet&&x.start>now.getTime());if(s)return s.start}
+  return null;
+}
+const SYN=29.530588853,NEW_REF=Date.UTC(2000,0,6,18,14);
+function moonAge(t){return(((t-NEW_REF)/864e5)%SYN+SYN)%SYN}
+function moonInfo(t){
+  const a=moonAge(t),f=(1-Math.cos(2*Math.PI*a/SYN))/2;
+  const names=[[1.85,'New Moon'],[5.54,'Waxing Crescent'],[9.23,'First Quarter'],[12.92,'Waxing Gibbous'],[16.61,'Full Moon'],[20.3,'Waning Gibbous'],[23.99,'Last Quarter'],[27.68,'Waning Crescent'],[30,'New Moon']];
+  const name=names.find(x=>a<x[0])[1];
+  const nextNew=t+(SYN-a)*864e5,nextFull=t+((a<SYN/2?SYN/2-a:SYN-a+SYN/2))*864e5;
+  return {age:a,illum:f,name,nextNew,nextFull,waxing:a<SYN/2};
+}
+
+/* ---------- State ---------- */
+const S={room:'tree',sel:{type:'seph',id:'Tiphareth'},trail:['Tiphareth'],filter:null,
+  entries:[],examples:[],loaded:false,mode:'memory',col:null,
+  oracle:{sys:'iching',q:'',result:null,count:3},
+  compose:{kind:'note',title:'',text:'',tags:[],resurface:''},
+  drafts:{}, loc:{lat:38.67,lon:-89.98,name:'Metro East, IL'}};
+try{const l=JSON.parse(localStorage.getItem('hermetic.loc')||'null');if(l&&isFinite(l.lat)&&isFinite(l.lon))S.loc=l}catch{}
+try{const r=localStorage.getItem('hermetic.room');if(r)S.room=r}catch{}
+
+const DAY=864e5;
+function exampleEntries(){
+  const n=Date.now();
+  return [
+   {id:'ex1',example:true,kind:'dream',title:'Lighthouse stair',text:'Climbing a spiral stair inside a lighthouse. A lantern at the top I could see but never reach.',tags:['The Hermit','Yesod','Moon'],createdAt:n-9*DAY},
+   {id:'ex2',example:true,kind:'reading',title:'Three trumps on solitude',text:'Situation: The Hermit\nObstacle: The Tower\nCounsel: Temperance',tags:['The Hermit','The Tower','Temperance'],createdAt:n-6*DAY,reading:{system:'tarot',entropy:'example'}},
+   {id:'ex3',example:true,kind:'ritual',title:'Mars-hour cord cutting',status:'sealed',phases:{intention:'Release the old resentment toward the people who left.',working:'Candle, iron nail, spoken names.',closing:'Grounded, ate bread, thanked the work.'},tags:['Geburah','Mars'],createdAt:n-4*DAY},
+   {id:'ex4',example:true,kind:'note',title:'The lantern again',text:'Kept thinking about the lantern. Solitude feels different lately, less like exile.',tags:['The Hermit','Tiphareth'],createdAt:n-2*DAY,resurfaceAt:n-3600e3,resurfaceLabel:'next Moon hour'}
+  ];
+}
+S.examples=exampleEntries();
+(async()=>{const e=S.examples[2];e.seal={hash:await sha256(canon(e)),at:e.createdAt+3600e3};render()})();
+function canon(e){return JSON.stringify({kind:e.kind,title:e.title,phases:e.phases,tags:e.tags,createdAt:e.createdAt})}
+function all(){return S.entries.length?S.entries:S.examples}
+
+/* ---------- Store (private per-viewer db, memory fallback) ---------- */
+async function initStore(){
+  try{
+    if(!window.claude||!window.claude.use){S.loaded=true;render();return}
+    const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);
+    if(!db||!user){S.loaded=true;render();return}
+    const uid=await user.id(); if(!uid){S.loaded=true;render();return}
+    S.col=db.collection('data/users/'+uid); S.mode='db';
+    S.col.onSnapshot(snap=>{S.entries=snap.docs.map(d=>({id:d.id,...d.data()}));S.loaded=true;render()},
+      ()=>{S.mode='memory';S.col=null;S.loaded=true;render()});
+  }catch{S.loaded=true;render()}
+}
+async function save(e){
+  const body=JSON.parse(JSON.stringify(e));delete body.id;
+  if(S.col){try{await S.col.doc(e.id).set(body)}catch(err){toast(err&&err.code==='quota_exceeded'?'The journal is full. Delete old entries to add more.':'Could not save. Try again in a moment.');return false}}
+  else{const i=S.entries.findIndex(x=>x.id===e.id);if(i>=0)S.entries[i]=e;else S.entries.push(e);render()}
+  return true;
+}
+async function remove(id){
+  if(S.col){try{await S.col.doc(id).delete()}catch{toast('Could not delete. Try again.')}}
+  else{S.entries=S.entries.filter(x=>x.id!==id);render()}
+}
+function newId(){return 'e'+Date.now().toString(36)+hex(bytes(3))}
+
+/* ---------- Helpers ---------- */
+const $=s=>document.querySelector(s);
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function fmtTime(t){return new Date(t).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}
+function fmtDate(t){return new Date(t).toLocaleDateString([],{month:'short',day:'numeric'})+' · '+fmtTime(t)}
+function rel(t){const d=t-Date.now(),a=Math.abs(d),h=a/3600e3;const s=h<1?Math.round(a/6e4)+' min':h<48?Math.round(h)+' h':Math.round(h/24)+' days';return d>0?'in '+s:s+' ago'}
+let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,2600)}
+function g(p){return GLYPH[p]?GLYPH[p]+VS:''}
+function matches(e,keys){return e.tags&&e.tags.some(t=>keys.includes(t))}
+
+/* ---------- Sigil ---------- */
+const GRID=[[0,0],[1,0],[2,0],[0,1],[1,1],[2,1],[0,2],[1,2],[2,2]];
+function sigil(h){
+  if(!h)return '';
+  const seq=[];for(const c of h.slice(0,14)){const v=parseInt(c,16)%9;if(seq[seq.length-1]!==v)seq.push(v);if(seq.length>=6)break}
+  const pt=i=>[10+GRID[i][0]*18,10+GRID[i][1]*18];
+  const pts=seq.map(pt);
+  const [ax,ay]=pts[pts.length-1],[bx,by]=pts[pts.length-2]||[ax,ay-1];
+  const dx=ax-bx,dy=ay-by,L=Math.hypot(dx,dy)||1,nx=-dy/L*5,ny=dx/L*5;
+  return `<svg class="sigil" viewBox="0 0 56 56" aria-label="Sigil generated from the seal hash"><polyline points="${pts.map(p=>p.join(',')).join(' ')}"/><circle cx="${pts[0][0]}" cy="${pts[0][1]}" r="3.2"/><line x1="${ax-nx}" y1="${ay-ny}" x2="${ax+nx}" y2="${ay+ny}"/></svg>`;
+}
+
+/* ---------- Render ---------- */
+const ROOMS=[['tree','Tree'],['journal','Grimoire'],['oracle','Oracle'],['sky','Sky'],['daemon','Daemon']];
+function renderNav(){
+  $('#rooms').innerHTML=ROOMS.map(([k,l])=>`<button role="tab" aria-selected="${S.room===k}" data-act="room" data-v="${k}">${l}</button>`).join('');
+}
+function renderNow(){
+  try{const now=new Date(),pd=currentPlanetaryDay(now,S.loc),s=pd.slots.find(x=>now>=x.start&&now<x.end);const m=moonInfo(now.getTime());
+  $('#nowline').innerHTML=`${s?g(s.planet)+' '+s.planet+' hour':''}<br>${m.name}`}catch{}
+}
+function render(){
+  renderNav();renderNow();
+  const v={tree:viewTree,journal:viewJournal,oracle:viewOracle,sky:viewSky,daemon:viewDaemon}[S.room]||viewTree;
+  const active=document.activeElement&&document.activeElement.id;
+  $('#app').innerHTML=`<section class="room">${v()}</section>${footer()}`;
+  if(active&&document.getElementById(active)){const el=document.getElementById(active);el.focus();if(el.setSelectionRange&&el.value!=null){const l=el.value.length;try{el.setSelectionRange(l,l)}catch{}}}
+  if(S.room==='sky')drawMoon();
+}
+function footer(){
+  const store=S.mode==='db'?'Entries are private to you and kept across visits.':'Entries are kept in this tab only.';
+  return `<footer class="layers"><span class="label">Monad · storage</span><span class="label">Logos · syntax</span><span class="label">Sophia · semantics</span></footer><p class="label" style="text-align:center;margin-top:8px">${store}</p>`;
+}
+function exampleNote(){return !S.entries.length?`<p class="notice">The entries shown are examples so the rooms have something to show. They disappear once you save your first entry.</p>`:''}
+
+function viewTree(){
+  const E=all();
+  const lines=PATHS.map(p=>{const A=sephById[p.a],B=sephById[p.b];
+    const lit=E.some(e=>matches(e,pathKeys(p))),sel=S.sel.type==='path'&&S.sel.id===p.n;
+    const lx=A.x+(B.x-A.x)*p.t,ly=A.y+(B.y-A.y)*p.t;
+    return `<g class="path${lit?' lit':''}${sel?' sel':''}" data-act="path" data-v="${p.n}" role="button" aria-label="Path ${p.n}, ${p.trump}">
+      <line class="vis" x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}"/><line class="hit" x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}"/>
+      <rect x="${lx-8}" y="${ly-6}" width="16" height="11" rx="2"/><text x="${lx}" y="${ly+3}" text-anchor="middle">${p.n}</text></g>`}).join('');
+  const nodes=SEPH.map(s=>{const c=E.filter(e=>matches(e,sephKeys(s))).length,sel=S.sel.type==='seph'&&S.sel.id===s.id;
+    return `<g class="node${c?' lit':''}${sel?' sel':''}" data-act="seph" data-v="${s.id}" role="button" tabindex="0" aria-label="${s.id}, ${s.title}">
+      <circle class="disc" cx="${s.x}" cy="${s.y}" r="24"/><text class="n" x="${s.x}" y="${s.y-8}">${s.n}</text><text x="${s.x}" y="${s.y+5}">${s.id}</text>
+      ${c?`<circle class="badge" cx="${s.x+18}" cy="${s.y-18}" r="7"/><text class="badge-t" x="${s.x+18}" y="${s.y-15.5}">${c}</text>`:''}</g>`}).join('');
+  return `<h2>The Tree</h2><p class="lede">Every entry lives where its correspondences meet. Tap a sphere or a path to see what has gathered there.</p>
+  ${exampleNote()}
+  <div class="tree-grid" style="margin-top:14px">
+    <div><svg class="tree-svg" viewBox="20 8 260 548" role="group" aria-label="Tree of Life">${lines}${nodes}</svg></div>
+    <div class="stack" style="min-width:0">
+      <div><span class="label">Trail</span><div class="trail">${S.trail.map(esc).join(' → ')}</div></div>
+      ${S.sel.type==='seph'?sephPanel(sephById[S.sel.id]):pathPanel(PATHS.find(p=>p.n===S.sel.id))}
+    </div></div>`;
+}
+function entryMini(list){
+  if(!list.length)return `<p class="lede" style="margin:6px 0 0">Nothing has gathered here yet.</p>`;
+  return list.sort((a,b)=>b.createdAt-a.createdAt).map(e=>`<div class="entry" style="grid-template-columns:1fr"><div class="meta"><span class="kind">${e.kind}</span><span class="title">${esc(e.title||'Untitled')}</span>${e.example?'<span class="pill ex">example</span>':''}</div><div class="mono" style="color:var(--muted)">${fmtDate(e.createdAt)} · ${e.tags.map(esc).join(', ')}</div></div>`).join('');
+}
+function sephPanel(s){
+  const E=all().filter(e=>matches(e,sephKeys(s)));
+  const outs=PATHS.filter(p=>p.a===s.id||p.b===s.id);
+  return `<div class="plate"><span class="label">Sephirah ${s.n}</span><h3 style="font-size:1.5rem;margin-top:2px">${s.id} · ${s.title}</h3>
+  <dl class="corr"><dt>Sphere</dt><dd>${g(s.sphere)} ${s.sphere}</dd><dt>Matches</dt><dd class="mono">${s.id==='Chokmah'?'Chokmah, all twelve signs':sephKeys(s).join(', ')}</dd></dl>
+  <span class="label">Paths from here</span><div class="row" style="margin:6px 0 12px">${outs.map(p=>`<button class="chip" data-act="path" data-v="${p.n}">${p.n} · ${p.trump}</button>`).join('')}</div>
+  <span class="label">Gathered here · ${E.length}</span>${entryMini(E)}
+  <div class="row" style="margin-top:12px"><button class="btn ghost" data-act="writeat" data-v="${s.id}">Write an entry here</button></div></div>`;
+}
+function pathPanel(p){
+  const E=all().filter(e=>matches(e,pathKeys(p)));
+  return `<div class="plate"><span class="label">Path ${p.n} · ${p.letter}</span><h3 style="font-size:1.5rem;margin-top:2px">${ROMAN[p.ti]} · ${p.trump}</h3>
+  <dl class="corr"><dt>Letter</dt><dd>${p.letter}</dd><dt>Attribution</dt><dd>${g(p.attr)} ${p.attr}</dd><dt>Joins</dt><dd>${p.a} and ${p.b}</dd></dl>
+  <div class="row" style="margin:6px 0 12px"><button class="chip" data-act="seph" data-v="${p.a}">Go to ${p.a}</button><button class="chip" data-act="seph" data-v="${p.b}">Go to ${p.b}</button></div>
+  <span class="label">Gathered here · ${E.length}</span>${entryMini(E)}
+  <div class="row" style="margin-top:12px"><button class="btn ghost" data-act="writeat" data-v="${esc(p.trump)}">Write an entry here</button></div></div>`;
+}
+
+const RESURFACE=[['','Do not resurface'],...PLANETS.map(p=>['hour:'+p,'Next '+p+' hour']),['moon:new','Next new moon'],['moon:full','Next full moon']];
+function viewJournal(){
+  const c=S.compose;
+  let list=all().slice().sort((a,b)=>b.createdAt-a.createdAt);
+  if(S.filter)list=list.filter(e=>e.tags.includes(S.filter));
+  return `<h2>Grimoire</h2><p class="lede">Notes, dreams, readings and rituals. A ritual stays open until you seal it; the seal is a hash of the whole working, drawn as its sigil.</p>
+  <div class="plate stack">
+    <div class="seg" role="group" aria-label="Entry kind">${['note','dream','ritual'].map(k=>`<button aria-pressed="${c.kind===k}" data-act="kind" data-v="${k}">${k[0].toUpperCase()+k.slice(1)}</button>`).join('')}</div>
+    <div class="field"><label class="label" for="c-title">Title</label><input type="text" id="c-title" data-bind="title" value="${esc(c.title)}" placeholder="${c.kind==='ritual'?'Name the working':'A few words'}"></div>
+    <div class="field"><label class="label" for="c-text">${c.kind==='ritual'?'Intention':'Text'}</label><textarea id="c-text" data-bind="text" placeholder="${c.kind==='ritual'?'What is this working for?':'What happened, what you noticed'}">${esc(c.text)}</textarea></div>
+    <div class="field"><label class="label" for="c-tag">Correspondences</label>
+      <div class="row">${c.tags.map(t=>`<button class="chip on" data-act="untag" data-v="${esc(t)}">${esc(t)} <span class="x">×</span></button>`).join('')}</div>
+      <input type="text" id="c-tag" list="vocab" placeholder="Type a sphere, planet, sign, element or trump, then Enter">
+      <datalist id="vocab">${VOCAB.map(v=>`<option value="${esc(v)}">`).join('')}</datalist></div>
+    <div class="field"><label class="label" for="c-res">Celestial cron</label><select id="c-res" data-bind="resurface">${RESURFACE.map(([v,l])=>`<option value="${v}"${c.resurface===v?' selected':''}>${l}</option>`).join('')}</select></div>
+    <div class="row"><button class="btn" data-act="commit"${!S.loaded?' disabled':''}>${c.kind==='ritual'?'Open the ritual':'Save entry'}</button></div>
+  </div>
+  <div class="row" style="margin:22px 0 4px;justify-content:space-between"><span class="label">${list.length} entr${list.length===1?'y':'ies'}${S.filter?' tagged '+esc(S.filter):''}</span>${S.filter?`<button class="chip" data-act="filter" data-v="">Clear filter ×</button>`:''}</div>
+  ${exampleNote()}
+  <div>${list.map(entryCard).join('')||'<p class="lede">No entries match.</p>'}</div>`;
+}
+function entryCard(e){
+  const ritual=e.kind==='ritual',open=ritual&&e.status!=='sealed';
+  const d=S.drafts[e.id]||{};
+  let body='';
+  if(ritual){
+    const ph=e.phases||{};
+    body=`<div class="phase"><div><span class="label">Intention</span><p>${esc(ph.intention)}</p></div>
+      ${open?`<div class="field"><label class="label" for="w-${e.id}">Working</label><textarea id="w-${e.id}" data-draft="${e.id}" data-k="working">${esc(d.working??ph.working??'')}</textarea></div>
+      <div class="field"><label class="label" for="cl-${e.id}">Closing</label><textarea id="cl-${e.id}" data-draft="${e.id}" data-k="closing" placeholder="How you closed. Required to seal.">${esc(d.closing??ph.closing??'')}</textarea></div>
+      <div class="row"><button class="btn brass" data-act="seal" data-v="${e.id}">Seal the working</button><span class="mono" style="color:var(--muted)">Sealing locks the record.</span></div>`
+      :`<div><span class="label">Working</span><p>${esc(ph.working)}</p></div><div><span class="label">Closing</span><p>${esc(ph.closing)}</p></div>`}</div>`;
+  } else body=`<div class="body">${esc(e.text)}</div>`;
+  return `<article class="entry">
+    <div class="meta"><span class="kind">${e.kind}</span><span class="title">${esc(e.title||'Untitled')}</span>
+      ${ritual?`<span class="pill ${open?'open':'sealed'}">${open?'open':'sealed'}</span>`:''}${e.example?'<span class="pill ex">example</span>':''}</div>
+    <div class="mono" style="color:var(--muted);text-align:right">${fmtDate(e.createdAt)}</div>
+    ${body}
+    <div class="tags row">${(e.tags||[]).map(t=>`<button class="chip" data-act="filter" data-v="${esc(t)}">${esc(t)}</button>`).join('')}
+      ${e.resurfaceAt?`<span class="mono" style="color:var(--brass)">resurfaces ${esc(e.resurfaceLabel||'')} · ${rel(e.resurfaceAt)}</span>`:''}</div>
+    ${e.seal?`<div class="seal">${sigil(e.seal.hash)}<div style="min-width:0"><span class="label">Seal · SHA-256 · ${fmtDate(e.seal.at)}</span><div class="mono">${e.seal.hash}</div></div></div>`:''}
+    ${e.example?'':`<div style="grid-column:1/-1"><button class="chip" data-act="del" data-v="${e.id}">${S.confirmDel===e.id?'Tap again to delete':'Delete'}</button></div>`}
+  </article>`;
+}
+
+function viewOracle(){
+  const o=S.oracle;
+  return `<h2>Oracle</h2><p class="lede">Every draw uses your device's cryptographic randomness and prints its receipt, so a reading can be checked later.</p>
+  <div class="plate stack">
+    <div class="seg" role="group" aria-label="System"><button aria-pressed="${o.sys==='iching'}" data-act="sys" data-v="iching">I Ching</button><button aria-pressed="${o.sys==='tarot'}" data-act="sys" data-v="tarot">Tarot trumps</button></div>
+    <div class="field"><label class="label" for="o-q">Question</label><input type="text" id="o-q" data-obind="q" value="${esc(o.q)}" placeholder="What do I need to see about…"></div>
+    ${o.sys==='tarot'?`<div class="seg" role="group" aria-label="Spread"><button aria-pressed="${o.count===1}" data-act="count" data-v="1">One card</button><button aria-pressed="${o.count===3}" data-act="count" data-v="3">Three cards</button></div>`:`<p class="mono" style="margin:0;color:var(--muted)">Yarrow-stalk odds per line: 6 · 1/16 &nbsp; 7 · 5/16 &nbsp; 8 · 7/16 &nbsp; 9 · 3/16</p>`}
+    <div class="row"><button class="btn" data-act="cast">${o.sys==='iching'?'Cast the hexagram':'Draw'}</button></div>
+  </div>
+  ${o.result?oracleResult(o.result):''}`;
+}
+function hexLines(lines,changedView){
+  return `<div class="hex">${lines.slice().reverse().map(v=>{const yang=changedView?(v===7||v===6):(v===7||v===9);const ch=!changedView&&(v===6||v===9);
+    return `<div class="ln${ch?' ch':''}">${yang?'<i></i>':'<i></i><i></i>'}${ch?`<b>${v}</b>`:''}</div>`}).join('')}</div>`;
+}
+function oracleResult(r){
+  if(r.system==='iching'){
+    const A=r.primary,B=r.secondary;
+    return `<div class="plate stack" style="margin-top:16px">
+      ${r.q?`<p style="margin:0;font-style:italic">${esc(r.q)}</p>`:''}
+      <div class="hexes"><div class="stack" style="gap:8px">${hexLines(r.lines,false)}<div><span class="label">Hexagram ${A.n}</span><h3 style="margin:2px 0 0">${HEX_NAMES[A.n]}</h3><span class="mono" style="color:var(--muted)">${A.upper} over ${A.lower}</span></div></div>
+      ${B?`<div class="stack" style="gap:8px">${hexLines(r.lines,true)}<div><span class="label">Becoming ${B.n}</span><h3 style="margin:2px 0 0">${HEX_NAMES[B.n]}</h3><span class="mono" style="color:var(--muted)">${B.upper} over ${B.lower}</span></div></div>`:''}</div>
+      <p class="mono" style="margin:0">Lines, bottom to top: ${r.lines.join(' ')}${r.changing.length?` · changing at ${r.changing.join(', ')}`:' · no changing lines'}</p>
+      <div class="receipt">Receipt · ${fmtDate(r.at)} · entropy ${r.entropy}</div>
+      <div class="row"><button class="btn ghost" data-act="keep">Save to Grimoire</button></div></div>`;
+  }
+  const pos=r.cards.length===3?['Situation','Obstacle','Counsel']:['Card'];
+  return `<div class="plate stack" style="margin-top:16px">
+    ${r.q?`<p style="margin:0;font-style:italic">${esc(r.q)}</p>`:''}
+    <div class="cards">${r.cards.map((c,i)=>{const p=pathByTrump[c.name];return `<div class="card${c.rev?' rev':''}"><span class="label">${pos[i]}</span><span class="numeral">${ROMAN[TRUMPS.indexOf(c.name)]}</span><strong>${c.name}</strong><span class="mono" style="color:var(--muted)">${c.rev?'Reversed · ':''}Path ${p.n} · ${p.attr}</span><button class="chip" data-act="gopath" data-v="${p.n}">Find on the Tree</button></div>`}).join('')}</div>
+    <div class="receipt">Receipt · ${fmtDate(r.at)} · entropy ${r.entropy}</div>
+    <div class="row"><button class="btn ghost" data-act="keep">Save to Grimoire</button></div></div>`;
+}
+
+function viewSky(){
+  const now=new Date(),pd=currentPlanetaryDay(now,S.loc),cur=pd.slots.find(x=>now>=x.start&&now<x.end),m=moonInfo(now.getTime());
+  return `<h2>Sky</h2><p class="lede">Planetary hours divide daylight and night into twelve unequal hours each, ruled in Chaldean order. The Grimoire's celestial cron schedules against this clock.</p>
+  <div class="plate stack">
+    ${cur?`<div class="hour-now"><span class="glyph" aria-hidden="true">${g(cur.planet)}</span><div><span class="label">Hour of ${cur.night?'night':'day'} ${cur.i%12+1} · day of ${pd.ruler}</span><h3 style="font-size:1.7rem;margin:2px 0">${cur.planet} hour</h3><span class="mono">${fmtTime(cur.start)} – ${fmtTime(cur.end)} · ends ${rel(cur.end)}</span></div></div>`:''}
+    <div class="moon"><canvas id="moon" width="128" height="128" aria-label="Moon phase"></canvas><div><span class="label">Moon · ${(m.illum*100).toFixed(0)}% lit · day ${m.age.toFixed(1)}</span><h3 style="margin:2px 0">${m.name}</h3><span class="mono">New ${fmtDate(m.nextNew)} · Full ${fmtDate(m.nextFull)}</span></div></div>
+  </div>
+  <div class="row" style="margin:22px 0 8px;justify-content:space-between"><span class="label">Sunrise ${fmtTime(pd.rise)} · Sunset ${fmtTime(pd.set)}</span></div>
+  <div class="hours">${pd.slots.map(s=>`<div class="hr${s===cur?' now':''}${s.end<now.getTime()?' past':''}"><span>${g(s.planet)} ${s.planet}</span><span class="mono">${s.night?'N':'D'}${s.i%12+1} · ${fmtTime(s.start)}</span></div>`).join('')}</div>
+  <div class="plate stack" style="margin-top:22px"><span class="label">Location for sunrise and sunset</span>
+    <div class="two"><div class="field"><label class="label" for="lat">Latitude</label><input type="number" step="0.01" id="lat" value="${S.loc.lat}"></div><div class="field"><label class="label" for="lon">Longitude (east positive)</label><input type="number" step="0.01" id="lon" value="${S.loc.lon}"></div></div>
+    <div class="row"><button class="btn ghost" data-act="setloc">Use these coordinates</button><span class="mono" style="color:var(--muted)">${esc(S.loc.name||'Custom')}</span></div></div>`;
+}
+function drawMoon(){
+  const c=document.getElementById('moon');if(!c)return;const x=c.getContext('2d'),m=moonInfo(Date.now()),cs=getComputedStyle(document.documentElement);
+  const lit=cs.getPropertyValue('--brass').trim(),dark=cs.getPropertyValue('--rule').trim(),R=56,cx=64,cy=64;
+  x.clearRect(0,0,128,128);x.fillStyle=dark;x.beginPath();x.arc(cx,cy,R,0,2*Math.PI);x.fill();
+  const k=Math.cos(2*Math.PI*m.age/SYN); // terminator position: 1 at new, -1 at full
+  x.fillStyle=lit;
+  for(let dy=-R;dy<R;dy++){const w=Math.sqrt(R*R-(dy+.5)*(dy+.5)),t=w*k;
+    if(m.waxing){if(t<w)x.fillRect(cx+t,cy+dy,w-t,1)}else{if(-t>-w)x.fillRect(cx-w,cy+dy,w-t,1)}}
+}
+
+function viewDaemon(){
+  const now=Date.now(),E=all(),recent=E.filter(e=>now-e.createdAt<30*DAY);
+  const freq={};recent.forEach(e=>e.tags.forEach(t=>freq[t]=(freq[t]||0)+1));
+  const ranked=Object.entries(freq).sort((a,b)=>b[1]-a[1]);
+  const qs=ranked.filter(([,n])=>n>=3).slice(0,3).map(([t,n])=>{
+    const co={};recent.filter(e=>e.tags.includes(t)).forEach(e=>e.tags.forEach(u=>{if(u!==t)co[u]=(co[u]||0)+1}));
+    const best=Object.entries(co).sort((a,b)=>b[1]-a[1])[0];
+    const kinds=[...new Set(recent.filter(e=>e.tags.includes(t)).map(e=>e.kind))];
+    return `<div class="q"><p>${esc(t)} has appeared ${n} times in the last 30 days${best?`, most often alongside ${esc(best[0])}`:''}, across ${kinds.join(', ')} entries. What do you notice when you read them side by side?</p><button class="chip" data-act="filterjump" data-v="${esc(t)}">Read the ${n} entries</button></div>`});
+  const due=E.filter(e=>e.resurfaceAt&&e.resurfaceAt<=now),up=E.filter(e=>e.resurfaceAt&&e.resurfaceAt>now).sort((a,b)=>a.resurfaceAt-b.resurfaceAt);
+  const max=ranked.length?ranked[0][1]:1;
+  return `<h2>Daemon</h2><p class="lede">It counts what recurs and asks about it. It never tells you what a pattern means.</p>
+  ${exampleNote()}
+  <div class="stack">
+  <div class="plate stack"><span class="label">Resurfaced now · ${due.length}</span>
+    ${due.length?due.map(e=>`<div class="entry" style="grid-template-columns:minmax(0,1fr) auto;padding:8px 0"><div><span class="kind">${e.kind}</span> <span class="title">${esc(e.title)}</span><div class="mono" style="color:var(--muted)">Scheduled for the ${esc(e.resurfaceLabel||'')}, ${rel(e.resurfaceAt)}</div><div class="body" style="margin-top:4px">${esc(e.text||e.phases&&e.phases.intention||'')}</div></div><div>${e.example?'':`<button class="chip" data-act="dismiss" data-v="${e.id}">Done</button>`}</div></div>`).join(''):'<p class="lede" style="margin:0">Nothing is due.</p>'}
+    ${up.length?`<span class="label">Coming up</span>${up.slice(0,4).map(e=>`<div class="mono">${esc(e.title)} · ${esc(e.resurfaceLabel)} · ${rel(e.resurfaceAt)}</div>`).join('')}`:''}</div>
+  <div class="plate stack"><span class="label">Questions</span>${qs.length?qs.join(''):'<p class="lede" style="margin:0">No correspondence has recurred three times this month yet.</p>'}</div>
+  <div class="plate stack"><span class="label">Frequency · last 30 days</span>
+    ${ranked.length?`<div class="bars">${ranked.slice(0,10).map(([t,n])=>`<span>${esc(t)}</span><div class="b" style="width:${n/max*100}%"></div><span class="mono">${n}</span>`).join('')}</div>`:'<p class="lede" style="margin:0">No entries in the last 30 days.</p>'}</div>
+  </div>`;
+}
+
+/* ---------- Actions ---------- */
+function go(room){S.room=room;try{localStorage.setItem('hermetic.room',room)}catch{};render();window.scrollTo(0,0)}
+function selectSeph(id){if(S.trail[S.trail.length-1]!==id)S.trail.push(id);S.trail=S.trail.slice(-12);S.sel={type:'seph',id};render()}
+function selectPath(n){n=+n;if(S.trail[S.trail.length-1]!=='·'+n)S.trail.push('·'+n);S.trail=S.trail.slice(-12);S.sel={type:'path',id:n};render()}
+function resurfaceTime(v){
+  if(!v)return null;const [k,a]=v.split(':');
+  if(k==='hour')return {at:nextPlanetHour(a,S.loc),label:'next '+a+' hour'};
+  const m=moonInfo(Date.now());return a==='new'?{at:m.nextNew,label:'next new moon'}:{at:m.nextFull,label:'next full moon'};
+}
+function addTag(v){v=v.trim();if(!v)return;const hit=VOCAB.find(x=>x.toLowerCase()===v.toLowerCase())||v;if(!S.compose.tags.includes(hit))S.compose.tags.push(hit);render();const i=$('#c-tag');if(i){i.value='';i.focus()}}
+async function commit(){
+  const c=S.compose;const pending=$('#c-tag');if(pending&&pending.value.trim())addTag(pending.value);
+  if(!c.text.trim()){toast(c.kind==='ritual'?'Write the intention first.':'Write something first.');return}
+  const r=resurfaceTime(c.resurface);
+  const e={id:newId(),kind:c.kind,title:c.title.trim()||(c.kind==='ritual'?'Untitled working':'Untitled'),tags:c.tags.slice(),createdAt:Date.now()};
+  if(c.kind==='ritual'){e.status='open';e.phases={intention:c.text.trim(),working:'',closing:''}}else e.text=c.text.trim();
+  if(r&&r.at){e.resurfaceAt=r.at;e.resurfaceLabel=r.label}
+  if(await save(e)){S.compose={kind:c.kind,title:'',text:'',tags:[],resurface:''};toast(c.kind==='ritual'?'Ritual opened':'Saved');render()}
+}
+async function seal(id){
+  const e=S.entries.find(x=>x.id===id);if(!e)return;const d=S.drafts[id]||{};
+  const ph={...e.phases,working:(d.working??e.phases.working??'').trim(),closing:(d.closing??e.phases.closing??'').trim()};
+  if(!ph.closing){toast('Write how you closed before sealing.');return}
+  const n={...e,phases:ph,status:'sealed'};n.seal={hash:await sha256(canon(n)),at:Date.now()};
+  if(await save(n)){delete S.drafts[id];toast('Sealed');render()}
+}
+function cast(){
+  const o=S.oracle,log=[];
+  if(o.sys==='iching'){
+    const b=bytes(6),lines=[...b].map(x=>{const v=x&15;return v===0?6:v<=5?7:v<=12?8:9});
+    const prim=lines.map(v=>v===7||v===9?'1':'0'),sec=lines.map(v=>v===7||v===6?'1':'0');
+    const changing=lines.map((v,i)=>v===6||v===9?i+1:0).filter(Boolean);
+    o.result={system:'iching',q:o.q.trim(),lines,changing,primary:hexOf(prim),secondary:changing.length?hexOf(sec):null,entropy:hex(b),at:Date.now()};
+  }else{
+    const deck=TRUMPS.slice();for(let i=deck.length-1;i>0;i--){const j=randInt(i+1,log);[deck[i],deck[j]]=[deck[j],deck[i]]}
+    const cards=deck.slice(0,o.count).map(n=>({name:n,rev:(randInt(2,log)===1)}));
+    o.result={system:'tarot',q:o.q.trim(),cards,entropy:hex(new Uint8Array(log)),at:Date.now()};
+  }
+  render();
+}
+async function keep(){
+  const r=S.oracle.result;if(!r)return;let e;
+  if(r.system==='iching'){const A=r.primary,B=r.secondary;
+    e={id:newId(),kind:'reading',title:r.q||`Hexagram ${A.n}`,text:`${A.n} ${HEX_NAMES[A.n]}${B?` becoming ${B.n} ${HEX_NAMES[B.n]}`:''}\nLines: ${r.lines.join(' ')}`,tags:[`Hexagram ${A.n}`,...(B?[`Hexagram ${B.n}`]:[])],createdAt:r.at,reading:{system:'iching',entropy:r.entropy}}}
+  else{const pos=r.cards.length===3?['Situation','Obstacle','Counsel']:['Card'];
+    e={id:newId(),kind:'reading',title:r.q||'Trump draw',text:r.cards.map((c,i)=>`${pos[i]}: ${c.name}${c.rev?' (reversed)':''}`).join('\n'),tags:r.cards.map(c=>c.name),createdAt:r.at,reading:{system:'tarot',entropy:r.entropy}}}
+  if(await save(e)){S.oracle.result=null;toast('Saved to the Grimoire');render()}
+}
+
+document.addEventListener('click',async ev=>{
+  const t=ev.target.closest('[data-act]');if(!t)return;const a=t.dataset.act,v=t.dataset.v;
+  if(a!=='del')S.confirmDel=null;
+  switch(a){
+    case 'room':go(v);break;
+    case 'seph':selectSeph(v);break;
+    case 'path':selectPath(v);break;
+    case 'gopath':S.room='tree';selectPath(v);break;
+    case 'writeat':S.compose.tags=[v];S.room='journal';render();$('#c-text')&&$('#c-text').focus();break;
+    case 'kind':S.compose.kind=v;render();break;
+    case 'untag':S.compose.tags=S.compose.tags.filter(x=>x!==v);render();break;
+    case 'commit':commit();break;
+    case 'filter':S.filter=v||null;S.room='journal';render();break;
+    case 'filterjump':S.filter=v;go('journal');break;
+    case 'seal':seal(v);break;
+    case 'del':if(S.confirmDel===v){S.confirmDel=null;await remove(v)}else{S.confirmDel=v;render()}break;
+    case 'sys':S.oracle.sys=v;S.oracle.result=null;render();break;
+    case 'count':S.oracle.count=+v;render();break;
+    case 'cast':cast();break;
+    case 'keep':keep();break;
+    case 'dismiss':{const e=S.entries.find(x=>x.id===v);if(e){const n={...e};delete n.resurfaceAt;delete n.resurfaceLabel;await save(n)}break}
+    case 'setloc':{const lat=parseFloat($('#lat').value),lon=parseFloat($('#lon').value);
+      if(!(lat>=-66&&lat<=66)||!(lon>=-180&&lon<=180)){toast('Latitude must be between −66 and 66, longitude between −180 and 180.');break}
+      S.loc={lat,lon,name:'Custom'};try{localStorage.setItem('hermetic.loc',JSON.stringify(S.loc))}catch{};toast('Location updated');render();break}
+  }
+});
+document.addEventListener('keydown',ev=>{
+  if(ev.target.id==='c-tag'&&ev.key==='Enter'){ev.preventDefault();addTag(ev.target.value)}
+  else if(ev.key==='Enter'&&ev.target.closest('.node')){ev.preventDefault();selectSeph(ev.target.closest('.node').dataset.v)}
+});
+document.addEventListener('input',ev=>{
+  const t=ev.target;
+  if(t.dataset.bind)S.compose[t.dataset.bind]=t.value;
+  if(t.dataset.obind)S.oracle[t.dataset.obind]=t.value;
+  if(t.dataset.draft){(S.drafts[t.dataset.draft]=S.drafts[t.dataset.draft]||{})[t.dataset.k]=t.value}
+});
+document.addEventListener('change',ev=>{if(ev.target.id==='c-tag'&&VOCAB.includes(ev.target.value))addTag(ev.target.value)});
+
+render();initStore();
+setInterval(()=>{renderNow();if(S.room==='sky'&&!document.activeElement.matches('input,textarea'))render()},60000);
+</script>
+
+</body></html>

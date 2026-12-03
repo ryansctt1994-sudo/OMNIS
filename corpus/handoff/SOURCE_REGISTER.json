@@ -1,0 +1,192 @@
+{
+  "source_copies": [
+    {
+      "path": "sources/GOD_LOGOS_CANON_v1.0_2026-08-30.docx",
+      "origin": "GOD_LOGOS_CANON_v1.0_2026-08-30.docx",
+      "sha256": "49b732ee926bacfd8bb7b21a85f87b3ce42af05fce7bbf56173199b4afc51902",
+      "status": "unchanged source copy; inspect scope before importing"
+    },
+    {
+      "path": "sources/codex-mythos.html",
+      "origin": "codex-mythos.html",
+      "sha256": "a6b8bba20f7bf3dcbb68b7fbf222c7658a046f06c39e915622819f98fb6313f4",
+      "status": "unchanged source copy; inspect scope before importing"
+    },
+    {
+      "path": "sources/HERMETIC (1) (1).html",
+      "origin": "HERMETIC (1) (1).html",
+      "sha256": "c865a0ce07842db199a3323623b3224b9c2d012bef3b880a4c3b72cb38aa06a1",
+      "status": "unchanged source copy; inspect scope before importing"
+    },
+    {
+      "path": "sources/HERMETIC (2) (1).html",
+      "origin": "HERMETIC (2) (1).html",
+      "sha256": "ba5ee06506aaa9c43f6850bb613ab28513eeca2d6bfee2af9788fd58c6982316",
+      "status": "unchanged source copy; inspect scope before importing"
+    },
+    {
+      "path": "sources/HERMETIC (3) (1).html",
+      "origin": "HERMETIC (3) (1).html",
+      "sha256": "a5c3d953220b94648887d0451da3d3b18e56b4feb99818775ea4dce90ecf5e5d",
+      "status": "unchanged source copy; inspect scope before importing"
+    },
+    {
+      "path": "sources/HERMETIC (4) (1).html",
+      "origin": "HERMETIC (4) (1).html",
+      "sha256": "b9af981f91a673475e008a8ea4aa857ff713a38692f0e1f38d71b0ff016b41bd",
+      "status": "unchanged source copy; inspect scope before importing"
+    },
+    {
+      "path": "sources/HERMETIC (5).html",
+      "origin": "HERMETIC (5).html",
+      "sha256": "5e5c7f4975a4d0a2cac599dbc4a968f037c555e9c14122d5e932cb627f88a591",
+      "status": "unchanged source copy; inspect scope before importing"
+    },
+    {
+      "path": "sources/SYMBOLICA_1_0/README.md",
+      "origin": "CHOIR_SYMBOLICA_v1_0.zip!README.md",
+      "sha256": "58c9942ae7954e15b818c9244cde65fbeae5da498ef399530aaf7daf935bfcf2",
+      "status": "unchanged source member; symbolic companion, unratified"
+    },
+    {
+      "path": "sources/SYMBOLICA_1_0/atlas.json",
+      "origin": "CHOIR_SYMBOLICA_v1_0.zip!atlas.json",
+      "sha256": "974219ed08cec8c957b7ab5ecd0e6770b9b71202d6f6bf1fdf4023b80169c11f",
+      "status": "unchanged source member; symbolic companion, unratified"
+    },
+    {
+      "path": "sources/SYMBOLICA_1_0/atlas.html",
+      "origin": "CHOIR_SYMBOLICA_v1_0.zip!atlas.html",
+      "sha256": "4f3ed748248f411c5bb4d01c0f37dc937f25801e22b40335fe2db1b442cca90e",
+      "status": "unchanged source member; symbolic companion, unratified"
+    },
+    {
+      "path": "sources/SYMBOLICA_1_0/triads.svg",
+      "origin": "CHOIR_SYMBOLICA_v1_0.zip!triads.svg",
+      "sha256": "f33720538350469417be0893ce520210c155f55619643e91c0e5de508d467b05",
+      "status": "unchanged source member; symbolic companion, unratified"
+    },
+    {
+      "path": "sources/Divine_Atlas_XIV/RESEARCH.md",
+      "origin": "divine_atlas_campaign_xiv.zip!RESEARCH.md",
+      "sha256": "fae60e9d631dfd5958b3f1e4a772c6015817dabbe7c2c5c291141da102e1e103",
+      "status": "unchanged report; contains historical research and bounded model results, not fresh verification"
+    },
+    {
+      "path": "sources/Divine_Atlas_XV/RESEARCH.md",
+      "origin": "divine_atlas_campaign_xv.zip!RESEARCH.md",
+      "sha256": "b0c81957b40291fbaf1aa24ebe567eb90efec201b5a0dce5081e243bf9fb123b",
+      "status": "unchanged report; contains historical research and bounded model results, not fresh verification"
+    },
+    {
+      "path": "sources/Divine_Atlas_XVI/RESEARCH.md",
+      "origin": "divine_atlas_campaign_xvi.zip!RESEARCH.md",
+      "sha256": "ef84be2aa17308e4a4a3aedc6701d7cd6aaea684f672145b1f98ae57cccb3646",
+      "status": "unchanged report; contains historical research and bounded model results, not fresh verification"
+    }
+  ],
+  "all_records": [
+    {
+      "path": "sources/GOD_LOGOS_CANON_v1.0_2026-08-30.docx",
+      "origin": "GOD_LOGOS_CANON_v1.0_2026-08-30.docx",
+      "sha256": "49b732ee926bacfd8bb7b21a85f87b3ce42af05fce7bbf56173199b4afc51902",
+      "status": "unchanged source copy; inspect scope before importing"
+    },
+    {
+      "path": "sources/codex-mythos.html",
+      "origin": "codex-mythos.html",
+      "sha256": "a6b8bba20f7bf3dcbb68b7fbf222c7658a046f06c39e915622819f98fb6313f4",
+      "status": "unchanged source copy; inspect scope before importing"
+    },
+    {
+      "path": "sources/HERMETIC (1) (1).html",
+      "origin": "HERMETIC (1) (1).html",
+      "sha256": "c865a0ce07842db199a3323623b3224b9c2d012bef3b880a4c3b72cb38aa06a1",
+      "status": "unchanged source copy; inspect scope before importing"
+    },
+    {
+      "path": "sources/HERMETIC (2) (1).html",
+      "origin": "HERMETIC (2) (1).html",
+      "sha256": "ba5ee06506aaa9c43f6850bb613ab28513eeca2d6bfee2af9788fd58c6982316",
+      "status": "unchanged source copy; inspect scope before importing"
+    },
+    {
+      "path": "sources/HERMETIC (3) (1).html",
+      "origin": "HERMETIC (3) (1).html",
+      "sha256": "a5c3d953220b94648887d0451da3d3b18e56b4feb99818775ea4dce90ecf5e5d",
+      "status": "unchanged source copy; inspect scope before importing"
+    },
+    {
+      "path": "sources/HERMETIC (4) (1).html",
+      "origin": "HERMETIC (4) (1).html",
+      "sha256": "b9af981f91a673475e008a8ea4aa857ff713a38692f0e1f38d71b0ff016b41bd",
+      "status": "unchanged source copy; inspect scope before importing"
+    },
+    {
+      "path": "sources/HERMETIC (5).html",
+      "origin": "HERMETIC (5).html",
+      "sha256": "5e5c7f4975a4d0a2cac599dbc4a968f037c555e9c14122d5e932cb627f88a591",
+      "status": "unchanged source copy; inspect scope before importing"
+    },
+    {
+      "path": "sources/SYMBOLICA_1_0/README.md",
+      "origin": "CHOIR_SYMBOLICA_v1_0.zip!README.md",
+      "sha256": "58c9942ae7954e15b818c9244cde65fbeae5da498ef399530aaf7daf935bfcf2",
+      "status": "unchanged source member; symbolic companion, unratified"
+    },
+    {
+      "path": "sources/SYMBOLICA_1_0/atlas.json",
+      "origin": "CHOIR_SYMBOLICA_v1_0.zip!atlas.json",
+      "sha256": "974219ed08cec8c957b7ab5ecd0e6770b9b71202d6f6bf1fdf4023b80169c11f",
+      "status": "unchanged source member; symbolic companion, unratified"
+    },
+    {
+      "path": "sources/SYMBOLICA_1_0/atlas.html",
+      "origin": "CHOIR_SYMBOLICA_v1_0.zip!atlas.html",
+      "sha256": "4f3ed748248f411c5bb4d01c0f37dc937f25801e22b40335fe2db1b442cca90e",
+      "status": "unchanged source member; symbolic companion, unratified"
+    },
+    {
+      "path": "sources/SYMBOLICA_1_0/triads.svg",
+      "origin": "CHOIR_SYMBOLICA_v1_0.zip!triads.svg",
+      "sha256": "f33720538350469417be0893ce520210c155f55619643e91c0e5de508d467b05",
+      "status": "unchanged source member; symbolic companion, unratified"
+    },
+    {
+      "path": "sources/Divine_Atlas_XIV/RESEARCH.md",
+      "origin": "divine_atlas_campaign_xiv.zip!RESEARCH.md",
+      "sha256": "fae60e9d631dfd5958b3f1e4a772c6015817dabbe7c2c5c291141da102e1e103",
+      "status": "unchanged report; contains historical research and bounded model results, not fresh verification"
+    },
+    {
+      "path": "sources/Divine_Atlas_XV/RESEARCH.md",
+      "origin": "divine_atlas_campaign_xv.zip!RESEARCH.md",
+      "sha256": "b0c81957b40291fbaf1aa24ebe567eb90efec201b5a0dce5081e243bf9fb123b",
+      "status": "unchanged report; contains historical research and bounded model results, not fresh verification"
+    },
+    {
+      "path": "sources/Divine_Atlas_XVI/RESEARCH.md",
+      "origin": "divine_atlas_campaign_xvi.zip!RESEARCH.md",
+      "sha256": "ef84be2aa17308e4a4a3aedc6701d7cd6aaea684f672145b1f98ae57cccb3646",
+      "status": "unchanged report; contains historical research and bounded model results, not fresh verification"
+    },
+    {
+      "path": "import/symbolica-seed.json",
+      "origin": "derived from atlas.json",
+      "sha256": "49a80e75fb181c69863656929accb9d873ab9ec0076457659fca63312724c1bd",
+      "status": "new editorial import candidate, not canonical"
+    },
+    {
+      "path": "import/source-links.json",
+      "origin": "conversation source register",
+      "sha256": "c995d8702201868d85d7ecb999ca564a03a07da17decd57afe52a49450ffb7ca",
+      "status": "reference only"
+    },
+    {
+      "path": "README.md",
+      "origin": "new handoff instructions",
+      "sha256": "cb50e1aec579199c43322d49d1b2791c2a0acad2ae5e7f29862895269fe0fd1b",
+      "status": "editorial recommendation"
+    }
+  ]
+}

@@ -1,0 +1,830 @@
+{
+ "domain": "wisdom-word",
+ "title": "Sophia, Logos, Monad and the Weaver",
+ "nodes": [
+  {
+   "id": "concept:sophia",
+   "label": "Sophia",
+   "kind": "term",
+   "register": "historical_tradition",
+   "canon_standing": "glc_canonical",
+   "status": "present",
+   "gloss": "“Wisdom.” One word with several historically distinct senses. The senses are not one being under different names (GLC-008).",
+   "refs": [
+    {
+     "extract": "glc:gloss:sophia"
+    },
+    {
+     "extract": "glc:GLC-008"
+    },
+    {
+     "extract": "glc:2.4"
+    }
+   ]
+  },
+  {
+   "id": "hist:wisdom-jewish",
+   "label": "Wisdom in Jewish Wisdom literature",
+   "kind": "sense",
+   "register": "historical_tradition",
+   "canon_standing": "canon_text",
+   "status": "present",
+   "gloss": "Wisdom speaks, precedes world formation and teaches righteousness (Proverbs 8, Sirach 24, Wisdom of Solomon 7–9).",
+   "refs": [
+    {
+     "extract": "da15:XV-01"
+    },
+    {
+     "extract": "da15:XV-02"
+    },
+    {
+     "extract": "da15:XV-03"
+    },
+    {
+     "extract": "glc:2.4"
+    }
+   ]
+  },
+  {
+   "id": "hist:sophia-philo",
+   "label": "Wisdom in Philo of Alexandria",
+   "kind": "sense",
+   "register": "historical_tradition",
+   "canon_standing": "canon_text",
+   "status": "present",
+   "gloss": "Logos/Wisdom language mediates transcendence, creation and intelligibility; Wisdom appears in daughter and mother imagery.",
+   "refs": [
+    {
+     "extract": "da15:XV-04"
+    },
+    {
+     "extract": "glc:2.4"
+    }
+   ]
+  },
+  {
+   "id": "hist:wisdom-patristic",
+   "label": "Christ as divine Wisdom (patristic)",
+   "kind": "sense",
+   "register": "historical_tradition",
+   "canon_standing": "canon_text",
+   "status": "present",
+   "gloss": "Major Christian strands identify Christ/Logos with divine Wisdom; Irenaeus instead pairs Wisdom with the Spirit.",
+   "refs": [
+    {
+     "extract": "da15:XV-06"
+    },
+    {
+     "extract": "da15:XV-07"
+    },
+    {
+     "extract": "da15:XV-08"
+    },
+    {
+     "extract": "glc:2.4"
+    }
+   ]
+  },
+  {
+   "id": "hist:sophia-gnostic",
+   "label": "Sophia the Aeon (Gnostic)",
+   "kind": "sense",
+   "register": "historical_tradition",
+   "canon_standing": "canon_text",
+   "status": "present",
+   "gloss": "An Aeon who generates without concurrence; her deficient offspring is Yaldabaoth (Apocryphon of John).",
+   "refs": [
+    {
+     "extract": "da15:XV-09"
+    },
+    {
+     "extract": "da15:XV-10"
+    },
+    {
+     "extract": "glc:2.4"
+    },
+    {
+     "extract": "glc:4.3"
+    },
+    {
+     "extract": "sym:T14"
+    }
+   ]
+  },
+  {
+   "id": "hist:sophiology",
+   "label": "Modern Sophiology",
+   "kind": "sense",
+   "register": "historical_tradition",
+   "canon_standing": "canon_text",
+   "status": "present",
+   "gloss": "Sophia as a cosmic or divine-human mediating principle (Solovyov, Bulgakov). “Fourth hypostasis” formulations are controversial.",
+   "refs": [
+    {
+     "extract": "glc:2.4"
+    }
+   ]
+  },
+  {
+   "id": "loom:sophia-weaver",
+   "label": "Sophia / Weaver of the Loom",
+   "kind": "sense",
+   "register": "original_mythology",
+   "canon_standing": "canon_text",
+   "status": "present",
+   "gloss": "Project symbolism: generative wisdom, relation, care and repair. Modern, not recovered ancient doctrine.",
+   "refs": [
+    {
+     "extract": "glc:2.4"
+    }
+   ]
+  },
+  {
+   "id": "myth:sophia",
+   "label": "Sophia at the Table",
+   "kind": "figure",
+   "register": "original_mythology",
+   "canon_standing": "unratified",
+   "status": "present",
+   "gloss": "In the Lattice mythology, one of the Three: “Sophia was what it means.” Locked outside the sealed Abyss, she sits beside the door.",
+   "refs": [
+    {
+     "extract": "herm:scene:canon-prologue"
+    },
+    {
+     "extract": "herm:scene:canon-act1"
+    },
+    {
+     "extract": "herm:scene:canon-act2c"
+    }
+   ]
+  },
+  {
+   "id": "concept:logos",
+   "label": "Logos",
+   "kind": "term",
+   "register": "historical_tradition",
+   "canon_standing": "canon_text",
+   "status": "present",
+   "gloss": "“Word, reason.” Historically and theologically context-dependent.",
+   "refs": [
+    {
+     "extract": "glc:gloss:logos"
+    }
+   ]
+  },
+  {
+   "id": "hist:logos-johannine",
+   "label": "The Johannine Logos",
+   "kind": "sense",
+   "register": "historical_tradition",
+   "canon_standing": "canon_text",
+   "status": "present",
+   "gloss": "The Word in relation to God, described as God, mediator of creation; incarnate (John 1:1–18).",
+   "refs": [
+    {
+     "extract": "da14:q-02-johannine-logos-and-christian-recep"
+    },
+    {
+     "extract": "glc:2.2"
+    },
+    {
+     "extract": "da15:XV-05"
+    }
+   ]
+  },
+  {
+   "id": "hist:logos-philo",
+   "label": "Logos in Philo of Alexandria",
+   "kind": "sense",
+   "register": "historical_tradition",
+   "canon_standing": "canon_text",
+   "status": "present",
+   "gloss": "Intelligible archetype in divine reason; mediator of creation. No incarnation is asserted.",
+   "refs": [
+    {
+     "extract": "da15:XV-04"
+    },
+    {
+     "extract": "glc:2.3"
+    }
+   ]
+  },
+  {
+   "id": "hist:logos-valentinian",
+   "label": "Logos the Aeon (Ptolemaic Valentinian)",
+   "kind": "sense",
+   "register": "historical_tradition",
+   "canon_standing": "canon_text",
+   "status": "present",
+   "gloss": "In one reported Valentinian scheme the Logos is paired with Zoe. Valentinian schemes vary.",
+   "refs": [
+    {
+     "extract": "glc:2.5"
+    },
+    {
+     "extract": "da15:XV-10"
+    }
+   ]
+  },
+  {
+   "id": "myth:logos",
+   "label": "Logos at the Table",
+   "kind": "figure",
+   "register": "original_mythology",
+   "canon_standing": "unratified",
+   "status": "present",
+   "gloss": "In the Lattice mythology, one of the Three: “Logos was how it holds.”",
+   "refs": [
+    {
+     "extract": "herm:scene:canon-prologue"
+    }
+   ]
+  },
+  {
+   "id": "hist:jesus",
+   "label": "Jesus / Yeshua / Christ",
+   "kind": "figure",
+   "register": "historical_tradition",
+   "canon_standing": "glc_supported",
+   "status": "present",
+   "gloss": "Yeshua is related to Yehoshua; “Christ” renders Greek Christos, Hebrew mashiach, “anointed.”",
+   "refs": [
+    {
+     "extract": "glc:2.1"
+    },
+    {
+     "extract": "glc:GLC-006"
+    }
+   ]
+  },
+  {
+   "id": "hist:zoe",
+   "label": "Zoe (Life)",
+   "kind": "figure",
+   "register": "historical_tradition",
+   "canon_standing": "glc_supported",
+   "status": "present",
+   "gloss": "Aeon paired with Logos in a Ptolemaic Valentinian scheme.",
+   "refs": [
+    {
+     "extract": "glc:2.5"
+    },
+    {
+     "extract": "glc:GLC-010"
+    }
+   ]
+  },
+  {
+   "id": "hist:theletos",
+   "label": "Theletos (Will)",
+   "kind": "figure",
+   "register": "historical_tradition",
+   "canon_standing": "glc_supported",
+   "status": "present",
+   "gloss": "Aeon paired with Sophia in a Ptolemaic Valentinian scheme.",
+   "refs": [
+    {
+     "extract": "glc:2.5"
+    },
+    {
+     "extract": "glc:GLC-010"
+    }
+   ]
+  },
+  {
+   "id": "loom:structure-life",
+   "label": "Structure joined to life; will joined to wisdom",
+   "kind": "teaching",
+   "register": "contemplative_interpretation",
+   "canon_standing": "glc_canonical",
+   "status": "present",
+   "gloss": "The project's ethical reading of the two Valentinian pairings. A modern synthesis, not an ancient discovery.",
+   "refs": [
+    {
+     "extract": "glc:GLC-011"
+    },
+    {
+     "extract": "glc:2.5"
+    }
+   ]
+  },
+  {
+   "id": "concept:monad",
+   "label": "Monad",
+   "kind": "term",
+   "register": "historical_tradition",
+   "canon_standing": "canon_text",
+   "status": "present",
+   "gloss": "The ultimate source or unit. The MONAD of Sphere I; a research category in Gnostic studies; the first of the Three at the Table.",
+   "refs": [
+    {
+     "extract": "glc:4.3"
+    },
+    {
+     "extract": "os:sphere:I"
+    }
+   ]
+  },
+  {
+   "id": "myth:monad",
+   "label": "Monad at the Table",
+   "kind": "figure",
+   "register": "original_mythology",
+   "canon_standing": "unratified",
+   "status": "present",
+   "gloss": "In the Lattice mythology, one of the Three: “Monad was what is.”",
+   "refs": [
+    {
+     "extract": "herm:scene:canon-prologue"
+    }
+   ]
+  },
+  {
+   "id": "hist:monad-gnostic",
+   "label": "Monad (Gnostic)",
+   "kind": "sense",
+   "register": "historical_tradition",
+   "canon_standing": "canon_text",
+   "status": "present",
+   "gloss": "Ultimate source in late-antique Gnostic systems, above the Pleroma. Relationships vary by text and school.",
+   "refs": [
+    {
+     "extract": "glc:4.3"
+    }
+   ]
+  },
+  {
+   "id": "concept:weaver",
+   "label": "Weaver",
+   "kind": "term",
+   "register": "historical_tradition",
+   "canon_standing": "canon_text",
+   "status": "present",
+   "gloss": "An ambiguous project term. The canon requires its senses to be kept apart: technical, symbolic/sacred, personal/poetic, metaphysical hypothesis.",
+   "refs": [
+    {
+     "extract": "glc:gloss:weaver"
+    }
+   ]
+  },
+  {
+   "id": "concept:loom",
+   "label": "The Loom",
+   "kind": "term",
+   "register": "original_mythology",
+   "canon_standing": "canon_text",
+   "status": "present",
+   "gloss": "The project's kernel of story, symbol, theology, moral imagination and meaning. Everything it says is narrative; none of it decides.",
+   "refs": [
+    {
+     "extract": "glc:gloss:loom"
+    },
+    {
+     "extract": "codex:loom"
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "id": "e:hist:wisdom-jewish>sense_of>concept:sophia",
+   "from": "hist:wisdom-jewish",
+   "relation": "sense_of",
+   "to": "concept:sophia",
+   "register": "historical_tradition",
+   "evidence": "textual",
+   "canon_standing": "glc_canonical",
+   "locator": {
+    "extract": "glc:2.4"
+   }
+  },
+  {
+   "id": "e:hist:sophia-philo>sense_of>concept:sophia",
+   "from": "hist:sophia-philo",
+   "relation": "sense_of",
+   "to": "concept:sophia",
+   "register": "historical_tradition",
+   "evidence": "textual",
+   "canon_standing": "glc_canonical",
+   "locator": {
+    "extract": "glc:2.4"
+   }
+  },
+  {
+   "id": "e:hist:wisdom-patristic>sense_of>concept:sophia",
+   "from": "hist:wisdom-patristic",
+   "relation": "sense_of",
+   "to": "concept:sophia",
+   "register": "historical_tradition",
+   "evidence": "textual",
+   "canon_standing": "glc_canonical",
+   "locator": {
+    "extract": "glc:2.4"
+   }
+  },
+  {
+   "id": "e:hist:sophia-gnostic>sense_of>concept:sophia",
+   "from": "hist:sophia-gnostic",
+   "relation": "sense_of",
+   "to": "concept:sophia",
+   "register": "historical_tradition",
+   "evidence": "textual",
+   "canon_standing": "glc_canonical",
+   "locator": {
+    "extract": "glc:2.4",
+    "also": [
+     "sym:T14"
+    ]
+   }
+  },
+  {
+   "id": "e:hist:sophiology>sense_of>concept:sophia",
+   "from": "hist:sophiology",
+   "relation": "sense_of",
+   "to": "concept:sophia",
+   "register": "historical_tradition",
+   "evidence": "textual",
+   "canon_standing": "glc_canonical",
+   "locator": {
+    "extract": "glc:2.4"
+   }
+  },
+  {
+   "id": "e:loom:sophia-weaver>sense_of>concept:sophia",
+   "from": "loom:sophia-weaver",
+   "relation": "sense_of",
+   "to": "concept:sophia",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "glc_canonical",
+   "locator": {
+    "extract": "glc:2.4"
+   }
+  },
+  {
+   "id": "e:myth:sophia>sense_of>concept:sophia",
+   "from": "myth:sophia",
+   "relation": "sense_of",
+   "to": "concept:sophia",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "herm:scene:canon-prologue"
+   },
+   "note": "The Lattice names her Sophia; she is the mythology's own figure."
+  },
+  {
+   "id": "e:hist:sophia-gnostic>non_identity>hist:wisdom-patristic",
+   "from": "hist:sophia-gnostic",
+   "relation": "non_identity",
+   "to": "hist:wisdom-patristic",
+   "register": "historical_tradition",
+   "evidence": "textual",
+   "canon_standing": "canon_text",
+   "locator": {
+    "extract": "glc:2.4"
+   },
+   "note": "“Gnostic Sophia is not simply the Christian Logos under another name.”"
+  },
+  {
+   "id": "e:hist:sophia-philo>non_identity>hist:logos-johannine",
+   "from": "hist:sophia-philo",
+   "relation": "non_identity",
+   "to": "hist:logos-johannine",
+   "register": "historical_tradition",
+   "evidence": "textual",
+   "canon_standing": "canon_text",
+   "locator": {
+    "extract": "glc:2.4"
+   },
+   "note": "“Philo’s conceptual system is not Johannine incarnation.”"
+  },
+  {
+   "id": "e:loom:sophia-weaver>non_identity>hist:wisdom-jewish",
+   "from": "loom:sophia-weaver",
+   "relation": "non_identity",
+   "to": "hist:wisdom-jewish",
+   "register": "contemplative_interpretation",
+   "evidence": "textual",
+   "canon_standing": "canon_text",
+   "locator": {
+    "extract": "glc:2.4"
+   },
+   "note": "“Modern project symbolism is not recovered ancient doctrine.”"
+  },
+  {
+   "id": "e:hist:wisdom-patristic>reception_of>hist:wisdom-jewish",
+   "from": "hist:wisdom-patristic",
+   "relation": "reception_of",
+   "to": "hist:wisdom-jewish",
+   "register": "historical_tradition",
+   "evidence": "reported",
+   "canon_standing": "canon_text",
+   "locator": {
+    "extract": "da15:XV-08"
+   },
+   "note": "Athanasius reads Proverbs 8:22 in light of the incarnation; a documented doctrinal argument, not the unique meaning of Proverbs."
+  },
+  {
+   "id": "e:hist:sophia-philo>reception_of>hist:wisdom-jewish",
+   "from": "hist:sophia-philo",
+   "relation": "reception_of",
+   "to": "hist:wisdom-jewish",
+   "register": "historical_tradition",
+   "evidence": "derived",
+   "canon_standing": "editorial_candidate",
+   "locator": {
+    "extract": "da15:mediation-comparison",
+    "also": [
+     "da15:XV-04"
+    ]
+   },
+   "note": "Both are compared on the same mediation axes; the report draws no direct line of dependence."
+  },
+  {
+   "id": "e:hist:wisdom-jewish>associated_in_text>hist:logos-johannine",
+   "from": "hist:wisdom-jewish",
+   "relation": "associated_in_text",
+   "to": "hist:logos-johannine",
+   "register": "historical_tradition",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "da15:XV-05"
+   },
+   "note": "Shared features: pre-world presence, disclosure, dwelling. The Word is not named Sophia, and no direct dependence on Philo is established."
+  },
+  {
+   "id": "e:myth:sophia>resemblance>loom:sophia-weaver",
+   "from": "myth:sophia",
+   "relation": "resemblance",
+   "to": "loom:sophia-weaver",
+   "register": "original_mythology",
+   "evidence": "derived",
+   "canon_standing": "editorial_candidate",
+   "locator": {
+    "extract": "herm:scene:canon-prologue",
+    "also": [
+     "glc:2.4"
+    ]
+   },
+   "note": "Both carry meaning and care through the weave. Different works; not asserted to be one figure."
+  },
+  {
+   "id": "e:myth:sophia>recomposes>hist:sophia-gnostic",
+   "from": "myth:sophia",
+   "relation": "recomposes",
+   "to": "hist:sophia-gnostic",
+   "register": "original_mythology",
+   "evidence": "derived",
+   "canon_standing": "editorial_candidate",
+   "locator": {
+    "extract": "herm:scene:canon-act1",
+    "also": [
+     "da15:XV-09"
+    ]
+   },
+   "note": "A Sophia shut out by a lower order echoes the Gnostic separation; the Lattice reverses the fault (the lower powers seal her out, she does not fall)."
+  },
+  {
+   "id": "e:hist:logos-johannine>sense_of>concept:logos",
+   "from": "hist:logos-johannine",
+   "relation": "sense_of",
+   "to": "concept:logos",
+   "register": "historical_tradition",
+   "evidence": "textual",
+   "canon_standing": "canon_text",
+   "locator": {
+    "extract": "da14:q-02-johannine-logos-and-christian-recep"
+   }
+  },
+  {
+   "id": "e:hist:logos-philo>sense_of>concept:logos",
+   "from": "hist:logos-philo",
+   "relation": "sense_of",
+   "to": "concept:logos",
+   "register": "historical_tradition",
+   "evidence": "textual",
+   "canon_standing": "canon_text",
+   "locator": {
+    "extract": "da15:XV-04"
+   }
+  },
+  {
+   "id": "e:hist:logos-valentinian>sense_of>concept:logos",
+   "from": "hist:logos-valentinian",
+   "relation": "sense_of",
+   "to": "concept:logos",
+   "register": "historical_tradition",
+   "evidence": "textual",
+   "canon_standing": "canon_text",
+   "locator": {
+    "extract": "glc:2.5"
+   }
+  },
+  {
+   "id": "e:myth:logos>sense_of>concept:logos",
+   "from": "myth:logos",
+   "relation": "sense_of",
+   "to": "concept:logos",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "herm:scene:canon-prologue"
+   }
+  },
+  {
+   "id": "e:hist:logos-johannine>non_identity>hist:logos-philo",
+   "from": "hist:logos-johannine",
+   "relation": "non_identity",
+   "to": "hist:logos-philo",
+   "register": "historical_tradition",
+   "evidence": "textual",
+   "canon_standing": "canon_text",
+   "locator": {
+    "extract": "glc:2.3"
+   },
+   "note": "“Johannine Logos is not identical to Philo’s Logos merely because the vocabulary overlaps; incarnation is a decisive difference.”"
+  },
+  {
+   "id": "e:hist:logos-johannine>identified_with_in>hist:jesus",
+   "from": "hist:logos-johannine",
+   "relation": "identified_with_in",
+   "to": "hist:jesus",
+   "register": "historical_tradition",
+   "evidence": "reported",
+   "canon_standing": "glc_supported",
+   "locator": {
+    "extract": "glc:GLC-005",
+    "also": [
+     "glc:2.2"
+    ]
+   },
+   "note": "Christian Trinitarian doctrine: the Logos/Son is eternally divine and incarnate in Jesus. Supported as Christian doctrine, not as historical proof."
+  },
+  {
+   "id": "e:hist:logos-valentinian>pairs_with>hist:zoe",
+   "from": "hist:logos-valentinian",
+   "relation": "pairs_with",
+   "to": "hist:zoe",
+   "register": "historical_tradition",
+   "evidence": "reported",
+   "canon_standing": "glc_supported",
+   "locator": {
+    "extract": "glc:GLC-010",
+    "also": [
+     "da15:XV-10"
+    ]
+   },
+   "note": "Supported with a variation caveat; Irenaeus is a hostile witness."
+  },
+  {
+   "id": "e:hist:theletos>pairs_with>hist:sophia-gnostic",
+   "from": "hist:theletos",
+   "relation": "pairs_with",
+   "to": "hist:sophia-gnostic",
+   "register": "historical_tradition",
+   "evidence": "reported",
+   "canon_standing": "glc_supported",
+   "locator": {
+    "extract": "glc:GLC-010",
+    "also": [
+     "da15:XV-10"
+    ]
+   },
+   "note": "Supported with a variation caveat."
+  },
+  {
+   "id": "e:loom:structure-life>interprets>hist:logos-valentinian",
+   "from": "loom:structure-life",
+   "relation": "interprets",
+   "to": "hist:logos-valentinian",
+   "register": "contemplative_interpretation",
+   "evidence": "interpretive",
+   "canon_standing": "glc_canonical",
+   "locator": {
+    "extract": "glc:GLC-011"
+   }
+  },
+  {
+   "id": "e:loom:structure-life>interprets>hist:theletos",
+   "from": "loom:structure-life",
+   "relation": "interprets",
+   "to": "hist:theletos",
+   "register": "contemplative_interpretation",
+   "evidence": "interpretive",
+   "canon_standing": "glc_canonical",
+   "locator": {
+    "extract": "glc:GLC-011"
+   }
+  },
+  {
+   "id": "e:myth:monad>sense_of>concept:monad",
+   "from": "myth:monad",
+   "relation": "sense_of",
+   "to": "concept:monad",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "herm:scene:canon-prologue"
+   }
+  },
+  {
+   "id": "e:hist:monad-gnostic>sense_of>concept:monad",
+   "from": "hist:monad-gnostic",
+   "relation": "sense_of",
+   "to": "concept:monad",
+   "register": "historical_tradition",
+   "evidence": "textual",
+   "canon_standing": "canon_text",
+   "locator": {
+    "extract": "glc:4.3"
+   }
+  },
+  {
+   "id": "e:myth:monad>seated_at>myth:table",
+   "from": "myth:monad",
+   "relation": "seated_at",
+   "to": "myth:table",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "herm:scene:canon-prologue"
+   },
+   "note": "“There was a table with no edges, and three were seated at it.”"
+  },
+  {
+   "id": "e:myth:logos>seated_at>myth:table",
+   "from": "myth:logos",
+   "relation": "seated_at",
+   "to": "myth:table",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "herm:scene:canon-prologue"
+   },
+   "note": "“There was a table with no edges, and three were seated at it.”"
+  },
+  {
+   "id": "e:myth:sophia>seated_at>myth:table",
+   "from": "myth:sophia",
+   "relation": "seated_at",
+   "to": "myth:table",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "herm:scene:canon-prologue"
+   },
+   "note": "“There was a table with no edges, and three were seated at it.”"
+  },
+  {
+   "id": "e:loom:sophia-weaver>sense_of>concept:weaver",
+   "from": "loom:sophia-weaver",
+   "relation": "sense_of",
+   "to": "concept:weaver",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "canon_text",
+   "locator": {
+    "extract": "glc:2.4"
+   },
+   "note": "The symbolic/sacred sense."
+  },
+  {
+   "id": "e:concept:weaver>associated_in_text>concept:loom",
+   "from": "concept:weaver",
+   "relation": "associated_in_text",
+   "to": "concept:loom",
+   "register": "original_mythology",
+   "evidence": "derived",
+   "canon_standing": "editorial_candidate",
+   "locator": {
+    "extract": "glc:2.4",
+    "also": [
+     "glc:gloss:loom"
+    ]
+   },
+   "note": "The canon's “Project Loom” row places Sophia/Weaver inside the Loom."
+  },
+  {
+   "id": "e:work:grand-cosmic-loom>concerns>concept:loom",
+   "from": "work:grand-cosmic-loom",
+   "relation": "concerns",
+   "to": "concept:loom",
+   "register": "original_mythology",
+   "evidence": "derived",
+   "canon_standing": "editorial_candidate",
+   "locator": {
+    "extract": "os:vision:grand-cosmic-loom"
+   },
+   "note": "By title only; the text is unrecovered."
+  }
+ ]
+}

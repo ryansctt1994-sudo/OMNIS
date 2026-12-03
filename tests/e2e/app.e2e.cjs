@@ -1,0 +1,200 @@
+// End-to-end test of the built app (dist/) in Chromium, opened from file:// exactly as a user would.
+// Run with: npm run test:e2e   (builds first). Screenshots go to tests/e2e/shots/.
+const { chromium } = require("playwright");
+const assert = require("node:assert/strict");
+const path = require("node:path");
+const fs = require("node:fs");
+
+const ROOT = path.join(__dirname, "..", "..");
+const URL = "file://" + path.join(ROOT, "dist", "index.html");
+const SHOTS = path.join(__dirname, "shots");
+fs.mkdirSync(SHOTS, { recursive: true });
+const graph = JSON.parse(fs.readFileSync(path.join(ROOT, "dist", "graph.json"), "utf8"));
+
+const results = [];
+async function step(name, fn) {
+  try { await fn(); results.push(["ok", name]); console.log("ok   " + name); }
+  catch (e) { results.push(["FAIL", name]); console.log("FAIL " + name + "\n     " + String(e.message).split("\n").join("\n     ")); }
+}
+
+async function open(browser, opts, hash = "") {
+  const ctx = await browser.newContext(opts);
+  const page = await ctx.newPage();
+  const errors = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
+  page.on("request", (r) => { if (!r.url().startsWith("file:") && !r.url().startsWith("data:") && !/fonts\.(googleapis|gstatic)\.com/.test(r.url())) errors.push("unexpected request " + r.url()); });
+  await page.goto(URL + hash);
+  await page.waitForSelector("html[data-ready='1']");
+  return { ctx, page, errors };
+}
+// innerWidth must stay at the device width: without a viewport meta a phone lays out at 980px and
+// zooms out, which hides overflow instead of preventing it.
+const noHScroll = (page) => page.evaluate(() => innerWidth <= 400 && document.documentElement.scrollWidth <= innerWidth + 1);
+
+(async () => {
+  const browser = await chromium.launch();
+  const { page, errors, ctx } = await open(browser, { viewport: { width: 1280, height: 900 } });
+
+  await step("Cathedral: 7 spheres, 12 threads, 9 order points, 144 points, Monad", async () => {
+    assert.equal(await page.locator("#mandala g.sphere").count(), 7);
+    assert.equal(await page.locator("#mandala g.thread").count(), 12);
+    assert.equal(await page.locator("#mandala g.order").count(), 9);
+    assert.equal(await page.locator("#mandala .p144").count(), 144);
+    assert.equal(await page.locator("#mandala g.monad").count(), 1);
+    await page.screenshot({ path: path.join(SHOTS, "cathedral-desktop.png") });
+  });
+
+  await step("Cathedral: selecting Sphere VI shows its proposal text and graph links", async () => {
+    await page.locator("#mandala g.sphere[data-i='5']").click();
+    const t = await page.locator("#lectern").innerText();
+    assert.match(t, /Sphere VI of VII/i);
+    assert.match(t, /Hermetic/i);
+    assert.match(t, /proposal/i);
+  });
+
+  await step("Cathedral: an order point opens its library entry", async () => {
+    await page.locator("#mandala g.order").first().click();
+    await page.waitForFunction(() => location.hash.startsWith("#n-") && !document.querySelector("#v-library").hidden);
+    assert.match(await page.locator("#folio2 h2, #folio2 h1").first().innerText(), /\w/);
+  });
+
+  await step("Library: search for Sophia finds the term first", async () => {
+    await page.goto(URL + "#library");
+    await page.fill("#q", "Sophia");
+    const first = page.locator("#results [data-node]").first();
+    assert.equal(await first.getAttribute("data-node"), "concept:sophia");
+    assert.ok(await page.locator("#results [data-node]").count() >= 5);
+  });
+
+  await step("Library: Sophia's folio lists its senses, CODEX SOPHIA and the rejected identity claim", async () => {
+    await page.locator("#results [data-node='concept:sophia']").click();
+    await page.waitForFunction(() => location.hash === "#n-concept-sophia");
+    await page.locator("#folio2 .erow [data-node='hist:wisdom-jewish']").first().waitFor();
+    const t = await page.locator("#folio2").innerText();
+    for (const id of ["hist:wisdom-jewish", "hist:sophia-gnostic", "work:codex-sophia", "loom:sophia-weaver", "hist:shakti", "myth:sophia"])
+      assert.ok(await page.locator(`#folio2 .erow [data-node='${id}']`).count() >= 1, id);
+    assert.match(t, /REJECTED/i);
+    assert.ok(await page.locator("#nbhd g.n").count() >= 10, "neighbourhood graph drawn");
+    await page.screenshot({ path: path.join(SHOTS, "sophia-desktop.png"), fullPage: true });
+  });
+
+  await step("Navigation: clicking a node in the neighbourhood graph moves the folio", async () => {
+    await page.locator("#nbhd g.n[data-node='work:codex-sophia']").click();
+    await page.waitForFunction(() => location.hash === "#n-work-codex-sophia");
+    assert.match(await page.locator("#folio2").innerText(), /not retrieved|reference only|link only/i);
+    await page.goBack();
+    await page.waitForFunction(() => location.hash === "#n-concept-sophia");
+  });
+
+  await step("Filters: hiding editorial links and narrowing register change what is shown", async () => {
+    const rows = () => page.locator("#folio2 .erow").count();
+    const before = await rows();
+    await page.check("#f-ed");
+    const noEd = await rows();
+    assert.ok(noEd < before, `editorial hide: ${before} -> ${noEd}`);
+    await page.uncheck("#f-ed");
+    await page.locator("#f-reg [data-v='historical_tradition']").click({ modifiers: ["Alt"] });
+    const hist = await rows();
+    assert.ok(hist < before && hist > 0, `register only: ${before} -> ${hist}`);
+    assert.equal(await page.locator("#f-reg [aria-pressed='true']").count(), 1);
+    await page.selectOption("#f-rel", "identity_claim");
+    assert.equal(await rows(), 1);
+    await page.click("#f-reset");
+    assert.equal(await rows(), before);
+  });
+
+  await step("Source inspection: a locator opens the passage with its hash, and Escape closes it", async () => {
+    await page.locator("#folio2 button.loc[data-extract='glc:2.4']").first().click();
+    const d = page.locator("#drawer-wrap .drawer");
+    await d.waitFor();
+    const t = await d.innerText();
+    assert.match(t, /Locator:/);
+    const glc = graph.sources.find((s) => s.id === "SRC-GLC");
+    assert.ok(t.includes(glc.sha256), "SHA-256 shown");
+    assert.match(t, /Gnostic Sophia/);
+    await page.keyboard.press("Escape");
+    assert.equal(await page.locator("#drawer-wrap .drawer").count(), 0);
+  });
+
+  await step("Versioned interpretations: Seraphim keeps Fanaticism and Paternalism side by side", async () => {
+    await page.goto(URL + "#n-symbolica-seraphim");
+    const v = await page.locator("#folio2 .versions").innerText();
+    assert.match(v, /Fanaticism/); assert.match(v, /Paternalism/); assert.match(v, /not silently reconciled/i);
+  });
+
+  await step("Export: JSON for the entry parses and carries provenance on every link", async () => {
+    await page.goto(URL + "#n-concept-sophia");
+    await page.locator("[data-export='node']").click();
+    const txt = await page.locator("#ex-text").inputValue();
+    const data = JSON.parse(txt);
+    assert.equal(data.focus, "concept:sophia");
+    assert.ok(data.edges.length >= 10);
+    const xs = new Set(data.extracts.map((x) => x.id));
+    for (const e of data.edges) {
+      for (const k of ["register", "relation", "evidence", "canon_standing"]) assert.ok(e[k], `${e.id} ${k}`);
+      assert.ok(xs.has(e.locator.extract), `${e.id}: cited passage travels with the export`);
+    }
+    assert.ok(await page.locator("#ex-save").count() === 1, "Save offered when opened from a file");
+    await page.locator("#drawer-wrap [data-close].btn").click();
+    await page.locator("[data-export='all']").click();
+    const all = JSON.parse(await page.locator("#ex-text").inputValue());
+    assert.equal(all.nodes.length, graph.nodes.length);
+    assert.equal(all.edges.length, graph.edges.length);
+    await page.keyboard.press("Escape");
+  });
+
+  await step("Sources view: unrecovered works show no text", async () => {
+    await page.goto(URL + "#sources");
+    await page.locator("#sources-body [data-src='SRC-SILENT-THRONE']").click();
+    const t = await page.locator("#sources-body").innerText();
+    assert.match(t, /none has been written in its place/i);
+    assert.match(t, /excluded/);
+    await page.screenshot({ path: path.join(SHOTS, "sources-desktop.png") });
+  });
+
+  await step("Geometria: 9 vertices, 36 connections, 40.00°", async () => {
+    await page.goto(URL + "#geometria");
+    assert.equal(await page.locator("#oV").innerText(), "9");
+    assert.equal(await page.locator("#oC").innerText(), "36");
+    assert.equal(await page.locator("#oA").innerText(), "40.00°");
+  });
+
+  await step("No console errors and no network requests beyond fonts (desktop)", async () => {
+    assert.deepEqual(errors, []);
+  });
+  await ctx.close();
+
+  // ---- phone
+  const phone = await open(browser, { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+  for (const [hash, name] of [["", "cathedral"], ["#n-concept-sophia", "sophia"], ["#n-symbolica-seraphim", "seraphim"], ["#sources", "sources"], ["#geometria", "geometria"]]) {
+    await step(`Phone 390px: ${name} has no horizontal scroll`, async () => {
+      await phone.page.goto(URL + hash);
+      await phone.page.waitForTimeout(150);
+      assert.ok(await noHScroll(phone.page), "page scrolls sideways");
+      await phone.page.screenshot({ path: path.join(SHOTS, `${name}-phone.png`), fullPage: name !== "sophia" });
+    });
+  }
+  await step("Phone: search and tap through to an entry", async () => {
+    await phone.page.goto(URL + "#library");
+    await phone.page.fill("#q", "golden thread");
+    await phone.page.locator("#results [data-node='myth:golden-thread']").tap();
+    await phone.page.waitForFunction(() => location.hash === "#n-myth-golden-thread");
+    assert.ok(await phone.page.locator("#nbhd").isVisible());
+    assert.equal(await phone.page.locator("#fbox").evaluate((d) => d.open), false, "filters start folded on a phone");
+    const top = await phone.page.locator("#folio2").evaluate((e) => e.getBoundingClientRect().top);
+    assert.ok(top >= -2 && top < 200, `folio brought into view (top ${top})`);
+  });
+  await step("Phone: the inspector drawer fits the screen", async () => {
+    await phone.page.locator("#folio2 button.loc").first().tap();
+    const box = await phone.page.locator("#drawer-wrap .drawer").boundingBox();
+    assert.ok(box.width <= 390 + 1, `drawer width ${box.width}`);
+    assert.ok(await noHScroll(phone.page));
+  });
+  await step("No console errors (phone)", async () => assert.deepEqual(phone.errors, []));
+  await browser.close();
+
+  const failed = results.filter((r) => r[0] === "FAIL").length;
+  console.log(`\n${results.length - failed} passed, ${failed} failed`);
+  process.exit(failed ? 1 : 0);
+})();

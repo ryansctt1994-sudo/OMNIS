@@ -1,0 +1,23 @@
+{
+  "status": "references only; document bytes not included",
+  "sources": [
+    {
+      "title": "CODEX SOPHIA 1.0",
+      "url": "https://docs.google.com/document/d/19IM0cuRbZRHndPEKIv5ncVSspnQhKqVe/edit",
+      "locator": "Books I\u2013V; Appendix C"
+    },
+    {
+      "title": "Loom Registry",
+      "url": "https://docs.google.com/document/d/1rYsFoaUkKRa5r4pXVU_Qvmu-ZXmIIX10/edit",
+      "locator": "Sections II\u2013III"
+    }
+  ],
+  "missing": [
+    "Grand Cosmic Loom VIII exact frozen text",
+    "CODEX DELEGOST complete manuscript",
+    "ATLANTIS PRIME original artifacts",
+    "AET original package",
+    "Silent Throne original manuscript",
+    "LUX ORDO First Light index.html"
+  ]
+}

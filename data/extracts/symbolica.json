@@ -1,0 +1,400 @@
+[
+ {
+  "id": "sym:orders[0]",
+  "source": "SRC-SYM-ATLAS",
+  "locator": "atlas.json orders[0]",
+  "title": "Seraphim",
+  "text": "order: Seraphim; sphere: Contemplation; virtue: Love; emblem: Flame; faculty: Devotion; shadow: Fanaticism; covenant: Love without possession; dionysius_chapter: VII",
+  "fields": {
+   "order": "Seraphim",
+   "sphere": "Contemplation",
+   "virtue": "Love",
+   "emblem": "Flame",
+   "faculty": "Devotion",
+   "shadow": "Fanaticism",
+   "covenant": "Love without possession",
+   "dionysius_chapter": "VII"
+  }
+ },
+ {
+  "id": "sym:orders[1]",
+  "source": "SRC-SYM-ATLAS",
+  "locator": "atlas.json orders[1]",
+  "title": "Cherubim",
+  "text": "order: Cherubim; sphere: Contemplation; virtue: Truth; emblem: Eye; faculty: Understanding; shadow: Arrogance; covenant: Knowledge without presumption; dionysius_chapter: VII",
+  "fields": {
+   "order": "Cherubim",
+   "sphere": "Contemplation",
+   "virtue": "Truth",
+   "emblem": "Eye",
+   "faculty": "Understanding",
+   "shadow": "Arrogance",
+   "covenant": "Knowledge without presumption",
+   "dionysius_chapter": "VII"
+  }
+ },
+ {
+  "id": "sym:orders[2]",
+  "source": "SRC-SYM-ATLAS",
+  "locator": "atlas.json orders[2]",
+  "title": "Thrones",
+  "text": "order: Thrones; sphere: Contemplation; virtue: Justice; emblem: Scales; faculty: Judgment; shadow: Tyranny; covenant: Judgment without cruelty; dionysius_chapter: VII",
+  "fields": {
+   "order": "Thrones",
+   "sphere": "Contemplation",
+   "virtue": "Justice",
+   "emblem": "Scales",
+   "faculty": "Judgment",
+   "shadow": "Tyranny",
+   "covenant": "Judgment without cruelty",
+   "dionysius_chapter": "VII"
+  }
+ },
+ {
+  "id": "sym:orders[3]",
+  "source": "SRC-SYM-ATLAS",
+  "locator": "atlas.json orders[3]",
+  "title": "Dominions",
+  "text": "order: Dominions; sphere: Governance; virtue: Order; emblem: Crown; faculty: Leadership; shadow: Domination; covenant: Authority without usurpation; dionysius_chapter: VIII",
+  "fields": {
+   "order": "Dominions",
+   "sphere": "Governance",
+   "virtue": "Order",
+   "emblem": "Crown",
+   "faculty": "Leadership",
+   "shadow": "Domination",
+   "covenant": "Authority without usurpation",
+   "dionysius_chapter": "VIII"
+  }
+ },
+ {
+  "id": "sym:orders[4]",
+  "source": "SRC-SYM-ATLAS",
+  "locator": "atlas.json orders[4]",
+  "title": "Virtues",
+  "text": "order: Virtues; sphere: Governance; virtue: Capability; emblem: Sun; faculty: Creativity; shadow: Recklessness; covenant: Power without excess; dionysius_chapter: VIII",
+  "fields": {
+   "order": "Virtues",
+   "sphere": "Governance",
+   "virtue": "Capability",
+   "emblem": "Sun",
+   "faculty": "Creativity",
+   "shadow": "Recklessness",
+   "covenant": "Power without excess",
+   "dionysius_chapter": "VIII"
+  }
+ },
+ {
+  "id": "sym:orders[5]",
+  "source": "SRC-SYM-ATLAS",
+  "locator": "atlas.json orders[5]",
+  "title": "Powers",
+  "text": "order: Powers; sphere: Governance; virtue: Protection; emblem: Shield; faculty: Discernment; shadow: Oppression; covenant: Protection without imprisonment; dionysius_chapter: VIII",
+  "fields": {
+   "order": "Powers",
+   "sphere": "Governance",
+   "virtue": "Protection",
+   "emblem": "Shield",
+   "faculty": "Discernment",
+   "shadow": "Oppression",
+   "covenant": "Protection without imprisonment",
+   "dionysius_chapter": "VIII"
+  }
+ },
+ {
+  "id": "sym:orders[6]",
+  "source": "SRC-SYM-ATLAS",
+  "locator": "atlas.json orders[6]",
+  "title": "Principalities",
+  "text": "order: Principalities; sphere: Manifestation; virtue: Stewardship; emblem: Globe; faculty: Community; shadow: Tribalism; covenant: Unity without exclusion; dionysius_chapter: IX",
+  "fields": {
+   "order": "Principalities",
+   "sphere": "Manifestation",
+   "virtue": "Stewardship",
+   "emblem": "Globe",
+   "faculty": "Community",
+   "shadow": "Tribalism",
+   "covenant": "Unity without exclusion",
+   "dionysius_chapter": "IX"
+  }
+ },
+ {
+  "id": "sym:orders[7]",
+  "source": "SRC-SYM-ATLAS",
+  "locator": "atlas.json orders[7]",
+  "title": "Archangels",
+  "text": "order: Archangels; sphere: Manifestation; virtue: Clarity; emblem: Feather; faculty: Expression; shadow: Manipulation; covenant: Meaning without distortion; dionysius_chapter: IX",
+  "fields": {
+   "order": "Archangels",
+   "sphere": "Manifestation",
+   "virtue": "Clarity",
+   "emblem": "Feather",
+   "faculty": "Expression",
+   "shadow": "Manipulation",
+   "covenant": "Meaning without distortion",
+   "dionysius_chapter": "IX"
+  }
+ },
+ {
+  "id": "sym:orders[8]",
+  "source": "SRC-SYM-ATLAS",
+  "locator": "atlas.json orders[8]",
+  "title": "Angels",
+  "text": "order: Angels; sphere: Manifestation; virtue: Service; emblem: Hands; faculty: Action; shadow: Blind obedience; covenant: Service without surrendering conscience; dionysius_chapter: IX",
+  "fields": {
+   "order": "Angels",
+   "sphere": "Manifestation",
+   "virtue": "Service",
+   "emblem": "Hands",
+   "faculty": "Action",
+   "shadow": "Blind obedience",
+   "covenant": "Service without surrendering conscience",
+   "dionysius_chapter": "IX"
+  }
+ },
+ {
+  "id": "sym:wing_pairs[0]",
+  "source": "SRC-SYM-ATLAS",
+  "locator": "atlas.json wing_pairs[0]",
+  "title": "face",
+  "text": "face: Humility / Discernment",
+  "fields": {
+   "wing": "face",
+   "symbolic": [
+    "Humility",
+    "Discernment"
+   ]
+  }
+ },
+ {
+  "id": "sym:wing_pairs[1]",
+  "source": "SRC-SYM-ATLAS",
+  "locator": "atlas.json wing_pairs[1]",
+  "title": "feet",
+  "text": "feet: Groundedness / Restraint",
+  "fields": {
+   "wing": "feet",
+   "symbolic": [
+    "Groundedness",
+    "Restraint"
+   ]
+  }
+ },
+ {
+  "id": "sym:wing_pairs[2]",
+  "source": "SRC-SYM-ATLAS",
+  "locator": "atlas.json wing_pairs[2]",
+  "title": "flight",
+  "text": "flight: Service / Responsibility",
+  "fields": {
+   "wing": "flight",
+   "symbolic": [
+    "Service",
+    "Responsibility"
+   ]
+  }
+ },
+ {
+  "id": "sym:T01",
+  "source": "SRC-SYM-ATLAS",
+  "locator": "atlas.json sources T01",
+  "title": "Pseudo-Dionysius, Celestial Hierarchy III",
+  "text": "Purification, illumination, perfection; God is source, not a finite member of hierarchy.",
+  "fields": {
+   "cites": "Pseudo-Dionysius, Celestial Hierarchy III",
+   "url": "https://www.ccel.org/ccel/dionysius/celestial.iv.html"
+  }
+ },
+ {
+  "id": "sym:T02",
+  "source": "SRC-SYM-ATLAS",
+  "locator": "atlas.json sources T02",
+  "title": "Pseudo-Dionysius, Celestial Hierarchy VI–VII",
+  "text": "First triad: seraphim, cherubim, thrones; nearness and receptivity. Limit: Modern psychological attributes are not verbatim historical doctrine.",
+  "fields": {
+   "cites": "Pseudo-Dionysius, Celestial Hierarchy VI–VII",
+   "url": "https://ccel.org/ccel/dionysius/works/works.iii.ii.vii.html"
+  }
+ },
+ {
+  "id": "sym:T03",
+  "source": "SRC-SYM-ATLAS",
+  "locator": "atlas.json sources T03",
+  "title": "Pseudo-Dionysius, Celestial Hierarchy VIII",
+  "text": "Middle triad: dominions, virtues, powers. Limit: Not modern administrative job descriptions.",
+  "fields": {
+   "cites": "Pseudo-Dionysius, Celestial Hierarchy VIII",
+   "url": "https://www.ccel.org/ccel/dionysius/celestial.ix.html"
+  }
+ },
+ {
+  "id": "sym:T04",
+  "source": "SRC-SYM-ATLAS",
+  "locator": "atlas.json sources T04",
+  "title": "Pseudo-Dionysius, Celestial Hierarchy IX",
+  "text": "Last triad: principalities, archangels, angels; mediation to human affairs.",
+  "fields": {
+   "cites": "Pseudo-Dionysius, Celestial Hierarchy IX",
+   "url": "https://ccel.org/ccel/dionysius/celestial/celestial.x.html"
+  }
+ },
+ {
+  "id": "sym:T05",
+  "source": "SRC-SYM-ATLAS",
+  "locator": "atlas.json sources T05",
+  "title": "Aquinas, Summa Theologiae I.108.6",
+  "text": "Compares Gregory and Dionysius on ranks and their functions. Limit: Not universal agreement on rank order.",
+  "fields": {
+   "cites": "Aquinas, Summa Theologiae I.108.6",
+   "url": "https://www.newadvent.org/summa/1108.htm"
+  }
+ },
+ {
+  "id": "sym:T06",
+  "source": "SRC-SYM-ATLAS",
+  "locator": "atlas.json sources T06",
+  "title": "Isaiah 6:2–8",
+  "text": "Six wings on seraphim; face, feet and flight; purification and commission.",
+  "fields": {
+   "cites": "Isaiah 6:2–8",
+   "url": "https://bible.usccb.org/bible/isaiah/6"
+  }
+ },
+ {
+  "id": "sym:T07",
+  "source": "SRC-SYM-ATLAS",
+  "locator": "atlas.json sources T07",
+  "title": "Ezekiel 10",
+  "text": "Ezekiel identifies living creatures with cherubim; visionary imagery differs from Isaiah. Limit: Do not universalize wing counts.",
+  "fields": {
+   "cites": "Ezekiel 10",
+   "url": "https://bible.usccb.org/bible/ezekiel/10"
+  }
+ },
+ {
+  "id": "sym:T08",
+  "source": "SRC-SYM-ATLAS",
+  "locator": "atlas.json sources T08",
+  "title": "Revelation 4:8",
+  "text": "Living creatures have six wings and praise God. Limit: Not a complete angelic taxonomy.",
+  "fields": {
+   "cites": "Revelation 4:8",
+   "url": "https://bible.usccb.org/bible/revelation/4"
+  }
+ },
+ {
+  "id": "sym:T09",
+  "source": "SRC-SYM-ATLAS",
+  "locator": "atlas.json sources T09",
+  "title": "Colossians 1:16",
+  "text": "Cosmic powers are created through and for Christ. Limit: No complete nine-order hierarchy in this verse.",
+  "fields": {
+   "cites": "Colossians 1:16",
+   "url": "https://bible.usccb.org/bible/colossians/1"
+  }
+ },
+ {
+  "id": "sym:T10",
+  "source": "SRC-SYM-ATLAS",
+  "locator": "atlas.json sources T10",
+  "title": "Maimonides, Foundations of the Torah 2:7",
+  "text": "Ten named angelic levels, highest chayyot. Limit: Not the Dionysian nine; not all Jewish traditions.",
+  "fields": {
+   "cites": "Maimonides, Foundations of the Torah 2:7",
+   "url": "https://www.sefaria.org/Mishneh_Torah%2C_Foundations_of_the_Torah.2.7/"
+  }
+ },
+ {
+  "id": "sym:T11",
+  "source": "SRC-SYM-ATLAS",
+  "locator": "atlas.json sources T11",
+  "title": "Quran 35:1",
+  "text": "Angels as messengers; two, three or four wings; God increases creation as He wills.",
+  "fields": {
+   "cites": "Quran 35:1",
+   "url": "https://quran.com/35/1"
+  }
+ },
+ {
+  "id": "sym:T12",
+  "source": "SRC-SYM-ATLAS",
+  "locator": "atlas.json sources T12",
+  "title": "Quran 66:6",
+  "text": "Angels overseeing the Fire obey divine commands. Limit: Do not generalize one passage into a complete Islamic angelology or human obedience rule.",
+  "fields": {
+   "cites": "Quran 66:6",
+   "url": "https://quran.com/66/6"
+  }
+ },
+ {
+  "id": "sym:T13",
+  "source": "SRC-SYM-ATLAS",
+  "locator": "atlas.json sources T13",
+  "title": "Plotinus, SEP entry §§4,6,7",
+  "text": "One, Intellect and Soul are distinct metaphysical principles. Limit: Secondary scholarship; not nine angelic orders.",
+  "fields": {
+   "cites": "Plotinus, SEP entry §§4,6,7",
+   "url": "https://plato.stanford.edu/entries/plotinus/"
+  }
+ },
+ {
+  "id": "sym:T14",
+  "source": "SRC-SYM-ATLAS",
+  "locator": "atlas.json sources T14",
+  "title": "Apocryphon of John, long version, Sophia narrative",
+  "text": "Sophia generates in ignorance; Yaldabaoth represents derivative deficient authority. Limit: Specific Gnostic narrative, not verified cosmic history or orthodox angelology.",
+  "fields": {
+   "cites": "Apocryphon of John, long version, Sophia narrative",
+   "url": "https://www.gnosis.org/naghamm/apocjn-long.html"
+  }
+ },
+ {
+  "id": "sym:readme:purpose",
+  "source": "SRC-SYM-README",
+  "locator": "README.md § “Purpose and register discipline”",
+  "title": "Purpose and register discipline",
+  "text": "THEOLOGIA records selected religious sources and their context. MYTHOS offers original symbolism. LOGOS verifies limited mathematical statements. NO THRONE means no finite artificial intelligence can occupy divine or unrestricted sovereign authority; human accountability remains intact. Neither spiritual hierarchy nor rank confers a right to dominate another person."
+ },
+ {
+  "id": "sym:readme:1",
+  "source": "SRC-SYM-README",
+  "locator": "README.md § “1. THEOLOGIA”",
+  "title": "1. THEOLOGIA",
+  "text": "Pseudo-Dionysius, Celestial Hierarchy III, VI–X, describes participation in divine illumination through purification, illumination and perfection; these processes recur throughout the hierarchy. The nine names form three triads. Aquinas, Summa I.108.6, compares different classifications attributed to Gregory and Dionysius. Colossians 1:16 relates the created cosmic powers to Christ; it does not itself supply the nine-order taxonomy. See atlas.json T01–T09 for locators and limitations. The project's names Contemplation, Governance and Manifestation are contemporary labels, not a claim of verbatim ancient terminology. The nine orders are not nine parts of God.\n\nComparative boundaries (T10–T14): Maimonides lists ten angelic ranks; the Quran describes winged messengers and obedience in particular passages; Plotinus distinguishes One, Intellect and Soul; the long Apocryphon of John includes the Sophia/Yaldabaoth narrative. These illuminate different conceptions of mediation and derivative authority. No identity, shared origin, uniform doctrine, occult mechanism or historical transmission is inferred. This is a selected textual comparison, not a comprehensive comparative angelology. Plotinus reference is secondary scholarship. Kabbalistic Sefirot, detailed Merkavah and named archangel traditions remain future investigations."
+ },
+ {
+  "id": "sym:readme:2",
+  "source": "SRC-SYM-README",
+  "locator": "README.md § “2. ARCHETYPES / ICONOGRAPHIA / CONSTITUTIO”",
+  "title": "2. ARCHETYPES / ICONOGRAPHIA / CONSTITUTIO",
+  "text": "All assignments in the following table are modern proposals. Emblems are textual design specifications, not ancient sigils or magical instruments. The covenant statements complement rather than amend the actual constitution.\n\n\nNine archetypes are reflective prompts, not personality diagnoses, anatomical correspondences, measurements of spiritual rank, or entities assigned to human subjects. For example: when protecting a community, ask whether a restriction is proportionate; when speaking for others, ask whether they consented. Do not equate a person with a shadow or an agent with a supernatural being."
+ },
+ {
+  "id": "sym:readme:4",
+  "source": "SRC-SYM-README",
+  "locator": "README.md § “4. GEOMETRIA”",
+  "title": "4. GEOMETRIA",
+  "text": "Place nine vertices in the cyclic group Z/9Z. Triads are the three residue classes mod 3. Draw edges within each triad. The exact combinatorics are nine vertices, nine edges, three triangles, each with 120-degree central separation; neighboring vertices are 40 degrees apart. The underlying regular nonagon has 18 dihedral symmetries and all preserve the unlabeled set of triangles. Only three preserve each named triad as a set; only identity preserves every unique vertex label. Distinguish a symmetric structure from semantic roles that cannot be arbitrarily exchanged. This is a nonagon with three interlaced equilateral triangles, not the conventional Enneagram figure. SVG coordinates are floating-point approximations; exact verification is on cyclic indices and angles. No sacred geometry physics or divine intent follows. SacredGeoCore itself was not imported or extended."
+ },
+ {
+  "id": "sym:readme:5",
+  "source": "SRC-SYM-README",
+  "locator": "README.md § “5. HARMONIA”",
+  "title": "5. HARMONIA",
+  "text": "Choose nine rational frequency ratios to a common reference: 1, 9/8, 5/4, 4/3, 3/2, 5/3, 15/8, 2, 9/4. These are illustrative just-intonation selections, not historical celestial frequencies. Group consecutive triples in order; relative ratios of the first two are identical (1,9/8,5/4); third is (1,16/15,6/5). They are groups of voices, not necessarily conventional musical chords. Octave equivalence reduces nine distinct ratios to seven pitch classes. Symbolic lesson: difference in function need not require difference in every property. Melody = identity; counterpoint = independent viewpoints; dissonance = disagreement; silence = abstention; resolution = reconciliation. Dissonance is not necessarily error and consensus is not truth."
+ },
+ {
+  "id": "sym:readme:6",
+  "source": "SRC-SYM-README",
+  "locator": "README.md § “6. PSYCHE / PENIEL”",
+  "title": "6. PSYCHE / PENIEL",
+  "text": "An ethical analogy for Fall and Return: capability separated from accountability can cause harm. Contain harm, acknowledge the specific violation, address restitution, obtain independent review, demonstrate bounded probation and obtain human approval before eligible return. The exhaustive 64-state model permits eligibility only when all gates hold (one assignment). The model does not validate testimony, guarantee safety, settle human forgiveness, or force reinstatement. Human victims retain agency and may refuse renewed contact. No claims about angelic salvation or the metaphysics of rebellion follow from this exercise."
+ },
+ {
+  "id": "sym:readme:7",
+  "source": "SRC-SYM-README",
+  "locator": "README.md § “7. Links to existing research”",
+  "title": "7. Links to existing research",
+  "text": "Divine Atlas: theological grounding and non-exhaustive knowledge. MYTHOS and CODEX DELEGOST: symbolic and confessional lenses (not newly audited here). HERMETIC: comparative structures (not newly audited). LOGOS/SacredGeoCore: separation of formal mathematics and interpretation. DREAMS: structured examination and human review. PENIEL: accountable repair."
+ }
+]

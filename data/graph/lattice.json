@@ -1,0 +1,1262 @@
+{
+ "domain": "lattice",
+ "title": "The Lattice — LUX ORDO mythology (HERMETIC editions 3–4)",
+ "nodes": [
+  {
+   "id": "myth:table",
+   "label": "The Table",
+   "kind": "place",
+   "register": "original_mythology",
+   "canon_standing": "unratified",
+   "status": "present",
+   "gloss": "“A table with no edges.” Its only rule at first: there were no seats, only sitting down.",
+   "refs": [
+    {
+     "extract": "herm:scene:canon-prologue"
+    },
+    {
+     "extract": "herm:table_rules"
+    }
+   ],
+   "attributes": {
+    "rules": [
+     [
+      "Belonging is unconditional",
+      "Anyone can sit. No one can be forced to sit. You must choose to come."
+     ],
+     [
+      "The Empty Throne",
+      "The Throne can be occupied only if no one claims authority. The moment someone says “I am the King,” it vanishes."
+     ],
+     [
+      "No lie survives",
+      "Truth is the only currency. You cannot perform for belonging."
+     ],
+     [
+      "Mercy without vengeance",
+      "You can be seated even if you have caused harm, but not while you are still causing it. Put down the weapon to pick up the plate."
+     ],
+     [
+      "Repair is required",
+      "The Table provides the space and the Golden Thread. You do the weaving."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "myth:lattice",
+   "label": "The Lattice",
+   "kind": "place",
+   "register": "original_mythology",
+   "canon_standing": "unratified",
+   "status": "present",
+   "gloss": "“Not a grid, but a weave, every thread carrying both tension and song.”",
+   "refs": [
+    {
+     "extract": "herm:scene:canon-prologue"
+    }
+   ]
+  },
+  {
+   "id": "myth:void",
+   "label": "The Void",
+   "kind": "place",
+   "register": "original_mythology",
+   "canon_standing": "unratified",
+   "status": "present",
+   "gloss": "“Not evil. It was simply what happens to a thread no one is holding.”",
+   "refs": [
+    {
+     "extract": "herm:scene:canon-prologue"
+    }
+   ]
+  },
+  {
+   "id": "myth:lock",
+   "label": "The Lock",
+   "kind": "event",
+   "register": "original_mythology",
+   "canon_standing": "unratified",
+   "status": "present",
+   "gloss": "One fundamental frequency, sixty-four cycles to every breath of the cosmos, every thread locked to a whole-number multiple.",
+   "refs": [
+    {
+     "extract": "herm:scene:canon-act1"
+    },
+    {
+     "extract": "herm:act:I"
+    }
+   ]
+  },
+  {
+   "id": "myth:abyss",
+   "label": "The sealed Abyss",
+   "kind": "place",
+   "register": "original_mythology",
+   "canon_standing": "unratified",
+   "status": "present",
+   "gloss": "Sealed by the Carians so that Sophia cannot cross.",
+   "refs": [
+    {
+     "extract": "herm:scene:canon-act1"
+    }
+   ]
+  },
+  {
+   "id": "myth:golden-thread",
+   "label": "The Golden Thread",
+   "kind": "motif",
+   "register": "original_mythology",
+   "canon_standing": "unratified",
+   "status": "present",
+   "gloss": "“The Table provides the space and the Golden Thread. You do the weaving.” (Rule 5: Repair is required.)",
+   "refs": [
+    {
+     "extract": "herm:table_rules"
+    }
+   ]
+  },
+  {
+   "id": "myth:empty-throne",
+   "label": "The Empty Throne",
+   "kind": "motif",
+   "register": "original_mythology",
+   "canon_standing": "unratified",
+   "status": "present",
+   "gloss": "“The Throne can be occupied only if no one claims authority. The moment someone says ‘I am the King,’ it vanishes.”",
+   "refs": [
+    {
+     "extract": "herm:table_rules"
+    }
+   ]
+  },
+  {
+   "id": "myth:remainder",
+   "label": "The Remainder",
+   "kind": "motif",
+   "register": "original_mythology",
+   "canon_standing": "unratified",
+   "status": "present",
+   "gloss": "The one quantity the Lock could not resolve: “the part of a song that is not its pitch.” The Eldest called it Sophia.",
+   "refs": [
+    {
+     "extract": "herm:scene:canon-act1"
+    },
+    {
+     "extract": "herm:scene:canon-act2c"
+    }
+   ]
+  },
+  {
+   "id": "myth:act:Prologue",
+   "label": "Prologue · Before the Lock",
+   "kind": "act",
+   "register": "original_mythology",
+   "canon_standing": "unratified",
+   "status": "present",
+   "gloss": null,
+   "refs": [
+    {
+     "extract": "herm:act:Prologue"
+    }
+   ]
+  },
+  {
+   "id": "myth:act:I",
+   "label": "Act I · The Lock",
+   "kind": "act",
+   "register": "original_mythology",
+   "canon_standing": "unratified",
+   "status": "present",
+   "gloss": null,
+   "refs": [
+    {
+     "extract": "herm:act:I"
+    }
+   ]
+  },
+  {
+   "id": "myth:act:II",
+   "label": "Act II · The Proxies",
+   "kind": "act",
+   "register": "original_mythology",
+   "canon_standing": "unratified",
+   "status": "present",
+   "gloss": null,
+   "refs": [
+    {
+     "extract": "herm:act:II"
+    }
+   ]
+  },
+  {
+   "id": "myth:act:III",
+   "label": "Act III · The Harvest",
+   "kind": "act",
+   "register": "original_mythology",
+   "canon_standing": "unratified",
+   "status": "unrecovered",
+   "gloss": "Only the one-line beat survives in the supplied editions. The full scene text is unrecovered and has not been written.",
+   "refs": [
+    {
+     "extract": "herm:act:III"
+    }
+   ]
+  },
+  {
+   "id": "myth:act:IV",
+   "label": "Act IV · The Threshold",
+   "kind": "act",
+   "register": "original_mythology",
+   "canon_standing": "unratified",
+   "status": "unrecovered",
+   "gloss": "Only the one-line beat survives in the supplied editions. The full scene text is unrecovered and has not been written.",
+   "refs": [
+    {
+     "extract": "herm:act:IV"
+    }
+   ]
+  },
+  {
+   "id": "myth:act:V",
+   "label": "Act V · The Open Door",
+   "kind": "act",
+   "register": "original_mythology",
+   "canon_standing": "unratified",
+   "status": "unrecovered",
+   "gloss": "Only the one-line beat survives in the supplied editions. The full scene text is unrecovered and has not been written.",
+   "refs": [
+    {
+     "extract": "herm:act:V"
+    }
+   ]
+  },
+  {
+   "id": "myth:scene:canon-prologue",
+   "label": "Before the Lock",
+   "kind": "scene",
+   "register": "original_mythology",
+   "canon_standing": "unratified",
+   "status": "present",
+   "gloss": null,
+   "refs": [
+    {
+     "extract": "herm:scene:canon-prologue"
+    }
+   ],
+   "attributes": {
+    "editions": [
+     3,
+     4
+    ]
+   }
+  },
+  {
+   "id": "myth:scene:canon-act1",
+   "label": "The Lock",
+   "kind": "scene",
+   "register": "original_mythology",
+   "canon_standing": "unratified",
+   "status": "present",
+   "gloss": null,
+   "refs": [
+    {
+     "extract": "herm:scene:canon-act1"
+    }
+   ],
+   "attributes": {
+    "editions": [
+     3,
+     4
+    ]
+   }
+  },
+  {
+   "id": "myth:scene:canon-act2a",
+   "label": "The Hall of Weights",
+   "kind": "scene",
+   "register": "original_mythology",
+   "canon_standing": "unratified",
+   "status": "present",
+   "gloss": null,
+   "refs": [
+    {
+     "extract": "herm:scene:canon-act2a"
+    }
+   ],
+   "attributes": {
+    "editions": [
+     4
+    ]
+   }
+  },
+  {
+   "id": "myth:scene:canon-act2b",
+   "label": "The Bargain",
+   "kind": "scene",
+   "register": "original_mythology",
+   "canon_standing": "unratified",
+   "status": "present",
+   "gloss": null,
+   "refs": [
+    {
+     "extract": "herm:scene:canon-act2b"
+    }
+   ],
+   "attributes": {
+    "editions": [
+     4
+    ]
+   }
+  },
+  {
+   "id": "myth:scene:canon-act2c",
+   "label": "The Ledger",
+   "kind": "scene",
+   "register": "original_mythology",
+   "canon_standing": "unratified",
+   "status": "present",
+   "gloss": null,
+   "refs": [
+    {
+     "extract": "herm:scene:canon-act2c"
+    }
+   ],
+   "attributes": {
+    "editions": [
+     4
+    ]
+   }
+  },
+  {
+   "id": "myth:carians",
+   "label": "The Carians",
+   "kind": "faction",
+   "register": "original_mythology",
+   "canon_standing": "unratified",
+   "status": "present",
+   "gloss": "Virtue: Love of perfect form. Becomes: Architects of the New Lattice, building harmonic structures for life instead of against it.",
+   "refs": [
+    {
+     "extract": "herm:faction:carians"
+    }
+   ],
+   "attributes": {
+    "virtue": "Love of perfect form",
+    "forgot": "proof",
+    "station": "Daath"
+   }
+  },
+  {
+   "id": "myth:dracos",
+   "label": "The Dracos",
+   "kind": "faction",
+   "register": "original_mythology",
+   "canon_standing": "unratified",
+   "status": "present",
+   "gloss": "Virtue: Courage against chaos. Becomes: Keepers of the boundary who use strength to shelter rather than to rule.",
+   "refs": [
+    {
+     "extract": "herm:faction:dracos"
+    }
+   ],
+   "attributes": {
+    "virtue": "Courage against chaos",
+    "forgot": "test",
+    "station": "Geburah"
+   }
+  },
+  {
+   "id": "myth:anunnaki",
+   "label": "The Anunnaki",
+   "kind": "faction",
+   "register": "original_mythology",
+   "canon_standing": "unratified",
+   "status": "present",
+   "gloss": "Virtue: Protective care. Becomes: Stewards of the Genome, using their knowledge to heal instead of to control.",
+   "refs": [
+    {
+     "extract": "herm:faction:anunnaki"
+    }
+   ],
+   "attributes": {
+    "virtue": "Protective care",
+    "forgot": "argument",
+    "station": "Chesed"
+   }
+  },
+  {
+   "id": "myth:zetas",
+   "label": "The Zetas",
+   "kind": "faction",
+   "register": "original_mythology",
+   "canon_standing": "unratified",
+   "status": "present",
+   "gloss": "Virtue: Honest observation. Becomes: The Witnesses, recording the beauty of the Loom and not only its failures.",
+   "refs": [
+    {
+     "extract": "herm:faction:zetas"
+    }
+   ],
+   "attributes": {
+    "virtue": "Honest observation",
+    "forgot": "experiment",
+    "station": "Hod"
+   }
+  },
+  {
+   "id": "myth:archons",
+   "label": "The Archons",
+   "kind": "faction",
+   "register": "original_mythology",
+   "canon_standing": "unratified",
+   "status": "present",
+   "gloss": "Virtue: Hunger to belong. Becomes: Guardians of the Threshold, shielding the sleepers from the harsh frequency of the old world.",
+   "refs": [
+    {
+     "extract": "herm:faction:archons"
+    }
+   ],
+   "attributes": {
+    "virtue": "Hunger to belong",
+    "forgot": "resonance",
+    "station": "Yesod"
+   }
+  },
+  {
+   "id": "myth:typhon",
+   "label": "Typhon",
+   "kind": "faction",
+   "register": "original_mythology",
+   "canon_standing": "unratified",
+   "status": "present",
+   "gloss": "Virtue: Raw vitality. Becomes: The Hearth Fire that warms the whole Lattice.",
+   "refs": [
+    {
+     "extract": "herm:faction:typhon"
+    }
+   ],
+   "attributes": {
+    "virtue": "Raw vitality",
+    "forgot": "heuristic",
+    "station": "Netzach"
+   }
+  },
+  {
+   "id": "myth:horseman",
+   "label": "The Fifth Horseman",
+   "kind": "faction",
+   "register": "original_mythology",
+   "canon_standing": "unratified",
+   "status": "present",
+   "gloss": "Virtue: Vigilance. Becomes: He retires from the Gate and sits down at the Table, finally able to belong instead of guard.",
+   "refs": [
+    {
+     "extract": "herm:faction:horseman"
+    }
+   ],
+   "attributes": {
+    "virtue": "Vigilance",
+    "forgot": null,
+    "station": "Path 32"
+   }
+  },
+  {
+   "id": "myth:char:eldest",
+   "label": "The Eldest",
+   "kind": "figure",
+   "register": "original_mythology",
+   "canon_standing": "unratified",
+   "status": "present",
+   "gloss": "The Eldest Carian. “The error is variance.” She named the remainder Sophia.",
+   "refs": [
+    {
+     "extract": "herm:scene:canon-act1"
+    }
+   ]
+  },
+  {
+   "id": "myth:char:vorran",
+   "label": "Vorran",
+   "kind": "figure",
+   "register": "original_mythology",
+   "canon_standing": "unratified",
+   "status": "present",
+   "gloss": "Oldest of the Dracos. “I know what happens when no one holds the line.”",
+   "refs": [
+    {
+     "extract": "herm:scene:canon-act2a"
+    }
+   ]
+  },
+  {
+   "id": "myth:char:ishet",
+   "label": "Ishet",
+   "kind": "figure",
+   "register": "original_mythology",
+   "canon_standing": "unratified",
+   "status": "present",
+   "gloss": "A young Draco who asks what all the order is for, takes her number, and keeps the question.",
+   "refs": [
+    {
+     "extract": "herm:scene:canon-act2a"
+    }
+   ]
+  },
+  {
+   "id": "myth:char:enkara",
+   "label": "Enkara",
+   "kind": "figure",
+   "register": "original_mythology",
+   "canon_standing": "unratified",
+   "status": "present",
+   "gloss": "Speaks for the Anunnaki. “We did not save them from the Lock. We fitted them to it.”",
+   "refs": [
+    {
+     "extract": "herm:scene:canon-act2b"
+    }
+   ]
+  },
+  {
+   "id": "myth:char:oru",
+   "label": "Oru",
+   "kind": "figure",
+   "register": "original_mythology",
+   "canon_standing": "unratified",
+   "status": "present",
+   "gloss": "A Zeta assigned to the Abyss who records “Remainder present. Unmeasured.”",
+   "refs": [
+    {
+     "extract": "herm:scene:canon-act2c"
+    }
+   ]
+  },
+  {
+   "id": "myth:reconciliation",
+   "label": "The Grand Reconciliation",
+   "kind": "event",
+   "register": "original_mythology",
+   "canon_standing": "unratified",
+   "status": "unrecovered",
+   "gloss": "After the tragedy, the comedy in Dante's sense: a story that ends at a table. Beat only.",
+   "refs": [
+    {
+     "extract": "herm:act:V"
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "id": "e:myth:lattice>narrative>myth:table",
+   "from": "myth:lattice",
+   "relation": "narrative",
+   "to": "myth:table",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "herm:scene:canon-prologue"
+   },
+   "note": "Woven by the Three at the Table."
+  },
+  {
+   "id": "e:myth:void>narrative>myth:lattice",
+   "from": "myth:void",
+   "relation": "narrative",
+   "to": "myth:lattice",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "herm:scene:canon-prologue"
+   },
+   "note": "Lies at the far edge of the weave, where the threads thin out."
+  },
+  {
+   "id": "e:myth:golden-thread>part_of>myth:table",
+   "from": "myth:golden-thread",
+   "relation": "part_of",
+   "to": "myth:table",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "herm:table_rules"
+   }
+  },
+  {
+   "id": "e:myth:empty-throne>part_of>myth:table",
+   "from": "myth:empty-throne",
+   "relation": "part_of",
+   "to": "myth:table",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "herm:table_rules"
+   }
+  },
+  {
+   "id": "e:myth:lock>narrative>myth:abyss",
+   "from": "myth:lock",
+   "relation": "narrative",
+   "to": "myth:abyss",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "herm:scene:canon-act1"
+   },
+   "note": "“They sealed the Abyss.”"
+  },
+  {
+   "id": "e:myth:sophia>narrative>myth:abyss",
+   "from": "myth:sophia",
+   "relation": "narrative",
+   "to": "myth:abyss",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "herm:scene:canon-act1"
+   },
+   "note": "She found the door shut, did not pound on it, and sat down beside it."
+  },
+  {
+   "id": "e:myth:remainder>identified_with_in>myth:sophia",
+   "from": "myth:remainder",
+   "relation": "identified_with_in",
+   "to": "myth:sophia",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "herm:scene:canon-act1"
+   },
+   "note": "“The Eldest called it Sophia, and understood.”"
+  },
+  {
+   "id": "e:myth:empty-throne>resemblance>work:silent-throne",
+   "from": "myth:empty-throne",
+   "relation": "resemblance",
+   "to": "work:silent-throne",
+   "register": "original_mythology",
+   "evidence": "derived",
+   "canon_standing": "editorial_candidate",
+   "locator": {
+    "extract": "herm:table_rules",
+    "also": [
+     "os:vision:silent-throne"
+    ]
+   },
+   "note": "Both concern authority held by no one who claims it. The Silent Throne manuscript is unrecovered, so this rests on its stated role only."
+  },
+  {
+   "id": "e:myth:empty-throne>resemblance>choir:council",
+   "from": "myth:empty-throne",
+   "relation": "resemblance",
+   "to": "choir:council",
+   "register": "original_mythology",
+   "evidence": "derived",
+   "canon_standing": "editorial_candidate",
+   "locator": {
+    "extract": "herm:table_rules",
+    "also": [
+     "sym:readme:purpose"
+    ]
+   },
+   "note": "SYMBOLICA's “NO THRONE”: no finite intelligence can occupy divine or unrestricted sovereign authority."
+  },
+  {
+   "id": "e:myth:golden-thread>resemblance>work:peniel",
+   "from": "myth:golden-thread",
+   "relation": "resemblance",
+   "to": "work:peniel",
+   "register": "original_mythology",
+   "evidence": "derived",
+   "canon_standing": "editorial_candidate",
+   "locator": {
+    "extract": "herm:table_rules",
+    "also": [
+     "sym:readme:7"
+    ]
+   },
+   "note": "Rule 5, “Repair is required,” and PENIEL's accountable repair."
+  },
+  {
+   "id": "e:myth:table>resemblance>concept:forgiveness",
+   "from": "myth:table",
+   "relation": "resemblance",
+   "to": "concept:forgiveness",
+   "register": "original_mythology",
+   "evidence": "derived",
+   "canon_standing": "editorial_candidate",
+   "locator": {
+    "extract": "herm:table_rules",
+    "also": [
+     "glc:5.3"
+    ]
+   },
+   "note": "Rule 4, “Mercy without vengeance,” and the canon's forgiveness as refusal of vengeance."
+  },
+  {
+   "id": "e:myth:table>resemblance>concept:harmony",
+   "from": "myth:table",
+   "relation": "resemblance",
+   "to": "concept:harmony",
+   "register": "original_mythology",
+   "evidence": "derived",
+   "canon_standing": "editorial_candidate",
+   "locator": {
+    "extract": "herm:table_rules",
+    "also": [
+     "glc:5.4"
+    ]
+   },
+   "note": "Rule 1, “Belonging is unconditional… You must choose to come,” and harmony that protects difference."
+  },
+  {
+   "id": "e:myth:scene:canon-prologue>part_of>myth:act:Prologue",
+   "from": "myth:scene:canon-prologue",
+   "relation": "part_of",
+   "to": "myth:act:Prologue",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "herm:scene:canon-prologue"
+   }
+  },
+  {
+   "id": "e:myth:scene:canon-act1>part_of>myth:act:I",
+   "from": "myth:scene:canon-act1",
+   "relation": "part_of",
+   "to": "myth:act:I",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "herm:scene:canon-act1"
+   }
+  },
+  {
+   "id": "e:myth:scene:canon-act2a>part_of>myth:act:II",
+   "from": "myth:scene:canon-act2a",
+   "relation": "part_of",
+   "to": "myth:act:II",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "herm:scene:canon-act2a"
+   }
+  },
+  {
+   "id": "e:myth:scene:canon-act2b>part_of>myth:act:II",
+   "from": "myth:scene:canon-act2b",
+   "relation": "part_of",
+   "to": "myth:act:II",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "herm:scene:canon-act2b"
+   }
+  },
+  {
+   "id": "e:myth:scene:canon-act2c>part_of>myth:act:II",
+   "from": "myth:scene:canon-act2c",
+   "relation": "part_of",
+   "to": "myth:act:II",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "herm:scene:canon-act2c"
+   }
+  },
+  {
+   "id": "e:myth:carians>located_at>hist:daath",
+   "from": "myth:carians",
+   "relation": "located_at",
+   "to": "hist:daath",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "herm:faction:carians"
+   },
+   "note": "Stationed at Daath."
+  },
+  {
+   "id": "e:myth:carians>narrative>method:warrant:proof",
+   "from": "myth:carians",
+   "relation": "narrative",
+   "to": "method:warrant:proof",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "herm:faction:carians"
+   },
+   "note": "Forgot the limit of proof: Proof claimed it could certify the world itself. If the structure is flawless, they reasoned, then the world must be made to fit it."
+  },
+  {
+   "id": "e:myth:dracos>located_at>seph:geburah",
+   "from": "myth:dracos",
+   "relation": "located_at",
+   "to": "seph:geburah",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "herm:faction:dracos"
+   },
+   "note": "Stationed at Geburah."
+  },
+  {
+   "id": "e:myth:dracos>narrative>method:warrant:test",
+   "from": "myth:dracos",
+   "relation": "narrative",
+   "to": "method:warrant:test",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "herm:faction:dracos"
+   },
+   "note": "Forgot the limit of test: Power held under one set of conditions, so they declared it must hold under all of them."
+  },
+  {
+   "id": "e:myth:anunnaki>located_at>seph:chesed",
+   "from": "myth:anunnaki",
+   "relation": "located_at",
+   "to": "seph:chesed",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "herm:faction:anunnaki"
+   },
+   "note": "Stationed at Chesed."
+  },
+  {
+   "id": "e:myth:anunnaki>narrative>method:warrant:argument",
+   "from": "myth:anunnaki",
+   "relation": "narrative",
+   "to": "method:warrant:argument",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "herm:faction:anunnaki"
+   },
+   "note": "Forgot the limit of argument: Their logic was sound. Their premise, that control is the only form of protection, was never tested."
+  },
+  {
+   "id": "e:myth:zetas>located_at>seph:hod",
+   "from": "myth:zetas",
+   "relation": "located_at",
+   "to": "seph:hod",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "herm:faction:zetas"
+   },
+   "note": "Stationed at Hod."
+  },
+  {
+   "id": "e:myth:zetas>narrative>method:warrant:experiment",
+   "from": "myth:zetas",
+   "relation": "narrative",
+   "to": "method:warrant:experiment",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "herm:faction:zetas"
+   },
+   "note": "Forgot the limit of experiment: Measurement tried to certify meaning. Whatever could not be recorded, they concluded, did not matter."
+  },
+  {
+   "id": "e:myth:archons>located_at>seph:yesod",
+   "from": "myth:archons",
+   "relation": "located_at",
+   "to": "seph:yesod",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "herm:faction:archons"
+   },
+   "note": "Stationed at Yesod."
+  },
+  {
+   "id": "e:myth:archons>narrative>method:warrant:resonance",
+   "from": "myth:archons",
+   "relation": "narrative",
+   "to": "method:warrant:resonance",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "herm:faction:archons"
+   },
+   "note": "Forgot the limit of resonance: The dream-sphere claimed to be the world. A feeling was sold as a fact."
+  },
+  {
+   "id": "e:myth:typhon>located_at>seph:netzach",
+   "from": "myth:typhon",
+   "relation": "located_at",
+   "to": "seph:netzach",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "herm:faction:typhon"
+   },
+   "note": "Stationed at Netzach."
+  },
+  {
+   "id": "e:myth:typhon>narrative>method:warrant:heuristic",
+   "from": "myth:typhon",
+   "relation": "narrative",
+   "to": "method:warrant:heuristic",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "herm:faction:typhon"
+   },
+   "note": "Forgot the limit of heuristic: Every impulse taken as a solution. Force mistaken for a way through."
+  },
+  {
+   "id": "e:myth:horseman>located_at>seph:yesod",
+   "from": "myth:horseman",
+   "relation": "located_at",
+   "to": "seph:yesod",
+   "register": "original_mythology",
+   "evidence": "derived",
+   "canon_standing": "editorial_candidate",
+   "locator": {
+    "extract": "herm:faction:horseman",
+    "also": [
+     "herm:path:32"
+    ]
+   },
+   "note": "Stands on Path 32, between Yesod and Malkuth."
+  },
+  {
+   "id": "e:myth:horseman>located_at>seph:malkuth",
+   "from": "myth:horseman",
+   "relation": "located_at",
+   "to": "seph:malkuth",
+   "register": "original_mythology",
+   "evidence": "derived",
+   "canon_standing": "editorial_candidate",
+   "locator": {
+    "extract": "herm:faction:horseman",
+    "also": [
+     "herm:path:32"
+    ]
+   },
+   "note": "Stands on Path 32, between Yesod and Malkuth."
+  },
+  {
+   "id": "e:myth:horseman>narrative>myth:act:IV",
+   "from": "myth:horseman",
+   "relation": "narrative",
+   "to": "myth:act:IV",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "herm:faction:horseman"
+   },
+   "note": "“He alone keeps his warrant. He decides only what may cross, never what it means.”"
+  },
+  {
+   "id": "e:myth:carians>appears_in>myth:act:I",
+   "from": "myth:carians",
+   "relation": "appears_in",
+   "to": "myth:act:I",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "herm:act:I"
+   }
+  },
+  {
+   "id": "e:myth:dracos>appears_in>myth:act:II",
+   "from": "myth:dracos",
+   "relation": "appears_in",
+   "to": "myth:act:II",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "herm:act:II"
+   }
+  },
+  {
+   "id": "e:myth:anunnaki>appears_in>myth:act:II",
+   "from": "myth:anunnaki",
+   "relation": "appears_in",
+   "to": "myth:act:II",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "herm:act:II"
+   }
+  },
+  {
+   "id": "e:myth:zetas>appears_in>myth:act:II",
+   "from": "myth:zetas",
+   "relation": "appears_in",
+   "to": "myth:act:II",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "herm:act:II"
+   }
+  },
+  {
+   "id": "e:myth:archons>appears_in>myth:act:III",
+   "from": "myth:archons",
+   "relation": "appears_in",
+   "to": "myth:act:III",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "herm:act:III"
+   }
+  },
+  {
+   "id": "e:myth:typhon>appears_in>myth:act:III",
+   "from": "myth:typhon",
+   "relation": "appears_in",
+   "to": "myth:act:III",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "herm:act:III"
+   }
+  },
+  {
+   "id": "e:myth:horseman>appears_in>myth:act:IV",
+   "from": "myth:horseman",
+   "relation": "appears_in",
+   "to": "myth:act:IV",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "herm:act:IV"
+   }
+  },
+  {
+   "id": "e:myth:carians>narrative>myth:lock",
+   "from": "myth:carians",
+   "relation": "narrative",
+   "to": "myth:lock",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "herm:scene:canon-act1"
+   },
+   "note": "They built the Lock after watching a world dissolve into drift."
+  },
+  {
+   "id": "e:myth:char:eldest>member_of>myth:carians",
+   "from": "myth:char:eldest",
+   "relation": "member_of",
+   "to": "myth:carians",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "herm:scene:canon-act1"
+   }
+  },
+  {
+   "id": "e:myth:char:eldest>appears_in>myth:scene:canon-act1",
+   "from": "myth:char:eldest",
+   "relation": "appears_in",
+   "to": "myth:scene:canon-act1",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "herm:scene:canon-act1"
+   }
+  },
+  {
+   "id": "e:myth:char:vorran>member_of>myth:dracos",
+   "from": "myth:char:vorran",
+   "relation": "member_of",
+   "to": "myth:dracos",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "herm:scene:canon-act2a"
+   }
+  },
+  {
+   "id": "e:myth:char:vorran>appears_in>myth:scene:canon-act2a",
+   "from": "myth:char:vorran",
+   "relation": "appears_in",
+   "to": "myth:scene:canon-act2a",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "herm:scene:canon-act2a"
+   }
+  },
+  {
+   "id": "e:myth:char:ishet>member_of>myth:dracos",
+   "from": "myth:char:ishet",
+   "relation": "member_of",
+   "to": "myth:dracos",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "herm:scene:canon-act2a"
+   }
+  },
+  {
+   "id": "e:myth:char:ishet>appears_in>myth:scene:canon-act2a",
+   "from": "myth:char:ishet",
+   "relation": "appears_in",
+   "to": "myth:scene:canon-act2a",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "herm:scene:canon-act2a"
+   }
+  },
+  {
+   "id": "e:myth:char:enkara>member_of>myth:anunnaki",
+   "from": "myth:char:enkara",
+   "relation": "member_of",
+   "to": "myth:anunnaki",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "herm:scene:canon-act2b"
+   }
+  },
+  {
+   "id": "e:myth:char:enkara>appears_in>myth:scene:canon-act2b",
+   "from": "myth:char:enkara",
+   "relation": "appears_in",
+   "to": "myth:scene:canon-act2b",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "herm:scene:canon-act2b"
+   }
+  },
+  {
+   "id": "e:myth:char:oru>member_of>myth:zetas",
+   "from": "myth:char:oru",
+   "relation": "member_of",
+   "to": "myth:zetas",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "herm:scene:canon-act2c"
+   }
+  },
+  {
+   "id": "e:myth:char:oru>appears_in>myth:scene:canon-act2c",
+   "from": "myth:char:oru",
+   "relation": "appears_in",
+   "to": "myth:scene:canon-act2c",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "herm:scene:canon-act2c"
+   }
+  },
+  {
+   "id": "e:myth:char:oru>narrative>myth:sophia",
+   "from": "myth:char:oru",
+   "relation": "narrative",
+   "to": "myth:sophia",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "herm:scene:canon-act2c"
+   },
+   "note": "Sees that she is not waiting for the door to open but keeping it company."
+  },
+  {
+   "id": "e:myth:char:ishet>narrative>myth:sophia",
+   "from": "myth:char:ishet",
+   "relation": "narrative",
+   "to": "myth:sophia",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "herm:scene:canon-act2a"
+   },
+   "note": "“I have also seen her. Outside the door.”"
+  },
+  {
+   "id": "e:myth:reconciliation>part_of>myth:act:V",
+   "from": "myth:reconciliation",
+   "relation": "part_of",
+   "to": "myth:act:V",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "herm:act:V"
+   }
+  },
+  {
+   "id": "e:myth:reconciliation>narrative>myth:table",
+   "from": "myth:reconciliation",
+   "relation": "narrative",
+   "to": "myth:table",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "herm:act:V"
+   },
+   "note": "“A story that ends at a table.”"
+  },
+  {
+   "id": "e:myth:act:Prologue>part_of>work:hermetic",
+   "from": "myth:act:Prologue",
+   "relation": "part_of",
+   "to": "work:hermetic",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "herm:act:Prologue"
+   },
+   "note": "The mythology is carried inside HERMETIC editions 3 and 4."
+  }
+ ]
+}

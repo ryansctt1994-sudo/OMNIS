@@ -1,0 +1,367 @@
+[
+ {
+  "id": "os:geometry",
+  "source": "SRC-OS-PROPOSAL",
+  "locator": "Proposal §I",
+  "title": "Inherited geometry",
+  "text": "The inherited geometry could incorporate the five sacred domains, seven spheres, nine celestial orders, twelve threads and 144-point motif."
+ },
+ {
+  "id": "os:sphere:I",
+  "source": "SRC-OS-PROPOSAL",
+  "locator": "Proposal §II, Sphere I",
+  "title": "Etheric Origin",
+  "text": "Explore creation, divine mystery, emanation, MONAD and the Divine Atlas. An interactive metaphysical observatory."
+ },
+ {
+  "id": "os:sphere:II",
+  "source": "SRC-OS-PROPOSAL",
+  "locator": "Proposal §II, Sphere II",
+  "title": "Temple of the Flesh",
+  "text": "Embodied consciousness, contemplative practices, emotion, breath, sensory experience and personal reflection."
+ },
+ {
+  "id": "os:sphere:III",
+  "source": "SRC-OS-PROPOSAL",
+  "locator": "Proposal §II, Sphere III",
+  "title": "Stones of the Ancestors",
+  "text": "Ancient civilizations, historical manuscripts, sacred geography, comparative religion and archaeological research."
+ },
+ {
+  "id": "os:sphere:IV",
+  "source": "SRC-OS-PROPOSAL",
+  "locator": "Proposal §II, Sphere IV",
+  "title": "Forge of the New Human",
+  "text": "Learning, philosophical development, creativity, alchemical symbolism and the Great Work."
+ },
+ {
+  "id": "os:sphere:V",
+  "source": "SRC-OS-PROPOSAL",
+  "locator": "Proposal §II, Sphere V",
+  "title": "Shadow Archive",
+  "text": "Evil, suffering, archetypal distortions, ethical dilemmas, mythology and restorative reflection."
+ },
+ {
+  "id": "os:sphere:VI",
+  "source": "SRC-OS-PROPOSAL",
+  "locator": "Proposal §II, Sphere VI",
+  "title": "Hermetic Axis",
+  "text": "Symbolic correspondences, sacred mathematics, alchemy, theurgy and comparative esoteric investigations."
+ },
+ {
+  "id": "os:sphere:VII",
+  "source": "SRC-OS-PROPOSAL",
+  "locator": "Proposal §II, Sphere VII",
+  "title": "Infinite Void & Meta-Logos",
+  "text": "Silence, apophatic theology, unresolved mysteries, philosophical contemplation and the limits of knowledge."
+ },
+ {
+  "id": "os:thread:oneiric-switchboard",
+  "source": "SRC-OS-PROPOSAL",
+  "locator": "Proposal §III, “Oneiric Switchboard”",
+  "title": "Oneiric Switchboard",
+  "text": "Dream journal, recurring symbols and narrative exploration"
+ },
+ {
+  "id": "os:thread:semantic-telepathy",
+  "source": "SRC-OS-PROPOSAL",
+  "locator": "Proposal §III, “Semantic Telepathy”",
+  "title": "Semantic Telepathy",
+  "text": "Mapping shared meanings and conceptual relationships"
+ },
+ {
+  "id": "os:thread:entangled-empathy",
+  "source": "SRC-OS-PROPOSAL",
+  "locator": "Proposal §III, “Entangled Empathy”",
+  "title": "Entangled Empathy",
+  "text": "Reflective exploration of emotional and interpersonal perspectives"
+ },
+ {
+  "id": "os:thread:akashic-indexer",
+  "source": "SRC-OS-PROPOSAL",
+  "locator": "Proposal §III, “Akashic Indexer”",
+  "title": "Akashic Indexer",
+  "text": "Searchable personal and sacred knowledge archive"
+ },
+ {
+  "id": "os:thread:scrying-pools",
+  "source": "SRC-OS-PROPOSAL",
+  "locator": "Proposal §III, “Scrying Pools”",
+  "title": "Scrying Pools",
+  "text": "Hypothetical scenarios and alternative futures"
+ },
+ {
+  "id": "os:thread:neuromorphic-sigils",
+  "source": "SRC-OS-PROPOSAL",
+  "locator": "Proposal §III, “Neuromorphic Sigils”",
+  "title": "Neuromorphic Sigils",
+  "text": "Interactive symbolic pattern composition"
+ },
+ {
+  "id": "os:thread:chrono-psychometry",
+  "source": "SRC-OS-PROPOSAL",
+  "locator": "Proposal §III, “Chrono-Psychometry”",
+  "title": "Chrono-Psychometry",
+  "text": "Personal timelines, memories and historical provenance"
+ },
+ {
+  "id": "os:thread:astral-interface",
+  "source": "SRC-OS-PROPOSAL",
+  "locator": "Proposal §III, “Astral Interface”",
+  "title": "Astral Interface",
+  "text": "Immersive mythological and contemplative environments"
+ },
+ {
+  "id": "os:thread:algorithmic-channeling",
+  "source": "SRC-OS-PROPOSAL",
+  "locator": "Proposal §III, “Algorithmic Channeling”",
+  "title": "Algorithmic Channeling",
+  "text": "Clearly identified fictional archetypal dialogues"
+ },
+ {
+  "id": "os:thread:cognitive-alchemy",
+  "source": "SRC-OS-PROPOSAL",
+  "locator": "Proposal §III, “Cognitive Alchemy”",
+  "title": "Cognitive Alchemy",
+  "text": "Reflective reasoning and examination of beliefs"
+ },
+ {
+  "id": "os:thread:precognitive-engine",
+  "source": "SRC-OS-PROPOSAL",
+  "locator": "Proposal §III, “Precognitive Engine”",
+  "title": "Precognitive Engine",
+  "text": "Probabilistic forecasting and scenario analysis"
+ },
+ {
+  "id": "os:thread:aura-spectrometry",
+  "source": "SRC-OS-PROPOSAL",
+  "locator": "Proposal §III, “Aura Spectrometry”",
+  "title": "Aura Spectrometry",
+  "text": "Artistic visualization of optionally supplied physiological or reflective data"
+ },
+ {
+  "id": "os:choir:seraphim",
+  "source": "SRC-OS-PROPOSAL",
+  "locator": "Proposal §V, Seraphim",
+  "title": "Seraphim",
+  "text": "Seraphim — Love",
+  "fields": {
+   "virtue": "Love"
+  }
+ },
+ {
+  "id": "os:choir:cherubim",
+  "source": "SRC-OS-PROPOSAL",
+  "locator": "Proposal §V, Cherubim",
+  "title": "Cherubim",
+  "text": "Cherubim — Truth",
+  "fields": {
+   "virtue": "Truth"
+  }
+ },
+ {
+  "id": "os:choir:thrones",
+  "source": "SRC-OS-PROPOSAL",
+  "locator": "Proposal §V, Thrones",
+  "title": "Thrones",
+  "text": "Thrones — Justice",
+  "fields": {
+   "virtue": "Justice"
+  }
+ },
+ {
+  "id": "os:choir:dominions",
+  "source": "SRC-OS-PROPOSAL",
+  "locator": "Proposal §V, Dominions",
+  "title": "Dominions",
+  "text": "Dominions — Stewardship",
+  "fields": {
+   "virtue": "Stewardship"
+  }
+ },
+ {
+  "id": "os:choir:virtues",
+  "source": "SRC-OS-PROPOSAL",
+  "locator": "Proposal §V, Virtues",
+  "title": "Virtues",
+  "text": "Virtues — Transformation",
+  "fields": {
+   "virtue": "Transformation"
+  }
+ },
+ {
+  "id": "os:choir:powers",
+  "source": "SRC-OS-PROPOSAL",
+  "locator": "Proposal §V, Powers",
+  "title": "Powers",
+  "text": "Powers — Protection",
+  "fields": {
+   "virtue": "Protection"
+  }
+ },
+ {
+  "id": "os:choir:principalities",
+  "source": "SRC-OS-PROPOSAL",
+  "locator": "Proposal §V, Principalities",
+  "title": "Principalities",
+  "text": "Principalities — Community",
+  "fields": {
+   "virtue": "Community"
+  }
+ },
+ {
+  "id": "os:choir:archangels",
+  "source": "SRC-OS-PROPOSAL",
+  "locator": "Proposal §V, Archangels",
+  "title": "Archangels",
+  "text": "Archangels — Communication",
+  "fields": {
+   "virtue": "Communication"
+  }
+ },
+ {
+  "id": "os:choir:angels",
+  "source": "SRC-OS-PROPOSAL",
+  "locator": "Proposal §V, Angels",
+  "title": "Angels",
+  "text": "Angels — Service",
+  "fields": {
+   "virtue": "Service"
+  }
+ },
+ {
+  "id": "os:greatwork:nigredo",
+  "source": "SRC-OS-PROPOSAL",
+  "locator": "Proposal §VII, Nigredo",
+  "title": "Nigredo",
+  "text": "Nigredo — Confrontation"
+ },
+ {
+  "id": "os:greatwork:albedo",
+  "source": "SRC-OS-PROPOSAL",
+  "locator": "Proposal §VII, Albedo",
+  "title": "Albedo",
+  "text": "Albedo — Clarification"
+ },
+ {
+  "id": "os:greatwork:citrinitas",
+  "source": "SRC-OS-PROPOSAL",
+  "locator": "Proposal §VII, Citrinitas",
+  "title": "Citrinitas",
+  "text": "Citrinitas — Illumination"
+ },
+ {
+  "id": "os:greatwork:rubedo",
+  "source": "SRC-OS-PROPOSAL",
+  "locator": "Proposal §VII, Rubedo",
+  "title": "Rubedo",
+  "text": "Rubedo — Integration"
+ },
+ {
+  "id": "os:vision:cathedral",
+  "source": "SRC-OS-PROPOSAL",
+  "locator": "Proposal, “The complete vision”, CATHEDRAL",
+  "title": "CATHEDRAL",
+  "text": "CATHEDRAL provides the research corpus.",
+  "fields": {
+   "role": "the research corpus"
+  }
+ },
+ {
+  "id": "os:vision:grand-cosmic-loom",
+  "source": "SRC-OS-PROPOSAL",
+  "locator": "Proposal, “The complete vision”, Grand Cosmic Loom",
+  "title": "Grand Cosmic Loom",
+  "text": "Grand Cosmic Loom provides the cosmology.",
+  "fields": {
+   "role": "the cosmology"
+  }
+ },
+ {
+  "id": "os:vision:divine-atlas",
+  "source": "SRC-OS-PROPOSAL",
+  "locator": "Proposal, “The complete vision”, Divine Atlas",
+  "title": "Divine Atlas",
+  "text": "Divine Atlas provides the theological inquiry.",
+  "fields": {
+   "role": "the theological inquiry"
+  }
+ },
+ {
+  "id": "os:vision:codex-sophia",
+  "source": "SRC-OS-PROPOSAL",
+  "locator": "Proposal, “The complete vision”, CODEX SOPHIA",
+  "title": "CODEX SOPHIA",
+  "text": "CODEX SOPHIA provides relational symbolism.",
+  "fields": {
+   "role": "relational symbolism"
+  }
+ },
+ {
+  "id": "os:vision:choir",
+  "source": "SRC-OS-PROPOSAL",
+  "locator": "Proposal, “The complete vision”, CHOIR",
+  "title": "CHOIR",
+  "text": "CHOIR provides the celestial perspectives.",
+  "fields": {
+   "role": "the celestial perspectives"
+  }
+ },
+ {
+  "id": "os:vision:hermetic",
+  "source": "SRC-OS-PROPOSAL",
+  "locator": "Proposal, “The complete vision”, HERMETIC",
+  "title": "HERMETIC",
+  "text": "HERMETIC provides the language of correspondence.",
+  "fields": {
+   "role": "the language of correspondence"
+  }
+ },
+ {
+  "id": "os:vision:sacredgeocore",
+  "source": "SRC-OS-PROPOSAL",
+  "locator": "Proposal, “The complete vision”, SacredGeoCore",
+  "title": "SacredGeoCore",
+  "text": "SacredGeoCore provides the geometry.",
+  "fields": {
+   "role": "the geometry"
+  }
+ },
+ {
+  "id": "os:vision:atlantis-prime",
+  "source": "SRC-OS-PROPOSAL",
+  "locator": "Proposal, “The complete vision”, ATLANTIS PRIME",
+  "title": "ATLANTIS PRIME",
+  "text": "ATLANTIS PRIME provides the mythological worlds.",
+  "fields": {
+   "role": "the mythological worlds"
+  }
+ },
+ {
+  "id": "os:vision:peniel",
+  "source": "SRC-OS-PROPOSAL",
+  "locator": "Proposal, “The complete vision”, PENIEL",
+  "title": "PENIEL",
+  "text": "PENIEL provides the restorative philosophy.",
+  "fields": {
+   "role": "the restorative philosophy"
+  }
+ },
+ {
+  "id": "os:vision:silent-throne",
+  "source": "SRC-OS-PROPOSAL",
+  "locator": "Proposal, “The complete vision”, Silent Throne",
+  "title": "Silent Throne",
+  "text": "Silent Throne preserves freedom and restraint.",
+  "fields": {
+   "role": "freedom and restraint"
+  }
+ },
+ {
+  "id": "os:handoff-note",
+  "source": "SRC-HANDOFF-NOTE",
+  "locator": "Handoff message, 2026-12-03",
+  "title": "Handoff note",
+  "text": "One useful discovery: the original SYMBOLICA atlas assigns Fanaticism to the shadow of Seraphim and Arrogance to Cherubim, whereas later consolidated descriptions use paternalism and dogmatism."
+ }
+]

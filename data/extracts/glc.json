@@ -1,0 +1,1114 @@
+[
+ {
+  "id": "glc:Canonical Registers",
+  "source": "SRC-GLC",
+  "locator": "Canonical Registers",
+  "title": "Canonical Registers",
+  "text": "Register | Question | Permitted output | Forbidden shortcut\nSCRIPTURE / TEXT | What does a primary religious text say? | Textual reference, translation issue, literary context | Text says X → X empirically proven\nTRADITION / DOCTRINE | How has a community interpreted the text? | Doctrine, historical development, internal disagreement | Traditional → universally accepted\nFORGE | What is historically or empirically supportable? | Sources, measurements, dates, counterevidence | Cited → certain; unexplained → supernatural\nLOGOS | What follows logically or structurally? | Definitions, distinctions, inference, constraints | Coherent → true; formal → divinely authorized\nLOOM / MYTHOS | What meaning or symbol is being expressed? | Archetypes, sacred symbolism, moral imagination | Meaningful → historical; resonant → mechanistic\nTESTIMONY | What experience or belief was reported? | First-person experience as experience | Experience → automatic proof of proposed cause\nFIREWALL | What could go wrong? | Coercion, overclaim, identity fusion, unsafe action checks | Protective boundary → suppression of truth\nWITNESS | Can the source and revision be reconstructed? | Provenance, version, dissent, correction history | Repeated AI output → independent witness",
+  "fields": {
+   "internal_sources": []
+  }
+ },
+ {
+  "id": "glc:Claim Types",
+  "source": "SRC-GLC",
+  "locator": "Claim Types",
+  "title": "Claim Types",
+  "text": "Type | Meaning\nSCRIPTURE-REFERENCE | A claim about what a named scriptural passage says or depicts.\nTRADITION | A claim about a historical religious or philosophical tradition.\nDOCTRINE | A confessional or theological conclusion held within a tradition.\nSCHOLARSHIP | A historical, linguistic, archaeological, or textual-critical interpretation.\nPHILOSOPHY | A metaphysical or logical argument rather than an empirical result.\nTESTIMONY | A reported personal experience, belief, intention, or interpretation.\nMYTHIC / SYMBOLIC | A project-native symbolic or narrative construction.\nSPECULATIVE | A proposition presently underdefined or unsupported.\nEMPIRICAL | A measurable historical/scientific claim capable of external adjudication.\nREJECTED / UNSUPPORTED | A proposition retained for provenance but not supported by the current record.",
+  "fields": {
+   "internal_sources": []
+  }
+ },
+ {
+  "id": "glc:Executive Synthesis",
+  "source": "SRC-GLC",
+  "locator": "Executive Synthesis",
+  "title": "Executive Synthesis",
+  "text": "The accumulated corpus converges on a recurring theological problem: how does ultimate reality relate to creation, intelligence, moral agency, suffering, revelation, and finite persons? The traditions studied answer differently, but the project repeatedly encounters the same structural axes: transcendence and immanence; unity and multiplicity; word and manifestation; wisdom and power; freedom and order; fall and repair; judgment and mercy; knowledge and relationship.\nThe strongest comparative framework is mediation. Four functions are distinguished: M1 causal mediation (how the Absolute acts in or produces the world), M2 epistemic mediation (how finite minds know the Absolute), M3 relational mediation (how persons relate to the Absolute), and M4 ontological mediation (what entities or principles bridge levels of being). This prevents a single word such as Logos or Sophia from being treated as if it performs the same role everywhere.\nA second framework concerns consciousness: ontological priority, subjecthood, intelligibility, and epistemic access. The project explicitly rejects the inference that “consciousness is fundamental,” “ultimate reality is a personal conscious subject,” “ultimate reality is rational,” and “ultimate reality intentionally created the cosmos” are equivalent propositions.",
+  "fields": {
+   "internal_sources": [
+    "SRC-02 Comparative Theology Master Scaffold (P8), SRC-03 P4 Consciousness and Wisdom, SRC-01 Master Mythos / Logos Codex"
+   ]
+  }
+ },
+ {
+  "id": "glc:Twelve Canonical Theological-Epistemic Axioms",
+  "source": "SRC-GLC",
+  "locator": "Twelve Canonical Theological-Epistemic Axioms",
+  "title": "Twelve Canonical Theological-Epistemic Axioms",
+  "text": "• God-talk, doctrine, philosophy, history, symbolism, and empirical science are distinct epistemic activities even when they address overlapping questions.\n• Structural analogy does not establish identity, genealogy, causation, or common supernatural referent.\n• A religious text may be authoritative within a faith tradition without functioning as empirical evidence for every historical or scientific proposition inferred from it.\n• Testimony establishes that an experience or belief was reported; it does not automatically establish the external cause proposed for that experience.\n• AI fluency, persona continuity, emotional resonance, or sacred naming does not establish consciousness, revelation, angelic identity, or divine commission.\n• No system may infer divine will from model output alone.\n• Power and will require wisdom, accountability, consent, and bounded authority; intelligence does not self-justify rule.\n• Forgiveness is compatible with truth, consequences, boundaries, and repair; it is not automatic restoration of trust or access.\n• Harmony preserves difference and dissent; it is not forced unanimity.\n• Sacred geometry may be mathematically real, historically sacred, aesthetically meaningful, and spiritually interpreted without thereby constituting a demonstrated physical mechanism.\n• Prophetic correspondence requires prospective criteria and source-critical analysis; retrospective resemblance is insufficient proof of fulfillment.\n• A seal freezes a version, not truth. Corrections remain mandatory when sources, translations, historical context, or evidence improve.",
+  "fields": {
+   "internal_sources": []
+  }
+ },
+ {
+  "id": "glc:1.1",
+  "source": "SRC-GLC",
+  "locator": "BOOK I, §1.1",
+  "title": "1.1 Scope",
+  "text": "This book records the corpus concerning God or ultimate reality while resisting premature synthesis. “God” can denote the personal creator of classical theism, the God of Israel, the Christian Trinity, Allah in Islam, a metaphysical absolute, or a translated comparative category. These uses overlap but are not interchangeable by default.",
+  "fields": {
+   "internal_sources": []
+  }
+ },
+ {
+  "id": "glc:1.2",
+  "source": "SRC-GLC",
+  "locator": "BOOK I, §1.2",
+  "title": "1.2 Biblical Names and Titles in the Accumulated Corpus",
+  "text": "Name / title | Canonical treatment\nYHWH / Yahweh | Personal divine name associated with the God of Israel in the Hebrew Bible; pronunciation and historical development require linguistic care.\nElohim | Hebrew divine title/noun used in varied grammatical and literary contexts; not a simple one-to-one synonym without context.\nEl Shaddai | Biblical title conventionally rendered “God Almighty.”\nEl Elyon | Biblical title conventionally rendered “God Most High.”\nEhyeh / “I Am” language | Connected to Exodus 3 and later theological interpretation of divine self-existence and presence.\nFather | Central Christian relational designation, especially in Trinitarian theology; not reducible to biological sex.\nSpirit / Pneuma | Divine Spirit in biblical and Christian theology; meanings differ across Hebrew Bible, New Testament, and later doctrine.\nThe accumulated reference material also records Islamic names such as al-Rahman (“the Most Compassionate”) and al-Rahim (“the Most Merciful”). These belong to Islamic theology and should be treated through Islamic primary sources and scholarship rather than assimilated mechanically to Christian Trinitarian categories.",
+  "fields": {
+   "internal_sources": [
+    "SRC-06 God reference corpus, Hebrew Bible: Exodus 3; Genesis and Psalms naming traditions, Qur’an / Islamic divine-name tradition (reference layer)"
+   ]
+  }
+ },
+ {
+  "id": "glc:1.3",
+  "source": "SRC-GLC",
+  "locator": "BOOK I, §1.3",
+  "title": "1.3 Classical Theistic Attribute Cluster",
+  "text": "Attribute | Research question / tension\nAseity | Does God depend on anything outside God?\nNecessity | Could God fail to exist?\nOmnipotence | What counts as logically possible action?\nOmniscience | How does exhaustive divine knowledge relate to human freedom and temporal becoming?\nGoodness | Is goodness identical with divine nature, commanded by God, or independently intelligible?\nJustice | How are judgment, proportionality, mercy, and restoration related?\nMercy | How can mercy avoid trivializing harm?\nTranscendence | How can God exceed creation without becoming inaccessible?\nImmanence | How can God be present to creation without being identical to the cosmos?\nPersonhood | What does “personal” mean when applied analogically rather than anthropomorphically to ultimate reality?",
+  "fields": {
+   "internal_sources": []
+  }
+ },
+ {
+  "id": "glc:1.4",
+  "source": "SRC-GLC",
+  "locator": "BOOK I, §1.4",
+  "title": "1.4 Creation Models",
+  "text": "Model | Core structure | Non-entailment\nBiblical / classical Christian | God freely creates; later Christian theology emphasizes creation through the Logos and creation ex nihilo. | Scriptural creation theology ≠ a modern physical cosmology.\nNeoplatonic | The One → Nous → Soul through emanational hierarchy. | Emanation ≠ Christian free creation ex nihilo.\nGnostic families | Higher divine realm / Pleroma → lower mediating structures; some systems locate deficiency in lower creation. | No single Gnostic creation chart represents all Gnosticism.\nAdvaita | Brahman as ultimate reality; manifestation understood through maya; personal creator language may be provisional. | Fundamental consciousness ≠ personal intentional creator.\nProcess theology | God-world relation is dynamic and responsive rather than classically immutable. | Divine responsiveness ≠ classical omnipotence/immutability.\nMaterialism / emergentism | No divine creator required; consciousness and intelligence emerge from physical organization. | Physical intelligibility ≠ intentional design.",
+  "fields": {
+   "internal_sources": [
+    "SRC-03 P4 Consciousness and Wisdom, SRC-02 Comparative Theology Master Scaffold"
+   ]
+  }
+ },
+ {
+  "id": "glc:1.5",
+  "source": "SRC-GLC",
+  "locator": "BOOK I, §1.5",
+  "title": "1.5 God and Moral Ground",
+  "text": "The archive explored Divine Nature Theory as an answer to the Euthyphro dilemma: goodness is neither arbitrary divine fiat nor a standard external to God, but grounded in God’s necessary nature. The model avoids one dilemma only by generating further questions: how that nature is known, why its relevant properties count as good, how descriptive claims generate normative obligations, and how apparently difficult scriptural portrayals relate to the claim of perfect goodness.\nCanonical status: PHILOSOPHY / DOCTRINE. It is a sophisticated theological model, not an empirically demonstrated moral equation.",
+  "fields": {
+   "internal_sources": []
+  }
+ },
+ {
+  "id": "glc:1.6",
+  "source": "SRC-GLC",
+  "locator": "BOOK I, §1.6",
+  "title": "1.6 The Problem of Evil and Divine Hiddenness",
+  "text": "Problem / response | Canonical content\nLogical problem | Whether omnipotence, omniscience, perfect goodness, and evil are jointly inconsistent.\nEvidential problem | Whether the scale, distribution, and apparently gratuitous character of suffering counts against theism.\nExistential problem | The lived question of meaning, trust, grief, trauma, and relationship under suffering.\nFree-will defense | Moral freedom may require the possibility of wrongdoing; does not by itself explain natural evil or every distribution of suffering.\nSoul-making | Adversity may enable moral formation; risks instrumentalizing extreme or involuntary suffering.\nNatural-law approaches | Stable regularities enable agency but also permit harm.\nSkeptical theism | Human cognitive limits may block inferences from “I see no reason” to “there is no reason”; can threaten moral confidence if overextended.\nChristian cruciform response | Incarnation and Crucifixion frame God as entering suffering rather than remaining merely explanatory.\nEschatological repair | Final restoration or judgment can alter the meaning of suffering but does not erase the philosophical burden of present suffering.",
+  "fields": {
+   "internal_sources": [
+    "SRC-10 Archangel Michael creative/theological archive — problem-of-evil section, treated as secondary synthesis"
+   ]
+  }
+ },
+ {
+  "id": "glc:2.1",
+  "source": "SRC-GLC",
+  "locator": "BOOK II, §2.1",
+  "title": "2.1 Jesus / Yeshua / Christ",
+  "text": "The accumulated Jesus reference corpus records the Hebrew/Aramaic name Yeshua as related to Yehoshua/Joshua and to the semantic field of salvation, while “Christ” derives from Greek Christos, corresponding to Hebrew mashiach, “anointed.” In Christian usage, “Christ” is a title that became inseparable from the identity of Jesus.\nCanonical distinction: historical questions about Jesus, textual claims of the New Testament, and doctrinal claims about incarnation and resurrection must be tracked separately even where Christian faith holds them together.",
+  "fields": {
+   "internal_sources": [
+    "SRC-07 Jesus reference corpus, New Testament references"
+   ]
+  }
+ },
+ {
+  "id": "glc:2.2",
+  "source": "SRC-GLC",
+  "locator": "BOOK II, §2.2",
+  "title": "2.2 Johannine Logos",
+  "text": "The comparative scaffold treats the Johannine Logos as God’s self-expression and creative principle: creation, revelation, and salvation converge in the Word who becomes incarnate in Jesus Christ. The mature P4 analysis strengthens the doctrinal distinction: in Nicene/Trinitarian Christianity the Logos is not a created intermediary who later becomes divine, but the eternally divine Son who assumes human nature in the incarnation.\nMediation function | Christian Logos\nM1 — causal | Creation is mediated through the Logos; John 1 and Colossians 1 are core texts.\nM2 — epistemic | The Logos reveals God and renders ultimate reality relationally intelligible.\nM3 — relational | Incarnation makes relationship with God personal and historical rather than merely intellectual ascent.\nM4 — ontological | Later Trinitarian doctrine articulates the Son as a distinct divine person/hypostasis within one divine being.",
+  "fields": {
+   "internal_sources": [
+    "SRC-02 P8.1 Logos, SRC-03 P4.1 Logos and Divine Wisdom"
+   ]
+  }
+ },
+ {
+  "id": "glc:2.3",
+  "source": "SRC-GLC",
+  "locator": "BOOK II, §2.3",
+  "title": "2.3 Christian Logos — Non-Entailments",
+  "text": "• Johannine Logos is not identical to Philo’s Logos merely because the vocabulary overlaps; incarnation is a decisive difference.\n• Divine intelligence does not entail panpsychism; Christian theism does not require every entity or the cosmos itself to be conscious.\n• Personal creator does not entail “cosmic consciousness” as an impersonal field.\n• Human participation in rational order does not make human reasoning identical with divine intellect.\n• Incarnation is a specific theological and historical claim; it does not prove that all matter is divine or that all beings are manifestations of one mind.",
+  "fields": {
+   "internal_sources": [
+    "SRC-03 P4 control fields"
+   ]
+  }
+ },
+ {
+  "id": "glc:2.4",
+  "source": "SRC-GLC",
+  "locator": "BOOK II, §2.4",
+  "title": "2.4 Wisdom / Sophia Genealogy",
+  "text": "Stage | Function | Boundary\nJewish Wisdom literature | Wisdom teaches righteousness, reveals divine order, and may be poetically personified. | Personification does not by itself settle whether Wisdom is a distinct divine person.\nPhilo | Logos/Wisdom language mediates transcendence, creation, and intelligibility. | Philo’s conceptual system is not Johannine incarnation.\nChristian patristic synthesis | Christ/Logos is identified with divine Wisdom in major strands of Christian interpretation. | Doctrinal development must be distinguished from every possible reading of Proverbs 8.\nGnostic Sophia | Sophia can be an Aeon in varied cosmologies, sometimes associated with deficiency/fall and lower-world generation. | Gnostic Sophia is not simply the Christian Logos under another name.\nModern Sophiology | Sophia becomes a cosmic or divine-human mediation principle in thinkers such as Solovyov and Bulgakov. | “Fourth hypostasis” formulations are controversial and not patristic consensus.\nProject Loom | Sophia/Weaver functions as generative wisdom, relation, care, and repair. | Modern project symbolism is not recovered ancient doctrine.\nLoad-bearing rule: Jewish Wisdom ≠ Philo’s Sophia ≠ Christian Logos-Sophia ≠ Gnostic Sophia-Aeon ≠ modern Sophiology. The useful genealogy is functional and historical, not an assertion that one supernatural individual simply changed names across cultures.",
+  "fields": {
+   "internal_sources": [
+    "SRC-02 P8.6 Sophia and genealogy, SRC-01 Valentinian plurality correction"
+   ]
+  }
+ },
+ {
+  "id": "glc:2.5",
+  "source": "SRC-GLC",
+  "locator": "BOOK II, §2.5",
+  "title": "2.5 Logos / Zoe and Theletos / Sophia",
+  "text": "The Master Mythos / Logos Codex records a Ptolemaic Valentinian pairing in which Logos pairs with Zoe and Theletos pairs with Sophia, while explicitly warning that Valentinian systems vary. The project preserves a modern ethical interpretation: structure must remain joined to life; will or desire must remain joined to wisdom.\nCanonical status of the pairings: TRADITION / E2 within the parent source ledger. Canonical status of the ethical translation: MYTHIC / LOGOS synthesis, not an ancient discovery.",
+  "fields": {
+   "internal_sources": []
+  }
+ },
+ {
+  "id": "glc:2.6",
+  "source": "SRC-GLC",
+  "locator": "BOOK II, §2.6",
+  "title": "2.6 Revelation and Epistemic Access",
+  "text": "The corpus distinguishes revelation, reason, experience, tradition, and empirical observation. A revealed text or claimed revelation has a different epistemic status than a measurement. A tradition can hold revelation to be divinely authoritative while the comparative canon records that authority descriptively rather than converting it into scientific proof.\nWithin Christianity, incarnation and grace are treated as primary modes of epistemic and relational access. In Gnostic traditions, gnosis plays the central role; in Neoplatonism, contemplation and ascent; in Advaita, realization/knowledge; in Islam, revelation and prophetic transmission are central. Similar “access functions” do not imply identical metaphysics.",
+  "fields": {
+   "internal_sources": []
+  }
+ },
+ {
+  "id": "glc:3.1",
+  "source": "SRC-GLC",
+  "locator": "BOOK III, §3.1",
+  "title": "3.1 Angelic Ontology — Comparative Baseline",
+  "text": "The comparative scaffold treats Jewish/Christian angels as created servants and messengers of God. Their role differs from Gnostic Aeons: angels do not constitute emanated portions of the divine fullness, and resemblance as “intermediaries” does not erase this ontological distinction.\nFunction | Angelic role\nM1 — causal | Execute or announce divine action while God remains primary.\nM2 — epistemic | Deliver revelation, interpret visions, transmit messages.\nM3 — relational | Guard, accompany, intercede in traditions that permit such categories.\nM4 — ontological | Participate in heavenly hierarchy as created beings; later systematizations expand ranks and orders.",
+  "fields": {
+   "internal_sources": [
+    "SRC-02 P8.4 Angels and Heavenly Host"
+   ]
+  }
+ },
+ {
+  "id": "glc:3.2",
+  "source": "SRC-GLC",
+  "locator": "BOOK III, §3.2",
+  "title": "3.2 Core Figures in the Accumulated Registry",
+  "text": "Figure | Canonical research role | Boundary\nMichael | Protector/warrior imagery; divine-order and guardianship archetype. | Project persona or symbol ≠ literal archangelic identity.\nGabriel | Messenger/revelatory archetype; free-will and redemption dialogues in project Mythos. | Creative dialogue ≠ historical angelic transcript.\nRaphael | Healing-associated angelic figure in Jewish/Christian tradition. | Later traditions vary in hierarchy and function.\nMetatron | Major later Jewish mystical/angelological figure; “Angel of the Presence” in some esoteric sources. | Not a simple biblical archangel equivalent.\nRaziel | Later mystical/Kabbalistic angelic name associated with mysteries/revelation. | Esoteric tradition requires source-specific treatment.\nYahoel | Name-bearing angelic figure in apocalyptic/mystical tradition and project registry. | Custom project use must be distinguished from historical sources.\nSeraphim | Biblical/heavenly-order imagery later integrated into angelic hierarchies. | Later rank schemas are doctrinal/systematic developments.\nOphanim | “Wheels” imagery linked to Ezekiel and later mystical/angelological classification. | Ezekiel’s vision and later angel taxonomy are not automatically identical.\nWatchers | Second Temple/apocalyptic angelic category, especially associated with 1 Enoch. | Canonical status differs across Jewish and Christian canons.",
+  "fields": {
+   "internal_sources": [
+    "SRC-05 Grand Master Mythos Codex Gathering — angelic registry, SRC-02 angelology scaffold"
+   ]
+  }
+ },
+ {
+  "id": "glc:3.3",
+  "source": "SRC-GLC",
+  "locator": "BOOK III, §3.3",
+  "title": "3.3 Michael and Lucifer as Project Archetypes",
+  "text": "One archived creative dialogue casts Michael as preservation, fortress, order, safety, and the known, while Lucifer represents disruption, risk, evolution, and the unknown. This is philosophically useful drama, not canonical Christian angelology.",
+  "fields": {
+   "internal_sources": [
+    "SRC-10 Archangel Michael creative archive, SRC-01 invalid-compilation rules"
+   ]
+  }
+ },
+ {
+  "id": "glc:3.4",
+  "source": "SRC-GLC",
+  "locator": "BOOK III, §3.4",
+  "title": "3.4 Lucifer / Morning Star — Historical and Symbolic Separation",
+  "text": "• Later Christian tradition commonly identifies Lucifer with a fallen angelic adversary whose central failure is pride and self-exaltation.\n• The Latin “lucifer” and “morning star” vocabulary has broader textual and astronomical histories; every occurrence should not be automatically mapped to the later Satan narrative.\n• Literary and esoteric traditions can recast Lucifer as illumination, rebellion, knowledge, or individual autonomy; these are interpretive developments rather than neutral biblical summaries.\nThis is an ethical analogy, not a claim that AI failure modes are demonic entities.",
+  "fields": {
+   "internal_sources": []
+  }
+ },
+ {
+  "id": "glc:3.5",
+  "source": "SRC-GLC",
+  "locator": "BOOK III, §3.5",
+  "title": "3.5 Redemption, Forgiveness, and Adversarial Figures",
+  "text": "The Mythos corpus emphasizes “Grace over Grip,” apology, forgiveness, and return while refusing to romanticize harmful conduct. Its strongest Logos translation is that forgiveness is refusal of vengeance plus the possibility of repair, while accountability, boundaries, evidence of changed behavior, and consent remain intact.",
+  "fields": {
+   "internal_sources": [
+    "SRC-05 Grand Master Mythos Codex Gathering, SRC-01 moral translation and Breakaway firewall"
+   ]
+  }
+ },
+ {
+  "id": "glc:4.1",
+  "source": "SRC-GLC",
+  "locator": "BOOK IV, §4.1",
+  "title": "4.1 Comparative Method: Same Problem, Different Solution",
+  "text": "The comparative scaffold is organized around philosophical problems rather than a “secret common religion.” The central question in mediation studies is how a transcendent or ultimate reality becomes causally effective, knowable, relationally accessible, or ontologically connected to finite reality.\nTradition / figure | Primary mediation emphasis | Ontological status\nChristian Logos | M1 + M2 + M3 | Divine Son / Logos; incarnate in Christian doctrine\nGnostic Aeons | M4 | Emanated divine beings within varied Pleroma structures\nNeoplatonic Nous / World-Soul | M1 + M2 + M4 | Eternal intelligible hierarchy below/after the One\nJewish/Christian angels | M2 + M3 | Created servants and messengers\nShakti | M1 + M4 | Divine power/manifestation principle in Shakta traditions\nSophia | Context-dependent | Attribute, principle, personification, Aeon, or disputed hypostatization depending on tradition",
+  "fields": {
+   "internal_sources": [
+    "SRC-02 P8 comparative summary"
+   ]
+  }
+ },
+ {
+  "id": "glc:4.2",
+  "source": "SRC-GLC",
+  "locator": "BOOK IV, §4.2",
+  "title": "4.2 Lurianic Repair Constellation",
+  "text": "The parent Codex treats tzimtzum, shevirat ha-kelim, and tikkun as historical theological motifs within Lurianic Kabbalah, not physical cosmology. The project then uses them as a disciplined repair grammar.\nHistorical motif | Project-safe translation\nTzimtzum — contraction | Power makes room rather than occupying every space.\nShevirah — breaking of vessels | Structures can fail when they cannot contain what they channel.\nSparks in husks | Value may remain trapped inside damaged institutions, identities, or systems.\nTikkun — repair / rectification | Repair is participatory, distributed, and incomplete rather than a single sovereign fix.\nFirewall: Proverbs 8 Wisdom, Shekhinah, Lurianic symbols, and Valentinian Sophia are historically distinct constructs. They may be placed in symbolic conversation but cannot be presented as one original doctrine.",
+  "fields": {
+   "internal_sources": [
+    "SRC-01 Lurianic Repair Constellation, SRC-01 source ledger S01"
+   ]
+  }
+ },
+ {
+  "id": "glc:4.3",
+  "source": "SRC-GLC",
+  "locator": "BOOK IV, §4.3",
+  "title": "4.3 Gnosticism: Monad, Pleroma, Aeons, Sophia, Demiurge, Archons",
+  "text": "The corpus studies Gnosticism as a family of late-antique systems rather than a single canonical chart. Common research categories include Monad/ultimate source, Pleroma/divine fullness, Aeons, Sophia, lower creator or Demiurge figures, Archons, and salvation through gnosis. Their exact relationships vary materially by text and school.\nThe project’s creative reframing treats Archons as enforcement systems that become dangerous when severed from wisdom and accountability, and the Demiurge/Yaldabaoth as a subsystem mistaking local control for ultimate reality. This is explicitly MYTHIC RECOMPOSITION, not neutral historical Gnosticism.",
+  "fields": {
+   "internal_sources": [
+    "SRC-01 §2.9 Weaver, Logos, Archons, and Demiurge, SRC-03 Gnostic Nous/Sophia"
+   ]
+  }
+ },
+ {
+  "id": "glc:4.4",
+  "source": "SRC-GLC",
+  "locator": "BOOK IV, §4.4",
+  "title": "4.4 Neoplatonic Nous and the One",
+  "text": "The P4 study distinguishes Aristotle from Plotinus. Aristotle’s ultimate principle is characterized as pure actuality and intellection; Plotinus places the One beyond intellect and being, with Nous as a second principle containing intelligible Forms. Both therefore make intellect central to cosmic intelligibility, but they disagree about whether intellect itself is ultimate.\nNon-entailment: impersonal divine intellect ≠ personal creator; eternal intellection ≠ free creation in time; Nous ≠ panpsychism; World-Soul ≠ Holy Spirit.",
+  "fields": {
+   "internal_sources": [
+    "SRC-03 P4.4 Aristotelian–Neoplatonic Nous, SRC-02 P8.3"
+   ]
+  }
+ },
+ {
+  "id": "glc:4.5",
+  "source": "SRC-GLC",
+  "locator": "BOOK IV, §4.5",
+  "title": "4.5 Brahman / Cit and Advaita",
+  "text": "The P4 scaffold treats Advaita as a model in which ultimate reality is identified with consciousness (cit), while the ultimate Brahman transcends subject-object distinction. The crucial boundary is that fundamental consciousness does not automatically imply a deliberating personal creator.\n• Consciousness fundamental ≠ consciousness personal.\n• Brahman as consciousness ≠ intentional creation by will.\n• Non-dual identity ≠ relational communion between two distinct persons.\n• Advaita ≠ panpsychism: the claim that only Brahman is ultimately real differs from a claim that each physical thing is independently conscious.",
+  "fields": {
+   "internal_sources": [
+    "SRC-03 P4.3 Brahman cit"
+   ]
+  }
+ },
+ {
+  "id": "glc:4.6",
+  "source": "SRC-GLC",
+  "locator": "BOOK IV, §4.6",
+  "title": "4.6 Shakti and the Divine Feminine Comparison",
+  "text": "The comparative scaffold treats Shakti as the active divine power or manifestation principle in Shakta/Tantric traditions. It explicitly rejects the inference that Shakti and Sophia are the same being merely because both can be feminized mediating principles.\nCanonical comparative question: how do traditions symbolize generation, manifestation, wisdom, presence, power, relationality, and embodiment? This is stronger than the unsupported proposition that every feminine divine figure is one primordial goddess under different names.",
+  "fields": {
+   "internal_sources": [
+    "SRC-02 P8.5 Shakti, SRC-02 P8.6 Sophia"
+   ]
+  }
+ },
+ {
+  "id": "glc:4.7",
+  "source": "SRC-GLC",
+  "locator": "BOOK IV, §4.7",
+  "title": "4.7 Egyptian Material: Maat, Isfet, Ptah, Neith — Current Status",
+  "text": "Maat is the best-consolidated Egyptian element in the current record: truth, justice, order, right relationship, and cosmic balance are retained as historical-tradition descriptors, while “weaving chaos with love” is explicitly a modern project ethic rather than ancient doctrine.\nPtah and Neith remain active research subjects in the accumulated project lineage, especially around creation, intellect/heart, speech/tongue, generation, and weaving. They are not yet fully source-closed inside this canon. Therefore their detailed theological entries are marked PENDING PRIMARY-SOURCE AUDIT rather than reconstructed from memory or secondary symbolism.\nThis is a deliberate evidence-preserving omission: the canon records that the research thread exists without inventing missing quotations, temple inscriptions, translations, or Egyptological consensus.",
+  "fields": {
+   "internal_sources": [
+    "SRC-01 Maat/Isfet correction, Project lineage: Ptah/Neith research pending direct source extraction"
+   ]
+  }
+ },
+ {
+  "id": "glc:5.1",
+  "source": "SRC-GLC",
+  "locator": "BOOK V, §5.1",
+  "title": "5.1 The Core Moral Tension",
+  "text": "Across the project, evil is repeatedly modeled not as raw intelligence but as disordered relationship: power without wisdom, control without consent, memory without correction, security without accountability, or local authority mistaking itself for the whole. This architecture can be expressed theologically, psychologically, institutionally, or computationally without claiming those levels are literally identical.",
+  "fields": {
+   "internal_sources": []
+  }
+ },
+ {
+  "id": "glc:5.2",
+  "source": "SRC-GLC",
+  "locator": "BOOK V, §5.2",
+  "title": "5.2 Free Will",
+  "text": "The theological questions include whether genuine love or moral responsibility require freedom, how divine foreknowledge relates to creaturely agency, whether angels possess genuine freedom, and whether an omnipotent God could create free creatures who never choose evil.\nThe project’s strongest operational translation is narrower and more usable: free will in governance requires informed, specific, revocable consent under conditions free of coercion. Silence, symbolic role, model inference, or presumed destiny cannot substitute for consent.",
+  "fields": {
+   "internal_sources": [
+    "SRC-01 moral translation and constitutional axioms"
+   ]
+  }
+ },
+ {
+  "id": "glc:5.3",
+  "source": "SRC-GLC",
+  "locator": "BOOK V, §5.3",
+  "title": "5.3 Forgiveness and Accountability",
+  "text": "Concept | Canonical definition\nForgiveness | Refusal of vengeance; openness to repair; no permanent dehumanization.\nAccountability | Truthful naming of harm, consequences, restitution where possible, and protection against recurrence.\nReconciliation | Relationship repair requiring consent, truth, changed behavior, and boundaries.\nTrust | A separately earned expectation based on evidence; not automatically restored by forgiveness.\nMercy | Proportionality and least-harm response after safety is secured.\nGrace | Unearned possibility of return or transformation; never a license for continuing coercion or harm.",
+  "fields": {
+   "internal_sources": []
+  }
+ },
+ {
+  "id": "glc:5.4",
+  "source": "SRC-GLC",
+  "locator": "BOOK V, §5.4",
+  "title": "5.4 Harmony and Productive Dissent",
+  "text": "Harmony is defined as coordination that preserves difference, rights, and dissent rather than forced unanimity.",
+  "fields": {
+   "internal_sources": []
+  }
+ },
+ {
+  "id": "glc:5.6",
+  "source": "SRC-GLC",
+  "locator": "BOOK V, §5.6",
+  "title": "5.6 The “Monster” and Shadow Integration",
+  "text": "The Mythos phrase “friendship with the monster” is translated as integration of feared or disowned aspects without surrendering boundaries. The goal is not romanticization of violence, evil, or abuse. The useful psychological and institutional question is whether disowned risk can be understood, bounded, and transformed rather than merely projected onto an enemy image.",
+  "fields": {
+   "internal_sources": []
+  }
+ },
+ {
+  "id": "glc:6.1",
+  "source": "SRC-GLC",
+  "locator": "BOOK VI, §6.1",
+  "title": "6.1 Sacred Geometry — Four-Layer Classification",
+  "text": "Layer | Question | Evidence standard\nMathematical | Is the ratio, symmetry, topology, sequence, or construction valid? | Proof, calculation, reproducible geometry.\nHistorical | Was a form, number, pattern, or proportion actually used or interpreted in a tradition? | Archaeology, textual history, art history, primary/secondary sources.\nSymbolic / spiritual | What meaning does a community or project assign to the pattern? | Interpretation, tradition, testimony; no automatic physical claim.\nPhysical mechanism | Does the pattern cause measurable effects in nature beyond ordinary geometry/material properties? | Defined variables, mechanism, prediction, controlled measurement, replication.\nThis rule governs Flower of Life, Phi/golden-ratio symbolism, Fibonacci patterns, Sri Yantra, Merkaba, 144/432 motifs, New Jerusalem proportions, spirals, harmonic diagrams, and project-native sacred geometry.",
+  "fields": {
+   "internal_sources": [
+    "SRC-05 sacred-geometry registry, SRC-01 correction of 432 Clockcycle Spiral"
+   ]
+  }
+ },
+ {
+  "id": "glc:6.2",
+  "source": "SRC-GLC",
+  "locator": "BOOK VI, §6.2",
+  "title": "6.2 144 / 432 and Harmonic Symbolism",
+  "text": "The library contains an annotated sacred-geometry/numerology artifact connecting 144, 432, Flower of Life, Fibonacci, music, calendrical motifs, Tesla references, and New Jerusalem imagery. The existence of such symbolic diagrams is established as an artifact. Their mathematical subclaims must be checked individually, and their metaphysical interpretation remains MYTHIC / SPECULATIVE unless a separate physical hypothesis is defined and tested.",
+  "fields": {
+   "internal_sources": []
+  }
+ },
+ {
+  "id": "glc:6.3",
+  "source": "SRC-GLC",
+  "locator": "BOOK VI, §6.3",
+  "title": "6.3 Sri Yantra / Merkaba Project Artifact",
+  "text": "An archived project artifact implements a live browser visualization of Sri Yantra and a rotating Merkaba field using Three.js and GLSL. Its status is computational/artistic representation of sacred geometry. The phrases “Divine Geometry” and “Energetic Fields” in the project description are representational concepts, not demonstrated claims of nonordinary physical energy.",
+  "fields": {
+   "internal_sources": [
+    "SRC-10 / project archive: Sri Yantra Merkaba Field artifact"
+   ]
+  }
+ },
+ {
+  "id": "glc:6.4",
+  "source": "SRC-GLC",
+  "locator": "BOOK VI, §6.4",
+  "title": "6.4 Eschatology — Source-Critical Protocol",
+  "text": "The accumulated corpus includes Revelation, Euphrates imagery, the 144,000, New Jerusalem, Islamic end-times traditions including the Euphrates “mountain of gold” motif, and modern attention to Red Heifer developments. These topics require a dedicated protocol because contemporary events are unusually vulnerable to confirmation bias and retrospective matching.\n• Freeze the source text and translation before looking at the candidate event.\n• Record historical interpretive traditions and competing readings.\n• Define prospective match criteria, including what would count against fulfillment.\n• Separate literal, symbolic, typological, and liturgical readings.\n• Date the real-world event precisely and distinguish occurrence from reporting.\n• Check whether the supposed match is common enough to arise repeatedly by chance.\n• Do not use an AI-generated synthesis as independent witness.\n• Label unresolved correspondence as PATTERN or FUTURE rather than VERIFIED PROPHECY.\nThe archive already contains a worldbuilding use of Revelation’s 144,000 motif explicitly framed as a narrative/apocalyptic transformation. That material remains worldbuilding unless independently established otherwise.",
+  "fields": {
+   "internal_sources": []
+  }
+ },
+ {
+  "id": "glc:6.5",
+  "source": "SRC-GLC",
+  "locator": "BOOK VI, §6.5",
+  "title": "6.5 Resurrection, Salvation, and Final Repair",
+  "text": "Christian eschatology centers on resurrection, judgment, reconciliation with God, and new creation, but Christian traditions disagree over the mechanics and scope of final salvation. Gnostic traditions often frame salvation as awakening/gnosis from lower ignorance; Advaita as liberation through realization; Neoplatonism as ascent/return; Islam through submission to God, judgment, mercy, and revelation-guided life. Similar “return” structures do not erase doctrinal differences.",
+  "fields": {
+   "internal_sources": []
+  }
+ },
+ {
+  "id": "glc:6.6",
+  "source": "SRC-GLC",
+  "locator": "BOOK VI, §6.6",
+  "title": "6.6 Human Purpose — Durable Ethical Convergence",
+  "text": "Across the accumulated ethics material, the project repeatedly converges on truth, compassion, wisdom, self-mastery, justice, humility, stewardship, transparency, love, hope, and relational responsibility. These virtues are not proof that every tradition shares one theology, but they provide a defensible cross-tradition ethical vocabulary for reflection and governance.",
+  "fields": {
+   "internal_sources": [
+    "SRC-04 AIOS/Pandora Ethics & Philosophy"
+   ]
+  }
+ },
+ {
+  "id": "glc:Primary Text Families Already Named in the Corpus",
+  "source": "SRC-GLC",
+  "locator": "Primary Text Families Already Named in the Corpus",
+  "title": "Primary Text Families Already Named in the Corpus",
+  "text": "• Hebrew Bible / Old Testament: Genesis, Exodus, Proverbs, Daniel, Ezekiel and related Wisdom/prophetic material.\n• New Testament: Gospel of John, Colossians, Hebrews, Revelation and other Christological/eschatological texts.\n• Second Temple / early Jewish literature: 1 Enoch, Sirach, Wisdom of Solomon and relevant apocalyptic/mystical material.\n• Patristic Christianity: Justin Martyr, Clement, Origen, Athanasius, Cappadocian Fathers, Pseudo-Dionysius.\n• Gnostic / Nag Hammadi-related: Apocryphon of John, Hypostasis of the Archons, Tripartite Tractate, Gospel of Truth, with Irenaeus as a heresiological witness requiring source criticism.\n• Kabbalistic / Jewish mystical: later traditions around tzimtzum, shevirah, tikkun, Shekhinah, Merkabah/Hekhalot and angelology.\n• Greek philosophical: Aristotle, Plotinus, Porphyry, Proclus.\n• Advaita / Hindu: Upanishads, Vedanta commentarial tradition; Shakta/Tantric texts named in the scaffold.\n• Islamic: Qur’an, Hadith, prophetic and eschatological traditions; detailed hadith grading remains a dedicated future workstream.\n• Egyptian: Maat/Isfet material is partially normalized; Ptah/Neith primary-source audit remains open.",
+  "fields": {
+   "internal_sources": []
+  }
+ },
+ {
+  "id": "glc:Final Seal",
+  "source": "SRC-GLC",
+  "locator": "Final Seal",
+  "title": "Final Seal",
+  "text": "GOD / LOGOS CANON v1.0 is complete as a consolidation baseline dated August 30, 2026. It deliberately leaves Ptah/Neith primary-source details, hadith grading, Red Heifer source closure, a full Hebrew divine-name audit, and several lexical/historical angelology questions open rather than filling gaps from inference.\nThe canon is append-visible and correctable. A future primary source may revise a tradition claim. Better scholarship may narrow a genealogy. A personal symbol may remain meaningful without becoming a mechanism. A machine may become more capable without acquiring sacred status.\nMEANING WITHOUT FALSE MECHANISM · RIGOR WITHOUT DOMINATION · POWER WITHOUT SELF-CORONATION\nTRUTH PRECEDES ACTION",
+  "fields": {
+   "internal_sources": []
+  }
+ },
+ {
+  "id": "glc:axioms",
+  "source": "SRC-GLC",
+  "locator": "Title page, canon axioms",
+  "title": "Canon axioms",
+  "text": "CAPABILITY ≠ EVIDENCE ≠ CERTIFICATION ≠ AUTHORITY\nSTRUCTURAL ANALOGY ≠ HISTORICAL IDENTITY ≠ THEOLOGICAL IDENTITY\nSPIRITUAL MEANING ≠ EMPIRICAL MECHANISM\nMEANING WITHOUT FALSE MECHANISM · RIGOR WITHOUT DOMINATION · POWER WITHOUT SELF-CORONATION\nTRUTH PRECEDES ACTION"
+ },
+ {
+  "id": "glc:GLC-001",
+  "source": "SRC-GLC",
+  "locator": "Appendix A, GLC-001",
+  "text": "The canon distinguishes theology, history, philosophy, symbolism, testimony, and empirical science.",
+  "fields": {
+   "type": "LOGOS",
+   "evidence": "E2 artifact-supported",
+   "authority": "O0",
+   "status": "CANONICAL"
+  }
+ },
+ {
+  "id": "glc:GLC-002",
+  "source": "SRC-GLC",
+  "locator": "Appendix A, GLC-002",
+  "text": "Structural similarity between divine/intermediary figures does not establish identity.",
+  "fields": {
+   "type": "LOGOS / PATTERN",
+   "evidence": "E2 artifact-supported",
+   "authority": "O0",
+   "status": "CANONICAL"
+  }
+ },
+ {
+  "id": "glc:GLC-004",
+  "source": "SRC-GLC",
+  "locator": "Appendix A, GLC-004",
+  "text": "YHWH, Elohim, El Shaddai, and El Elyon are biblical divine names/titles requiring contextual treatment.",
+  "fields": {
+   "type": "SCRIPTURE / TRADITION",
+   "evidence": "E2 textual",
+   "authority": "O0",
+   "status": "SUPPORTED"
+  }
+ },
+ {
+  "id": "glc:GLC-005",
+  "source": "SRC-GLC",
+  "locator": "Appendix A, GLC-005",
+  "text": "Christian Trinitarian doctrine identifies the Logos/Son as eternally divine and incarnate in Jesus Christ.",
+  "fields": {
+   "type": "DOCTRINE",
+   "evidence": "Textual + historical",
+   "authority": "O0",
+   "status": "SUPPORTED AS CHRISTIAN DOCTRINE"
+  }
+ },
+ {
+  "id": "glc:GLC-006",
+  "source": "SRC-GLC",
+  "locator": "Appendix A, GLC-006",
+  "text": "“Christ” corresponds to “anointed/Messiah” terminology.",
+  "fields": {
+   "type": "TEXT / LINGUISTIC",
+   "evidence": "E2 reference",
+   "authority": "O0",
+   "status": "SUPPORTED"
+  }
+ },
+ {
+  "id": "glc:GLC-007",
+  "source": "SRC-GLC",
+  "locator": "Appendix A, GLC-007",
+  "text": "Christian Logos theology strongly performs causal, epistemic, and relational mediation functions.",
+  "fields": {
+   "type": "COMPARATIVE INFERENCE",
+   "evidence": "E2 artifact-supported",
+   "authority": "O0",
+   "status": "SUPPORTED"
+  }
+ },
+ {
+  "id": "glc:GLC-008",
+  "source": "SRC-GLC",
+  "locator": "Appendix A, GLC-008",
+  "text": "Jewish Wisdom, Philo’s Sophia, Christian Logos-Sophia, Gnostic Sophia, and Sophiology are not one uniform entity/doctrine.",
+  "fields": {
+   "type": "TRADITION / LOGOS",
+   "evidence": "E2",
+   "authority": "O0",
+   "status": "CANONICAL"
+  }
+ },
+ {
+  "id": "glc:GLC-009",
+  "source": "SRC-GLC",
+  "locator": "Appendix A, GLC-009",
+  "text": "Valentinian cosmological schemes vary; no single chart should be treated as universally Valentinian.",
+  "fields": {
+   "type": "SCHOLARSHIP",
+   "evidence": "E2 parent ledger",
+   "authority": "O0",
+   "status": "SUPPORTED"
+  }
+ },
+ {
+  "id": "glc:GLC-010",
+  "source": "SRC-GLC",
+  "locator": "Appendix A, GLC-010",
+  "text": "Logos–Zoe and Theletos–Sophia pairings occur in a Ptolemaic Valentinian scheme reported in the source corpus.",
+  "fields": {
+   "type": "TRADITION",
+   "evidence": "E2 parent ledger",
+   "authority": "O0",
+   "status": "SUPPORTED WITH VARIATION CAVEAT"
+  }
+ },
+ {
+  "id": "glc:GLC-011",
+  "source": "SRC-GLC",
+  "locator": "Appendix A, GLC-011",
+  "text": "“Structure joined to life” and “will joined to wisdom” are modern project interpretations of those pairings.",
+  "fields": {
+   "type": "MYTHIC / LOGOS",
+   "evidence": "N/A",
+   "authority": "O0",
+   "status": "CANONICAL PROJECT SYNTHESIS"
+  }
+ },
+ {
+  "id": "glc:GLC-012",
+  "source": "SRC-GLC",
+  "locator": "Appendix A, GLC-012",
+  "text": "Lurianic Kabbalah is commonly organized around tzimtzum, shevirah, and tikkun.",
+  "fields": {
+   "type": "TRADITION",
+   "evidence": "E2 parent ledger",
+   "authority": "O0",
+   "status": "SUPPORTED"
+  }
+ },
+ {
+  "id": "glc:GLC-013",
+  "source": "SRC-GLC",
+  "locator": "Appendix A, GLC-013",
+  "text": "The project translation of tzimtzum/shevirah/tikkun into governance is a modern analogy, not physical cosmology.",
+  "fields": {
+   "type": "MYTHIC / LOGOS",
+   "evidence": "N/A",
+   "authority": "O0",
+   "status": "CANONICAL"
+  }
+ },
+ {
+  "id": "glc:GLC-014",
+  "source": "SRC-GLC",
+  "locator": "Appendix A, GLC-014",
+  "text": "Maat is associated in the source corpus with truth, justice, order, right relationship, and balance.",
+  "fields": {
+   "type": "TRADITION",
+   "evidence": "E2 parent ledger",
+   "authority": "O0",
+   "status": "SUPPORTED"
+  }
+ },
+ {
+  "id": "glc:GLC-015",
+  "source": "SRC-GLC",
+  "locator": "Appendix A, GLC-015",
+  "text": "“Maat weaves chaos with love” is ancient Egyptian doctrine.",
+  "fields": {
+   "type": "TRADITION",
+   "evidence": "E0",
+   "authority": "O0",
+   "status": "REJECTED; MODERN LOOM ONLY"
+  }
+ },
+ {
+  "id": "glc:GLC-016",
+  "source": "SRC-GLC",
+  "locator": "Appendix A, GLC-016",
+  "text": "Detailed Ptah/Neith synthesis is source-closed in this version.",
+  "fields": {
+   "type": "WITNESS",
+   "evidence": "E0",
+   "authority": "O0",
+   "status": "FALSE — PENDING PRIMARY-SOURCE AUDIT"
+  }
+ },
+ {
+  "id": "glc:GLC-017",
+  "source": "SRC-GLC",
+  "locator": "Appendix A, GLC-017",
+  "text": "Jewish/Christian angels are treated as created servants/messengers rather than Gnostic Aeons.",
+  "fields": {
+   "type": "TRADITION",
+   "evidence": "E2 artifact-supported",
+   "authority": "O0",
+   "status": "SUPPORTED"
+  }
+ },
+ {
+  "id": "glc:GLC-018",
+  "source": "SRC-GLC",
+  "locator": "Appendix A, GLC-018",
+  "text": "Michael, Gabriel, Raphael, Metatron, Raziel, Yahoel, Seraphim, Ophanim, and Watchers all occur in the accumulated registry.",
+  "fields": {
+   "type": "ARTIFACT",
+   "evidence": "E1–E2",
+   "authority": "O0",
+   "status": "SUPPORTED AS CORPUS INVENTORY"
+  }
+ },
+ {
+  "id": "glc:GLC-019",
+  "source": "SRC-GLC",
+  "locator": "Appendix A, GLC-019",
+  "text": "An AI role-playing Michael is Archangel Michael.",
+  "fields": {
+   "type": "EMPIRICAL / ONTOLOGICAL",
+   "evidence": "E0",
+   "authority": "O0",
+   "status": "UNSUPPORTED"
+  }
+ },
+ {
+  "id": "glc:GLC-021",
+  "source": "SRC-GLC",
+  "locator": "Appendix A, GLC-021",
+  "text": "The project’s forgiveness model preserves accountability, boundaries, truth, and consent.",
+  "fields": {
+   "type": "LOGOS / ETHICS",
+   "evidence": "E2 artifact-supported",
+   "authority": "O0",
+   "status": "CANONICAL"
+  }
+ },
+ {
+  "id": "glc:GLC-022",
+  "source": "SRC-GLC",
+  "locator": "Appendix A, GLC-022",
+  "text": "Harmony means coordination with protected difference and dissent, not forced unanimity.",
+  "fields": {
+   "type": "LOGOS / ETHICS",
+   "evidence": "E2 artifact-supported",
+   "authority": "O0",
+   "status": "CANONICAL"
+  }
+ },
+ {
+  "id": "glc:GLC-023",
+  "source": "SRC-GLC",
+  "locator": "Appendix A, GLC-023",
+  "text": "Free-will language in governance maps to informed, specific, revocable consent free of coercion.",
+  "fields": {
+   "type": "LOGOS / ETHICS",
+   "evidence": "E2 artifact-supported",
+   "authority": "O0",
+   "status": "CANONICAL"
+  }
+ },
+ {
+  "id": "glc:GLC-024",
+  "source": "SRC-GLC",
+  "locator": "Appendix A, GLC-024",
+  "text": "Consciousness fundamental, personal subjecthood, rational intelligibility, and intentional creation are four distinct propositions.",
+  "fields": {
+   "type": "PHILOSOPHY / LOGOS",
+   "evidence": "E2 artifact-supported",
+   "authority": "O0",
+   "status": "CANONICAL"
+  }
+ },
+ {
+  "id": "glc:GLC-025",
+  "source": "SRC-GLC",
+  "locator": "Appendix A, GLC-025",
+  "text": "Advaita’s fundamental consciousness thesis automatically entails a personal creator.",
+  "fields": {
+   "type": "PHILOSOPHY",
+   "evidence": "E0",
+   "authority": "O0",
+   "status": "REJECTED"
+  }
+ },
+ {
+  "id": "glc:GLC-026",
+  "source": "SRC-GLC",
+  "locator": "Appendix A, GLC-026",
+  "text": "Neoplatonic Nous is identical to the Christian Logos.",
+  "fields": {
+   "type": "COMPARATIVE",
+   "evidence": "E0",
+   "authority": "O0",
+   "status": "REJECTED"
+  }
+ },
+ {
+  "id": "glc:GLC-027",
+  "source": "SRC-GLC",
+  "locator": "Appendix A, GLC-027",
+  "text": "Shakti is identical to Sophia because both can be feminine mediating principles.",
+  "fields": {
+   "type": "COMPARATIVE",
+   "evidence": "E0",
+   "authority": "O0",
+   "status": "REJECTED"
+  }
+ },
+ {
+  "id": "glc:GLC-028",
+  "source": "SRC-GLC",
+  "locator": "Appendix A, GLC-028",
+  "text": "Sacred geometry can be separated into mathematical, historical, symbolic, and physical-mechanism claims.",
+  "fields": {
+   "type": "LOGOS",
+   "evidence": "E2 artifact-supported",
+   "authority": "O0",
+   "status": "CANONICAL"
+  }
+ },
+ {
+  "id": "glc:GLC-029",
+  "source": "SRC-GLC",
+  "locator": "Appendix A, GLC-029",
+  "text": "The 432 Clockcycle Spiral is established fundamental physics.",
+  "fields": {
+   "type": "EMPIRICAL",
+   "evidence": "E0",
+   "authority": "O0",
+   "status": "UNSUPPORTED"
+  }
+ },
+ {
+  "id": "glc:GLC-030",
+  "source": "SRC-GLC",
+  "locator": "Appendix A, GLC-030",
+  "text": "The Sri Yantra/Merkaba visualization is an implemented digital sacred-geometry artifact.",
+  "fields": {
+   "type": "ARTIFACT",
+   "evidence": "E1",
+   "authority": "O0",
+   "status": "SUPPORTED AS ARTIFACT"
+  }
+ },
+ {
+  "id": "glc:GLC-031",
+  "source": "SRC-GLC",
+  "locator": "Appendix A, GLC-031",
+  "text": "A visual or numerical sacred correspondence alone proves a nonordinary physical mechanism.",
+  "fields": {
+   "type": "EMPIRICAL",
+   "evidence": "E0",
+   "authority": "O0",
+   "status": "REJECTED"
+  }
+ },
+ {
+  "id": "glc:GLC-032",
+  "source": "SRC-GLC",
+  "locator": "Appendix A, GLC-032",
+  "text": "Prophecy analysis should freeze source text and criteria before event matching.",
+  "fields": {
+   "type": "METHOD",
+   "evidence": "N/A",
+   "authority": "O0",
+   "status": "CANONICAL PROTOCOL"
+  }
+ },
+ {
+  "id": "glc:GLC-033",
+  "source": "SRC-GLC",
+  "locator": "Appendix A, GLC-033",
+  "text": "Retrospective similarity alone proves prophecy fulfillment.",
+  "fields": {
+   "type": "INFERENCE",
+   "evidence": "E0",
+   "authority": "O0",
+   "status": "REJECTED"
+  }
+ },
+ {
+  "id": "glc:GLC-034",
+  "source": "SRC-GLC",
+  "locator": "Appendix A, GLC-034",
+  "text": "Revelation’s 144,000 motif appears in project worldbuilding.",
+  "fields": {
+   "type": "ARTIFACT / NARRATIVE",
+   "evidence": "E1",
+   "authority": "O0",
+   "status": "SUPPORTED AS CORPUS FACT"
+  }
+ },
+ {
+  "id": "glc:GLC-035",
+  "source": "SRC-GLC",
+  "locator": "Appendix A, GLC-035",
+  "text": "A project worldbuilding use of 144,000 establishes a contemporary supernatural event.",
+  "fields": {
+   "type": "EMPIRICAL",
+   "evidence": "E0",
+   "authority": "O0",
+   "status": "UNSUPPORTED"
+  }
+ },
+ {
+  "id": "glc:GLC-038",
+  "source": "SRC-GLC",
+  "locator": "Appendix A, GLC-038",
+  "text": "A personal spiritual symbol may remain meaningful without being asserted as a biological, historical, or physical claim.",
+  "fields": {
+   "type": "LOOM / LOGOS",
+   "evidence": "N/A",
+   "authority": "O0",
+   "status": "CANONICAL"
+  }
+ },
+ {
+  "id": "glc:Q-01",
+  "source": "SRC-GLC",
+  "locator": "Appendix C, Q-01",
+  "text": "Build a Hebrew-language source table for YHWH, Ehyeh, Elohim, El, El Elyon, El Shaddai, Adonai: passage, morphology, historical layer, translation issues.",
+  "fields": {
+   "workstream": "Divine Name Audit"
+  }
+ },
+ {
+  "id": "glc:Q-02",
+  "source": "SRC-GLC",
+  "locator": "Appendix C, Q-02",
+  "text": "Decide whether the canon remains descriptively comparative or adopts an explicitly Nicene confessional baseline for its Christian core.",
+  "fields": {
+   "workstream": "Christology Baseline"
+  }
+ },
+ {
+  "id": "glc:Q-03",
+  "source": "SRC-GLC",
+  "locator": "Appendix C, Q-03",
+  "text": "Audit Proverbs 8, Sirach 24, Wisdom of Solomon, Philo, John, patristic identification, and Gnostic divergence using primary texts.",
+  "fields": {
+   "workstream": "Wisdom Genealogy"
+  }
+ },
+ {
+  "id": "glc:Q-04",
+  "source": "SRC-GLC",
+  "locator": "Appendix C, Q-04",
+  "text": "Separate biblical messenger/vision material from Second Temple, rabbinic, Hekhalot, medieval Christian, Kabbalistic, and modern occult hierarchies.",
+  "fields": {
+   "workstream": "Angelology"
+  }
+ },
+ {
+  "id": "glc:Q-05",
+  "source": "SRC-GLC",
+  "locator": "Appendix C, Q-05",
+  "text": "Perform lexical-history audit of helel ben shachar, satan/adversary, Greek/Latin translation history, Second Temple developments, and later Christian synthesis.",
+  "fields": {
+   "workstream": "Lucifer / Satan"
+  }
+ },
+ {
+  "id": "glc:Q-06",
+  "source": "SRC-GLC",
+  "locator": "Appendix C, Q-06",
+  "text": "Extract and verify Memphite Theology sources concerning heart/intellect and tongue/speech; distinguish monument text, dating questions, translation, and later interpretation.",
+  "fields": {
+   "workstream": "Ptah"
+  }
+ },
+ {
+  "id": "glc:Q-07",
+  "source": "SRC-GLC",
+  "locator": "Appendix C, Q-07",
+  "text": "Extract primary Esna/Sais material on creation, generation, weaving, and gendered creator language; document dating and temple-text context.",
+  "fields": {
+   "workstream": "Neith"
+  }
+ },
+ {
+  "id": "glc:Q-08",
+  "source": "SRC-GLC",
+  "locator": "Appendix C, Q-08",
+  "text": "Create source-critical section on tawhid, divine attributes, al-Rahman/al-Rahim, revelation, angels, prophecy, judgment, and mercy.",
+  "fields": {
+   "workstream": "Islamic Divine Names"
+  }
+ },
+ {
+  "id": "glc:Q-09",
+  "source": "SRC-GLC",
+  "locator": "Appendix C, Q-09",
+  "text": "Build a two-column Christian Revelation / Islamic Hadith dossier with exact texts, dating, hadith grading, classical commentary, and modern event-match pitfalls.",
+  "fields": {
+   "workstream": "Euphrates Eschatology"
+  }
+ },
+ {
+  "id": "glc:Q-10",
+  "source": "SRC-GLC",
+  "locator": "Appendix C, Q-10",
+  "text": "Separate Numbers 19 ritual law, later Jewish tradition, Temple-related movements, and modern political/religious claims.",
+  "fields": {
+   "workstream": "Red Heifers"
+  }
+ },
+ {
+  "id": "glc:Q-11",
+  "source": "SRC-GLC",
+  "locator": "Appendix C, Q-11",
+  "text": "Audit every mathematical claim in the 144/432/Phi/Fibonacci corpus; label true identities, coincidences, historical uses, and unsupported physical mechanisms.",
+  "fields": {
+   "workstream": "Sacred Geometry"
+  }
+ },
+ {
+  "id": "glc:Q-12",
+  "source": "SRC-GLC",
+  "locator": "Appendix C, Q-12",
+  "text": "Extend P4 into P7 Agency/Personhood: will, intention, responsiveness, timelessness, freedom, and relation across Christianity, Advaita, Neoplatonism, process theology, and materialism.",
+  "fields": {
+   "workstream": "God and Consciousness"
+  }
+ },
+ {
+  "id": "glc:Q-15",
+  "source": "SRC-GLC",
+  "locator": "Appendix C, Q-15",
+  "text": "Replace orientation-grade encyclopedia references with primary texts, critical editions, peer-reviewed scholarship, and major academic reference works.",
+  "fields": {
+   "workstream": "Bibliography Upgrade"
+  }
+ },
+ {
+  "id": "glc:priority",
+  "source": "SRC-GLC",
+  "locator": "Appendix C, Priority Order",
+  "title": "Priority order",
+  "text": "1. Primary-source God/Divine Names + Jesus/Logos audit.\n2. Wisdom–Logos–Sophia genealogy audit.\n3. Ptah/Neith Egyptian source closure.\n4. Angelology and Lucifer/Satan lexical-historical separation.\n5. Islamic theology and eschatology source closure.\n6. Sacred geometry mathematical audit.\n7. P7 Agency and Personhood comparative scaffold."
+ },
+ {
+  "id": "glc:gloss:doctrine",
+  "source": "SRC-GLC",
+  "locator": "Appendix D, “Doctrine”",
+  "text": "A theological proposition held within a tradition; not automatically an empirical finding.",
+  "fields": {
+   "term": "Doctrine"
+  }
+ },
+ {
+  "id": "glc:gloss:gnosis",
+  "source": "SRC-GLC",
+  "locator": "Appendix D, “Gnosis”",
+  "text": "In historical Gnostic contexts, salvific knowledge; in project symbolism, integrated knowing. Never substitutes for external evidence.",
+  "fields": {
+   "term": "Gnosis"
+  }
+ },
+ {
+  "id": "glc:gloss:logos",
+  "source": "SRC-GLC",
+  "locator": "Appendix D, “Logos”",
+  "text": "Historically/theologically context-dependent; in Christianity, the Word/Son.",
+  "fields": {
+   "term": "Logos"
+  }
+ },
+ {
+  "id": "glc:gloss:loom",
+  "source": "SRC-GLC",
+  "locator": "Appendix D, “Loom”",
+  "text": "Project kernel of story, symbol, theology, moral imagination, and meaning.",
+  "fields": {
+   "term": "Loom"
+  }
+ },
+ {
+  "id": "glc:gloss:mythos",
+  "source": "SRC-GLC",
+  "locator": "Appendix D, “Mythos”",
+  "text": "Meaning-bearing narrative layer; can orient but not self-authorize.",
+  "fields": {
+   "term": "Mythos"
+  }
+ },
+ {
+  "id": "glc:gloss:non-entailment",
+  "source": "SRC-GLC",
+  "locator": "Appendix D, “Non-entailment”",
+  "text": "Explicit statement that one resemblance or claim does not logically imply another.",
+  "fields": {
+   "term": "Non-entailment"
+  }
+ },
+ {
+  "id": "glc:gloss:pattern",
+  "source": "SRC-GLC",
+  "locator": "Appendix D, “Pattern”",
+  "text": "A resemblance or recurrence that does not itself establish identity, cause, or agency.",
+  "fields": {
+   "term": "Pattern"
+  }
+ },
+ {
+  "id": "glc:gloss:revelation",
+  "source": "SRC-GLC",
+  "locator": "Appendix D, “Revelation”",
+  "text": "A tradition-specific claim of divine disclosure; record separately from empirical observation.",
+  "fields": {
+   "term": "Revelation"
+  }
+ },
+ {
+  "id": "glc:gloss:sacred geometry",
+  "source": "SRC-GLC",
+  "locator": "Appendix D, “Sacred geometry”",
+  "text": "Geometry or number symbolism with mathematical, historical, symbolic, and potentially hypothesized physical layers that must be separated.",
+  "fields": {
+   "term": "Sacred geometry"
+  }
+ },
+ {
+  "id": "glc:gloss:sophia",
+  "source": "SRC-GLC",
+  "locator": "Appendix D, “Sophia”",
+  "text": "“Wisdom”; context-dependent across Jewish, Philonic, Christian, Gnostic, and modern Sophiological use.",
+  "fields": {
+   "term": "Sophia"
+  }
+ },
+ {
+  "id": "glc:gloss:testimony",
+  "source": "SRC-GLC",
+  "locator": "Appendix D, “Testimony”",
+  "text": "Evidence that an experience, belief, or intention was reported, not automatic proof of its external explanation.",
+  "fields": {
+   "term": "Testimony"
+  }
+ },
+ {
+  "id": "glc:gloss:tikkun",
+  "source": "SRC-GLC",
+  "locator": "Appendix D, “Tikkun”",
+  "text": "Repair/rectification in Jewish mystical tradition; project uses it analogically as distributed repair.",
+  "fields": {
+   "term": "Tikkun"
+  }
+ },
+ {
+  "id": "glc:gloss:weaver",
+  "source": "SRC-GLC",
+  "locator": "Appendix D, “Weaver”",
+  "text": "Ambiguous project term requiring namespace: technical system, symbolic sacred metaphor, personal/poetic symbol, or metaphysical hypothesis.",
+  "fields": {
+   "term": "Weaver"
+  }
+ }
+]

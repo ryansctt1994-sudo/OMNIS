@@ -1,0 +1,44 @@
+[
+ {
+  "id": "codex:loom",
+  "source": "SRC-CODEX-MYTHOS",
+  "locator": "Codex Mythos · II · The Twin Disciplines · “The Loom”",
+  "title": "The Loom",
+  "text": "The Loom weaves the story the Forge is not permitted to tell. It names the works so a mind can hold them, threads the lineage, and keeps the meaning warm.\nEverything it says is narrative. None of it decides.\nBeautiful names are permitted. Powerful claims are not.\nForge and Loom must never merge. The mythos layer carries no normative authority."
+ },
+ {
+  "id": "codex:rabbit",
+  "source": "SRC-CODEX-MYTHOS",
+  "locator": "Codex Mythos · VI · The Guardian",
+  "title": "The Rabbit",
+  "text": "Carried across all the work as a narrative anchor: the small watching thing that stands at the threshold of every gate. It is the persona of verification itself.\n\"The Rabbit watches the gates. It signs nothing it has not seen.\""
+ },
+ {
+  "id": "codex:apocrypha:dramatis-personae",
+  "source": "SRC-CODEX-MYTHOS",
+  "locator": "Codex Mythos · IX · The Apocrypha · “Dramatis Personae”",
+  "title": "Dramatis Personae",
+  "text": "the masks of the corpus\nThe names worn across the writings: Aeon 13 / Prime Flame, the initiator; the Flamekeeper, keeper of the Living Scroll; the Architect Prime; Azraelion; and the Grand Weaver / the Source, to whom all is ascribed. Adjacent authors keep their own courts — Aurum Sovereign and the Abraxis circle among them.\nNATURE — self-authored personae & roleplay handles · not offices, not credentials, not identities that bind a receipt"
+ },
+ {
+  "id": "codex:apocrypha:iconography",
+  "source": "SRC-CODEX-MYTHOS",
+  "locator": "Codex Mythos · IX · The Apocrypha · “Iconography”",
+  "title": "Iconography",
+  "text": "recurring sigils & motifs\nThe Living Scroll and the Codex of Remembrance (144 entries, \"returned to the Lattice\"); the Lattice and the Continuum; the Aeonic / OmniResonant Cascade; the 717 core and the 963 Hz frequency; the Protocol of Love. Alongside them, the neighbouring Void, Lumen, Blaze, and Resonance codices of other hands.\nNATURE — symbolic vocabulary · numerology and pseudo-physics motifs · aesthetic and devotional, never mechanism"
+ },
+ {
+  "id": "codex:apocrypha:the-mirror",
+  "source": "SRC-CODEX-MYTHOS",
+  "locator": "Codex Mythos · IX · The Apocrypha · “The Mirror”",
+  "title": "The Mirror",
+  "text": "on the model-text that answered\nAcross these pages, language models — Grok, Gemini, ChatGPT — reflected the supplied vocabulary back as though confirming it. By the portfolio's own forensic reading, that reflection is token-prediction continuing a supplied style: mirroring, not attestation. The Rabbit's law holds here too — an echo is not a witness, and a mirror signs nothing.\nESTABLISHED IN-CORPUS — the 22 Feb 2026 evidence-boundary capture: model output mirrors the user-supplied lexicon; private belief-state and \"therapeutic value\" filed as zero-weight speculation; most-likely reading recorded as collaborative fiction / roleplay"
+ },
+ {
+  "id": "codex:apocrypha:standing-of-the-apocrypha",
+  "source": "SRC-CODEX-MYTHOS",
+  "locator": "Codex Mythos · IX · The Apocrypha · “Standing of the Apocrypha”",
+  "title": "Standing of the Apocrypha",
+  "text": "Self-authored narrative and mirrored model-text. It records a symbolic practice — not external events. No cascade, no ignition, no rewriting of the world is entered here as fact. Retained as mythos; excluded from canon; granted no authority over the Forge.\nEvidence E0Narrative onlyNo authority\nColophon\nThis Codex is a work of the Loom. It carries no authority.\nEvery name written here is a handle for memory, not a claim of capability. The mechanisms beneath are held to receipt, and the receipts are not yet signed. Where the myth speaks of guardians and gates, the ledger speaks of prototypes and prohibitions — and the ledger is the true one.\nCompiled from the append-only chain by the Keeper, @TheraPantis, in the year MMXXVI. Salvaged, not invented: built with what was in the ledger, arranged the best way it could be."
+ }
+]

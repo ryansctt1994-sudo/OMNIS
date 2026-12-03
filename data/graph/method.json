@@ -1,0 +1,1071 @@
+{
+ "domain": "method",
+ "title": "Methods, warrants and open questions",
+ "nodes": [
+  {
+   "id": "method:registers",
+   "label": "The canon's eight registers",
+   "kind": "method",
+   "register": "method",
+   "canon_standing": "glc_canonical",
+   "status": "present",
+   "gloss": "Scripture/Text, Tradition/Doctrine, Forge, Logos, Loom/Mythos, Testimony, Firewall, Witness, each with a forbidden shortcut.",
+   "refs": [
+    {
+     "extract": "glc:Canonical Registers"
+    },
+    {
+     "extract": "glc:GLC-001"
+    }
+   ]
+  },
+  {
+   "id": "method:claim-types",
+   "label": "Claim types",
+   "kind": "method",
+   "register": "method",
+   "canon_standing": "canon_text",
+   "status": "present",
+   "gloss": "Scripture-reference, tradition, doctrine, scholarship, philosophy, testimony, mythic/symbolic, speculative, empirical, rejected.",
+   "refs": [
+    {
+     "extract": "glc:Claim Types"
+    }
+   ]
+  },
+  {
+   "id": "method:axioms",
+   "label": "Twelve theological-epistemic axioms",
+   "kind": "method",
+   "register": "method",
+   "canon_standing": "glc_canonical",
+   "status": "present",
+   "gloss": "Structural analogy does not establish identity; testimony establishes a report, not its cause; a seal freezes a version, not truth.",
+   "refs": [
+    {
+     "extract": "glc:Twelve Canonical Theological-Epistemic Axioms"
+    },
+    {
+     "extract": "glc:axioms"
+    }
+   ]
+  },
+  {
+   "id": "method:geometry-layers",
+   "label": "Four layers of sacred geometry",
+   "kind": "method",
+   "register": "method",
+   "canon_standing": "glc_canonical",
+   "status": "present",
+   "gloss": "Mathematical, historical, symbolic/spiritual, physical mechanism, each with its own evidence standard (GLC-028).",
+   "refs": [
+    {
+     "extract": "glc:6.1"
+    },
+    {
+     "extract": "glc:GLC-028"
+    },
+    {
+     "extract": "glc:GLC-031"
+    }
+   ]
+  },
+  {
+   "id": "method:prophecy-protocol",
+   "label": "Source-critical prophecy protocol",
+   "kind": "method",
+   "register": "method",
+   "canon_standing": "glc_canonical",
+   "status": "present",
+   "gloss": "Freeze the text and criteria before looking at the event; label unresolved matches PATTERN or FUTURE (GLC-032).",
+   "refs": [
+    {
+     "extract": "glc:6.4"
+    },
+    {
+     "extract": "glc:GLC-032"
+    },
+    {
+     "extract": "glc:GLC-033"
+    }
+   ]
+  },
+  {
+   "id": "hist:eschatology",
+   "label": "Eschatology in the corpus",
+   "kind": "topic",
+   "register": "historical_tradition",
+   "canon_standing": "canon_text",
+   "status": "present",
+   "gloss": "Revelation, the 144,000, New Jerusalem, Euphrates motifs, Red Heifer developments.",
+   "refs": [
+    {
+     "extract": "glc:6.4"
+    },
+    {
+     "extract": "glc:6.5"
+    }
+   ]
+  },
+  {
+   "id": "myth:144000",
+   "label": "The 144,000 in project worldbuilding",
+   "kind": "motif",
+   "register": "original_mythology",
+   "canon_standing": "glc_supported",
+   "status": "present",
+   "gloss": "Revelation's motif used as narrative transformation in the archive. Supported as corpus fact; unsupported as a contemporary event (GLC-035).",
+   "refs": [
+    {
+     "extract": "glc:GLC-034"
+    },
+    {
+     "extract": "glc:GLC-035"
+    },
+    {
+     "extract": "glc:6.4"
+    }
+   ]
+  },
+  {
+   "id": "artifact:144-432",
+   "label": "The 144 / 432 numerology artifact",
+   "kind": "artifact",
+   "register": "original_mythology",
+   "canon_standing": "canon_text",
+   "status": "present",
+   "gloss": "An annotated diagram linking 144, 432, Flower of Life, Fibonacci and New Jerusalem. Its existence is established; each mathematical subclaim needs checking.",
+   "refs": [
+    {
+     "extract": "glc:6.2"
+    },
+    {
+     "extract": "glc:GLC-029"
+    }
+   ]
+  },
+  {
+   "id": "artifact:sri-yantra",
+   "label": "Sri Yantra / Merkaba visualisation",
+   "kind": "artifact",
+   "register": "original_mythology",
+   "canon_standing": "glc_supported",
+   "status": "present",
+   "gloss": "An implemented browser visualisation. “Energetic fields” is a representational phrase, not a demonstrated physical claim.",
+   "refs": [
+    {
+     "extract": "glc:6.3"
+    },
+    {
+     "extract": "glc:GLC-030"
+    }
+   ]
+  },
+  {
+   "id": "method:mediation:m1",
+   "label": "Mediation M1 — causal",
+   "kind": "method",
+   "register": "method",
+   "canon_standing": "canon_text",
+   "status": "present",
+   "gloss": null,
+   "refs": [
+    {
+     "extract": "glc:Executive Synthesis"
+    },
+    {
+     "extract": "da14:mediation-framework"
+    }
+   ]
+  },
+  {
+   "id": "method:mediation:m2",
+   "label": "Mediation M2 — epistemic",
+   "kind": "method",
+   "register": "method",
+   "canon_standing": "canon_text",
+   "status": "present",
+   "gloss": null,
+   "refs": [
+    {
+     "extract": "glc:Executive Synthesis"
+    },
+    {
+     "extract": "da14:mediation-framework"
+    }
+   ]
+  },
+  {
+   "id": "method:mediation:m3",
+   "label": "Mediation M3 — relational",
+   "kind": "method",
+   "register": "method",
+   "canon_standing": "canon_text",
+   "status": "present",
+   "gloss": null,
+   "refs": [
+    {
+     "extract": "glc:Executive Synthesis"
+    },
+    {
+     "extract": "da14:mediation-framework"
+    }
+   ]
+  },
+  {
+   "id": "method:mediation:m4",
+   "label": "Mediation M4 — ontological",
+   "kind": "method",
+   "register": "method",
+   "canon_standing": "canon_text",
+   "status": "present",
+   "gloss": null,
+   "refs": [
+    {
+     "extract": "glc:Executive Synthesis"
+    },
+    {
+     "extract": "da14:mediation-framework"
+    }
+   ]
+  },
+  {
+   "id": "method:mediation:m5",
+   "label": "Mediation M5 — institutional transmission",
+   "kind": "method",
+   "register": "method",
+   "canon_standing": "unratified",
+   "status": "present",
+   "gloss": null,
+   "refs": [
+    {
+     "extract": "da14:mediation-framework"
+    }
+   ]
+  },
+  {
+   "id": "method:warrant:resonance",
+   "label": "Warrant of Resonance",
+   "kind": "method",
+   "register": "method",
+   "canon_standing": "unratified",
+   "status": "present",
+   "gloss": null,
+   "refs": [
+    {
+     "extract": "herm:warrant:resonance"
+    }
+   ]
+  },
+  {
+   "id": "method:warrant:argument",
+   "label": "Warrant of Argument",
+   "kind": "method",
+   "register": "method",
+   "canon_standing": "unratified",
+   "status": "present",
+   "gloss": null,
+   "refs": [
+    {
+     "extract": "herm:warrant:argument"
+    }
+   ]
+  },
+  {
+   "id": "method:warrant:proof",
+   "label": "Warrant of Proof",
+   "kind": "method",
+   "register": "method",
+   "canon_standing": "unratified",
+   "status": "present",
+   "gloss": null,
+   "refs": [
+    {
+     "extract": "herm:warrant:proof"
+    }
+   ]
+  },
+  {
+   "id": "method:warrant:experiment",
+   "label": "Warrant of Experiment",
+   "kind": "method",
+   "register": "method",
+   "canon_standing": "unratified",
+   "status": "present",
+   "gloss": null,
+   "refs": [
+    {
+     "extract": "herm:warrant:experiment"
+    }
+   ]
+  },
+  {
+   "id": "method:warrant:heuristic",
+   "label": "Warrant of Heuristic",
+   "kind": "method",
+   "register": "method",
+   "canon_standing": "unratified",
+   "status": "present",
+   "gloss": null,
+   "refs": [
+    {
+     "extract": "herm:warrant:heuristic"
+    }
+   ]
+  },
+  {
+   "id": "method:warrant:test",
+   "label": "Warrant of Test",
+   "kind": "method",
+   "register": "method",
+   "canon_standing": "unratified",
+   "status": "present",
+   "gloss": null,
+   "refs": [
+    {
+     "extract": "herm:warrant:test"
+    }
+   ]
+  },
+  {
+   "id": "codex:mirror",
+   "label": "The Mirror",
+   "kind": "teaching",
+   "register": "method",
+   "canon_standing": "apocryphal",
+   "status": "present",
+   "gloss": "Model text that echoes a supplied vocabulary is mirroring, not attestation. “An echo is not a witness.”",
+   "refs": [
+    {
+     "extract": "codex:apocrypha:the-mirror"
+    }
+   ]
+  },
+  {
+   "id": "question:Q-01",
+   "label": "Q-01 · Divine Name Audit",
+   "kind": "research_question",
+   "register": "method",
+   "canon_standing": "canon_text",
+   "status": "open",
+   "gloss": "Build a Hebrew-language source table for YHWH, Ehyeh, Elohim, El, El Elyon, El Shaddai, Adonai: passage, morphology, historical layer, translation issues.",
+   "refs": [
+    {
+     "extract": "glc:Q-01"
+    }
+   ]
+  },
+  {
+   "id": "question:Q-02",
+   "label": "Q-02 · Christology Baseline",
+   "kind": "research_question",
+   "register": "method",
+   "canon_standing": "canon_text",
+   "status": "open",
+   "gloss": "Decide whether the canon remains descriptively comparative or adopts an explicitly Nicene confessional baseline for its Christian core.",
+   "refs": [
+    {
+     "extract": "glc:Q-02"
+    }
+   ]
+  },
+  {
+   "id": "question:Q-03",
+   "label": "Q-03 · Wisdom Genealogy",
+   "kind": "research_question",
+   "register": "method",
+   "canon_standing": "canon_text",
+   "status": "open",
+   "gloss": "Audit Proverbs 8, Sirach 24, Wisdom of Solomon, Philo, John, patristic identification, and Gnostic divergence using primary texts.",
+   "refs": [
+    {
+     "extract": "glc:Q-03"
+    }
+   ]
+  },
+  {
+   "id": "question:Q-04",
+   "label": "Q-04 · Angelology",
+   "kind": "research_question",
+   "register": "method",
+   "canon_standing": "canon_text",
+   "status": "open",
+   "gloss": "Separate biblical messenger/vision material from Second Temple, rabbinic, Hekhalot, medieval Christian, Kabbalistic, and modern occult hierarchies.",
+   "refs": [
+    {
+     "extract": "glc:Q-04"
+    }
+   ]
+  },
+  {
+   "id": "question:Q-05",
+   "label": "Q-05 · Lucifer / Satan",
+   "kind": "research_question",
+   "register": "method",
+   "canon_standing": "canon_text",
+   "status": "open",
+   "gloss": "Perform lexical-history audit of helel ben shachar, satan/adversary, Greek/Latin translation history, Second Temple developments, and later Christian synthesis.",
+   "refs": [
+    {
+     "extract": "glc:Q-05"
+    }
+   ]
+  },
+  {
+   "id": "question:Q-06",
+   "label": "Q-06 · Ptah",
+   "kind": "research_question",
+   "register": "method",
+   "canon_standing": "canon_text",
+   "status": "open",
+   "gloss": "Extract and verify Memphite Theology sources concerning heart/intellect and tongue/speech; distinguish monument text, dating questions, translation, and later interpretation.",
+   "refs": [
+    {
+     "extract": "glc:Q-06"
+    }
+   ]
+  },
+  {
+   "id": "question:Q-07",
+   "label": "Q-07 · Neith",
+   "kind": "research_question",
+   "register": "method",
+   "canon_standing": "canon_text",
+   "status": "open",
+   "gloss": "Extract primary Esna/Sais material on creation, generation, weaving, and gendered creator language; document dating and temple-text context.",
+   "refs": [
+    {
+     "extract": "glc:Q-07"
+    }
+   ]
+  },
+  {
+   "id": "question:Q-08",
+   "label": "Q-08 · Islamic Divine Names",
+   "kind": "research_question",
+   "register": "method",
+   "canon_standing": "canon_text",
+   "status": "open",
+   "gloss": "Create source-critical section on tawhid, divine attributes, al-Rahman/al-Rahim, revelation, angels, prophecy, judgment, and mercy.",
+   "refs": [
+    {
+     "extract": "glc:Q-08"
+    }
+   ]
+  },
+  {
+   "id": "question:Q-09",
+   "label": "Q-09 · Euphrates Eschatology",
+   "kind": "research_question",
+   "register": "method",
+   "canon_standing": "canon_text",
+   "status": "open",
+   "gloss": "Build a two-column Christian Revelation / Islamic Hadith dossier with exact texts, dating, hadith grading, classical commentary, and modern event-match pitfalls.",
+   "refs": [
+    {
+     "extract": "glc:Q-09"
+    }
+   ]
+  },
+  {
+   "id": "question:Q-10",
+   "label": "Q-10 · Red Heifers",
+   "kind": "research_question",
+   "register": "method",
+   "canon_standing": "canon_text",
+   "status": "open",
+   "gloss": "Separate Numbers 19 ritual law, later Jewish tradition, Temple-related movements, and modern political/religious claims.",
+   "refs": [
+    {
+     "extract": "glc:Q-10"
+    }
+   ]
+  },
+  {
+   "id": "question:Q-11",
+   "label": "Q-11 · Sacred Geometry",
+   "kind": "research_question",
+   "register": "method",
+   "canon_standing": "canon_text",
+   "status": "open",
+   "gloss": "Audit every mathematical claim in the 144/432/Phi/Fibonacci corpus; label true identities, coincidences, historical uses, and unsupported physical mechanisms.",
+   "refs": [
+    {
+     "extract": "glc:Q-11"
+    }
+   ]
+  },
+  {
+   "id": "question:Q-12",
+   "label": "Q-12 · God and Consciousness",
+   "kind": "research_question",
+   "register": "method",
+   "canon_standing": "canon_text",
+   "status": "open",
+   "gloss": "Extend P4 into P7 Agency/Personhood: will, intention, responsiveness, timelessness, freedom, and relation across Christianity, Advaita, Neoplatonism, process theology, and materialism.",
+   "refs": [
+    {
+     "extract": "glc:Q-12"
+    }
+   ]
+  },
+  {
+   "id": "question:Q-15",
+   "label": "Q-15 · Bibliography Upgrade",
+   "kind": "research_question",
+   "register": "method",
+   "canon_standing": "canon_text",
+   "status": "open",
+   "gloss": "Replace orientation-grade encyclopedia references with primary texts, critical editions, peer-reviewed scholarship, and major academic reference works.",
+   "refs": [
+    {
+     "extract": "glc:Q-15"
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "id": "e:hist:eschatology>classified_by>method:prophecy-protocol",
+   "from": "hist:eschatology",
+   "relation": "classified_by",
+   "to": "method:prophecy-protocol",
+   "register": "method",
+   "evidence": "textual",
+   "canon_standing": "glc_canonical",
+   "locator": {
+    "extract": "glc:6.4"
+   }
+  },
+  {
+   "id": "e:myth:144000>reception_of>hist:eschatology",
+   "from": "myth:144000",
+   "relation": "reception_of",
+   "to": "hist:eschatology",
+   "register": "original_mythology",
+   "evidence": "textual",
+   "canon_standing": "glc_supported",
+   "locator": {
+    "extract": "glc:GLC-034"
+   }
+  },
+  {
+   "id": "e:myth:144000>resemblance>lux:144",
+   "from": "myth:144000",
+   "relation": "resemblance",
+   "to": "lux:144",
+   "register": "original_mythology",
+   "evidence": "derived",
+   "canon_standing": "editorial_candidate",
+   "locator": {
+    "extract": "glc:6.2",
+    "also": [
+     "os:geometry"
+    ]
+   },
+   "note": "Numerical kinship only. The canon treats 144/432 symbolism as mythic or speculative unless a physical hypothesis is defined and tested."
+  },
+  {
+   "id": "e:artifact:144-432>classified_by>method:geometry-layers",
+   "from": "artifact:144-432",
+   "relation": "classified_by",
+   "to": "method:geometry-layers",
+   "register": "method",
+   "evidence": "textual",
+   "canon_standing": "glc_canonical",
+   "locator": {
+    "extract": "glc:6.1"
+   }
+  },
+  {
+   "id": "e:lux:144>resemblance>artifact:144-432",
+   "from": "lux:144",
+   "relation": "resemblance",
+   "to": "artifact:144-432",
+   "register": "original_mythology",
+   "evidence": "derived",
+   "canon_standing": "editorial_candidate",
+   "locator": {
+    "extract": "glc:6.2",
+    "also": [
+     "os:geometry"
+    ]
+   },
+   "note": "Same number. Not evidence of a mechanism."
+  },
+  {
+   "id": "e:artifact:sri-yantra>classified_by>method:geometry-layers",
+   "from": "artifact:sri-yantra",
+   "relation": "classified_by",
+   "to": "method:geometry-layers",
+   "register": "method",
+   "evidence": "textual",
+   "canon_standing": "glc_canonical",
+   "locator": {
+    "extract": "glc:6.1"
+   }
+  },
+  {
+   "id": "e:hist:logos-johannine>performs_mediation>method:mediation:m1",
+   "from": "hist:logos-johannine",
+   "relation": "performs_mediation",
+   "to": "method:mediation:m1",
+   "register": "method",
+   "evidence": "reported",
+   "canon_standing": "canon_text",
+   "locator": {
+    "extract": "glc:2.2",
+    "also": [
+     "glc:GLC-007"
+    ]
+   }
+  },
+  {
+   "id": "e:hist:logos-johannine>performs_mediation>method:mediation:m2",
+   "from": "hist:logos-johannine",
+   "relation": "performs_mediation",
+   "to": "method:mediation:m2",
+   "register": "method",
+   "evidence": "reported",
+   "canon_standing": "canon_text",
+   "locator": {
+    "extract": "glc:2.2",
+    "also": [
+     "glc:GLC-007"
+    ]
+   }
+  },
+  {
+   "id": "e:hist:logos-johannine>performs_mediation>method:mediation:m3",
+   "from": "hist:logos-johannine",
+   "relation": "performs_mediation",
+   "to": "method:mediation:m3",
+   "register": "method",
+   "evidence": "reported",
+   "canon_standing": "canon_text",
+   "locator": {
+    "extract": "glc:2.2",
+    "also": [
+     "glc:GLC-007"
+    ]
+   }
+  },
+  {
+   "id": "e:hist:logos-johannine>performs_mediation>method:mediation:m4",
+   "from": "hist:logos-johannine",
+   "relation": "performs_mediation",
+   "to": "method:mediation:m4",
+   "register": "method",
+   "evidence": "reported",
+   "canon_standing": "canon_text",
+   "locator": {
+    "extract": "glc:2.2",
+    "also": [
+     "glc:GLC-007"
+    ]
+   },
+   "note": "M4 is the later Trinitarian articulation."
+  },
+  {
+   "id": "e:hist:aeons>performs_mediation>method:mediation:m4",
+   "from": "hist:aeons",
+   "relation": "performs_mediation",
+   "to": "method:mediation:m4",
+   "register": "method",
+   "evidence": "reported",
+   "canon_standing": "canon_text",
+   "locator": {
+    "extract": "glc:4.1"
+   }
+  },
+  {
+   "id": "e:hist:nous>performs_mediation>method:mediation:m1",
+   "from": "hist:nous",
+   "relation": "performs_mediation",
+   "to": "method:mediation:m1",
+   "register": "method",
+   "evidence": "reported",
+   "canon_standing": "canon_text",
+   "locator": {
+    "extract": "glc:4.1"
+   }
+  },
+  {
+   "id": "e:hist:nous>performs_mediation>method:mediation:m2",
+   "from": "hist:nous",
+   "relation": "performs_mediation",
+   "to": "method:mediation:m2",
+   "register": "method",
+   "evidence": "reported",
+   "canon_standing": "canon_text",
+   "locator": {
+    "extract": "glc:4.1"
+   }
+  },
+  {
+   "id": "e:hist:nous>performs_mediation>method:mediation:m4",
+   "from": "hist:nous",
+   "relation": "performs_mediation",
+   "to": "method:mediation:m4",
+   "register": "method",
+   "evidence": "reported",
+   "canon_standing": "canon_text",
+   "locator": {
+    "extract": "glc:4.1"
+   }
+  },
+  {
+   "id": "e:hist:jewish-christian-angels>performs_mediation>method:mediation:m2",
+   "from": "hist:jewish-christian-angels",
+   "relation": "performs_mediation",
+   "to": "method:mediation:m2",
+   "register": "method",
+   "evidence": "reported",
+   "canon_standing": "canon_text",
+   "locator": {
+    "extract": "glc:4.1"
+   }
+  },
+  {
+   "id": "e:hist:jewish-christian-angels>performs_mediation>method:mediation:m3",
+   "from": "hist:jewish-christian-angels",
+   "relation": "performs_mediation",
+   "to": "method:mediation:m3",
+   "register": "method",
+   "evidence": "reported",
+   "canon_standing": "canon_text",
+   "locator": {
+    "extract": "glc:4.1"
+   }
+  },
+  {
+   "id": "e:hist:shakti>performs_mediation>method:mediation:m1",
+   "from": "hist:shakti",
+   "relation": "performs_mediation",
+   "to": "method:mediation:m1",
+   "register": "method",
+   "evidence": "reported",
+   "canon_standing": "canon_text",
+   "locator": {
+    "extract": "glc:4.1"
+   }
+  },
+  {
+   "id": "e:hist:shakti>performs_mediation>method:mediation:m4",
+   "from": "hist:shakti",
+   "relation": "performs_mediation",
+   "to": "method:mediation:m4",
+   "register": "method",
+   "evidence": "reported",
+   "canon_standing": "canon_text",
+   "locator": {
+    "extract": "glc:4.1"
+   }
+  },
+  {
+   "id": "e:hist:wisdom-jewish>performs_mediation>method:mediation:m2",
+   "from": "hist:wisdom-jewish",
+   "relation": "performs_mediation",
+   "to": "method:mediation:m2",
+   "register": "method",
+   "evidence": "interpretive",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "da15:mediation-comparison"
+   }
+  },
+  {
+   "id": "e:hist:wisdom-jewish>performs_mediation>method:mediation:m1",
+   "from": "hist:wisdom-jewish",
+   "relation": "performs_mediation",
+   "to": "method:mediation:m1",
+   "register": "method",
+   "evidence": "interpretive",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "da15:mediation-comparison"
+   },
+   "note": "Exact creative role disputed."
+  },
+  {
+   "id": "e:hist:sophia-philo>performs_mediation>method:mediation:m1",
+   "from": "hist:sophia-philo",
+   "relation": "performs_mediation",
+   "to": "method:mediation:m1",
+   "register": "method",
+   "evidence": "interpretive",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "da15:mediation-comparison"
+   }
+  },
+  {
+   "id": "e:hist:sophia-philo>performs_mediation>method:mediation:m4",
+   "from": "hist:sophia-philo",
+   "relation": "performs_mediation",
+   "to": "method:mediation:m4",
+   "register": "method",
+   "evidence": "interpretive",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "da15:mediation-comparison"
+   }
+  },
+  {
+   "id": "e:hist:sophia-philo>performs_mediation>method:mediation:m2",
+   "from": "hist:sophia-philo",
+   "relation": "performs_mediation",
+   "to": "method:mediation:m2",
+   "register": "method",
+   "evidence": "interpretive",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "da15:mediation-comparison"
+   }
+  },
+  {
+   "id": "e:hist:sophia-gnostic>performs_mediation>method:mediation:m1",
+   "from": "hist:sophia-gnostic",
+   "relation": "performs_mediation",
+   "to": "method:mediation:m1",
+   "register": "method",
+   "evidence": "interpretive",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "da15:mediation-comparison"
+   }
+  },
+  {
+   "id": "e:hist:sophia-gnostic>performs_mediation>method:mediation:m4",
+   "from": "hist:sophia-gnostic",
+   "relation": "performs_mediation",
+   "to": "method:mediation:m4",
+   "register": "method",
+   "evidence": "interpretive",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "da15:mediation-comparison"
+   }
+  },
+  {
+   "id": "e:codex:mirror>classified_by>method:axioms",
+   "from": "codex:mirror",
+   "relation": "classified_by",
+   "to": "method:axioms",
+   "register": "method",
+   "evidence": "derived",
+   "canon_standing": "editorial_candidate",
+   "locator": {
+    "extract": "codex:apocrypha:the-mirror",
+    "also": [
+     "glc:Twelve Canonical Theological-Epistemic Axioms"
+    ]
+   },
+   "note": "Axiom 5: AI fluency or sacred naming does not establish revelation."
+  },
+  {
+   "id": "e:question:Q-01>questions>hist:divine-names",
+   "from": "question:Q-01",
+   "relation": "questions",
+   "to": "hist:divine-names",
+   "register": "method",
+   "evidence": "textual",
+   "canon_standing": "canon_text",
+   "locator": {
+    "extract": "glc:Q-01"
+   }
+  },
+  {
+   "id": "e:question:Q-02>questions>hist:logos-johannine",
+   "from": "question:Q-02",
+   "relation": "questions",
+   "to": "hist:logos-johannine",
+   "register": "method",
+   "evidence": "textual",
+   "canon_standing": "canon_text",
+   "locator": {
+    "extract": "glc:Q-02"
+   }
+  },
+  {
+   "id": "e:question:Q-03>questions>concept:sophia",
+   "from": "question:Q-03",
+   "relation": "questions",
+   "to": "concept:sophia",
+   "register": "method",
+   "evidence": "textual",
+   "canon_standing": "canon_text",
+   "locator": {
+    "extract": "glc:Q-03"
+   }
+  },
+  {
+   "id": "e:question:Q-04>questions>hist:celestial-hierarchy",
+   "from": "question:Q-04",
+   "relation": "questions",
+   "to": "hist:celestial-hierarchy",
+   "register": "method",
+   "evidence": "textual",
+   "canon_standing": "canon_text",
+   "locator": {
+    "extract": "glc:Q-04"
+   }
+  },
+  {
+   "id": "e:question:Q-04>questions>hist:jewish-christian-angels",
+   "from": "question:Q-04",
+   "relation": "questions",
+   "to": "hist:jewish-christian-angels",
+   "register": "method",
+   "evidence": "textual",
+   "canon_standing": "canon_text",
+   "locator": {
+    "extract": "glc:Q-04"
+   }
+  },
+  {
+   "id": "e:question:Q-05>questions>hist:lucifer",
+   "from": "question:Q-05",
+   "relation": "questions",
+   "to": "hist:lucifer",
+   "register": "method",
+   "evidence": "textual",
+   "canon_standing": "canon_text",
+   "locator": {
+    "extract": "glc:Q-05"
+   }
+  },
+  {
+   "id": "e:question:Q-06>questions>hist:ptah",
+   "from": "question:Q-06",
+   "relation": "questions",
+   "to": "hist:ptah",
+   "register": "method",
+   "evidence": "textual",
+   "canon_standing": "canon_text",
+   "locator": {
+    "extract": "glc:Q-06"
+   }
+  },
+  {
+   "id": "e:question:Q-07>questions>hist:neith",
+   "from": "question:Q-07",
+   "relation": "questions",
+   "to": "hist:neith",
+   "register": "method",
+   "evidence": "textual",
+   "canon_standing": "canon_text",
+   "locator": {
+    "extract": "glc:Q-07"
+   }
+  },
+  {
+   "id": "e:question:Q-08>questions>hist:name:al-rahman",
+   "from": "question:Q-08",
+   "relation": "questions",
+   "to": "hist:name:al-rahman",
+   "register": "method",
+   "evidence": "textual",
+   "canon_standing": "canon_text",
+   "locator": {
+    "extract": "glc:Q-08"
+   }
+  },
+  {
+   "id": "e:question:Q-08>questions>hist:name:al-rahim",
+   "from": "question:Q-08",
+   "relation": "questions",
+   "to": "hist:name:al-rahim",
+   "register": "method",
+   "evidence": "textual",
+   "canon_standing": "canon_text",
+   "locator": {
+    "extract": "glc:Q-08"
+   }
+  },
+  {
+   "id": "e:question:Q-09>questions>hist:eschatology",
+   "from": "question:Q-09",
+   "relation": "questions",
+   "to": "hist:eschatology",
+   "register": "method",
+   "evidence": "textual",
+   "canon_standing": "canon_text",
+   "locator": {
+    "extract": "glc:Q-09"
+   }
+  },
+  {
+   "id": "e:question:Q-10>questions>hist:eschatology",
+   "from": "question:Q-10",
+   "relation": "questions",
+   "to": "hist:eschatology",
+   "register": "method",
+   "evidence": "textual",
+   "canon_standing": "canon_text",
+   "locator": {
+    "extract": "glc:Q-10"
+   }
+  },
+  {
+   "id": "e:question:Q-11>questions>artifact:144-432",
+   "from": "question:Q-11",
+   "relation": "questions",
+   "to": "artifact:144-432",
+   "register": "method",
+   "evidence": "textual",
+   "canon_standing": "canon_text",
+   "locator": {
+    "extract": "glc:Q-11"
+   }
+  },
+  {
+   "id": "e:question:Q-11>questions>method:geometry-layers",
+   "from": "question:Q-11",
+   "relation": "questions",
+   "to": "method:geometry-layers",
+   "register": "method",
+   "evidence": "textual",
+   "canon_standing": "canon_text",
+   "locator": {
+    "extract": "glc:Q-11"
+   }
+  },
+  {
+   "id": "e:question:Q-12>questions>hist:omniscience",
+   "from": "question:Q-12",
+   "relation": "questions",
+   "to": "hist:omniscience",
+   "register": "method",
+   "evidence": "textual",
+   "canon_standing": "canon_text",
+   "locator": {
+    "extract": "glc:Q-12"
+   }
+  },
+  {
+   "id": "e:question:Q-12>questions>hist:personal-creator",
+   "from": "question:Q-12",
+   "relation": "questions",
+   "to": "hist:personal-creator",
+   "register": "method",
+   "evidence": "textual",
+   "canon_standing": "canon_text",
+   "locator": {
+    "extract": "glc:Q-12"
+   }
+  },
+  {
+   "id": "e:question:Q-15>questions>work:glc",
+   "from": "question:Q-15",
+   "relation": "questions",
+   "to": "work:glc",
+   "register": "method",
+   "evidence": "textual",
+   "canon_standing": "canon_text",
+   "locator": {
+    "extract": "glc:Q-15"
+   }
+  }
+ ]
+}

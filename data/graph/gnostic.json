@@ -1,0 +1,153 @@
+{
+ "domain": "gnostic",
+ "title": "Gnostic systems",
+ "nodes": [
+  {
+   "id": "hist:pleroma",
+   "label": "Pleroma",
+   "kind": "concept",
+   "register": "historical_tradition",
+   "canon_standing": "canon_text",
+   "status": "present",
+   "gloss": "The divine fullness in Gnostic systems.",
+   "refs": [
+    {
+     "extract": "glc:4.3"
+    },
+    {
+     "extract": "glc:1.4"
+    }
+   ]
+  },
+  {
+   "id": "hist:aeons",
+   "label": "Aeons",
+   "kind": "concept",
+   "register": "historical_tradition",
+   "canon_standing": "canon_text",
+   "status": "present",
+   "gloss": "Emanated divine beings within varied Pleroma structures (mediation M4).",
+   "refs": [
+    {
+     "extract": "glc:4.3"
+    },
+    {
+     "extract": "glc:4.1"
+    }
+   ]
+  },
+  {
+   "id": "hist:yaldabaoth",
+   "label": "Yaldabaoth / the Demiurge",
+   "kind": "figure",
+   "register": "historical_tradition",
+   "canon_standing": "canon_text",
+   "status": "present",
+   "gloss": "The deficient offspring of Sophia in the Apocryphon of John; a lower creator figure.",
+   "refs": [
+    {
+     "extract": "da15:XV-09"
+    },
+    {
+     "extract": "glc:4.3"
+    },
+    {
+     "extract": "sym:T14"
+    }
+   ]
+  },
+  {
+   "id": "hist:archons-gnostic",
+   "label": "Archons (Gnostic)",
+   "kind": "concept",
+   "register": "historical_tradition",
+   "canon_standing": "canon_text",
+   "status": "present",
+   "gloss": "Lower ruling powers in Gnostic cosmologies.",
+   "refs": [
+    {
+     "extract": "glc:4.3"
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "id": "e:hist:aeons>part_of>hist:pleroma",
+   "from": "hist:aeons",
+   "relation": "part_of",
+   "to": "hist:pleroma",
+   "register": "historical_tradition",
+   "evidence": "reported",
+   "canon_standing": "canon_text",
+   "locator": {
+    "extract": "glc:4.1"
+   }
+  },
+  {
+   "id": "e:hist:sophia-gnostic>member_of>hist:aeons",
+   "from": "hist:sophia-gnostic",
+   "relation": "member_of",
+   "to": "hist:aeons",
+   "register": "historical_tradition",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "da15:XV-09"
+   }
+  },
+  {
+   "id": "e:hist:logos-valentinian>member_of>hist:aeons",
+   "from": "hist:logos-valentinian",
+   "relation": "member_of",
+   "to": "hist:aeons",
+   "register": "historical_tradition",
+   "evidence": "reported",
+   "canon_standing": "canon_text",
+   "locator": {
+    "extract": "glc:2.5"
+   }
+  },
+  {
+   "id": "e:hist:sophia-gnostic>narrative>hist:yaldabaoth",
+   "from": "hist:sophia-gnostic",
+   "relation": "narrative",
+   "to": "hist:yaldabaoth",
+   "register": "historical_tradition",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "da15:XV-09"
+   },
+   "note": "Sophia generates without concurrence; the deficient offspring is Yaldabaoth (NHC II,1 9.25–10.23)."
+  },
+  {
+   "id": "e:hist:monad-gnostic>associated_in_text>hist:pleroma",
+   "from": "hist:monad-gnostic",
+   "relation": "associated_in_text",
+   "to": "hist:pleroma",
+   "register": "historical_tradition",
+   "evidence": "reported",
+   "canon_standing": "canon_text",
+   "locator": {
+    "extract": "glc:4.3"
+   }
+  },
+  {
+   "id": "e:myth:archons>recomposes>hist:archons-gnostic",
+   "from": "myth:archons",
+   "relation": "recomposes",
+   "to": "hist:archons-gnostic",
+   "register": "original_mythology",
+   "evidence": "derived",
+   "canon_standing": "editorial_candidate",
+   "locator": {
+    "extract": "herm:faction:archons",
+    "also": [
+     "glc:4.3"
+    ]
+   },
+   "note": "The canon calls the project's reframing of Archons an explicit mythic recomposition."
+  }
+ ]
+}

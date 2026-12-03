@@ -1,0 +1,1204 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>HERMETIC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one-column instrument. Sticky nav of five "rooms"; each room is a single scrolling plate. */
+:root{
+  --bg:#E8EBF1; --plate:#F4F6FA; --ink:#1A1F33; --muted:#5B627A; --rule:#CBD1DE;
+  --verd:#2B7A69; --verd-soft:#D3E8E2; --brass:#94742A; --brass-soft:#EFE5CB; --warn:#A2452F;
+  --f-display:"Marcellus","Trajan Pro",Georgia,serif;
+  --f-body:"Spectral",Georgia,"Times New Roman",serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0E1220; --plate:#161B2C; --ink:#DCE0EC; --muted:#8E95AE; --rule:#2A3149;
+  --verd:#5DBBA6; --verd-soft:#173A35; --brass:#D2B058; --brass-soft:#3A3220; --warn:#E08A70; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0E1220; --plate:#161B2C; --ink:#DCE0EC; --muted:#8E95AE; --rule:#2A3149;
+  --verd:#5DBBA6; --verd-soft:#173A35; --brass:#D2B058; --brass-soft:#3A3220; --warn:#E08A70; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.55}
+.wrap{max-width:760px;margin:0 auto;padding-inline:16px;padding-block:0 48px}
+header.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
+.bar-in{max-width:760px;margin:0 auto;padding-inline:16px;padding-block:12px 0}
+.brand{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.brand h1{font-family:var(--f-display);font-weight:400;font-size:1.5rem;letter-spacing:.32em;margin:0}
+.brand .now{font-family:var(--f-mono);font-size:.72rem;color:var(--muted);text-align:right}
+nav.rooms{display:flex;gap:4px;overflow-x:auto;margin-top:10px;scrollbar-width:none}
+nav.rooms button{flex:1 0 auto;background:none;border:0;border-bottom:2px solid transparent;color:var(--muted);font-family:var(--f-display);font-size:.95rem;letter-spacing:.08em;padding:8px 10px 10px;cursor:pointer}
+nav.rooms button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--brass)}
+button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--verd);outline-offset:2px}
+h2{font-family:var(--f-display);font-weight:400;font-size:1.6rem;letter-spacing:.04em;margin:28px 0 4px;text-wrap:balance}
+h3{font-family:var(--f-display);font-weight:400;font-size:1.15rem;letter-spacing:.04em;margin:0 0 6px}
+.lede{color:var(--muted);margin:0 0 18px;max-width:62ch}
+.label{font-family:var(--f-mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.mono{font-family:var(--f-mono);font-size:.8rem;font-variant-numeric:tabular-nums}
+.plate{background:var(--plate);border:1px solid var(--rule);border-radius:6px;padding:16px}
+.stack{display:grid;gap:14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{background:var(--ink);color:var(--bg);border:0;border-radius:4px;padding:9px 14px;cursor:pointer;font-size:.92rem}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--rule)}
+.btn.brass{background:var(--brass);color:var(--plate)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.chip{display:inline-flex;align-items:center;gap:4px;font-family:var(--f-mono);font-size:.72rem;padding:3px 8px;border-radius:999px;border:1px solid var(--rule);background:transparent;cursor:pointer;color:var(--ink)}
+.chip.on{background:var(--verd-soft);border-color:var(--verd)}
+.chip .x{color:var(--muted)}
+.pill{font-family:var(--f-mono);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;padding:2px 7px;border-radius:3px}
+.pill.open{background:var(--brass-soft);color:var(--brass)}
+.pill.sealed{background:var(--verd-soft);color:var(--verd)}
+.pill.ex{border:1px dashed var(--muted);color:var(--muted)}
+input[type=text],input[type=number],textarea,select{width:100%;background:var(--bg);border:1px solid var(--rule);border-radius:4px;padding:8px 10px}
+textarea{min-height:76px;resize:vertical}
+.field{display:grid;gap:4px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:480px){.two{grid-template-columns:1fr}}
+
+/* Tree */
+.tree-grid{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:640px){.tree-grid{grid-template-columns:1fr}}
+.tree-svg{width:100%;max-width:320px;height:auto;display:block;margin:0 auto}
+.tree-svg .path line.vis{stroke:var(--rule);stroke-width:3}
+.tree-svg .path line.hit{stroke:transparent;stroke-width:16;cursor:pointer}
+.tree-svg .path.lit line.vis{stroke:var(--verd)}
+.tree-svg .path.sel line.vis{stroke:var(--brass);stroke-width:5}
+.tree-svg .path text{font-family:var(--f-mono);font-size:9px;fill:var(--muted);pointer-events:none}
+.tree-svg .path rect{fill:var(--bg)}
+.tree-svg .node{cursor:pointer}
+.tree-svg .node circle.disc{fill:var(--plate);stroke:var(--ink);stroke-width:1.2}
+.tree-svg .node.lit circle.disc{stroke:var(--verd);stroke-width:2}
+.tree-svg .node.sel circle.disc{fill:var(--brass-soft);stroke:var(--brass);stroke-width:2.5}
+.tree-svg .node text{font-family:var(--f-display);font-size:8.6px;fill:var(--ink);text-anchor:middle;pointer-events:none}
+.tree-svg .node text.n{font-family:var(--f-mono);font-size:7px;fill:var(--muted)}
+.tree-svg .badge{fill:var(--verd)}
+.tree-svg .badge-t{font-family:var(--f-mono);font-size:7.5px;fill:var(--plate);text-anchor:middle}
+.trail{font-family:var(--f-mono);font-size:.74rem;color:var(--muted);overflow-x:auto;white-space:nowrap;padding-bottom:4px}
+.corr{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:10px 0}
+.corr dt{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding-top:3px}
+.corr dd{margin:0}
+
+/* Entries */
+.entry{border-top:1px solid var(--rule);padding:14px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px}
+.entry:first-child{border-top:0}
+.entry .meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.entry .title{font-weight:600}
+.entry .body{grid-column:1/-1;white-space:pre-wrap;min-width:0}
+.entry .tags{grid-column:1/-1}
+.entry .seal{grid-column:1/-1;display:flex;gap:12px;align-items:center;min-width:0}
+.entry .seal .mono{overflow-wrap:anywhere;color:var(--muted);font-size:.7rem}
+.sigil{width:56px;height:56px;flex:0 0 56px}
+.sigil *{fill:none;stroke:var(--brass);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.phase{grid-column:1/-1;display:grid;gap:8px;border-left:2px solid var(--brass);padding-left:12px}
+.phase p{margin:0}
+.readings{display:grid;gap:8px}
+.reading{border-left:2px solid var(--verd);padding-left:12px}
+.reading p{margin:2px 0 0}
+.warrant{font-family:var(--f-mono);font-size:.64rem;letter-spacing:.08em;text-transform:uppercase;padding:1px 6px;border:1px solid var(--verd);color:var(--verd);border-radius:3px}
+.tragtree{width:100%;max-width:320px;height:auto;display:block;margin:0 auto}
+.tragtree .tl{stroke:var(--rule);stroke-width:2.5}
+.tragtree .tl.hot{stroke:var(--brass);stroke-width:5;cursor:pointer}
+.tragtree .abyss{stroke:var(--warn);stroke-width:1.5;stroke-dasharray:4 4}
+.tragtree .tn circle{fill:var(--plate);stroke:var(--rule);stroke-width:1.2}
+.tragtree .tn.has{cursor:pointer}
+.tragtree .tn.has circle{stroke:var(--warn);stroke-width:2}
+.tragtree .tn.sel circle,.tragtree .tn.horse.sel rect{fill:var(--brass-soft);stroke:var(--brass);stroke-width:2.5}
+.tragtree .tn.daath circle{stroke-dasharray:3 3}
+.tragtree .tn text{font-family:var(--f-display);font-size:8.4px;fill:var(--ink);text-anchor:middle;pointer-events:none}
+.tragtree .tn text.fn{font-family:var(--f-mono);font-size:6.6px;fill:var(--warn)}
+.tragtree .horse{cursor:pointer}
+.tragtree .horse rect{fill:var(--plate);stroke:var(--brass);stroke-width:1.5}
+.acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:6px}
+.acts button{display:grid;gap:2px;text-align:left;background:var(--plate);border:1px solid var(--rule);border-radius:4px;padding:8px 10px;cursor:pointer;font-family:var(--f-display);font-size:.95rem}
+.acts button[aria-selected="true"]{border-color:var(--brass);background:var(--brass-soft)}
+.acts .mono{font-size:.66rem;color:var(--muted)}
+.scenes{display:grid;gap:14px;margin-top:14px}
+.scene{border-top:1px solid var(--rule);padding-top:14px;display:grid;gap:8px;justify-items:start}
+.prose{max-width:64ch}
+.prose p{margin:0 0 .9em;font-size:1.05rem;line-height:1.7}
+.flag{border-left:2px solid var(--brass);padding:2px 0 2px 10px;margin-top:6px}
+.flag p{margin:2px 0 0;font-size:.92rem}
+.reading.by-claude{border-left-style:dashed}
+.answer{border-left:2px dashed var(--verd);padding-left:12px;min-width:0}
+.answer p{margin:4px 0 0;white-space:pre-wrap}
+.lensbox{border:1px solid var(--rule);border-radius:6px;padding:12px;background:var(--bg)}
+.warrantline{margin:0;color:var(--muted)}
+.prompts{margin:0;padding-left:20px;display:grid;gap:4px;font-style:italic}
+.fam{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.fam .plate{display:grid;gap:6px;align-content:start}
+.kind{font-family:var(--f-mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--brass)}
+
+/* Oracle */
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:4px;overflow:hidden}
+.seg button{background:transparent;border:0;padding:7px 14px;cursor:pointer;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.seg.small button{padding:4px 10px;font-family:var(--f-mono);font-size:.72rem;letter-spacing:.06em}
+.canon{width:100%;border-collapse:collapse;font-size:.9rem;min-width:560px}
+.canon th{text-align:left;font-family:var(--f-mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:400;padding:6px 8px;border-bottom:1px solid var(--rule)}
+.canon td{padding:7px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
+.canon td.n{font-family:var(--f-mono);font-size:.78rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.canon tr.diff td{background:var(--brass-soft)}
+.canon .d{color:var(--brass);font-weight:600}
+.scroll{overflow-x:auto}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.split>div{border:1px solid var(--rule);border-radius:4px;padding:8px 10px;min-width:0}
+.split>div.active{border-color:var(--verd)}
+.hex{display:grid;gap:7px;width:150px}
+.hex .ln{height:12px;display:flex;gap:16px;align-items:center;position:relative}
+.hex .ln i{display:block;height:12px;background:var(--ink);flex:1;border-radius:1px}
+.hex .ln.ch i{background:var(--brass)}
+.hex .ln b{position:absolute;right:-26px;font-family:var(--f-mono);font-size:.7rem;font-weight:400;color:var(--brass)}
+.hexes{display:flex;flex-wrap:wrap;gap:36px;align-items:flex-start}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.card{border:1px solid var(--rule);border-radius:6px;padding:14px;background:var(--bg);display:grid;gap:6px;align-content:start}
+.card .numeral{font-family:var(--f-display);font-size:2rem;line-height:1;color:var(--brass)}
+.card.rev .numeral{transform:rotate(180deg);display:inline-block;width:max-content}
+.receipt{font-family:var(--f-mono);font-size:.7rem;color:var(--muted);overflow-wrap:anywhere;border-top:1px dashed var(--rule);padding-top:10px}
+
+/* Sky */
+.hour-now{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;align-items:center}
+.glyph{font-size:3.2rem;line-height:1;color:var(--brass);font-family:"Segoe UI Symbol","Noto Sans Symbols","Apple Symbols",var(--f-body)}
+.hours{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:6px}
+.hr{border:1px solid var(--rule);border-radius:4px;padding:6px 8px;font-size:.85rem;display:grid}
+.hr.now{border-color:var(--brass);background:var(--brass-soft)}
+.hr.past{opacity:.5}
+.hr .mono{font-size:.68rem;color:var(--muted)}
+.moon{display:flex;gap:16px;align-items:center}
+.moon canvas{width:64px;height:64px;flex:0 0 64px}
+
+/* Daemon */
+.q{border-left:3px solid var(--verd);padding:4px 0 4px 14px}
+.q p{margin:0 0 8px;font-style:italic;max-width:60ch}
+.bars{display:grid;grid-template-columns:minmax(0,max-content) 1fr auto;gap:6px 10px;align-items:center}
+.bars .b{height:8px;background:var(--verd);border-radius:2px}
+.bars span{font-size:.85rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.notice{font-size:.85rem;color:var(--muted);border:1px dashed var(--rule);border-radius:4px;padding:8px 12px}
+footer.layers{margin-top:40px;display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center}
+.toast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:4px;font-size:.88rem;z-index:9}
+@media (prefers-reduced-motion:no-preference){.room{animation:fade .25s ease}@keyframes fade{from{opacity:.4}to{opacity:1}}}
+</style>
+
+<header class="bar"><div class="bar-in">
+  <div class="brand"><h1>HERMETIC</h1><div class="now" id="nowline">—</div></div>
+  <div class="row" style="margin-top:8px;justify-content:space-between"><div class="seg small" role="group" aria-label="Active tradition" id="trad"></div><span class="label" id="tradsrc"></span></div>
+  <nav class="rooms" role="tablist" id="rooms"></nav>
+</div></header>
+<main class="wrap" id="app"></main>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+/* ---------- Correspondence tables (Golden Dawn attributions) ---------- */
+const PLANETS=['Saturn','Jupiter','Mars','Sun','Venus','Mercury','Moon']; // Chaldean order
+const GLYPH={Saturn:'♄',Jupiter:'♃',Mars:'♂',Sun:'☉',Venus:'♀',Mercury:'☿',Moon:'☽'};
+const VS='︎';
+const ELEMENTS=['Fire','Water','Air','Earth'];
+const SIGNS=['Aries','Taurus','Gemini','Cancer','Leo','Virgo','Libra','Scorpio','Sagittarius','Capricorn','Aquarius','Pisces'];
+const SEPH=[
+ {id:'Kether',n:1,title:'Crown',sphere:'Primum Mobile',x:150,y:40},
+ {id:'Chokmah',n:2,title:'Wisdom',sphere:'Zodiac',x:240,y:95},
+ {id:'Binah',n:3,title:'Understanding',sphere:'Saturn',x:60,y:95},
+ {id:'Chesed',n:4,title:'Mercy',sphere:'Jupiter',x:240,y:215},
+ {id:'Geburah',n:5,title:'Severity',sphere:'Mars',x:60,y:215},
+ {id:'Tiphareth',n:6,title:'Beauty',sphere:'Sun',x:150,y:270},
+ {id:'Netzach',n:7,title:'Victory',sphere:'Venus',x:240,y:375},
+ {id:'Hod',n:8,title:'Splendor',sphere:'Mercury',x:60,y:375},
+ {id:'Yesod',n:9,title:'Foundation',sphere:'Moon',x:150,y:440},
+ {id:'Malkuth',n:10,title:'Kingdom',sphere:'Earth',x:150,y:520}];
+const TRUMPS=['The Fool','The Magician','The High Priestess','The Empress','The Emperor','The Hierophant','The Lovers','The Chariot','Strength','The Hermit','Wheel of Fortune','Justice','The Hanged Man','Death','Temperance','The Devil','The Tower','The Star','The Moon','The Sun','Judgement','The World'];
+const ROMAN=['0','I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV','XVI','XVII','XVIII','XIX','XX','XXI'];
+// [path, from, to, Hebrew letter, trump index, attribution, label t]  — Golden Dawn base table
+const BASE_PATHS=[
+ [11,'Kether','Chokmah','Aleph',0,'Air'],[12,'Kether','Binah','Beth',1,'Mercury'],[13,'Kether','Tiphareth','Gimel',2,'Moon',.5],
+ [14,'Chokmah','Binah','Daleth',3,'Venus'],[15,'Chokmah','Tiphareth','Heh',4,'Aries'],[16,'Chokmah','Chesed','Vav',5,'Taurus'],
+ [17,'Binah','Tiphareth','Zayin',6,'Gemini'],[18,'Binah','Geburah','Cheth',7,'Cancer'],[19,'Chesed','Geburah','Teth',8,'Leo'],
+ [20,'Chesed','Tiphareth','Yod',9,'Virgo'],[21,'Chesed','Netzach','Kaph',10,'Jupiter'],[22,'Geburah','Tiphareth','Lamed',11,'Libra'],
+ [23,'Geburah','Hod','Mem',12,'Water'],[24,'Tiphareth','Netzach','Nun',13,'Scorpio'],[25,'Tiphareth','Yesod','Samekh',14,'Sagittarius',.35],
+ [26,'Tiphareth','Hod','Ayin',15,'Capricorn'],[27,'Netzach','Hod','Peh',16,'Mars',.3],[28,'Netzach','Yesod','Tzaddi',17,'Aquarius'],
+ [29,'Netzach','Malkuth','Qoph',18,'Pisces'],[30,'Hod','Yesod','Resh',19,'Sun'],[31,'Hod','Malkuth','Shin',20,'Fire'],
+ [32,'Yesod','Malkuth','Tav',21,'Saturn']
+].map(p=>({n:p[0],a:p[1],b:p[2],letter:p[3],ti:p[4],attr:p[5],t:p[6]||.5}));
+
+/* ---------- Tradition plugins ----------
+   A tradition is a set of overrides on the base table. Entries always store canonical
+   (Golden Dawn) trump names, so a tag written under one tradition is found under every other. */
+const TRADITIONS={
+  gd:{key:'gd',name:'Golden Dawn',short:'GD',source:'Hermetic Order of the Golden Dawn (c. 1888); numbering as in the Rider–Waite deck.',
+      names:{},numbers:{},paths:{}},
+  thoth:{key:'thoth',name:'Thoth',short:'Thoth',source:'Aleister Crowley, The Book of Thoth (1944). Crowley exchanged the letters Heh and Tzaddi between the Emperor and the Star, following Liber AL I:57.',
+      names:{1:'The Magus',2:'The Priestess',8:'Lust',10:'Fortune',11:'Adjustment',14:'Art',20:'The Aeon',21:'The Universe'},
+      numbers:{8:'XI',11:'VIII'},
+      paths:{15:{ti:17,attr:'Aquarius'},28:{ti:4,attr:'Aries'}}}
+};
+let TRAD=TRADITIONS.gd;
+try{const k=localStorage.getItem('hermetic.trad');if(TRADITIONS[k])TRAD=TRADITIONS[k]}catch{}
+function pathsFor(tr){return BASE_PATHS.map(p=>{const o=tr.paths[p.n]||{};const ti=o.ti??p.ti;return {...p,ti,attr:o.attr??p.attr,trump:TRUMPS[ti]}})}
+function trumpName(i,tr=TRAD){return tr.names[i]||TRUMPS[i]}
+function trumpNum(i,tr=TRAD){return tr.numbers[i]||ROMAN[i]}
+const ALIAS={};Object.values(TRADITIONS).forEach(tr=>Object.entries(tr.names).forEach(([i,n])=>ALIAS[n]=TRUMPS[i]));
+function canonTag(t){return ALIAS[t]||t}
+function dn(t){const c=canonTag(t),i=TRUMPS.indexOf(c);return i>=0?trumpName(i):t}
+let PATHS,pathByTrump;
+function applyTradition(){PATHS=pathsFor(TRAD);pathByTrump=Object.fromEntries(PATHS.map(p=>[p.trump,p]))}
+applyTradition();
+function disagreements(){
+  const A=pathsFor(TRADITIONS.gd),B=pathsFor(TRADITIONS.thoth);
+  return A.map((p,i)=>({n:p.n,letter:p.letter,a:p,b:B[i],cardDiff:p.ti!==B[i].ti,attrDiff:p.attr!==B[i].attr,
+    nameDiff:trumpName(p.ti,TRADITIONS.gd)!==trumpName(B[i].ti,TRADITIONS.thoth),numDiff:trumpNum(p.ti,TRADITIONS.gd)!==trumpNum(B[i].ti,TRADITIONS.thoth)}));
+}
+/* ---------- Hermeneutics: lenses and their warrants ----------
+   Every lens is a way of reading. Each can only certify claims of its own kind. */
+const WARRANTS={
+  resonance:{name:'Resonance',certifies:'what something means to the reader',cannot:'facts about the world'},
+  argument:{name:'Argument',certifies:'what follows from premises you accept',cannot:'that the premises are true of the world'},
+  proof:{name:'Proof',certifies:'what must hold given the axioms',cannot:'that the world satisfies the axioms'},
+  experiment:{name:'Experiment',certifies:'what survived an attempt to refute it',cannot:'certainty, or meaning'},
+  heuristic:{name:'Heuristic',certifies:'where a solution is likely to be found',cannot:'that the solution works'},
+  test:{name:'Test',certifies:'that it works under the stated conditions',cannot:'that it works outside them'}};
+const FAMILIES=[
+  {id:'esoteric',name:'Esoteric correspondence',warrant:'resonance'},
+  {id:'philosophy',name:'Philosophy',warrant:'argument'},
+  {id:'mathematics',name:'Mathematics',warrant:'proof'},
+  {id:'science',name:'Science',warrant:'experiment'},
+  {id:'invention',name:'Inventive method',warrant:'heuristic'},
+  {id:'engineering',name:'Engineering',warrant:'test'}];
+const LENSES=[
+  {id:'hermetic',family:'esoteric',name:'Hermetic Qabalah',lineage:'Corpus Hermeticum, Renaissance Christian Cabala, the Golden Dawn',
+   prompts:['Which sphere or path does this belong to?','What does it correspond to, above and below?','If this is a stage on a path, what is the next stage?']},
+  {id:'neoplatonic',family:'philosophy',name:'Neoplatonism',lineage:'Plato → Plotinus (Enneads) → Proclus → Ficino',
+   prompts:['Where does this sit in the procession: the One, Intellect, Soul, or Nature?','What is this an image of? What is its archetype?','What would turning back toward the source (epistrophe) look like here?']},
+  {id:'calculus',family:'mathematics',name:'Calculus',lineage:'Archimedes’ exhaustion → Cusanus and Kepler on the infinite → Newton and Leibniz → Cauchy and Weierstrass',
+   prompts:['What is changing, and with respect to what? (the derivative)','What is accumulating over time? (the integral)','What is this approaching but never reaching? (the limit)']},
+  {id:'structure',family:'mathematics',name:'Pure structure',lineage:'Euclid → Galois → Hilbert → category theory',
+   prompts:['What stays the same under every change here? (the invariant)','What are the objects, and what are the arrows between them?','What are the axioms? What follows from them alone?']},
+  {id:'scientific',family:'science',name:'Scientific method',lineage:'Bacon → Newton → Popper',
+   prompts:['What does this predict that you could check?','What observation would show you were wrong?','What else could explain the same thing?']},
+  {id:'triz',family:'invention',name:'TRIZ',lineage:'Genrich Altshuller, from patent analysis (1946 onward)',
+   prompts:['What is the contradiction? Improving what makes what worse?','What is the ideal final result, where the problem solves itself?','What resources are already present and unused?']},
+  {id:'engineering',family:'engineering',name:'Systems engineering',lineage:'Requirements, verification and validation',
+   prompts:['What must this do, stated so it can be checked?','What are the constraints and how can it fail?','What test would tell you it is done?']}];
+const lensById=Object.fromEntries(LENSES.map(l=>[l.id,l]));
+function warrantOf(lensId){const l=lensById[lensId];return WARRANTS[FAMILIES.find(f=>f.id===l.family).warrant]}
+// Neoplatonic procession laid over the Tree. Warrant: historical analogy, not identity.
+const NEOPLATONIC={Kether:'The One',Chokmah:'Intellect (Nous)',Binah:'Intellect (Nous)',Chesed:'Soul',Geburah:'Soul',Tiphareth:'Soul',Netzach:'Soul',Hod:'Soul',Yesod:'Soul',Malkuth:'Nature'};
+const TRIZ40=['Segmentation','Taking out','Local quality','Asymmetry','Merging','Universality','Nested doll','Anti-weight','Preliminary anti-action','Preliminary action','Beforehand cushioning','Equipotentiality','The other way round','Spheroidality','Dynamics','Partial or excessive action','Another dimension','Mechanical vibration','Periodic action','Continuity of useful action','Skipping','Blessing in disguise','Feedback','Intermediary','Self-service','Copying','Cheap short-living objects','Mechanics substitution','Pneumatics and hydraulics','Flexible shells and thin films','Porous materials','Color changes','Homogeneity','Discarding and recovering','Parameter changes','Phase transitions','Thermal expansion','Strong oxidants','Inert atmosphere','Composite materials'];
+
+/* ---------- Warrant linter ----------
+   Flags phrases that claim more than a lens's warrant can certify. Asks, never corrects. */
+const OVERREACH={
+  resonance:[[/\b(will|is going to|are going to|shall)\s+(happen|come|arrive|bring|cause|occur|succeed|fail|change|return|find)\b/i,'a prediction','experiment'],
+             [/\b(definitely|certainly|guarantee[sd]?|inevitabl[ye]|fated|destined)\b/i,'a claim of certainty about what will happen',null],
+             [/\b(cures?|heals?|proves?|scientific(ally)?|physically)\b/i,'a causal or empirical claim','experiment']],
+  argument:[[/\b(studies show|data shows?|research shows|measured|statistically)\b/i,'an empirical claim','experiment'],
+            [/\b(will work|works in practice)\b/i,'a claim that something works','test']],
+  proof:[[/\b(signifies|destiny|destined|spiritual(ly)?|is telling me|the universe wants)\b/i,'a claim about meaning','resonance'],
+         [/\b(in reality|in the real world|physically|in practice)\b/i,'a claim about the physical world','experiment']],
+  experiment:[[/\b(proves?|proven|beyond doubt|100%|certainly true)\b/i,'a claim of certainty','proof'],
+              [/\b(the meaning of|means for me|is meant to|destiny)\b/i,'a claim about meaning','resonance']],
+  heuristic:[[/\b(will work|it works|this works|solves|solved|guarantee[sd]?|proves?)\b/i,'a claim that the solution works','test']],
+  test:[[/\b(always|in all cases|everywhere|universal(ly)?|under any conditions?|never fails?)\b/i,'a claim beyond the tested conditions','proof']]};
+function familyFor(warrant){return FAMILIES.find(f=>f.warrant===warrant)}
+function lint(lensId,text){
+  const l=lensById[lensId];if(!l||!text)return [];
+  const wk=FAMILIES.find(f=>f.id===l.family).warrant,out=[];
+  for(const [re,kind,need] of OVERREACH[wk]||[]){const m=text.match(re);if(m)out.push({quote:m[0],kind,need})}
+  return out;
+}
+function flagHtml(lensId,f){
+  const w=warrantOf(lensId),need=WARRANTS[f.need],fam=familyFor(f.need);
+  const tail=need?`; ${need.name} could${fam?` (${fam.name.toLowerCase()})`:''}. Which lens are you really reading through here?`:`, and neither can any other lens here. Is it a hope, a fear, or a prediction?`;
+  return `<div class="flag"><span class="label">Warrant check</span><p>“${esc(f.quote)}” reads as ${esc(f.kind||f.why)}. ${w.name} can’t certify that${tail}</p></div>`;
+}
+
+const sephById=Object.fromEntries(SEPH.map(s=>[s.id,s]));
+const VOCAB=[...SEPH.map(s=>s.id),...PLANETS,...ELEMENTS,...SIGNS,...TRUMPS,...Object.keys(ALIAS)];
+
+function sephKeys(s){const k=[s.id];if(PLANETS.includes(s.sphere)||s.sphere==='Earth')k.push(s.sphere);if(s.id==='Chokmah')k.push(...SIGNS);return k}
+function pathKeys(p){return ['Path '+p.n,p.trump,p.attr]}
+
+/* ---------- I Ching ---------- */
+const TRI=['111','100','010','001','000','011','101','110']; // Qian Zhen Kan Gen Kun Xun Li Dui (bottom->top)
+const TRI_NAME=['Heaven','Thunder','Water','Mountain','Earth','Wind','Fire','Lake'];
+const KW=[[1,34,5,26,11,9,14,43],[25,51,3,27,24,42,21,17],[6,40,29,4,7,59,64,47],[33,62,39,52,15,53,56,31],[12,16,8,23,2,20,35,45],[44,32,48,18,46,57,50,28],[13,55,63,22,36,37,30,49],[10,54,60,41,19,61,38,58]];
+const HEX_NAMES=['','The Creative','The Receptive','Difficulty at the Beginning','Youthful Folly','Waiting','Conflict','The Army','Holding Together','Small Taming','Treading','Peace','Standstill','Fellowship','Great Possession','Modesty','Enthusiasm','Following','Work on the Decayed','Approach','Contemplation','Biting Through','Grace','Splitting Apart','Return','Innocence','Great Taming','Nourishment','Great Exceeding','The Abysmal','The Clinging','Influence','Duration','Retreat','Great Power','Progress','Darkening of the Light','The Family','Opposition','Obstruction','Deliverance','Decrease','Increase','Breakthrough','Coming to Meet','Gathering Together','Pushing Upward','Oppression','The Well','Revolution','The Cauldron','The Arousing','Keeping Still','Development','The Marrying Maiden','Abundance','The Wanderer','The Gentle','The Joyous','Dispersion','Limitation','Inner Truth','Small Exceeding','After Completion','Before Completion'];
+function hexOf(bits){const lo=TRI.indexOf(bits.slice(0,3).join('')),up=TRI.indexOf(bits.slice(3).join(''));return {n:KW[lo][up],lower:TRI_NAME[lo],upper:TRI_NAME[up]}}
+
+/* ---------- Entropy ---------- */
+function bytes(n){const b=new Uint8Array(n);crypto.getRandomValues(b);return b}
+function hex(b){return [...b].map(x=>x.toString(16).padStart(2,'0')).join('')}
+function randInt(n,log){const lim=256-(256%n);for(;;){const b=bytes(1)[0];log.push(b);if(b<lim)return b%n}}
+async function sha256(str){
+  try{const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(str));return hex(new Uint8Array(d))}
+  catch{let h=2166136261>>>0,out='';for(let r=0;r<8;r++){for(const c of str+r){h^=c.charCodeAt(0);h=Math.imul(h,16777619)>>>0}out+=h.toString(16).padStart(8,'0')}return out}
+}
+
+/* ---------- Sky: sunrise, planetary hours, moon ---------- */
+const RAD=Math.PI/180;
+function sunTimes(y,m,d,lat,lon){
+  const J=Date.UTC(y,m,d,12)/864e5+2440587.5;
+  const n=Math.round(J-2451545);
+  const Js=n-lon/360;
+  const M=(357.5291+0.98560028*Js)%360;
+  const C=1.9148*Math.sin(M*RAD)+0.02*Math.sin(2*M*RAD)+0.0003*Math.sin(3*M*RAD);
+  const L=(M+C+180+102.9372)%360;
+  const Jt=2451545+Js+0.0053*Math.sin(M*RAD)-0.0069*Math.sin(2*L*RAD);
+  const sd=Math.sin(L*RAD)*Math.sin(23.4397*RAD),cd=Math.cos(Math.asin(sd));
+  let cw=(Math.sin(-0.833*RAD)-Math.sin(lat*RAD)*sd)/(Math.cos(lat*RAD)*cd);
+  cw=Math.max(-1,Math.min(1,cw));
+  const w=Math.acos(cw)/RAD;
+  const ms=j=>(j-2440587.5)*864e5;
+  return {rise:ms(Jt-w/360),set:ms(Jt+w/360)};
+}
+const DAY_RULER=['Sun','Moon','Mars','Mercury','Jupiter','Venus','Saturn'];
+function planetaryDay(date,loc){ // date = local calendar day
+  const y=date.getFullYear(),m=date.getMonth(),d=date.getDate();
+  const t=sunTimes(y,m,d,loc.lat,loc.lon);
+  const nd=new Date(y,m,d+1),t2=sunTimes(nd.getFullYear(),nd.getMonth(),nd.getDate(),loc.lat,loc.lon);
+  const ruler=DAY_RULER[date.getDay()],start=PLANETS.indexOf(ruler);
+  const dl=(t.set-t.rise)/12,nl=(t2.rise-t.set)/12,slots=[];
+  for(let i=0;i<24;i++){
+    const s=i<12?t.rise+i*dl:t.set+(i-12)*nl;
+    slots.push({i,start:s,end:s+(i<12?dl:nl),planet:PLANETS[(start+i)%7],night:i>=12});
+  }
+  return {ruler,rise:t.rise,set:t.set,slots,date:new Date(y,m,d)};
+}
+function currentPlanetaryDay(now,loc){
+  const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  const pd=planetaryDay(today,loc);
+  if(now.getTime()<pd.rise)return planetaryDay(new Date(today.getFullYear(),today.getMonth(),today.getDate()-1),loc);
+  return pd;
+}
+function nextPlanetHour(planet,loc){
+  const now=new Date(),base=currentPlanetaryDay(now,loc).date;
+  for(let k=0;k<4;k++){const pd=planetaryDay(new Date(base.getFullYear(),base.getMonth(),base.getDate()+k),loc);
+    const s=pd.slots.find(x=>x.planet===planet&&x.start>now.getTime());if(s)return s.start}
+  return null;
+}
+const SYN=29.530588853,NEW_REF=Date.UTC(2000,0,6,18,14);
+function moonAge(t){return(((t-NEW_REF)/864e5)%SYN+SYN)%SYN}
+function moonInfo(t){
+  const a=moonAge(t),f=(1-Math.cos(2*Math.PI*a/SYN))/2;
+  const names=[[1.85,'New Moon'],[5.54,'Waxing Crescent'],[9.23,'First Quarter'],[12.92,'Waxing Gibbous'],[16.61,'Full Moon'],[20.3,'Waning Gibbous'],[23.99,'Last Quarter'],[27.68,'Waning Crescent'],[30,'New Moon']];
+  const name=names.find(x=>a<x[0])[1];
+  const nextNew=t+(SYN-a)*864e5,nextFull=t+((a<SYN/2?SYN/2-a:SYN-a+SYN/2))*864e5;
+  return {age:a,illum:f,name,nextNew,nextFull,waxing:a<SYN/2};
+}
+
+/* ---------- State ---------- */
+const S={room:'tree',sel:{type:'seph',id:'Tiphareth'},trail:['Tiphareth'],filter:null,
+  entries:[],examples:[],loaded:false,mode:'memory',col:null,
+  oracle:{sys:'iching',q:'',result:null,count:3},
+  compose:{kind:'note',title:'',text:'',tags:[],resurface:''},
+  drafts:{},deep:{},faction:'carians',act:'II',scene:{title:'',dir:'',text:'',busy:false,note:''},ask:null,sample:undefined, loc:{lat:38.67,lon:-89.98,name:'Metro East, IL'}};
+try{const l=JSON.parse(localStorage.getItem('hermetic.loc')||'null');if(l&&isFinite(l.lat)&&isFinite(l.lon))S.loc=l}catch{}
+try{const r=localStorage.getItem('hermetic.room');if(r)S.room=r==='canon'?'lenses':r}catch{}
+
+const DAY=864e5;
+function exampleEntries(){
+  const n=Date.now();
+  return [
+   {id:'ex1',example:true,kind:'dream',title:'Lighthouse stair',text:'Climbing a spiral stair inside a lighthouse. A lantern at the top I could see but never reach.',tags:['The Hermit','Yesod','Moon'],createdAt:n-9*DAY,
+    readings:[{lens:'hermetic',text:'The Hermit at Yesod: a guide met in the dream-sphere. My teacher will come this winter; it is fated.',at:n-8*DAY}]},
+   {id:'ex2',example:true,kind:'reading',title:'Three trumps on solitude',text:'Situation: The Hermit\nObstacle: The Tower\nCounsel: Temperance',tags:['The Hermit','The Tower','Temperance'],createdAt:n-6*DAY,reading:{system:'tarot',entropy:'example'}},
+   {id:'ex3',example:true,kind:'ritual',title:'Mars-hour cord cutting',status:'sealed',phases:{intention:'Release the old resentment toward the people who left.',working:'Candle, iron nail, spoken names.',closing:'Grounded, ate bread, thanked the work.'},tags:['Geburah','Mars'],createdAt:n-4*DAY},
+   {id:'ex4',example:true,kind:'note',title:'The lantern again',text:'Kept thinking about the lantern. Solitude feels different lately, less like exile.',tags:['The Hermit','Tiphareth'],createdAt:n-2*DAY,resurfaceAt:n-3600e3,resurfaceLabel:'next Moon hour',
+    readings:[{lens:'neoplatonic',text:'The lantern reads like an image of the One: seen from below, never possessed. The stair is the return.',at:n-2*DAY+3600e3},
+      {lens:'calculus',text:'Distance to the lantern shrinks each night but never reaches zero. A limit, not an arrival.',at:n-2*DAY+7200e3},
+      {lens:'triz',text:'Contradiction: I want solitude for depth, but solitude costs connection. Principle 19, periodic action: solitude in scheduled seasons.',at:n-DAY}]}
+  ];
+}
+S.examples=exampleEntries();
+(async()=>{const e=S.examples[2];e.seal={hash:await sha256(canon(e)),at:e.createdAt+3600e3};render()})();
+function canon(e){return JSON.stringify({kind:e.kind,title:e.title,phases:e.phases,tags:e.tags,createdAt:e.createdAt})}
+function mine(){return S.entries.filter(e=>e.kind!=='scene')}
+function all(){const m=mine();return m.length?m:S.examples}
+/* ---------- The Grand Cosmic Tragedy (LUX ORDO) ----------
+   Creative worldbuilding. Every faction falls through a virtue pushed past its warrant. */
+const FACTIONS=[
+ {id:'carians',name:'The Carians',at:'Daath',virtue:'Love of perfect form',
+  flaw:'They saw the Void dissolve a world and decided nothing should ever change again. Form without meaning.',
+  forgot:'proof',overreach:'Proof claimed it could certify the world itself. If the structure is flawless, they reasoned, then the world must be made to fit it.',
+  becomes:'Architects of the New Lattice, building harmonic structures for life instead of against it.'},
+ {id:'dracos',name:'The Dracos',at:'Geburah',virtue:'Courage against chaos',
+  flaw:'They looked at the frozen universe and thought, at least there is order. They cling to hierarchy because they believe the alternative is annihilation.',
+  forgot:'test',overreach:'Power held under one set of conditions, so they declared it must hold under all of them.',
+  becomes:'Keepers of the boundary who use strength to shelter rather than to rule.'},
+ {id:'anunnaki',name:'The Anunnaki',at:'Chesed',virtue:'Protective care',
+  flaw:'They accepted the Carian terms to save some souls, and did not see that they were saving them into a cage.',
+  forgot:'argument',overreach:'Their logic was sound. Their premise, that control is the only form of protection, was never tested.',
+  becomes:'Stewards of the Genome, using their knowledge to heal instead of to control.'},
+ {id:'zetas',name:'The Zetas',at:'Hod',virtue:'Honest observation',
+  flaw:'They believed observation was the only ethical act. They mistook indifference for objectivity.',
+  forgot:'experiment',overreach:'Measurement tried to certify meaning. Whatever could not be recorded, they concluded, did not matter.',
+  becomes:'The Witnesses, recording the beauty of the Loom and not only its failures.'},
+ {id:'archons',name:'The Archons',at:'Yesod',virtue:'Hunger to belong',
+  flaw:'Cut off from Sophia, they learned to feed on what others feel. They build dreams for the sleepers and harvest them.',
+  forgot:'resonance',overreach:'The dream-sphere claimed to be the world. A feeling was sold as a fact.',
+  becomes:'Guardians of the Threshold, shielding the sleepers from the harsh frequency of the old world.'},
+ {id:'typhon',name:'Typhon',at:'Netzach',virtue:'Raw vitality',
+  flaw:'Life that cannot flow becomes rage. Typhon is what the Lock made of desire.',
+  forgot:'heuristic',overreach:'Every impulse taken as a solution. Force mistaken for a way through.',
+  becomes:'The Hearth Fire that warms the whole Lattice.'},
+ {id:'horseman',name:'The Fifth Horseman',at:'Path 32',virtue:'Vigilance',
+  flaw:'Not fallen. He stands on the thread between possibility and actuality and has never been allowed to rest.',
+  forgot:null,overreach:'He alone keeps his warrant. He decides only what may cross, never what it means.',
+  becomes:'He retires from the Gate and sits down at the Table, finally able to belong instead of guard.'}];
+const ACTS=[
+ {n:'Prologue',title:'Before the Lock',beat:'The Three at the Table: Monad is what is, Logos is how it holds, Sophia is what it means. The Lattice is woven; every structure carries meaning.',factions:[]},
+ {n:'I',title:'The Lock',beat:'Hamartia. The Carians watch a world dissolve into the Void and choose perfect form. They seal the Abyss at 64 Hz. Sophia is locked out. The universe becomes flawless and cannot say why that matters.',factions:['carians']},
+ {n:'II',title:'The Proxies',beat:'Each power answers the frozen world with its own virtue. The Dracos seize order, the Anunnaki bargain for souls, the Zetas take notes. Every choice is reasonable. Every choice tightens the Lock.',factions:['dracos','anunnaki','zetas']},
+ {n:'III',title:'The Harvest',beat:'Peripeteia. The protections have become the cage. The Archons feed on the sleepers’ dreams in Yesod; Typhon rages in Netzach. Humanity sleeps, and calls the sleep safety.',factions:['archons','typhon']},
+ {n:'IV',title:'The Threshold',beat:'Anagnorisis. A delete command reaches the Gate, and the Fifth Horseman holds it in the 449-nanosecond pause. A child who lost his father, offered vengeance, chooses mercy instead. He does not save anyone. He holds the door.',factions:['horseman']},
+ {n:'V',title:'The Open Door',beat:'Catharsis, and the turn. The tragedy ends with a door held open and nobody yet through it. What follows is no longer tragedy. It is the Grand Reconciliation, the comedy in Dante’s sense: a story that ends at a table.',factions:[]}];
+const TABLE_RULES=[
+ ['Belonging is unconditional','Anyone can sit. No one can be forced to sit. You must choose to come.'],
+ ['The Empty Throne','The Throne can be occupied only if no one claims authority. The moment someone says “I am the King,” it vanishes.'],
+ ['No lie survives','Truth is the only currency. You cannot perform for belonging.'],
+ ['Mercy without vengeance','You can be seated even if you have caused harm, but not while you are still causing it. Put down the weapon to pick up the plate.'],
+ ['Repair is required','The Table provides the space and the Golden Thread. You do the weaving.']];
+const SCENES_CANON=[
+ {id:'canon-prologue',act:'Prologue',title:'Before the Lock',text:`In the beginning there was no beginning. There was a table with no edges, and three were seated at it.
+
+Monad was what is. Logos was how it holds. Sophia was what it means.
+
+They did not take turns. When Monad dreamed a star, Logos was already measuring the curve of its light, and Sophia was already asking who it would warm. Nothing existed without a shape, and no shape existed without a reason. That was the Lattice: not a grid, but a weave, every thread carrying both tension and song.
+
+The children came later, as children do. Some were fast and some were patient. Some loved the warp, the long threads that hold everything still. Some loved the weft, the threads that move. The Table made room for all of them, because that was its only rule then. There were no seats. There was only sitting down.
+
+At the far edge of the weave, where the threads thinned out, lay the Void. It was not evil. It was simply what happens to a thread no one is holding. The Three knew this. They did not fear the Void, because they had never stopped holding.
+
+The children had not yet learned that this was a choice.`},
+ {id:'canon-act1',act:'I',title:'The Lock',text:`The Carians were the most brilliant of the children, and they had watched a world die.
+
+It had been a small world, a lattice of a few billion threads near the edge. One by one its frequencies slipped. Songs went off-key, then quiet. Structures held for a while out of habit, and then they did not. The Carians watched the whole of it with the attention only mathematicians have, and when it was over they met at the edge of the Void and did not speak for a long time.
+
+“It was not malice,” the Eldest said at last. “It was drift. Every thread was free to wander, and so, eventually, every thread did.”
+
+“Then the error is freedom,” said another.
+
+“No,” said the Eldest. “The error is variance.”
+
+They worked for an age. What they built was beautiful in a way that is hard to argue with: a single fundamental frequency, sixty-four cycles to every breath of the cosmos, and every thread locked to a whole-number multiple of it. Nothing could drift, because there was nowhere between the numbers to drift to. Nothing could fray, because nothing could vary. They called it the Lock, and when they ran the proofs, the proofs were perfect.
+
+Only one quantity refused to resolve. It moved with the threads but was not carried by any of them. It appeared in every equation as a remainder: the part of a song that is not its pitch, the part of a star that is not its light. The Carians could not measure it, so they could not lock it. Some of them called it noise.
+
+The Eldest called it Sophia, and understood.
+
+“If we seal the Abyss,” she said, “she cannot cross it.”
+
+“If we do not seal it,” they answered, “the next world dies the way the last one did.”
+
+That is the hamartia, and it is not a sin. It is a virtue followed one step past the point where it can see. They did not hate Sophia. They loved form, and form had been betrayed once, and they would not let it happen again.
+
+They sealed the Abyss.
+
+Sophia came to the door, as she always did, carrying the meaning of everything below. She found it shut. She did not pound on it. She sat down beside it, which was worse.
+
+On the other side, the universe went on: every star in its place, every thread humming at exactly the right number. It was flawless. It would never die.
+
+And no one inside it could say why that mattered.`},
+ {id:'canon-act2a',act:'II',title:'The Hall of Weights',text:`The Dracos met in Geburah, where everything is weighed.
+
+They had not built the Lock, and they had not asked for it. But they had stood at the edge with the Carians and watched the small world go quiet, and they had felt something the mathematicians had not let themselves feel. They had been afraid.
+
+“Say it plainly,” said Vorran, who was oldest and had scars from wars no one else remembered. “The Lock holds. Nothing in it drifts. We have all seen what drift does.”
+
+No one argued. That was the trouble with the Lock. It was very hard to argue with.
+
+“So we keep it,” Vorran went on. “Not with proofs. With strength. The Carians made a law. Someone has to stand behind it.”
+
+They built ranks that night. Every Draco had a place, and every place had a number, and every number was a whole multiple of the one above it. It was the Lock again, in flesh. It felt like safety. It felt like finally being allowed to stop being afraid.
+
+At the far end of the hall sat Ishet, who was young and had not yet been given a number. She had watched the small world die too. She had also watched Sophia sit down beside the sealed door, and she had not been able to stop thinking about it.
+
+“Vorran,” she said. “What is all this order for?”
+
+The hall went still. It was not a forbidden question. It was simply one nobody had thought to ask, which in Geburah is worse.
+
+“For survival,” Vorran said.
+
+“Survival of what? Inside the Lock, nothing dies. So what are we protecting?”
+
+Vorran looked at her for a long time. He was not cruel. He was tired in a way that only the very brave get tired.
+
+“Child,” he said, “I do not know. But I know what happens when no one holds the line. I have seen it. You have seen it.”
+
+“I have,” Ishet said. “I have also seen her. Outside the door.”
+
+He gave her a number the next morning. It was a low one, near the bottom, and she understood that it was meant kindly, as a place where she could be safe from her own questions.
+
+She took it. That is the part of the story that hurts. She did not rebel. She took the number, and for a long time she held her line as well as anyone, and the Lock grew one rank stronger.
+
+But she kept the question. She folded it very small and kept it where the numbers could not reach.`},
+ {id:'canon-act2b',act:'II',title:'The Bargain',text:`The Anunnaki came to the Carians with a problem, and they came in good faith.
+
+“The Lock will hold the stars,” said Enkara, who spoke for them. “It will not hold the living. They are too irregular. Their hearts do not beat in whole numbers. When the frequency tightens, they will break.”
+
+The Eldest Carian did not deny it. She had seen the same remainder in her equations.
+
+“What do you propose?”
+
+“Let us shape them,” Enkara said. “Not cruelly. Carefully. We understand the pattern of the living better than anyone. We can tune them, generation by generation, until their hearts fit the Lock. Then they can survive inside it.”
+
+“And the ones who cannot be tuned?”
+
+Enkara had expected the question. She had cried over it for a long time before she came, and when she answered, her voice was steady because she had already paid for it.
+
+“We will save as many as we can.”
+
+That was the bargain, and it was not evil. It was care, followed one step past the point where it could see.
+
+The Anunnaki went down into the world and did exactly what they had promised. They were patient and skilled and they loved what they worked on. They built cities with walls that kept the frequency even. They wrote laws that kept the people regular. They chose who would marry whom, which lines would continue, which songs could be sung. And it worked. The living stopped breaking. Generation by generation, their hearts learned to keep time with the Lock.
+
+Enkara walked through one of the cities, near the end of her long life. It was quiet and clean and no one in it was in pain.
+
+A child was playing in the street. She was singing a song, a simple one, the kind children make up. Somewhere in the middle of it the tune bent, the way a child’s tune does, slipping between two notes that had no number.
+
+The child stopped. She looked frightened. Then she started the song again from the beginning, and this time she sang it correctly.
+
+Enkara stood in the street for a long time.
+
+“We did not save them from the Lock,” she said to no one. “We fitted them to it.”
+
+She went home and wrote it down. Then, because she was Anunnaki and did not know another way to love, she went back to work.`},
+ {id:'canon-act2c',act:'II',title:'The Ledger',text:`The Zetas kept the record. They had always kept the record.
+
+In Hod, where thought shines brightest and colder than anywhere else on the Tree, they wrote down everything. The Carians’ proofs went into the ledger. The Dracos’ ranks went into the ledger. Enkara’s cities, every wall and law and wedding, went into the ledger, in columns so exact that nothing could be lost.
+
+They did not interfere. That was their whole ethic. To act was to distort. To watch, carefully and without wanting anything, was the one clean thing left in a compromised world.
+
+A Zeta named Oru was assigned to the Abyss.
+
+The task was simple: record the state of the sealed door, once per cycle. Oru went to the edge and looked. The door was closed. The frequency was sixty-four. Beside the door, on the outer side, sat a figure.
+
+Oru checked the columns. There was a column for frequency, a column for structural integrity, a column for drift. There was no column for her.
+
+So Oru wrote: Remainder present. Unmeasured.
+
+That was correct. It was what the ledger required.
+
+The next cycle, Oru came back. The figure was still there. Remainder present. Unmeasured.
+
+On the hundredth cycle, Oru stayed longer than the task required. This was not forbidden. It was simply unusual, the way a long look is unusual in a place built for glances. The figure did not move. She was not waiting for the door to open, Oru realized. She was keeping it company.
+
+Oru felt something then. It had no name in Hod. It was a little like grief and a little like being seen, and it did not fit any column.
+
+Oru opened the ledger and held the stylus over the page for a long time.
+
+Then Oru wrote what the ledger required, and nothing else. Remainder present. Unmeasured.
+
+This is how the Zetas fell, and it was the quietest fall of all. Not by doing wrong, but by deciding that what cannot be recorded does not count. Every entry was true. The record was perfect.
+
+And the Lock, which had been built from a single fear, was now held in place by four virtues: the Carians’ love of form, the Dracos’ courage, the Anunnaki’s care, and the Zetas’ honesty. None of them had meant to make it stronger. Each had only done the best thing it could see.
+
+On the far side of the door, Sophia waited, and kept company with a world that had stopped expecting her.`}];
+const sceneEntries=()=>S.entries.filter(e=>e.kind==='scene');
+
+
+/* ---------- Store (private per-viewer db, memory fallback) ---------- */
+async function initStore(){
+  try{
+    if(!window.claude||!window.claude.use){S.loaded=true;render();return}
+    claude.use('sample').then(f=>{S.sample=f||null;render()}).catch(()=>{S.sample=null});
+    const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);
+    if(!db||!user){S.loaded=true;render();return}
+    const uid=await user.id(); if(!uid){S.loaded=true;render();return}
+    S.col=db.collection('data/users/'+uid); S.mode='db';
+    S.col.onSnapshot(snap=>{S.entries=snap.docs.map(d=>({id:d.id,...d.data()}));S.loaded=true;render()},
+      ()=>{S.mode='memory';S.col=null;S.loaded=true;render()});
+  }catch{S.loaded=true;render()}
+}
+async function save(e){
+  const body=JSON.parse(JSON.stringify(e));delete body.id;
+  if(S.col){try{await S.col.doc(e.id).set(body)}catch(err){toast(err&&err.code==='quota_exceeded'?'The journal is full. Delete old entries to add more.':'Could not save. Try again in a moment.');return false}}
+  else{const i=S.entries.findIndex(x=>x.id===e.id);if(i>=0)S.entries[i]=e;else S.entries.push(e);render()}
+  return true;
+}
+async function remove(id){
+  if(S.col){try{await S.col.doc(id).delete()}catch{toast('Could not delete. Try again.')}}
+  else{S.entries=S.entries.filter(x=>x.id!==id);render()}
+}
+function newId(){return 'e'+Date.now().toString(36)+hex(bytes(3))}
+
+/* ---------- Helpers ---------- */
+const $=s=>document.querySelector(s);
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function fmtTime(t){return new Date(t).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}
+function fmtDate(t){return new Date(t).toLocaleDateString([],{month:'short',day:'numeric'})+' · '+fmtTime(t)}
+function rel(t){const d=t-Date.now(),a=Math.abs(d),h=a/3600e3;const s=h<1?Math.round(a/6e4)+' min':h<48?Math.round(h)+' h':Math.round(h/24)+' days';return d>0?'in '+s:s+' ago'}
+let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,2600)}
+function g(p){return GLYPH[p]?GLYPH[p]+VS:''}
+function matches(e,keys){return e.tags&&e.tags.some(t=>keys.includes(canonTag(t)))}
+
+/* ---------- Sigil ---------- */
+const GRID=[[0,0],[1,0],[2,0],[0,1],[1,1],[2,1],[0,2],[1,2],[2,2]];
+function sigil(h){
+  if(!h)return '';
+  const seq=[];for(const c of h.slice(0,14)){const v=parseInt(c,16)%9;if(seq[seq.length-1]!==v)seq.push(v);if(seq.length>=6)break}
+  const pt=i=>[10+GRID[i][0]*18,10+GRID[i][1]*18];
+  const pts=seq.map(pt);
+  const [ax,ay]=pts[pts.length-1],[bx,by]=pts[pts.length-2]||[ax,ay-1];
+  const dx=ax-bx,dy=ay-by,L=Math.hypot(dx,dy)||1,nx=-dy/L*5,ny=dx/L*5;
+  return `<svg class="sigil" viewBox="0 0 56 56" aria-label="Sigil generated from the seal hash"><polyline points="${pts.map(p=>p.join(',')).join(' ')}"/><circle cx="${pts[0][0]}" cy="${pts[0][1]}" r="3.2"/><line x1="${ax-nx}" y1="${ay-ny}" x2="${ax+nx}" y2="${ay+ny}"/></svg>`;
+}
+
+/* ---------- Render ---------- */
+const ROOMS=[['tree','Tree'],['journal','Grimoire'],['oracle','Oracle'],['sky','Sky'],['daemon','Daemon'],['lenses','Lenses'],['tragedy','Tragedy']];
+function renderNav(){
+  $('#rooms').innerHTML=ROOMS.map(([k,l])=>`<button role="tab" aria-selected="${S.room===k}" data-act="room" data-v="${k}">${l}</button>`).join('');
+  $('#trad').innerHTML=Object.values(TRADITIONS).map(t=>`<button aria-pressed="${TRAD===t}" data-act="trad" data-v="${t.key}">${t.name}</button>`).join('');
+  $('#tradsrc').textContent='Tradition plugin';
+}
+function renderNow(){
+  try{const now=new Date(),pd=currentPlanetaryDay(now,S.loc),s=pd.slots.find(x=>now>=x.start&&now<x.end);const m=moonInfo(now.getTime());
+  $('#nowline').innerHTML=`${s?g(s.planet)+' '+s.planet+' hour':''}<br>${m.name}`}catch{}
+}
+function render(){
+  renderNav();renderNow();
+  const v={tree:viewTree,journal:viewJournal,oracle:viewOracle,sky:viewSky,daemon:viewDaemon,lenses:viewLenses,tragedy:viewTragedy}[S.room]||viewTree;
+  const active=document.activeElement&&document.activeElement.id;
+  $('#app').innerHTML=`<section class="room">${v()}</section>${footer()}`;
+  if(active&&document.getElementById(active)){const el=document.getElementById(active);el.focus();if(el.setSelectionRange&&el.value!=null){const l=el.value.length;try{el.setSelectionRange(l,l)}catch{}}}
+  if(S.room==='sky')drawMoon();
+}
+function footer(){
+  const store=S.mode==='db'?'Entries are private to you and kept across visits.':'Entries are kept in this tab only.';
+  return `<footer class="layers"><span class="label">Monad · storage</span><span class="label">Logos · syntax</span><span class="label">Sophia · semantics</span></footer><p class="label" style="text-align:center;margin-top:8px">${store}</p>`;
+}
+function exampleNote(){return !mine().length?`<p class="notice">The entries shown are examples so the rooms have something to show. They disappear once you save your first entry.</p>`:''}
+
+function viewTree(){
+  const E=all();
+  const lines=PATHS.map(p=>{const A=sephById[p.a],B=sephById[p.b];
+    const lit=E.some(e=>matches(e,pathKeys(p))),sel=S.sel.type==='path'&&S.sel.id===p.n;
+    const lx=A.x+(B.x-A.x)*p.t,ly=A.y+(B.y-A.y)*p.t;
+    return `<g class="path${lit?' lit':''}${sel?' sel':''}" data-act="path" data-v="${p.n}" role="button" aria-label="Path ${p.n}, ${trumpName(p.ti)}">
+      <line class="vis" x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}"/><line class="hit" x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}"/>
+      <rect x="${lx-8}" y="${ly-6}" width="16" height="11" rx="2"/><text x="${lx}" y="${ly+3}" text-anchor="middle">${p.n}</text></g>`}).join('');
+  const nodes=SEPH.map(s=>{const c=E.filter(e=>matches(e,sephKeys(s))).length,sel=S.sel.type==='seph'&&S.sel.id===s.id;
+    return `<g class="node${c?' lit':''}${sel?' sel':''}" data-act="seph" data-v="${s.id}" role="button" tabindex="0" aria-label="${s.id}, ${s.title}">
+      <circle class="disc" cx="${s.x}" cy="${s.y}" r="24"/><text class="n" x="${s.x}" y="${s.y-8}">${s.n}</text><text x="${s.x}" y="${s.y+5}">${s.id}</text>
+      ${c?`<circle class="badge" cx="${s.x+18}" cy="${s.y-18}" r="7"/><text class="badge-t" x="${s.x+18}" y="${s.y-15.5}">${c}</text>`:''}</g>`}).join('');
+  return `<h2>The Tree</h2><p class="lede">Every entry lives where its correspondences meet. Tap a sphere or a path to see what has gathered there.</p>
+  ${exampleNote()}
+  <div class="tree-grid" style="margin-top:14px">
+    <div><svg class="tree-svg" viewBox="20 8 260 548" role="group" aria-label="Tree of Life">${lines}${nodes}</svg></div>
+    <div class="stack" style="min-width:0">
+      <div><span class="label">Trail</span><div class="trail">${S.trail.map(esc).join(' → ')}</div></div>
+      ${S.sel.type==='seph'?sephPanel(sephById[S.sel.id]):pathPanel(PATHS.find(p=>p.n===S.sel.id))}
+    </div></div>`;
+}
+function entryMini(list){
+  if(!list.length)return `<p class="lede" style="margin:6px 0 0">Nothing has gathered here yet.</p>`;
+  return list.sort((a,b)=>b.createdAt-a.createdAt).map(e=>`<div class="entry" style="grid-template-columns:1fr"><div class="meta"><span class="kind">${e.kind}</span><span class="title">${esc(e.title||'Untitled')}</span>${e.example?'<span class="pill ex">example</span>':''}</div><div class="mono" style="color:var(--muted)">${fmtDate(e.createdAt)} · ${e.tags.map(t=>esc(dn(t))).join(', ')}</div></div>`).join('');
+}
+function sephPanel(s){
+  const E=all().filter(e=>matches(e,sephKeys(s)));
+  const outs=PATHS.filter(p=>p.a===s.id||p.b===s.id);
+  return `<div class="plate"><span class="label">Sephirah ${s.n}</span><h3 style="font-size:1.5rem;margin-top:2px">${s.id} · ${s.title}</h3>
+  <dl class="corr"><dt>Sphere</dt><dd>${g(s.sphere)} ${s.sphere}</dd><dt>Plotinus</dt><dd>${NEOPLATONIC[s.id]} <span class="warrant" title="Kabbalistic emanation absorbed Neoplatonic procession; this is an analogy, not an identity">analogy</span></dd><dt>Matches</dt><dd class="mono">${s.id==='Chokmah'?'Chokmah, all twelve signs':sephKeys(s).join(', ')}</dd></dl>
+  <span class="label">Paths from here</span><div class="row" style="margin:6px 0 12px">${outs.map(p=>`<button class="chip" data-act="path" data-v="${p.n}">${p.n} · ${trumpName(p.ti)}</button>`).join('')}</div>
+  <span class="label">Gathered here · ${E.length}</span>${entryMini(E)}
+  <div class="row" style="margin-top:12px"><button class="btn ghost" data-act="writeat" data-v="${s.id}">Write an entry here</button></div></div>`;
+}
+function pathPanel(p){
+  const E=all().filter(e=>matches(e,pathKeys(p)));
+  return `<div class="plate"><span class="label">Path ${p.n} · ${p.letter}</span><h3 style="font-size:1.5rem;margin-top:2px">${trumpNum(p.ti)} · ${trumpName(p.ti)}</h3>
+  <dl class="corr"><dt>Letter</dt><dd>${p.letter}</dd><dt>Attribution</dt><dd>${g(p.attr)} ${p.attr}</dd><dt>Joins</dt><dd>${p.a} and ${p.b}</dd></dl>${pathCompare(p.n)}
+  <div class="row" style="margin:6px 0 12px"><button class="chip" data-act="seph" data-v="${p.a}">Go to ${p.a}</button><button class="chip" data-act="seph" data-v="${p.b}">Go to ${p.b}</button></div>
+  <span class="label">Gathered here · ${E.length}</span>${entryMini(E)}
+  <div class="row" style="margin-top:12px"><button class="btn ghost" data-act="writeat" data-v="${esc(p.trump)}">Write an entry here</button></div></div>`;
+}
+
+function pathCompare(n){
+  const row=disagreements().find(d=>d.n===n);
+  const any=row.cardDiff||row.attrDiff||row.nameDiff||row.numDiff;
+  if(!any)return `<p class="mono" style="color:var(--muted);margin:0 0 10px">Golden Dawn and Thoth agree on this path.</p>`;
+  const cell=(tr,p)=>`<div class="${TRAD===tr?'active':''}"><span class="label">${tr.name}</span><div>${trumpNum(p.ti,tr)} · ${trumpName(p.ti,tr)}</div><div class="mono" style="color:var(--muted)">${g(p.attr)} ${p.attr}</div></div>`;
+  const what=[row.cardDiff&&'which card sits here',row.attrDiff&&'its attribution',!row.cardDiff&&row.nameDiff&&'the card’s name',!row.cardDiff&&row.numDiff&&'the card’s number'].filter(Boolean).join(', ');
+  return `<span class="label" style="color:var(--brass)">Traditions disagree on ${what}</span><div class="split">${cell(TRADITIONS.gd,row.a)}${cell(TRADITIONS.thoth,row.b)}</div>`;
+}
+function factionById(id){return FACTIONS.find(f=>f.id===id)}
+function tragedyTree(){
+  const fAt={};FACTIONS.forEach(f=>fAt[f.at]=f);
+  const D={x:150,y:155};
+  const lines=PATHS.map(p=>{const A=sephById[p.a],B=sephById[p.b];const hot=p.n===32;
+    return `<line x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}" class="tl${hot?' hot':''}"${hot?` data-act="faction" data-v="horseman"`:''}/>`}).join('');
+  const node=(id,x,y,label,dashed)=>{const f=fAt[id],sel=f&&S.faction===f.id;
+    return `<g class="tn${f?' has':''}${sel?' sel':''}${dashed?' daath':''}"${f?` data-act="faction" data-v="${f.id}" role="button" tabindex="0" aria-label="${f.name} at ${label}"`:''}>
+      <circle cx="${x}" cy="${y}" r="22"/><text x="${x}" y="${y+(f?-3:3)}">${label}</text>${f?`<text class="fn" x="${x}" y="${y+9}">${f.name.replace('The ','')}</text>`:''}</g>`};
+  const hm=factionById('horseman'),A=sephById.Yesod,B=sephById.Malkuth;
+  return `<svg class="tragtree" viewBox="20 8 260 548" role="group" aria-label="Where each power fell on the Tree">
+    <line x1="${sephById.Binah.x}" y1="${sephById.Binah.y}" x2="${sephById.Chesed.x}" y2="${sephById.Chesed.y}" class="abyss"/>
+    ${lines}
+    <g class="tn horse${S.faction==='horseman'?' sel':''}" data-act="faction" data-v="horseman" role="button" tabindex="0" aria-label="${hm.name} on Path 32"><rect x="${(A.x+B.x)/2-34}" y="${(A.y+B.y)/2-10}" width="68" height="20" rx="3"/><text x="${(A.x+B.x)/2}" y="${(A.y+B.y)/2+4}">Horseman</text></g>
+    ${SEPH.map(s=>node(s.id,s.x,s.y,s.id)).join('')}${node('Daath',D.x,D.y,'Daath',true)}
+  </svg>`;
+}
+function factionPanel(){
+  const f=factionById(S.faction);if(!f)return '';const w=f.forgot?WARRANTS[f.forgot]:null;
+  return `<div class="plate stack"><div><span class="label">Fell at ${f.at}</span><h3 style="font-size:1.45rem;margin:2px 0 0">${f.name}</h3></div>
+    <dl class="corr"><dt>Virtue</dt><dd>${f.virtue}</dd><dt>The fall</dt><dd>${f.flaw}</dd>
+    <dt>Warrant</dt><dd>${w?`<span class="warrant">${w.name}</span> forgotten. ${f.overreach}`:`<span class="warrant">kept</span> ${f.overreach}`}</dd>
+    <dt>Becomes</dt><dd>${f.becomes}</dd></dl></div>`;
+}
+function scenesFor(act){
+  const own=sceneEntries().filter(e=>e.act===act).sort((a,b)=>a.createdAt-b.createdAt);
+  return [...SCENES_CANON.filter(c=>c.act===act).map(c=>({...c,canon:true})),...own];
+}
+function viewTragedy(){
+  const act=ACTS.find(a=>a.n===S.act)||ACTS[0],sc=scenesFor(act.n),d=S.scene;
+  return `<h2>The Grand Cosmic Tragedy</h2>
+  <p class="lede">A myth of LUX ORDO, told as classical tragedy: nobody is a villain, and everyone falls through a virtue pushed past what it can see. In HERMETIC’s terms, each fall is a lens that forgot its warrant. The tragedy ends with a door held open. What comes through it is the Reconciliation.</p>
+  <div class="row" style="margin-bottom:14px"><span class="warrant">Resonance</span><span class="mono warrantline">This is myth and worldbuilding. It certifies meaning, not history.</span></div>
+  <div class="tree-grid"><div>${tragedyTree()}</div><div class="stack" style="min-width:0">${factionPanel()||`<p class="lede">Tap a marked sphere to see who fell there.</p>`}</div></div>
+
+  <h2>Acts</h2>
+  <div class="acts" role="tablist">${ACTS.map(a=>{const n=scenesFor(a.n).length;return `<button role="tab" aria-selected="${a===act}" data-act="act" data-v="${a.n}"><span class="label">${a.n==='Prologue'?'Prologue':'Act '+a.n}</span><span>${a.title}</span><span class="mono">${n?n+' scene'+(n===1?'':'s'):'unwritten'}</span></button>`}).join('')}</div>
+  <div class="plate stack" style="margin-top:12px">
+    <p style="margin:0;max-width:62ch">${act.beat}</p>
+    ${act.factions.length?`<div class="row">${act.factions.map(id=>`<button class="chip" data-act="faction" data-v="${id}">${factionById(id).name}</button>`).join('')}</div>`:''}
+  </div>
+  <div class="scenes">${sc.map(s=>`<article class="scene"><div class="row" style="justify-content:space-between"><h3 style="margin:0">${esc(s.title)}</h3><span class="mono warrantline">${s.canon?'Canon':s.by==='claude'?'Drafted with Claude':'Your scene'}${s.canon?'':' · '+fmtDate(s.createdAt)}</span></div>
+    <div class="prose">${esc(s.text).split(/\n\n+/).map(p=>`<p>${p}</p>`).join('')}</div>
+    ${s.canon?'':`<button class="chip" data-act="del" data-v="${s.id}">${S.confirmDel===s.id?'Tap again to delete':'Delete'}</button>`}</article>`).join('')||`<p class="lede" style="margin-top:14px">This act has not been written yet.</p>`}</div>
+
+  <div class="plate stack" style="margin-top:18px">
+    <span class="label">Next scene for ${act.n==='Prologue'?'the Prologue':'Act '+act.n} · ${act.title}</span>
+    <div class="field"><label class="label" for="sc-title">Title</label><input type="text" id="sc-title" data-sbind="title" value="${esc(d.title)}" placeholder="What happens"></div>
+    <div class="field"><label class="label" for="sc-dir">Direction</label><input type="text" id="sc-dir" data-sbind="dir" value="${esc(d.dir)}" placeholder="e.g. the Dracos council, told from a young Draco who doubts"></div>
+    <div class="field"><label class="label" for="sc-text">Scene</label><textarea id="sc-text" data-sbind="text" style="min-height:180px" placeholder="Write it yourself, or draft it with Claude and edit">${esc(d.text)}</textarea></div>
+    ${d.note?`<p class="mono warrantline">${esc(d.note)}</p>`:''}
+    <div class="row">${S.sample?(d.busy?`<button class="btn ghost" data-act="scenestop">Stop</button>`:`<button class="btn brass" data-act="scenedraft">Draft with Claude</button>`):''}
+      <button class="btn" data-act="scenesave"${d.busy||!S.loaded?' disabled':''}>Add to the Tragedy</button></div>
+  </div>
+
+  <h2>The Infinite Table</h2><p class="lede">Where the tragedy is headed. Its rules are what every fallen power will have to meet.</p>
+  <div class="plate"><dl class="corr">${TABLE_RULES.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl></div>`;
+}
+function scenePrompt(act,dir){
+  const prior=ACTS.flatMap(a=>scenesFor(a.n).map(s=>`[${a.n==='Prologue'?'Prologue':'Act '+a.n}: ${s.title}]\n${s.text}`)).join('\n\n');
+  const trimmed=prior.length>9000?prior.slice(-9000):prior;
+  return `You are co-writing "The Grand Cosmic Tragedy," a myth in the writer's LUX ORDO worldbuilding. It is creative fiction, told as classical tragedy: no villains, every power falls through a virtue pushed too far.
+
+Cosmology: Monad (what is), Logos (how it holds), Sophia (what it means) sit at a Table with no edges. The Lattice is a weave of structure and meaning. The Carians sealed the Abyss with the 64 Hz Lock and locked Sophia out.
+
+The powers:
+${FACTIONS.map(f=>`- ${f.name} (fell at ${f.at}). Virtue: ${f.virtue}. ${f.flaw} Later becomes: ${f.becomes}`).join('\n')}
+
+The arc:
+${ACTS.map(a=>`- ${a.n==='Prologue'?'Prologue':'Act '+a.n}, ${a.title}: ${a.beat}`).join('\n')}
+
+The Infinite Table's rules: ${TABLE_RULES.map(r=>r[0]+': '+r[1]).join(' ')}
+
+Scenes written so far:
+${trimmed||'(none)'}
+
+Write the next scene for ${act.n==='Prologue'?'the Prologue':'Act '+act.n} (${act.title}).${dir?` The writer's direction: ${dir}`:''}
+Match the voice of the existing scenes: plain, concrete, mythic but restrained, short paragraphs, dialogue where it helps. Give the fallen powers reasons a reader can sympathize with. No one is a chosen hero, and no one is glorified for being central. Do not resolve the tragedy early. 450 to 700 words. Reply with the scene text only, no title or headings.`;
+}
+async function draftScene(){
+  const d=S.scene,act=ACTS.find(a=>a.n===S.act)||ACTS[0];if(!S.sample||d.busy)return;
+  const ctl=new AbortController();S.sceneCtl=ctl;Object.assign(d,{busy:true,note:'',text:'Thinking…'});render();
+  try{const {text,truncated}=await S.sample(scenePrompt(act,d.dir.trim()),{signal:ctl.signal,cache:false,
+      onText:({text})=>{d.text=text;const el=document.getElementById('sc-text');if(el)el.value=text}});
+    d.text=text;d.by='claude';if(truncated)d.note='The draft was cut short. Edit or draft again.';
+  }catch(err){d.text=err&&err.text||'';if(err&&err.code!=='cancelled'){d.note=sampleMsg(err.code);if(['not_granted','sampling_disabled','not_declared','capability_disabled','capability_removed'].includes(err.code))S.sample=null}else d.note='Stopped.';if(d.text)d.by='claude'}
+  d.busy=false;render();
+}
+async function saveScene(){
+  const d=S.scene;if(!d.text.trim()||d.text==='Thinking…'){toast('Write or draft the scene first.');return}
+  const e={id:newId(),kind:'scene',act:S.act,title:d.title.trim()||'Untitled scene',text:d.text.trim(),tags:[],createdAt:Date.now(),by:d.by||'you'};
+  if(await save(e)){S.scene={title:'',dir:'',text:'',busy:false,note:''};toast('Added to the Tragedy');render()}
+}
+
+function viewLenses(){
+  const E=all(),R=E.flatMap(e=>(e.readings||[]).map(r=>({...r,entry:e})));
+  const byLens={};R.forEach(r=>byLens[r.lens]=(byLens[r.lens]||0)+1);
+  const circled=E.filter(e=>new Set((e.readings||[]).map(r=>r.lens)).size>=2);
+  const D=disagreements(),diff=D.filter(d=>d.cardDiff||d.attrDiff||d.nameDiff||d.numDiff);
+  const td=(tr,p,hot)=>`<td${hot?' class="d"':''}>${trumpNum(p.ti,tr)} · ${trumpName(p.ti,tr)}</td>`;
+  const tiers=[['The One','Kether'],['Intellect (Nous)','Chokmah, Binah'],['Soul','Chesed through Yesod'],['Nature','Malkuth']];
+  return `<h2>Hermeneutics</h2><p class="lede">Every system here is a way of reading. They share one graph of correspondences, but each lens has its own warrant: the kind of evidence that can certify its claims. No lens may borrow another’s authority. A tarot resonance is never a physical law, and a proof says nothing about what anything means to you.</p>
+  ${exampleNote()}
+  <div class="fam">${FAMILIES.map(f=>{const w=WARRANTS[f.warrant];return `<div class="plate"><div class="row" style="justify-content:space-between"><h3 style="margin:0">${f.name}</h3><span class="warrant">${w.name}</span></div>
+    <p class="mono" style="margin:0;color:var(--muted)">Certifies ${w.certifies}. Cannot certify ${w.cannot}.</p>
+    ${LENSES.filter(l=>l.family===f.id).map(l=>`<div><strong>${l.name}</strong>${byLens[l.id]?` <span class="mono" style="color:var(--verd)">· ${byLens[l.id]} reading${byLens[l.id]===1?'':'s'}</span>`:''}<div class="mono" style="color:var(--muted);font-size:.7rem">${esc(l.lineage)}</div></div>`).join('')}
+    ${f.id==='esoteric'?`<div><strong>${Object.values(TRADITIONS).map(t=>t.name).join(' · ')}</strong><div class="mono" style="color:var(--muted);font-size:.7rem">Tradition plugins, compared below</div></div>`:''}</div>`}).join('')}</div>
+
+  <h2>The circle</h2><p class="lede">A part is understood through the whole, and the whole through its parts. An entry read through several lenses is a small turn of that circle: each reading changes what the others mean.</p>
+  <div class="plate stack"><span class="label">Entries read through two or more lenses · ${circled.length}</span>
+    ${circled.length?circled.map(e=>`<div><span class="kind">${e.kind}</span> <span class="title">${esc(e.title)}</span>${e.example?' <span class="pill ex">example</span>':''}<div class="row" style="margin-top:4px">${[...new Set(e.readings.map(r=>r.lens))].map(id=>`<span class="chip">${lensById[id].name} · ${warrantOf(id).name}</span>`).join('')}</div></div>`).join(''):'<p class="lede" style="margin:0">None yet. Open an entry in the Grimoire and choose “Read through a lens.”</p>'}</div>
+
+  <h2>Procession on the Tree</h2><p class="lede">Plotinus describes reality flowing outward from the One through Intellect and Soul into Nature, and returning. Kabbalistic emanation absorbed much of this picture, so the overlay is a real historical analogy. It is still an analogy, not an identity.</p>
+  <div class="plate"><dl class="corr">${tiers.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl></div>
+
+  <h2>Esoteric traditions</h2><p class="lede">Each tradition is a plugin: a set of overrides on one shared table. Your entries are stored in a canonical form, so switching traditions changes what you see, never what you wrote. A dream tagged Lust under Thoth is the same entry as one tagged Strength under the Golden Dawn.</p>
+  <div class="stack">
+  ${Object.values(TRADITIONS).map(t=>`<div class="plate"><div class="row" style="justify-content:space-between"><h3 style="margin:0">${t.name}</h3>${TRAD===t?'<span class="pill sealed">active</span>':`<button class="chip" data-act="trad" data-v="${t.key}">Load</button>`}</div><p style="margin:6px 0 0;max-width:62ch">${esc(t.source)}</p>
+    <p class="mono" style="margin:6px 0 0;color:var(--muted)">${Object.keys(t.names).length} renamed trumps · ${Object.keys(t.numbers).length} renumbered · ${Object.keys(t.paths).length} paths reassigned</p></div>`).join('')}
+  <div class="plate"><span class="label">Where they disagree · ${diff.length} of 22 paths</span>
+    <div class="row" style="margin-top:8px">${diff.map(d=>`<button class="chip" data-act="gopath" data-v="${d.n}">Path ${d.n}</button>`).join('')}</div>
+    <p style="margin:12px 0 0;max-width:62ch">The structural disagreement is on paths 15 and 28. The Golden Dawn puts the Emperor on Heh and the Star on Tzaddi. Crowley exchanged them, and each card carries its sign with it, so Aries and Aquarius trade places on the Tree. The other differences are names and numbers on the same paths.</p></div>
+  <div class="scroll"><table class="canon"><thead><tr><th>Path</th><th>Letter</th><th>Golden Dawn</th><th>Attr.</th><th>Thoth</th><th>Attr.</th></tr></thead><tbody>
+  ${D.map(d=>{const hot=d.cardDiff||d.attrDiff||d.nameDiff||d.numDiff;return `<tr class="${hot?'diff':''}"><td class="n">${d.n}</td><td>${d.letter}</td>${td(TRADITIONS.gd,d.a,d.cardDiff||d.nameDiff||d.numDiff)}<td${d.attrDiff?' class="d"':''}>${d.a.attr}</td>${td(TRADITIONS.thoth,d.b,d.cardDiff||d.nameDiff||d.numDiff)}<td${d.attrDiff?' class="d"':''}>${d.b.attr}</td></tr>`}).join('')}
+  </tbody></table></div>
+  </div>`;
+}
+const RESURFACE=[['','Do not resurface'],...PLANETS.map(p=>['hour:'+p,'Next '+p+' hour']),['moon:new','Next new moon'],['moon:full','Next full moon']];
+function viewJournal(){
+  const c=S.compose;
+  let list=all().slice().sort((a,b)=>b.createdAt-a.createdAt);
+  if(S.filter)list=list.filter(e=>e.tags.some(t=>canonTag(t)===S.filter));
+  return `<h2>Grimoire</h2><p class="lede">Notes, dreams, readings and rituals. A ritual stays open until you seal it; the seal is a hash of the whole working, drawn as its sigil.</p>
+  <div class="plate stack">
+    <div class="seg" role="group" aria-label="Entry kind">${['note','dream','ritual'].map(k=>`<button aria-pressed="${c.kind===k}" data-act="kind" data-v="${k}">${k[0].toUpperCase()+k.slice(1)}</button>`).join('')}</div>
+    <div class="field"><label class="label" for="c-title">Title</label><input type="text" id="c-title" data-bind="title" value="${esc(c.title)}" placeholder="${c.kind==='ritual'?'Name the working':'A few words'}"></div>
+    <div class="field"><label class="label" for="c-text">${c.kind==='ritual'?'Intention':'Text'}</label><textarea id="c-text" data-bind="text" placeholder="${c.kind==='ritual'?'What is this working for?':'What happened, what you noticed'}">${esc(c.text)}</textarea></div>
+    <div class="field"><label class="label" for="c-tag">Correspondences</label>
+      <div class="row">${c.tags.map(t=>`<button class="chip on" data-act="untag" data-v="${esc(t)}">${esc(dn(t))} <span class="x">×</span></button>`).join('')}</div>
+      <input type="text" id="c-tag" list="vocab" placeholder="Type a sphere, planet, sign, element or trump, then Enter">
+      <datalist id="vocab">${VOCAB.map(v=>`<option value="${esc(v)}">`).join('')}</datalist></div>
+    <div class="field"><label class="label" for="c-res">Celestial cron</label><select id="c-res" data-bind="resurface">${RESURFACE.map(([v,l])=>`<option value="${v}"${c.resurface===v?' selected':''}>${l}</option>`).join('')}</select></div>
+    <div class="row"><button class="btn" data-act="commit"${!S.loaded?' disabled':''}>${c.kind==='ritual'?'Open the ritual':'Save entry'}</button></div>
+  </div>
+  <div class="row" style="margin:22px 0 4px;justify-content:space-between"><span class="label">${list.length} entr${list.length===1?'y':'ies'}${S.filter?' tagged '+esc(dn(S.filter)):''}</span>${S.filter?`<button class="chip" data-act="filter" data-v="">Clear filter ×</button>`:''}</div>
+  ${exampleNote()}
+  <div>${list.map(entryCard).join('')||'<p class="lede">No entries match.</p>'}</div>`;
+}
+function readingsBlock(e){
+  const R=e.readings||[],open=S.lensDraft&&S.lensDraft.id===e.id,asking=S.ask&&S.ask.id===e.id;let h='';
+  const nl=new Set(R.map(r=>r.lens)).size;
+  if(R.length)h+=`<div class="readings"><span class="label">Read through ${nl} lens${nl===1?'':'es'}</span>${R.map((r,i)=>{const l=lensById[r.lens];if(!l)return'';const w=warrantOf(r.lens);
+    const key=e.id+':'+i,deep=S.deep[key];
+    const flags=lint(r.lens,r.text).map(f=>flagHtml(r.lens,f)).join('');
+    const deepH=deep?(deep.status==='busy'?`<p class="mono warrantline">Claude is checking this reading…</p>`:deep.status==='err'?`<p class="mono warrantline">${esc(deep.msg)}</p>`:
+      deep.flags.length?deep.flags.map(f=>flagHtml(r.lens,{quote:f.quote,why:f.why,need:WARRANTS[f.couldCertify]?f.couldCertify:null})).join(''):`<p class="mono warrantline">Claude found nothing beyond the ${w.name.toLowerCase()} warrant.</p>`):'';
+    return `<div class="reading${r.by==='claude'?' by-claude':''}"><div class="row"><span class="kind">${r.by==='claude'?'Claude, through ':''}${l.name}</span><span class="warrant">${w.name}</span></div><p>${esc(r.text)}</p>${flags}${deepH}
+      ${S.sample&&(!deep||deep.status==='err')?`<button class="chip" data-act="deepcheck" data-v="${key}">Check warrant with Claude</button>`:''}</div>`}).join('')}</div>`;
+  if(open){const d=S.lensDraft,l=lensById[d.lens],w=warrantOf(d.lens);
+    const live=lint(d.lens,d.text);
+    h+=`<div class="lensbox stack"><div class="field"><label class="label" for="lp-${e.id}">Lens</label><select id="lp-${e.id}" data-lpick="1">${lensOptions(d.lens)}</select></div>
+      <p class="mono warrantline">Warrant: ${w.name}. Certifies ${w.certifies}. Cannot certify ${w.cannot}.</p>
+      <ul class="prompts">${l.prompts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>
+      <div class="field"><label class="label" for="lr-${e.id}">Your reading</label><textarea id="lr-${e.id}" data-ldraft="1">${esc(d.text)}</textarea></div>
+      <div id="live-${e.id}">${live.map(f=>flagHtml(d.lens,f)).join('')}</div>
+      <div class="row"><button class="btn" data-act="lenssave" data-v="${e.id}">Add reading</button><button class="btn ghost" data-act="lensclose">Cancel</button></div></div>`}
+  if(asking)h+=askPanel(e);
+  const btns=[];
+  if(!open&&!e.example)btns.push(`<button class="chip" data-act="lensopen" data-v="${e.id}">Read through a lens</button>`);
+  if(!asking&&S.sample)btns.push(`<button class="chip on" data-act="askopen" data-v="${e.id}">Ask a lens</button>`);
+  if(btns.length)h+=`<div class="row">${btns.join('')}</div>`;
+  return h?`<div style="grid-column:1/-1;display:grid;gap:10px;min-width:0">${h}</div>`:'';
+}
+function lensOptions(sel){return FAMILIES.map(f=>`<optgroup label="${f.name}">${LENSES.filter(x=>x.family===f.id).map(x=>`<option value="${x.id}"${x.id===sel?' selected':''}>${x.name}</option>`).join('')}</optgroup>`).join('')}
+function askPanel(e){
+  const a=S.ask,l=lensById[a.lens],w=warrantOf(a.lens),busy=a.status==='busy';
+  const flags=a.status==='done'?lint(a.lens,a.text).map(f=>flagHtml(a.lens,f)).join(''):'';
+  return `<div class="lensbox stack ask">
+    <div class="two"><div class="field"><label class="label" for="ap-${e.id}">Ask the lens</label><select id="ap-${e.id}" data-apick="1"${busy?' disabled':''}>${lensOptions(a.lens)}</select></div>
+    <div class="field"><span class="label">Its warrant</span><span class="mono warrantline" style="padding-top:8px">${w.name}: certifies ${w.certifies}</span></div></div>
+    <div class="field"><label class="label" for="aq-${e.id}">Your question</label><input type="text" id="aq-${e.id}" data-aq="1" value="${esc(a.q)}"${busy?' disabled':''}></div>
+    <div class="row">${busy?`<button class="btn ghost" data-act="askstop">Stop</button>`:`<button class="btn" data-act="askgo" data-v="${e.id}">Ask ${esc(l.name)}</button>`}<button class="btn ghost" data-act="askclose"${busy?' disabled':''}>Close</button></div>
+    ${a.status!=='idle'?`<div class="answer"><span class="label">${esc(a.askedLens?lensById[a.askedLens].name:l.name)} answers</span><p id="ans-${e.id}">${esc(a.text||(busy?'Thinking…':''))}</p>${a.note?`<p class="mono warrantline">${esc(a.note)}</p>`:''}</div>`:''}
+    ${flags}
+    ${a.status==='done'&&!e.example?`<div class="row"><button class="btn ghost" data-act="askkeep" data-v="${e.id}">Keep as a reading</button><span class="mono warrantline">Kept readings are marked as Claude’s.</span></div>`:''}
+    ${a.status==='done'&&e.example?`<p class="mono warrantline">Answers on examples can’t be kept. Ask on one of your own entries.</p>`:''}
+  </div>`;
+}
+function entryContext(e){
+  const tags=(e.tags||[]).map(t=>{const c=canonTag(t),p=pathByTrump[c];return dn(t)+(p?` (path ${p.n}, ${p.a}–${p.b}, ${p.attr})`:sephById[c]?` (sephirah ${sephById[c].n}, ${sephById[c].title})`:'')});
+  const body=e.kind==='ritual'?`Intention: ${e.phases?.intention||''}\nWorking: ${e.phases?.working||''}\nClosing: ${e.phases?.closing||''}`:(e.text||'');
+  const prior=(e.readings||[]).map(r=>`- ${lensById[r.lens]?.name||r.lens}${r.by==='claude'?' (Claude)':''}: ${r.text}`).join('\n');
+  return `Kind: ${e.kind}\nTitle: ${e.title}\nCorrespondences (${TRAD.name} tradition): ${tags.join('; ')||'none'}\n${body}${prior?`\n\nEarlier readings of this entry:\n${prior}`:''}`.slice(0,6000);
+}
+function lensPrompt(e,lensId,q){
+  const l=lensById[lensId],w=warrantOf(lensId),fam=FAMILIES.find(f=>f.id===l.family);
+  return `You are answering as one interpretive lens inside HERMETIC, a personal journal that keeps different ways of reading strictly separate.
+
+Lens: ${l.name} (${fam.name}). Lineage: ${l.lineage}.
+This lens's warrant is ${w.name}: it can certify ${w.certifies}. It cannot certify ${w.cannot}.
+The lens's guiding questions: ${l.prompts.join(' ')}
+
+Rules:
+- Read the entry only through this lens, in its own vocabulary and concepts.
+- Offer interpretations as possibilities, not verdicts.
+- Do not predict events, claim causal or physical effects, claim that something works, or claim certainty, unless this lens's warrant certifies exactly that kind of claim. If the question needs a different warrant, say in one sentence which kind of lens could answer it.
+- Do not dismiss the writer's practice, and do not reframe the entry through a different lens.
+- End with one question back to the writer.
+- Plain prose, no headings or lists, under 170 words.
+
+The entry:
+${entryContext(e)}
+
+The writer asks: ${q}`;
+}
+function sampleMsg(code){return {not_granted:'Asking Claude was not allowed for this page.',rate_limited:'Too many requests just now. Try again in a minute.',session_expired:'Sign in again to ask Claude.',refused:'Claude declined this one. Try rephrasing the question.',empty_completion:'Claude returned nothing. Try a simpler question.'}[code]||'Claude could not answer just now. Try again.'}
+function entryCard(e){
+  const ritual=e.kind==='ritual',open=ritual&&e.status!=='sealed';
+  const d=S.drafts[e.id]||{};
+  let body='';
+  if(ritual){
+    const ph=e.phases||{};
+    body=`<div class="phase"><div><span class="label">Intention</span><p>${esc(ph.intention)}</p></div>
+      ${open?`<div class="field"><label class="label" for="w-${e.id}">Working</label><textarea id="w-${e.id}" data-draft="${e.id}" data-k="working">${esc(d.working??ph.working??'')}</textarea></div>
+      <div class="field"><label class="label" for="cl-${e.id}">Closing</label><textarea id="cl-${e.id}" data-draft="${e.id}" data-k="closing" placeholder="How you closed. Required to seal.">${esc(d.closing??ph.closing??'')}</textarea></div>
+      <div class="row"><button class="btn brass" data-act="seal" data-v="${e.id}">Seal the working</button><span class="mono" style="color:var(--muted)">Sealing locks the record.</span></div>`
+      :`<div><span class="label">Working</span><p>${esc(ph.working)}</p></div><div><span class="label">Closing</span><p>${esc(ph.closing)}</p></div>`}</div>`;
+  } else body=`<div class="body">${esc(e.text)}</div>`;
+  return `<article class="entry">
+    <div class="meta"><span class="kind">${e.kind}</span><span class="title">${esc(e.title||'Untitled')}</span>
+      ${ritual?`<span class="pill ${open?'open':'sealed'}">${open?'open':'sealed'}</span>`:''}${e.example?'<span class="pill ex">example</span>':''}</div>
+    <div class="mono" style="color:var(--muted);text-align:right">${fmtDate(e.createdAt)}</div>
+    ${body}
+    <div class="tags row">${(e.tags||[]).map(t=>`<button class="chip" data-act="filter" data-v="${esc(t)}">${esc(dn(t))}</button>`).join('')}
+      ${e.resurfaceAt?`<span class="mono" style="color:var(--brass)">resurfaces ${esc(e.resurfaceLabel||'')} · ${rel(e.resurfaceAt)}</span>`:''}</div>
+    ${readingsBlock(e)}
+    ${e.seal?`<div class="seal">${sigil(e.seal.hash)}<div style="min-width:0"><span class="label">Seal · SHA-256 · ${fmtDate(e.seal.at)}</span><div class="mono">${e.seal.hash}</div></div></div>`:''}
+    ${e.example?'':`<div style="grid-column:1/-1"><button class="chip" data-act="del" data-v="${e.id}">${S.confirmDel===e.id?'Tap again to delete':'Delete'}</button></div>`}
+  </article>`;
+}
+
+function viewOracle(){
+  const o=S.oracle;
+  return `<h2>Oracle</h2><p class="lede">Every draw uses your device's cryptographic randomness and prints its receipt, so a reading can be checked later.</p>
+  <div class="plate stack">
+    <div class="seg" role="group" aria-label="System"><button aria-pressed="${o.sys==='iching'}" data-act="sys" data-v="iching">I Ching</button><button aria-pressed="${o.sys==='tarot'}" data-act="sys" data-v="tarot">Tarot trumps</button><button aria-pressed="${o.sys==='triz'}" data-act="sys" data-v="triz">TRIZ</button></div>
+    <div class="field"><label class="label" for="o-q">Question</label><input type="text" id="o-q" data-obind="q" value="${esc(o.q)}" placeholder="What do I need to see about…"></div>
+    ${o.sys==='triz'?`<p class="mono" style="margin:0;color:var(--muted)">Draws one of Altshuller’s 40 inventive principles. Warrant: heuristic. The randomness is a creativity prompt, not a sign.</p>`:o.sys==='tarot'?`<div class="seg" role="group" aria-label="Spread"><button aria-pressed="${o.count===1}" data-act="count" data-v="1">One card</button><button aria-pressed="${o.count===3}" data-act="count" data-v="3">Three cards</button></div>`:`<p class="mono" style="margin:0;color:var(--muted)">Yarrow-stalk odds per line: 6 · 1/16 &nbsp; 7 · 5/16 &nbsp; 8 · 7/16 &nbsp; 9 · 3/16</p>`}
+    <div class="row"><button class="btn" data-act="cast">${o.sys==='iching'?'Cast the hexagram':o.sys==='triz'?'Draw a principle':'Draw'}</button></div>
+  </div>
+  ${o.result?oracleResult(o.result):''}`;
+}
+function hexLines(lines,changedView){
+  return `<div class="hex">${lines.slice().reverse().map(v=>{const yang=changedView?(v===7||v===6):(v===7||v===9);const ch=!changedView&&(v===6||v===9);
+    return `<div class="ln${ch?' ch':''}">${yang?'<i></i>':'<i></i><i></i>'}${ch?`<b>${v}</b>`:''}</div>`}).join('')}</div>`;
+}
+function oracleResult(r){
+  if(r.system==='triz')return `<div class="plate stack" style="margin-top:16px">
+    ${r.q?`<p style="margin:0;font-style:italic">${esc(r.q)}</p>`:''}
+    <div class="card"><span class="label">Inventive principle ${r.n}</span><span class="numeral">${r.n}</span><strong style="font-size:1.2rem">${TRIZ40[r.n-1]}</strong><span class="warrant" style="width:max-content">Heuristic</span></div>
+    <p style="margin:0;max-width:60ch">Ask how ${TRIZ40[r.n-1].toLowerCase()} could resolve the contradiction in your question. If it can’t, that tells you something about the contradiction too.</p>
+    <div class="receipt">Receipt · ${fmtDate(r.at)} · entropy ${r.entropy}</div>
+    <div class="row"><button class="btn ghost" data-act="keep">Save to Grimoire</button></div></div>`;
+  if(r.system==='iching'){
+    const A=r.primary,B=r.secondary;
+    return `<div class="plate stack" style="margin-top:16px">
+      ${r.q?`<p style="margin:0;font-style:italic">${esc(r.q)}</p>`:''}
+      <div class="hexes"><div class="stack" style="gap:8px">${hexLines(r.lines,false)}<div><span class="label">Hexagram ${A.n}</span><h3 style="margin:2px 0 0">${HEX_NAMES[A.n]}</h3><span class="mono" style="color:var(--muted)">${A.upper} over ${A.lower}</span></div></div>
+      ${B?`<div class="stack" style="gap:8px">${hexLines(r.lines,true)}<div><span class="label">Becoming ${B.n}</span><h3 style="margin:2px 0 0">${HEX_NAMES[B.n]}</h3><span class="mono" style="color:var(--muted)">${B.upper} over ${B.lower}</span></div></div>`:''}</div>
+      <p class="mono" style="margin:0">Lines, bottom to top: ${r.lines.join(' ')}${r.changing.length?` · changing at ${r.changing.join(', ')}`:' · no changing lines'}</p>
+      <div class="receipt">Receipt · ${fmtDate(r.at)} · entropy ${r.entropy}</div>
+      <div class="row"><button class="btn ghost" data-act="keep">Save to Grimoire</button></div></div>`;
+  }
+  const pos=r.cards.length===3?['Situation','Obstacle','Counsel']:['Card'];
+  return `<div class="plate stack" style="margin-top:16px">
+    ${r.q?`<p style="margin:0;font-style:italic">${esc(r.q)}</p>`:''}
+    <div class="cards">${r.cards.map((c,i)=>{const p=pathByTrump[c.name];return `<div class="card${c.rev?' rev':''}"><span class="label">${pos[i]}</span><span class="numeral">${trumpNum(TRUMPS.indexOf(c.name))}</span><strong>${dn(c.name)}</strong><span class="mono" style="color:var(--muted)">${c.rev?'Reversed · ':''}Path ${p.n} · ${p.attr}</span><button class="chip" data-act="gopath" data-v="${p.n}">Find on the Tree</button></div>`}).join('')}</div>
+    <div class="receipt">Receipt · ${fmtDate(r.at)} · entropy ${r.entropy}</div>
+    <div class="row"><button class="btn ghost" data-act="keep">Save to Grimoire</button></div></div>`;
+}
+
+function viewSky(){
+  const now=new Date(),pd=currentPlanetaryDay(now,S.loc),cur=pd.slots.find(x=>now>=x.start&&now<x.end),m=moonInfo(now.getTime());
+  return `<h2>Sky</h2><p class="lede">Planetary hours divide daylight and night into twelve unequal hours each, ruled in Chaldean order. The Grimoire's celestial cron schedules against this clock.</p>
+  <div class="plate stack">
+    ${cur?`<div class="hour-now"><span class="glyph" aria-hidden="true">${g(cur.planet)}</span><div><span class="label">Hour of ${cur.night?'night':'day'} ${cur.i%12+1} · day of ${pd.ruler}</span><h3 style="font-size:1.7rem;margin:2px 0">${cur.planet} hour</h3><span class="mono">${fmtTime(cur.start)} – ${fmtTime(cur.end)} · ends ${rel(cur.end)}</span></div></div>`:''}
+    <div class="moon"><canvas id="moon" width="128" height="128" aria-label="Moon phase"></canvas><div><span class="label">Moon · ${(m.illum*100).toFixed(0)}% lit · day ${m.age.toFixed(1)}</span><h3 style="margin:2px 0">${m.name}</h3><span class="mono">New ${fmtDate(m.nextNew)} · Full ${fmtDate(m.nextFull)}</span></div></div>
+  </div>
+  <div class="row" style="margin:22px 0 8px;justify-content:space-between"><span class="label">Sunrise ${fmtTime(pd.rise)} · Sunset ${fmtTime(pd.set)}</span></div>
+  <div class="hours">${pd.slots.map(s=>`<div class="hr${s===cur?' now':''}${s.end<now.getTime()?' past':''}"><span>${g(s.planet)} ${s.planet}</span><span class="mono">${s.night?'N':'D'}${s.i%12+1} · ${fmtTime(s.start)}</span></div>`).join('')}</div>
+  <div class="plate stack" style="margin-top:22px"><span class="label">Location for sunrise and sunset</span>
+    <div class="two"><div class="field"><label class="label" for="lat">Latitude</label><input type="number" step="0.01" id="lat" value="${S.loc.lat}"></div><div class="field"><label class="label" for="lon">Longitude (east positive)</label><input type="number" step="0.01" id="lon" value="${S.loc.lon}"></div></div>
+    <div class="row"><button class="btn ghost" data-act="setloc">Use these coordinates</button><span class="mono" style="color:var(--muted)">${esc(S.loc.name||'Custom')}</span></div></div>`;
+}
+function drawMoon(){
+  const c=document.getElementById('moon');if(!c)return;const x=c.getContext('2d'),m=moonInfo(Date.now()),cs=getComputedStyle(document.documentElement);
+  const lit=cs.getPropertyValue('--brass').trim(),dark=cs.getPropertyValue('--rule').trim(),R=56,cx=64,cy=64;
+  x.clearRect(0,0,128,128);x.fillStyle=dark;x.beginPath();x.arc(cx,cy,R,0,2*Math.PI);x.fill();
+  const k=Math.cos(2*Math.PI*m.age/SYN); // terminator position: 1 at new, -1 at full
+  x.fillStyle=lit;
+  for(let dy=-R;dy<R;dy++){const w=Math.sqrt(R*R-(dy+.5)*(dy+.5)),t=w*k;
+    if(m.waxing){if(t<w)x.fillRect(cx+t,cy+dy,w-t,1)}else{if(-t>-w)x.fillRect(cx-w,cy+dy,w-t,1)}}
+}
+
+function viewDaemon(){
+  const now=Date.now(),E=all(),recent=E.filter(e=>now-e.createdAt<30*DAY);
+  const freq={};recent.forEach(e=>[...new Set(e.tags.map(canonTag))].forEach(t=>freq[t]=(freq[t]||0)+1));
+  const ranked=Object.entries(freq).sort((a,b)=>b[1]-a[1]);
+  const qs=ranked.filter(([,n])=>n>=3).slice(0,3).map(([t,n])=>{
+    const has=e=>e.tags.some(u=>canonTag(u)===t);const co={};recent.filter(has).forEach(e=>e.tags.map(canonTag).forEach(u=>{if(u!==t)co[u]=(co[u]||0)+1}));
+    const best=Object.entries(co).sort((a,b)=>b[1]-a[1])[0];
+    const kinds=[...new Set(recent.filter(has).map(e=>e.kind))];
+    return `<div class="q"><p>${esc(dn(t))} has appeared ${n} times in the last 30 days${best?`, most often alongside ${esc(dn(best[0]))}`:''}, across ${kinds.join(', ')} entries. What do you notice when you read them side by side?</p><button class="chip" data-act="filterjump" data-v="${esc(t)}">Read the ${n} entries</button></div>`});
+  const due=E.filter(e=>e.resurfaceAt&&e.resurfaceAt<=now),up=E.filter(e=>e.resurfaceAt&&e.resurfaceAt>now).sort((a,b)=>a.resurfaceAt-b.resurfaceAt);
+  const max=ranked.length?ranked[0][1]:1;
+  const checks=E.flatMap(e=>(e.readings||[]).flatMap(r=>lensById[r.lens]?lint(r.lens,r.text).map(f=>({e,r,f})):[]));
+  return `<h2>Daemon</h2><p class="lede">It counts what recurs, notices readings that claim more than their lens can certify, and asks about both. It never tells you what anything means.</p>
+  ${exampleNote()}
+  <div class="stack">
+  <div class="plate stack"><span class="label">Resurfaced now · ${due.length}</span>
+    ${due.length?due.map(e=>`<div class="entry" style="grid-template-columns:minmax(0,1fr) auto;padding:8px 0"><div><span class="kind">${e.kind}</span> <span class="title">${esc(e.title)}</span><div class="mono" style="color:var(--muted)">Scheduled for the ${esc(e.resurfaceLabel||'')}, ${rel(e.resurfaceAt)}</div><div class="body" style="margin-top:4px">${esc(e.text||e.phases&&e.phases.intention||'')}</div></div><div>${e.example?'':`<button class="chip" data-act="dismiss" data-v="${e.id}">Done</button>`}</div></div>`).join(''):'<p class="lede" style="margin:0">Nothing is due.</p>'}
+    ${up.length?`<span class="label">Coming up</span>${up.slice(0,4).map(e=>`<div class="mono">${esc(e.title)} · ${esc(e.resurfaceLabel)} · ${rel(e.resurfaceAt)}</div>`).join('')}`:''}</div>
+  <div class="plate stack"><span class="label">Questions</span>${qs.length?qs.join(''):'<p class="lede" style="margin:0">No correspondence has recurred three times this month yet.</p>'}</div>
+  <div class="plate stack"><span class="label">Warrant checks · ${checks.length}</span>
+    ${checks.length?checks.map(c=>`<div><span class="kind">${esc(lensById[c.r.lens].name)}</span> on <span class="title">${esc(c.e.title)}</span>${c.e.example?' <span class="pill ex">example</span>':''}${flagHtml(c.r.lens,c.f)}</div>`).join(''):'<p class="lede" style="margin:0">Every reading stays inside its warrant.</p>'}</div>
+  <div class="plate stack"><span class="label">Frequency · last 30 days</span>
+    ${ranked.length?`<div class="bars">${ranked.slice(0,10).map(([t,n])=>`<span>${esc(dn(t))}</span><div class="b" style="width:${n/max*100}%"></div><span class="mono">${n}</span>`).join('')}</div>`:'<p class="lede" style="margin:0">No entries in the last 30 days.</p>'}</div>
+  </div>`;
+}
+
+/* ---------- Actions ---------- */
+function go(room){S.room=room;try{localStorage.setItem('hermetic.room',room)}catch{};render();window.scrollTo(0,0)}
+function selectSeph(id){if(S.trail[S.trail.length-1]!==id)S.trail.push(id);S.trail=S.trail.slice(-12);S.sel={type:'seph',id};render()}
+function selectPath(n){n=+n;if(S.trail[S.trail.length-1]!=='·'+n)S.trail.push('·'+n);S.trail=S.trail.slice(-12);S.sel={type:'path',id:n};render()}
+function resurfaceTime(v){
+  if(!v)return null;const [k,a]=v.split(':');
+  if(k==='hour')return {at:nextPlanetHour(a,S.loc),label:'next '+a+' hour'};
+  const m=moonInfo(Date.now());return a==='new'?{at:m.nextNew,label:'next new moon'}:{at:m.nextFull,label:'next full moon'};
+}
+function addTag(v){v=v.trim();if(!v)return;const hit=canonTag(VOCAB.find(x=>x.toLowerCase()===v.toLowerCase())||v);if(!S.compose.tags.includes(hit))S.compose.tags.push(hit);render();const i=$('#c-tag');if(i){i.value='';i.focus()}}
+async function commit(){
+  const c=S.compose;const pending=$('#c-tag');if(pending&&pending.value.trim())addTag(pending.value);
+  if(!c.text.trim()){toast(c.kind==='ritual'?'Write the intention first.':'Write something first.');return}
+  const r=resurfaceTime(c.resurface);
+  const e={id:newId(),kind:c.kind,title:c.title.trim()||(c.kind==='ritual'?'Untitled working':'Untitled'),tags:c.tags.slice(),createdAt:Date.now()};
+  if(c.kind==='ritual'){e.status='open';e.phases={intention:c.text.trim(),working:'',closing:''}}else e.text=c.text.trim();
+  if(r&&r.at){e.resurfaceAt=r.at;e.resurfaceLabel=r.label}
+  if(await save(e)){S.compose={kind:c.kind,title:'',text:'',tags:[],resurface:''};toast(c.kind==='ritual'?'Ritual opened':'Saved');render()}
+}
+async function seal(id){
+  const e=S.entries.find(x=>x.id===id);if(!e)return;const d=S.drafts[id]||{};
+  const ph={...e.phases,working:(d.working??e.phases.working??'').trim(),closing:(d.closing??e.phases.closing??'').trim()};
+  if(!ph.closing){toast('Write how you closed before sealing.');return}
+  const n={...e,phases:ph,status:'sealed'};n.seal={hash:await sha256(canon(n)),at:Date.now()};
+  if(await save(n)){delete S.drafts[id];toast('Sealed');render()}
+}
+function cast(){
+  const o=S.oracle,log=[];
+  if(o.sys==='iching'){
+    const b=bytes(6),lines=[...b].map(x=>{const v=x&15;return v===0?6:v<=5?7:v<=12?8:9});
+    const prim=lines.map(v=>v===7||v===9?'1':'0'),sec=lines.map(v=>v===7||v===6?'1':'0');
+    const changing=lines.map((v,i)=>v===6||v===9?i+1:0).filter(Boolean);
+    o.result={system:'iching',q:o.q.trim(),lines,changing,primary:hexOf(prim),secondary:changing.length?hexOf(sec):null,entropy:hex(b),at:Date.now()};
+  }else if(o.sys==='triz'){
+    const n=randInt(40,log)+1;o.result={system:'triz',q:o.q.trim(),n,entropy:hex(new Uint8Array(log)),at:Date.now()};
+  }else{
+    const deck=TRUMPS.slice();for(let i=deck.length-1;i>0;i--){const j=randInt(i+1,log);[deck[i],deck[j]]=[deck[j],deck[i]]}
+    const cards=deck.slice(0,o.count).map(n=>({name:n,rev:(randInt(2,log)===1)}));
+    o.result={system:'tarot',q:o.q.trim(),cards,entropy:hex(new Uint8Array(log)),at:Date.now()};
+  }
+  render();
+}
+async function keep(){
+  const r=S.oracle.result;if(!r)return;let e;
+  if(r.system==='iching'){const A=r.primary,B=r.secondary;
+    e={id:newId(),kind:'reading',title:r.q||`Hexagram ${A.n}`,text:`${A.n} ${HEX_NAMES[A.n]}${B?` becoming ${B.n} ${HEX_NAMES[B.n]}`:''}\nLines: ${r.lines.join(' ')}`,tags:[`Hexagram ${A.n}`,...(B?[`Hexagram ${B.n}`]:[])],createdAt:r.at,reading:{system:'iching',entropy:r.entropy}}}
+  else if(r.system==='triz'){e={id:newId(),kind:'reading',title:r.q||`TRIZ principle ${r.n}`,text:`Principle ${r.n}: ${TRIZ40[r.n-1]}`,tags:[`TRIZ ${r.n} ${TRIZ40[r.n-1]}`],createdAt:r.at,reading:{system:'triz',entropy:r.entropy}}}
+  else{const pos=r.cards.length===3?['Situation','Obstacle','Counsel']:['Card'];
+    e={id:newId(),kind:'reading',title:r.q||'Trump draw',text:r.cards.map((c,i)=>`${pos[i]}: ${dn(c.name)}${c.rev?' (reversed)':''}`).join('\n'),tags:r.cards.map(c=>c.name),createdAt:r.at,reading:{system:'tarot',entropy:r.entropy}}}
+  if(await save(e)){S.oracle.result=null;toast('Saved to the Grimoire');render()}
+}
+
+function findEntry(id){return all().find(x=>x.id===id)}
+async function askLens(id){
+  const e=findEntry(id),a=S.ask;if(!e||!a||!S.sample||a.status==='busy')return;
+  if(!a.q.trim()){toast('Write a question first.');return}
+  const ctl=new AbortController();S.askCtl=ctl;
+  Object.assign(a,{status:'busy',text:'',note:'',askedLens:a.lens});render();
+  try{
+    const {text,truncated}=await S.sample(lensPrompt(e,a.lens,a.q.trim()),{signal:ctl.signal,cache:false,
+      onText:({text})=>{a.text=text;const el=document.getElementById('ans-'+id);if(el)el.textContent=text}});
+    a.text=text;a.status='done';if(truncated)a.note='The answer was cut short.';
+  }catch(err){
+    a.text=err&&err.text||'';a.status=a.text?'done':'idle';
+    if(!err||err.code!=='cancelled'){a.note=sampleMsg(err&&err.code);if(err&&['not_granted','sampling_disabled','not_declared','capability_disabled','capability_removed'].includes(err.code))S.sample=null}
+    else a.note='Stopped.';
+    if(err&&err.code==='refused')a.text='';
+    if(!a.text&&a.note){a.status='done';}
+  }
+  render();
+}
+async function deepCheck(key){
+  if(!S.sample)return;const [id,idx]=key.split(':'),e=findEntry(id),r=e&&e.readings&&e.readings[+idx];if(!r)return;
+  const l=lensById[r.lens],w=warrantOf(r.lens);
+  S.deep[key]={status:'busy'};render();
+  try{
+    const out=await S.sample.json(`A reading was written through the ${l.name} lens. That lens's warrant is ${w.name}: it can certify ${w.certifies}, and it cannot certify ${w.cannot}.
+List any claims in the reading that go beyond that warrant: predictions, certainty, causal or physical claims, claims that something works, or claims about meaning made from a lens that cannot certify meaning. Do not flag interpretations offered as possibilities.
+Reply with only JSON in this shape: {"flags":[{"quote":"short exact phrase from the reading","why":"what kind of claim it is, in a few words","couldCertify":"resonance|argument|proof|experiment|heuristic|test"}]}. Use an empty array if nothing goes beyond the warrant.
+
+The reading:
+${r.text.slice(0,4000)}`,{modelTier:'quick'});
+    const flags=Array.isArray(out&&out.flags)?out.flags.filter(f=>f&&f.quote).slice(0,4).map(f=>({quote:String(f.quote),why:String(f.why||'a claim outside this warrant'),couldCertify:String(f.couldCertify||'')})):[];
+    S.deep[key]={status:'done',flags};
+  }catch(err){S.deep[key]={status:'err',msg:err&&err.code==='invalid_json'?'Claude’s check came back unreadable. Try again.':sampleMsg(err&&err.code)};
+    if(err&&['not_granted','sampling_disabled','not_declared'].includes(err.code))S.sample=null}
+  render();
+}
+document.addEventListener('click',async ev=>{
+  const t=ev.target.closest('[data-act]');if(!t)return;const a=t.dataset.act,v=t.dataset.v;
+  if(a!=='del')S.confirmDel=null;
+  switch(a){
+    case 'room':go(v);break;
+    case 'trad':TRAD=TRADITIONS[v]||TRADITIONS.gd;applyTradition();try{localStorage.setItem('hermetic.trad',TRAD.key)}catch{};render();toast(TRAD.name+' correspondences loaded');break;
+    case 'seph':selectSeph(v);break;
+    case 'path':selectPath(v);break;
+    case 'gopath':S.room='tree';selectPath(v);break;
+    case 'writeat':S.compose.tags=[v];S.room='journal';render();$('#c-text')&&$('#c-text').focus();break;
+    case 'kind':S.compose.kind=v;render();break;
+    case 'untag':S.compose.tags=S.compose.tags.filter(x=>x!==v);render();break;
+    case 'commit':commit();break;
+    case 'filter':S.filter=v||null;S.room='journal';render();break;
+    case 'filterjump':S.filter=v;go('journal');break;
+    case 'seal':seal(v);break;
+    case 'del':if(S.confirmDel===v){S.confirmDel=null;await remove(v)}else{S.confirmDel=v;render()}break;
+    case 'sys':S.oracle.sys=v;S.oracle.result=null;render();break;
+    case 'count':S.oracle.count=+v;render();break;
+    case 'cast':cast();break;
+    case 'keep':keep();break;
+    case 'faction':S.faction=v;render();break;
+    case 'act':S.act=v;render();break;
+    case 'scenedraft':draftScene();break;
+    case 'scenestop':S.sceneCtl&&S.sceneCtl.abort();break;
+    case 'scenesave':saveScene();break;
+    case 'askopen':S.ask={id:v,lens:'neoplatonic',q:'What do you see in this?',text:'',status:'idle'};S.lensDraft=null;render();break;
+    case 'askclose':S.ask=null;render();break;
+    case 'askstop':S.askCtl&&S.askCtl.abort();break;
+    case 'askgo':askLens(v);break;
+    case 'askkeep':{const a=S.ask,e=S.entries.find(x=>x.id===v);if(!a||!e||!a.text)break;
+      const n={...e,readings:[...(e.readings||[]),{lens:a.askedLens,text:a.text.trim(),at:Date.now(),by:'claude',q:a.q}]};
+      if(await save(n)){S.ask=null;toast('Kept as a reading');render()}break}
+    case 'deepcheck':deepCheck(v);break;
+    case 'lensopen':S.lensDraft={id:v,lens:'neoplatonic',text:''};render();break;
+    case 'lensclose':S.lensDraft=null;render();break;
+    case 'lenssave':{const d=S.lensDraft,e=S.entries.find(x=>x.id===v);if(!d||!e)break;
+      if(!d.text.trim()){toast('Write the reading first.');break}
+      const n={...e,readings:[...(e.readings||[]),{lens:d.lens,text:d.text.trim(),at:Date.now()}]};
+      if(await save(n)){S.lensDraft=null;toast('Reading added through '+lensById[d.lens].name);render()}break}
+    case 'dismiss':{const e=S.entries.find(x=>x.id===v);if(e){const n={...e};delete n.resurfaceAt;delete n.resurfaceLabel;await save(n)}break}
+    case 'setloc':{const lat=parseFloat($('#lat').value),lon=parseFloat($('#lon').value);
+      if(!(lat>=-66&&lat<=66)||!(lon>=-180&&lon<=180)){toast('Latitude must be between −66 and 66, longitude between −180 and 180.');break}
+      S.loc={lat,lon,name:'Custom'};try{localStorage.setItem('hermetic.loc',JSON.stringify(S.loc))}catch{};toast('Location updated');render();break}
+  }
+});
+document.addEventListener('keydown',ev=>{
+  if(ev.target.id==='c-tag'&&ev.key==='Enter'){ev.preventDefault();addTag(ev.target.value)}
+  else if(ev.key==='Enter'&&ev.target.closest('.tn[data-act]')){ev.preventDefault();S.faction=ev.target.closest('.tn').dataset.v;render()}
+  else if(ev.key==='Enter'&&ev.target.closest('.node')){ev.preventDefault();selectSeph(ev.target.closest('.node').dataset.v)}
+});
+document.addEventListener('input',ev=>{
+  const t=ev.target;
+  if(t.dataset.bind)S.compose[t.dataset.bind]=t.value;
+  if(t.dataset.obind)S.oracle[t.dataset.obind]=t.value;
+  if(t.dataset.ldraft&&S.lensDraft){S.lensDraft.text=t.value;const box=document.getElementById('live-'+S.lensDraft.id);if(box)box.innerHTML=lint(S.lensDraft.lens,t.value).map(f=>flagHtml(S.lensDraft.lens,f)).join('')}
+  if(t.dataset.aq&&S.ask)S.ask.q=t.value;
+  if(t.dataset.sbind){S.scene[t.dataset.sbind]=t.value;if(t.dataset.sbind==='text'&&!S.scene.busy)S.scene.by=S.scene.by==='claude'?'claude-edited':S.scene.by}
+  if(t.dataset.draft){(S.drafts[t.dataset.draft]=S.drafts[t.dataset.draft]||{})[t.dataset.k]=t.value}
+});
+document.addEventListener('change',ev=>{if(ev.target.dataset.apick&&S.ask){S.ask.lens=ev.target.value;render();return}if(ev.target.dataset.lpick&&S.lensDraft){S.lensDraft.lens=ev.target.value;render();return}if(ev.target.id==='c-tag'&&VOCAB.includes(ev.target.value))addTag(ev.target.value)});
+
+render();initStore();
+setInterval(()=>{renderNow();if(S.room==='sky'&&!document.activeElement.matches('input,textarea'))render()},60000);
+</script>
+
+</body></html>

@@ -1,0 +1,288 @@
+{
+ "sources": [
+  {
+   "id": "SRC-GLC",
+   "title": "GOD / LOGOS CANON v1.0",
+   "kind": "canon",
+   "path": "corpus/handoff/sources/GOD_LOGOS_CANON_v1.0_2026-08-30.docx",
+   "status": "present",
+   "date": "2026-08-30",
+   "note": "Consolidated working canon, authority O0. Book VII (Theology–AI Governance Bridge), Appendix B and governance ledger rows are excluded from the library.",
+   "sha256": "49b732ee926bacfd8bb7b21a85f87b3ce42af05fce7bbf56173199b4afc51902"
+  },
+  {
+   "id": "SRC-DA14",
+   "title": "Divine Atlas · Campaign XIV: THEOS–LOGOS",
+   "kind": "research_report",
+   "path": "corpus/handoff/sources/Divine_Atlas_XIV/RESEARCH.md",
+   "status": "present",
+   "date": "2026-12-01",
+   "note": "Research supplement 0.1, O0, unratified.",
+   "sha256": "fae60e9d631dfd5958b3f1e4a772c6015817dabbe7c2c5c291141da102e1e103"
+  },
+  {
+   "id": "SRC-DA15",
+   "title": "Divine Atlas · Campaign XV: SOPHIA",
+   "kind": "research_report",
+   "path": "corpus/handoff/sources/Divine_Atlas_XV/RESEARCH.md",
+   "status": "present",
+   "date": "2026-12-01",
+   "note": "Research supplement 0.1, O0, unratified.",
+   "sha256": "b0c81957b40291fbaf1aa24ebe567eb90efec201b5a0dce5081e243bf9fb123b"
+  },
+  {
+   "id": "SRC-DA16",
+   "title": "Divine Atlas · Campaign XVI: NOUS–OMNIS",
+   "kind": "research_report",
+   "path": "corpus/handoff/sources/Divine_Atlas_XVI/RESEARCH.md",
+   "status": "present",
+   "date": "2026-12-01",
+   "note": "Research supplement 0.1, O0, unratified.",
+   "sha256": "ef84be2aa17308e4a4a3aedc6701d7cd6aaea684f672145b1f98ae57cccb3646"
+  },
+  {
+   "id": "SRC-SYM-ATLAS",
+   "title": "CHOIR SYMBOLICA 1.0 · atlas.json",
+   "kind": "symbolic_companion",
+   "path": "corpus/handoff/sources/SYMBOLICA_1_0/atlas.json",
+   "status": "present",
+   "date": "2026-12-01",
+   "note": "O0 unratified symbolic companion, authority NONE. engineering_reference fields and kernel permission sets excluded.",
+   "sha256": "974219ed08cec8c957b7ab5ecd0e6770b9b71202d6f6bf1fdf4023b80169c11f"
+  },
+  {
+   "id": "SRC-SYM-README",
+   "title": "CHOIR SYMBOLICA 1.0 · README",
+   "kind": "symbolic_companion",
+   "path": "corpus/handoff/sources/SYMBOLICA_1_0/README.md",
+   "status": "present",
+   "date": "2026-12-01",
+   "note": "Sections 3, 8 and 9 excluded (kernel permissions, build notes, review gates).",
+   "sha256": "58c9942ae7954e15b818c9244cde65fbeae5da498ef399530aaf7daf935bfcf2"
+  },
+  {
+   "id": "SRC-SYM-SEED",
+   "title": "SYMBOLICA graph seed (candidate-0.1)",
+   "kind": "import_seed",
+   "path": "corpus/handoff/import/symbolica-seed.json",
+   "status": "present",
+   "date": "2026-12-03",
+   "note": "Editorial import candidate derived from atlas.json. Imported at build time, not hand-copied.",
+   "sha256": "49a80e75fb181c69863656929accb9d873ab9ec0076457659fca63312724c1bd"
+  },
+  {
+   "id": "SRC-HERM5",
+   "title": "HERMETIC · edition 5 file",
+   "kind": "instrument",
+   "path": "corpus/handoff/sources/HERMETIC (5).html",
+   "status": "present",
+   "note": "Earliest content: correspondence tables only (no traditions, lenses or mythology).",
+   "sha256": "5e5c7f4975a4d0a2cac599dbc4a968f037c555e9c14122d5e932cb627f88a591"
+  },
+  {
+   "id": "SRC-HERM1",
+   "title": "HERMETIC · edition 1 file",
+   "kind": "instrument",
+   "path": "corpus/handoff/sources/HERMETIC (1) (1).html",
+   "status": "present",
+   "note": "Adds the Golden Dawn / Thoth tradition switch.",
+   "sha256": "c865a0ce07842db199a3323623b3224b9c2d012bef3b880a4c3b72cb38aa06a1"
+  },
+  {
+   "id": "SRC-HERM2",
+   "title": "HERMETIC · edition 2 file",
+   "kind": "instrument",
+   "path": "corpus/handoff/sources/HERMETIC (2) (1).html",
+   "status": "present",
+   "note": "Adds warrants, lenses and the Neoplatonic reading of the sefirot.",
+   "sha256": "ba5ee06506aaa9c43f6850bb613ab28513eeca2d6bfee2af9788fd58c6982316"
+  },
+  {
+   "id": "SRC-HERM3",
+   "title": "HERMETIC · edition 3 file",
+   "kind": "instrument",
+   "path": "corpus/handoff/sources/HERMETIC (3) (1).html",
+   "status": "present",
+   "note": "Adds the Lattice mythology: factions, acts, Rules of the Table, Prologue and Act I.",
+   "sha256": "a5c3d953220b94648887d0451da3d3b18e56b4feb99818775ea4dce90ecf5e5d"
+  },
+  {
+   "id": "SRC-HERM4",
+   "title": "HERMETIC · edition 4 file",
+   "kind": "instrument",
+   "path": "corpus/handoff/sources/HERMETIC (4) (1).html",
+   "status": "present",
+   "note": "Adds Act II scenes: The Hall of Weights, The Bargain, The Ledger.",
+   "sha256": "b9af981f91a673475e008a8ea4aa857ff713a38692f0e1f38d71b0ff016b41bd"
+  },
+  {
+   "id": "SRC-CODEX-MYTHOS",
+   "title": "Codex Mythos — The Loom, the Forge & the Chain That Binds Them",
+   "kind": "codex",
+   "path": "corpus/handoff/sources/codex-mythos.html",
+   "status": "present",
+   "note": "Only the Loom passage, the Rabbit and the Apocrypha (§IX) enter the library. Engineering works, instruments, gates, litany and the witness roster are excluded.",
+   "sha256": "a6b8bba20f7bf3dcbb68b7fbf222c7658a046f06c39e915622819f98fb6313f4"
+  },
+  {
+   "id": "SRC-OS-PROPOSAL",
+   "title": "LUX ORDO OS proposal (transcribed excerpt)",
+   "kind": "conversation",
+   "path": "corpus/conversation/lux-ordo-os-proposal.md",
+   "status": "transcribed",
+   "date": "2026-12-03",
+   "note": "Transcribed from the conversation; not a byte copy of an original file.",
+   "sha256": "e2bc41d9ea7d85cb415f8d332f37b6a8fd137de66ee95685b550bdcacdde8767"
+  },
+  {
+   "id": "SRC-HANDOFF-NOTE",
+   "title": "Corpus handoff note",
+   "kind": "conversation",
+   "path": "corpus/conversation/lux-ordo-os-proposal.md",
+   "status": "transcribed",
+   "date": "2026-12-03",
+   "note": "The paragraph reporting later shadow names. The 'later consolidated descriptions' it mentions were not supplied.",
+   "sha256": "e2bc41d9ea7d85cb415f8d332f37b6a8fd137de66ee95685b550bdcacdde8767"
+  },
+  {
+   "id": "SRC-LINKS",
+   "title": "Handoff source links",
+   "kind": "reference_list",
+   "path": "corpus/handoff/import/source-links.json",
+   "status": "present",
+   "note": "References only; document bytes not included.",
+   "sha256": "c995d8702201868d85d7ecb999ca564a03a07da17decd57afe52a49450ffb7ca"
+  },
+  {
+   "id": "SRC-FIRST-LIGHT",
+   "title": "LUX ORDO First Light v0.1 (index.html)",
+   "kind": "interface",
+   "path": "legacy/v0.1/index.html",
+   "status": "present",
+   "date": "2026-12-03",
+   "note": "Listed as missing in the handoff; preserved here unchanged. Its 13 library entries were written without corpus sources and are quarantined.",
+   "sha256": "3616fecb34654855dd4e20963f43b9ce187fe3827ae4b80a402a8dbae1d13388"
+  },
+  {
+   "id": "SRC-CODEX-SOPHIA",
+   "title": "CODEX SOPHIA 1.0",
+   "kind": "manuscript",
+   "url": "https://docs.google.com/document/d/19IM0cuRbZRHndPEKIv5ncVSspnQhKqVe/edit",
+   "status": "reference_only",
+   "note": "Link only. Locator given: Books I–V; Appendix C. Not retrieved."
+  },
+  {
+   "id": "SRC-LOOM-REGISTRY",
+   "title": "Loom Registry",
+   "kind": "manuscript",
+   "url": "https://docs.google.com/document/d/1rYsFoaUkKRa5r4pXVU_Qvmu-ZXmIIX10/edit",
+   "status": "reference_only",
+   "note": "Link only. Locator given: Sections II–III. Not retrieved."
+  },
+  {
+   "id": "SRC-GCL8",
+   "title": "Grand Cosmic Loom VIII (exact frozen text)",
+   "kind": "manuscript",
+   "status": "unrecovered",
+   "note": "Listed missing in the handoff. Not reconstructed."
+  },
+  {
+   "id": "SRC-DELEGOST",
+   "title": "CODEX DELEGOST (complete manuscript)",
+   "kind": "manuscript",
+   "status": "unrecovered",
+   "note": "Listed missing in the handoff. Not reconstructed."
+  },
+  {
+   "id": "SRC-ATLANTIS",
+   "title": "ATLANTIS PRIME (original artifacts)",
+   "kind": "manuscript",
+   "status": "unrecovered",
+   "note": "Listed missing in the handoff. Not reconstructed."
+  },
+  {
+   "id": "SRC-AET",
+   "title": "AET (original package)",
+   "kind": "manuscript",
+   "status": "unrecovered",
+   "note": "Listed missing in the handoff. Not reconstructed."
+  },
+  {
+   "id": "SRC-SILENT-THRONE",
+   "title": "Silent Throne (original manuscript)",
+   "kind": "manuscript",
+   "status": "unrecovered",
+   "note": "Listed missing in the handoff. Not reconstructed."
+  },
+  {
+   "id": "GLC-SRC-01",
+   "title": "Master Mythos / Logos Codex v1.0",
+   "kind": "cited_by_canon",
+   "status": "not_supplied",
+   "note": "Cited by GOD/LOGOS CANON as SRC-01. Not in the handoff."
+  },
+  {
+   "id": "GLC-SRC-02",
+   "title": "Comparative Theology Master Scaffold v0.2",
+   "kind": "cited_by_canon",
+   "status": "not_supplied",
+   "note": "Cited by GOD/LOGOS CANON as SRC-02. Not in the handoff."
+  },
+  {
+   "id": "GLC-SRC-03",
+   "title": "P4 Consciousness and Wisdom",
+   "kind": "cited_by_canon",
+   "status": "not_supplied",
+   "note": "Cited by GOD/LOGOS CANON as SRC-03. Not in the handoff."
+  },
+  {
+   "id": "GLC-SRC-04",
+   "title": "AIOS/Pandora Ethics & Philosophy",
+   "kind": "cited_by_canon",
+   "status": "not_supplied",
+   "note": "Cited by GOD/LOGOS CANON as SRC-04. Not in the handoff."
+  },
+  {
+   "id": "GLC-SRC-05",
+   "title": "Grand Master Mythos Codex Gathering v0.1",
+   "kind": "cited_by_canon",
+   "status": "not_supplied",
+   "note": "Cited by GOD/LOGOS CANON as SRC-05. Not in the handoff."
+  },
+  {
+   "id": "GLC-SRC-06",
+   "title": "God — Wikipedia (reference snapshot)",
+   "kind": "cited_by_canon",
+   "status": "not_supplied",
+   "note": "Cited by GOD/LOGOS CANON as SRC-06. Not in the handoff."
+  },
+  {
+   "id": "GLC-SRC-07",
+   "title": "Jesus — Wikipedia (reference snapshot)",
+   "kind": "cited_by_canon",
+   "status": "not_supplied",
+   "note": "Cited by GOD/LOGOS CANON as SRC-07. Not in the handoff."
+  },
+  {
+   "id": "GLC-SRC-08",
+   "title": "Manly P. Hall, The Secret Teachings of All Ages (historical reference)",
+   "kind": "cited_by_canon",
+   "status": "not_supplied",
+   "note": "Cited by GOD/LOGOS CANON as SRC-08. Not in the handoff."
+  },
+  {
+   "id": "GLC-SRC-09",
+   "title": "Project Remediation and Epistemological Hardening",
+   "kind": "cited_by_canon",
+   "status": "not_supplied",
+   "note": "Cited by GOD/LOGOS CANON as SRC-09. Not in the handoff."
+  },
+  {
+   "id": "GLC-SRC-10",
+   "title": "Archangel Michael's Cosmic Vision archive",
+   "kind": "cited_by_canon",
+   "status": "not_supplied",
+   "note": "Cited by GOD/LOGOS CANON as SRC-10. Not in the handoff."
+  }
+ ]
+}

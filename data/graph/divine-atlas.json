@@ -1,0 +1,365 @@
+{
+ "domain": "divine-atlas",
+ "title": "Divine Atlas campaigns and formal models",
+ "nodes": [
+  {
+   "id": "work:da-xiv",
+   "label": "Divine Atlas · Campaign XIV: THEOS–LOGOS",
+   "kind": "work",
+   "register": "historical_tradition",
+   "canon_standing": "unratified",
+   "status": "present",
+   "gloss": null,
+   "refs": [
+    {
+     "extract": "da14:scope-and-baseline"
+    }
+   ]
+  },
+  {
+   "id": "work:da-xv",
+   "label": "Divine Atlas · Campaign XV: SOPHIA",
+   "kind": "work",
+   "register": "historical_tradition",
+   "canon_standing": "unratified",
+   "status": "present",
+   "gloss": null,
+   "refs": [
+    {
+     "extract": "da15:scope-and-method"
+    }
+   ]
+  },
+  {
+   "id": "work:da-xvi",
+   "label": "Divine Atlas · Campaign XVI: NOUS–OMNIS",
+   "kind": "work",
+   "register": "historical_tradition",
+   "canon_standing": "unratified",
+   "status": "present",
+   "gloss": null,
+   "refs": [
+    {
+     "extract": "da16:scope"
+    }
+   ]
+  },
+  {
+   "id": "hist:revelation",
+   "label": "Revelation and epistemic access",
+   "kind": "concept",
+   "register": "theological_hypothesis",
+   "canon_standing": "canon_text",
+   "status": "present",
+   "gloss": "A tradition-specific claim of divine disclosure, recorded apart from empirical observation.",
+   "refs": [
+    {
+     "extract": "glc:2.6"
+    },
+    {
+     "extract": "glc:gloss:revelation"
+    }
+   ]
+  },
+  {
+   "id": "formal:da14-audit",
+   "label": "Creation through the Word: a modus tollens",
+   "kind": "construction",
+   "register": "formal_model",
+   "canon_standing": "unratified",
+   "status": "present",
+   "gloss": "From ‘all created things came to be through the Logos’ and ‘the Logos did not come to be through itself’, the Logos is not created. 64 assignments enumerated; the second premise is not proved.",
+   "refs": [
+    {
+     "extract": "da14:formal-audit-creation-through-the-word"
+    }
+   ]
+  },
+  {
+   "id": "formal:da15-a",
+   "label": "Shared predicates do not prove identity",
+   "kind": "construction",
+   "register": "formal_model",
+   "canon_standing": "unratified",
+   "status": "present",
+   "gloss": "512 raw assignments, 272 consistent; shared positive roles leave six models, two identical and four distinct. Countermodels to inferring identity from matching roles.",
+   "refs": [
+    {
+     "extract": "da15:formal-experiment-a-shared-predicates-an"
+    }
+   ]
+  },
+  {
+   "id": "formal:da15-b",
+   "label": "Knowledge does not force wise choice",
+   "kind": "construction",
+   "register": "formal_model",
+   "canon_standing": "unratified",
+   "status": "present",
+   "gloss": "16 deterministic policies over four known situations; under maximin exactly one is optimal everywhere. Complete information does not force a choice.",
+   "refs": [
+    {
+     "extract": "da15:formal-experiment-b-knowledge-and-wise-c"
+    }
+   ]
+  },
+  {
+   "id": "formal:da16-a",
+   "label": "Centered epistemic states",
+   "kind": "construction",
+   "register": "formal_model",
+   "canon_standing": "unratified",
+   "status": "present",
+   "gloss": "All 4,140 partitions of an eight-state world: external completeness 16, self-location completeness 225, both 1. External information does not entail self-location.",
+   "refs": [
+    {
+     "extract": "da16:experiment-a-centered-epistemic-states"
+    }
+   ]
+  },
+  {
+   "id": "formal:da16-b",
+   "label": "Disclosure and recipient knowledge",
+   "kind": "construction",
+   "register": "formal_model",
+   "canon_standing": "unratified",
+   "status": "present",
+   "gloss": "65,536 four-symbol channels: none identifies all eight states without side information. Full knowledge at a source does not imply full access by a recipient.",
+   "refs": [
+    {
+     "extract": "da16:experiment-b-disclosure-and-recipient-kn"
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "id": "e:work:da-xiv>part_of>work:divine-atlas",
+   "from": "work:da-xiv",
+   "relation": "part_of",
+   "to": "work:divine-atlas",
+   "register": "historical_tradition",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "da14:scope-and-baseline"
+   }
+  },
+  {
+   "id": "e:work:da-xv>part_of>work:divine-atlas",
+   "from": "work:da-xv",
+   "relation": "part_of",
+   "to": "work:divine-atlas",
+   "register": "historical_tradition",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "da15:scope-and-method"
+   }
+  },
+  {
+   "id": "e:work:da-xvi>part_of>work:divine-atlas",
+   "from": "work:da-xvi",
+   "relation": "part_of",
+   "to": "work:divine-atlas",
+   "register": "historical_tradition",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "da16:scope"
+   }
+  },
+  {
+   "id": "e:work:da-xiv>advances>question:Q-01",
+   "from": "work:da-xiv",
+   "relation": "advances",
+   "to": "question:Q-01",
+   "register": "method",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "da14:findings-and-next-steps"
+   },
+   "note": "Partially advanced, not closed."
+  },
+  {
+   "id": "e:work:da-xiv>advances>question:Q-02",
+   "from": "work:da-xiv",
+   "relation": "advances",
+   "to": "question:Q-02",
+   "register": "method",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "da14:findings-and-next-steps"
+   },
+   "note": "Remains a decision for human review."
+  },
+  {
+   "id": "e:work:da-xv>advances>question:Q-03",
+   "from": "work:da-xv",
+   "relation": "advances",
+   "to": "question:Q-03",
+   "register": "method",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "da15:scope-and-method"
+   },
+   "note": "Advanced, not closed."
+  },
+  {
+   "id": "e:work:da-xvi>advances>question:Q-12",
+   "from": "work:da-xvi",
+   "relation": "advances",
+   "to": "question:Q-12",
+   "register": "method",
+   "evidence": "derived",
+   "canon_standing": "editorial_candidate",
+   "locator": {
+    "extract": "da16:scope",
+    "also": [
+     "glc:Q-12"
+    ]
+   },
+   "note": "Continues XV's inquiry into divine consciousness and knowledge, the subject of Q-12."
+  },
+  {
+   "id": "e:formal:da14-audit>part_of>work:da-xiv",
+   "from": "formal:da14-audit",
+   "relation": "part_of",
+   "to": "work:da-xiv",
+   "register": "formal_model",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "da14:formal-audit-creation-through-the-word"
+   }
+  },
+  {
+   "id": "e:formal:da14-audit>tests>hist:logos-johannine",
+   "from": "formal:da14-audit",
+   "relation": "tests",
+   "to": "hist:logos-johannine",
+   "register": "formal_model",
+   "evidence": "formal",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "da14:formal-audit-creation-through-the-word"
+   },
+   "note": "The uncreated-Logos reading depends on an extra no-self-mediation premise."
+  },
+  {
+   "id": "e:formal:da15-a>part_of>work:da-xv",
+   "from": "formal:da15-a",
+   "relation": "part_of",
+   "to": "work:da-xv",
+   "register": "formal_model",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "da15:formal-experiment-a-shared-predicates-an"
+   }
+  },
+  {
+   "id": "e:formal:da15-a>tests>concept:sophia",
+   "from": "formal:da15-a",
+   "relation": "tests",
+   "to": "concept:sophia",
+   "register": "formal_model",
+   "evidence": "formal",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "da15:formal-experiment-a-shared-predicates-an"
+   },
+   "note": "Tests the inference from shared roles to identity across Wisdom and Logos."
+  },
+  {
+   "id": "e:formal:da15-a>tests>concept:logos",
+   "from": "formal:da15-a",
+   "relation": "tests",
+   "to": "concept:logos",
+   "register": "formal_model",
+   "evidence": "formal",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "da15:formal-experiment-a-shared-predicates-an"
+   }
+  },
+  {
+   "id": "e:formal:da15-b>part_of>work:da-xv",
+   "from": "formal:da15-b",
+   "relation": "part_of",
+   "to": "work:da-xv",
+   "register": "formal_model",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "da15:formal-experiment-b-knowledge-and-wise-c"
+   }
+  },
+  {
+   "id": "e:formal:da15-b>tests>concept:sophia",
+   "from": "formal:da15-b",
+   "relation": "tests",
+   "to": "concept:sophia",
+   "register": "formal_model",
+   "evidence": "formal",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "da15:formal-experiment-b-knowledge-and-wise-c"
+   },
+   "note": "Separates knowledge from wisdom in choosing."
+  },
+  {
+   "id": "e:formal:da16-a>part_of>work:da-xvi",
+   "from": "formal:da16-a",
+   "relation": "part_of",
+   "to": "work:da-xvi",
+   "register": "formal_model",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "da16:experiment-a-centered-epistemic-states"
+   }
+  },
+  {
+   "id": "e:formal:da16-a>tests>hist:omniscience",
+   "from": "formal:da16-a",
+   "relation": "tests",
+   "to": "hist:omniscience",
+   "register": "formal_model",
+   "evidence": "formal",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "da16:experiment-a-centered-epistemic-states"
+   },
+   "note": "Counterexample to an inference from external information to self-location, not to all-truth omniscience."
+  },
+  {
+   "id": "e:formal:da16-b>part_of>work:da-xvi",
+   "from": "formal:da16-b",
+   "relation": "part_of",
+   "to": "work:da-xvi",
+   "register": "formal_model",
+   "evidence": "textual",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "da16:experiment-b-disclosure-and-recipient-kn"
+   }
+  },
+  {
+   "id": "e:formal:da16-b>tests>hist:revelation",
+   "from": "formal:da16-b",
+   "relation": "tests",
+   "to": "hist:revelation",
+   "register": "formal_model",
+   "evidence": "formal",
+   "canon_standing": "unratified",
+   "locator": {
+    "extract": "da16:experiment-b-disclosure-and-recipient-kn"
+   },
+   "note": "Does not imply anything about actual revelation or divine hiddenness."
+  }
+ ]
+}

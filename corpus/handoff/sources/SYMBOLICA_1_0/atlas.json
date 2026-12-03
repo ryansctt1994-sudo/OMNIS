@@ -1,0 +1,238 @@
+{
+  "version": "1.0",
+  "status": "O0_UNRATIFIED_SYMBOLIC_COMPANION",
+  "authority": "NONE",
+  "orders": [
+    {
+      "order": "Seraphim",
+      "sphere": "Contemplation",
+      "virtue": "Love",
+      "emblem": "Flame",
+      "faculty": "Devotion",
+      "shadow": "Fanaticism",
+      "covenant": "Love without possession",
+      "engineering_reference": "Root policy; distinct Seraphim quorum",
+      "dionysius_chapter": "VII"
+    },
+    {
+      "order": "Cherubim",
+      "sphere": "Contemplation",
+      "virtue": "Truth",
+      "emblem": "Eye",
+      "faculty": "Understanding",
+      "shadow": "Arrogance",
+      "covenant": "Knowledge without presumption",
+      "engineering_reference": "Evidence anchoring and verification",
+      "dionysius_chapter": "VII"
+    },
+    {
+      "order": "Thrones",
+      "sphere": "Contemplation",
+      "virtue": "Justice",
+      "emblem": "Scales",
+      "faculty": "Judgment",
+      "shadow": "Tyranny",
+      "covenant": "Judgment without cruelty",
+      "engineering_reference": "Adjudication and restoration",
+      "dionysius_chapter": "VII"
+    },
+    {
+      "order": "Dominions",
+      "sphere": "Governance",
+      "virtue": "Order",
+      "emblem": "Crown",
+      "faculty": "Leadership",
+      "shadow": "Domination",
+      "covenant": "Authority without usurpation",
+      "engineering_reference": "Narrowing plans and mandates",
+      "dionysius_chapter": "VIII"
+    },
+    {
+      "order": "Virtues",
+      "sphere": "Governance",
+      "virtue": "Capability",
+      "emblem": "Sun",
+      "faculty": "Creativity",
+      "shadow": "Recklessness",
+      "covenant": "Power without excess",
+      "engineering_reference": "Capability and lifetime resource grants",
+      "dionysius_chapter": "VIII"
+    },
+    {
+      "order": "Powers",
+      "sphere": "Governance",
+      "virtue": "Protection",
+      "emblem": "Shield",
+      "faculty": "Discernment",
+      "shadow": "Oppression",
+      "covenant": "Protection without imprisonment",
+      "engineering_reference": "Clearance and interruption",
+      "dionysius_chapter": "VIII"
+    },
+    {
+      "order": "Principalities",
+      "sphere": "Manifestation",
+      "virtue": "Stewardship",
+      "emblem": "Globe",
+      "faculty": "Community",
+      "shadow": "Tribalism",
+      "covenant": "Unity without exclusion",
+      "engineering_reference": "Bounded domain execution and delegation",
+      "dionysius_chapter": "IX"
+    },
+    {
+      "order": "Archangels",
+      "sphere": "Manifestation",
+      "virtue": "Clarity",
+      "emblem": "Feather",
+      "faculty": "Expression",
+      "shadow": "Manipulation",
+      "covenant": "Meaning without distortion",
+      "engineering_reference": "Authenticated routing",
+      "dionysius_chapter": "IX"
+    },
+    {
+      "order": "Angels",
+      "sphere": "Manifestation",
+      "virtue": "Service",
+      "emblem": "Hands",
+      "faculty": "Action",
+      "shadow": "Blind obedience",
+      "covenant": "Service without surrendering conscience",
+      "engineering_reference": "Bounded frontline execution",
+      "dionysius_chapter": "IX"
+    }
+  ],
+  "wing_pairs": [
+    {
+      "kernel": "face",
+      "symbolic": [
+        "Humility",
+        "Discernment"
+      ]
+    },
+    {
+      "kernel": "feet",
+      "symbolic": [
+        "Groundedness",
+        "Restraint"
+      ]
+    },
+    {
+      "kernel": "flight",
+      "symbolic": [
+        "Service",
+        "Responsibility"
+      ]
+    }
+  ],
+  "four_winged": [
+    "Cherubim",
+    "Thrones",
+    "Dominions"
+  ],
+  "acting_orders": [
+    "Principalities",
+    "Angels"
+  ],
+  "sources": [
+    {
+      "id": "T01",
+      "locator": "Pseudo-Dionysius, Celestial Hierarchy III",
+      "url": "https://www.ccel.org/ccel/dionysius/celestial.iv.html",
+      "finding": "Purification, illumination, perfection; God is source, not a finite member of hierarchy.",
+      "limit": "Do not claim a software process participates in divine life."
+    },
+    {
+      "id": "T02",
+      "locator": "Pseudo-Dionysius, Celestial Hierarchy VI\u2013VII",
+      "url": "https://ccel.org/ccel/dionysius/works/works.iii.ii.vii.html",
+      "finding": "First triad: seraphim, cherubim, thrones; nearness and receptivity.",
+      "limit": "Modern psychological attributes are not verbatim historical doctrine."
+    },
+    {
+      "id": "T03",
+      "locator": "Pseudo-Dionysius, Celestial Hierarchy VIII",
+      "url": "https://www.ccel.org/ccel/dionysius/celestial.ix.html",
+      "finding": "Middle triad: dominions, virtues, powers.",
+      "limit": "Not modern administrative job descriptions."
+    },
+    {
+      "id": "T04",
+      "locator": "Pseudo-Dionysius, Celestial Hierarchy IX",
+      "url": "https://ccel.org/ccel/dionysius/celestial/celestial.x.html",
+      "finding": "Last triad: principalities, archangels, angels; mediation to human affairs.",
+      "limit": "Does not establish computational permissions."
+    },
+    {
+      "id": "T05",
+      "locator": "Aquinas, Summa Theologiae I.108.6",
+      "url": "https://www.newadvent.org/summa/1108.htm",
+      "finding": "Compares Gregory and Dionysius on ranks and their functions.",
+      "limit": "Not universal agreement on rank order."
+    },
+    {
+      "id": "T06",
+      "locator": "Isaiah 6:2\u20138",
+      "url": "https://bible.usccb.org/bible/isaiah/6",
+      "finding": "Six wings on seraphim; face, feet and flight; purification and commission.",
+      "limit": "No six software capability categories in the text."
+    },
+    {
+      "id": "T07",
+      "locator": "Ezekiel 10",
+      "url": "https://bible.usccb.org/bible/ezekiel/10",
+      "finding": "Ezekiel identifies living creatures with cherubim; visionary imagery differs from Isaiah.",
+      "limit": "Do not universalize wing counts."
+    },
+    {
+      "id": "T08",
+      "locator": "Revelation 4:8",
+      "url": "https://bible.usccb.org/bible/revelation/4",
+      "finding": "Living creatures have six wings and praise God.",
+      "limit": "Not a complete angelic taxonomy."
+    },
+    {
+      "id": "T09",
+      "locator": "Colossians 1:16",
+      "url": "https://bible.usccb.org/bible/colossians/1",
+      "finding": "Cosmic powers are created through and for Christ.",
+      "limit": "No complete nine-order hierarchy in this verse."
+    },
+    {
+      "id": "T10",
+      "locator": "Maimonides, Foundations of the Torah 2:7",
+      "url": "https://www.sefaria.org/Mishneh_Torah%2C_Foundations_of_the_Torah.2.7/",
+      "finding": "Ten named angelic levels, highest chayyot.",
+      "limit": "Not the Dionysian nine; not all Jewish traditions."
+    },
+    {
+      "id": "T11",
+      "locator": "Quran 35:1",
+      "url": "https://quran.com/35/1",
+      "finding": "Angels as messengers; two, three or four wings; God increases creation as He wills.",
+      "limit": "No mapping to CHOIR wing enum."
+    },
+    {
+      "id": "T12",
+      "locator": "Quran 66:6",
+      "url": "https://quran.com/66/6",
+      "finding": "Angels overseeing the Fire obey divine commands.",
+      "limit": "Do not generalize one passage into a complete Islamic angelology or human obedience rule."
+    },
+    {
+      "id": "T13",
+      "locator": "Plotinus, SEP entry \u00a7\u00a74,6,7",
+      "url": "https://plato.stanford.edu/entries/plotinus/",
+      "finding": "One, Intellect and Soul are distinct metaphysical principles.",
+      "limit": "Secondary scholarship; not nine angelic orders."
+    },
+    {
+      "id": "T14",
+      "locator": "Apocryphon of John, long version, Sophia narrative",
+      "url": "https://www.gnosis.org/naghamm/apocjn-long.html",
+      "finding": "Sophia generates in ignorance; Yaldabaoth represents derivative deficient authority.",
+      "limit": "Specific Gnostic narrative, not verified cosmic history or orthodox angelology."
+    }
+  ]
+}

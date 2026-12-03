@@ -1,0 +1,329 @@
+{
+  "schema_version": "candidate-0.1",
+  "status": "editorial import seed; no canon promotion",
+  "nodes": [
+    {
+      "id": "symbolica:seraphim",
+      "label": "Seraphim",
+      "kind": "celestial_order",
+      "register": "mythopoetic",
+      "canon_status": "unratified_symbolic_companion",
+      "source": {
+        "path": "sources/SYMBOLICA_1_0/atlas.json",
+        "locator": "orders[0]"
+      },
+      "attributes": {
+        "sphere": "Contemplation",
+        "virtue": "Love",
+        "emblem": "Flame",
+        "faculty": "Devotion",
+        "shadow": "Fanaticism",
+        "covenant": "Love without possession",
+        "dionysius_chapter": "VII"
+      }
+    },
+    {
+      "id": "symbolica:cherubim",
+      "label": "Cherubim",
+      "kind": "celestial_order",
+      "register": "mythopoetic",
+      "canon_status": "unratified_symbolic_companion",
+      "source": {
+        "path": "sources/SYMBOLICA_1_0/atlas.json",
+        "locator": "orders[1]"
+      },
+      "attributes": {
+        "sphere": "Contemplation",
+        "virtue": "Truth",
+        "emblem": "Eye",
+        "faculty": "Understanding",
+        "shadow": "Arrogance",
+        "covenant": "Knowledge without presumption",
+        "dionysius_chapter": "VII"
+      }
+    },
+    {
+      "id": "symbolica:thrones",
+      "label": "Thrones",
+      "kind": "celestial_order",
+      "register": "mythopoetic",
+      "canon_status": "unratified_symbolic_companion",
+      "source": {
+        "path": "sources/SYMBOLICA_1_0/atlas.json",
+        "locator": "orders[2]"
+      },
+      "attributes": {
+        "sphere": "Contemplation",
+        "virtue": "Justice",
+        "emblem": "Scales",
+        "faculty": "Judgment",
+        "shadow": "Tyranny",
+        "covenant": "Judgment without cruelty",
+        "dionysius_chapter": "VII"
+      }
+    },
+    {
+      "id": "symbolica:dominions",
+      "label": "Dominions",
+      "kind": "celestial_order",
+      "register": "mythopoetic",
+      "canon_status": "unratified_symbolic_companion",
+      "source": {
+        "path": "sources/SYMBOLICA_1_0/atlas.json",
+        "locator": "orders[3]"
+      },
+      "attributes": {
+        "sphere": "Governance",
+        "virtue": "Order",
+        "emblem": "Crown",
+        "faculty": "Leadership",
+        "shadow": "Domination",
+        "covenant": "Authority without usurpation",
+        "dionysius_chapter": "VIII"
+      }
+    },
+    {
+      "id": "symbolica:virtues",
+      "label": "Virtues",
+      "kind": "celestial_order",
+      "register": "mythopoetic",
+      "canon_status": "unratified_symbolic_companion",
+      "source": {
+        "path": "sources/SYMBOLICA_1_0/atlas.json",
+        "locator": "orders[4]"
+      },
+      "attributes": {
+        "sphere": "Governance",
+        "virtue": "Capability",
+        "emblem": "Sun",
+        "faculty": "Creativity",
+        "shadow": "Recklessness",
+        "covenant": "Power without excess",
+        "dionysius_chapter": "VIII"
+      }
+    },
+    {
+      "id": "symbolica:powers",
+      "label": "Powers",
+      "kind": "celestial_order",
+      "register": "mythopoetic",
+      "canon_status": "unratified_symbolic_companion",
+      "source": {
+        "path": "sources/SYMBOLICA_1_0/atlas.json",
+        "locator": "orders[5]"
+      },
+      "attributes": {
+        "sphere": "Governance",
+        "virtue": "Protection",
+        "emblem": "Shield",
+        "faculty": "Discernment",
+        "shadow": "Oppression",
+        "covenant": "Protection without imprisonment",
+        "dionysius_chapter": "VIII"
+      }
+    },
+    {
+      "id": "symbolica:principalities",
+      "label": "Principalities",
+      "kind": "celestial_order",
+      "register": "mythopoetic",
+      "canon_status": "unratified_symbolic_companion",
+      "source": {
+        "path": "sources/SYMBOLICA_1_0/atlas.json",
+        "locator": "orders[6]"
+      },
+      "attributes": {
+        "sphere": "Manifestation",
+        "virtue": "Stewardship",
+        "emblem": "Globe",
+        "faculty": "Community",
+        "shadow": "Tribalism",
+        "covenant": "Unity without exclusion",
+        "dionysius_chapter": "IX"
+      }
+    },
+    {
+      "id": "symbolica:archangels",
+      "label": "Archangels",
+      "kind": "celestial_order",
+      "register": "mythopoetic",
+      "canon_status": "unratified_symbolic_companion",
+      "source": {
+        "path": "sources/SYMBOLICA_1_0/atlas.json",
+        "locator": "orders[7]"
+      },
+      "attributes": {
+        "sphere": "Manifestation",
+        "virtue": "Clarity",
+        "emblem": "Feather",
+        "faculty": "Expression",
+        "shadow": "Manipulation",
+        "covenant": "Meaning without distortion",
+        "dionysius_chapter": "IX"
+      }
+    },
+    {
+      "id": "symbolica:angels",
+      "label": "Angels",
+      "kind": "celestial_order",
+      "register": "mythopoetic",
+      "canon_status": "unratified_symbolic_companion",
+      "source": {
+        "path": "sources/SYMBOLICA_1_0/atlas.json",
+        "locator": "orders[8]"
+      },
+      "attributes": {
+        "sphere": "Manifestation",
+        "virtue": "Service",
+        "emblem": "Hands",
+        "faculty": "Action",
+        "shadow": "Blind obedience",
+        "covenant": "Service without surrendering conscience",
+        "dionysius_chapter": "IX"
+      }
+    },
+    {
+      "id": "symbolica:triad:contemplation",
+      "label": "Contemplation",
+      "kind": "triad",
+      "register": "mythopoetic",
+      "canon_status": "unratified_symbolic_companion",
+      "source": {
+        "path": "sources/SYMBOLICA_1_0/atlas.json",
+        "locator": "orders[].sphere"
+      }
+    },
+    {
+      "id": "symbolica:triad:governance",
+      "label": "Governance",
+      "kind": "triad",
+      "register": "mythopoetic",
+      "canon_status": "unratified_symbolic_companion",
+      "source": {
+        "path": "sources/SYMBOLICA_1_0/atlas.json",
+        "locator": "orders[].sphere"
+      }
+    },
+    {
+      "id": "symbolica:triad:manifestation",
+      "label": "Manifestation",
+      "kind": "triad",
+      "register": "mythopoetic",
+      "canon_status": "unratified_symbolic_companion",
+      "source": {
+        "path": "sources/SYMBOLICA_1_0/atlas.json",
+        "locator": "orders[].sphere"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e:seraphim:triad",
+      "source_id": "symbolica:seraphim",
+      "target_id": "symbolica:triad:contemplation",
+      "relation": "member_of",
+      "relationship_class": "internal_mythopoetic_classification",
+      "source": {
+        "path": "sources/SYMBOLICA_1_0/atlas.json",
+        "locator": "orders[0].sphere"
+      },
+      "historical_genealogy": "not_asserted"
+    },
+    {
+      "id": "e:cherubim:triad",
+      "source_id": "symbolica:cherubim",
+      "target_id": "symbolica:triad:contemplation",
+      "relation": "member_of",
+      "relationship_class": "internal_mythopoetic_classification",
+      "source": {
+        "path": "sources/SYMBOLICA_1_0/atlas.json",
+        "locator": "orders[1].sphere"
+      },
+      "historical_genealogy": "not_asserted"
+    },
+    {
+      "id": "e:thrones:triad",
+      "source_id": "symbolica:thrones",
+      "target_id": "symbolica:triad:contemplation",
+      "relation": "member_of",
+      "relationship_class": "internal_mythopoetic_classification",
+      "source": {
+        "path": "sources/SYMBOLICA_1_0/atlas.json",
+        "locator": "orders[2].sphere"
+      },
+      "historical_genealogy": "not_asserted"
+    },
+    {
+      "id": "e:dominions:triad",
+      "source_id": "symbolica:dominions",
+      "target_id": "symbolica:triad:governance",
+      "relation": "member_of",
+      "relationship_class": "internal_mythopoetic_classification",
+      "source": {
+        "path": "sources/SYMBOLICA_1_0/atlas.json",
+        "locator": "orders[3].sphere"
+      },
+      "historical_genealogy": "not_asserted"
+    },
+    {
+      "id": "e:virtues:triad",
+      "source_id": "symbolica:virtues",
+      "target_id": "symbolica:triad:governance",
+      "relation": "member_of",
+      "relationship_class": "internal_mythopoetic_classification",
+      "source": {
+        "path": "sources/SYMBOLICA_1_0/atlas.json",
+        "locator": "orders[4].sphere"
+      },
+      "historical_genealogy": "not_asserted"
+    },
+    {
+      "id": "e:powers:triad",
+      "source_id": "symbolica:powers",
+      "target_id": "symbolica:triad:governance",
+      "relation": "member_of",
+      "relationship_class": "internal_mythopoetic_classification",
+      "source": {
+        "path": "sources/SYMBOLICA_1_0/atlas.json",
+        "locator": "orders[5].sphere"
+      },
+      "historical_genealogy": "not_asserted"
+    },
+    {
+      "id": "e:principalities:triad",
+      "source_id": "symbolica:principalities",
+      "target_id": "symbolica:triad:manifestation",
+      "relation": "member_of",
+      "relationship_class": "internal_mythopoetic_classification",
+      "source": {
+        "path": "sources/SYMBOLICA_1_0/atlas.json",
+        "locator": "orders[6].sphere"
+      },
+      "historical_genealogy": "not_asserted"
+    },
+    {
+      "id": "e:archangels:triad",
+      "source_id": "symbolica:archangels",
+      "target_id": "symbolica:triad:manifestation",
+      "relation": "member_of",
+      "relationship_class": "internal_mythopoetic_classification",
+      "source": {
+        "path": "sources/SYMBOLICA_1_0/atlas.json",
+        "locator": "orders[7].sphere"
+      },
+      "historical_genealogy": "not_asserted"
+    },
+    {
+      "id": "e:angels:triad",
+      "source_id": "symbolica:angels",
+      "target_id": "symbolica:triad:manifestation",
+      "relation": "member_of",
+      "relationship_class": "internal_mythopoetic_classification",
+      "source": {
+        "path": "sources/SYMBOLICA_1_0/atlas.json",
+        "locator": "orders[8].sphere"
+      },
+      "historical_genealogy": "not_asserted"
+    }
+  ]
+}
