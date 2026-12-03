@@ -31,4 +31,11 @@ files.
 - **The `file://` policy uses no `'self'`.** So scripts, styles and fonts are not restricted by it: escaping, not the
   policy, is the defence against injection (tested above).
 - **Text in the three inquiry tools stays in the tab until it closes** (see *Browser storage*).
+- **The hosted edition (claude.ai)** was smoke-tested in an emulation of the artifact viewer, not on the live host.
+  - **The host's policy is broader than the standalone one.** It allows CDN scripts, `unsafe-eval`, and connections to
+    the font hosts. The app uses none of these, makes no request beyond its own files, and relies on escaping.
+  - **Downloads are not allowed in the host frame.** Sanctuary export therefore becomes a copy-as-text dialog, and the
+    copied plaintext then sits on the system clipboard.
+  - **The host runs its own scripts in the frame.** The app can neither see nor limit them.
+  - **Use the portable edition for sensitive writing.
 - **Out of scope for a page:** malicious browser extensions, a compromised device, and shoulder surfing.

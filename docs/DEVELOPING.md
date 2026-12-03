@@ -86,3 +86,6 @@ These rules come from the project instructions (`AGENTS.md`) and the README, and
 2. Human acceptance review of the release candidate (see the acceptance report).
 3. Only after authorization: tag `v1.0.0`, publish, and replace the hosted v0.6 page. Nothing is pushed or published
    before that.
+4. Smoke-test the hosted edition and record its security and storage boundaries before replacing the old page.
+
+**For 1.0.0:** all four steps were completed on 2026-12-03.

@@ -1,7 +1,12 @@
 # LUX ORDO OS 1.0.0 · Living Cathedral · release notes
 
-**Status: release candidate for human acceptance.** It has not been published or pushed, and no tag is created until
-release is authorized.
+**Status: released on 2026-12-03.**
+
+- **Accepted:** by an independent acceptance review.
+- **Tagged:** `v1.0.0`, on commit `c40b776`.
+- **Hosted:** the private claude.ai edition was replaced after a hosted smoke test (`HOSTED-SMOKE-TEST.md` in the
+  release bundle).
+- **Pushed:** nowhere. There is no remote repository.
 
 ## What 1.0.0 is
 

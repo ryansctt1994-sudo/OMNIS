@@ -1,6 +1,7 @@
 # LUX ORDO OS · v1.0.0 Living Cathedral
 
-**Status: release candidate, awaiting human acceptance.** Not published; the hosted v0.6 page is unchanged until release is authorized.
+**Status: released 2026-12-03.** Tag `v1.0.0` (commit `c40b776`) is the accepted build; tag `v0.6.0` is the rollback baseline.
+The private claude.ai hosted edition was replaced with 1.0.0 the same day, after a hosted smoke test. For sensitive Sanctuary writing, use the portable edition.
 
 A local-first, source-backed knowledge graph of the CATHEDRAL corpus, with a deterministic inquiry engine, a council of nine interpretive lenses
 three studios for geometry, harmony and correspondence, a private Sanctuary for reflection, and an editorial fiction studio inside the First Light interface
@@ -327,7 +328,8 @@ npm run package      build, npm test and the browser suite (stops on any failure
   standard and guarded (see `docs/ACCESSIBILITY.md`), but they are untested there. Phone and tablet results are emulated
   in Chromium, not from physical devices. No screen reader was used; semantics were checked by automated rules.
 - **The page security policy applies to the standalone page** (portable folder and repository), not to the claude.ai
-  artifact fragment, whose host owns the document.
+  artifact fragment, whose host owns the document. The host's own policy is broader. In the host frame, Sanctuary export
+  is copy-as-text, because downloads are not allowed there. See `docs/SECURITY-PRIVACY.md`.
 
 - **Hermetic Axis sources.** SacredGeoCore is registered but not supplied, and Joy Baseline, Jasmine Pulse and CODEX369 are
   not in the corpus, so nothing from them was imported. There is no historical alchemical source, so the alchemical card is
