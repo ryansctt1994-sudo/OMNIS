@@ -43,12 +43,17 @@ const tpl = readFileSync(join(src, "index.html"), "utf8")
   .replace("<!--SCRIPTS-->", '<script src="graph.js"></script>\n<script src="app.js"></script>');
 const [head, body] = tpl.split("<!--BODY-->");
 if (body === undefined) throw new Error("app/src/index.html lost its <!--BODY--> marker");
+// v1.0.0: the browser itself refuses every connection, form, frame, worker, plugin and external image, so "nothing leaves
+// the page" does not rest on the code alone. Only directives that need no 'self' are used, because file:// origins differ
+// between browsers. The artifact fragment gets none: its host owns the document and its headers.
+const CSP = "connect-src 'none'; form-action 'none'; frame-src 'none'; child-src 'none'; worker-src 'none'; object-src 'none'; base-uri 'none'; img-src data:; media-src 'none'; manifest-src 'none'";
 // dist/index.html: a complete, well-formed document for opening straight from disk.
 writeFileSync(join(out, "index.html"), `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="${CSP}">
 ${head.trim()}
 </head>
 <body>

@@ -1022,6 +1022,40 @@ const noHScroll = (page) => page.evaluate(() => innerWidth <= 400 && document.do
   });
   await rv.ctx.close();
 
+  await step("Release review: the page's own policy refuses every attempt to transmit (fetch, XHR, WebSocket, beacon, image, form, frame)", async () => {
+    const ctx = await browser.newContext(); const p = await ctx.newPage();
+    // Playwright reports a request even when the browser blocks it before sending; what counts is how each one ended
+    const ext = (r) => !r.url().startsWith(ORIGIN) && !r.url().startsWith("data:");
+    const left = [], blocked = [];
+    p.on("requestfailed", (r) => { if (ext(r)) (/BLOCKED_BY_CSP|csp/i.test(r.failure().errorText) ? blocked : left).push(`${r.url()} ${r.failure().errorText}`); });
+    p.on("requestfinished", (r) => { if (ext(r)) left.push(r.url() + " finished"); });
+    p.on("response", (r) => { if (ext(r.request())) left.push(r.url() + " response"); });
+    await p.goto(URL); await p.waitForSelector("html[data-ready='1']");
+    const csp = await p.locator('meta[http-equiv="Content-Security-Policy"]').getAttribute("content");
+    for (const d of ["connect-src 'none'", "form-action 'none'", "frame-src 'none'", "worker-src 'none'", "object-src 'none'", "base-uri 'none'", "img-src data:"]) assert.ok(csp.includes(d), d);
+    const out = await p.evaluate(async () => {
+      const T = "http://192.0.2.1/lux-probe";               // TEST-NET-1: unroutable by design
+      const res = {}, viol = [];
+      document.addEventListener("securitypolicyviolation", (e) => viol.push(e.effectiveDirective));
+      try { await fetch(T); res.fetch = "sent"; } catch (e) { res.fetch = "refused"; }
+      res.xhr = await new Promise((ok) => { try { const x = new XMLHttpRequest(); x.open("GET", T); x.onerror = () => ok("refused"); x.onload = () => ok("sent"); x.send(); } catch (e) { ok("refused"); } });
+      try { new WebSocket("ws://192.0.2.1/"); res.ws = "constructed"; } catch (e) { res.ws = "refused"; }
+      res.beacon = navigator.sendBeacon(T, "x") ? "queued" : "refused";
+      res.img = await new Promise((ok) => { const i = new Image(); i.onload = () => ok("loaded"); i.onerror = () => ok("refused"); i.src = T + ".png"; });
+      const f = document.createElement("iframe"); f.src = T; document.body.appendChild(f); await new Promise((r) => setTimeout(r, 300)); f.remove();
+      const form = document.createElement("form"); form.action = T; form.method = "post"; form.target = "_blank"; document.body.appendChild(form); form.submit(); form.remove();
+      await new Promise((r) => setTimeout(r, 300));
+      res.violations = [...new Set(viol)].sort();
+      return res;
+    });
+    assert.equal(out.fetch, "refused"); assert.equal(out.xhr, "refused"); assert.equal(out.img, "refused");   // a beacon reports "queued" before policy is applied; the request log below is the test
+    for (const d of ["connect-src", "img-src", "frame-src", "form-action"]) assert.ok(out.violations.includes(d), `${d} enforced: ${out.violations}`);
+    await p.waitForTimeout(300);
+    assert.deepEqual(left, [], "no request was sent or failed for any reason other than the page's policy");
+    assert.ok(blocked.length >= 2, `blocked by policy: ${blocked.join(" | ")}`);
+    await ctx.close();
+  });
+
   const rp = await open(browser, { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   await step("Release review (phone): the header scrolls away with the page, and the title stays on one line", async () => {
     await visit(rp.page, "library");
