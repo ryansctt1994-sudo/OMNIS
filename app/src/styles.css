@@ -547,3 +547,11 @@ body.quiet-on{overflow:hidden}
   .atlantis-state{border-left:0;border-top:1px solid var(--gilt-dim)}
 }
 @media (max-width:420px){.atlantis-mirrors{grid-template-columns:minmax(0,1fr)}}
+
+.skip-main{position:fixed;top:0;left:0;transform:translateY(-120%);z-index:100;background:var(--lapis);color:var(--vellum)}
+.skip-main:focus{transform:none}
+:focus-visible{outline:2px solid var(--gilt);outline-offset:2px}
+.experience-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.experience-grid a{display:grid;align-content:start;gap:6px;padding:16px;border:1px solid var(--gilt-dim);background:var(--lapis-2);text-decoration:none}
+.experience-grid span{color:var(--vellum)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:0s!important;transition-duration:0s!important}}

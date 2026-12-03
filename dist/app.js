@@ -86,11 +86,12 @@
                         e.evidence === "interpretive" ? "1 4" : e.evidence === "rejected" ? "8 3 1 3" : null);
 
   // ---------- views and routing (plain hash names only)
-  const VIEWS = ["cathedral", "library", "oraculum", "choir", "sources", "geometria", "harmonia", "correspondentia", "sanctuary", "atlantis"];
+  const VIEWS = ["directory", "cathedral", "library", "oraculum", "choir", "sources", "geometria", "harmonia", "correspondentia", "sanctuary", "atlantis"];
   const AXIS = ["geometria", "harmonia", "correspondentia"];          // the three studios of Sphere VI, one nav entry
   LUX.views = {};
   LUX.go = (hash) => { if (location.hash !== "#" + hash) location.hash = hash; else LUX.route(); };
   LUX.openNode = (id) => LUX.go(LUX.slug.get(id));
+  LUX.$(".skip-main").onclick = () => LUX.$(".view:not([hidden])").focus();
   LUX.route = () => {
     const h = (location.hash || "").slice(1);
     // v0.6: the Sanctuary's chambers are #sanctuary/<chamber>. The hash names a chamber only, never anything written there.
@@ -103,6 +104,9 @@
     for (const v of VIEWS) if (v !== view && LUX.views[v] && LUX.views[v].hide) LUX.views[v].hide();
     const mod = LUX.views[view];
     if (mod && mod.show) mod.show(nodeId, sub);
+    const section = LUX.$("#v-" + view);
+    section.tabIndex = -1;
+    if (document.activeElement === document.body || document.activeElement?.closest("[hidden]")) section.focus({ preventScroll: true });
     if (nodeId) {
       // on narrow screens the folio sits below the shelf, so bring it into view
       if (matchMedia("(max-width:900px)").matches) LUX.$("#folio2").scrollIntoView({ block: "start" });
@@ -198,7 +202,7 @@
     const name = s.label.split(" — ")[1];
     lectern.innerHTML = `<p class="eyebrow">Sphere ${s.attributes.numeral} of VII</p><h2>${esc(name)}</h2>
       <p>${esc(text.text)}</p>
-      <p class="note">From the LUX ORDO OS proposal, ${esc(text.locator.replace("Proposal ", ""))}.</p>
+      <p class="note">From the LUX ORDO OS proposal, <button class="loc" data-extract="${esc(text.id)}">${esc(text.locator)}</button>.</p>
       <div class="sect"><h3>In the Golden Thread</h3>
       ${hosts.length ? `<ul class="edges" style="list-style:none;margin:0;padding:0;gap:0">${hosts.map(edgeLine).join("")}</ul>`
         : `<p class="empty">No source in the corpus yet names what this sphere holds.</p>`}</div>
@@ -208,13 +212,19 @@
   function showThread(id) {
     active = { sphere: null, thread: id };
     const t = node.get(id), x = extract.get(t.refs[0].extract);
+    const adaptations = {
+      "lux:thread:oneiric-switchboard": ["oneiric", "dream entries and personal associations"],
+      "lux:thread:akashic-indexer": ["library", "private bookmarks and notes"],
+      "lux:thread:chrono-psychometry": ["chronicle", "private chronological entries"],
+    };
+    const adaptation = adaptations[id];
     lectern.innerHTML = `<p class="eyebrow">Thread ${THREADS.indexOf(t) + 1} of XII · Native application</p><h2>${esc(t.label)}</h2>
-      <p class="sub">${esc(x.text)}</p>
+      <p class="sub">${esc(x.text)}</p><button class="loc" data-extract="${esc(x.id)}">Inspect proposal passage</button>
       <p>${esc(t.gloss)}</p>
-      <div class="sect"><h3>Status</h3><p class="note">Planned. Not built yet. The proposal does not place threads in particular spheres, so v0.2 no longer does either.</p></div>`;
+      <div class="sect"><h3>Status</h3><p class="note">${adaptation ? `Partial adaptation · <a href="#sanctuary/${adaptation[0]}">${adaptation[1]}</a> in Sanctuary. The full proposal remains planned.` : "Planned · proposal only."}</p></div>`;
     wire(); mark();
   }
-  function wire() { LUX.$$("[data-node]", lectern).forEach((b) => (b.onclick = () => LUX.openNode(b.dataset.node))); }
+  function wire() { LUX.$$("[data-extract]", lectern).forEach((b) => (b.onclick = () => LUX.inspect(b.dataset.extract))); LUX.$$("[data-node]", lectern).forEach((b) => (b.onclick = () => LUX.openNode(b.dataset.node))); }
 
   build(); showSphere(0);
   LUX.views.cathedral = { show() {} };
@@ -490,6 +500,13 @@
       ev.target.dataset.on = orig ? "1" : ""; ev.target.textContent = orig ? "Show plain text" : "Show the original markup";
     };
     if ($("#dr-keep", wrap)) $("#dr-keep", wrap).onclick = () => { $("#dr-keep-msg", wrap).textContent = LUX.sanctuary.keep("passage", xid) ? "Kept, in this page's memory" : "Already kept"; };
+    wrap.onkeydown = (event) => {
+      if (event.key !== "Tab") return;
+      const buttons = $$("button:not(:disabled), a[href]", wrap);
+      const first = buttons[0], last = buttons.at(-1);
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+      if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+    };
     $("button[data-close].btn", wrap).focus();
   };
   function close() { $("#drawer-wrap").innerHTML = ""; if (lastFocus && lastFocus.focus) lastFocus.focus(); }

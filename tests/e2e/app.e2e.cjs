@@ -781,11 +781,14 @@ const noHScroll = (page) => page.evaluate(() => innerWidth <= 400 && document.do
     assert.equal(await P.locator("#atlantis-prompt").innerText(), "An open archive");
     assert.ok(await P.locator("#atlantis-redo").isDisabled());
     await P.locator('[data-scenario="thanatos"]').click();
+    await P.locator('[data-scenario="thanatos"][aria-current="page"]').waitFor();
     assert.match(await P.locator(".atlantis-state").innerText(), /Emergency plan pending/);
     await P.locator('[data-choice="opt-in"]').click();
     await P.goBack();
+    await P.locator('[data-scenario="mnemosyne"][aria-current="page"]').waitFor();
     assert.equal(await P.locator("#atlantis-prompt").innerText(), "An open archive");
     await P.goForward();
+    await P.locator('[data-scenario="thanatos"][aria-current="page"]').waitFor();
     assert.match(await P.locator(".atlantis-state").innerText(), /Protected slots alongside independent travel/);
     await P.locator("#atlantis-reset").click();
     assert.match(await P.locator(".atlantis-state").innerText(), /Emergency plan pending/);
@@ -831,6 +834,42 @@ const noHScroll = (page) => page.evaluate(() => innerWidth <= 400 && document.do
     assert.match(await mobile.locator("#atlantis-prompt").innerText(), /repairs proceed/);
     assert.ok(await noHScroll(mobile));
     await mobile.screenshot({ path: path.join(SHOTS, "atlantis-phone.png"), fullPage: true });
+  });
+  await step("Directory deep links, browser history and skip navigation survive narrow reduced-motion layout", async () => {
+    const mobile = phone.page;
+    await mobile.emulateMedia({ reducedMotion: "reduce" });
+    await mobile.goto(URL + "#directory");
+    assert.ok(await noHScroll(mobile));
+    assert.equal(await mobile.locator(".experience-grid a").count(), 10);
+    await mobile.locator(".experience-grid a[href='#harmonia']").click();
+    await mobile.waitForSelector("#v-harmonia:not([hidden])");
+    await mobile.goBack();
+    await mobile.waitForSelector("#v-directory:not([hidden])");
+    await mobile.locator(".skip-main").focus();
+    await mobile.keyboard.press("Enter");
+    assert.equal(await mobile.evaluate(() => document.activeElement.id), "v-directory");
+    await mobile.goForward();
+    await mobile.waitForSelector("#v-harmonia:not([hidden])");
+  });
+
+  await step("Thread adaptations identify their scope and their proposal inspector supports keyboard return", async () => {
+    await go("#cathedral");
+    const thread = P.locator("#mandala .thread[data-id='lux:thread:oneiric-switchboard']");
+    await thread.focus();
+    await P.keyboard.press("Enter");
+    const passage = P.locator("#lectern [data-extract]");
+    await passage.click();
+    await P.keyboard.press("Shift+Tab");
+    assert.ok(await P.evaluate(() => !!document.activeElement.closest(".drawer")));
+    await P.keyboard.press("Escape");
+    assert.equal(await passage.evaluate((b) => b === document.activeElement), true);
+    await P.locator("#lectern a[href='#sanctuary/oneiric']").click();
+    await P.waitForSelector("#ent-body");
+    await P.fill("#ent-body", "private integration draft");
+    await P.locator("nav.views a[href='#directory']").click();
+    assert.ok(!(await P.locator("#v-directory").innerText()).includes("private integration draft"));
+    await P.goBack();
+    assert.equal(await P.inputValue("#ent-body"), "private integration draft");
   });
   await sp.ctx.close();
 

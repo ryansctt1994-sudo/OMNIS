@@ -84,7 +84,7 @@
     const name = s.label.split(" — ")[1];
     lectern.innerHTML = `<p class="eyebrow">Sphere ${s.attributes.numeral} of VII</p><h2>${esc(name)}</h2>
       <p>${esc(text.text)}</p>
-      <p class="note">From the LUX ORDO OS proposal, ${esc(text.locator.replace("Proposal ", ""))}.</p>
+      <p class="note">From the LUX ORDO OS proposal, <button class="loc" data-extract="${esc(text.id)}">${esc(text.locator)}</button>.</p>
       <div class="sect"><h3>In the Golden Thread</h3>
       ${hosts.length ? `<ul class="edges" style="list-style:none;margin:0;padding:0;gap:0">${hosts.map(edgeLine).join("")}</ul>`
         : `<p class="empty">No source in the corpus yet names what this sphere holds.</p>`}</div>
@@ -94,13 +94,19 @@
   function showThread(id) {
     active = { sphere: null, thread: id };
     const t = node.get(id), x = extract.get(t.refs[0].extract);
+    const adaptations = {
+      "lux:thread:oneiric-switchboard": ["oneiric", "dream entries and personal associations"],
+      "lux:thread:akashic-indexer": ["library", "private bookmarks and notes"],
+      "lux:thread:chrono-psychometry": ["chronicle", "private chronological entries"],
+    };
+    const adaptation = adaptations[id];
     lectern.innerHTML = `<p class="eyebrow">Thread ${THREADS.indexOf(t) + 1} of XII · Native application</p><h2>${esc(t.label)}</h2>
-      <p class="sub">${esc(x.text)}</p>
+      <p class="sub">${esc(x.text)}</p><button class="loc" data-extract="${esc(x.id)}">Inspect proposal passage</button>
       <p>${esc(t.gloss)}</p>
-      <div class="sect"><h3>Status</h3><p class="note">Planned. Not built yet. The proposal does not place threads in particular spheres, so v0.2 no longer does either.</p></div>`;
+      <div class="sect"><h3>Status</h3><p class="note">${adaptation ? `Partial adaptation · <a href="#sanctuary/${adaptation[0]}">${adaptation[1]}</a> in Sanctuary. The full proposal remains planned.` : "Planned · proposal only."}</p></div>`;
     wire(); mark();
   }
-  function wire() { LUX.$$("[data-node]", lectern).forEach((b) => (b.onclick = () => LUX.openNode(b.dataset.node))); }
+  function wire() { LUX.$$("[data-extract]", lectern).forEach((b) => (b.onclick = () => LUX.inspect(b.dataset.extract))); LUX.$$("[data-node]", lectern).forEach((b) => (b.onclick = () => LUX.openNode(b.dataset.node))); }
 
   build(); showSphere(0);
   LUX.views.cathedral = { show() {} };

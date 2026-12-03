@@ -1,7 +1,7 @@
 {
   "name": "lux-ordo-os",
-  "version": "0.7.0",
-  "description": "LUX ORDO OS v0.7 Atlantis Prime: a local-first symbolic knowledge graph with source-backed inquiry, Hermetic Axis studios, memory-only Sanctuary and a deterministic editorial fiction studio.",
+  "version": "1.0.0",
+  "description": "LUX ORDO OS v1.0 Living Cathedral: a local-first symbolic knowledge graph with source-backed inquiry, Hermetic Axis studios, memory-only Sanctuary and a deterministic editorial fiction studio.",
   "private": true,
   "type": "module",
   "scripts": {

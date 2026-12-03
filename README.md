@@ -1,4 +1,4 @@
-# LUX ORDO OS · v0.7 Atlantis Prime
+# LUX ORDO OS · v1.0 Living Cathedral candidate
 
 A local-first, source-backed knowledge graph of the CATHEDRAL corpus, with a deterministic inquiry engine, a council of nine interpretive lenses
 three studios for geometry, harmony and correspondence, a private Sanctuary for reflection, and an editorial fiction studio inside the First Light interface
@@ -21,6 +21,10 @@ Open `dist/index.html` directly in a browser. No server, build or network is nee
 | v0.7 Atlantis Prime | Four civilizational mirrors and three reversible editorial investigations |
 
 Current graph: 295 entries, 462 typed links (42 of them editorial), 405 passages from 18 source files in hand, 13 versioned readings.
+
+## Living Cathedral integration
+
+Open Directory from any experience to browse all implemented routes. Thread lecterns distinguish the three private contemplative adaptations from planned applications and link directly to the originating proposal passage. The source drawer returns keyboard focus on Escape. Browser Back and Forward follow public routes. The skip control moves focus to the current experience. Candidate qualification requires passing both direct-file and loopback suites.
 
 ## Oraculum
 

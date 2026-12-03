@@ -40,6 +40,13 @@
       ev.target.dataset.on = orig ? "1" : ""; ev.target.textContent = orig ? "Show plain text" : "Show the original markup";
     };
     if ($("#dr-keep", wrap)) $("#dr-keep", wrap).onclick = () => { $("#dr-keep-msg", wrap).textContent = LUX.sanctuary.keep("passage", xid) ? "Kept, in this page's memory" : "Already kept"; };
+    wrap.onkeydown = (event) => {
+      if (event.key !== "Tab") return;
+      const buttons = $$("button:not(:disabled), a[href]", wrap);
+      const first = buttons[0], last = buttons.at(-1);
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+      if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+    };
     $("button[data-close].btn", wrap).focus();
   };
   function close() { $("#drawer-wrap").innerHTML = ""; if (lastFocus && lastFocus.focus) lastFocus.focus(); }
