@@ -1,7 +1,7 @@
 {
   "name": "lux-ordo-os",
-  "version": "0.4.0",
-  "description": "LUX ORDO OS v0.3 Oraculum: a local-first, source-backed symbolic knowledge graph of the CATHEDRAL corpus with deterministic inquiry.",
+  "version": "0.4.1",
+  "description": "LUX ORDO OS v0.4.1 Celestial Choir: a local-first, source-backed symbolic knowledge graph of the CATHEDRAL corpus, with deterministic inquiry (ORACULUM) and a council of nine interpretive lenses (CHOIR).",
   "private": true,
   "type": "module",
   "scripts": {

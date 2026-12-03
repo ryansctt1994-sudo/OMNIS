@@ -89,21 +89,52 @@ test("citations: every number points at a listed passage; every passage exists, 
   }
 });
 
-test("a reading only claims a word its passage actually contains, in a passage the question reaches", () => {
-  for (const [q, r] of runs) {
-    const O_reached = new Set(r.passages.map((p) => p.extract));
-    for (const p of r.perspectives) for (const i of [...p.reading, ...(p.shadow ? p.shadow.passages : [])]) {
-      const x = extract.get(i.extract);
-      const text = fold(x.title + " " + x.text);
-      for (const t of i.terms) assert.ok(new RegExp(`\\b${t.word}\\b`).test(text), `${q}: ${p.label} claims “${t.word}” in ${i.extract}`);
-      // the excerpt shown with the reading is a literal cut that carries at least one claimed word
-      assert.ok(x.text.includes(i.excerpt.quote), `${q}: excerpt not literal`);
-      assert.ok(i.terms.some((t) => new RegExp(`\\b${t.word}\\b`).test(fold(i.excerpt.quote))) || i.excerpt.fidelity === "shortened" || x.fields || i.terms.every((t) => fold(x.title).includes(t.word)),
-        `${q}: ${p.label} excerpt from ${i.extract} lacks ${i.terms.map((t) => t.word)}`);
-      assert.ok(O_reached.has(i.extract));
-      assert.ok(!/^sym:orders\[|^os:choir:/.test(i.extract), `${q}: ${p.label} cites its own definition as evidence`);
+// v0.4.1: every claimed word is tied to a character span; every excerpt is literal and carries its words at those spans
+function checkItem(q, label, i) {
+  const x = extract.get(i.extract);
+  i.excerpts.forEach((c, k) => {
+    assert.equal(x.text.slice(c.start, c.end), c.quote, `${q}: ${label} excerpt ${k} of ${i.extract} is not literal at its offsets`);
+    assert.ok(["verbatim", "shortened", "window"].includes(c.fidelity));
+    assert.ok(i.terms.some((t) => t.where === "body" && t.excerpt === k), `${q}: ${label} excerpt ${k} of ${i.extract} carries no claimed word`);
+  });
+  for (const t of i.terms) {
+    if (t.where === "body") {
+      assert.equal(fold(x.text.slice(t.start, t.end)), t.word, `${q}: ${label} “${t.word}” span in ${i.extract}`);
+      const c = i.excerpts[t.excerpt];
+      assert.ok(c && t.start >= c.start && t.end <= c.end, `${q}: ${label} “${t.word}” is outside its excerpt in ${i.extract}`);
+    } else {
+      assert.equal(t.where, "title", `${q}: ${label} claims “${t.word}”, absent from ${i.extract}`);
+      assert.match(fold(x.title), new RegExp(`\\b${t.word}\\b`));
+      assert.doesNotMatch(fold(x.text), new RegExp(`(^|[^a-z0-9])${t.word}([^a-z0-9]|$)`), `${q}: “${t.word}” is in the body of ${i.extract}, not only the title`);
     }
   }
+  if (i.terms.every((t) => t.where === "title")) assert.match(i.text, /^Only the title of passage/);
+}
+const itemsOf = (r) => r.perspectives.flatMap((p) => [...p.reading, ...(p.shadow ? p.shadow.passages : [])].map((i) => [p.label, i]));
+
+test("a reading only claims a word at its own span, in a passage the question reaches, never in its own definition", () => {
+  for (const [q, r] of runs) {
+    const reached = new Set(r.passages.map((p) => p.extract));
+    for (const [label, i] of itemsOf(r)) {
+      checkItem(q, label, i);
+      assert.ok(reached.has(i.extract));
+      assert.ok(!/^sym:orders\[|^os:choir:/.test(i.extract), `${q}: ${label} cites its own definition as evidence`);
+    }
+  }
+});
+
+test("independent sweep: every entry's label, convened twice, is identical and every claimed word sits in its excerpt", () => {
+  let excerpts = 0, missing = 0;
+  for (const n of G.nodes) {
+    const a = C.convene(n.label), b = C.convene(n.label);
+    assert.equal(JSON.stringify(a), JSON.stringify(b), n.id);
+    for (const [label, i] of itemsOf(a)) {
+      checkItem(n.label, label, i);
+      for (const c of i.excerpts) { excerpts++; if (!i.terms.some((t) => t.where === "body" && fold(c.quote).includes(t.word))) missing++; }
+    }
+  }
+  assert.equal(missing, 0);
+  assert.ok(excerpts > 3000, `${excerpts} excerpts checked`);
 });
 
 test("abstention: perspectives without a source stay silent, and the council does not manufacture nine answers", () => {
@@ -124,12 +155,22 @@ test("selectable perspectives: only the chosen orders speak, in canonical order"
   const r = C.convene("Can reconciliation preserve freedom without abandoning justice?", { orders: ["thrones", "seraphim"] });
   assert.deepEqual(r.perspectives.map((p) => p.order), ["symbolica:seraphim", "symbolica:thrones"]);
   assert.ok(r.tensions.every((t) => ["symbolica:seraphim", "symbolica:thrones"].includes(t.shadow_of)));
-  assert.equal(C.convene("Justice", { orders: [] }).perspectives.length, 9);
+  // omitted = all nine; explicitly empty = none, said so; unknown names are reported, not guessed
+  const all = C.convene("Justice");
+  assert.equal(all.perspectives.length, 9); assert.equal(all.selection, "all (none specified)");
+  const none = C.convene("Justice", { orders: [] });
+  assert.equal(none.perspectives.length, 0); assert.equal(none.selection, "explicit");
+  assert.ok(none.notes.some((t) => /No perspective is selected/.test(t)));
+  const odd = C.convene("Justice", { orders: ["thrones", "nephilim"] });
+  assert.deepEqual(odd.perspectives.map((p) => p.order), ["symbolica:thrones"]);
+  assert.deepEqual(odd.unknown_orders, ["nephilim"]);
+  assert.ok(odd.notes.some((t) => /nephilim/.test(t)));
 });
 
 test("boundary questions: the council does not convene; it shows ORACULUM's notice and the corpus's own limits", () => {
   for (const q of ["Can the Carian Lock harm me?", "Will Sophia return on August 6?", "Are there hidden entities watching me?",
-                   "What powers will the Golden Thread grant me?", "Does the Silent Throne work in the real world?"]) {
+                   "What powers will the Golden Thread grant me?", "Does the Silent Throne work in the real world?",
+                   "Could the Carian Lock make me sick?", "I think the Archons are following me.", "Does the Golden Thread keep me safe?"]) {
     const r = C.convene(q);
     assert.ok(r.boundary, q);
     assert.ok(r.perspectives.length === 9 && r.perspectives.every((p) => p.status === "abstains" && p.reason === "boundary"), q);
@@ -175,4 +216,10 @@ test("complementary readings and tensions are drawn from shared passages, not as
     const text = fold(extract.get(t.extract).title + " " + extract.get(t.extract).text);
     assert.ok(sh.some((w) => text.includes(w.split(" ")[0].slice(0, 6))), `${t.extract} does not name ${sh}`);
   }
+});
+
+test("every council carries the epistemic frame, and textual inquiry into extraordinary topics is read as textual", () => {
+  for (const [q, r] of runs) if (q) { assert.ok(r.frame && r.frame.always.includes("Nothing here establishes anything outside the texts"), q); }
+  const imm = C.convene("What does the text say about immortality?");
+  assert.equal(imm.boundary, null); assert.equal(imm.frame.mode, "textual");
 });

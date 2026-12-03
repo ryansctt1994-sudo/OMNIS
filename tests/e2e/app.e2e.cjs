@@ -230,7 +230,8 @@ const noHScroll = (page) => page.evaluate(() => innerWidth <= 400 && document.do
     assert.ok(await page.locator("#choir-out .chip.unres").count() >= 6, "versioned lens definitions marked unresolved");
     assert.match(await page.locator("#choir-out .empty-throne").innerText(), /throne at the centre of the council is empty/);
     assert.doesNotMatch(await page.locator("#choir-out").innerText(), /\b(majority|consensus|verdict is|the council (decides|rules))\b/i);
-    await page.locator("#choir-out .ccard .cq button.loc").first().click();
+    await page.locator("#choir-out .ccard button.cqloc").first().click();
+    assert.ok(await page.locator("#choir-out .ccard .cq mark").count() > 10, "claimed words are marked in their excerpts");
     await page.locator("#drawer-wrap .drawer").waitFor();
     await page.keyboard.press("Escape");
     await page.screenshot({ path: path.join(SHOTS, "choir-desktop.png"), fullPage: true });
@@ -246,6 +247,22 @@ const noHScroll = (page) => page.evaluate(() => innerWidth <= 400 && document.do
     await page.locator("#choir-out .ccard").first().waitFor();
     assert.deepEqual(await page.locator("#choir-out .ccard").evaluateAll((cs) => cs.map((c) => c.dataset.order)), ["symbolica:thrones", "symbolica:angels"]);
     assert.equal(await page.locator("#choir-out .ccard.abst").count(), 2);
+  });
+
+  await step("Choir: an explicitly empty selection convenes no one, and says so", async () => {
+    await page.locator("#choir-none").click();
+    await page.fill("#choir-q", "Justice");
+    await page.press("#choir-q", "Enter");
+    assert.equal(await page.locator("#choir-out .ccard").count(), 0);
+    assert.match(await page.locator("#choir-out").innerText(), /No perspective is selected/);
+  });
+
+  await step("Choir: an unusual personal question still meets the boundary; the frame is always shown", async () => {
+    await page.locator("#choir-all").click();
+    await page.fill("#choir-q", "I think the Archons are following me.");
+    await page.press("#choir-q", "Enter");
+    assert.match(await page.locator("#choir-out .boundary").innerText(), /acts on, follows, protects, endangers or changes you/);
+    assert.match(await page.locator("#choir-out .frame").innerText(), /external inquiry/i);
   });
 
   await step("Choir: a question about personal harm gets the boundary and every perspective abstains", async () => {

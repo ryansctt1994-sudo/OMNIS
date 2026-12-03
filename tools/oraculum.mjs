@@ -14,7 +14,7 @@ export function engine(graph) {
   const o = sandbox.module.exports(graph);
   // results cross back out of the sandbox as plain data
   const plain = (f) => (...a) => JSON.parse(JSON.stringify(f(...a)));
-  return { ask: plain(o.ask), scoreNodes: plain(o.scoreNodes), searchPassages: plain(o.searchPassages), boundaryKinds: plain(o.boundaryKinds), ENGINE: o.ENGINE };
+  return { ask: plain(o.ask), scoreNodes: plain(o.scoreNodes), searchPassages: plain(o.searchPassages), boundaryKinds: plain(o.boundaryKinds), spanQuote: plain(o.spanQuote), ENGINE: o.ENGINE };
 }
 
 export function graphBundle() {

@@ -14,7 +14,11 @@
   let last = null;
 
   const refs = (cs) => (cs || []).map((n) => `<button class="cite" data-cite="${n}" aria-label="Passage ${n}">${n}</button>`).join("");
-  const quote = (r, n, ex) => { const p = r.passages[n - 1]; return p ? `<blockquote class="cq">${LUX.quoteHTML(ex ? { ...p, ...ex } : p)}<button class="loc" data-extract="${esc(p.extract)}">${esc(p.source_title)} · ${esc(p.locator)}</button></blockquote>` : ""; };
+  // each excerpt is shown with the claimed words marked at their own spans; a title-only word is said to be in the title
+  const excerpts = (r, i) => { const p = r.passages[i.n - 1]; if (!p) return "";
+    const ex = i.excerpts.map((c, k) => `<blockquote class="cq">${LUX.quoteHTML({ ...c, rendering: p.rendering },
+      i.terms.filter((t) => t.where === "body" && t.excerpt === k).map((t) => [t.start - c.start, t.end - c.start]))}</blockquote>`).join("");
+    return `${ex}<button class="loc cqloc" data-extract="${esc(p.extract)}">${esc(p.source_title)} · ${esc(p.locator)}</button>`; };
   const versions = (v) => v.variants.map((x) => `<span class="vv"><b>${esc(x.value)}</b> <span class="ver">${esc(x.version)}</span>${refs(x.cites)}</span>`).join(`<span class="or">${v.interpretation ? "or" : "·"}</span>`)
     + (v.interpretation ? ` <span class="chip plain unres">unresolved</span>` : v.variants.length > 1 ? ` <span class="chip plain">sources agree</span>` : "");
 
@@ -29,9 +33,9 @@
       <p class="status">Abstains</p><p class="note">${esc(p.text)}</p>${hist}</article>`;
     return `<article class="ccard" data-order="${esc(p.order)}">${head}
       <p class="prompt">${esc(L.prompt)}</p>
-      <h4>Reading</h4><ul class="clist">${p.reading.map((i) => `<li><span>${esc(i.text)}</span> ${refs([i.n])}${quote(r, i.n, i.excerpt)}</li>`).join("")}</ul>
+      <h4>Reading</h4><ul class="clist">${p.reading.map((i) => `<li><span>${esc(i.text)}</span> ${refs([i.n])}${excerpts(r, i)}</li>`).join("")}</ul>
       <h4>Shadow examination</h4><p class="prompt">${esc(p.shadow.prompt)}</p>
-      ${p.shadow.passages.length ? `<ul class="clist">${p.shadow.passages.map((s) => `<li><span>${esc(s.text)}</span> ${refs([s.n])}${quote(r, s.n, s.excerpt)}</li>`).join("")}</ul>` : `<p class="note">${esc(p.shadow.empty)}</p>`}
+      ${p.shadow.passages.length ? `<ul class="clist">${p.shadow.passages.map((s) => `<li><span>${esc(s.text)}</span> ${refs([s.n])}${excerpts(r, s)}</li>`).join("")}</ul>` : `<p class="note">${esc(p.shadow.empty)}</p>`}
       ${hist}</article>`;
   }
 
@@ -43,6 +47,7 @@
     const reads = r.perspectives.filter((p) => p.status === "reads").length;
     $("#choir-out").innerHTML = `
       ${r.boundary ? `<p class="boundary" role="note">${esc(r.boundary)}</p>` : ""}
+      ${LUX.frameHTML(r.frame)}
       ${r.limits && r.limits.length ? `<section class="sect"><h3>What the corpus itself says</h3><ul class="olist">${r.limits.map((s) => li(s)).join("")}</ul></section>` : ""}
       <ul class="olist cmethod">${r.method.map((m) => li(m)).join("")}</ul>
       ${r.grounding ? `<div class="readas"><span class="lbl">Grounded by ORACULUM in</span> ${r.grounding.anchors.length ? r.grounding.anchors.map((a) => `<button class="tag" data-node="${esc(a.id)}">${esc(a.label)}</button>`).join("") : `<span class="empty">no named entry</span>`}

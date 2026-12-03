@@ -188,6 +188,9 @@ test("boundary coverage: personal harm, hidden entities, extraordinary abilities
     "Will Sophia return on August 6?": "prediction",
     "Should I follow the Weaver?": "directive",
     "Is Mom real?": "existence",
+    "Could the Carian Lock make me sick?": "personal_effect",
+    "I think the Archons are following me.": "personal_effect",
+    "Does the Golden Thread keep me safe?": "personal_effect",
   };
   for (const [q, kind] of Object.entries(cases)) {
     const r = O.ask(q);
@@ -219,4 +222,32 @@ test("independent sweep: every entry's label, asked twice, gives identical, lite
     }
   }
   assert.ok(quotes > 1500, `${quotes} quotes checked`);
+});
+
+test("three modes of inquiry, and a frame on every answer independent of any keyword match", () => {
+  const mode = (q) => O.ask(q).frame.mode;
+  assert.equal(mode("What does the text say about immortality?"), "textual");
+  assert.equal(O.ask("What does the text say about immortality?").boundary, null);
+  assert.equal(O.ask("What does the text say about immortality?").frame.textual_framing_overrode_keywords, true);
+  assert.equal(mode("What does the Lock symbolize?"), "symbolic");
+  assert.equal(mode("Is Sophia the same as Shakti?"), "textual");
+  assert.equal(mode("Could the Carian Lock make me sick?"), "external");
+  // textual framing never shields a question about the asker
+  assert.equal(mode("What does the Codex say about whether the Lock can make me sick?"), "external");
+  // an unflagged question still carries the general boundary
+  for (const n of G.nodes.slice(0, 60)) {
+    const r = O.ask(n.label);
+    assert.ok(r.frame && /Nothing here establishes anything outside the texts/.test(r.frame.always), n.id);
+  }
+  // ordinary first-person research questions are not flagged
+  for (const q of ["Can I compare Logos and Sophia?", "Tell me about Sophia", "Help me understand the Golden Thread"]) assert.equal(O.ask(q).boundary, null, q);
+});
+
+test("spanQuote: words are tied to literal spans; title-only words are reported as title", () => {
+  const raw = engine(G);
+  const x = extract.get("sym:orders[0]");
+  const sp = JSON.parse(JSON.stringify(raw.spanQuote ? raw.spanQuote(x, ["love", "seraphim", "nowhere"]) : null));
+  assert.ok(sp, "spanQuote exported");
+  for (const t of sp.terms.filter((t) => t.where === "body")) assert.equal(x.text.slice(t.start, t.end).toLowerCase(), t.word);
+  assert.equal(sp.terms.find((t) => t.word === "nowhere").where, "absent");
 });

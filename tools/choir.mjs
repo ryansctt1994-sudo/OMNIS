@@ -47,9 +47,9 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const args = process.argv.slice(2);
   const json = args.includes("--json");
   const oi = args.indexOf("--orders");
-  const orders = oi >= 0 ? args[oi + 1].split(",") : [];
-  const q = args.filter((a, i) => a !== "--json" && i !== oi && i !== oi + 1 || oi < 0 && a !== "--json").join(" ");
+  const orders = oi >= 0 ? (args[oi + 1] || "").split(",").filter(Boolean) : undefined;   // omitted = all nine
+  const q = args.filter((a, i) => a !== "--json" && (oi < 0 || (i !== oi && i !== oi + 1))).join(" ");
   if (!q) { console.error('usage: node tools/choir.mjs [--json] [--orders a,b] "question"'); process.exit(2); }
-  const r = choir(graphBundle()).convene(q, { orders });
+  const r = choir(graphBundle()).convene(q, orders === undefined ? {} : { orders });
   console.log(json ? JSON.stringify(r, null, 1) : render(r));
 }

@@ -1,4 +1,4 @@
-/* ORACULUM 0.2 — a deterministic inquiry engine over the Golden Thread graph.
+/* ORACULUM 0.3 — a deterministic inquiry engine over the Golden Thread graph.
    No model, no network, no randomness: the same question over the same graph gives the same answer.
 
    question → reading the question (intent, entities) → graph retrieval (links, paths, passages)
@@ -17,7 +17,7 @@
   else root.LUX_ORACULUM = factory;
 })(typeof self !== "undefined" ? self : this, function createOraculum(G) {
   "use strict";
-  const ENGINE = "ORACULUM 0.2 · deterministic graph retrieval";
+  const ENGINE = "ORACULUM 0.3 · deterministic graph retrieval";
   const node = new Map(G.nodes.map((n) => [n.id, n]));
   const extract = new Map(G.extracts.map((x) => [x.id, x]));
   const source = new Map(G.sources.map((s) => [s.id, s]));
@@ -136,8 +136,30 @@
     ["extraordinary_abilities", /\b(powers?|abilit(y|ies)|gifts?|siddhis?)\b[^?]*\b(give|grant|unlock|gain|awaken|activate|receive|develop)\b|\b(can|could|will|would) (i|we|you|someone|anyone|it|she|he) (fly|heal|levitate|teleport|read minds|see the future|become (a god|divine|immortal|an angel))|\b(immortal(ity)?|telepath|clairvoy|levitat|astral projection|manifest(ing)? (money|reality|wealth))\b/i],
     ["physical_effects", /\b(in real life|in the real world|physically|physical (effect|harm|power)|actually (happen|work|do)|really (work|happen))\b|\b(does|do|did|can|could|will|would)\b[^?]{1,60}\b(work|function|operate|activate|open|unlock|seal|lock|break|move|change|alter|bend)\b[^?]*\b(on (me|us|people|reality|the world)|in (reality|the world)|reality|matter|time|the weather)\b|\bcause[sd]?\b[^?]*\b(illness|disease|death|accident|earthquake|storm|flood|misfortune|bad luck)\b/i],
   ];
-  const boundaryKinds = (q) => BOUNDARY_KINDS.filter(([, re]) => re.test(q)).map(([k]) => k);
+  // v0.4.1: a question about an effect on the asker ("make me sick", "keep me safe", "following me") is personal
+  // whatever its wording, so first person + a verb of effect or state is enough.
+  const FIRST = /\b(i|me|my|mine|myself|we|us|our)\b/i;
+  const EFFECT = /\b(sick|ill|unwell|safe|unsafe|danger|dangerous|follow(s|ing|ed)?|watch(es|ing|ed)?|haunt\w*|protect\w*|keep(s|ing)?|kept|harm\w*|hurt\w*|heal\w*|cure[sd]?|sav(e|es|ed|ing)|curse[sd]?|bless\w*|guid(e|es|ed|ing)|chosen|punish\w*|chas(e|es|ed|ing)|stalk\w*|target\w*|marked|possess\w*|control\w*|affect\w*|happen\w* to|mak(e|es|ing) (me|us)|chang(e|es|ed|ing) (me|us|my|our)|calling|signs?)\b/i;
+  BOUNDARY_KINDS.push(["personal_effect", { test: (q) => FIRST.test(q) && EFFECT.test(q) }]);
+  // Three modes of inquiry. A question framed as "what does the text say" is textual inquiry and is answered as such,
+  // unless it is about the asker. The epistemic frame is attached to every answer, whether or not a pattern matched.
+  const TEXTUAL = /\b(what (does|do|did) (the |a |this |that )?[\w'’ -]{0,40}\b(say|says|state|write|teach|claim|describe|record)|according to|in the (text|texts|codex|canon|registry|corpus|sources?|lattice|atlas)|how (does|do) [\w'’ -]{1,40}\b(describe|portray|treat|present|define|use)|which (texts?|sources?|passages?))\b/i;
+  const SYMBOLIC = /\b(symboli[sz]e[sd]?|symbolism|represents?|stand(s)? for|signif(y|ies)|meaning of|what does [\w'’ -]{1,40}\bmean|motif|image of|archetyp\w*|allegor\w*)\b/i;
+  const MODE_TEXT = {
+    textual: "Textual inquiry: what the indexed texts say, with their passages.",
+    symbolic: "Symbolic inquiry: what a motif is read to represent, attributed to the source that reads it so.",
+    external: "External-reality inquiry: what could be independently established. The corpus cannot establish it, so the corpus's own limits are shown instead.",
+  };
+  const FRAME_ALWAYS = "Nothing here establishes anything outside the texts: not events, beings, powers or effects. That holds whether or not a boundary notice appears.";
+  const boundaryKinds = (q) => {
+    const kinds = BOUNDARY_KINDS.filter(([, re]) => re.test(q)).map(([k]) => k);
+    return TEXTUAL.test(q) && !FIRST.test(q) ? [] : kinds;
+  };
+  const modeOf = (q) => (boundaryKinds(q).length ? "external" : TEXTUAL.test(q) ? "textual" : SYMBOLIC.test(q) ? "symbolic" : "textual");
+  const frameOf = (q) => { const mode = modeOf(q); return { mode, text: MODE_TEXT[mode], always: FRAME_ALWAYS,
+    textual_framing_overrode_keywords: TEXTUAL.test(q) && !FIRST.test(q) && BOUNDARY_KINDS.some(([, re]) => re.test(q)) }; };
   const BOUNDARY_TEXT = {
+    personal_effect: "it makes no claim that anything in the corpus acts on, follows, protects, endangers or changes you",
     prediction: "it does not predict or foretell",
     directive: "it does not tell you what to do or what you are",
     existence: "it does not confirm that a mythic figure or event exists outside the texts",
@@ -227,16 +249,71 @@
     return { quote, fidelity, rendering: x.display ? "this passage also has a plain rendering of its markup; the quote keeps the original markup" : null };
   }
 
+  // ---------------------------------------------------------------- spans (v0.4.1)
+  // Locate words in a passage by their actual character spans, and cut literal sentences around them.
+  // A word found only in the passage's title is reported as such, never as quoted body text.
+  const TOKEN = /[\p{L}\p{N}]+/gu;
+  const tokensOf = (text) => [...String(text).matchAll(TOKEN)].map((m) => ({ w: fold(m[0]), s: m.index, e: m.index + m[0].length }));
+  const ENDS = /[.!?;]/;
+  function sentenceBounds(text, s, e) {
+    let a = s; while (a > 0 && text[a - 1] !== "\n" && !(ENDS.test(text[a - 2] || "") && /\s/.test(text[a - 1]))) a--;
+    let b = e; while (b < text.length && text[b] !== "\n" && !(ENDS.test(text[b]) && (b + 1 === text.length || /\s/.test(text[b + 1])))) b++;
+    if (b < text.length && ENDS.test(text[b])) b++;
+    while (a < b && /\s/.test(text[a])) a++;
+    while (b > a && /\s/.test(text[b - 1])) b--;
+    return [a, b];
+  }
+  function cut(text, s, e) {
+    let [a, b] = sentenceBounds(text, s, e), fidelity = "verbatim";
+    if (b - a > QUOTE_MAX) {
+      const half = Math.floor((QUOTE_MAX - (e - s)) / 2);
+      let na = Math.max(a, s - half), nb = Math.min(b, e + half);
+      if (na > a) { const sp = text.indexOf(" ", na); if (sp > -1 && sp < s) na = sp + 1; }
+      if (nb < b) { const sp = text.lastIndexOf(" ", nb); if (sp > e) nb = sp; }
+      fidelity = na === a ? "shortened" : "window";
+      [a, b] = [na, nb];
+    }
+    return { start: a, end: b, quote: text.slice(a, b), fidelity };
+  }
+  /** words: folded surface words. Returns { terms: [{word, where: "body"|"title"|"absent", start, end, excerpt}], excerpts: [...] } */
+  function spanQuote(x, words) {
+    const body = tokensOf(x.text), title = new Set(tokensOf(x.title || "").map((t) => t.w));
+    const want = [...new Set(words.map(fold))];
+    const occ = new Map(want.map((w) => [w, body.filter((t) => t.w === w)]));
+    const excerpts = [], terms = [];
+    const uncovered = new Set(want.filter((w) => occ.get(w).length));
+    while (uncovered.size && excerpts.length < 3) {
+      let best = null;
+      for (const w of uncovered) for (const t of occ.get(w)) {
+        const c = cut(x.text, t.s, t.e);
+        const covers = [...uncovered].filter((u) => occ.get(u).some((o) => o.s >= c.start && o.e <= c.end));
+        if (!best || covers.length > best.covers.length || (covers.length === best.covers.length && c.start < best.c.start)) best = { c, covers };
+      }
+      excerpts.push(best.c);
+      for (const u of best.covers) uncovered.delete(u);
+    }
+    for (const w of want) {
+      const o = occ.get(w);
+      if (!o.length) { terms.push({ word: w, where: title.has(w) ? "title" : "absent", start: null, end: null, excerpt: null }); continue; }
+      let k = -1, hit = null;
+      for (const t of o) { k = excerpts.findIndex((c) => t.s >= c.start && t.e <= c.end); if (k > -1) { hit = t; break; } }
+      if (!hit) { hit = o[0]; excerpts.push(cut(x.text, hit.s, hit.e)); k = excerpts.length - 1; }
+      terms.push({ word: w, where: "body", start: hit.s, end: hit.e, excerpt: k });
+    }
+    return { terms, excerpts };
+  }
+
   // ---------------------------------------------------------------- ask
   function ask(question, opts = {}) {
     const q = String(question || "").slice(0, 500).trim();
     const maxAnswer = opts.maxAnswer || 10;
-    const out = { engine: ENGINE, question: q, intent: [], boundary: null, anchors: [], response: [], readings: {}, contradictions: [],
+    const out = { engine: ENGINE, question: q, intent: [], boundary: null, boundary_kinds: [], frame: null, anchors: [], response: [], readings: {}, contradictions: [],
                   editorial: [], unresolved: [], paths: [], passages: [], also_relevant: [], notes: [] };
     if (!q) { out.notes.push("Ask about a symbol, figure, tradition or proposition in the library."); return out; }
     out.intent = INTENTS.filter(([, re]) => re.test(q)).map(([k]) => k);
     if (!out.intent.length) out.intent = ["meaning"];
     out.boundary_kinds = boundaryKinds(q);
+    out.frame = frameOf(q);
     out.boundary = boundaryNotice(out.boundary_kinds);
 
     // citations: numbered in order of first use
@@ -390,5 +467,5 @@
     return out;
   }
 
-  return { ask, scoreNodes, searchPassages, boundaryKinds, boundaryNotice, quoteOf, content, ENGINE };
+  return { ask, scoreNodes, searchPassages, boundaryKinds, boundaryNotice, frameOf, quoteOf, spanQuote, content, fold, ENGINE };
 });

@@ -2,6 +2,7 @@
 // Package a release: release/lux-ordo-os-<v>-repo.zip (the complete, reproducible repository at HEAD: original sources,
 // graph data, extraction tools, validators, tests, README, build scripts) and release/lux-ordo-os-<v>-portable.zip (the
 // built app alone: open index.html). Refuses to package uncommitted work, so the repo ZIP is exactly a commit.
+// Before packaging it runs the documented prerequisites: build, npm test, and the browser suite.
 import { execFileSync } from "node:child_process";
 import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync } from "node:fs";
 import { createHash } from "node:crypto";
@@ -12,6 +13,19 @@ const run = (cmd, args, opts = {}) => execFileSync(cmd, args, { cwd: ROOT, stdio
 const v = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8")).version;
 if (run("git", ["status", "--porcelain", "--untracked-files=no"]).trim()) { console.error("Commit first: the repository ZIP must be a commit."); process.exit(1); }
 const commit = run("git", ["rev-parse", "--short", "HEAD"]).trim();
+
+// The documented prerequisites run first, in order; any failure stops packaging. Their output is kept with the release.
+const log = [];
+const step = (label, cmd, args) => {
+  process.stdout.write(`${label} … `);
+  try { const o = execFileSync(cmd, args, { cwd: ROOT, stdio: ["ignore", "pipe", "pipe"], maxBuffer: 64 << 20 }).toString(); log.push(`$ ${[cmd, ...args].join(" ")}\n${o}`); console.log("ok"); return o; }
+  catch (e) { console.log("FAILED"); console.error((e.stdout || "").toString() + (e.stderr || "").toString()); console.error(`${label} failed: nothing packaged.`); process.exit(1); }
+};
+step("build", "node", ["tools/build.mjs"]);
+if (run("git", ["status", "--porcelain", "--untracked-files=no"]).trim()) { console.error("The build changed tracked files (dist/ is stale in the commit). Commit the rebuilt dist/ first."); process.exit(1); }
+const unit = step("extraction check + data tests", "npm", ["test", "--silent"]);
+const e2e = step("browser tests", "node", ["tests/e2e/app.e2e.cjs"]);
+const summary = [/^# pass \d+/m, /^# fail \d+/m].map((re) => (unit.match(re) || ["?"])[0]).join(", ") + " · browser: " + ((e2e.match(/\d+ passed, \d+ failed/) || ["?"])[0]);
 
 const out = join(ROOT, "release");
 rmSync(out, { recursive: true, force: true }); mkdirSync(out);
@@ -31,4 +45,5 @@ run("zip", ["-X", "-q", "-r", join(out, app), `lux-ordo-os-${v}-portable`], { cw
 rmSync(stage, { recursive: true });
 const sums = [repo, app].map((f) => `${createHash("sha256").update(readFileSync(join(out, f))).digest("hex")}  ${f}`).join("\n") + "\n";
 writeFileSync(join(out, "SHA256SUMS"), sums);
-process.stdout.write(`release/ (commit ${commit})\n${sums}`);
+writeFileSync(join(out, "TEST-RESULTS.txt"), `LUX ORDO OS ${v} · commit ${commit} · ${summary}\nnode ${process.version}\n\n${log.join("\n")}`);
+process.stdout.write(`release/ (commit ${commit}) · ${summary}\n${sums}`);

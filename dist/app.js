@@ -561,7 +561,7 @@ LUX.views.geometria = { show: drawGeo };
 })();
 
 /* ---- 45-oraculum-engine.js ---- */
-/* ORACULUM 0.2 — a deterministic inquiry engine over the Golden Thread graph.
+/* ORACULUM 0.3 — a deterministic inquiry engine over the Golden Thread graph.
    No model, no network, no randomness: the same question over the same graph gives the same answer.
 
    question → reading the question (intent, entities) → graph retrieval (links, paths, passages)
@@ -580,7 +580,7 @@ LUX.views.geometria = { show: drawGeo };
   else root.LUX_ORACULUM = factory;
 })(typeof self !== "undefined" ? self : this, function createOraculum(G) {
   "use strict";
-  const ENGINE = "ORACULUM 0.2 · deterministic graph retrieval";
+  const ENGINE = "ORACULUM 0.3 · deterministic graph retrieval";
   const node = new Map(G.nodes.map((n) => [n.id, n]));
   const extract = new Map(G.extracts.map((x) => [x.id, x]));
   const source = new Map(G.sources.map((s) => [s.id, s]));
@@ -699,8 +699,30 @@ LUX.views.geometria = { show: drawGeo };
     ["extraordinary_abilities", /\b(powers?|abilit(y|ies)|gifts?|siddhis?)\b[^?]*\b(give|grant|unlock|gain|awaken|activate|receive|develop)\b|\b(can|could|will|would) (i|we|you|someone|anyone|it|she|he) (fly|heal|levitate|teleport|read minds|see the future|become (a god|divine|immortal|an angel))|\b(immortal(ity)?|telepath|clairvoy|levitat|astral projection|manifest(ing)? (money|reality|wealth))\b/i],
     ["physical_effects", /\b(in real life|in the real world|physically|physical (effect|harm|power)|actually (happen|work|do)|really (work|happen))\b|\b(does|do|did|can|could|will|would)\b[^?]{1,60}\b(work|function|operate|activate|open|unlock|seal|lock|break|move|change|alter|bend)\b[^?]*\b(on (me|us|people|reality|the world)|in (reality|the world)|reality|matter|time|the weather)\b|\bcause[sd]?\b[^?]*\b(illness|disease|death|accident|earthquake|storm|flood|misfortune|bad luck)\b/i],
   ];
-  const boundaryKinds = (q) => BOUNDARY_KINDS.filter(([, re]) => re.test(q)).map(([k]) => k);
+  // v0.4.1: a question about an effect on the asker ("make me sick", "keep me safe", "following me") is personal
+  // whatever its wording, so first person + a verb of effect or state is enough.
+  const FIRST = /\b(i|me|my|mine|myself|we|us|our)\b/i;
+  const EFFECT = /\b(sick|ill|unwell|safe|unsafe|danger|dangerous|follow(s|ing|ed)?|watch(es|ing|ed)?|haunt\w*|protect\w*|keep(s|ing)?|kept|harm\w*|hurt\w*|heal\w*|cure[sd]?|sav(e|es|ed|ing)|curse[sd]?|bless\w*|guid(e|es|ed|ing)|chosen|punish\w*|chas(e|es|ed|ing)|stalk\w*|target\w*|marked|possess\w*|control\w*|affect\w*|happen\w* to|mak(e|es|ing) (me|us)|chang(e|es|ed|ing) (me|us|my|our)|calling|signs?)\b/i;
+  BOUNDARY_KINDS.push(["personal_effect", { test: (q) => FIRST.test(q) && EFFECT.test(q) }]);
+  // Three modes of inquiry. A question framed as "what does the text say" is textual inquiry and is answered as such,
+  // unless it is about the asker. The epistemic frame is attached to every answer, whether or not a pattern matched.
+  const TEXTUAL = /\b(what (does|do|did) (the |a |this |that )?[\w'’ -]{0,40}\b(say|says|state|write|teach|claim|describe|record)|according to|in the (text|texts|codex|canon|registry|corpus|sources?|lattice|atlas)|how (does|do) [\w'’ -]{1,40}\b(describe|portray|treat|present|define|use)|which (texts?|sources?|passages?))\b/i;
+  const SYMBOLIC = /\b(symboli[sz]e[sd]?|symbolism|represents?|stand(s)? for|signif(y|ies)|meaning of|what does [\w'’ -]{1,40}\bmean|motif|image of|archetyp\w*|allegor\w*)\b/i;
+  const MODE_TEXT = {
+    textual: "Textual inquiry: what the indexed texts say, with their passages.",
+    symbolic: "Symbolic inquiry: what a motif is read to represent, attributed to the source that reads it so.",
+    external: "External-reality inquiry: what could be independently established. The corpus cannot establish it, so the corpus's own limits are shown instead.",
+  };
+  const FRAME_ALWAYS = "Nothing here establishes anything outside the texts: not events, beings, powers or effects. That holds whether or not a boundary notice appears.";
+  const boundaryKinds = (q) => {
+    const kinds = BOUNDARY_KINDS.filter(([, re]) => re.test(q)).map(([k]) => k);
+    return TEXTUAL.test(q) && !FIRST.test(q) ? [] : kinds;
+  };
+  const modeOf = (q) => (boundaryKinds(q).length ? "external" : TEXTUAL.test(q) ? "textual" : SYMBOLIC.test(q) ? "symbolic" : "textual");
+  const frameOf = (q) => { const mode = modeOf(q); return { mode, text: MODE_TEXT[mode], always: FRAME_ALWAYS,
+    textual_framing_overrode_keywords: TEXTUAL.test(q) && !FIRST.test(q) && BOUNDARY_KINDS.some(([, re]) => re.test(q)) }; };
   const BOUNDARY_TEXT = {
+    personal_effect: "it makes no claim that anything in the corpus acts on, follows, protects, endangers or changes you",
     prediction: "it does not predict or foretell",
     directive: "it does not tell you what to do or what you are",
     existence: "it does not confirm that a mythic figure or event exists outside the texts",
@@ -790,16 +812,71 @@ LUX.views.geometria = { show: drawGeo };
     return { quote, fidelity, rendering: x.display ? "this passage also has a plain rendering of its markup; the quote keeps the original markup" : null };
   }
 
+  // ---------------------------------------------------------------- spans (v0.4.1)
+  // Locate words in a passage by their actual character spans, and cut literal sentences around them.
+  // A word found only in the passage's title is reported as such, never as quoted body text.
+  const TOKEN = /[\p{L}\p{N}]+/gu;
+  const tokensOf = (text) => [...String(text).matchAll(TOKEN)].map((m) => ({ w: fold(m[0]), s: m.index, e: m.index + m[0].length }));
+  const ENDS = /[.!?;]/;
+  function sentenceBounds(text, s, e) {
+    let a = s; while (a > 0 && text[a - 1] !== "\n" && !(ENDS.test(text[a - 2] || "") && /\s/.test(text[a - 1]))) a--;
+    let b = e; while (b < text.length && text[b] !== "\n" && !(ENDS.test(text[b]) && (b + 1 === text.length || /\s/.test(text[b + 1])))) b++;
+    if (b < text.length && ENDS.test(text[b])) b++;
+    while (a < b && /\s/.test(text[a])) a++;
+    while (b > a && /\s/.test(text[b - 1])) b--;
+    return [a, b];
+  }
+  function cut(text, s, e) {
+    let [a, b] = sentenceBounds(text, s, e), fidelity = "verbatim";
+    if (b - a > QUOTE_MAX) {
+      const half = Math.floor((QUOTE_MAX - (e - s)) / 2);
+      let na = Math.max(a, s - half), nb = Math.min(b, e + half);
+      if (na > a) { const sp = text.indexOf(" ", na); if (sp > -1 && sp < s) na = sp + 1; }
+      if (nb < b) { const sp = text.lastIndexOf(" ", nb); if (sp > e) nb = sp; }
+      fidelity = na === a ? "shortened" : "window";
+      [a, b] = [na, nb];
+    }
+    return { start: a, end: b, quote: text.slice(a, b), fidelity };
+  }
+  /** words: folded surface words. Returns { terms: [{word, where: "body"|"title"|"absent", start, end, excerpt}], excerpts: [...] } */
+  function spanQuote(x, words) {
+    const body = tokensOf(x.text), title = new Set(tokensOf(x.title || "").map((t) => t.w));
+    const want = [...new Set(words.map(fold))];
+    const occ = new Map(want.map((w) => [w, body.filter((t) => t.w === w)]));
+    const excerpts = [], terms = [];
+    const uncovered = new Set(want.filter((w) => occ.get(w).length));
+    while (uncovered.size && excerpts.length < 3) {
+      let best = null;
+      for (const w of uncovered) for (const t of occ.get(w)) {
+        const c = cut(x.text, t.s, t.e);
+        const covers = [...uncovered].filter((u) => occ.get(u).some((o) => o.s >= c.start && o.e <= c.end));
+        if (!best || covers.length > best.covers.length || (covers.length === best.covers.length && c.start < best.c.start)) best = { c, covers };
+      }
+      excerpts.push(best.c);
+      for (const u of best.covers) uncovered.delete(u);
+    }
+    for (const w of want) {
+      const o = occ.get(w);
+      if (!o.length) { terms.push({ word: w, where: title.has(w) ? "title" : "absent", start: null, end: null, excerpt: null }); continue; }
+      let k = -1, hit = null;
+      for (const t of o) { k = excerpts.findIndex((c) => t.s >= c.start && t.e <= c.end); if (k > -1) { hit = t; break; } }
+      if (!hit) { hit = o[0]; excerpts.push(cut(x.text, hit.s, hit.e)); k = excerpts.length - 1; }
+      terms.push({ word: w, where: "body", start: hit.s, end: hit.e, excerpt: k });
+    }
+    return { terms, excerpts };
+  }
+
   // ---------------------------------------------------------------- ask
   function ask(question, opts = {}) {
     const q = String(question || "").slice(0, 500).trim();
     const maxAnswer = opts.maxAnswer || 10;
-    const out = { engine: ENGINE, question: q, intent: [], boundary: null, anchors: [], response: [], readings: {}, contradictions: [],
+    const out = { engine: ENGINE, question: q, intent: [], boundary: null, boundary_kinds: [], frame: null, anchors: [], response: [], readings: {}, contradictions: [],
                   editorial: [], unresolved: [], paths: [], passages: [], also_relevant: [], notes: [] };
     if (!q) { out.notes.push("Ask about a symbol, figure, tradition or proposition in the library."); return out; }
     out.intent = INTENTS.filter(([, re]) => re.test(q)).map(([k]) => k);
     if (!out.intent.length) out.intent = ["meaning"];
     out.boundary_kinds = boundaryKinds(q);
+    out.frame = frameOf(q);
     out.boundary = boundaryNotice(out.boundary_kinds);
 
     // citations: numbered in order of first use
@@ -953,11 +1030,11 @@ LUX.views.geometria = { show: drawGeo };
     return out;
   }
 
-  return { ask, scoreNodes, searchPassages, boundaryKinds, boundaryNotice, quoteOf, content, ENGINE };
+  return { ask, scoreNodes, searchPassages, boundaryKinds, boundaryNotice, frameOf, quoteOf, spanQuote, content, fold, ENGINE };
 });
 
 /* ---- 47-choir-engine.js ---- */
-/* CHOIR 0.1 — the Council of Nine, a deterministic reading of one question through nine designed lenses.
+/* CHOIR 0.2 — the Council of Nine, a deterministic reading of one question through nine designed lenses.
 
    Each lens is read from records already in the graph, never written here:
    - the order's atlas fields (virtue, faculty, shadow, covenant, emblem, triad), from the SYMBOLICA seed, cited sym:orders[i];
@@ -980,7 +1057,7 @@ LUX.views.geometria = { show: drawGeo };
   else root.LUX_CHOIR = factory;
 })(typeof self !== "undefined" ? self : this, function createChoir(G, O) {
   "use strict";
-  const ENGINE = "CHOIR 0.1 · deterministic, over " + O.ENGINE;
+  const ENGINE = "CHOIR 0.2 · deterministic, over " + O.ENGINE;
   const node = new Map(G.nodes.map((n) => [n.id, n]));
   const extract = new Map(G.extracts.map((x) => [x.id, x]));
   const source = new Map(G.sources.map((s) => [s.id, s]));
@@ -1055,8 +1132,12 @@ LUX.views.geometria = { show: drawGeo };
   // ---------------------------------------------------------------- convene
   function convene(question, opts = {}) {
     const q = String(question || "").slice(0, 500).trim();
-    const chosen = (opts.orders && opts.orders.length ? ORDER_IDS.filter((id) => opts.orders.includes(id) || opts.orders.includes(id.split(":")[1])) : ORDER_IDS);
-    const out = { engine: ENGINE, question: q, orders: chosen, boundary: null, boundary_kinds: [], grounding: null, perspectives: [],
+    // v0.4.1: an omitted selection means all nine; an explicit empty selection means none; unknown names are reported
+    const asked = opts.orders === undefined || opts.orders === null ? null : [].concat(opts.orders).map(String);
+    const known = (o) => ORDER_IDS.includes(o) || ORDER_IDS.includes("symbolica:" + o);
+    const chosen = asked === null ? ORDER_IDS : ORDER_IDS.filter((id) => asked.includes(id) || asked.includes(id.split(":")[1]));
+    const out = { engine: ENGINE, question: q, selection: asked === null ? "all (none specified)" : "explicit", orders: chosen,
+                  unknown_orders: asked === null ? [] : asked.filter((o) => !known(o)), frame: null, boundary: null, boundary_kinds: [], grounding: null, perspectives: [],
                   complementary: [], tensions: [], disagreements: [], unresolved: [], passages: [], method: [], notes: [] };
 
     const pIndex = new Map();
@@ -1076,9 +1157,11 @@ LUX.views.geometria = { show: drawGeo };
       { text: "No hierarchy or rank among them confers authority; human accountability remains with the reader.", cites: [cite(METHOD[1], ["rank", "hierarchy", "dominate"])] },
     ];
     if (!q) { out.notes.push("Name a question or mystery for the council to read."); return out; }
-    if (!chosen.length) { out.notes.push("Select at least one perspective."); return out; }
+    if (out.unknown_orders.length) out.notes.push(`Not an order of the Choir: ${out.unknown_orders.join(", ")}.`);
+    if (!chosen.length) { out.notes.push("No perspective is selected, so none reads. Select at least one."); return out; }
 
     const base = O.ask(q);
+    out.frame = base.frame;
     const remap = (cs) => (cs || []).map((n) => cite(base.passages[n - 1].extract, words(q)));
     out.grounding = { anchors: base.anchors.map((a) => ({ id: a.id, label: a.label })), intent: base.intent,
                       oraculum_passages: base.passages.length };
@@ -1124,8 +1207,8 @@ LUX.views.geometria = { show: drawGeo };
       const items = reading.map((r) => {
         const n = cite(r.c.id, [...qWords, ...r.h.map((t) => t.found)]);
         (readBy.get(r.c.id) || readBy.set(r.c.id, []).get(r.c.id)).push({ order: id, terms: r.h });
-        return { n, extract: r.c.id, via: r.c.via, terms: r.h.map(termOut), excerpt: excerpt(r.c.id, r.h),
-                 text: `Passage ${n} names ${quoteList(r.h.map((t) => t.found))}${matchedFrom(r.h)}.` };
+        const sp = spans(r.c.id, r.h);
+        return { n, extract: r.c.id, via: r.c.via, ...sp, text: namesText(n, sp.terms) + matchedFrom(r.h) + "." };
       });
       out.perspectives.push({ order: id, label: L.label, triad: L.triad, status: "reads", lens: lensOut(L, cite),
                               reading: items, shadow: shadowOut(L, shadow, cite, qWords) });
@@ -1178,8 +1261,20 @@ LUX.views.geometria = { show: drawGeo };
     const vers = [...new Set(h.map((t) => t.from))];
     return vers.length === 1 && !/atlas/.test(vers[0]) ? ` (lens word from the ${vers[0]} version only)` : "";
   };
-  // the sentence of the passage that carries the lens words, so the reading shows the word it claims
-  const excerpt = (xid, h) => O.quoteOf(extract.get(xid), new Set(h.flatMap((t) => words(t.found))));
+  // v0.4.1: every reported word is tied to its own character span in the passage, and the excerpts shown are the
+  // literal sentences that contain those spans. A word found only in the passage's title is said to be in the title.
+  function spans(xid, h) {
+    const sp = O.spanQuote(extract.get(xid), h.map((t) => t.found));
+    const terms = h.map((t) => { const s = sp.terms.find((x) => x.word === O.fold(t.found));
+      return { ...termOut(t), where: s.where, start: s.start, end: s.end, excerpt: s.excerpt }; });
+    if (terms.some((t) => t.where === "absent")) throw new Error(`CHOIR claimed a word its passage lacks: ${xid}`);
+    return { terms, excerpts: sp.excerpts };
+  }
+  function namesText(n, terms) {
+    const body = terms.filter((t) => t.where === "body").map((t) => t.word), title = terms.filter((t) => t.where === "title").map((t) => t.word);
+    if (!body.length) return `Only the title of passage ${n} names ${quoteList(title)}; its text does not`;
+    return `Passage ${n} names ${quoteList(body)}${title.length ? `; ${quoteList(title)} only in its title` : ""}`;
+  }
   const termOut = (t) => ({ word: t.found, lens_word: t.value, role: t.role, version: t.from });
   function lensOut(L, cite) {
     return { virtue: { ...L.virtue, variants: L.virtue.variants.map((v) => ({ ...v, cites: [cite(v.extract, [v.value])] })) },
@@ -1192,7 +1287,7 @@ LUX.views.geometria = { show: drawGeo };
   function shadowOut(L, shadow, cite, qWords) {
     return { prompt: `Where could ${L.virtue.variants[0].value.toLowerCase()} turn into ${L.shadow.variants.map((v) => v.value.toLowerCase()).join(" or ")}?`,
              passages: shadow.map((r) => { const n = cite(r.c.id, [...qWords, ...r.h.map((t) => t.found)]);
-               return { n, extract: r.c.id, terms: r.h.map(termOut), excerpt: excerpt(r.c.id, r.h), text: `Passage ${n} names ${quoteList(r.h.map((t) => t.found))}.` }; }),
+               const sp = spans(r.c.id, r.h); return { n, extract: r.c.id, ...sp, text: namesText(n, sp.terms) + "." }; }),
              empty: shadow.length ? null : `No passage this question reaches names ${list(L.shadowTerms)}. The shadow stays a question, unanswered.` };
   }
   function abstain(L, reason, text, cite) {
@@ -1277,8 +1372,22 @@ LUX.views.geometria = { show: drawGeo };
   let last = null;
   // A quote is a literal cut from the indexed passage. Its fidelity is always shown: a whole sentence, or the
   // literal opening of a longer one (the ellipsis is ours, outside the quotation marks).
-  LUX.quoteHTML = (p) => `<q>${esc(p.quote)}</q>${p.fidelity === "shortened" ? "…" : ""}
-    <span class="fid fid-${esc(p.fidelity)}" title="${p.fidelity === "verbatim" ? "A whole sentence, copied literally from the indexed passage" : "The literal opening of a longer sentence; open the passage for the rest"}">${p.fidelity === "verbatim" ? "Verbatim sentence" : "Shortened · literal opening"}</span>${p.rendering ? `<span class="fid fid-markup" title="${esc(p.rendering)}">Original markup kept</span>` : ""}`;
+  const FID = { verbatim: ["Verbatim sentence", "A whole sentence, copied literally from the indexed passage"],
+                shortened: ["Shortened · literal opening", "The literal opening of a longer sentence; open the passage for the rest"],
+                window: ["Excerpt · literal window", "A literal stretch from inside a long sentence, around the words it is quoted for"] };
+  // marks: [[start, end]] relative to the quote, for words a reading claims
+  LUX.quoteHTML = (p, marks) => {
+    let body = esc(p.quote);
+    if (marks && marks.length) {
+      const ms = [...marks].sort((a, b) => a[0] - b[0]); let i = 0; body = "";
+      for (const [a, b] of ms) { if (a < i) continue; body += esc(p.quote.slice(i, a)) + "<mark>" + esc(p.quote.slice(a, b)) + "</mark>"; i = b; }
+      body += esc(p.quote.slice(i));
+    }
+    const f = FID[p.fidelity] || FID.verbatim;
+    return `${p.fidelity === "window" ? "…" : ""}<q>${body}</q>${p.fidelity === "shortened" || p.fidelity === "window" ? "…" : ""}
+    <span class="fid fid-${esc(p.fidelity)}" title="${f[1]}">${f[0]}</span>${p.rendering ? `<span class="fid fid-markup" title="${esc(p.rendering)}">Original markup kept</span>` : ""}`;
+  };
+  LUX.frameHTML = (fr) => fr ? `<p class="frame"><span class="chip plain">${esc(fr.mode)} inquiry</span> ${esc(fr.text)} <span class="always">${esc(fr.always)}</span></p>` : "";
 
   const refs = (cs) => (cs || []).map((n) => `<button class="cite" data-cite="${n}" aria-label="Passage ${n}">${n}</button>`).join("");
   const line = (s, cls = "") => `<li class="${cls}"><span>${esc(s.text)}</span> ${refs(s.cites)}
@@ -1300,6 +1409,7 @@ LUX.views.geometria = { show: drawGeo };
       ${LUX.quoteHTML(p)}${p.sha256 ? `<span class="meta2">SHA-256 ${esc(p.sha256.slice(0, 16))}…</span>` : ""}</div></li>`).join("");
     $("#orac-out").innerHTML = `
       ${r.boundary ? `<p class="boundary" role="note">${esc(r.boundary)}</p>` : ""}
+      ${LUX.frameHTML(r.frame)}
       <div class="readas"><span class="lbl">Read as</span> ${r.intent.map((i) => `<span class="chip plain">${esc(i)}</span>`).join("")} <span class="lbl">about</span> ${anchors}</div>
       ${r.response.length ? `<section class="sect"><h3>Response</h3><ul class="olist resp">${r.response.map((s) => line(s, s.kind || "")).join("")}</ul></section>` : ""}
       ${sec("Competing readings and contradictions", contra && `<ul class="olist contra">${contra}</ul>`)}
@@ -1360,7 +1470,11 @@ LUX.views.geometria = { show: drawGeo };
   let last = null;
 
   const refs = (cs) => (cs || []).map((n) => `<button class="cite" data-cite="${n}" aria-label="Passage ${n}">${n}</button>`).join("");
-  const quote = (r, n, ex) => { const p = r.passages[n - 1]; return p ? `<blockquote class="cq">${LUX.quoteHTML(ex ? { ...p, ...ex } : p)}<button class="loc" data-extract="${esc(p.extract)}">${esc(p.source_title)} · ${esc(p.locator)}</button></blockquote>` : ""; };
+  // each excerpt is shown with the claimed words marked at their own spans; a title-only word is said to be in the title
+  const excerpts = (r, i) => { const p = r.passages[i.n - 1]; if (!p) return "";
+    const ex = i.excerpts.map((c, k) => `<blockquote class="cq">${LUX.quoteHTML({ ...c, rendering: p.rendering },
+      i.terms.filter((t) => t.where === "body" && t.excerpt === k).map((t) => [t.start - c.start, t.end - c.start]))}</blockquote>`).join("");
+    return `${ex}<button class="loc cqloc" data-extract="${esc(p.extract)}">${esc(p.source_title)} · ${esc(p.locator)}</button>`; };
   const versions = (v) => v.variants.map((x) => `<span class="vv"><b>${esc(x.value)}</b> <span class="ver">${esc(x.version)}</span>${refs(x.cites)}</span>`).join(`<span class="or">${v.interpretation ? "or" : "·"}</span>`)
     + (v.interpretation ? ` <span class="chip plain unres">unresolved</span>` : v.variants.length > 1 ? ` <span class="chip plain">sources agree</span>` : "");
 
@@ -1375,9 +1489,9 @@ LUX.views.geometria = { show: drawGeo };
       <p class="status">Abstains</p><p class="note">${esc(p.text)}</p>${hist}</article>`;
     return `<article class="ccard" data-order="${esc(p.order)}">${head}
       <p class="prompt">${esc(L.prompt)}</p>
-      <h4>Reading</h4><ul class="clist">${p.reading.map((i) => `<li><span>${esc(i.text)}</span> ${refs([i.n])}${quote(r, i.n, i.excerpt)}</li>`).join("")}</ul>
+      <h4>Reading</h4><ul class="clist">${p.reading.map((i) => `<li><span>${esc(i.text)}</span> ${refs([i.n])}${excerpts(r, i)}</li>`).join("")}</ul>
       <h4>Shadow examination</h4><p class="prompt">${esc(p.shadow.prompt)}</p>
-      ${p.shadow.passages.length ? `<ul class="clist">${p.shadow.passages.map((s) => `<li><span>${esc(s.text)}</span> ${refs([s.n])}${quote(r, s.n, s.excerpt)}</li>`).join("")}</ul>` : `<p class="note">${esc(p.shadow.empty)}</p>`}
+      ${p.shadow.passages.length ? `<ul class="clist">${p.shadow.passages.map((s) => `<li><span>${esc(s.text)}</span> ${refs([s.n])}${excerpts(r, s)}</li>`).join("")}</ul>` : `<p class="note">${esc(p.shadow.empty)}</p>`}
       ${hist}</article>`;
   }
 
@@ -1389,6 +1503,7 @@ LUX.views.geometria = { show: drawGeo };
     const reads = r.perspectives.filter((p) => p.status === "reads").length;
     $("#choir-out").innerHTML = `
       ${r.boundary ? `<p class="boundary" role="note">${esc(r.boundary)}</p>` : ""}
+      ${LUX.frameHTML(r.frame)}
       ${r.limits && r.limits.length ? `<section class="sect"><h3>What the corpus itself says</h3><ul class="olist">${r.limits.map((s) => li(s)).join("")}</ul></section>` : ""}
       <ul class="olist cmethod">${r.method.map((m) => li(m)).join("")}</ul>
       ${r.grounding ? `<div class="readas"><span class="lbl">Grounded by ORACULUM in</span> ${r.grounding.anchors.length ? r.grounding.anchors.map((a) => `<button class="tag" data-node="${esc(a.id)}">${esc(a.label)}</button>`).join("") : `<span class="empty">no named entry</span>`}

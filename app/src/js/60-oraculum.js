@@ -12,8 +12,22 @@
   let last = null;
   // A quote is a literal cut from the indexed passage. Its fidelity is always shown: a whole sentence, or the
   // literal opening of a longer one (the ellipsis is ours, outside the quotation marks).
-  LUX.quoteHTML = (p) => `<q>${esc(p.quote)}</q>${p.fidelity === "shortened" ? "…" : ""}
-    <span class="fid fid-${esc(p.fidelity)}" title="${p.fidelity === "verbatim" ? "A whole sentence, copied literally from the indexed passage" : "The literal opening of a longer sentence; open the passage for the rest"}">${p.fidelity === "verbatim" ? "Verbatim sentence" : "Shortened · literal opening"}</span>${p.rendering ? `<span class="fid fid-markup" title="${esc(p.rendering)}">Original markup kept</span>` : ""}`;
+  const FID = { verbatim: ["Verbatim sentence", "A whole sentence, copied literally from the indexed passage"],
+                shortened: ["Shortened · literal opening", "The literal opening of a longer sentence; open the passage for the rest"],
+                window: ["Excerpt · literal window", "A literal stretch from inside a long sentence, around the words it is quoted for"] };
+  // marks: [[start, end]] relative to the quote, for words a reading claims
+  LUX.quoteHTML = (p, marks) => {
+    let body = esc(p.quote);
+    if (marks && marks.length) {
+      const ms = [...marks].sort((a, b) => a[0] - b[0]); let i = 0; body = "";
+      for (const [a, b] of ms) { if (a < i) continue; body += esc(p.quote.slice(i, a)) + "<mark>" + esc(p.quote.slice(a, b)) + "</mark>"; i = b; }
+      body += esc(p.quote.slice(i));
+    }
+    const f = FID[p.fidelity] || FID.verbatim;
+    return `${p.fidelity === "window" ? "…" : ""}<q>${body}</q>${p.fidelity === "shortened" || p.fidelity === "window" ? "…" : ""}
+    <span class="fid fid-${esc(p.fidelity)}" title="${f[1]}">${f[0]}</span>${p.rendering ? `<span class="fid fid-markup" title="${esc(p.rendering)}">Original markup kept</span>` : ""}`;
+  };
+  LUX.frameHTML = (fr) => fr ? `<p class="frame"><span class="chip plain">${esc(fr.mode)} inquiry</span> ${esc(fr.text)} <span class="always">${esc(fr.always)}</span></p>` : "";
 
   const refs = (cs) => (cs || []).map((n) => `<button class="cite" data-cite="${n}" aria-label="Passage ${n}">${n}</button>`).join("");
   const line = (s, cls = "") => `<li class="${cls}"><span>${esc(s.text)}</span> ${refs(s.cites)}
@@ -35,6 +49,7 @@
       ${LUX.quoteHTML(p)}${p.sha256 ? `<span class="meta2">SHA-256 ${esc(p.sha256.slice(0, 16))}…</span>` : ""}</div></li>`).join("");
     $("#orac-out").innerHTML = `
       ${r.boundary ? `<p class="boundary" role="note">${esc(r.boundary)}</p>` : ""}
+      ${LUX.frameHTML(r.frame)}
       <div class="readas"><span class="lbl">Read as</span> ${r.intent.map((i) => `<span class="chip plain">${esc(i)}</span>`).join("")} <span class="lbl">about</span> ${anchors}</div>
       ${r.response.length ? `<section class="sect"><h3>Response</h3><ul class="olist resp">${r.response.map((s) => line(s, s.kind || "")).join("")}</ul></section>` : ""}
       ${sec("Competing readings and contradictions", contra && `<ul class="olist contra">${contra}</ul>`)}

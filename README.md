@@ -1,4 +1,4 @@
-# LUX ORDO OS · v0.4 Celestial Choir
+# LUX ORDO OS · v0.4.1 Celestial Choir
 
 A local-first, source-backed knowledge graph of the CATHEDRAL corpus, with a deterministic inquiry engine and a council of nine interpretive lenses,
 inside the First Light interface (Cathedral mandala, Seven Spheres, Geometria).
@@ -12,6 +12,7 @@ Open `dist/index.html` directly in a browser. No server, build or network is nee
 | v0.2.1 Corpus Expansion | CODEX SOPHIA 1.0 and the Loom Registry v0.1, recovered and indexed |
 | v0.3 Oraculum | Deterministic, source-bound inquiry over the graph |
 | v0.4 Celestial Choir | Review fixes (literal quotes, wider boundary, offline fonts, well-formed page); the Council of Nine |
+| v0.4.1 Corrective | Claimed words tied to their spans; title-only words named; three inquiry modes and a frame on every answer; explicit selection; packaging runs build and tests |
 
 Current graph: 295 entries, 462 typed links (42 of them editorial), 405 passages from 18 source files in hand, 13 versioned readings.
 
@@ -39,10 +40,17 @@ The engine (`app/src/js/45-oraculum-engine.js`, shared by app and CLI) works in 
    rendering is only in the passage inspector, labelled as a rendering. The indexed text itself is the extractor's
    whitespace-normalised copy of the source file; the file's hash proves the file, not the copy.
 
+**Modes of inquiry.** Every answer states its mode: *textual* (what the texts say), *symbolic* (what a motif is read to
+represent, attributed to the source that reads it so) or *external* (what could be independently established, which the
+corpus cannot do). A question framed as "what does the text say about …" is textual even when it names an extraordinary
+topic, unless it is about the asker. Every answer also carries the same standing line: nothing here establishes anything
+outside the texts. That holds whether or not a boundary pattern matched, so a missed phrasing is still framed.
+
 What it will not do: invent a citation, paraphrase a passage as fact, promote an editorial link, fill a missing
 manuscript, predict, prophesy, confirm a supernatural claim, or tell you what to do. Questions about the future
 or the supernatural (prediction, instruction, existence of mythic figures, personal harm or protection, hidden beings,
-extraordinary abilities, physical effects of mythic mechanisms; each named in the notice) receive a boundary notice followed by the corpus's own limits (for example, CODEX SOPHIA's
+extraordinary abilities, physical effects of mythic mechanisms, and any first-person question about an effect on the
+asker, such as "Could the Carian Lock make me sick?"; each named in the notice) receive a boundary notice followed by the corpus's own limits (for example, CODEX SOPHIA's
 statement that it does not establish August 6 as an external event). No match means no answer.
 
 It is deterministic: the same question over the same graph returns the same answer, byte for byte. There is no
@@ -59,7 +67,11 @@ the nine CHOIR SYMBOLICA orders. Engine: `app/src/js/47-choir-engine.js`, shared
   marked unresolved. Its historical background is its typed, non-editorial links to historical traditions. No graph record
   was added or changed for v0.4.
 - **Reading**: among the passages the question reaches (those ORACULUM cites, plus word matches), the ones that name the
-  lens's words, with the sentence that carries the word quoted. An order's own definition rows never count as evidence.
+  lens's words. Each claimed word carries its character span in the passage, and the excerpts shown are the literal
+  sentences (or a literal window inside a long one) that contain those spans, with the words marked. A word found only in
+  a passage's title is reported as "only in its title". An order's own definition rows never count as evidence.
+- **Selection**: no selection means all nine; an explicitly empty selection convenes no one and says so; an unknown
+  order name is reported, never guessed.
 - **Shadow examination**: a prompt built from the atlas row, and the passages that name the shadow, or a plain statement
   that none do.
 - **Abstention**: an order with no such passage says so and stays silent. Nine answers are never manufactured.
@@ -88,7 +100,7 @@ data/graph/*.json      entries and typed links, one file per shelf; interpretati
 app/src/               interface: index.html, styles.css, fonts.css, fonts/ (OFL), js/ (concatenated in name order)
 tools/                 extract_corpus.py, build.mjs, export.mjs, oraculum.mjs, choir.mjs, package.mjs, lib/graph.mjs; author_v021.py (one-off, kept for the record)
 tests/                 graph, corpus-expansion, oraculum and choir tests (node:test); e2e/app.e2e.cjs (Playwright, file://)
-tests/baseline/        v0.1 screenshots; v0.2 graph baseline for regression
+tests/baseline/        v0.1 screenshots; v0.2 graph baseline; v0.4 graph baseline (every record hashed; changes fail)
 dist/                  built app (index.html is a complete document; dist/artifact/index.html is the same page as a body fragment for hosts that add their own skeleton)
 release/               npm run package: the full repository ZIP and the portable app ZIP, with SHA-256 sums
 ```
@@ -98,12 +110,12 @@ release/               npm run package: the full repository ZIP and the portable
 ```
 npm run extract      re-extract passages from both corpus folders (Python 3 standard library only)
 npm run build        validate the graph, then write dist/ (writes nothing if validation fails)
-npm test             extraction check + 61 tests: graph integrity, provenance, corpus expansion, Oraculum, Choir
-npm run test:e2e     build, then 35 browser checks at desktop and 390px phone width, offline
+npm test             extraction check + 66 tests: graph integrity, provenance, corpus expansion, Oraculum, Choir
+npm run test:e2e     build, then 37 browser checks at desktop and 390px phone width, offline
 npm run export -- --node concept:sophia --depth 2 --out sophia.json
 npm run ask -- "Did Jewish Wisdom influence the Johannine Logos?"
 npm run choir -- "Can reconciliation preserve freedom without abandoning justice?"
-npm run package      build, test, then write release/*.zip
+npm run package      build, npm test and the browser suite (stops on any failure), then release/*.zip, SHA256SUMS, TEST-RESULTS.txt
 ```
 
 ## Rules the build enforces

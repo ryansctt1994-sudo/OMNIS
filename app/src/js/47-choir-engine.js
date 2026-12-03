@@ -1,4 +1,4 @@
-/* CHOIR 0.1 — the Council of Nine, a deterministic reading of one question through nine designed lenses.
+/* CHOIR 0.2 — the Council of Nine, a deterministic reading of one question through nine designed lenses.
 
    Each lens is read from records already in the graph, never written here:
    - the order's atlas fields (virtue, faculty, shadow, covenant, emblem, triad), from the SYMBOLICA seed, cited sym:orders[i];
@@ -21,7 +21,7 @@
   else root.LUX_CHOIR = factory;
 })(typeof self !== "undefined" ? self : this, function createChoir(G, O) {
   "use strict";
-  const ENGINE = "CHOIR 0.1 · deterministic, over " + O.ENGINE;
+  const ENGINE = "CHOIR 0.2 · deterministic, over " + O.ENGINE;
   const node = new Map(G.nodes.map((n) => [n.id, n]));
   const extract = new Map(G.extracts.map((x) => [x.id, x]));
   const source = new Map(G.sources.map((s) => [s.id, s]));
@@ -96,8 +96,12 @@
   // ---------------------------------------------------------------- convene
   function convene(question, opts = {}) {
     const q = String(question || "").slice(0, 500).trim();
-    const chosen = (opts.orders && opts.orders.length ? ORDER_IDS.filter((id) => opts.orders.includes(id) || opts.orders.includes(id.split(":")[1])) : ORDER_IDS);
-    const out = { engine: ENGINE, question: q, orders: chosen, boundary: null, boundary_kinds: [], grounding: null, perspectives: [],
+    // v0.4.1: an omitted selection means all nine; an explicit empty selection means none; unknown names are reported
+    const asked = opts.orders === undefined || opts.orders === null ? null : [].concat(opts.orders).map(String);
+    const known = (o) => ORDER_IDS.includes(o) || ORDER_IDS.includes("symbolica:" + o);
+    const chosen = asked === null ? ORDER_IDS : ORDER_IDS.filter((id) => asked.includes(id) || asked.includes(id.split(":")[1]));
+    const out = { engine: ENGINE, question: q, selection: asked === null ? "all (none specified)" : "explicit", orders: chosen,
+                  unknown_orders: asked === null ? [] : asked.filter((o) => !known(o)), frame: null, boundary: null, boundary_kinds: [], grounding: null, perspectives: [],
                   complementary: [], tensions: [], disagreements: [], unresolved: [], passages: [], method: [], notes: [] };
 
     const pIndex = new Map();
@@ -117,9 +121,11 @@
       { text: "No hierarchy or rank among them confers authority; human accountability remains with the reader.", cites: [cite(METHOD[1], ["rank", "hierarchy", "dominate"])] },
     ];
     if (!q) { out.notes.push("Name a question or mystery for the council to read."); return out; }
-    if (!chosen.length) { out.notes.push("Select at least one perspective."); return out; }
+    if (out.unknown_orders.length) out.notes.push(`Not an order of the Choir: ${out.unknown_orders.join(", ")}.`);
+    if (!chosen.length) { out.notes.push("No perspective is selected, so none reads. Select at least one."); return out; }
 
     const base = O.ask(q);
+    out.frame = base.frame;
     const remap = (cs) => (cs || []).map((n) => cite(base.passages[n - 1].extract, words(q)));
     out.grounding = { anchors: base.anchors.map((a) => ({ id: a.id, label: a.label })), intent: base.intent,
                       oraculum_passages: base.passages.length };
@@ -165,8 +171,8 @@
       const items = reading.map((r) => {
         const n = cite(r.c.id, [...qWords, ...r.h.map((t) => t.found)]);
         (readBy.get(r.c.id) || readBy.set(r.c.id, []).get(r.c.id)).push({ order: id, terms: r.h });
-        return { n, extract: r.c.id, via: r.c.via, terms: r.h.map(termOut), excerpt: excerpt(r.c.id, r.h),
-                 text: `Passage ${n} names ${quoteList(r.h.map((t) => t.found))}${matchedFrom(r.h)}.` };
+        const sp = spans(r.c.id, r.h);
+        return { n, extract: r.c.id, via: r.c.via, ...sp, text: namesText(n, sp.terms) + matchedFrom(r.h) + "." };
       });
       out.perspectives.push({ order: id, label: L.label, triad: L.triad, status: "reads", lens: lensOut(L, cite),
                               reading: items, shadow: shadowOut(L, shadow, cite, qWords) });
@@ -219,8 +225,20 @@
     const vers = [...new Set(h.map((t) => t.from))];
     return vers.length === 1 && !/atlas/.test(vers[0]) ? ` (lens word from the ${vers[0]} version only)` : "";
   };
-  // the sentence of the passage that carries the lens words, so the reading shows the word it claims
-  const excerpt = (xid, h) => O.quoteOf(extract.get(xid), new Set(h.flatMap((t) => words(t.found))));
+  // v0.4.1: every reported word is tied to its own character span in the passage, and the excerpts shown are the
+  // literal sentences that contain those spans. A word found only in the passage's title is said to be in the title.
+  function spans(xid, h) {
+    const sp = O.spanQuote(extract.get(xid), h.map((t) => t.found));
+    const terms = h.map((t) => { const s = sp.terms.find((x) => x.word === O.fold(t.found));
+      return { ...termOut(t), where: s.where, start: s.start, end: s.end, excerpt: s.excerpt }; });
+    if (terms.some((t) => t.where === "absent")) throw new Error(`CHOIR claimed a word its passage lacks: ${xid}`);
+    return { terms, excerpts: sp.excerpts };
+  }
+  function namesText(n, terms) {
+    const body = terms.filter((t) => t.where === "body").map((t) => t.word), title = terms.filter((t) => t.where === "title").map((t) => t.word);
+    if (!body.length) return `Only the title of passage ${n} names ${quoteList(title)}; its text does not`;
+    return `Passage ${n} names ${quoteList(body)}${title.length ? `; ${quoteList(title)} only in its title` : ""}`;
+  }
   const termOut = (t) => ({ word: t.found, lens_word: t.value, role: t.role, version: t.from });
   function lensOut(L, cite) {
     return { virtue: { ...L.virtue, variants: L.virtue.variants.map((v) => ({ ...v, cites: [cite(v.extract, [v.value])] })) },
@@ -233,7 +251,7 @@
   function shadowOut(L, shadow, cite, qWords) {
     return { prompt: `Where could ${L.virtue.variants[0].value.toLowerCase()} turn into ${L.shadow.variants.map((v) => v.value.toLowerCase()).join(" or ")}?`,
              passages: shadow.map((r) => { const n = cite(r.c.id, [...qWords, ...r.h.map((t) => t.found)]);
-               return { n, extract: r.c.id, terms: r.h.map(termOut), excerpt: excerpt(r.c.id, r.h), text: `Passage ${n} names ${quoteList(r.h.map((t) => t.found))}.` }; }),
+               const sp = spans(r.c.id, r.h); return { n, extract: r.c.id, ...sp, text: namesText(n, sp.terms) + "." }; }),
              empty: shadow.length ? null : `No passage this question reaches names ${list(L.shadowTerms)}. The shadow stays a question, unanswered.` };
   }
   function abstain(L, reason, text, cite) {
