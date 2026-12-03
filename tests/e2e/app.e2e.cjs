@@ -640,12 +640,15 @@ const noHScroll = (page) => page.evaluate(() => innerWidth <= 400 && document.do
     await go("#sanctuary/chronicle");
     for (const [buf, re] of [["{nope", /not valid JSON/], ['{"format":"other"}', /not a LUX ORDO Sanctuary vault/], [JSON.stringify({ ...JSON.parse(exported), version: 9 }), /version 9/]]) {
       await P.setInputFiles("#vault-file", { name: "x.json", mimeType: "application/json", buffer: Buffer.from(buf) });
+      // the file is read asynchronously: wait for this file's verdict rather than reading the previous one (v1.0.0: was a race)
+      await P.waitForFunction((src) => new RegExp(src).test(document.querySelector("#vault-dialog")?.innerText || ""), re.source, { timeout: 5000 }).catch(() => {});
       assert.match(await P.locator("#vault-dialog").innerText(), re);
       assert.match(await P.locator("#vault-dialog").innerText(), /current vault is unchanged/);
     }
     const doc = JSON.parse(exported);
     doc.entries.push({ ...doc.entries[0], id: "ent-ffffffffffffffff", kind: "oracle" }, { ...doc.entries[0], id: "ent-eeeeeeeeeeeeeeee", score: 3 });
     await P.setInputFiles("#vault-file", { name: "x.json", mimeType: "application/json", buffer: Buffer.from(JSON.stringify(doc)) });
+    await P.waitForFunction(() => /can be imported/.test(document.querySelector("#vault-dialog")?.innerText || ""), null, { timeout: 5000 }).catch(() => {});
     const t = await P.locator("#vault-dialog").innerText();
     assert.match(t, /4 entries and 2 bookmarks can be imported/); assert.match(t, /2 records were rejected/);
     assert.match(t, /kind must be one of/); assert.match(t, /unknown field: "score"/);
