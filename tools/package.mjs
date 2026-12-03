@@ -38,6 +38,8 @@ run("git", ["archive", "--format=zip", `--prefix=lux-ordo-os-${v}/`, "-o", join(
 const stage = join(out, `lux-ordo-os-${v}-portable`);
 run("cp", ["-r", join(ROOT, "dist"), stage]);
 rmSync(join(stage, "artifact"), { recursive: true, force: true });
+// v1.0.0: the person holding only the portable folder gets the user guide and release notes too
+for (const d of ["USER-GUIDE.md", `RELEASE-NOTES-${v}.md`]) if (existsSync(join(ROOT, "docs", d))) run("cp", [join(ROOT, "docs", d), join(stage, d)]);
 writeFileSync(join(stage, "README.txt"), `LUX ORDO OS ${v} (commit ${commit}), portable build.
 Open index.html in a browser. No server, install or network is needed; it makes no network request.
 graph.json is the same data as graph.js, as plain JSON. Fonts in fonts/ are under the SIL Open Font License 1.1 (fonts/OFL-*.txt).
@@ -45,6 +47,8 @@ The full repository (original sources, tools, tests) is ${repo}.
 Sanctuary: what you write is kept only in the open page's memory. It is never saved by the browser, never added to the library
 and never sent anywhere. Close or reload the page and it is gone unless you exported it. Exported vault files are plain,
 unencrypted JSON: anyone who can open the file can read it.
+ORACULUM, the Choir and Correspondentia remember the last question typed until the tab closes (browser session storage);
+the Sanctuary is never stored. USER-GUIDE.md describes every experience; RELEASE-NOTES-${v}.md what changed.
 SILENT THRONE: every correspondence here is a research claim you can inspect and dispute. None is a revelation.
 `);
 run("zip", ["-X", "-q", "-r", join(out, app), `lux-ordo-os-${v}-portable`], { cwd: out });
