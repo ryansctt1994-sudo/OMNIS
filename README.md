@@ -1,7 +1,8 @@
-# LUX ORDO OS · v0.5.1 Hermetic Axis
+# LUX ORDO OS · v0.6 Sanctuary
 
 A local-first, source-backed knowledge graph of the CATHEDRAL corpus, with a deterministic inquiry engine, a council of nine interpretive lenses
-and three studios for geometry, harmony and correspondence, inside the First Light interface (Cathedral mandala, Seven Spheres, Geometria).
+three studios for geometry, harmony and correspondence, and a private Sanctuary for reflection, inside the First Light interface
+(Cathedral mandala, Seven Spheres, Geometria).
 
 Open `dist/index.html` directly in a browser. No server, build or network is needed: the fonts (SIL Open Font License) are bundled, and the page makes no network request.
 
@@ -15,6 +16,7 @@ Open `dist/index.html` directly in a browser. No server, build or network is nee
 | v0.4.1 Corrective | Claimed words tied to their spans; title-only words named; three inquiry modes and a frame on every answer; explicit selection; packaging runs build and tests |
 | v0.5 Hermetic Axis | GEOMETRIA constructions, HARMONIA intervals, CORRESPONDENTIA comparison; four layers kept apart |
 | v0.5.1 Corrective | Flower of Life incidence vs containment; mandala D144 vs D12; frequencies checked at the engine; browser suite pinned and reproducible |
+| v0.6 Sanctuary | Six private chambers over an in-memory vault; explicit file import and export; nothing written enters the graph |
 
 Current graph: 295 entries, 462 typed links (42 of them editorial), 405 passages from 18 source files in hand, 13 versioned readings.
 
@@ -152,6 +154,49 @@ LUX_CHROMIUM=/path/to/chrome npm run test:e2e   # use another Chromium binary in
 The first line of the output names the Playwright, Chromium and Node versions and the mode, and the packaging log keeps it.
 The loopback server serves only `dist/`, only GET, and listens only on 127.0.0.1; any other request is still an error.
 
+## Sanctuary
+
+Sphere II's lectern ("Enter the Sanctuary") and the **Sanctuary** nav entry open six chambers. The Sacred Library is shared
+knowledge; the Sanctuary is the individual's. It reuses the graph, ORACULUM's search, the Choir and the Hermetic Axis tone;
+it adds no inquiry engine and no knowledge record.
+
+| Chamber | What it does | In the library |
+| --- | --- | --- |
+| Private Chronicle | Write, edit, search and delete reflections, with tags | Sphere II; Chrono-Psychometry |
+| Oneiric Switchboard | Dream entries, and symbols you choose to associate with them, each with your own note | Oneiric Switchboard; README §7 ("DREAMS: structured examination and human review") |
+| The Great Work | Four optional themes for reflective writing: Nigredo, Albedo, Citrinitas, Rubedo | Proposal §VII; Sphere IV |
+| PENIEL | Voluntary reflection on boundaries, responsibility, repair, reconciliation | PENIEL; README §6 (the six gates, quoted with their limits) |
+| Contemplative Library | Keep passages and entries (from here, any library entry, or any passage you open), with your notes | Akashic Indexer |
+| Quiet Room | One passage on an empty screen; an optional tone you start yourself | Sphere VII |
+
+**Where your writing goes: nowhere.** The vault lives only in the open page's memory (`app/src/js/80-vault-engine.js`, a pure
+engine that never receives the graph). It is not written to browser storage, cookies or the URL; it is not added to the
+library; it is not in research exports or the published page; it is never passed to ORACULUM, the Choir or Correspondentia
+(PENIEL's Choir button sends only the theme word); and the page makes no network request. Close or reload the page and it is
+gone: the browser asks first if anything has not been exported. The only way out is **Export vault**: a JSON file you save,
+or text you copy. **Exported files are plain and unencrypted; anyone who can open the file can read it.** Nothing is
+encrypted, and deleting an entry removes it from the page's memory only: it cannot reach copies already exported, and it is
+not a secure erase.
+
+**Imported files are untrusted.** A file over 5 MB, not JSON, not a Sanctuary vault, of another format version, or with an
+unknown top-level field is refused whole and the vault is left unchanged. Each record is then checked on its own: identifier
+shape, kind, every field's type and length, ISO 8601 times, no control characters, no unknown fields (including
+`__proto__`), kind-specific fields only (a stage only on Great Work entries, a theme only on PENIEL entries, associations
+only on dreams), no duplicates. A malformed record is rejected with its reason, never repaired. A reference to a library
+entry or passage that is not in this version is kept as written and flagged. Nothing is loaded until you confirm, and import
+replaces the vault. Export, import and export again is byte-identical. All text is rendered as text.
+
+**No guidance is claimed.** Nothing interprets a dream, predicts, diagnoses, scores, ranks, unlocks or initiates. The Great
+Work has no sequence or progress; the themes can be used in any order or not at all. The corpus has no historical alchemical
+source, so these are contemplative exercises, not alchemy. The proposal and the v0.6 brief name two themes differently
+(Nigredo: Confrontation or Examination; Citrinitas: Illumination or Understanding); both names are shown. The prompts are
+editorial writing for this release, labelled "Editorial prompt (v0.6), not a source" wherever they appear. Configuration:
+`data/schema/sanctuary.json` (pointers and labelled prompts only; validated at build).
+
+**Quiet Room tone.** It uses the same guarded tone as HARMONIA (`LUX.tone`): nothing is created before you press Play; sine
+waves between 20 Hz and 4 kHz; up to 60 seconds; 5% volume by default and at most 25%; it stops on Escape, on leaving the
+room, or on leaving the view. No effect on body or mind is claimed.
+
 ## Layout
 
 ```
@@ -161,12 +206,14 @@ corpus/conversation/   the LUX ORDO OS proposal and handoff note, transcribed ve
 legacy/v0.1/           First Light exactly as published
 data/schema/vocab.json controlled vocabularies (register, relation, evidence, canon standing, status, genealogy)
 data/schema/hermetic-axis.json  Hermetic Axis configuration: pointers only (constructions, ratios, motifs, tradition groupings, symbols)
+data/schema/sanctuary.json      Sanctuary configuration: chamber pointers, themes and labelled editorial prompts; no personal data
 data/sources.json      source register: 36 sources with status, path, hash, provenance history
 data/extracts/*.json   passages (generated by tools/extract_corpus.py); _exclusions.json logs what was left out
 data/graph/*.json      entries and typed links, one file per shelf; interpretations.json holds the versions
 app/src/               interface: index.html, styles.css, fonts.css, fonts/ (OFL), js/ (concatenated in name order)
 tools/                 extract_corpus.py, build.mjs, export.mjs, oraculum.mjs, choir.mjs, axis.mjs, package.mjs, lib/graph.mjs, lib/engines.mjs; author_v021.py (one-off, kept for the record)
-tests/                 graph, corpus-expansion, oraculum, choir, v0.4 regression and axis tests (node:test); e2e/app.e2e.cjs (Playwright, file://)
+tests/                 graph, corpus-expansion, oraculum, choir, v0.4 regression, axis, v0.5.1 regression and sanctuary tests (node:test);
+                       e2e/app.e2e.cjs (Playwright; file:// or loopback http)
 tests/baseline/        v0.1 screenshots; v0.2 graph baseline; v0.4 graph baseline (every record hashed; changes fail)
 dist/                  built app (index.html is a complete document; dist/artifact/index.html is the same page as a body fragment for hosts that add their own skeleton)
 release/               npm run package: the full repository ZIP and the portable app ZIP, with SHA-256 sums
@@ -177,8 +224,8 @@ release/               npm run package: the full repository ZIP and the portable
 ```
 npm run extract      re-extract passages from both corpus folders (Python 3 standard library only)
 npm run build        validate the graph, then write dist/ (writes nothing if validation fails)
-npm test             extraction check + 79 tests: graph integrity, provenance, corpus expansion, Oraculum, Choir, v0.4 baseline, Hermetic Axis mathematics, v0.5.1 regressions
-npm run test:e2e     build, then 44 browser checks (test:e2e:http: the same over loopback) at desktop and 390px phone width, offline
+npm test             extraction check + 87 tests: graph integrity, provenance, corpus expansion, Oraculum, Choir, v0.4 baseline, Hermetic Axis mathematics, v0.5.1 regressions, Sanctuary vault and separation
+npm run test:e2e     build, then 56 browser checks (test:e2e:http: the same over loopback) at desktop and 390px phone width, offline
 npm run export -- --node concept:sophia --depth 2 --out sophia.json
 npm run ask -- "Did Jewish Wisdom influence the Johannine Logos?"
 npm run choir -- "Can reconciliation preserve freedom without abandoning justice?"
@@ -217,10 +264,17 @@ npm run package      build, npm test and the browser suite (stops on any failure
   standing alongside v0.2.1; the one link whose evidence changed records its earlier editorial form.
 - **Governance material is excluded and logged** (105 entries), including the Codex Provenance Note's Symmind
   architecture paragraph and closing motto. The originals are untouched.
-- **HTML sources are untrusted**: parsed as text, never executed. **No private or journal data** in the graph.
+- **HTML sources are untrusted**: parsed as text, never executed. **No private or journal data** in the graph: the
+  Sanctuary's vault is never given the graph, and its writing never reaches it (tested).
 - **v0.1 entries without a source are quarantined** (Ouroboros, Emerald Tablet, Vesica Piscis, Hermes Trismegistus).
 
 ## Limitations
+
+- **The Sanctuary keeps nothing on its own.** Memory only, by design for this release: a reload or a closed tab loses anything
+  not exported (the browser warns first). Exported files are unencrypted. An encrypted persistent vault is not implemented.
+- **Inside the claude.ai artifact host**, a file download may be refused by the host's frame; use "Copy or paste as text"
+  there. Opened from the portable folder or the repository, export saves a file.
+- **Deletion is not secure erasure.** JavaScript cannot guarantee that the browser's memory is overwritten.
 
 - **Hermetic Axis sources.** SacredGeoCore is registered but not supplied, and Joy Baseline, Jasmine Pulse and CODEX369 are
   not in the corpus, so nothing from them was imported. There is no historical alchemical source, so the alchemical card is

@@ -148,7 +148,8 @@
           : `<p class="empty">${all.length ? "Every connection is hidden by the current filters." : "No connections."}</p>`}</section>
       <section class="sect"><h3>Inquire</h3><div class="row"><button class="btn quiet" id="ask-orac">Ask Oraculum about ${esc(n.label.split(/:| — /)[0])}</button>
         ${n.kind === "celestial_order" ? `<button class="btn quiet" id="ask-choir">Read a question through the ${esc(n.label)} lens</button>` : ""}
-        ${n.id === "choir:council" || n.id === "work:choir" ? `<button class="btn quiet" id="ask-choir-all">Convene the Choir</button>` : ""}</div></section>
+        ${n.id === "choir:council" || n.id === "work:choir" ? `<button class="btn quiet" id="ask-choir-all">Convene the Choir</button>` : ""}
+        <button class="btn quiet" id="keep-entry">Keep in my Sanctuary</button><span class="toast" id="keep-msg" role="status"></span></div></section>
       <section class="sect"><h3>Export</h3><div class="row">
         <button class="btn quiet" data-export="node">This entry and its neighbours</button>
         <button class="btn quiet" data-export="filtered">Everything the filters show</button>
@@ -159,6 +160,7 @@
     $$("#folio2 [data-export]").forEach((b) => (b.onclick = () => LUX.exportGraph(b.dataset.export, n.id)));
     if ($("#ask-choir")) $("#ask-choir").onclick = () => LUX.convene(null, [n.id.split(":")[1]]);
     if ($("#ask-choir-all")) $("#ask-choir-all").onclick = () => LUX.convene(null, ["seraphim", "cherubim", "thrones", "dominions", "virtues", "powers", "principalities", "archangels", "angels"]);
+    $("#keep-entry").onclick = () => { $("#keep-msg").textContent = LUX.sanctuary.keep("entry", n.id) ? "Kept, in this page's memory" : "Already kept"; };
     $("#ask-orac").onclick = () => LUX.askOraculum(`What is ${n.label.split(/:| — /)[0].replace(/\s*\(.*\)$/, "")}?`);
   }
 

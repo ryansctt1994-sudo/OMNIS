@@ -24,8 +24,11 @@ const step = (label, cmd, args) => {
 step("build", "node", ["tools/build.mjs"]);
 if (run("git", ["status", "--porcelain", "--untracked-files=no"]).trim()) { console.error("The build changed tracked files (dist/ is stale in the commit). Commit the rebuilt dist/ first."); process.exit(1); }
 const unit = step("extraction check + data tests", "npm", ["test", "--silent"]);
-const e2e = step("browser tests", "node", ["tests/e2e/app.e2e.cjs"]);
-const summary = [/^# pass \d+/m, /^# fail \d+/m].map((re) => (unit.match(re) || ["?"])[0]).join(", ") + " · browser: " + ((e2e.match(/\d+ passed, \d+ failed/) || ["?"])[0]);
+const e2e = step("browser tests (file://)", "node", ["tests/e2e/app.e2e.cjs"]);
+const e2eHttp = step("browser tests (loopback http)", "env", ["LUX_E2E_HTTP=1", "node", "tests/e2e/app.e2e.cjs"]);
+const passed = (o) => (o.match(/\d+ passed, \d+ failed/) || ["?"])[0];
+const summary = [/^# pass \d+/m, /^# fail \d+/m].map((re) => (unit.match(re) || ["?"])[0]).join(", ") +
+  ` · browser file://: ${passed(e2e)} · browser loopback: ${passed(e2eHttp)} · ${(e2e.match(/^# playwright .*?node v[\d.]+/m) || [""])[0].slice(2)}`;
 
 const out = join(ROOT, "release");
 rmSync(out, { recursive: true, force: true }); mkdirSync(out);
@@ -39,6 +42,9 @@ writeFileSync(join(stage, "README.txt"), `LUX ORDO OS ${v} (commit ${commit}), p
 Open index.html in a browser. No server, install or network is needed; it makes no network request.
 graph.json is the same data as graph.js, as plain JSON. Fonts in fonts/ are under the SIL Open Font License 1.1 (fonts/OFL-*.txt).
 The full repository (original sources, tools, tests) is ${repo}.
+Sanctuary: what you write is kept only in the open page's memory. It is never saved by the browser, never added to the library
+and never sent anywhere. Close or reload the page and it is gone unless you exported it. Exported vault files are plain,
+unencrypted JSON: anyone who can open the file can read it.
 SILENT THRONE: every correspondence here is a research claim you can inspect and dispute. None is a revelation.
 `);
 run("zip", ["-X", "-q", "-r", join(out, app), `lux-ordo-os-${v}-portable`], { cwd: out });

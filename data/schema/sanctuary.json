@@ -1,0 +1,47 @@
+{
+  "about": "SANCTUARY (v0.6) configuration. It adds no knowledge records and holds no personal data. Each chamber points at entries and passages already in the graph that describe it. Prompts are editorial writing for this release, labelled as such in the interface: they are not sources, and they ratify nothing.",
+  "privacy": {
+    "statement": "What you write in the Sanctuary stays in this page's memory. It is not added to the library, not included in research exports, not sent to Oraculum, the Choir or any other service, and this page makes no network request. It is not saved in the browser either: closing or reloading the page erases everything you have not exported.",
+    "export": "Exported vault files are plain, unencrypted JSON. Anyone who can open the file can read it. Nothing here is encrypted.",
+    "deletion": "Deleting an entry removes it from this page's memory. It cannot reach copies you have already exported, and it is not a secure erase of your device's memory."
+  },
+  "chambers": [
+    { "id": "chronicle", "label": "Private Chronicle", "sub": "Reflections", "kind": "chronicle",
+      "nodes": ["lux:sphere:II", "lux:thread:chrono-psychometry"], "extracts": ["os:sphere:II", "os:thread:chrono-psychometry"],
+      "about": "Personal reflections, questions and writing. Yours to keep, change or delete." },
+    { "id": "oneiric", "label": "Oneiric Switchboard", "sub": "Dreams", "kind": "dream",
+      "nodes": ["lux:thread:oneiric-switchboard"], "extracts": ["os:thread:oneiric-switchboard", "sym:readme:7"],
+      "about": "Dream entries, and symbols you choose to associate with them. Nothing here interprets a dream: an association is your choice, and the library entry keeps its own meaning and standing." },
+    { "id": "work", "label": "The Great Work", "sub": "Reflective themes", "kind": "work",
+      "nodes": ["lux:great-work"], "extracts": ["os:sphere:IV"],
+      "about": "Four optional themes for reflective writing, named in the LUX ORDO proposal. There is no sequence to follow, no score and no stage to reach. The corpus holds no historical alchemical source, so these are contemplative exercises, not alchemy." },
+    { "id": "peniel", "label": "PENIEL", "sub": "Boundaries and repair", "kind": "peniel",
+      "nodes": ["work:peniel", "formal:peniel-gates"], "extracts": ["os:vision:peniel", "sym:readme:6", "sym:readme:7"],
+      "about": "Voluntary reflection on boundaries, responsibility, repair and reconciliation. Nothing here judges you, diagnoses you, or decides whether anything is forgiven." },
+    { "id": "library", "label": "Contemplative Library", "sub": "Passages and notes", "kind": null,
+      "nodes": ["lux:thread:akashic-indexer"], "extracts": ["os:thread:akashic-indexer"],
+      "about": "Your own collection of library passages and entries, with your notes. The passage text is always read from the library as it stands; your notes are kept apart from it." },
+    { "id": "quiet", "label": "Quiet Room", "sub": "Silence", "kind": null,
+      "nodes": ["lux:sphere:VII"], "extracts": ["os:sphere:VII"],
+      "about": "One passage, nothing else on the screen. An optional tone plays only if you start it, quietly, and stops when you leave." }
+  ],
+  "great_work": [
+    { "id": "nigredo", "extract": "os:greatwork:nigredo", "proposal_label": "Confrontation", "brief_label": "Examination",
+      "prompt": "What, looked at directly, is harder to see than you would like?" },
+    { "id": "albedo", "extract": "os:greatwork:albedo", "proposal_label": "Clarification", "brief_label": "Clarification",
+      "prompt": "What becomes clearer when you set down what you no longer need to carry?" },
+    { "id": "citrinitas", "extract": "os:greatwork:citrinitas", "proposal_label": "Illumination", "brief_label": "Understanding",
+      "prompt": "What do you understand now that you did not before?" },
+    { "id": "rubedo", "extract": "os:greatwork:rubedo", "proposal_label": "Integration", "brief_label": "Integration",
+      "prompt": "How might what you have understood be lived, in one ordinary day?" }
+  ],
+  "great_work_note": "The LUX ORDO proposal and the v0.6 brief name two of these themes differently (Confrontation or Examination; Illumination or Understanding). Both names are shown; neither replaces the other.",
+  "peniel": [
+    { "id": "boundaries", "label": "Boundaries", "prompt": "Where does your responsibility end, and someone else's begin?" },
+    { "id": "responsibility", "label": "Responsibility", "prompt": "What part of this is yours to answer for, and what part is not?" },
+    { "id": "repair", "label": "Repair", "prompt": "If something was harmed, what would repair ask of you, specifically?" },
+    { "id": "reconciliation", "label": "Reconciliation", "prompt": "What would reconciliation need, and who has the right to refuse it?" }
+  ],
+  "peniel_note": "The six gates come from the CHOIR SYMBOLICA README's own ethical analogy, quoted below with its limits. They are offered for reflection. Nothing here checks, scores or certifies them.",
+  "prompts_label": "Editorial prompt (v0.6), not a source"
+}

@@ -28,6 +28,7 @@
           <pre class="text" id="dr-text">${esc(x.display || x.text)}</pre>
           ${fields.length && x.source !== "SRC-HERM4" ? `<dl class="attrs">${fields.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(typeof v === "object" ? JSON.stringify(v) : v)}</dd>`).join("")}</dl>` : ""}
           ${s.note ? `<p class="note">${esc(s.note)}</p>` : ""}
+          ${LUX.sanctuary ? `<div class="row"><button class="btn quiet" type="button" id="dr-keep">Keep in my Sanctuary</button><span class="toast" id="dr-keep-msg" role="status"></span></div>` : ""}
           <div><p class="eyebrow">Cited by</p><div class="chips">${nodeIds.slice(0, 40).map((id) => `<button class="tag" data-node="${esc(id)}">${esc(LUX.node.get(id).label)}</button>`).join("") || `<span class="empty">Not cited by any entry yet.</span>`}</div></div>
         </div></aside>`;
     const wrap = $("#drawer-wrap");
@@ -38,6 +39,7 @@
       $("#dr-text", wrap).textContent = orig ? x.text : x.display;
       ev.target.dataset.on = orig ? "1" : ""; ev.target.textContent = orig ? "Show plain text" : "Show the original markup";
     };
+    if ($("#dr-keep", wrap)) $("#dr-keep", wrap).onclick = () => { $("#dr-keep-msg", wrap).textContent = LUX.sanctuary.keep("passage", xid) ? "Kept, in this page's memory" : "Already kept"; };
     $("button[data-close].btn", wrap).focus();
   };
   function close() { $("#drawer-wrap").innerHTML = ""; if (lastFocus && lastFocus.focus) lastFocus.focus(); }

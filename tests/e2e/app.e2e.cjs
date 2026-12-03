@@ -462,6 +462,236 @@ const noHScroll = (page) => page.evaluate(() => innerWidth <= 400 && document.do
     await phone.page.screenshot({ path: path.join(SHOTS, "harmonia-phone.png") });
   });
   await step("No console errors (phone)", async () => assert.deepEqual(phone.errors, []));
+  // ---------------------------------------------------------------- v0.6 SANCTUARY, in its own context
+  const MARK = "Qx7zvprivmark";                                      // one token found nowhere in the corpus
+  const XSS = `<img src=x onerror="window.__xss=1"><script>window.__xss=2</script>`;
+  const sp = await open(browser, { viewport: { width: 1280, height: 900 }, acceptDownloads: true });
+  const unloads = [];
+  sp.page.on("dialog", (d) => { unloads.push(d.type()); d.type() === "beforeunload" ? d.accept() : d.dismiss(); });
+  await sp.page.addInitScript(() => {
+    window.__audio = { made: 0, gains: [] };
+    const Real = window.AudioContext;
+    window.AudioContext = function () { window.__audio.made++; const c = new Real(); const mk = c.createGain.bind(c);
+      c.createGain = () => { const g = mk(); const set = g.gain.setTargetAtTime.bind(g.gain); g.gain.setTargetAtTime = (v, t, k) => { window.__audio.gains.push(v); return set(v, t, k); }; return g; }; return c; };
+  });
+  const P = sp.page;
+  await P.goto("about:blank");                                          // a real load, so the probe above is installed
+  const go = async (h) => { await P.goto(URL + h); await P.waitForSelector("html[data-ready='1']"); };
+
+  await step("Sanctuary: Sphere II opens it; six chambers; the privacy statement and the unencrypted-export warning are on the page", async () => {
+    await go("#cathedral");
+    await P.locator("#mandala g.sphere").nth(1).click();
+    await P.locator("#enter-sanctuary").click();
+    await P.waitForSelector("#v-sanctuary:not([hidden])");
+    assert.equal(await P.locator('nav.views a[aria-current="page"]').innerText(), "Sanctuary");
+    assert.equal(await P.locator(".sanctnav a").count(), 6);
+    assert.match(await P.locator("#vault-status").innerText(), /memory only · 0 entries · 0 bookmarks/);
+    await P.locator("#vault-privacy summary").click();
+    const priv = await P.locator("#vault-privacy").innerText();
+    assert.match(priv, /not added to the library/); assert.match(priv, /unencrypted/); assert.match(priv, /not a secure erase/);
+    assert.equal(await P.evaluate(() => window.__audio.made), 0);
+  });
+
+  await step("Private Chronicle: create, safe rendering, search, edit, two-step delete", async () => {
+    await go("#sanctuary/chronicle");
+    await P.fill("#ent-title", XSS); await P.fill("#ent-body", `Morning reflection ${MARK}\nsecond line`); await P.fill("#ent-tags", "light, dawn");
+    await P.locator("#ent-save").click();
+    assert.match(await P.locator("#ent-msg").innerText(), /Saved in this page's memory/);
+    assert.equal(await P.locator(".ent").count(), 1);
+    assert.equal(await P.locator(".ent b").innerText(), XSS, "markup shown as text");
+    assert.equal(await P.locator("#sanct-chamber img").count(), 0);
+    assert.equal(await P.evaluate(() => window.__xss), undefined, "no script ran");
+    assert.match(await P.locator("#vault-status").innerText(), /1 entry .* not exported since the last change/);
+    await P.locator("#ent-new").click();
+    await P.fill("#ent-title", "Evening"); await P.fill("#ent-body", "Unrelated"); await P.locator("#ent-save").click();
+    await P.locator("#ent-new").click();
+    await P.fill("#ent-title", "draft not yet saved");
+    await P.fill("#ent-q", "morning");                                   // searching does not disturb the draft
+    assert.equal(await P.locator(".ent").count(), 1);
+    assert.equal(await P.inputValue("#ent-title"), "draft not yet saved");
+    await P.fill("#ent-q", "");
+    await P.locator(".ent", { hasText: "Evening" }).click();
+    await P.fill("#ent-body", "Edited"); await P.locator("#ent-save").click();
+    assert.match(await P.locator(".ent", { hasText: "Evening" }).innerText(), /Edited/);
+    await P.locator("#ent-delete").click();
+    assert.match(await P.locator(".confirm").innerText(), /cannot be undone/);
+    await P.locator("#ent-delete-no").click();
+    assert.equal(await P.locator(".ent").count(), 2, "Keep cancels");
+    await P.locator(".ent", { hasText: "Evening" }).click();
+    await P.locator("#ent-delete").click(); await P.locator("#ent-delete-go").click();
+    assert.equal(await P.locator(".ent").count(), 1);
+    assert.match(await P.locator("#ent-msg").innerText(), /Copies you exported earlier are not affected/);
+  });
+
+  await step("Oneiric Switchboard: nothing is suggested; the person searches and picks a symbol; the entry keeps its own standing", async () => {
+    await go("#sanctuary/oneiric");
+    await P.fill("#ent-body", `A serpent by still water ${MARK}`);
+    assert.equal(await P.locator("#assoc-results button").count(), 0, "no association offered before the person searches");
+    await P.fill("#assoc-q", "sophia");
+    assert.ok(await P.locator("#assoc-results button").count() >= 1);
+    await P.locator("#assoc-results button").first().click();
+    await P.fill("#assoc-note-0", "my own reading");
+    await P.locator("#ent-save").click();
+    assert.match(await P.locator(".ent").innerText(), /1 symbol/);
+    assert.ok(await P.locator("#assoc-list .chip").count() >= 1, "register and standing shown");
+    assert.equal(await P.inputValue("#assoc-note-0"), "my own reading");
+    assert.match(await P.locator("#sanct-chamber").innerText(), /Nothing reads your dream or suggests a meaning/);
+  });
+
+  await step("The Great Work: four optional themes, both namings, prompts labelled editorial, no sequence or score", async () => {
+    await go("#sanctuary/work");
+    assert.equal(await P.locator(".stage").count(), 4);
+    const t = await P.locator(".stages").innerText();
+    for (const w of ["Confrontation", "Examination", "Illumination", "Understanding", "Clarification", "Integration"]) assert.ok(t.includes(w), w);
+    assert.equal(await P.locator(".stage .ed").count(), 4);
+    assert.ok(!/your score|level \d|unlock|complete (the|this) stage|next stage|progress:/i.test(await P.locator("#sanct-chamber").innerText()));
+    await P.locator('[data-usestage="rubedo"]').click();                // any theme, in any order
+    assert.equal(await P.inputValue("#ent-stage"), "rubedo");
+    await P.fill("#ent-body", "Integration first"); await P.locator("#ent-save").click();
+    assert.match(await P.locator(".ent").innerText(), /rubedo/);
+  });
+
+  await step("PENIEL: voluntary themes; the README's six gates with their limits; the Choir receives only the word", async () => {
+    await go("#sanctuary/peniel");
+    assert.equal(await P.locator(".stage").count(), 4);
+    await P.locator(".gates summary").click();
+    assert.match(await P.locator(".gates").innerText(), /does not validate testimony.*force reinstatement/s);
+    await P.locator('[data-usetheme="repair"]').click();
+    await P.fill("#ent-body", `What repair asks ${MARK}`); await P.locator("#ent-save").click();
+    await P.locator('[data-choir="repair"]').click();
+    await P.waitForFunction(() => location.hash === "#choir");
+    assert.equal(await P.inputValue("#choir-q"), "What does repair ask of us?");
+    assert.ok(!(await P.locator("#choir-out").innerText()).includes(MARK));
+  });
+
+  await step("Contemplative Library: keep from an entry, from a passage drawer and from search; notes stay apart from sources", async () => {
+    await go("#n-concept-sophia");
+    await P.locator("#keep-entry").click();
+    assert.match(await P.locator("#keep-msg").innerText(), /Kept/);
+    await P.locator("#keep-entry").click();
+    assert.match(await P.locator("#keep-msg").innerText(), /Already kept/);
+    await P.locator("#folio2 [data-extract]").first().click();
+    await P.locator("#dr-keep").click();
+    assert.match(await P.locator("#dr-keep-msg").innerText(), /Kept/);
+    await P.locator("#drawer-wrap [data-close].btn").click();
+    await go("#sanctuary/library");
+    await P.fill("#cl-q", "silence");
+    await P.locator('#cl-results [data-keep="passage"]').first().click();
+    assert.equal(await P.locator(".bm").count(), 3);
+    const first = P.locator(".bm").first();
+    await first.locator("textarea").fill(`my note ${MARK}`);
+    await first.locator("[data-bmsave]").click();
+    assert.match(await P.locator("#vault-msg").innerText(), /Note saved/);
+    assert.ok(await P.locator(".bm blockquote.q").count() >= 1, "source text shown from the library");
+    await P.locator(".bm").last().locator("[data-bmdel]").click();
+    await P.locator("[data-bmdelgo]").click();
+    assert.equal(await P.locator(".bm").count(), 2);
+  });
+
+  await step("Quiet Room: one passage on an empty screen; no sound until Play; quiet, capped; Escape leaves and stops it", async () => {
+    await go("#sanctuary/quiet");
+    await P.locator("[data-quiet]").first().click();
+    assert.ok(await P.locator("#quiet .qroom").isVisible());
+    assert.equal(await P.locator("header.top").evaluate((h) => { const r = h.getBoundingClientRect(); return document.elementFromPoint(r.left + 5, r.top + 5).closest("#quiet") !== null; }), true, "the room covers the page");
+    assert.equal(await P.evaluate(() => window.__audio.made), 0);
+    await P.locator("#quiet summary").click();
+    await P.fill("#q-f", "0"); await P.locator("#q-play").click();
+    assert.match(await P.locator("#q-msg").innerText(), /Nothing to play/);
+    assert.equal(await P.evaluate(() => window.__audio.made), 0);
+    await P.fill("#q-f", "128"); await P.locator("#q-play").click();
+    assert.equal(await P.evaluate(() => window.__audio.made), 1);
+    assert.equal(await P.locator("#q-play").getAttribute("aria-pressed"), "true");
+    await P.locator("#q-vol").fill("25");
+    const gains = await P.evaluate(() => window.__audio.gains);
+    assert.ok(Math.max(...gains) <= 0.125 + 1e-9, `gain ${Math.max(...gains)}`);
+    await P.keyboard.press("Escape");
+    assert.equal(await P.locator("#quiet").isHidden(), true);
+    assert.equal(await P.evaluate(() => document.body.classList.contains("quiet-on")), false);
+  });
+
+  let exported = null;
+  await step("Export: a file the person chooses; plain JSON with the unencrypted notice; re-import reproduces it exactly", async () => {
+    await go("#sanctuary/chronicle");
+    const [dl] = await Promise.all([P.waitForEvent("download"), P.locator("#vault-export").click()]);
+    assert.match(dl.suggestedFilename(), /^lux-ordo-sanctuary-\d{4}-\d{2}-\d{2}\.json$/);
+    exported = fs.readFileSync(await dl.path(), "utf8");
+    const doc = JSON.parse(exported);
+    assert.equal(doc.format, "lux-ordo-sanctuary-vault"); assert.match(doc.notice, /unencrypted/);
+    assert.equal(doc.entries.length, 4); assert.equal(doc.bookmarks.length, 2);     // chronicle, dream, work, peniel
+    assert.match(await P.locator("#vault-msg").innerText(), /unencrypted/);
+    assert.doesNotMatch(await P.locator("#vault-status").innerText(), /not exported/);
+    await P.locator("#vault-clear").click(); await P.locator("#vault-clear-go").click();
+    assert.match(await P.locator("#vault-status").innerText(), /0 entries · 0 bookmarks/);
+    await P.setInputFiles("#vault-file", { name: "v.json", mimeType: "application/json", buffer: Buffer.from(exported) });
+    await P.locator("#vault-import-go").click();
+    assert.match(await P.locator("#vault-status").innerText(), /4 entries · 2 bookmarks/);
+    const [dl2] = await Promise.all([P.waitForEvent("download"), P.locator("#vault-export").click()]);
+    const again = fs.readFileSync(await dl2.path(), "utf8");
+    const strip = (t) => { const o = JSON.parse(t); delete o.exported; return JSON.stringify(o); };
+    assert.equal(strip(again), strip(exported), "round trip preserves every record");
+    assert.equal(await P.locator(".ent b").first().innerText(), XSS, "imported markup still shown as text");
+    assert.equal(await P.evaluate(() => window.__xss), undefined);
+  });
+
+  await step("Import: malformed files are refused whole; malformed records are rejected with reasons; the vault is unchanged until confirmed", async () => {
+    await go("#sanctuary/chronicle");
+    for (const [buf, re] of [["{nope", /not valid JSON/], ['{"format":"other"}', /not a LUX ORDO Sanctuary vault/], [JSON.stringify({ ...JSON.parse(exported), version: 9 }), /version 9/]]) {
+      await P.setInputFiles("#vault-file", { name: "x.json", mimeType: "application/json", buffer: Buffer.from(buf) });
+      assert.match(await P.locator("#vault-dialog").innerText(), re);
+      assert.match(await P.locator("#vault-dialog").innerText(), /current vault is unchanged/);
+    }
+    const doc = JSON.parse(exported);
+    doc.entries.push({ ...doc.entries[0], id: "ent-ffffffffffffffff", kind: "oracle" }, { ...doc.entries[0], id: "ent-eeeeeeeeeeeeeeee", score: 3 });
+    await P.setInputFiles("#vault-file", { name: "x.json", mimeType: "application/json", buffer: Buffer.from(JSON.stringify(doc)) });
+    const t = await P.locator("#vault-dialog").innerText();
+    assert.match(t, /4 entries and 2 bookmarks can be imported/); assert.match(t, /2 records were rejected/);
+    assert.match(t, /kind must be one of/); assert.match(t, /unknown field: "score"/);
+    await P.locator("#vault-dialog [data-vclose]").click();
+    assert.match(await P.locator("#vault-status").innerText(), /4 entries · 2 bookmarks/);
+  });
+
+  await step("Separation: no private text in the graph, research export, inquiry engines, storage, cookies or URL; no request leaves the page", async () => {
+    assert.ok(!(await P.evaluate(() => JSON.stringify(window.LUX_GRAPH))).includes(MARK));
+    assert.deepEqual(await P.evaluate((m) => LUX.oraculum.searchPassages(m, 10), MARK), []);
+    await go("#n-concept-sophia");
+    await P.locator("[data-export='all']").click();
+    assert.ok(!(await P.locator("#ex-text").inputValue()).includes(MARK), "research export carries no private text");
+    await P.locator("#drawer-wrap [data-close].btn").click();
+    await go("#correspondentia");
+    await P.fill("#k-q", "serpent"); await P.press("#k-q", "Enter");
+    assert.ok(!(await P.locator("#k-out").innerText()).includes(MARK));
+    const store = await P.evaluate(() => ({ local: localStorage.length, session: JSON.stringify(Object.entries(sessionStorage)), cookie: document.cookie, hash: location.href }));
+    assert.equal(store.local, 0); assert.ok(!store.session.includes(MARK)); assert.equal(store.cookie, ""); assert.ok(!store.hash.includes(MARK));
+    assert.deepEqual(sp.errors, [], "console errors or network requests");
+  });
+
+  await step("Unsaved writing: leaving asks first; after reload nothing remains (memory only)", async () => {
+    await go("#sanctuary/chronicle");
+    await P.fill("#ent-body", "one more"); await P.locator("#ent-save").click();
+    await P.reload(); await P.waitForSelector("html[data-ready='1']");
+    assert.ok(unloads.includes("beforeunload"), "the browser asked before discarding unexported writing");
+    assert.match(await P.locator("#vault-status").innerText(), /0 entries · 0 bookmarks/);
+  });
+
+  await step("Phone: the Sanctuary fits; chambers, an entry, the Quiet Room", async () => {
+    await phone.page.goto(URL + "#sanctuary/peniel");
+    assert.ok(await noHScroll(phone.page), "peniel scrolls sideways");
+    const over = await phone.page.$$eval(".sanctnav a", (as) => as.filter((x) => x.querySelector("b").scrollWidth > x.clientWidth).map((x) => x.textContent));
+    assert.deepEqual(over, [], "chamber labels overflow");
+    await phone.page.fill("#ent-body", "phone entry"); await phone.page.locator("#ent-save").tap();
+    assert.ok(await noHScroll(phone.page));
+    await phone.page.screenshot({ path: path.join(SHOTS, "sanctuary-phone.png"), fullPage: true });
+    await phone.page.goto(URL + "#sanctuary/quiet");
+    await phone.page.locator("[data-quiet]").first().tap();
+    assert.ok(await noHScroll(phone.page));
+    await phone.page.waitForTimeout(600);                                // let the tap highlight fade before the picture
+    await phone.page.screenshot({ path: path.join(SHOTS, "quiet-phone.png") });
+    await phone.page.keyboard.press("Escape");
+    phone.page.on("dialog", (d) => d.accept());
+  });
+  await P.goto(URL + "#sanctuary/work"); await P.screenshot({ path: path.join(SHOTS, "sanctuary-desktop.png"), fullPage: true });
+  await sp.ctx.close();
+
   await browser.close();
   if (server) server.close();
 
