@@ -961,6 +961,31 @@ const noHScroll = (page) => page.evaluate(() => innerWidth <= 400 && document.do
     assert.ok(await RP.evaluate(() => document.activeElement.closest("#v-oraculum") && getComputedStyle(document.activeElement).outlineStyle !== "none"),
       "the next Tab lands inside the view with a visible focus ring");
   });
+  await step("Release review: every Cathedral sphere shows a visible keyboard focus ring, including the active one", async () => {
+    await visit(RP, "cathedral");
+    const spheres = RP.locator("#mandala .sphere");
+    assert.equal(await spheres.count(), 7);
+    await RP.locator(".skip-main").focus(); await RP.keyboard.press("Enter");
+    for (let i = 0; i < 7; i++) {
+      await spheres.nth(i).focus();
+      await RP.keyboard.press("Shift+Tab"); await RP.keyboard.press("Tab");          // arrive by keyboard so :focus-visible applies
+      await RP.waitForTimeout(300);                                                    // the stroke colour has a 0.25 s transition
+      const st = await spheres.nth(i).evaluate((g) => { const c = getComputedStyle(g.querySelector("circle.body")); return { focused: g === document.activeElement, w: parseFloat(c.strokeWidth), stroke: c.stroke }; });
+      assert.ok(st.focused && st.w >= 3 && st.stroke === "rgb(236, 227, 207)", `sphere ${i + 1}: ${JSON.stringify(st)}`);
+    }
+  });
+
+  await step("Release review: text at 200% causes no horizontal scrolling on any route at 1280 px (1.4.4)", async () => {
+    const wide = [];
+    for (const r of ALL_ROUTES) {
+      await visit(RP, r);
+      await RP.evaluate(() => { document.documentElement.style.fontSize = "200%"; document.body.style.fontSize = "36px"; });
+      const w = await RP.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      if (w > 1) wide.push(`${r} +${w}px`);
+      await RP.evaluate(() => { document.documentElement.style.fontSize = ""; document.body.style.fontSize = ""; });
+    }
+    assert.deepEqual(wide, []);
+  });
   await rv.ctx.close();
 
   const rp = await open(browser, { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });

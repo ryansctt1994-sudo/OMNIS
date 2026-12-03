@@ -67,6 +67,7 @@ main{max-width:1240px;margin:0 auto;padding-top:24px}
 #mandala .sphere.active text.num{fill:var(--lapis)}
 #mandala .sphere text.lbl{fill:var(--vellum);font-size:17px}
 #mandala .sphere:focus{outline:none}
+#mandala .sphere:focus-visible circle.body{stroke:var(--vellum);stroke-width:4}   /* keyboard focus: a cream ring, visible on the gold active sphere too (2.4.7) */
 #mandala .thread{cursor:pointer}
 #mandala .thread text{font-size:13px;fill:var(--vellum-dim);letter-spacing:.04em}
 #mandala .thread:hover text,#mandala .thread.active text{fill:var(--gilt)}
@@ -142,7 +143,7 @@ main{max-width:1240px;margin:0 auto;padding-top:24px}
 input[type=range]{width:100%;accent-color:var(--gilt)}
 .chk{display:flex;gap:10px;align-items:center;font-size:1rem}
 .chk input{accent-color:var(--gilt);width:18px;height:18px}
-.readout{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;border-top:1px solid var(--lapis-3);padding-top:14px}
+.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,6rem),1fr));gap:10px;border-top:1px solid var(--lapis-3);padding-top:14px}
 .readout div{display:flex;flex-direction:column}
 .readout span{font-family:var(--f-mono);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--vellum-dim)}
 .readout b{font-family:var(--f-mono);font-weight:500;font-size:1.5rem;color:var(--vellum);font-variant-numeric:tabular-nums}
@@ -573,7 +574,7 @@ body.quiet-on{overflow:hidden}
 .view:focus{outline:none}            /* a view receives focus only as the reading start after navigation; it is not a control */
 html{scroll-padding-top:150px}       /* keep focused controls clear of the sticky header (WCAG 2.4.11) */
 input[type=checkbox],input[type=radio]{width:20px;height:20px}
-input[type=range]{min-height:24px}
+input[type=range]{min-height:24px;margin-inline:0}   /* the UA margin pushed 100%-wide sliders out of their column at 200% text */
 summary{min-height:24px;display:list-item}
 button.loc{min-height:24px}
 @media (max-width:700px){
