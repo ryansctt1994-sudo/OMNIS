@@ -1,0 +1,107 @@
+<title>LUX ORDO OS</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="LUX ORDO OS v0.4 Celestial Choir: a source-backed symbolic knowledge graph of the CATHEDRAL corpus, with deterministic inquiry and a council of nine interpretive lenses.">
+<link rel="stylesheet" href="app.css">
+<header class="top">
+  <div class="brand"><h1>LUX ORDO</h1><span>v0.4 · Celestial Choir</span></div>
+  <nav class="views" aria-label="Views">
+    <a href="#cathedral" data-view="cathedral">Cathedral</a>
+    <a href="#library" data-view="library">Sacred Library</a>
+    <a href="#oraculum" data-view="oraculum">Oraculum</a>
+    <a href="#choir" data-view="choir">Choir</a>
+    <a href="#sources" data-view="sources">Sources</a>
+    <a href="#geometria" data-view="geometria">Geometria</a>
+  </nav>
+</header>
+
+<main>
+  <!-- CATHEDRAL -->
+  <section class="view" id="v-cathedral" aria-label="Living Cathedral">
+    <div class="nave">
+      <div class="mandala-wrap">
+        <svg id="mandala" viewBox="0 0 1000 1000" role="group" aria-label="Cathedral mandala: seven spheres and twelve threads"></svg>
+        <p class="legend">Monad · 5 domains · 7 spheres · 9 orders · 12 threads · 144 points</p>
+        <p class="note" style="text-align:center;margin:4px 0 0">Select a sphere, a thread, an order point or the Monad.</p>
+      </div>
+      <aside class="lectern" id="lectern" aria-live="polite"></aside>
+    </div>
+  </section>
+
+  <!-- SACRED LIBRARY -->
+  <section class="view" id="v-library" aria-label="Sacred Library" hidden>
+    <div class="lib2">
+      <div class="shelf2" id="shelf"></div>
+      <article class="folio2" id="folio2" aria-live="polite"></article>
+    </div>
+  </section>
+
+  <!-- SOURCES -->
+  <section class="view" id="v-sources" aria-label="Sources" hidden>
+    <p class="eyebrow">Eternal Library · provenance</p>
+    <h2 style="font-family:var(--f-display);font-weight:400;font-size:2.2rem;margin:0 0 4px">Sources</h2>
+    <p class="note" style="margin:0 0 18px">What the graph stands on, what is only linked, and what is still missing.</p>
+    <div id="sources-body"></div>
+  </section>
+
+  <!-- ORACULUM -->
+  <section class="view" id="v-oraculum" aria-label="Oraculum" hidden>
+    <div class="orac">
+      <header class="orac-head"><p class="eyebrow">Inquiry · deterministic</p><h2>Oraculum</h2>
+        <p class="lede">Ask about a symbol, figure, tradition or proposition. The answer is assembled from typed links and the passages they cite. Nothing is generated beyond them.</p></header>
+      <form id="orac-form" class="orac-form" autocomplete="off">
+        <label class="lbl" for="orac-q">Question</label>
+        <div class="orac-row"><input id="orac-q" type="search" maxlength="500" placeholder="Is Sophia the same as Shakti?"><button class="btn" type="submit">Ask</button></div>
+        <div class="chips orac-ex" id="orac-ex" aria-label="Example questions"></div>
+      </form>
+      <div id="orac-out" aria-live="polite"></div>
+      <p class="note orac-foot">ORACULUM retrieves and arranges what the sources say. It makes no prophecy and no supernatural claim, and it does not tell you what to do. Silent Throne: you decide.</p>
+    </div>
+  </section>
+
+  <!-- CELESTIAL CHOIR -->
+  <section class="view" id="v-choir" aria-label="Celestial Choir" hidden>
+    <div class="choir">
+      <header class="orac-head"><p class="eyebrow">Concilium Caeleste · deterministic</p><h2>Celestial Choir</h2>
+        <p class="lede">Nine designed lenses from CHOIR SYMBOLICA read one question against the passages ORACULUM reaches. Each lens shows where its virtue and its shadow are named, or abstains. They are not angels, they do not vote, and nothing they find is a verdict.</p></header>
+      <form id="choir-form" class="orac-form" autocomplete="off">
+        <label class="lbl" for="choir-q">Question or mystery</label>
+        <div class="orac-row"><input id="choir-q" type="search" maxlength="500" placeholder="Can reconciliation preserve freedom without abandoning justice?"><button class="btn" type="submit">Convene</button></div>
+        <div class="chips orac-ex" id="choir-ex" aria-label="Example questions"></div>
+        <div class="picks-head"><span class="lbl">Perspectives <span id="choir-count">9 of 9</span></span>
+          <button class="btn quiet" type="button" id="choir-all">All</button><button class="btn quiet" type="button" id="choir-none">None</button></div>
+        <div class="picks" id="choir-picks" role="group" aria-label="Perspectives"></div>
+      </form>
+      <div id="choir-out" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- GEOMETRIA -->
+  <section class="view" id="v-geometria" aria-label="Geometria" hidden>
+    <div class="geo">
+      <canvas id="geoCanvas" width="1280" height="1280" aria-label="Geometric construction"></canvas>
+      <div class="ctrl">
+        <div><p class="eyebrow">Geometria Sacra</p>
+          <h2 style="font-family:var(--f-display);font-weight:400;font-size:2rem;margin:0;line-height:1.1">Sacred Form Generator</h2></div>
+        <div><span class="lbl">Geometric order</span><div class="seg" id="orders" role="group" aria-label="Geometric order"></div></div>
+        <div><label for="rot">Rotation <span class="valnum" id="rotV">0°</span></label><input id="rot" type="range" min="0" max="360" value="0"></div>
+        <div><label for="rings">Concentric rings <span class="valnum" id="ringsV">3</span></label><input id="rings" type="range" min="1" max="9" value="3"></div>
+        <label class="chk" for="allc" style="font-family:var(--f-body);text-transform:none;letter-spacing:0;color:var(--vellum);font-size:1rem"><input id="allc" type="checkbox" checked> Display all pairwise connections</label>
+        <div class="readout">
+          <div><span>Vertices</span><b id="oV">9</b></div>
+          <div><span>Connections</span><b id="oC">36</b></div>
+          <div><span>Angle</span><b id="oA">40.00°</b></div>
+        </div>
+        <p class="note" id="geoNote"></p>
+        <p class="note">The numbers are exact properties of the construction. Any spiritual meaning given to them is interpretation.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="throne">
+  <span><b>SILENT THRONE</b> · Every correspondence here is a research claim you can inspect and dispute. None is a revelation.</span>
+  <span>Mythos · Logos · Praxis</span>
+</footer>
+<div id="drawer-wrap"></div>
+<script src="graph.js"></script>
+<script src="app.js"></script>

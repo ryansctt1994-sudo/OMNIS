@@ -320,3 +320,47 @@ button.cite:hover,button.cite:focus-visible{background:var(--gilt);color:var(--l
 .sect details>summary h3{display:inline}
 .orac-foot{border-top:1px solid var(--lapis-3);padding-top:12px}
 @media (max-width:560px){.orac-row{flex-direction:column}.orac-head h2{font-size:1.8rem}}
+
+/* v0.4 · quotation fidelity labels */
+.fid{display:inline-block;font-family:var(--f-mono);font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--lapis-3);
+  color:var(--vellum-dim);padding:0 5px;margin:2px 6px 0 0;border-radius:2px;vertical-align:middle}
+.fid-shortened{border-color:var(--gilt-dim);color:var(--gilt)}
+
+/* v0.4 · Celestial Choir */
+.choir{max-width:1180px;display:flex;flex-direction:column;gap:18px}
+.picks-head{display:flex;align-items:center;gap:8px;margin-top:14px;flex-wrap:wrap}
+.picks-head .lbl{margin-right:auto}
+.picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:8px}
+.picks fieldset{border:1px solid var(--lapis-3);border-radius:2px;margin:0;padding:6px 10px 10px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.picks legend{font-family:var(--f-mono);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gilt-dim);padding:0 4px}
+.pick{display:flex;gap:8px;align-items:flex-start;cursor:pointer;padding:3px 0}
+.pick input{margin-top:6px;accent-color:var(--gilt)}
+.pick b{font-family:var(--f-display);font-weight:400;letter-spacing:.04em;display:block}
+.pick small{display:block;font-family:var(--f-mono);font-size:.62rem;color:var(--vellum-dim);letter-spacing:.04em}
+.cmethod{border-left:2px solid var(--gilt-dim);padding-left:12px!important}
+.cmethod>li{border-bottom:0!important;padding-bottom:0!important;color:var(--vellum-dim)}
+.council{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+.triad{display:flex;flex-direction:column;gap:12px;min-width:0}
+.tri{font-family:var(--f-mono);font-weight:400;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gilt-dim);margin:0;text-align:center;border-bottom:1px solid var(--lapis-3);padding-bottom:6px}
+.ccard{background:var(--lapis-2);border:1px solid var(--lapis-3);border-top:2px solid var(--gilt-dim);border-radius:2px;padding:12px 14px;min-width:0;overflow-wrap:anywhere}
+.ccard.abst{border-top-color:var(--lapis-3);opacity:.86}
+.ccard h3{font-family:var(--f-display);font-weight:400;font-size:1.45rem;margin:0;line-height:1.1}
+.ccard h3 .linkish{font:inherit;color:var(--vellum)}
+.ccard h4{font-family:var(--f-mono);font-weight:400;font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gilt-dim);margin:12px 0 4px}
+.ccard .cov{font-style:italic;margin:4px 0 6px;color:var(--gilt)}
+.ccard .status{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--vellum-dim);margin:10px 0 2px}
+.ccard .prompt{font-size:.95rem;color:var(--vellum-dim);margin:6px 0}
+.lens{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;margin:0;font-size:.95rem}
+.lens dt{font-family:var(--f-mono);font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--vellum-dim);padding-top:4px}
+.lens dd{margin:0;display:flex;flex-wrap:wrap;gap:2px 6px;align-items:baseline}
+.lens .ver{font-family:var(--f-mono);font-size:.58rem;color:var(--vellum-dim)}
+.lens .or{font-family:var(--f-mono);font-size:.6rem;color:var(--gilt-dim)}
+.chip.unres{color:var(--rubric);border-color:var(--rubric)}
+.clist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.clist>li{font-size:.95rem}
+.cq{margin:4px 0 0;padding:4px 0 4px 10px;border-left:1px solid var(--gilt-dim)}
+.cq q{font-style:italic}
+.cq .loc{display:block;margin-top:2px;font-size:.62rem;text-align:left;overflow-wrap:anywhere}
+.empty-throne{display:flex;gap:14px;align-items:center;border:1px solid var(--lapis-3);padding:12px 16px;color:var(--gilt)}
+.empty-throne p{margin:0;color:var(--vellum)}
+@media (max-width:980px){.council{grid-template-columns:minmax(0,1fr)}.picks{grid-template-columns:minmax(0,1fr)}}

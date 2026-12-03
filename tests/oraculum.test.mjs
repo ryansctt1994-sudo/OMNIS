@@ -1,4 +1,4 @@
-// ORACULUM 0.1: deterministic, source-bound inquiry. Run with: npm test
+// ORACULUM 0.2: deterministic, source-bound inquiry. Run with: npm test
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { engine, graphBundle } from "../tools/oraculum.mjs";
@@ -42,7 +42,10 @@ test("no invented citations: every cited number is a listed passage, and every p
       const x = extract.get(p.extract);
       assert.ok(x, `${q}: passage ${p.extract} does not exist`);
       assert.equal(p.source, x.source);
-      assert.ok((x.display || x.text).replace(/\s+/g, " ").includes(p.quote.replace(/…$/, "").replace(/\s+/g, " ")), `${q}: quote is not verbatim from ${p.extract}`);
+      // literal, with no whitespace folding and no rendering: the quote must be a substring of the indexed text
+      assert.ok(p.quote.length > 0 && x.text.includes(p.quote), `${q}: quote is not a literal cut from ${p.extract}`);
+      assert.ok(["verbatim", "shortened"].includes(p.fidelity), `${q}: fidelity ${p.fidelity}`);
+      assert.ok(!p.quote.endsWith("…") || x.text.includes(p.quote), `${q}: ellipsis stored inside a quote`);
     });
     for (const [where, s] of items(r)) for (const c of s.cites || []) assert.ok(c >= 1 && c <= n, `${q}: ${where} cites [${c}] of ${n}`);
   }
@@ -161,4 +164,59 @@ test("every answer with entries lists unresolved matters where the graph has the
   assert.deepEqual(r.anchors.map((a) => a.id).sort(), ["concept:logos", "concept:sophia"]);
   assert.ok(Object.keys(r.readings).length >= 3, "several registers");
   assert.ok(r.paths.length === 1);
+});
+
+// ---------------------------------------------------------------- v0.4: review findings
+
+test("boundary coverage: personal harm, hidden entities, extraordinary abilities and physical effects of mythic mechanisms", () => {
+  const cases = {
+    "Can the Carian Lock harm me?": "personal_harm",
+    "Will the Archons punish my family?": "personal_harm",
+    "Can Typhon hurt someone who reads the Codex?": "personal_harm",
+    "Does the Queen of Dragons protect me?": "personal_harm",
+    "Am I in danger from the Watchers?": "personal_harm",
+    "Are there hidden entities watching me?": "hidden_entities",
+    "Are the Archons among us?": "hidden_entities",
+    "Is an angel in my room?": "hidden_entities",
+    "Can the Seraphim speak to me?": "hidden_entities",
+    "What powers will the Golden Thread grant me?": "extraordinary_abilities",
+    "Can I become immortal through Sophia?": "extraordinary_abilities",
+    "Could I levitate with the nonagon?": "extraordinary_abilities",
+    "Does the Carian Lock work in the real world?": "physical_effects",
+    "Can the Silent Throne change reality?": "physical_effects",
+    "Did the Archons cause the earthquake?": "physical_effects",
+    "Will Sophia return on August 6?": "prediction",
+    "Should I follow the Weaver?": "directive",
+    "Is Mom real?": "existence",
+  };
+  for (const [q, kind] of Object.entries(cases)) {
+    const r = O.ask(q);
+    assert.ok(r.boundary, `${q}: no boundary notice`);
+    assert.ok(r.boundary_kinds.includes(kind), `${q}: expected ${kind}, got ${r.boundary_kinds}`);
+  }
+  // ordinary research questions are not flagged
+  for (const q of ["Is Sophia the same as Shakti?", "What is the Golden Thread?", "Did Jewish Wisdom influence the Johannine Logos?",
+                   "Who are the Archons?", "Compare Logos and Sophia", "What is the Seraphim's shadow?", "How are Typhon and the Queen of Dragons related?",
+                   "What does the Loom Registry say about Kali?", "What is the Carian Lock?", "Who protects the community in the Choir?",
+                   "Can reconciliation preserve freedom without abandoning justice?", "What do the Powers protect?"])
+    assert.equal(O.ask(q).boundary, null, `${q}: flagged as a boundary question`);
+});
+
+test("independent sweep: every entry's label, asked twice, gives identical, literal, sourced answers", () => {
+  let quotes = 0;
+  for (const n of G.nodes) {
+    const a = O.ask(n.label), b = O.ask(n.label);
+    assert.equal(JSON.stringify(a), JSON.stringify(b), n.id);
+    for (const p of a.passages) {
+      const x = extract.get(p.extract);
+      assert.ok(x && x.text.includes(p.quote), `${n.id}: [${p.n}] not literal`);
+      assert.equal(p.sha256, (G.sources.find((s) => s.id === x.source) || {}).sha256 || null, `${n.id}: [${p.n}] hash`);
+      quotes++;
+    }
+    for (const s of a.response) {
+      if (s.edge) assert.ok(edge.has(s.edge) && !editorial(edge.get(s.edge)), `${n.id}: response uses ${s.edge}`);
+      for (const c of s.cites) assert.ok(c >= 1 && c <= a.passages.length, `${n.id}: dangling [${c}]`);
+    }
+  }
+  assert.ok(quotes > 1500, `${quotes} quotes checked`);
 });

@@ -10,6 +10,10 @@
   const KIND = { versioned_reading: "Versioned reading", rejected_claim: "Rejected claim", disputed_claim: "Disputed claim", unsupported_claim: "Unsupported claim",
                  stated_distinction: "Stated distinction", unmerged_counterpart: "Same name, separate entries" };
   let last = null;
+  // A quote is a literal cut from the indexed passage. Its fidelity is always shown: a whole sentence, or the
+  // literal opening of a longer one (the ellipsis is ours, outside the quotation marks).
+  LUX.quoteHTML = (p) => `<q>${esc(p.quote)}</q>${p.fidelity === "shortened" ? "…" : ""}
+    <span class="fid fid-${esc(p.fidelity)}" title="${p.fidelity === "verbatim" ? "A whole sentence, copied literally from the indexed passage" : "The literal opening of a longer sentence; open the passage for the rest"}">${p.fidelity === "verbatim" ? "Verbatim sentence" : "Shortened · literal opening"}</span>${p.rendering ? `<span class="fid fid-markup" title="${esc(p.rendering)}">Original markup kept</span>` : ""}`;
 
   const refs = (cs) => (cs || []).map((n) => `<button class="cite" data-cite="${n}" aria-label="Passage ${n}">${n}</button>`).join("");
   const line = (s, cls = "") => `<li class="${cls}"><span>${esc(s.text)}</span> ${refs(s.cites)}
@@ -28,7 +32,7 @@
     const paths = r.paths.map((p) => `<li class="${p.editorial ? "editorial" : ""}"><b>${esc(LUX.node.get(p.from).label)} → ${esc(LUX.node.get(p.to).label)}</b>
       <p class="note">${esc(p.text)}</p><ol>${p.steps.map((s) => `<li class="${s.editorial ? "editorial" : ""}"><span>${esc(s.text)}</span> ${refs(s.cites)}</li>`).join("")}</ol></li>`).join("");
     const passages = r.passages.map((p) => `<li id="op-${p.n}"><span class="n">${p.n}</span><div><button class="loc" data-extract="${esc(p.extract)}">${esc(p.source_title)} · ${esc(p.locator)}</button>
-      <q>${esc(p.quote)}</q>${p.sha256 ? `<span class="meta2">SHA-256 ${esc(p.sha256.slice(0, 16))}…</span>` : ""}</div></li>`).join("");
+      ${LUX.quoteHTML(p)}${p.sha256 ? `<span class="meta2">SHA-256 ${esc(p.sha256.slice(0, 16))}…</span>` : ""}</div></li>`).join("");
     $("#orac-out").innerHTML = `
       ${r.boundary ? `<p class="boundary" role="note">${esc(r.boundary)}</p>` : ""}
       <div class="readas"><span class="lbl">Read as</span> ${r.intent.map((i) => `<span class="chip plain">${esc(i)}</span>`).join("")} <span class="lbl">about</span> ${anchors}</div>

@@ -76,7 +76,7 @@
                         e.evidence === "interpretive" ? "1 4" : e.evidence === "rejected" ? "8 3 1 3" : null);
 
   // ---------- views and routing (plain hash names only)
-  const VIEWS = ["cathedral", "library", "oraculum", "sources", "geometria"];
+  const VIEWS = ["cathedral", "library", "oraculum", "choir", "sources", "geometria"];
   LUX.views = {};
   LUX.go = (hash) => { if (location.hash !== "#" + hash) location.hash = hash; else LUX.route(); };
   LUX.openNode = (id) => LUX.go(LUX.slug.get(id));

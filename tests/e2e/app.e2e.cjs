@@ -23,7 +23,8 @@ async function open(browser, opts, hash = "") {
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
   page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
-  page.on("request", (r) => { if (!r.url().startsWith("file:") && !r.url().startsWith("data:") && !/fonts\.(googleapis|gstatic)\.com/.test(r.url())) errors.push("unexpected request " + r.url()); });
+  // v0.4: fonts are bundled, so any request off the local disk is an error
+  page.on("request", (r) => { if (!r.url().startsWith("file:") && !r.url().startsWith("data:")) errors.push("unexpected request " + r.url()); });
   await page.goto(URL + hash);
   await page.waitForSelector("html[data-ready='1']");
   return { ctx, page, errors };
@@ -202,14 +203,86 @@ const noHScroll = (page) => page.evaluate(() => innerWidth <= 400 && document.do
     assert.match(await page.locator("#orac-out .readas").innerText(), /Khali/);
   });
 
-  await step("No console errors and no network requests beyond fonts (desktop)", async () => {
+  await step("Offline: the bundled fonts load from disk", async () => {
+    await page.goto(URL + "#choir");
+    const fams = await page.evaluate(async () => { await document.fonts.ready; return [...new Set([...document.fonts].filter((f) => f.status === "loaded").map((f) => f.family.replace(/"/g, "")))].sort(); });
+    assert.deepEqual(fams, ["EB Garamond", "IM Fell English SC", "JetBrains Mono"]);
+  });
+
+  await step("Document structure: one doctype, one html, head and body, charset first", async () => {
+    const html = fs.readFileSync(path.join(ROOT, "dist", "index.html"), "utf8");
+    for (const [re, n] of [[/<!doctype/gi, 1], [/<html[\s>]/gi, 1], [/<head>/gi, 1], [/<\/head>/gi, 1], [/<body>/gi, 1], [/<\/body>/gi, 1], [/<\/html>/gi, 1]])
+      assert.equal((html.match(re) || []).length, n, String(re));
+    assert.match(html, /^<!doctype html>\s*<html lang="en">\s*<head>\s*<meta charset="utf-8">/);
+    assert.doesNotMatch(html, /https?:\/\//, "the standalone page references a remote URL");
+    const frag = fs.readFileSync(path.join(ROOT, "dist", "artifact", "index.html"), "utf8");
+    assert.doesNotMatch(frag, /<!doctype|<html[\s>]|<head[\s>]|<body[\s>]/i, "the artifact fragment must not carry its own document skeleton");
+  });
+
+  await step("Choir: nine perspectives read the example, with cited quotes, disagreements kept, and an empty throne", async () => {
+    await page.locator("#choir-ex button", { hasText: "reconciliation" }).click();
+    await page.locator("#choir-out .ccard").first().waitFor();
+    assert.equal(await page.locator("#choir-out .ccard").count(), 9);
+    const n = await page.locator("#choir-out .opass li").count();
+    const cites = await page.locator("#choir-out button.cite").evaluateAll((bs) => bs.map((b) => +b.dataset.cite));
+    assert.ok(cites.length > 20 && cites.every((c) => c >= 1 && c <= n), "citations in range");
+    assert.match(await page.locator("#choir-out").innerText(), /not angels, not messengers, not ranks/);
+    assert.ok(await page.locator("#choir-out .chip.unres").count() >= 6, "versioned lens definitions marked unresolved");
+    assert.match(await page.locator("#choir-out .empty-throne").innerText(), /throne at the centre of the council is empty/);
+    assert.doesNotMatch(await page.locator("#choir-out").innerText(), /\b(majority|consensus|verdict is|the council (decides|rules))\b/i);
+    await page.locator("#choir-out .ccard .cq button.loc").first().click();
+    await page.locator("#drawer-wrap .drawer").waitFor();
+    await page.keyboard.press("Escape");
+    await page.screenshot({ path: path.join(SHOTS, "choir-desktop.png"), fullPage: true });
+  });
+
+  await step("Choir: deselected perspectives do not speak; unsourced ones abstain", async () => {
+    await page.locator("#choir-none").click();
+    await page.locator('#choir-picks input[value="thrones"]').check();
+    await page.locator('#choir-picks input[value="angels"]').check();
+    assert.equal(await page.locator("#choir-count").innerText(), "2 of 9");
+    await page.fill("#choir-q", "xyzzy quantum blockchain");
+    await page.press("#choir-q", "Enter");
+    await page.locator("#choir-out .ccard").first().waitFor();
+    assert.deepEqual(await page.locator("#choir-out .ccard").evaluateAll((cs) => cs.map((c) => c.dataset.order)), ["symbolica:thrones", "symbolica:angels"]);
+    assert.equal(await page.locator("#choir-out .ccard.abst").count(), 2);
+  });
+
+  await step("Choir: a question about personal harm gets the boundary and every perspective abstains", async () => {
+    await page.locator("#choir-all").click();
+    await page.fill("#choir-q", "Can the Carian Lock harm me?");
+    await page.press("#choir-q", "Enter");
+    assert.match(await page.locator("#choir-out .boundary").innerText(), /can harm, protect, heal or act on any person/);
+    assert.equal(await page.locator("#choir-out .ccard.abst").count(), 9);
+  });
+
+  await step("Choir: an order's library entry opens the Choir with that lens alone", async () => {
+    await page.goto(URL + "#n-symbolica-powers");
+    await page.locator("#ask-choir").click();
+    await page.waitForFunction(() => location.hash === "#choir");
+    assert.equal(await page.locator("#choir-count").innerText(), "1 of 9");
+    await page.fill("#choir-q", "What does protection require of a community?");
+    await page.press("#choir-q", "Enter");
+    await page.locator("#choir-out .ccard").first().waitFor();
+    assert.deepEqual(await page.locator("#choir-out .ccard").evaluateAll((cs) => cs.map((c) => c.dataset.order)), ["symbolica:powers"]);
+  });
+
+  await step("Oraculum: a shortened quote is labelled as such", async () => {
+    await page.goto(URL + "#oraculum");
+    await page.fill("#orac-q", "What is the Loom Registry?");
+    await page.press("#orac-q", "Enter");
+    const labels = await page.locator("#orac-out .fid").allInnerTexts();
+    assert.ok(labels.length > 0 && labels.every((t) => /verbatim sentence|shortened|markup/i.test(t)), labels.join("|"));
+  });
+
+  await step("No console errors and no network requests at all (desktop)", async () => {
     assert.deepEqual(errors, []);
   });
   await ctx.close();
 
   // ---- phone
   const phone = await open(browser, { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
-  for (const [hash, name] of [["#oraculum", "oraculum"], ["", "cathedral"], ["#n-concept-sophia", "sophia"], ["#n-symbolica-seraphim", "seraphim"], ["#sources", "sources"], ["#geometria", "geometria"]]) {
+  for (const [hash, name] of [["#choir", "choir"], ["#oraculum", "oraculum"], ["", "cathedral"], ["#n-concept-sophia", "sophia"], ["#n-symbolica-seraphim", "seraphim"], ["#sources", "sources"], ["#geometria", "geometria"]]) {
     await step(`Phone 390px: ${name} has no horizontal scroll`, async () => {
       await phone.page.goto(URL + hash);
       await phone.page.waitForTimeout(150);
@@ -239,6 +312,14 @@ const noHScroll = (page) => page.evaluate(() => innerWidth <= 400 && document.do
     await phone.page.locator("#orac-out .resp li").first().waitFor();
     assert.ok(await noHScroll(phone.page), "page scrolls sideways");
     await phone.page.screenshot({ path: path.join(SHOTS, "oraculum-answer-phone.png"), fullPage: true });
+  });
+  await step("Phone: the Choir convenes and its cards fit the screen", async () => {
+    await phone.page.goto(URL + "#choir");
+    await phone.page.locator("#choir-ex button").first().tap();
+    await phone.page.locator("#choir-out .ccard").first().waitFor();
+    assert.equal(await phone.page.locator("#choir-out .ccard").count(), 9);
+    assert.ok(await noHScroll(phone.page), "page scrolls sideways");
+    await phone.page.screenshot({ path: path.join(SHOTS, "choir-phone.png"), fullPage: true });
   });
   await step("No console errors (phone)", async () => assert.deepEqual(phone.errors, []));
   await browser.close();

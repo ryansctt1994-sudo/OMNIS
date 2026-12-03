@@ -14,7 +14,7 @@ export function engine(graph) {
   const o = sandbox.module.exports(graph);
   // results cross back out of the sandbox as plain data
   const plain = (f) => (...a) => JSON.parse(JSON.stringify(f(...a)));
-  return { ask: plain(o.ask), scoreNodes: plain(o.scoreNodes), searchPassages: plain(o.searchPassages), ENGINE: o.ENGINE };
+  return { ask: plain(o.ask), scoreNodes: plain(o.scoreNodes), searchPassages: plain(o.searchPassages), boundaryKinds: plain(o.boundaryKinds), ENGINE: o.ENGINE };
 }
 
 export function graphBundle() {
@@ -41,7 +41,7 @@ function render(r) {
   if (r.paths.length) { L.push("Paths"); for (const p of r.paths) { L.push("  " + p.text); for (const s of p.steps) L.push(`    → ${s.text} ${s.cites.map((n) => `[${n}]`).join("")}`); } L.push(""); }
   if (r.editorial.length) { L.push("Editorial links (not established)"); for (const e of r.editorial) L.push("  " + e.text); L.push(""); }
   if (r.unresolved.length) { L.push("Unresolved"); for (const u of r.unresolved) L.push("  " + u.text); L.push(""); }
-  if (r.passages.length) { L.push("Passages"); for (const p of r.passages) L.push(`  [${p.n}] ${p.source_title} · ${p.locator}${p.sha256 ? " · sha256 " + p.sha256.slice(0, 12) + "…" : ""}\n      “${p.quote}”`); L.push(""); }
+  if (r.passages.length) { L.push("Passages"); for (const p of r.passages) L.push(`  [${p.n}] ${p.source_title} · ${p.locator}${p.sha256 ? " · sha256 " + p.sha256.slice(0, 12) + "…" : ""}\n      “${p.quote}”${p.fidelity === "shortened" ? "… (shortened: literal opening)" : ""}`); L.push(""); }
   for (const n of r.notes) L.push("Note: " + n);
   return L.join("\n");
 }

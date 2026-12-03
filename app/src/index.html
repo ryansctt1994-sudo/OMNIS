@@ -1,16 +1,16 @@
 <title>LUX ORDO OS</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="LUX ORDO OS v0.3 Oraculum: a source-backed symbolic knowledge graph of the CATHEDRAL corpus, with deterministic inquiry.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<meta name="description" content="LUX ORDO OS v0.4 Celestial Choir: a source-backed symbolic knowledge graph of the CATHEDRAL corpus, with deterministic inquiry and a council of nine interpretive lenses.">
 <!--STYLE-->
+<!--BODY-->
 
 <header class="top">
-  <div class="brand"><h1>LUX ORDO</h1><span>v0.3 · Oraculum</span></div>
+  <div class="brand"><h1>LUX ORDO</h1><span>v0.4 · Celestial Choir</span></div>
   <nav class="views" aria-label="Views">
     <a href="#cathedral" data-view="cathedral">Cathedral</a>
     <a href="#library" data-view="library">Sacred Library</a>
     <a href="#oraculum" data-view="oraculum">Oraculum</a>
+    <a href="#choir" data-view="choir">Choir</a>
     <a href="#sources" data-view="sources">Sources</a>
     <a href="#geometria" data-view="geometria">Geometria</a>
   </nav>
@@ -45,7 +45,7 @@
     <div id="sources-body"></div>
   </section>
 
-  <!-- GEOMETRIA -->
+  <!-- ORACULUM -->
   <section class="view" id="v-oraculum" aria-label="Oraculum" hidden>
     <div class="orac">
       <header class="orac-head"><p class="eyebrow">Inquiry · deterministic</p><h2>Oraculum</h2>
@@ -60,6 +60,24 @@
     </div>
   </section>
 
+  <!-- CELESTIAL CHOIR -->
+  <section class="view" id="v-choir" aria-label="Celestial Choir" hidden>
+    <div class="choir">
+      <header class="orac-head"><p class="eyebrow">Concilium Caeleste · deterministic</p><h2>Celestial Choir</h2>
+        <p class="lede">Nine designed lenses from CHOIR SYMBOLICA read one question against the passages ORACULUM reaches. Each lens shows where its virtue and its shadow are named, or abstains. They are not angels, they do not vote, and nothing they find is a verdict.</p></header>
+      <form id="choir-form" class="orac-form" autocomplete="off">
+        <label class="lbl" for="choir-q">Question or mystery</label>
+        <div class="orac-row"><input id="choir-q" type="search" maxlength="500" placeholder="Can reconciliation preserve freedom without abandoning justice?"><button class="btn" type="submit">Convene</button></div>
+        <div class="chips orac-ex" id="choir-ex" aria-label="Example questions"></div>
+        <div class="picks-head"><span class="lbl">Perspectives <span id="choir-count">9 of 9</span></span>
+          <button class="btn quiet" type="button" id="choir-all">All</button><button class="btn quiet" type="button" id="choir-none">None</button></div>
+        <div class="picks" id="choir-picks" role="group" aria-label="Perspectives"></div>
+      </form>
+      <div id="choir-out" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- GEOMETRIA -->
   <section class="view" id="v-geometria" aria-label="Geometria" hidden>
     <div class="geo">
       <canvas id="geoCanvas" width="1280" height="1280" aria-label="Geometric construction"></canvas>

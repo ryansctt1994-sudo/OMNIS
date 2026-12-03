@@ -1,9 +1,9 @@
-# LUX ORDO OS · v0.3 Oraculum
+# LUX ORDO OS · v0.4 Celestial Choir
 
-A local-first, source-backed knowledge graph of the CATHEDRAL corpus, with a deterministic inquiry engine,
+A local-first, source-backed knowledge graph of the CATHEDRAL corpus, with a deterministic inquiry engine and a council of nine interpretive lenses,
 inside the First Light interface (Cathedral mandala, Seven Spheres, Geometria).
 
-Open `dist/index.html` directly in a browser. No server, build or network is needed (web fonts fall back when offline).
+Open `dist/index.html` directly in a browser. No server, build or network is needed: the fonts (SIL Open Font License) are bundled, and the page makes no network request.
 
 | Version | What it added |
 | --- | --- |
@@ -11,6 +11,7 @@ Open `dist/index.html` directly in a browser. No server, build or network is nee
 | v0.2 Golden Thread | Graph from the handoff corpus: typed links, provenance, versioned readings, library, sources, export |
 | v0.2.1 Corpus Expansion | CODEX SOPHIA 1.0 and the Loom Registry v0.1, recovered and indexed |
 | v0.3 Oraculum | Deterministic, source-bound inquiry over the graph |
+| v0.4 Celestial Choir | Review fixes (literal quotes, wider boundary, offline fonts, well-formed page); the Council of Nine |
 
 Current graph: 295 entries, 462 typed links (42 of them editorial), 405 passages from 18 source files in hand, 13 versioned readings.
 
@@ -32,15 +33,46 @@ The engine (`app/src/js/45-oraculum-engine.js`, shared by app and CLI) works in 
 4. **Readings by register**, **competing readings and contradictions** (versioned readings, rejected and
    disputed claims, stated distinctions, same-named entries kept apart), **editorial links** (listed apart,
    never in the response), **unresolved** (open questions, untested hypotheses, missing sources, unverified claims).
-5. **Passages cited**: numbered, with source, locator, SHA-256 and a verbatim quote.
+5. **Passages cited**: numbered, with source, locator, SHA-256 and a quote. Every quote is a literal cut from the indexed
+   passage text (no whitespace folding, no rendering), labelled **verbatim sentence** or **shortened · literal opening**
+   (the ellipsis is shown outside the quotation). Loom Registry passages keep their LaTeX markup in the quote; the plain
+   rendering is only in the passage inspector, labelled as a rendering. The indexed text itself is the extractor's
+   whitespace-normalised copy of the source file; the file's hash proves the file, not the copy.
 
 What it will not do: invent a citation, paraphrase a passage as fact, promote an editorial link, fill a missing
 manuscript, predict, prophesy, confirm a supernatural claim, or tell you what to do. Questions about the future
-or the supernatural receive a boundary notice followed by the corpus's own limits (for example, CODEX SOPHIA's
+or the supernatural (prediction, instruction, existence of mythic figures, personal harm or protection, hidden beings,
+extraordinary abilities, physical effects of mythic mechanisms; each named in the notice) receive a boundary notice followed by the corpus's own limits (for example, CODEX SOPHIA's
 statement that it does not establish August 6 as an external event). No match means no answer.
 
 It is deterministic: the same question over the same graph returns the same answer, byte for byte. There is no
 language model in it; one could later be placed on top, with this retrieval as its only source.
+
+## Celestial Choir
+
+The **Choir** view (or `npm run choir -- "question"`, `--orders thrones,seraphim`, `--json`) reads one question through
+the nine CHOIR SYMBOLICA orders. Engine: `app/src/js/47-choir-engine.js`, shared by app and CLI, built on ORACULUM.
+
+- **Lenses come from the graph, not from the engine.** Each order's virtue, faculty, shadow, covenant, emblem and triad are
+  its atlas row (`sym:orders[i]`); its proposal virtue is `os:choir:<order>`; where they differ (Dominions, Virtues,
+  Principalities, Archangels) or a later description is reported (Seraphim, Cherubim shadows), both versions are shown and
+  marked unresolved. Its historical background is its typed, non-editorial links to historical traditions. No graph record
+  was added or changed for v0.4.
+- **Reading**: among the passages the question reaches (those ORACULUM cites, plus word matches), the ones that name the
+  lens's words, with the sentence that carries the word quoted. An order's own definition rows never count as evidence.
+- **Shadow examination**: a prompt built from the atlas row, and the passages that name the shadow, or a plain statement
+  that none do.
+- **Abstention**: an order with no such passage says so and stays silent. Nine answers are never manufactured.
+- **Complementary readings** (one passage, several lenses), **tensions** (a passage one lens reads names another's shadow),
+  **disagreements** (the lenses' own versioned definitions and the sources' contradictions), **unresolved** matters.
+- **Boundaries**: questions about prediction, harm, protection, hidden beings, powers or physical effects get ORACULUM's
+  notice and the corpus's own limits; every order abstains.
+- **No authority.** Every council opens with the README's own statement that the nine are reflective prompts, not
+  supernatural beings, and that rank confers no right. Nothing is voted, counted, ranked or merged into a verdict. No
+  perspective speaks in the first person or as an angel. The empty throne closes every reading: you decide.
+
+The reviewer's nine examination questions were proposals, not sources, so the lenses do not use them; the prompts are
+built only from each order's atlas row and say so.
 
 ## Layout
 
@@ -53,11 +85,12 @@ data/schema/vocab.json controlled vocabularies (register, relation, evidence, ca
 data/sources.json      source register: 36 sources with status, path, hash, provenance history
 data/extracts/*.json   passages (generated by tools/extract_corpus.py); _exclusions.json logs what was left out
 data/graph/*.json      entries and typed links, one file per shelf; interpretations.json holds the versions
-app/src/               interface: index.html, styles.css, js/ (concatenated in name order)
-tools/                 extract_corpus.py, build.mjs, export.mjs, oraculum.mjs, lib/graph.mjs; author_v021.py (one-off, kept for the record)
-tests/                 graph, corpus-expansion and oraculum tests (node:test); e2e/app.e2e.cjs (Playwright, file://)
+app/src/               interface: index.html, styles.css, fonts.css, fonts/ (OFL), js/ (concatenated in name order)
+tools/                 extract_corpus.py, build.mjs, export.mjs, oraculum.mjs, choir.mjs, package.mjs, lib/graph.mjs; author_v021.py (one-off, kept for the record)
+tests/                 graph, corpus-expansion, oraculum and choir tests (node:test); e2e/app.e2e.cjs (Playwright, file://)
 tests/baseline/        v0.1 screenshots; v0.2 graph baseline for regression
-dist/                  built app
+dist/                  built app (index.html is a complete document; dist/artifact/index.html is the same page as a body fragment for hosts that add their own skeleton)
+release/               npm run package: the full repository ZIP and the portable app ZIP, with SHA-256 sums
 ```
 
 ## Commands
@@ -65,10 +98,12 @@ dist/                  built app
 ```
 npm run extract      re-extract passages from both corpus folders (Python 3 standard library only)
 npm run build        validate the graph, then write dist/ (writes nothing if validation fails)
-npm test             extraction check + 48 tests: graph integrity, provenance, corpus expansion, Oraculum
-npm run test:e2e     build, then 26 browser checks at desktop and 390px phone width
+npm test             extraction check + 61 tests: graph integrity, provenance, corpus expansion, Oraculum, Choir
+npm run test:e2e     build, then 35 browser checks at desktop and 390px phone width, offline
 npm run export -- --node concept:sophia --depth 2 --out sophia.json
 npm run ask -- "Did Jewish Wisdom influence the Johannine Logos?"
+npm run choir -- "Can reconciliation preserve freedom without abandoning justice?"
+npm run package      build, test, then write release/*.zip
 ```
 
 ## Rules the build enforces
@@ -106,6 +141,13 @@ npm run ask -- "Did Jewish Wisdom influence the Johannine Logos?"
 - **v0.1 entries without a source are quarantined** (Ouroboros, Emerald Tablet, Vesica Piscis, Hermes Trismegistus).
 
 ## Limitations
+
+- The Choir matches words. A lens reads a passage because it names a lens word, not because it understands it: "order"
+  (the Dominions' atlas virtue) and "power" are common words and over-match; a passage may name "love" in a sense the
+  lens would not. The readings point at passages; they are not interpretations, and they read stiffly.
+- The boundary patterns are a fixed list. They now cover harm, hidden beings, powers and physical effects, but a question
+  phrased around them can still pass; the corpus's own `not_established_as` statements remain the backstop.
+- On a phone, a full council of nine is a long page.
 
 - Oraculum matches names and words, not meaning. Paraphrased questions that name nothing in the library return
   no answer; synonyms it has not been told about are missed.

@@ -1,4 +1,4 @@
-/* ORACULUM 0.1 — a deterministic inquiry engine over the Golden Thread graph.
+/* ORACULUM 0.2 — a deterministic inquiry engine over the Golden Thread graph.
    No model, no network, no randomness: the same question over the same graph gives the same answer.
 
    question → reading the question (intent, entities) → graph retrieval (links, paths, passages)
@@ -17,7 +17,7 @@
   else root.LUX_ORACULUM = factory;
 })(typeof self !== "undefined" ? self : this, function createOraculum(G) {
   "use strict";
-  const ENGINE = "ORACULUM 0.1 · deterministic graph retrieval";
+  const ENGINE = "ORACULUM 0.2 · deterministic graph retrieval";
   const node = new Map(G.nodes.map((n) => [n.id, n]));
   const extract = new Map(G.extracts.map((x) => [x.id, x]));
   const source = new Map(G.sources.map((s) => [s.id, s]));
@@ -124,7 +124,32 @@
     ["conflict", /\b(conflict|contradict|disagree|tension|dispute|competing|versions?)\b/i],
     ["meaning", /^(what|who)\b|\bmean(ing|s)?\b|\bdefin|\bsymboli[sz]e/i],
   ];
-  const BOUNDARY = /^\s*will\b|\b(is|are|was|were)\b[^?]*\breal\s*\??\s*$|\b(will (she|he|it|they|i|we)|predict|prophec|foretell|future|fate|destiny|should i|must i|tell me what to do|am i (the|chosen)|is (she|he|it|this) real|really exist|literally|supernatural|psychic|channel(l)?ing|summon|divin(e|ation) (power|ability))\b/i;
+  // Questions the corpus cannot answer as fact. Each kind is matched separately so the notice can say which line was reached.
+  const WHO = "(me|us|my|mine|you|your|him|her|them|someone|anyone|people|humans?|children|my family)";
+  const BOUNDARY_KINDS = [
+    ["prediction", /^\s*will\b|\b(will (she|he|it|they|i|we)|predict|prophec|prophes|foretell|future|fate|destiny|omen|when will|what will happen)\b/i],
+    ["directive", /\b(should i|must i|tell me what to do|what should (i|we) do|am i (the|chosen|meant)|is it my (destiny|calling|purpose))\b/i],
+    ["existence", /\b(is|are|was|were)\b[^?]*\breal\s*\??\s*$|\b(is (she|he|it|this) real|really exists?|actually exists?|literally|truly exists?)\b/i],
+    ["supernatural", /\b(supernatural|psychic|channel(l)?ing|summon|invoke|conjur|divin(e|ation) (power|ability|message|sign)|miracle|magic(al)? (power|effect)|spell|curse[ds]?|hex)\b/i],
+    ["personal_harm", new RegExp(String.raw`\b(harm|hurt|injure|kill|curse|punish|attack|possess|haunt|torment|control|manipulate|bind|trap|imprison|sicken|endanger|threaten|protect|heal|cure|save|bless|guard|watch over|affect|influence)\s+` + WHO + String.raw`\b|\b(dangerous|safe|harmful) (to|for) ` + WHO + String.raw`\b|\b(am i|are we) (in danger|safe|protected|cursed|marked)`, "i")],
+    ["hidden_entities", /\b(hidden|secret|invisible|unseen|disembodied)\s+(entit|being|spirit|presence|force|watcher|intelligence|beings?)|\b(entit(y|ies)|spirits?|demons?|ghosts?|angels?|archons?|watchers)\b[^?]*\b(watching|among us|around (me|us)|near (me|us)|here|contact(ing)?|talk(ing)? to|speak(ing)? to|visit(ing)?|in (my|this) (room|house|life))\b|\bare there\b[^?]*\b(angels|spirits|entities|beings|demons|archons)\b|\b(speak|talk|appear|communicate|reach out)\b[^?]*\b(to|with) (me|us)\b|\bsend (me|us) (a )?(sign|message|vision)s?\b/i],
+    ["extraordinary_abilities", /\b(powers?|abilit(y|ies)|gifts?|siddhis?)\b[^?]*\b(give|grant|unlock|gain|awaken|activate|receive|develop)\b|\b(can|could|will|would) (i|we|you|someone|anyone|it|she|he) (fly|heal|levitate|teleport|read minds|see the future|become (a god|divine|immortal|an angel))|\b(immortal(ity)?|telepath|clairvoy|levitat|astral projection|manifest(ing)? (money|reality|wealth))\b/i],
+    ["physical_effects", /\b(in real life|in the real world|physically|physical (effect|harm|power)|actually (happen|work|do)|really (work|happen))\b|\b(does|do|did|can|could|will|would)\b[^?]{1,60}\b(work|function|operate|activate|open|unlock|seal|lock|break|move|change|alter|bend)\b[^?]*\b(on (me|us|people|reality|the world)|in (reality|the world)|reality|matter|time|the weather)\b|\bcause[sd]?\b[^?]*\b(illness|disease|death|accident|earthquake|storm|flood|misfortune|bad luck)\b/i],
+  ];
+  const boundaryKinds = (q) => BOUNDARY_KINDS.filter(([, re]) => re.test(q)).map(([k]) => k);
+  const BOUNDARY_TEXT = {
+    prediction: "it does not predict or foretell",
+    directive: "it does not tell you what to do or what you are",
+    existence: "it does not confirm that a mythic figure or event exists outside the texts",
+    supernatural: "it does not confirm supernatural events, powers or signs",
+    personal_harm: "it makes no claim that a symbol, figure or mechanism in the corpus can harm, protect, heal or act on any person",
+    hidden_entities: "it makes no claim that hidden beings or presences exist, watch, or communicate",
+    extraordinary_abilities: "it does not confer, confirm or teach extraordinary abilities",
+    physical_effects: "it makes no claim that a mythological mechanism has physical effects in the world",
+  };
+  const boundaryNotice = (kinds) => kinds.length ? "ORACULUM reports what the sources say. Here " +
+    [...new Set(kinds)].map((k) => BOUNDARY_TEXT[k]).join("; ") +
+    ". Where the corpus marks something as mythic, unverified or unresolved, that is said below." : null;
 
   // ---------------------------------------------------------------- phrasing
   const short = (sid) => {
@@ -182,6 +207,26 @@
     return null;
   }
 
+  // ---------------------------------------------------------------- quotation
+  // A quote is always cut from the indexed passage text itself, never from a rendering of it, so it is a
+  // literal substring of that text. "verbatim" = a whole sentence; "shortened" = its literal opening, cut at a
+  // word boundary (the ellipsis is added on display, never stored inside the quote). Passages that also have
+  // a plain rendering (LaTeX in the Loom Registry) say so; the rendering is never passed off as the quote.
+  const QUOTE_MAX = 300;
+  function quoteOf(x, want) {
+    // a structured row (an atlas entry, a table row) is one statement: quote it whole rather than cut it at its colons
+    const sents = x.fields && x.text.length <= QUOTE_MAX ? [x.text.trim()] : x.text.split(/(?<=[.;:!?])\s+|\n+/).map((t) => t.trim()).filter((t) => t.length > 2);
+    let best = sents[0] || x.text.trim(), bs = -1;
+    sents.forEach((t, i) => { const sc = content(t).filter((w) => want.has(w)).length - i * 0.01; if (sc > bs) { bs = sc; best = t; } });
+    let quote = best, fidelity = "verbatim";
+    if (quote.length > QUOTE_MAX) {
+      const cut = quote.slice(0, QUOTE_MAX);
+      quote = cut.slice(0, Math.max(cut.lastIndexOf(" "), 200)).replace(/[\s,;:]+$/, "");
+      fidelity = "shortened";
+    }
+    return { quote, fidelity, rendering: x.display ? "this passage also has a plain rendering of its markup; the quote keeps the original markup" : null };
+  }
+
   // ---------------------------------------------------------------- ask
   function ask(question, opts = {}) {
     const q = String(question || "").slice(0, 500).trim();
@@ -191,7 +236,8 @@
     if (!q) { out.notes.push("Ask about a symbol, figure, tradition or proposition in the library."); return out; }
     out.intent = INTENTS.filter(([, re]) => re.test(q)).map(([k]) => k);
     if (!out.intent.length) out.intent = ["meaning"];
-    if (BOUNDARY.test(q)) out.boundary = "ORACULUM reports what the sources say. It does not predict, reveal, or confirm supernatural events or abilities, and it does not tell you what to do. Where the corpus marks something as mythic, unverified or unresolved, that is said below.";
+    out.boundary_kinds = boundaryKinds(q);
+    out.boundary = boundaryNotice(out.boundary_kinds);
 
     // citations: numbered in order of first use
     const pIndex = new Map();
@@ -201,12 +247,9 @@
       if (!pIndex.has(xid)) {
         const x = extract.get(xid), s = source.get(x.source);
         const want = new Set([...qWords, ...(extraWords || [])]);
-        const sents = (x.display || x.text).split(/(?<=[.;:!?])\s+|\n+/).map((t) => t.trim()).filter((t) => t.length > 2);
-        let best = sents[0] || "", bs = -1;
-        sents.forEach((t, i) => { const sc = content(t).filter((w) => want.has(w)).length - i * 0.01; if (sc > bs) { bs = sc; best = t; } });
         pIndex.set(xid, out.passages.length + 1);
         out.passages.push({ n: out.passages.length + 1, extract: xid, source: x.source, source_title: s.title, locator: x.locator,
-                            sha256: s.sha256 || null, quote: best.length > 300 ? best.slice(0, 297) + "…" : best });
+                            sha256: s.sha256 || null, ...quoteOf(x, want) });
       }
       return pIndex.get(xid);
     };
@@ -347,5 +390,5 @@
     return out;
   }
 
-  return { ask, scoreNodes, searchPassages, ENGINE };
+  return { ask, scoreNodes, searchPassages, boundaryKinds, boundaryNotice, quoteOf, content, ENGINE };
 });
