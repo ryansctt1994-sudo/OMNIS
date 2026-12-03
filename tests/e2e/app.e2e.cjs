@@ -975,6 +975,40 @@ const noHScroll = (page) => page.evaluate(() => innerWidth <= 400 && document.do
     }
   });
 
+  await step("Release review: all twelve Atlantis terminal paths play through the interface, end distinctly, and reset to the opening", async () => {
+    const terminal = new Set();
+    for (const scenario of ["mnemosyne", "thanatos", "eleutheria"]) {
+      await visit(RP, "atlantis/" + scenario);
+      await RP.locator(`[data-scenario="${scenario}"][aria-current="page"]`).waitFor();
+      if (await RP.locator("#atlantis-reset").isEnabled()) await RP.locator("#atlantis-reset").click();
+      const opening = await RP.locator("#atlantis-prompt").innerText();
+      const firsts = await RP.locator("[data-choice]").evaluateAll((bs) => bs.map((b) => b.dataset.choice));
+      assert.equal(firsts.length, 2, scenario);
+      const states = new Set(), endings = new Set();
+      for (const a of firsts) {
+        for (let j = 0; j < 2; j++) {
+          await RP.locator(`[data-choice="${a}"]`).click();
+          const seconds = await RP.locator("[data-choice]").evaluateAll((bs) => bs.map((b) => b.dataset.choice));
+          assert.equal(seconds.length, 2, `${scenario}/${a}`);
+          await RP.locator(`[data-choice="${seconds[j]}"]`).click();
+          assert.equal(await RP.locator("[data-choice]").count(), 0, "an ending offers no further choice");
+          const ending = await RP.locator("#atlantis-prompt").innerText();
+          const state = await RP.locator(".atlantis-state").innerText();
+          endings.add(ending); states.add(state); terminal.add(scenario + "|" + state);
+          assert.ok(await RP.locator("#atlantis-undo").isEnabled() && await RP.locator("#atlantis-reset").isEnabled());
+          await RP.locator("#atlantis-reset").click();
+          assert.equal(await RP.locator("#atlantis-prompt").innerText(), opening, "reset returns to the opening");
+          assert.ok(await RP.locator("#atlantis-undo").isDisabled() && await RP.locator("#atlantis-reset").isDisabled());
+        }
+      }
+      assert.equal(states.size, 4, `${scenario}: four distinct end states`);
+      assert.equal(endings.size, 2, `${scenario}: two authored endings`);
+    }
+    assert.equal(terminal.size, 12);
+    assert.match(await RP.locator("#v-atlantis").innerText(), /Editorial fiction/);
+    assert.match(await RP.locator("#v-atlantis").innerText(), /unresolved|Unfilled Fourth/i);
+  });
+
   await step("Release review: text at 200% causes no horizontal scrolling on any route at 1280 px (1.4.4)", async () => {
     const wide = [];
     for (const r of ALL_ROUTES) {
