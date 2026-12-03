@@ -137,7 +137,7 @@
       <section class="sect"><h3>Source passages</h3>${n.refs.length ? `<ul class="passages">${n.refs.map((r) => `<li>${locBtn(r.extract)}</li>`).join("")}</ul>`
         : `<p class="empty">No passage in the corpus supports this entry. It is kept only so the v0.1 library is not silently lost.</p>`}</section>
       <section class="sect"><h3>Golden Thread</h3>
-        <svg id="nbhd" viewBox="0 0 800 460" role="img" aria-label="Connections of ${esc(n.label)}"></svg>
+        <svg id="nbhd" viewBox="0 0 800 460" role="group" aria-label="Connections of ${esc(n.label)}"></svg>
         <div class="legend2">${Object.keys(G.vocab.register).map((r) => `<span><svg width="22" height="6"><line x1="0" y1="3" x2="22" y2="3" stroke="${LUX.regColor(r)}" stroke-width="2"/></svg>${esc(LABEL.register[r])}</span>`).join("")}
           <span><svg width="22" height="6"><line x1="0" y1="3" x2="22" y2="3" stroke="${LUX.css("--vellum-dim")}" stroke-width="2" stroke-dasharray="5 4"/></svg>Derived or editorial</span>
           <span><svg width="22" height="6"><line x1="0" y1="3" x2="22" y2="3" stroke="${LUX.css("--vellum-dim")}" stroke-width="2" stroke-dasharray="1 4"/></svg>Interpretive</span>

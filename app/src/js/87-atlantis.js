@@ -56,12 +56,12 @@
             <button class="btn quiet" type="button" id="atlantis-reset" ${run.choices.length ? "" : "disabled"}>Reset investigation</button>
           </div>
         </div>
-        <aside class="atlantis-state" aria-label="Fictional state" aria-live="polite">
+        <section class="atlantis-state" aria-label="Fictional state" aria-live="polite">
           <h4>Fictional state</h4>
           <dl>${Object.entries(state).map(([key, value]) => `<div><dt>${esc(key)}</dt><dd>${esc(value)}</dd></div>`).join("")}</dl>
           <h5>Decisions and modeled consequences</h5>
           ${decisions.length ? `<ol>${decisions.map((choice) => `<li><b>${esc(choice.label)}</b><p>${esc(choice.consequence)}</p></li>`).join("")}</ol>` : '<p class="note">Your decisions and their consequences appear here.</p>'}
-        </aside>
+        </section>
       </div>
       <details class="atlantis-details" id="atlantis-rules" ${showRules ? "open" : ""}>
         <summary>Model assumptions and alternatives</summary>

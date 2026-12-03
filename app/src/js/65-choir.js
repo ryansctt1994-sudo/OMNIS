@@ -92,7 +92,7 @@
   };
 
   $("#choir-picks").innerHTML = TRIADS.map((t) => `<fieldset><legend>${esc(t)}</legend>${C.LENSES.filter((L) => L.triad === t).map((L) =>
-    `<label class="pick"><input type="checkbox" value="${esc(L.key)}" checked><span><b>${esc(L.label)}</b><small>${esc(L.virtue.join(" / "))}</small></span></label>`).join("")}</fieldset>`).join("");
+    `<label class="pick"><input type="checkbox" value="${esc(L.key)}" checked><span><b>${esc(L.label)}</b><small>${esc([...new Set(L.virtue)].join(" / "))}</small></span></label>`).join("")}</fieldset>`).join("");
   $$("#choir-picks input").forEach((i) => (i.onchange = () => { i.checked ? selected.add(i.value) : selected.delete(i.value); syncPicks(); }));
   $("#choir-all").onclick = () => { C.LENSES.forEach((L) => selected.add(L.key)); syncPicks(); };
   $("#choir-none").onclick = () => { selected.clear(); syncPicks(); };

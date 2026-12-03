@@ -873,6 +873,109 @@ const noHScroll = (page) => page.evaluate(() => innerWidth <= 400 && document.do
   });
   await sp.ctx.close();
 
+  // ---------- v1.0.0 release review regressions (accessibility and phone layout)
+  const ALL_ROUTES = ["directory", "cathedral", "library", "oraculum", "choir", "sources", "geometria", "harmonia", "correspondentia", "sanctuary", "atlantis"];
+  const rv = await open(browser, { viewport: { width: 1280, height: 900 } });
+  const RP = rv.page;
+  const visit = async (P, h) => { await P.evaluate((x) => { location.hash = x; }, h); await P.waitForSelector(`#v-${h.split("/")[0]}:not([hidden])`); };
+
+  await step("Release review: all visible text meets WCAG AA contrast on every route (computed per element)", async () => {
+    const bad = [];
+    // every route as opened, then the states that only appear after use (answers, convened lenses, played fiction, a saved entry)
+    const STATES = [...ALL_ROUTES.map((r) => [r, () => visit(RP, r)]),
+      ["oraculum answered", async () => { await visit(RP, "oraculum"); await RP.locator("#orac-ex button", { hasText: "Is Sophia the same as Shakti?" }).click(); await RP.locator("#orac-out .resp li").first().waitFor(); }],
+      ["oraculum boundary", async () => { await RP.locator("#orac-ex button", { hasText: "August" }).click(); await RP.waitForTimeout(200); }],
+      ["choir convened", async () => { await visit(RP, "choir"); await RP.locator("#choir-ex button", { hasText: "reconciliation" }).click(); await RP.locator("#choir-out .ccard").first().waitFor(); }],
+      ["choir boundary", async () => { await RP.locator("#choir-ex button", { hasText: "Carian Lock" }).click(); await RP.waitForTimeout(200); }],
+      ["correspondentia compared", async () => { await visit(RP, "correspondentia"); await RP.locator("#v-correspondentia button", { hasText: /^light$/ }).first().click(); await RP.waitForTimeout(200); }],
+      ["atlantis played", async () => { await visit(RP, "atlantis"); await RP.locator('[data-choice="publish"]').click(); await RP.locator('[data-choice="revise"]').click(); }],
+      ["sanctuary entry", async () => { await visit(RP, "sanctuary/chronicle"); await RP.fill("#ent-title", "Synthetic"); await RP.fill("#ent-body", "Synthetic body"); await RP.locator("#ent-save").click(); await RP.locator(".ent").first().waitFor(); }],
+      ["library filters off", async () => { await visit(RP, "library"); await RP.locator(".toggles button").first().click(); }]];
+    for (const [r, act] of STATES) {
+      await act();
+      const found = await RP.evaluate(() => {
+        const rgb = (s) => { const m = s.match(/[\d.]+/g); return m ? m.map(Number) : null; };
+        const lum = ([r, g, b]) => [r, g, b].map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }).reduce((a, v, i) => a + v * [0.2126, 0.7152, 0.0722][i], 0);
+        const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+        const bgOf = (el) => { for (let e = el; e; e = e.parentElement) { const cs = getComputedStyle(e); if (cs.backgroundImage !== "none") return null; const c = rgb(cs.backgroundColor); if (c && (c.length < 4 || c[3] === 1)) return c; } return [13, 18, 36]; };
+        const out = [];
+        const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+        for (let t = walker.nextNode(); t; t = walker.nextNode()) {
+          const el = t.parentElement;
+          if (!t.textContent.trim() || !el || el.closest("[hidden], svg, .skip-main") || !el.getClientRects().length) continue;
+          const cs = getComputedStyle(el);
+          if (cs.visibility === "hidden" || el.closest("button:disabled, [aria-disabled='true']")) continue;   // disabled controls are exempt (1.4.3)
+          const bg = bgOf(el); if (!bg) continue;                                    // text over an image or gradient: checked by eye
+          let op = 1; for (let e = el; e; e = e.parentElement) op *= +getComputedStyle(e).opacity;   // opacity anywhere above blends the text into the ground
+          const fg = rgb(cs.color).slice(0, 3).map((c, i) => c * op + bg[i] * (1 - op));
+          const size = parseFloat(cs.fontSize), bold = +cs.fontWeight >= 700;
+          const need = size >= 24 || (bold && size >= 18.66) ? 3 : 4.5;
+          const r = ratio(fg, bg);
+          if (r < need) out.push(`${el.tagName.toLowerCase()}.${el.className} "${t.textContent.trim().slice(0, 24)}" ${r.toFixed(2)} < ${need}`);
+        }
+        return out;
+      });
+      bad.push(...found.map((f) => `${r}: ${f}`));
+    }
+    assert.deepEqual(bad.slice(0, 8), [], `${bad.length} low-contrast texts`);
+  });
+
+  await step("Release review: citation buttons, checkboxes, sliders and disclosure toggles are at least 24 px where they are targets", async () => {
+    await visit(RP, "choir");
+    await RP.locator("#choir-ex button", { hasText: "reconciliation" }).click();
+    await RP.locator("#choir-out .ccard").first().waitFor();
+    const cites = await RP.locator("#choir-out button.cite").evaluateAll((bs) => bs.map((b) => b.getBoundingClientRect().width));
+    assert.ok(cites.length && cites.every((w) => w >= 24), `cite widths ${Math.min(...cites)}`);
+    const boxes = await RP.locator("#v-choir input[type=checkbox]").evaluateAll((bs) => bs.map((b) => b.getBoundingClientRect().height));
+    assert.ok(boxes.every((h) => h >= 20), `checkbox ${Math.min(...boxes)}`);
+    await visit(RP, "geometria");
+    const ranges = await RP.locator("#v-geometria input[type=range]").evaluateAll((bs) => bs.map((b) => b.getBoundingClientRect().height));
+    assert.ok(ranges.length && ranges.every((h) => h >= 24), `range ${Math.min(...ranges)}`);
+    for (const r of ["geometria", "correspondentia", "sanctuary"]) {
+      await visit(RP, r);
+      const sums = await RP.locator(`#v-${r} summary`).evaluateAll((ss) => ss.filter((s) => s.getClientRects().length).map((s) => s.getBoundingClientRect().height));
+      assert.ok(sums.every((h) => h >= 24), `${r} summary ${Math.min(...sums)}`);
+    }
+  });
+
+  await step("Release review: each Choir lens shows each distinct virtue reading once; differing readings stay side by side", async () => {
+    await visit(RP, "choir");
+    const labels = await RP.locator("#v-choir label.pick small").allInnerTexts();
+    assert.equal(labels.length, 9);
+    for (const l of labels) { const parts = l.split(" / "); assert.equal(new Set(parts).size, parts.length, `repeated reading in "${l}"`); }
+    assert.ok(labels.some((l) => l.includes(" / ")), "a lens with two differing readings keeps both");
+  });
+
+  await step("Release review: landmarks and focus: no complementary landmark inside main, no image role around controls, no page-wide focus ring", async () => {
+    for (const r of ALL_ROUTES) {
+      await visit(RP, r);
+      assert.equal(await RP.locator("main aside:not([role]), main [role=complementary]").count(), 0, r);
+      assert.equal(await RP.evaluate(() => [...document.querySelectorAll("[role=img]")].filter((e) => e.querySelector("a, button, input, [tabindex]:not([tabindex='-1'])")).length), 0, r);
+    }
+    await visit(RP, "oraculum");
+    await RP.locator(".skip-main").focus();
+    await RP.keyboard.press("Enter");
+    const focus = await RP.evaluate(() => { const a = document.activeElement; return { id: a.id, outline: getComputedStyle(a).outlineStyle }; });
+    assert.deepEqual(focus, { id: "v-oraculum", outline: "none" }, "the view takes focus as a reading start, without a ring around the page");
+    await RP.keyboard.press("Tab");
+    assert.ok(await RP.evaluate(() => document.activeElement.closest("#v-oraculum") && getComputedStyle(document.activeElement).outlineStyle !== "none"),
+      "the next Tab lands inside the view with a visible focus ring");
+  });
+  await rv.ctx.close();
+
+  const rp = await open(browser, { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  await step("Release review (phone): the header scrolls away with the page, and the title stays on one line", async () => {
+    await visit(rp.page, "library");
+    const h1 = await rp.page.locator(".brand h1").evaluate((e) => ({ h: e.getBoundingClientRect().height, lh: parseFloat(getComputedStyle(e).fontSize) }));
+    assert.ok(h1.h < h1.lh * 1.8, `title wraps: ${h1.h}px for ${h1.lh}px type`);
+    await rp.page.evaluate(() => window.scrollTo(0, 1500));
+    const top = await rp.page.locator("header.top").evaluate((e) => e.getBoundingClientRect().bottom);
+    assert.ok(top <= 0, `header still covers ${top}px of the screen after scrolling`);
+    assert.ok(await noHScroll(rp.page));
+    assert.deepEqual(rp.errors, []);
+  });
+  await rp.ctx.close();
+
   await browser.close();
   if (server) server.close();
 

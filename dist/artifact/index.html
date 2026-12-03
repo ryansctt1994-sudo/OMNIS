@@ -36,7 +36,7 @@
         <p class="legend">Monad · 5 domains · 7 spheres · 9 orders · 12 threads · 144 points</p>
         <p class="note" style="text-align:center;margin:4px 0 0">Select a sphere, a thread, an order point or the Monad.</p>
       </div>
-      <aside class="lectern" id="lectern" aria-live="polite"></aside>
+      <section class="lectern" id="lectern" aria-live="polite" aria-label="Selected sphere"></section>
     </div>
   </section>
 
@@ -64,7 +64,7 @@
       <form id="orac-form" class="orac-form" autocomplete="off">
         <label class="lbl" for="orac-q">Question</label>
         <div class="orac-row"><input id="orac-q" type="search" maxlength="500" placeholder="Is Sophia the same as Shakti?"><button class="btn" type="submit">Ask</button></div>
-        <div class="chips orac-ex" id="orac-ex" aria-label="Example questions"></div>
+        <div class="chips orac-ex" id="orac-ex" role="group" aria-label="Example questions"></div>
       </form>
       <div id="orac-out" aria-live="polite"></div>
       <p class="note orac-foot">ORACULUM retrieves and arranges what the sources say. It makes no prophecy and no supernatural claim, and it does not tell you what to do. Silent Throne: you decide.</p>
@@ -79,7 +79,7 @@
       <form id="choir-form" class="orac-form" autocomplete="off">
         <label class="lbl" for="choir-q">Question or mystery</label>
         <div class="orac-row"><input id="choir-q" type="search" maxlength="500" placeholder="Can reconciliation preserve freedom without abandoning justice?"><button class="btn" type="submit">Convene</button></div>
-        <div class="chips orac-ex" id="choir-ex" aria-label="Example questions"></div>
+        <div class="chips orac-ex" id="choir-ex" role="group" aria-label="Example questions"></div>
         <div class="picks-head"><span class="lbl">Perspectives <span id="choir-count">9 of 9</span></span>
           <button class="btn quiet" type="button" id="choir-all">All</button><button class="btn quiet" type="button" id="choir-none">None</button></div>
         <div class="picks" id="choir-picks" role="group" aria-label="Perspectives"></div>

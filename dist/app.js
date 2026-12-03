@@ -370,7 +370,7 @@
       <section class="sect"><h3>Source passages</h3>${n.refs.length ? `<ul class="passages">${n.refs.map((r) => `<li>${locBtn(r.extract)}</li>`).join("")}</ul>`
         : `<p class="empty">No passage in the corpus supports this entry. It is kept only so the v0.1 library is not silently lost.</p>`}</section>
       <section class="sect"><h3>Golden Thread</h3>
-        <svg id="nbhd" viewBox="0 0 800 460" role="img" aria-label="Connections of ${esc(n.label)}"></svg>
+        <svg id="nbhd" viewBox="0 0 800 460" role="group" aria-label="Connections of ${esc(n.label)}"></svg>
         <div class="legend2">${Object.keys(G.vocab.register).map((r) => `<span><svg width="22" height="6"><line x1="0" y1="3" x2="22" y2="3" stroke="${LUX.regColor(r)}" stroke-width="2"/></svg>${esc(LABEL.register[r])}</span>`).join("")}
           <span><svg width="22" height="6"><line x1="0" y1="3" x2="22" y2="3" stroke="${LUX.css("--vellum-dim")}" stroke-width="2" stroke-dasharray="5 4"/></svg>Derived or editorial</span>
           <span><svg width="22" height="6"><line x1="0" y1="3" x2="22" y2="3" stroke="${LUX.css("--vellum-dim")}" stroke-width="2" stroke-dasharray="1 4"/></svg>Interpretive</span>
@@ -1580,7 +1580,7 @@ LUX.views.geometria = { show: drawGeo };
   };
 
   $("#choir-picks").innerHTML = TRIADS.map((t) => `<fieldset><legend>${esc(t)}</legend>${C.LENSES.filter((L) => L.triad === t).map((L) =>
-    `<label class="pick"><input type="checkbox" value="${esc(L.key)}" checked><span><b>${esc(L.label)}</b><small>${esc(L.virtue.join(" / "))}</small></span></label>`).join("")}</fieldset>`).join("");
+    `<label class="pick"><input type="checkbox" value="${esc(L.key)}" checked><span><b>${esc(L.label)}</b><small>${esc([...new Set(L.virtue)].join(" / "))}</small></span></label>`).join("")}</fieldset>`).join("");
   $$("#choir-picks input").forEach((i) => (i.onchange = () => { i.checked ? selected.add(i.value) : selected.delete(i.value); syncPicks(); }));
   $("#choir-all").onclick = () => { C.LENSES.forEach((L) => selected.add(L.key)); syncPicks(); };
   $("#choir-none").onclick = () => { selected.clear(); syncPicks(); };
@@ -3066,12 +3066,12 @@ LUX.views.geometria = { show: drawGeo };
             <button class="btn quiet" type="button" id="atlantis-reset" ${run.choices.length ? "" : "disabled"}>Reset investigation</button>
           </div>
         </div>
-        <aside class="atlantis-state" aria-label="Fictional state" aria-live="polite">
+        <section class="atlantis-state" aria-label="Fictional state" aria-live="polite">
           <h4>Fictional state</h4>
           <dl>${Object.entries(state).map(([key, value]) => `<div><dt>${esc(key)}</dt><dd>${esc(value)}</dd></div>`).join("")}</dl>
           <h5>Decisions and modeled consequences</h5>
           ${decisions.length ? `<ol>${decisions.map((choice) => `<li><b>${esc(choice.label)}</b><p>${esc(choice.consequence)}</p></li>`).join("")}</ol>` : '<p class="note">Your decisions and their consequences appear here.</p>'}
-        </aside>
+        </section>
       </div>
       <details class="atlantis-details" id="atlantis-rules" ${showRules ? "open" : ""}>
         <summary>Model assumptions and alternatives</summary>
