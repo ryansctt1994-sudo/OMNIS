@@ -286,3 +286,37 @@ details.hist ol{margin:6px 0 0;padding-left:18px;display:flex;flex-direction:col
 details.hist li{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 details.hist .note{flex-basis:100%;margin:0}
 button.linkish{background:none;border:0;padding:0;color:var(--gilt);text-decoration:underline;cursor:pointer;font:inherit}
+/* v0.3 Oraculum */
+.orac{max-width:920px;display:flex;flex-direction:column;gap:18px}
+.orac-head h2{font-family:var(--f-display);font-weight:400;font-size:2.2rem;margin:0;line-height:1.1}
+.orac-head .lede{max-width:62ch;margin:8px 0 0}
+.orac-row{display:flex;gap:8px}
+.orac-row input{flex:1;min-width:0;background:var(--lapis-2);border:1px solid var(--lapis-3);color:var(--vellum);padding:11px 12px;font:inherit;font-size:1.05rem;border-radius:2px}
+.orac-ex{margin-top:10px}
+.orac-ex .tag{white-space:normal;text-align:left}
+.boundary{border:1px solid var(--rubric);border-left-width:3px;padding:10px 14px;margin:0;color:var(--vellum)}
+.readas{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.readas .lbl{font-family:var(--f-mono);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gilt-dim)}
+.olist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.olist>li{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:baseline;border-bottom:1px solid var(--lapis-3);padding:0 0 9px}
+.olist>li>span:first-child{flex:1 1 30ch;line-height:1.5}
+.olist .chips{flex-basis:100%}
+.olist li.answer>span:first-child{font-family:var(--f-display);font-size:1.15rem;color:var(--gilt)}
+.olist li.editorial{border-bottom-style:dashed;color:var(--vellum-dim)}
+.olist .note{flex-basis:100%;margin:0}
+.olist .kind{font-family:var(--f-mono);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gilt-dim);flex-basis:100%}
+.olist li.vr{display:block}
+.olist li.vr ul,.paths ol{margin:8px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
+.olist .ver{font-family:var(--f-mono);font-size:.64rem;color:var(--vellum-dim)}
+.paths>li{display:block}
+button.cite{font-family:var(--f-mono);font-size:.66rem;min-width:22px;padding:1px 5px;background:none;border:1px solid var(--gilt-dim);color:var(--gilt);cursor:pointer;border-radius:2px;vertical-align:super;line-height:1.2}
+button.cite:hover,button.cite:focus-visible{background:var(--gilt);color:var(--lapis)}
+.opass{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.opass li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px}
+.opass .n{font-family:var(--f-mono);color:var(--gilt)}
+.opass q{display:block;font-style:italic;margin:4px 0;overflow-wrap:anywhere}
+.opass .loc{overflow-wrap:anywhere;text-align:left}
+.sect details>summary{cursor:pointer}
+.sect details>summary h3{display:inline}
+.orac-foot{border-top:1px solid var(--lapis-3);padding-top:12px}
+@media (max-width:560px){.orac-row{flex-direction:column}.orac-head h2{font-size:1.8rem}}

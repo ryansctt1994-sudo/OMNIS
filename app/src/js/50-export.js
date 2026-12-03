@@ -20,7 +20,7 @@
     const ints = G.interpretations.filter((i) => ids.has(i.subject) || edges.some((e) => e.id === i.subject));
     const st = LUX.libState;
     return {
-      format: G.format, exported_from: "LUX ORDO OS v0.2 Golden Thread", scope: mode, focus: id || null,
+      format: G.format, exported_from: "LUX ORDO OS v0.3", scope: mode, focus: id || null,
       filters: mode === "all" ? null : { registers: [...st.registers], evidence: [...st.evidence], relation: st.relation, canon_standing: st.standing, hide_editorial: st.hideEditorial },
       vocab: G.vocab, sources: G.sources.filter((s) => srcIds.has(s.id)), nodes, edges, interpretations: ints, extracts,
     };

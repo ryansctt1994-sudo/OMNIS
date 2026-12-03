@@ -4,16 +4,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>LUX ORDO OS</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="LUX ORDO OS v0.2 Golden Thread: a source-backed symbolic knowledge graph of the CATHEDRAL corpus.">
+<meta name="description" content="LUX ORDO OS v0.3 Oraculum: a source-backed symbolic knowledge graph of the CATHEDRAL corpus, with deterministic inquiry.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="app.css">
 
 <header class="top">
-  <div class="brand"><h1>LUX ORDO</h1><span>v0.2 · Golden Thread</span></div>
+  <div class="brand"><h1>LUX ORDO</h1><span>v0.3 · Oraculum</span></div>
   <nav class="views" aria-label="Views">
     <a href="#cathedral" data-view="cathedral">Cathedral</a>
     <a href="#library" data-view="library">Sacred Library</a>
+    <a href="#oraculum" data-view="oraculum">Oraculum</a>
     <a href="#sources" data-view="sources">Sources</a>
     <a href="#geometria" data-view="geometria">Geometria</a>
   </nav>
@@ -49,6 +50,20 @@
   </section>
 
   <!-- GEOMETRIA -->
+  <section class="view" id="v-oraculum" aria-label="Oraculum" hidden>
+    <div class="orac">
+      <header class="orac-head"><p class="eyebrow">Inquiry · deterministic</p><h2>Oraculum</h2>
+        <p class="lede">Ask about a symbol, figure, tradition or proposition. The answer is assembled from typed links and the passages they cite. Nothing is generated beyond them.</p></header>
+      <form id="orac-form" class="orac-form" autocomplete="off">
+        <label class="lbl" for="orac-q">Question</label>
+        <div class="orac-row"><input id="orac-q" type="search" maxlength="500" placeholder="Is Sophia the same as Shakti?"><button class="btn" type="submit">Ask</button></div>
+        <div class="chips orac-ex" id="orac-ex" aria-label="Example questions"></div>
+      </form>
+      <div id="orac-out" aria-live="polite"></div>
+      <p class="note orac-foot">ORACULUM retrieves and arranges what the sources say. It makes no prophecy and no supernatural claim, and it does not tell you what to do. Silent Throne: you decide.</p>
+    </div>
+  </section>
+
   <section class="view" id="v-geometria" aria-label="Geometria" hidden>
     <div class="geo">
       <canvas id="geoCanvas" width="1280" height="1280" aria-label="Geometric construction"></canvas>

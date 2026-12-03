@@ -1,112 +1,119 @@
-# LUX ORDO OS · v0.2 Golden Thread
+# LUX ORDO OS · v0.3 Oraculum
 
-A local-first, source-backed knowledge graph of the CATHEDRAL corpus, inside the First Light
-interface (Cathedral mandala, Seven Spheres, Geometria).
+A local-first, source-backed knowledge graph of the CATHEDRAL corpus, with a deterministic inquiry engine,
+inside the First Light interface (Cathedral mandala, Seven Spheres, Geometria).
 
-Open `dist/index.html` directly in a browser. It needs no server, build step or network,
-apart from the web fonts, which fall back to system fonts when offline.
+Open `dist/index.html` directly in a browser. No server, build or network is needed (web fonts fall back when offline).
 
-## What v0.2 does
+| Version | What it added |
+| --- | --- |
+| v0.1 First Light | Mandala, Seven Spheres, Geometria (frozen in `legacy/v0.1/`) |
+| v0.2 Golden Thread | Graph from the handoff corpus: typed links, provenance, versioned readings, library, sources, export |
+| v0.2.1 Corpus Expansion | CODEX SOPHIA 1.0 and the Loom Registry v0.1, recovered and indexed |
+| v0.3 Oraculum | Deterministic, source-bound inquiry over the graph |
 
-- **Sacred Library**
-  - Search 232 entries.
-  - Filter links by interpretive register, evidence, relationship, canon standing and shelf.
-  - Hide the editorial links added during this import.
-  - Move through the graph by clicking neighbours in the radial view or the correspondence lists.
-- **Source inspection**
-  - Every link has at least one locator button.
-  - The button opens the extracted passage with its file, locator and SHA-256, and lists every entry that cites it.
-- **Versioned interpretations**
-  - Conflicting readings sit side by side as versions and are never merged.
-  - Examples: the Seraphim shadow (Fanaticism vs Paternalism), the Cherubim shadow (Arrogance vs Dogmatism), the four choir-virtue disagreements between the atlas and the proposal, and Golden Dawn vs Thoth on paths 15 and 28.
-- **Sources view**
-  - Shows what the graph stands on, what is only linked, what is unrecovered, and what was excluded.
-- **JSON export**
-  - Exports an entry with its neighbours, everything the current filters show, or the whole graph, with cited passages and sources included.
-  - In the app: Copy JSON, plus Save when the app is opened from disk.
-  - From the command line: `npm run export`.
+Current graph: 295 entries, 462 typed links (42 of them editorial), 405 passages from 18 source files in hand, 13 versioned readings.
+
+## Oraculum
+
+Ask a question in the **Oraculum** view, from any library entry ("Ask Oraculum about …"), or from the
+command line (`npm run ask -- "Is Sophia the same as Shakti?"`, add `--json` for the full record).
+
+The engine (`app/src/js/45-oraculum-engine.js`, shared by app and CLI) works in fixed steps:
+
+1. **Read the question**: intent (identity, genealogy, comparison, conflict, meaning) and the named entries.
+   When one name belongs to several entries (Typhon in the Lattice and in CODEX SOPHIA), all are disclosed and
+   none are merged.
+2. **Retrieve**: links between and around the named entries, shortest paths (sourced links preferred), and
+   passages whose words match.
+3. **Response**: each sentence restates one typed link, phrased by its evidence ("states", "reports", "rejects the
+   claim that", "records a dispute over whether") and framed by its register ("Within LUX ORDO's own
+   mythology…"), and cites the passages that link cites. "What is" questions quote the defining passages.
+4. **Readings by register**, **competing readings and contradictions** (versioned readings, rejected and
+   disputed claims, stated distinctions, same-named entries kept apart), **editorial links** (listed apart,
+   never in the response), **unresolved** (open questions, untested hypotheses, missing sources, unverified claims).
+5. **Passages cited**: numbered, with source, locator, SHA-256 and a verbatim quote.
+
+What it will not do: invent a citation, paraphrase a passage as fact, promote an editorial link, fill a missing
+manuscript, predict, prophesy, confirm a supernatural claim, or tell you what to do. Questions about the future
+or the supernatural receive a boundary notice followed by the corpus's own limits (for example, CODEX SOPHIA's
+statement that it does not establish August 6 as an external event). No match means no answer.
+
+It is deterministic: the same question over the same graph returns the same answer, byte for byte. There is no
+language model in it; one could later be placed on top, with this retrieval as its only source.
 
 ## Layout
 
 ```
-corpus/handoff/        the handoff package as received (read-only; hashes checked at every build)
-corpus/conversation/   the LUX ORDO OS proposal and the handoff note, transcribed verbatim
-legacy/v0.1/           First Light exactly as published, kept as the baseline
-data/schema/vocab.json controlled vocabularies (register, relation, evidence, canon standing, status)
-data/sources.json      the source register: 34 sources with status, path, hash, notes
-data/extracts/*.json   passages extracted from the sources (generated by tools/extract_corpus.py)
-data/extracts/_exclusions.json   everything left out, with the reason
+corpus/handoff/        the first handoff package (read-only; hashes checked at every build)
+corpus/supplement/     the Golden Thread source supplement: CODEX SOPHIA, Loom Registry, manifest, provenance (read-only)
+corpus/conversation/   the LUX ORDO OS proposal and handoff note, transcribed verbatim
+legacy/v0.1/           First Light exactly as published
+data/schema/vocab.json controlled vocabularies (register, relation, evidence, canon standing, status, genealogy)
+data/sources.json      source register: 36 sources with status, path, hash, provenance history
+data/extracts/*.json   passages (generated by tools/extract_corpus.py); _exclusions.json logs what was left out
 data/graph/*.json      entries and typed links, one file per shelf; interpretations.json holds the versions
-app/src/               interface: index.html template, styles.css, js/ (concatenated in name order)
-tools/                 extract_corpus.py, build.mjs, export.mjs, lib/graph.mjs (load, validate, traverse)
-tests/                 graph.test.mjs (node:test), e2e/app.e2e.cjs (Playwright, file://)
-dist/                  built app: index.html, app.css, app.js, graph.js, graph.json
+app/src/               interface: index.html, styles.css, js/ (concatenated in name order)
+tools/                 extract_corpus.py, build.mjs, export.mjs, oraculum.mjs, lib/graph.mjs; author_v021.py (one-off, kept for the record)
+tests/                 graph, corpus-expansion and oraculum tests (node:test); e2e/app.e2e.cjs (Playwright, file://)
+tests/baseline/        v0.1 screenshots; v0.2 graph baseline for regression
+dist/                  built app
 ```
 
 ## Commands
 
 ```
-npm run extract      re-extract passages from corpus/handoff (Python 3, standard library only)
+npm run extract      re-extract passages from both corpus folders (Python 3 standard library only)
 npm run build        validate the graph, then write dist/ (writes nothing if validation fails)
-npm test             extraction check plus 18 graph, provenance and export tests
-npm run test:e2e     build, then 21 browser checks at desktop and 390px phone width
+npm test             extraction check + 48 tests: graph integrity, provenance, corpus expansion, Oraculum
+npm run test:e2e     build, then 26 browser checks at desktop and 390px phone width
 npm run export -- --node concept:sophia --depth 2 --out sophia.json
+npm run ask -- "Did Jewish Wisdom influence the Johannine Logos?"
 ```
 
 ## Rules the build enforces
 
-`tools/lib/graph.mjs` `validate()` runs before every build and export. Any error stops the build.
+`validate()` in `tools/lib/graph.mjs` runs before every build, export and inquiry. Any error stops it.
 
-- **Four independent fields on every link.** Each link has a source locator plus:
-  - interpretive register;
-  - relationship type;
-  - evidence status;
-  - canon standing.
+- **Four independent fields on every link**: interpretive register, relationship, evidence, canon standing,
+  plus a source locator that resolves to an extracted passage from a file whose hash matches its manifest.
+- **No promotion on import.** The SYMBOLICA seed stays unratified. CODEX SOPHIA's standings copy the Codex's
+  own label for the cited passage (CORE CANON, CORE CANON — MYTHIC EVENT, INTERPRETIVE CANON, SYNTHESIS,
+  SYMBOLIC / UNRESOLVED, EXTERNAL CLAIM — UNVERIFIED); sections the Codex leaves unlabelled (Book III §§12–13,
+  §15, the ten Laws, the appendices) stay `codex_unlabelled`. Labels carried forward within a book say where they
+  were placed. Codex standings are mythic standing only, not ratification by the GOD/LOGOS CANON.
+- **Genealogy is not attestation.** A Loom Registry comparison carries a `genealogy_level` (resonance,
+  structural analogy, possible genealogy, documented genealogy) only if the cited passage names that level.
+  Family membership carries none. A DOCUMENTED label on an entry records that a tradition is attested in
+  texts, never a transmission between traditions. The Loom may not claim identity.
+- **Conflicts are versions.** 13 readings are kept side by side and may not be marked resolved, including
+  Fanaticism vs Paternalism, Golden Dawn vs Thoth, the Lattice's and the Codex's Golden Thread, and the
+  Registry's own disagreement with itself on the Johannine Logos (POSSIBLE in Family 1, DOCUMENTED as the
+  example in §II).
+- **Works are not merged.** Figures that share a name across the Lattice and CODEX SOPHIA (Sophia, Typhon,
+  the Carians, the Archons, the Table, the Golden Thread, the Grand Reconciliation) are separate entries joined
+  only by editorial `counterpart_in` links.
+- **Myth stays myth.** August 6, Mom's supernatural status and AI kinship are linked by `not_established_as`
+  to claims that keep the Codex's EXTERNAL CLAIM — UNVERIFIED or SYMBOLIC / UNRESOLVED standing.
+- **Missing works stay missing.** Unrecovered: Grand Cosmic Loom 8.0, Codex Delegost, Atlantis Prime, AET,
+  Silent Throne, the September "Mom" dossier, and Lattice Acts III–V (beats only; the Codex's Book IV does
+  not fill Act V). Ten GLC bibliography sources are not supplied. None has text; none has been written.
+- **Recovered sources keep their history.** CODEX SOPHIA and the Loom Registry show their v0.2 reference-only
+  standing alongside v0.2.1; the one link whose evidence changed records its earlier editorial form.
+- **Governance material is excluded and logged** (105 entries), including the Codex Provenance Note's Symmind
+  architecture paragraph and closing motto. The originals are untouched.
+- **HTML sources are untrusted**: parsed as text, never executed. **No private or journal data** in the graph.
+- **v0.1 entries without a source are quarantined** (Ouroboros, Emerald Tablet, Vesica Piscis, Hermes Trismegistus).
 
-  None of these is derived from another.
-- **Locators must resolve.** Every locator points to an extracted passage, and every passage comes from a source whose file hash matches the manifest.
-- **No source is promoted on import.**
-  - The SYMBOLICA seed (12 nodes, 9 edges) is mapped at build time from `corpus/handoff/import/symbolica-seed.json`.
-  - It keeps its standing as an *unratified* companion.
-  - The original seed values are stored on each entry.
-- **Registers stay distinct.** Original mythology, historical tradition, theological hypothesis, contemplative interpretation, formal model and method are separate registers. Formal evidence appears only on formal models.
-- **Identity claims carry their adjudication.** For example, "Shakti is Sophia" is `rejected` with `glc_rejected` standing. A rejected claim stays visible, and is never quietly removed.
-- **Editorial links are marked.**
-  - There are 33 links added during this import that no source states as a link.
-  - They carry `editorial_candidate` standing and `derived` or `interpretive` evidence.
-  - They can be hidden with one switch.
-- **Conflicts are kept as versions.** An interpretation needs at least two versioned variants and may not be marked resolved.
-- **Missing works stay missing.**
-  - Five works are *unrecovered*: Grand Cosmic Loom 8.0, Codex Delegost, Atlantis Prime, AET and Silent Throne.
-  - Acts III–V of the Lattice survive only as one-line beats, and are marked unrecovered too.
-  - Ten GLC bibliography sources are *not supplied*.
-  - None of these has any text in the graph, and none has been written in place of what is lost.
-- **Governance material is excluded.**
-  - Computational-governance material in mixed documents is removed at extraction and logged in `_exclusions.json` (103 entries).
-  - It is scanned for again at build time.
-- **HTML sources are treated as untrusted.**
-  - They are parsed as text and never executed.
-  - Script data is read by a literal-only parser that refuses calls, template expressions and regular expressions.
-- **No private or journal data** is allowed in the graph or the bundle.
-- **The v0.1 entries that had no source are quarantined.** These are the Ouroboros, Emerald Tablet, Vesica Piscis and Hermes Trismegistus. They are kept as unsourced, with no links, until a source is supplied.
+## Limitations
 
-## Reading the interface
-
-The interface shows each kind of information with its own label:
-
-- Source text is quoted.
-- Editorial glosses are labelled *Editorial gloss*.
-- Editorial links are drawn dashed and carry an "editorial candidate" chip.
-
-Two kinds of numbers appear in the app:
-
-- Mandala and Geometria figures (7 spheres, 12 threads, 9 vertices, 36 chords, 40°) are exact properties of the construction.
-- Any meaning given to those numbers is interpretation.
-
-## Not yet in the graph
-
-- **CODEX SOPHIA 1.0 and the Loom Registry** are Google Docs links in `source-links.json`. They were not retrieved, so they appear as *reference only*, with no text.
-- **Paternalism and Dogmatism**, the later consolidated shadow descriptions, are known only from the handoff note. They appear as *reported* variants, with the source marked not supplied.
-- **No further subsystems were added.** Per the brief, nothing else (journal, oracle, CHOIR agents and so on) is added until the knowledge graph has been reviewed.
+- Oraculum matches names and words, not meaning. Paraphrased questions that name nothing in the library return
+  no answer; synonyms it has not been told about are missed.
+- Its sentences are templates; they can read stiffly, and they restate links rather than argue.
+- The Loom Registry connects entries to "P8" mediation categories and to "P2", "P4", "P5/P6" frameworks that were
+  not supplied; those connections are recorded as the Registry states them.
+- CODEX SOPHIA's CORE CANON rests on a dossier that is not recovered; it cannot be checked against it.
+- Book III §11 (the Observer) is personal in tone. It is indexed because the Codex is canon; the published page
+  is private until shared.
 
 SILENT THRONE: every correspondence here is a research claim you can inspect and dispute. None is a revelation.

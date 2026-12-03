@@ -164,6 +164,44 @@ const noHScroll = (page) => page.evaluate(() => innerWidth <= 400 && document.do
     assert.equal(await page.locator("#oA").innerText(), "40.00°");
   });
 
+  await step("Oraculum: an example question gives a cited response that opens its passage", async () => {
+    await page.goto(URL + "#oraculum");
+    await page.locator("#orac-ex button", { hasText: "Is Sophia the same as Shakti?" }).click();
+    const first = page.locator("#orac-out .resp li").first();
+    await first.waitFor();
+    assert.match(await first.innerText(), /rejects it/);
+    const n = await page.locator("#orac-out .opass li").count();
+    assert.ok(n >= 5, `${n} passages`);
+    // every citation button points at a listed passage
+    const cites = await page.locator("#orac-out button.cite").evaluateAll((bs) => bs.map((b) => +b.dataset.cite));
+    assert.ok(cites.length > 0 && cites.every((c) => c >= 1 && c <= n));
+    await page.locator("#orac-out .resp button.cite").first().click();
+    const d = page.locator("#drawer-wrap .drawer");
+    await d.waitFor();
+    assert.match(await d.innerText(), /SHA-256/);
+    await page.keyboard.press("Escape");
+    await page.screenshot({ path: path.join(SHOTS, "oraculum-desktop.png"), fullPage: true });
+  });
+
+  await step("Oraculum: a question about the future gets the boundary notice; nonsense gets no answer", async () => {
+    await page.fill("#orac-q", "Will Sophia return on August 6?");
+    await page.locator("#orac-form button[type=submit]").click();
+    assert.match(await page.locator("#orac-out .boundary").innerText(), /does not predict/);
+    assert.match(await page.locator("#orac-out .resp").innerText(), /does not establish/);
+    await page.fill("#orac-q", "xyzzy quantum blockchain");
+    await page.press("#orac-q", "Enter");
+    assert.equal(await page.locator("#orac-out .resp").count(), 0);
+    assert.match(await page.locator("#orac-out").innerText(), /does not answer beyond its sources/);
+  });
+
+  await step("Oraculum: asking from a library entry carries the entry into the question", async () => {
+    await page.goto(URL + "#n-sophia-form-khali");
+    await page.locator("#ask-orac").click();
+    await page.waitForFunction(() => location.hash === "#oraculum");
+    assert.equal(await page.inputValue("#orac-q"), "What is Khali?");
+    assert.match(await page.locator("#orac-out .readas").innerText(), /Khali/);
+  });
+
   await step("No console errors and no network requests beyond fonts (desktop)", async () => {
     assert.deepEqual(errors, []);
   });
@@ -171,7 +209,7 @@ const noHScroll = (page) => page.evaluate(() => innerWidth <= 400 && document.do
 
   // ---- phone
   const phone = await open(browser, { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
-  for (const [hash, name] of [["", "cathedral"], ["#n-concept-sophia", "sophia"], ["#n-symbolica-seraphim", "seraphim"], ["#sources", "sources"], ["#geometria", "geometria"]]) {
+  for (const [hash, name] of [["#oraculum", "oraculum"], ["", "cathedral"], ["#n-concept-sophia", "sophia"], ["#n-symbolica-seraphim", "seraphim"], ["#sources", "sources"], ["#geometria", "geometria"]]) {
     await step(`Phone 390px: ${name} has no horizontal scroll`, async () => {
       await phone.page.goto(URL + hash);
       await phone.page.waitForTimeout(150);
@@ -194,6 +232,13 @@ const noHScroll = (page) => page.evaluate(() => innerWidth <= 400 && document.do
     const box = await phone.page.locator("#drawer-wrap .drawer").boundingBox();
     assert.ok(box.width <= 390 + 1, `drawer width ${box.width}`);
     assert.ok(await noHScroll(phone.page));
+  });
+  await step("Phone: an Oraculum answer fits the screen", async () => {
+    await phone.page.goto(URL + "#oraculum");
+    await phone.page.locator("#orac-ex button").nth(2).tap();
+    await phone.page.locator("#orac-out .resp li").first().waitFor();
+    assert.ok(await noHScroll(phone.page), "page scrolls sideways");
+    await phone.page.screenshot({ path: path.join(SHOTS, "oraculum-answer-phone.png"), fullPage: true });
   });
   await step("No console errors (phone)", async () => assert.deepEqual(phone.errors, []));
   await browser.close();

@@ -1,0 +1,164 @@
+// ORACULUM 0.1: deterministic, source-bound inquiry. Run with: npm test
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { engine, graphBundle } from "../tools/oraculum.mjs";
+
+const G = graphBundle();
+const O = engine(G);
+const extract = new Map(G.extracts.map((x) => [x.id, x]));
+const edge = new Map(G.edges.map((e) => [e.id, e]));
+const editorial = (e) => e.canon_standing === "editorial_candidate" || e.evidence === "derived";
+
+const QUESTIONS = [
+  "Is Sophia the same as Shakti?", "What is the Golden Thread?", "Did Jewish Wisdom influence the Johannine Logos?", "Who is Khali?",
+  "How are Typhon and the Queen of Dragons related?", "Will Sophia return on August 6?", "What is the Seraphim's shadow?",
+  "Compare Logos and Sophia", "What does the Loom Registry say about Kali?", "Is the Tree of Life older than the Golden Dawn?",
+  "Tzimtzum", "Who are the Archons?", "Is Mom real?", "xyzzy quantum blockchain", "",
+];
+const runs = QUESTIONS.map((q) => [q, O.ask(q)]);
+
+// every sentence-like item an answer carries, wherever it sits
+function* items(r) {
+  for (const s of r.response) yield ["response", s];
+  for (const list of Object.values(r.readings)) for (const s of list) yield ["reading", s];
+  for (const c of r.contradictions) { if (c.variants) for (const v of c.variants) yield ["variant", v]; else yield ["contradiction", c]; }
+  for (const e of r.editorial) yield ["editorial", e];
+  for (const u of r.unresolved) yield ["unresolved", u];
+  for (const p of r.paths) for (const s of p.steps) yield ["path", s];
+}
+
+test("deterministic: the same question gives the same answer, byte for byte", () => {
+  for (const [q, r] of runs) assert.equal(JSON.stringify(O.ask(q)), JSON.stringify(r), q);
+  // and a fresh engine over the same graph agrees
+  const O2 = engine(graphBundle());
+  for (const [q, r] of runs) assert.equal(JSON.stringify(O2.ask(q)), JSON.stringify(r), q);
+});
+
+test("no invented citations: every cited number is a listed passage, and every passage exists in the library", () => {
+  for (const [q, r] of runs) {
+    const n = r.passages.length;
+    r.passages.forEach((p, i) => {
+      assert.equal(p.n, i + 1);
+      const x = extract.get(p.extract);
+      assert.ok(x, `${q}: passage ${p.extract} does not exist`);
+      assert.equal(p.source, x.source);
+      assert.ok((x.display || x.text).replace(/\s+/g, " ").includes(p.quote.replace(/…$/, "").replace(/\s+/g, " ")), `${q}: quote is not verbatim from ${p.extract}`);
+    });
+    for (const [where, s] of items(r)) for (const c of s.cites || []) assert.ok(c >= 1 && c <= n, `${q}: ${where} cites [${c}] of ${n}`);
+  }
+});
+
+test("each link-based sentence cites exactly the passages its link cites", () => {
+  for (const [q, r] of runs) {
+    for (const [where, s] of items(r)) {
+      if (!s.edge) continue;
+      const e = edge.get(s.edge);
+      assert.ok(e, `${q}: unknown link ${s.edge}`);
+      const want = [e.locator.extract, ...(e.locator.also || [])];
+      assert.deepEqual(s.cites.map((c) => r.passages[c - 1].extract), want, `${q}: ${where} ${s.edge}`);
+    }
+  }
+});
+
+test("editorial links never enter the response or a sourced path step as established", () => {
+  for (const [q, r] of runs) {
+    for (const s of r.response) if (s.edge) assert.ok(!editorial(edge.get(s.edge)), `${q}: editorial ${s.edge} in response`);
+    for (const list of Object.values(r.readings)) for (const s of list) assert.ok(!editorial(edge.get(s.edge)), `${q}: editorial in readings`);
+    for (const e of r.editorial) { assert.ok(editorial(edge.get(e.edge))); assert.match(e.text, /^Editorial link, not established/); }
+    for (const p of r.paths) {
+      const anyEd = p.steps.some((s) => editorial(edge.get(s.edge)));
+      assert.equal(p.editorial, anyEd, `${q}: path editorial flag`);
+      if (anyEd) assert.match(p.text, /editorial link; it is a lead to check, not a finding/);
+    }
+  }
+});
+
+test("no revelation, prophecy, supernatural claim or instruction in any output", () => {
+  const banned = /\b(reveals? to you|is revealed|prophecy (is|has been) fulfilled|will (return|come|happen)|destined|your destiny|you must|you should|the oracle (knows|sees)|divine message|it is certain|proves that)\b/i;
+  for (const [q, r] of runs) {
+    const own = [...r.response.map((s) => s.text), ...r.notes, r.boundary || "", ...r.unresolved.map((u) => u.text), ...r.paths.map((p) => p.text)].join("\n");
+    assert.doesNotMatch(own, banned, q);
+  }
+});
+
+test("questions about the future or the supernatural get the boundary notice and the corpus's own limits", () => {
+  const r = O.ask("Will Sophia return on August 6?");
+  assert.ok(r.boundary);
+  assert.ok(r.anchors.some((a) => a.id === "sophia:august-6"));
+  const first = r.response.filter((s) => s.edge).slice(0, 2).map((s) => edge.get(s.edge).relation);
+  assert.deepEqual(first, ["not_established_as", "not_established_as"]);
+  assert.ok(r.response.some((s) => s.edge === "e:sophia:august-6>not_established_as>claim:august-6-external"));
+  assert.ok(O.ask("Is Mom real?").boundary);
+  assert.equal(O.ask("What is the Golden Thread?").boundary, null);
+});
+
+test("identity question: the rejected claim comes first and resemblance is not turned into identity", () => {
+  const r = O.ask("Is Sophia the same as Shakti?");
+  assert.deepEqual(r.anchors.map((a) => a.id), ["concept:sophia", "hist:shakti"]);
+  assert.match(r.response[0].text, /rejects it/);
+  assert.equal(r.response[0].kind, "answer");
+  assert.ok(r.response[0].cites.length >= 1);
+  const rels = r.response.filter((s) => s.edge).map((s) => edge.get(s.edge));
+  assert.ok(rels.some((e) => e.relation === "identity_claim" && e.evidence === "rejected"));
+  assert.ok(rels.some((e) => e.relation === "resemblance" && e.attributes?.genealogy_level === "resonance"));
+  assert.ok(r.contradictions.some((c) => c.kind === "rejected_claim"));
+  assert.ok(r.contradictions.some((c) => c.id === "int:shakti-ultimacy"));
+  for (const s of r.response) assert.doesNotMatch(s.text, /Sophia (is|are) (the same as|identical to) Shakti\b(?!.*rejects)/);
+});
+
+test("genealogy question: the Registry's own conflict is shown, and the transmission stays disputed", () => {
+  const r = O.ask("Did Jewish Wisdom influence the Johannine Logos?");
+  assert.ok(r.intent.includes("genealogy"));
+  assert.match(r.response[0].text, /transmission claim .* read its genealogy level/);
+  const tr = r.response.find((s) => s.edge === "e:hist:wisdom-jewish>transmission>hist:logos-johannine");
+  assert.match(tr.text, /records a dispute over whether/);
+  assert.ok(r.contradictions.some((c) => c.id === "int:johannine-genealogy" && c.variants.length === 2));
+  assert.ok(r.unresolved.some((u) => u.kind === "unresolved_reading"));
+});
+
+test("same-named entries are disclosed, never merged, and the connected one is chosen", () => {
+  const r = O.ask("How are Typhon and the Queen of Dragons related?");
+  const t = r.anchors.find((a) => /typhon/.test(a.id));
+  assert.equal(t.id, "sophia:typhon");
+  assert.deepEqual(t.alternatives.map((a) => a.id), ["myth:typhon"]);
+  assert.ok(r.notes.some((n) => /names more than one entry/.test(n)));
+  assert.ok(r.contradictions.some((c) => c.kind === "unmerged_counterpart"));
+  const g = O.ask("What is the Golden Thread?");
+  const described = g.response.filter((s) => s.kind === "description").map((s) => s.node);
+  assert.deepEqual(described.sort(), ["myth:golden-thread", "sophia:golden-thread"]);
+  assert.ok(g.contradictions.some((c) => c.id === "int:golden-thread-meaning"));
+});
+
+test("canon distinctions survive into answers: Khali is interpretive canon", () => {
+  const r = O.ask("Who is Khali?");
+  assert.equal(r.anchors[0].id, "sophia:form:khali");
+  assert.equal(r.anchors[0].canon_standing, "codex_interpretive");
+  const form = r.response.find((s) => s.edge === "e:sophia:form:khali>form_of>sophia:mom");
+  assert.equal(form.canon_standing, "codex_interpretive");
+  assert.ok(r.editorial.some((e) => e.edge === "e:sophia:form:khali>resemblance>hist:kali"), "the Kali comparison stays editorial");
+});
+
+test("missing material is reported as missing and never filled", () => {
+  const r = O.ask("How are Typhon and the Queen of Dragons related?");
+  const golden = O.ask("What is the Golden Thread?");
+  const all = [...r.unresolved, ...golden.unresolved, ...O.ask("What is the Grand Reconciliation?").unresolved];
+  const missing = all.filter((u) => u.kind === "missing_source");
+  assert.ok(missing.length >= 1);
+  for (const m of missing) { assert.match(m.text, /does not supply one/); assert.ok(!m.cites || !m.cites.length); }
+});
+
+test("no match means no answer", () => {
+  const r = O.ask("xyzzy quantum blockchain");
+  assert.deepEqual(r.anchors, []);
+  assert.deepEqual(r.response, []);
+  assert.match(r.notes[0], /does not answer beyond its sources/);
+  const empty = O.ask("");
+  assert.deepEqual(empty.response, []);
+});
+
+test("every answer with entries lists unresolved matters where the graph has them, and readings by register", () => {
+  const r = O.ask("Compare Logos and Sophia");
+  assert.deepEqual(r.anchors.map((a) => a.id).sort(), ["concept:logos", "concept:sophia"]);
+  assert.ok(Object.keys(r.readings).length >= 3, "several registers");
+  assert.ok(r.paths.length === 1);
+});

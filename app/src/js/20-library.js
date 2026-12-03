@@ -146,6 +146,7 @@
         ${rels.length ? `<div class="edges">${rels.map((r) => `<div class="relgroup"><h4>${esc(r.replace(/_/g, " "))} · ${groups[r].length}</h4>
           <ul style="list-style:none;margin:0;padding:0">${groups[r].map((e) => edgeRow(e, n.id)).join("")}</ul></div>`).join("")}</div>`
           : `<p class="empty">${all.length ? "Every connection is hidden by the current filters." : "No connections."}</p>`}</section>
+      <section class="sect"><h3>Inquire</h3><div class="row"><button class="btn quiet" id="ask-orac">Ask Oraculum about ${esc(n.label.split(/:| — /)[0])}</button></div></section>
       <section class="sect"><h3>Export</h3><div class="row">
         <button class="btn quiet" data-export="node">This entry and its neighbours</button>
         <button class="btn quiet" data-export="filtered">Everything the filters show</button>
@@ -154,6 +155,7 @@
     $$("#folio2 [data-node]").forEach((b) => (b.onclick = () => LUX.openNode(b.dataset.node)));
     $$("#folio2 [data-extract]").forEach((b) => (b.onclick = () => LUX.inspect(b.dataset.extract)));
     $$("#folio2 [data-export]").forEach((b) => (b.onclick = () => LUX.exportGraph(b.dataset.export, n.id)));
+    $("#ask-orac").onclick = () => LUX.askOraculum(`What is ${n.label.split(/:| — /)[0].replace(/\s*\(.*\)$/, "")}?`);
   }
 
   function refresh() { renderResults(); renderFolio(); }
