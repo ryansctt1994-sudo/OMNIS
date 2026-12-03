@@ -54,6 +54,7 @@ export function load() {
     domains.push(read(`data/graph/${f}`));
   }
   const { interpretations } = read("data/graph/interpretations.json");
+  const axis = read("data/schema/hermetic-axis.json");
   const seed = importSeed();
   const nodes = [...domains.flatMap((d) => d.nodes.map((n) => ({ ...n, domain: d.domain }))),
                  ...seed.nodes.map((n) => ({ ...n, domain: "symbolica-seed" }))];
@@ -65,7 +66,7 @@ export function load() {
     const t = nodes.find((n) => n.id === i.subject) || edges.find((e) => e.id === i.subject);
     if (t) (t.interpretations ||= []).push(i.id);
   }
-  return { vocab, sources, extracts, exclusions, nodes, edges, interpretations,
+  return { vocab, sources, extracts, exclusions, nodes, edges, interpretations, axis,
            domains: domains.map((d) => ({ id: d.domain, title: d.title })).concat([{ id: "symbolica-seed", title: "SYMBOLICA seed (imported)" }]) };
 }
 
@@ -213,6 +214,37 @@ export function validate(g, { checkFiles = true } = {}) {
   // private data never belongs in the shared graph
   const priv = /journal|dream_entry|private_note/i;
   for (const n of g.nodes) if (priv.test(JSON.stringify(Object.keys(n.attributes || {})))) err(`node ${n.id}: private field in graph`);
+  // ---- HERMETIC AXIS configuration (v0.5): it may only point at what exists, and it may not promote anything
+  if (g.axis) {
+    const N = new Map(g.nodes.map((n) => [n.id, n])), X = new Set(g.extracts.map((x) => x.id));
+    const xmap = new Map(g.extracts.map((x) => [x.id, x]));
+    const ax = g.axis;
+    for (const x of [ax.rule.extract, ...(ax.rule.also || [])]) if (!X.has(x)) err(`axis: rule passage ${x} missing`);
+    for (const [id, c] of Object.entries(ax.constructions)) {
+      for (const n of c.nodes || []) if (!N.has(n)) err(`axis: construction ${id} names missing node ${n}`);
+      for (const x of c.extracts || []) if (!X.has(x)) err(`axis: construction ${id} names missing passage ${x}`);
+    }
+    const hr = ax.harmonia;
+    if (!N.has(hr.ratios.node) || !X.has(hr.ratios.extract)) err("axis: HARMONIA ratio record missing");
+    for (const mo of hr.motifs) {
+      if (!N.has(mo.node)) err(`axis: motif node ${mo.node} missing`);
+      const x = xmap.get(mo.extract);
+      if (!x) err(`axis: motif passage ${mo.extract} missing`);
+      else if (!x.text.includes(mo.text) || mo.text !== `${mo.hz} Hz`) err(`axis: motif “${mo.text}” is not literally in ${mo.extract}`);
+    }
+    const S = new Set(g.sources.map((x) => x.id));
+    for (const sid of (ax.project_native || {}).sources || []) if (!S.has(sid)) err(`axis: project-native source ${sid} missing`);
+    const seen = new Set();
+    for (const t of ax.traditions) {
+      if (t.lens && !X.has(t.lens)) err(`axis: tradition ${t.id} lens ${t.lens} missing`);
+      for (const m of t.members) {
+        if (!N.has(m)) { err(`axis: tradition ${t.id} names missing node ${m}`); continue; }
+        if (N.get(m).register !== "historical_tradition") err(`axis: tradition ${t.id} member ${m} is not a historical-tradition entry`);
+        if (seen.has(m)) err(`axis: ${m} is filed under two traditions`);
+        seen.add(m);
+      }
+    }
+  }
   return { errors, warnings };
 }
 
@@ -258,6 +290,7 @@ export function bundle(g) {
     sources: g.sources.map(({ path, ...s }) => ({ ...s, file: path || null })),
     extracts: g.extracts.map((x) => ({ ...x, cited: used.has(x.id) })),
     nodes: g.nodes, edges: g.edges, interpretations: g.interpretations,
+    axis: g.axis,
     exclusions_summary: Object.entries(g.exclusions.reduce((m, x) => ((m[x.source] = (m[x.source] || 0) + 1), m), {})).map(([source, count]) => ({ source, count })),
     stats: stats(g),
   };

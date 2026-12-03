@@ -77,7 +77,8 @@
                         e.evidence === "interpretive" ? "1 4" : e.evidence === "rejected" ? "8 3 1 3" : null);
 
   // ---------- views and routing (plain hash names only)
-  const VIEWS = ["cathedral", "library", "oraculum", "choir", "sources", "geometria"];
+  const VIEWS = ["cathedral", "library", "oraculum", "choir", "sources", "geometria", "harmonia", "correspondentia"];
+  const AXIS = ["geometria", "harmonia", "correspondentia"];          // the three studios of Sphere VI, one nav entry
   LUX.views = {};
   LUX.go = (hash) => { if (location.hash !== "#" + hash) location.hash = hash; else LUX.route(); };
   LUX.openNode = (id) => LUX.go(LUX.slug.get(id));
@@ -87,7 +88,8 @@
     if (LUX.bySlug.has(h)) { view = "library"; nodeId = LUX.bySlug.get(h); }
     for (const v of VIEWS) LUX.$("#v-" + v).hidden = v !== view;
     LUX.$("#drawer-wrap").innerHTML = "";   // a passage drawer belongs to the page it was opened from
-    LUX.$$("nav.views a").forEach((a) => a.dataset.view === view ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+    LUX.$$("nav.views a").forEach((a) => a.dataset.view === view || (a.dataset.view === "axis" && AXIS.includes(view)) ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+    for (const v of VIEWS) if (v !== view && LUX.views[v] && LUX.views[v].hide) LUX.views[v].hide();
     const mod = LUX.views[view];
     if (mod && mod.show) mod.show(nodeId);
     if (nodeId) {
@@ -189,7 +191,7 @@
       <div class="sect"><h3>In the Golden Thread</h3>
       ${hosts.length ? `<ul class="edges" style="list-style:none;margin:0;padding:0;gap:0">${hosts.map(edgeLine).join("")}</ul>`
         : `<p class="empty">No source in the corpus yet names what this sphere holds.</p>`}</div>
-      <div class="sect"><button class="btn quiet" data-node="${esc(s.id)}">Open sphere in the library</button></div>`;
+      <div class="sect"><button class="btn quiet" data-node="${esc(s.id)}">Open sphere in the library</button>${s.attributes.numeral === "VI" ? ` <a class="btn" href="#geometria" id="enter-axis">Enter the Hermetic Axis</a>` : ""}</div>`;
     wire(); mark();
   }
   function showThread(id) {
@@ -1321,7 +1323,7 @@ LUX.views.geometria = { show: drawGeo };
     const ints = G.interpretations.filter((i) => ids.has(i.subject) || edges.some((e) => e.id === i.subject));
     const st = LUX.libState;
     return {
-      format: G.format, exported_from: "LUX ORDO OS v0.4", scope: mode, focus: id || null,
+      format: G.format, exported_from: "LUX ORDO OS v0.5", scope: mode, focus: id || null,
       filters: mode === "all" ? null : { registers: [...st.registers], evidence: [...st.evidence], relation: st.relation, canon_standing: st.standing, hide_editorial: st.hideEditorial },
       vocab: G.vocab, sources: G.sources.filter((s) => srcIds.has(s.id)), nodes, edges, interpretations: ints, extracts,
     };
@@ -1566,6 +1568,552 @@ LUX.views.geometria = { show: drawGeo };
       }
     },
   };
+})();
+
+/* ---- 70-axis-math.js ---- */
+/* HERMETIC AXIS · mathematics. Pure and deterministic: no graph, no randomness, no network.
+   Constructions for GEOMETRIA and interval arithmetic for HARMONIA. Every number here is a property of a
+   construction or a ratio. None of them carries a meaning; meanings live in the graph, attributed to sources.
+   Runs in the browser (window.LUX_AXIS_MATH) and in Node (module.exports), from the same file. */
+(function (root, factory) {
+  if (typeof module === "object" && module.exports) module.exports = factory;
+  else root.LUX_AXIS_MATH = factory;
+})(typeof self !== "undefined" ? self : this, function createAxisMath() {
+  "use strict";
+  const PHI = (1 + Math.sqrt(5)) / 2, R3 = Math.sqrt(3), TAU = 2 * Math.PI;
+  const deg = (r) => (r * 180) / Math.PI;
+  const round = (x, d = 6) => +x.toFixed(d);
+  const m = (name, exact, value, note) => ({ name, exact, value: value === null ? null : round(value), note: note || null });
+  const poly = (n, r = 1, rot = -Math.PI / 2) => Array.from({ length: n }, (_, k) => [r * Math.cos(rot + (TAU * k) / n), r * Math.sin(rot + (TAU * k) / n)]);
+  const dist = (a, b) => Math.hypot(...a.map((v, i) => v - b[i]));
+
+  // ---------------------------------------------------------------- symmetry, by brute force over the dihedral group D_n
+  // Elements act on vertex indices: rotation by k, or reflection k - i. Returns the group order and which elements
+  // preserve a given structure, so stated symmetry counts are checked rather than asserted.
+  function dihedral(n) {
+    const els = [];
+    for (let k = 0; k < n; k++) { els.push({ name: `r${k}`, f: (i) => (i + k) % n }); els.push({ name: `s${k}`, f: (i) => (((k - i) % n) + n) % n }); }
+    return els;
+  }
+  const setKey = (s) => [...s].sort((a, b) => a - b).join(",");
+  const preserves = (g, family) => { const keys = new Set(family.map(setKey)); return family.every((s) => keys.has(setKey(s.map(g.f)))); };
+  const fixesEach = (g, family) => family.every((s) => setKey(s.map(g.f)) === setKey(s));
+
+  // ---------------------------------------------------------------- constructions
+  function vesica() {
+    const r = 1, c1 = [-r / 2, 0], c2 = [r / 2, 0], h = R3 * r;           // centres one radius apart
+    const lensArea = (2 * Math.PI / 3 - R3 / 2) * r * r;
+    return { id: "vesica-piscis", label: "Vesica piscis", symmetry: { group: "D2", order: 4 },
+      shapes: [{ circle: [c1, r] }, { circle: [c2, r] }, { line: [[0, -h / 2], [0, h / 2]] }, { line: [c1, c2] }, { line: [c1, [0, h / 2]] }, { line: [c2, [0, h / 2]] }],
+      measurements: [
+        m("Lens height : width", "√3 : 1", h / r, "Two circles of radius r, each through the other's centre: the lens is r wide and √3·r tall."),
+        m("Angle of the lens at each tip", "120°", 120),
+        m("Lens area / r²", "2π/3 − √3/2", lensArea),
+        m("Triangle formed by the centres and a tip", "equilateral, side r", dist(c1, [0, h / 2]) / r, "Every side equals r: ratio 1."),
+      ] };
+  }
+  function flower(rings = 2) {
+    // hexagonal lattice of equal circles, each centre on neighbours' circumferences
+    const cs = [[0, 0]];
+    for (let k = 1; k <= rings; k++) for (let s = 0; s < 6; s++) for (let j = 0; j < k; j++) {
+      const a = (TAU * s) / 6, b = (TAU * (s + 2)) / 6;
+      cs.push([k * Math.cos(a) + j * Math.cos(b), k * Math.sin(a) + j * Math.sin(b)].map((v) => round(v, 9)));
+    }
+    const count = cs.length, expected = 1 + 3 * rings * (rings + 1);
+    return { id: "flower-of-life", label: rings === 1 ? "Seed of Life (7 circles)" : `Flower of Life (${count} circles)`, symmetry: { group: "D6", order: 12 },
+      shapes: [...cs.map((c) => ({ circle: [c, 1] })), { circle: [[0, 0], rings + 1] }],
+      measurements: [
+        m("Circles", `1 + 3k(k+1) for k = ${rings} rings`, count, `Centred hexagonal number; the formula gives ${expected}.`),
+        m("Distance between neighbouring centres / radius", "1", 1),
+        m("Circles through each inner centre", "7 (itself and six neighbours)", 7),
+        m("Angle between neighbouring centres, seen from a centre", "60°", 60),
+      ] };
+  }
+  function star(n, k, id, label, extra) {
+    const P = poly(n), lines = [];
+    for (let i = 0; i < n; i++) lines.push({ line: [P[i], P[(i + k) % n]] });
+    return { id, label, symmetry: { group: `D${n}`, order: 2 * n }, shapes: [{ circle: [[0, 0], 1] }, ...lines], measurements: extra(P) };
+  }
+  const pentagram = () => star(5, 2, "pentagram", "Pentagram {5/2}", (P) => {
+    const side = dist(P[0], P[1]), diag = dist(P[0], P[2]);
+    return [
+      m("Diagonal : side of the pentagon", "φ = (1+√5)/2", diag / side, "The golden ratio, exactly."),
+      m("φ² − φ − 1", "0", PHI * PHI - PHI - 1, "φ is the positive root of x² = x + 1."),
+      m("Angle at each point of the star", "36°", 36),
+      m("Unicursal (drawn in one stroke)", "yes: gcd(5, 2) = 1", 1),
+    ];
+  });
+  const hexagram = () => {
+    const c = star(6, 2, "hexagram", "Hexagram {6/2}", (P) => {
+      const tri = dist(P[0], P[2]);
+      return [
+        m("Triangle side / circumradius", "√3", tri, "Each of the two equilateral triangles."),
+        m("Inner hexagon side / circumradius", "√3/3 = 1/√3", tri / 3),
+        m("Star area / one triangle's area", "4/3", 4 / 3, "The star is one triangle plus three small triangles, each a ninth of it."),
+        m("Angle at each point", "60°", 60),
+        m("Unicursal (drawn in one stroke)", "no: gcd(6, 2) = 2, so two separate triangles", 0),
+      ];
+    });
+    return c;
+  };
+
+  // Platonic solids from coordinates; vertex, edge and face counts are computed, then checked against {p, q}
+  function solids() {
+    const sgn = [1, -1], perms = (v) => [[v[0], v[1], v[2]], [v[1], v[2], v[0]], [v[2], v[0], v[1]]];
+    const cube = []; for (const a of sgn) for (const b of sgn) for (const c of sgn) cube.push([a, b, c]);
+    const tetra = cube.filter((v) => v[0] * v[1] * v[2] > 0);
+    const octa = []; for (const a of sgn) for (let i = 0; i < 3; i++) { const v = [0, 0, 0]; v[i] = a; octa.push(v); }
+    const icosa = []; for (const a of sgn) for (const b of sgn) icosa.push(...perms([0, a, b * PHI]));
+    const dodeca = [...cube]; for (const a of sgn) for (const b of sgn) dodeca.push(...perms([0, a / PHI, b * PHI]));
+    const S = [["tetrahedron", "Tetrahedron", tetra, 3, 3, "tetrahedron", 24], ["cube", "Cube", cube, 4, 3, "octahedron", 48],
+               ["octahedron", "Octahedron", octa, 3, 4, "cube", 48], ["dodecahedron", "Dodecahedron", dodeca, 5, 3, "icosahedron", 120],
+               ["icosahedron", "Icosahedron", icosa, 3, 5, "dodecahedron", 120]];
+    return S.map(([id, label, V, p, q, dual, order]) => {
+      let min = Infinity; for (let i = 0; i < V.length; i++) for (let j = i + 1; j < V.length; j++) min = Math.min(min, dist(V[i], V[j]));
+      const E = []; for (let i = 0; i < V.length; i++) for (let j = i + 1; j < V.length; j++) if (Math.abs(dist(V[i], V[j]) - min) < 1e-9) E.push([i, j]);
+      const F = (2 * E.length) / p;                                     // each edge borders two faces of p edges
+      const dihedralAngle = deg(2 * Math.asin(Math.cos(Math.PI / q) / Math.sin(Math.PI / p)));
+      return { id, label, schlafli: [p, q], dual, vertices: V, edges: E, symmetry: { group: { 24: "full tetrahedral", 48: "full octahedral", 120: "full icosahedral" }[order], order },
+        measurements: [m("Vertices", "V", V.length), m("Edges", "E", E.length), m("Faces", `F = 2E/${p}`, F),
+          m("Euler characteristic", "V − E + F = 2", V.length - E.length + F), m("Schläfli symbol", `{${p}, ${q}}`, null, `${q} faces of ${p} sides meet at each vertex.`),
+          m("Dihedral angle", "2·arcsin(cos(π/q) / sin(π/p))", dihedralAngle, "degrees"), m("Dual", dual, null)] };
+    });
+  }
+  // Why exactly five: every {p, q} with p, q ≥ 3 whose angles leave room at a vertex, (p − 2)(q − 2) < 4
+  const platonicCondition = () => { const out = []; for (let p = 3; p <= 12; p++) for (let q = 3; q <= 12; q++) if ((p - 2) * (q - 2) < 4) out.push([p, q]); return out; };
+
+  // The ninefold lattice of CHOIR SYMBOLICA (README §4): nine vertices in Z/9Z, triads = residue classes mod 3
+  function ninefold() {
+    const n = 9, triads = [0, 1, 2].map((r) => [r, r + 3, r + 6]);
+    const G = dihedral(n);
+    const keepSet = G.filter((g) => preserves(g, triads)).length;      // the unlabelled set of three triangles
+    const keepEach = G.filter((g) => fixesEach(g, triads)).length;     // each named triad, as a set
+    const keepLabels = G.filter((g) => [...Array(n).keys()].every((i) => g.f(i) === i)).length;
+    const P = poly(n);
+    return { id: "ninefold", label: "Ninefold lattice (three triads)", symmetry: { group: "D9", order: G.length },
+      shapes: [{ circle: [[0, 0], 1] }, ...triads.flatMap((t) => t.map((v, i) => ({ line: [P[v], P[t[(i + 1) % 3]]] })))],
+      measurements: [m("Vertices", "9", n), m("Edges (within each triad)", "9", triads.length * 3), m("Triangles", "3", triads.length),
+        m("Angle between neighbouring vertices", "40°", 360 / n), m("Central separation within a triad", "120°", 360 / 3),
+        m("Symmetries of the nonagon", "|D9| = 18", G.length), m("…preserving the unlabelled set of triangles", "18", keepSet),
+        m("…preserving each named triad as a set", "3", keepEach), m("…preserving every vertex label", "1 (the identity)", keepLabels)],
+      triads };
+  }
+
+  function mandala144() {
+    const n = 144, divisors = []; for (let d = 1; d <= n; d++) if (n % d === 0) divisors.push(d);
+    const pts = Array.from({ length: n }, (_, k) => [Math.cos(-Math.PI / 2 + (TAU * k) / n), Math.sin(-Math.PI / 2 + (TAU * k) / n)]);
+    return { id: "mandala-144", label: "144-point mandala", symmetry: { group: "D144", order: 288 },
+      shapes: [{ circle: [[0, 0], 1] }, ...pts.map((p, k) => ({ dot: [p, k % 12 === 0 ? 0.018 : 0.008] })), ...poly(12).map((p, i, P) => ({ line: [p, P[(i + 5) % 12]] }))],
+      measurements: [m("Angle between neighbouring points", "360° / 144 = 2.5°", 360 / n), m("Prime factorisation", "144 = 2⁴ · 3²", 2 ** 4 * 3 ** 2),
+        m("Number of divisors", "(4+1)(2+1) = 15", divisors.length), m("Regular polygons drawable from these points", `one per divisor ≥ 3: ${divisors.filter((d) => d >= 3).join(", ")}`, divisors.filter((d) => d >= 3).length),
+        m("12 threads × 12", "144", 12 * 12), m("432 / 144", "3", 432 / 144, "Arithmetic only. GOD / LOGOS CANON §6.2: each mathematical subclaim of the 144/432 artifact must be checked individually; the artifact itself is not in the corpus.")],
+      divisors };
+  }
+
+  // ---------------------------------------------------------------- HARMONIA: exact ratios, cents, frequencies
+  const gcd = (a, b) => (b ? gcd(b, a % b) : Math.abs(a));
+  function ratio(s) {
+    const m2 = /^\s*(\d{1,6})\s*(?:\/\s*(\d{1,6}))?\s*$/.exec(String(s));
+    if (!m2) throw new Error(`not a ratio: ${s}`);
+    const p = +m2[1], q = +(m2[2] || 1);
+    if (!p || !q) throw new Error(`not a ratio: ${s}`);
+    const g = gcd(p, q); return [p / g, q / g];
+  }
+  const rstr = ([p, q]) => (q === 1 ? `${p}` : `${p}/${q}`);
+  const mul = (a, b) => { const p = a[0] * b[0], q = a[1] * b[1], g = gcd(p, q); return [p / g, q / g]; };
+  const div = (a, b) => mul(a, [b[1], b[0]]);
+  const cents = (r) => 1200 * Math.log2(r[0] / r[1]);
+  function octaveReduce(r) { let [p, q] = r; while (p >= 2 * q) q *= 2; while (p < q) p *= 2; const g = gcd(p, q); return [p / g, q / g]; }
+  const NOTES = ["C", "C♯", "D", "D♯", "E", "F", "F♯", "G", "G♯", "A", "A♯", "B"];
+  function nearestNote(f, a4 = 440) {
+    const semis = 12 * Math.log2(f / a4), k = Math.round(semis), midi = 69 + k;
+    return { name: NOTES[((midi % 12) + 12) % 12] + (Math.floor(midi / 12) - 1), cents_off: round((semis - k) * 100, 2), reference: `A4 = ${a4} Hz, twelve-tone equal temperament (a convention)` };
+  }
+  const SPEED = 343;                                                   // m/s in dry air at 20 °C
+  function interval(f1, r, opts = {}) {
+    if (!(f1 >= 1 && f1 <= 20000)) throw new Error("fundamental must be between 1 and 20000 Hz");
+    const R = typeof r === "string" ? ratio(r) : r, f2 = (f1 * R[0]) / R[1];
+    return { f1: round(f1, 4), ratio: rstr(R), f2: round(f2, 4), cents: round(cents(R), 3), octave_reduced: rstr(octaveReduce(R)),
+      difference_hz: round(Math.abs(f2 - f1), 4), period_ms: [round(1000 / f1, 4), round(1000 / f2, 4)],
+      wavelength_m: [round(SPEED / f1, 4), round(SPEED / f2, 4)], speed_of_sound: `${SPEED} m/s (dry air, 20 °C)`,
+      notes: [nearestNote(f1, opts.a4), nearestNote(f2, opts.a4)],
+      common_period_ms: round((1000 * R[1]) / f1, 4) };
+  }
+  function frequency(f, opts = {}) {
+    return { hz: f, period_ms: round(1000 / f, 4), wavelength_m: round(SPEED / f, 4), speed_of_sound: `${SPEED} m/s (dry air, 20 °C)`,
+             note: nearestNote(f, opts.a4), octaves: [-2, -1, 1, 2].map((k) => round(f * 2 ** k, 4)),
+             audible: f >= 20 && f <= 20000 ? "within the nominal range of human hearing (20 Hz – 20 kHz)" : "outside the nominal range of human hearing" };
+  }
+  // Check the HARMONIA claims (README §5) on a given list of ratios
+  function harmoniaChecks(list) {
+    const R = list.map(ratio);
+    const classes = new Set(R.map((r) => rstr(octaveReduce(r))));
+    const triples = [0, 3, 6].map((i) => R.slice(i, i + 3).map((r) => rstr(div(r, R[i]))));
+    return { ratios: R.map(rstr), distinct: new Set(R.map(rstr)).size, pitch_classes: classes.size, pitch_class_list: [...classes],
+             triples_relative: triples, cents: R.map((r) => round(cents(r), 3)) };
+  }
+  // waveform samples for the sum of two sines (deterministic), t in ms
+  function waveform(f1, f2, ms, n = 600) {
+    const out = []; for (let i = 0; i < n; i++) { const t = (ms * i) / (n - 1) / 1000; out.push(round((Math.sin(TAU * f1 * t) + Math.sin(TAU * f2 * t)) / 2, 5)); }
+    return out;
+  }
+
+  return { PHI, constructions: { vesica, flower, pentagram, hexagram, ninefold, mandala144 }, solids, platonicCondition, dihedral,
+           ratio, rstr, cents, octaveReduce, interval, frequency, harmoniaChecks, waveform, nearestNote, gcd };
+});
+
+/* ---- 71-correspondentia-engine.js ---- */
+/* CORRESPONDENTIA 0.1 — one symbol, read across six traditions, from the Golden Thread graph only.
+
+   symbol → for each tradition: its entries (an editorial grouping of existing historical entries, data/schema/hermetic-axis.json),
+            the passages those entries stand on that name the symbol (each word at its own span), and the tradition's
+            own lens prompts where HERMETIC supplies one
+          → typed links between traditions that touch the symbol (evidence, register, editorial status kept)
+          → LUX ORDO's own mythology, kept apart from the traditions
+          → silences (a tradition with no such passage says nothing) and unresolved matters.
+
+   It never writes what a symbol means. It shows where the sources name it and how they are linked, and leaves the
+   meaning to the reader. Runs in the browser (window.LUX_CORRESPONDENTIA) and in Node (module.exports). */
+(function (root, factory) {
+  if (typeof module === "object" && module.exports) module.exports = factory;
+  else root.LUX_CORRESPONDENTIA = factory;
+})(typeof self !== "undefined" ? self : this, function createCorrespondentia(G, O) {
+  "use strict";
+  const ENGINE = "CORRESPONDENTIA 0.1 · deterministic, over " + O.ENGINE;
+  const AX = G.axis;
+  const node = new Map(G.nodes.map((n) => [n.id, n]));
+  const extract = new Map(G.extracts.map((x) => [x.id, x]));
+  const source = new Map(G.sources.map((s) => [s.id, s]));
+  const cmp = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
+  const editorial = (e) => e.canon_standing === "editorial_candidate" || e.evidence === "derived";
+  const OWN = new Set((AX.project_native || {}).sources || []);
+  // a passage counts as the project's mythology only if it is from a listed source AND an original-mythology entry or link cites it
+  const MYTHX = new Set();
+  for (const n of G.nodes) if (n.register === "original_mythology") for (const r of n.refs || []) MYTHX.add(r.extract);
+  for (const e of G.edges) if (e.register === "original_mythology") { MYTHX.add(e.locator.extract); for (const a of e.locator.also || []) MYTHX.add(a); }
+  const TRAD = new Map();
+  for (const t of AX.traditions) for (const m of t.members) TRAD.set(m, t.id);
+  const tokens = (t) => [...String(t || "").matchAll(/[\p{L}\p{N}]+/gu)].map((m) => O.fold(m[0]));
+  // a symbol word matches itself and its plain plural ("light", "lights"); nothing looser, so every match can be shown
+  const forms = (w) => [w, w + "s", w + "es"];
+  const names = (text, ws) => { const ts = new Set(tokens(text)); return ws.flatMap((w) => forms(w).filter((f) => ts.has(f))); };
+  const edgesOf = new Map();
+  for (const e of G.edges) for (const k of [e.from, e.to]) (edgesOf.get(k) || edgesOf.set(k, []).get(k)).push(e);
+  const REL = { sense_of: "is one sense of", identity_claim: "is identical to", non_identity: "is distinct from", resemblance: "resembles",
+    transmission: "passed into", pairs_with: "is paired with", member_of: "belongs to", recomposes: "recomposes", identified_with_in: "is identified with",
+    associated_in_text: "is associated with", appears_in: "appears in", part_of: "is part of", reception_of: "is a reception of", interprets: "interprets",
+    counterpart_in: "shares a name with", concerns: "concerns", form_of: "is a form of" };
+
+  function compare(symbol) {
+    const q = String(symbol || "").slice(0, 80).trim();
+    const ws = [...new Set(O.content(q).length ? tokens(q).filter((w) => O.content(w).length) : [])];
+    const out = { engine: ENGINE, symbol: q, words: ws, frame: O.frameOf(`What does ${q} symbolize?`), boundary: null,
+                  rule: null, traditions: [], links: [], project_native: [], unresolved: [], passages: [], notes: [] };
+    const pIndex = new Map();
+    const cite = (xid) => {
+      if (!extract.has(xid)) throw new Error("CORRESPONDENTIA tried to cite a passage that does not exist: " + xid);
+      if (!pIndex.has(xid)) {
+        const x = extract.get(xid), s = source.get(x.source);
+        pIndex.set(xid, out.passages.length + 1);
+        out.passages.push({ n: out.passages.length + 1, extract: xid, source: x.source, source_title: s.title, locator: x.locator, sha256: s.sha256 || null,
+                            ...O.quoteOf(x, new Set(ws)) });
+      }
+      return pIndex.get(xid);
+    };
+    out.rule = { text: "The studio keeps four layers apart: mathematical, historical, symbolic, physical mechanism. Here it shows the historical and symbolic layers, as the sources state them.", cites: [cite(AX.rule.extract)] };
+    if (!ws.length) { out.notes.push("Name a symbol: a word such as light, water or silence."); return out; }
+    const kinds = O.boundaryKinds(q);
+    if (kinds.length) { out.boundary = O.boundaryNotice(kinds); out.notes.push("Correspondences are read only as what texts say."); return out; }
+
+    // passages that stand behind an entry: its own refs and the locators of its links
+    const behind = (id) => {
+      const xs = new Set((node.get(id).refs || []).map((r) => r.extract));
+      for (const e of edgesOf.get(id) || []) if (!editorial(e)) { xs.add(e.locator.extract); for (const a of e.locator.also || []) xs.add(a); }
+      return [...xs].sort(cmp);
+    };
+    const reading = (xid) => {
+      const x = extract.get(xid), body = names(x.text, ws);
+      if (!body.length) return null;
+      const sp = O.spanQuote(x, body);
+      return { n: cite(xid), extract: xid, words: sp.terms.filter((t) => t.where === "body").map(({ word, start, end, excerpt }) => ({ word, start, end, excerpt })), excerpts: sp.excerpts };
+    };
+    for (const t of AX.traditions) {
+      const members = t.members.filter((m) => node.has(m));
+      const entries = members.filter((m) => names(`${node.get(m).label} ${node.get(m).gloss || ""}`, ws).length)
+        .map((m) => ({ id: m, label: node.get(m).label, gloss: node.get(m).gloss, register: node.get(m).register, status: node.get(m).status }));
+      const xs = [...new Set(members.flatMap(behind))].sort(cmp);
+      const readings = xs.map(reading).filter(Boolean).slice(0, 4);
+      const lens = t.lens ? { extract: t.lens, n: cite(t.lens), text: extract.get(t.lens).text } : null;
+      const speaks = !!(entries.length || readings.length);
+      out.traditions.push({ id: t.id, label: t.label, classification: "editorial", note: t.note, members: members.length, lens,
+        status: speaks ? "names" : "silent", entries, readings,
+        silence: speaks ? null : members.length
+          ? `None of the ${members.length} ${t.label} entries in the library, nor the passages they stand on, names ${ws.map((w) => `“${w}”`).join(", ")}.`
+          : t.note });
+    }
+    // typed links between traditions that touch the symbol
+    const seenE = new Set();
+    for (const e of [...G.edges].sort((a, b) => cmp(a.id, b.id))) {
+      const ta = TRAD.get(e.from), tb = TRAD.get(e.to);
+      if (!ta || !tb || ta === tb || seenE.has(e.id)) continue;
+      const ends = names(`${node.get(e.from).label} ${node.get(e.from).gloss || ""} ${node.get(e.to).label} ${node.get(e.to).gloss || ""}`, ws);
+      const xs = [e.locator.extract, ...(e.locator.also || [])];
+      const inText = xs.some((x) => names(extract.get(x).text, ws).length);
+      if (!ends.length && !inText) continue;
+      seenE.add(e.id);
+      out.links.push({ edge: e.id, from: e.from, to: e.to, from_tradition: ta, to_tradition: tb, relation: e.relation,
+        text: `${node.get(e.from).label} ${REL[e.relation] || e.relation.replace(/_/g, " ")} ${node.get(e.to).label}`,
+        register: e.register, evidence: e.evidence, canon_standing: e.canon_standing, editorial: editorial(e),
+        genealogy_level: (e.attributes && e.attributes.genealogy_level) || null, cites: xs.map(cite) });
+    }
+    // LUX ORDO's own mythology names the symbol too; it is shown apart, never as a tradition
+    const own = O.searchPassages(ws.join(" "), 40).map((r) => extract.get(r.id))
+      .filter((x) => names(x.text, ws).length && OWN.has(x.source) && MYTHX.has(x.id))
+      .slice(0, 4);
+    out.project_native = own.map((x) => reading(x.id)).filter(Boolean);
+
+    const silent = out.traditions.filter((t) => t.status === "silent");
+    if (silent.length) out.unresolved.push({ kind: "silence", text: `${silent.map((t) => t.label).join(", ")}: no passage in the corpus for this symbol. Silence in this library is not absence in the tradition.` });
+    if (!out.links.length) out.unresolved.push({ kind: "no_links", text: "No typed link between two of these traditions touches this symbol. Any correspondence you see is yours to test, not the library's to assert." });
+    out.unresolved.push({ kind: "classification", text: "Which entries count as which tradition is an editorial grouping, not a finding; each entry keeps its own sources and standing." });
+    out.notes.push("Readings show where a source names the symbol, with the word marked at its place. What the symbol means in each tradition is the source's to say and yours to judge.");
+    return out;
+  }
+
+  return { compare, SYMBOLS: AX.symbols.slice(), TRADITIONS: AX.traditions.map((t) => ({ id: t.id, label: t.label, members: t.members.length })), ENGINE };
+});
+
+/* ---- 75-axis.js ---- */
+/* HERMETIC AXIS · the three studios: GEOMETRIA (constructions, added beneath the unchanged First Light generator),
+   HARMONIA (interval arithmetic, waveform, optional sound) and CORRESPONDENTIA (one symbol across six traditions).
+   Mathematics comes from 70-axis-math.js; meanings come only from the graph, attributed. */
+(function () {
+  "use strict";
+  const { G, $, $$, esc } = LUX;
+  const M = window.LUX_AXIS_MATH();
+  const K = window.LUX_CORRESPONDENTIA(G, LUX.oraculum);
+  const AX = G.axis;
+  LUX.axis = { M, K };
+  const refs = (cs) => (cs || []).map((n) => `<button class="cite" data-x="${esc(n)}" aria-label="Open passage">↗</button>`).join("");
+  const xbtn = (xid) => { const x = LUX.extract.get(xid); return x ? `<button class="loc" data-extract="${esc(xid)}">${esc(LUX.source.get(x.source).title)} · ${esc(x.locator)}</button>` : ""; };
+  const wire = (root) => {
+    $$("[data-extract]", root).forEach((b) => (b.onclick = () => LUX.inspect(b.dataset.extract)));
+    $$("[data-node]", root).forEach((b) => (b.onclick = () => LUX.openNode(b.dataset.node)));
+  };
+  const fmt = (v) => (v === null ? "—" : Number.isInteger(v) ? v.toLocaleString("en") : v.toLocaleString("en", { maximumFractionDigits: 6 }));
+
+  // ---------------------------------------------------------------- the studio switcher
+  const STUDIOS = [["geometria", "Geometria", "Sacred form"], ["harmonia", "Harmonia", "Harmonic order"], ["correspondentia", "Correspondentia", "Correspondences"]];
+  for (const [id] of STUDIOS) {
+    const nav = $(`#v-${id} .axisnav`);
+    nav.innerHTML = `<p class="eyebrow">Sphere VI · Hermetic Axis</p><div class="studios">${STUDIOS.map(([s, name, sub]) =>
+      `<a href="#${s}" ${s === id ? 'aria-current="page"' : ""}><b>${name}</b><small>${sub}</small></a>`).join("")}</div>`;
+  }
+  // GOD / LOGOS CANON §6.1: the four layers, shown wherever a studio could be mistaken for a claim about the world
+  const rule = LUX.extract.get(AX.rule.extract);
+  const LAYERS = ["Mathematical", "Historical", "Symbolic", "Physical mechanism"];
+  const ruleHTML = `<details class="rule"><summary>The four layers (GOD / LOGOS CANON §6.1)</summary><pre class="ruletext">${esc(rule.text)}</pre>${xbtn(AX.rule.extract)} ${(AX.rule.also || []).map(xbtn).join(" ")}</details>`;
+
+  // ---------------------------------------------------------------- GEOMETRIA · constructions
+  const C = M.constructions;
+  const BUILD = [["vesica-piscis", "Vesica piscis", C.vesica], ["flower-of-life", "Flower of Life", () => C.flower(2)], ["pentagram", "Pentagram", C.pentagram],
+                 ["hexagram", "Hexagram", C.hexagram], ["platonic-solids", "Platonic solids", null], ["ninefold", "Ninefold lattice", C.ninefold], ["mandala-144", "144-point mandala", C.mandala144]];
+  const SOLIDS = M.solids();
+  const gst = { id: "ninefold", solid: "dodecahedron", turn: 24 };
+  function svgOf(shapes) {
+    const pts = []; for (const s of shapes) { if (s.circle) { const [[x, y], r] = s.circle; pts.push([x - r, y - r], [x + r, y + r]); } if (s.line) pts.push(...s.line); if (s.dot) pts.push(s.dot[0]); }
+    const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
+    const x0 = Math.min(...xs), y0 = Math.min(...ys), w = Math.max(...xs) - x0, h = Math.max(...ys) - y0, pad = Math.max(w, h) * 0.06;
+    const sw = Math.max(w, h) / 260;
+    const body = shapes.map((s) => s.circle ? `<circle cx="${s.circle[0][0]}" cy="${s.circle[0][1]}" r="${s.circle[1]}"/>`
+      : s.line ? `<line x1="${s.line[0][0]}" y1="${s.line[0][1]}" x2="${s.line[1][0]}" y2="${s.line[1][1]}" class="ln"/>`
+      : `<circle cx="${s.dot[0][0]}" cy="${s.dot[0][1]}" r="${s.dot[1]}" class="dot"/>`).join("");
+    return `<svg class="cfig" viewBox="${x0 - pad} ${y0 - pad} ${w + 2 * pad} ${h + 2 * pad}" role="img" aria-label="Construction drawing" style="--sw:${sw}">${body}</svg>`;
+  }
+  function solidSVG(S, turn) {
+    const a = (turn * Math.PI) / 180, b = 0.42;
+    const P = S.vertices.map(([x, y, z]) => { const X = x * Math.cos(a) + z * Math.sin(a), Z = -x * Math.sin(a) + z * Math.cos(a); return [X, y * Math.cos(b) - Z * Math.sin(b), y * Math.sin(b) + Z * Math.cos(b)]; });
+    const r = Math.max(...P.map((p) => Math.hypot(p[0], p[1]))) * 1.12;
+    const lines = S.edges.map(([i, j]) => `<line x1="${P[i][0]}" y1="${P[i][1]}" x2="${P[j][0]}" y2="${P[j][1]}" class="ln${(P[i][2] + P[j][2]) / 2 < 0 ? " back" : ""}"/>`).join("");
+    return `<svg class="cfig" viewBox="${-r} ${-r} ${2 * r} ${2 * r}" role="img" aria-label="${esc(S.label)}, orthographic projection" style="--sw:${r / 130}">${lines}</svg>`;
+  }
+  function layers(id) {
+    const cfg = AX.constructions[id] || { nodes: [] };
+    const nodes = cfg.nodes.map((n) => LUX.node.get(n)).filter(Boolean);
+    const hist = nodes.filter((n) => n.register === "historical_tradition"), sym = nodes.filter((n) => n.register !== "historical_tradition");
+    const entry = (n) => `<li><button class="linkish" data-node="${esc(n.id)}">${esc(n.label)}</button> ${LUX.chip("register", n.register)}${LUX.chip("status", n.status)}${LUX.chip("canon_standing", n.canon_standing)}
+      ${n.gloss ? `<p class="note">${esc(n.gloss)}</p>` : ""}</li>`;
+    const xs = (cfg.extracts || []).map((x) => `<li>${xbtn(x)}</li>`).join("");
+    return `<div class="layers">
+      <section><h4>Mathematical</h4><p class="note">Computed in the browser from the construction itself and checked by the test suite. Valid whatever anyone believes about it.</p></section>
+      <section><h4>Historical</h4>${hist.length ? `<ul class="plain">${hist.map(entry).join("")}</ul>` : `<p class="note">No historical source for this construction is in the corpus. None is supplied here.</p>`}
+        ${hist.some((n) => n.status === "unsourced_v0_1") ? `<p class="note warn">This entry was written for v0.1 without a source and stays quarantined.</p>` : ""}</section>
+      <section><h4>Symbolic</h4>${sym.length || xs ? `<ul class="plain">${sym.map(entry).join("")}${xs}</ul>` : `<p class="note">No symbolic reading of this construction is in the corpus.</p>`}
+        <p class="note">${esc(cfg.note || "")}</p></section>
+      <section><h4>Physical mechanism</h4><p class="note">No physical hypothesis is defined or tested in the corpus for this construction. GOD / LOGOS CANON §6.1 asks for defined variables, a mechanism, prediction, controlled measurement and replication before any such claim.</p>${xbtn("glc:6.1")}</section>
+    </div>`;
+  }
+  function drawConstruction() {
+    const host = $("#constr-out");
+    let fig, meas, label, sym, extra = "";
+    if (gst.id === "platonic-solids") {
+      const S = SOLIDS.find((s) => s.id === gst.solid);
+      fig = solidSVG(S, gst.turn); meas = S.measurements; label = S.label; sym = S.symmetry;
+      const ok = M.platonicCondition().map(([p, q]) => `{${p}, ${q}}`).join(", ");
+      extra = `<div class="seg" id="solid-pick" role="group" aria-label="Solid">${SOLIDS.map((s) => `<button data-s="${s.id}" aria-pressed="${s.id === gst.solid}">${esc(s.label)}</button>`).join("")}</div>
+        <label for="solid-turn">Turn <span class="valnum">${gst.turn}°</span></label><input id="solid-turn" type="range" min="0" max="360" value="${gst.turn}">
+        <p class="note">Why exactly five: regular faces of p sides meeting q at a vertex close up only when (p − 2)(q − 2) &lt; 4. The pairs that pass: ${ok}.</p>`;
+    } else {
+      const c = BUILD.find((b) => b[0] === gst.id)[2]();
+      fig = svgOf(c.shapes); meas = c.measurements; label = c.label; sym = c.symmetry;
+    }
+    host.innerHTML = `<div class="cgrid"><div class="cdraw">${fig}</div><div class="cmeas"><h3>${esc(label)}</h3>${extra}
+      <table class="mtab"><thead><tr><th>Measurement</th><th>Exact</th><th>Value</th></tr></thead><tbody>
+      ${meas.map((r) => `<tr><td>${esc(r.name)}${r.note ? `<span class="note">${esc(r.note)}</span>` : ""}</td><td>${esc(r.exact)}</td><td class="num">${fmt(r.value)}</td></tr>`).join("")}
+      <tr><td>Symmetry group</td><td>${esc(sym.group)}</td><td class="num">${sym.order}</td></tr></tbody></table></div></div>
+      ${layers(gst.id)}`;
+    wire(host);
+    if ($("#solid-pick")) {
+      $$("#solid-pick button").forEach((b) => (b.onclick = () => { gst.solid = b.dataset.s; drawConstruction(); }));
+      $("#solid-turn").oninput = (e) => { gst.turn = +e.target.value; drawConstruction(); $("#solid-turn").focus(); };
+    }
+  }
+  $("#constr").innerHTML = `<header class="axhead"><p class="eyebrow">Geometria · constructions</p><h2>Sacred form, measured</h2>
+    <p class="lede">Each construction is drawn and measured exactly. Its history and its meanings are shown only where the corpus holds them, each in its own layer.</p>${ruleHTML}</header>
+    <div class="seg cpick" id="constr-pick" role="group" aria-label="Construction">${BUILD.map(([id, name]) => `<button data-c="${id}" aria-pressed="${id === gst.id}">${esc(name)}</button>`).join("")}</div>
+    <div id="constr-out"></div>`;
+  $$("#constr-pick button").forEach((b) => (b.onclick = () => { gst.id = b.dataset.c; $$("#constr-pick button").forEach((x) => x.setAttribute("aria-pressed", x === b)); drawConstruction(); }));
+  wire($("#constr"));
+  const geoShow = LUX.views.geometria.show;
+  LUX.views.geometria.show = (...a) => { geoShow(...a); document.title = "Geometria · Hermetic Axis · LUX ORDO"; drawConstruction(); };
+
+  // ---------------------------------------------------------------- HARMONIA
+  const HR = LUX.node.get(AX.harmonia.ratios.node).attributes.ratios;
+  const COMMON = [["2/1", "octave"], ["3/2", "perfect fifth"], ["4/3", "perfect fourth"], ["5/4", "major third"], ["6/5", "minor third"], ["5/3", "major sixth"], ["9/8", "major tone"], ["16/15", "diatonic semitone"]];
+  const hst = { f: 256, r: "3/2", vol: 0.05 };
+  let audio = null;
+  function stopAudio() { if (audio) { const { ctx, g, t } = audio; clearTimeout(t); try { g.gain.setTargetAtTime(0, ctx.currentTime, 0.03); setTimeout(() => ctx.close(), 200); } catch (e) { /* closed */ } audio = null; } const b = $("#h-play"); if (b) { b.textContent = "Play 3 s"; b.setAttribute("aria-pressed", "false"); } }
+  function play() {
+    if (audio) return stopAudio();
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) { $("#h-audio-msg").textContent = "This browser has no Web Audio."; return; }
+    const iv = M.interval(hst.f, hst.r);
+    if (iv.f2 > 4000 || iv.f1 < 20) { $("#h-audio-msg").textContent = "Sound plays only between 20 Hz and 4 kHz."; return; }
+    const ctx = new Ctx(), g = ctx.createGain(); g.gain.value = 0; g.connect(ctx.destination);
+    for (const f of [iv.f1, iv.f2]) { const o = ctx.createOscillator(); o.type = "sine"; o.frequency.value = f; o.connect(g); o.start(); o.stop(ctx.currentTime + 3.1); }
+    g.gain.setTargetAtTime(Math.min(hst.vol, 0.25) / 2, ctx.currentTime, 0.04);
+    g.gain.setTargetAtTime(0, ctx.currentTime + 2.85, 0.05);
+    audio = { ctx, g, t: setTimeout(stopAudio, 3200) };
+    $("#h-play").textContent = "Stop"; $("#h-play").setAttribute("aria-pressed", "true");
+  }
+  function drawWave(iv) {
+    const cv = $("#h-wave"), x = cv.getContext("2d"), W = cv.width, H = cv.height;
+    const ms = Math.min(Math.max(iv.common_period_ms * 2, 1000 * 4 / iv.f1), 80);
+    const samples = M.waveform(iv.f1, iv.f2, ms, 900);
+    x.fillStyle = LUX.css("--lapis-2"); x.fillRect(0, 0, W, H);
+    x.strokeStyle = LUX.css("--lapis-3"); x.lineWidth = 1; x.beginPath(); x.moveTo(0, H / 2); x.lineTo(W, H / 2); x.stroke();
+    const line = (arr, col, lw) => { x.strokeStyle = col; x.lineWidth = lw; x.beginPath(); arr.forEach((v, i) => { const px = (i / (arr.length - 1)) * W, py = H / 2 - v * H * 0.42; i ? x.lineTo(px, py) : x.moveTo(px, py); }); x.stroke(); };
+    line(M.waveform(iv.f1, iv.f1, ms, 900), LUX.css("--vellum-dim"), 1);
+    line(M.waveform(iv.f2, iv.f2, ms, 900), LUX.css("--r-hist") || LUX.css("--verdigris"), 1);
+    line(samples, LUX.css("--gilt"), 2.2);
+    $("#h-wave-cap").textContent = `${ms.toFixed(2)} ms shown. Gold: the sum of the two sines. The pattern repeats every ${iv.common_period_ms} ms (the common period, 1/${iv.f1} s × the ratio's denominator).`;
+  }
+  function harmonia() {
+    let iv; const msg = $("#h-msg");
+    try { iv = M.interval(hst.f, hst.r); msg.textContent = ""; } catch (e) { msg.textContent = e.message; return; }
+    const rows = [["Ratio", iv.ratio], ["Second frequency", `${fmt(iv.f2)} Hz`], ["Interval size", `${fmt(iv.cents)} cents`], ["Within one octave", iv.octave_reduced],
+      ["Difference", `${fmt(iv.difference_hz)} Hz`], ["Periods", `${iv.period_ms.join(" ms · ")} ms`], ["Wavelengths in air", `${iv.wavelength_m.join(" m · ")} m`],
+      ["Nearest equal-tempered notes", `${iv.notes.map((n) => `${n.name} (${n.cents_off > 0 ? "+" : ""}${n.cents_off}¢)`).join(" · ")}`]];
+    $("#h-read").innerHTML = rows.map(([k, v]) => `<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join("");
+    $("#h-conv").textContent = `Conventions: ${iv.notes[0].reference}; sound speed ${iv.speed_of_sound}.`;
+    drawWave(iv);
+    $$("#h-ratios button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.r === iv.ratio || (b.dataset.r === "2/1" && iv.ratio === "2")));
+  }
+  function motifs() {
+    const chk = M.harmoniaChecks(HR);
+    const rx = AX.harmonia.ratios.extract;
+    const mot = AX.harmonia.motifs.map((mo) => {
+      const n = LUX.node.get(mo.node), x = LUX.extract.get(mo.extract), F = M.frequency(mo.hz);
+      const sp = LUX.oraculum.spanQuote(x, [String(mo.hz)]);
+      const c = sp.excerpts[0], t = sp.terms[0];
+      const quote = c ? LUX.quoteHTML(c, t && t.where === "body" ? [[t.start - c.start, t.end - c.start + 3]] : []) : "";
+      return `<li class="motif"><h4>${esc(mo.text)} · <button class="linkish" data-node="${esc(n.id)}">${esc(n.label)}</button></h4>
+        <span class="chips">${LUX.chip("register", n.register)}${LUX.chip("canon_standing", n.canon_standing)}${LUX.chip("status", n.status)}</span>
+        <blockquote class="cq">${quote}</blockquote>${xbtn(mo.extract)}
+        <dl class="mprops"><dt>Period</dt><dd>${F.period_ms} ms</dd><dt>Wavelength in air</dt><dd>${F.wavelength_m} m</dd><dt>Nearest note</dt><dd>${esc(F.note.name)} (${F.note.cents_off > 0 ? "+" : ""}${F.note.cents_off}¢)</dd><dt>Octaves</dt><dd>${F.octaves.join(", ")} Hz</dd></dl>
+        <p class="note">${esc(mo.note)} A symbolic record: these are the measurable properties of the number, and nothing in the corpus establishes an effect.</p>
+        <button class="btn quiet" data-setf="${mo.hz}" type="button">Use ${mo.hz} Hz as the fundamental</button></li>`;
+    }).join("");
+    $("#h-records").innerHTML = `<section class="sect"><h3>The HARMONIA ratios (CHOIR SYMBOLICA README §5)</h3>
+      <p class="note">The README states nine illustrative just-intonation ratios, that octave equivalence leaves seven pitch classes, and that the first two triples share relative ratios (1, 9/8, 5/4) while the third is (1, 16/15, 6/5). Recomputed here: ${chk.distinct} distinct ratios, ${chk.pitch_classes} pitch classes; triples ${chk.triples_relative.map((t) => `(${t.join(", ")})`).join(", ")}.</p>
+      <div class="chips">${HR.map((r, i) => `<button class="tag" data-pr="${esc(r)}" type="button">${esc(r)} · ${chk.cents[i]}¢</button>`).join("")}</div> ${xbtn(rx)}</section>
+      <section class="sect"><h3>Frequency motifs in the corpus</h3><ul class="plain motifs">${mot}</ul>
+      <p class="note">Only these two frequencies are named in the corpus. Other frequency motifs from the wider archive are not in it, so they are not shown.</p></section>`;
+    wire($("#h-records"));
+    $$("#h-records [data-pr]").forEach((b) => (b.onclick = () => { hst.r = b.dataset.pr === "1" ? "1/1" : b.dataset.pr; $("#h-ratio").value = hst.r; harmonia(); }));
+    $$("#h-records [data-setf]").forEach((b) => (b.onclick = () => { hst.f = +b.dataset.setf; $("#h-f").value = hst.f; harmonia(); $("#h-f").scrollIntoView({ block: "center" }); }));
+  }
+  $("#harmonia-body").innerHTML = `<header class="axhead"><p class="eyebrow">Harmonia · interval studio</p><h2>Harmonic order</h2>
+    <p class="lede">Choose a fundamental and a ratio. Everything below is arithmetic on those two numbers. No biological, healing or spiritual effect is inferred from any frequency.</p>${ruleHTML}</header>
+    <div class="hgrid"><div class="hctl">
+      <label for="h-f">Fundamental frequency (Hz)</label><input id="h-f" type="number" min="1" max="20000" step="any" value="${hst.f}" inputmode="decimal">
+      <label for="h-ratio">Ratio p/q</label><input id="h-ratio" type="text" value="${hst.r}" autocomplete="off" spellcheck="false">
+      <div class="chips" id="h-ratios">${COMMON.map(([r, n]) => `<button class="tag" data-r="${r}" type="button">${r} ${n}</button>`).join("")}</div>
+      <p class="note" id="h-msg" role="status"></p>
+      <div class="audio"><button class="btn" id="h-play" type="button" aria-pressed="false">Play 3 s</button>
+        <label for="h-vol">Volume <span class="valnum" id="h-volv">5%</span></label><input id="h-vol" type="range" min="0" max="25" value="5">
+        <p class="note" id="h-audio-msg">Sound plays only when you press Play, for three seconds, quietly by default, between 20 Hz and 4 kHz.</p></div>
+    </div><div class="hout"><div class="readout hread" id="h-read"></div>
+      <canvas id="h-wave" width="1200" height="320" aria-label="Waveform of the two tones and their sum"></canvas><p class="note" id="h-wave-cap"></p><p class="note" id="h-conv"></p></div></div>
+    <div id="h-records"></div>`;
+  $("#h-f").addEventListener("input", (e) => { hst.f = +e.target.value; stopAudio(); harmonia(); });
+  $("#h-ratio").addEventListener("input", (e) => { hst.r = e.target.value; stopAudio(); harmonia(); });
+  $$("#h-ratios button").forEach((b) => (b.onclick = () => { hst.r = b.dataset.r; $("#h-ratio").value = hst.r; stopAudio(); harmonia(); }));
+  $("#h-play").onclick = play;
+  $("#h-vol").oninput = (e) => { hst.vol = +e.target.value / 100; $("#h-volv").textContent = e.target.value + "%"; if (audio) audio.g.gain.setTargetAtTime(hst.vol / 2, audio.ctx.currentTime, 0.04); };
+  wire($("#harmonia-body"));
+  LUX.views.harmonia = { show() { document.title = "Harmonia · Hermetic Axis · LUX ORDO"; harmonia(); if (!$("#h-records").innerHTML) motifs(); }, hide: stopAudio };
+  addEventListener("hashchange", () => { if (location.hash !== "#harmonia") stopAudio(); });
+
+  // ---------------------------------------------------------------- CORRESPONDENTIA
+  let lastK = null;
+  const excerptsHTML = (r) => r.excerpts.map((c, k) => `<blockquote class="cq">${LUX.quoteHTML(c, r.words.filter((w) => w.excerpt === k).map((w) => [w.start - c.start, w.end - c.start]))}</blockquote>`).join("");
+  function renderK(r) {
+    const P = (n) => r.passages[n - 1];
+    const reading = (x) => `<li>${excerptsHTML(x)}<button class="loc cqloc" data-extract="${esc(x.extract)}">${esc(P(x.n).source_title)} · ${esc(P(x.n).locator)}</button></li>`;
+    const card = (t) => `<article class="kcard ${t.status === "silent" ? "abst" : ""}" data-tradition="${esc(t.id)}"><header><h3>${esc(t.label)}</h3>
+        <p class="eyebrow">${t.members} entr${t.members === 1 ? "y" : "ies"} · editorial grouping</p></header>
+      ${t.lens ? `<details class="hist"><summary>HERMETIC's ${esc(t.label)} lens</summary><p class="note">${esc(t.lens.text)}</p>${xbtn(t.lens.extract)}</details>` : ""}
+      ${t.status === "silent" ? `<p class="status">Silent</p><p class="note">${esc(t.silence)}</p>` : `
+        ${t.entries.length ? `<h4>Entries that name it</h4><ul class="plain">${t.entries.map((e) => `<li><button class="linkish" data-node="${esc(e.id)}">${esc(e.label)}</button>${e.gloss ? ` <span class="note">${esc(e.gloss)}</span>` : ""}</li>`).join("")}</ul>` : ""}
+        ${t.readings.length ? `<h4>Where its sources name it</h4><ul class="clist">${t.readings.map(reading).join("")}</ul>` : ""}`}
+      ${t.silence === t.note ? "" : `<p class="note kn">${esc(t.note)}</p>`}</article>`;
+    $("#k-out").innerHTML = `
+      ${r.boundary ? `<p class="boundary" role="note">${esc(r.boundary)}</p>` : ""}
+      ${LUX.frameHTML(r.frame)}
+      <div class="kgrid">${r.traditions.map(card).join("")}</div>
+      <section class="sect"><h3>Typed links between the traditions</h3>${r.links.length ? `<ul class="olist">${r.links.map((l) => `<li class="${l.editorial ? "editorial" : ""}"><span>${esc(l.text)}</span>
+        <span class="chips">${LUX.chip("register", l.register)}${LUX.chip("evidence", l.evidence)}${LUX.chip("canon_standing", l.canon_standing)}${l.genealogy_level ? LUX.chip("genealogy", l.genealogy_level) : ""}</span>
+        <span class="note">${l.cites.map((n) => xbtn(P(n).extract)).join(" ")}</span></li>`).join("")}</ul>` : `<p class="note">None touches this symbol.</p>`}</section>
+      ${r.project_native.length ? `<section class="sect"><h3>LUX ORDO's own mythology · not a tradition</h3><p class="note">${esc(G.axis.project_native.note)}</p><ul class="clist">${r.project_native.map(reading).join("")}</ul></section>` : ""}
+      <section class="sect"><h3>Unresolved</h3><ul class="olist">${r.unresolved.map((u) => `<li><span>${esc(u.text)}</span></li>`).join("")}</ul></section>
+      ${r.notes.map((n) => `<p class="note">${esc(n)}</p>`).join("")}
+      <div class="row"><button class="btn quiet" id="k-orac" type="button">Ask Oraculum about ${esc(r.symbol)}</button><button class="btn quiet" id="k-choir" type="button">Read it with the Choir</button></div>
+      <p class="meta2">${esc(r.engine)}</p>`;
+    wire($("#k-out"));
+    $("#k-orac").onclick = () => LUX.askOraculum(`What does ${r.symbol} mean?`);
+    $("#k-choir").onclick = () => LUX.convene(`What does ${r.symbol} mean?`);
+  }
+  function runK(s) { $("#k-q").value = s; lastK = K.compare(s); renderK(lastK); try { sessionStorage.setItem("lux-k", s); } catch (e) { /* none */ } }
+  $("#correspondentia-body").innerHTML = `<header class="axhead"><p class="eyebrow">Correspondentia · comparative</p><h2>Correspondences</h2>
+    <p class="lede">Choose a symbol. Six traditions are read for it through the entries the library already holds: where their sources name it, how the traditions are linked, and where they are silent. Nothing is merged, and no meaning is supplied.</p></header>
+    <form id="k-form" class="orac-form" autocomplete="off"><label class="lbl" for="k-q">Symbol</label>
+      <div class="orac-row"><input id="k-q" type="search" maxlength="80" placeholder="light"><button class="btn" type="submit">Compare</button></div>
+      <div class="chips orac-ex" id="k-ex">${K.SYMBOLS.map((s) => `<button class="tag" type="button">${esc(s)}</button>`).join("")}</div></form>
+    <div id="k-out" aria-live="polite"></div>`;
+  $$("#k-ex button").forEach((b) => (b.onclick = () => runK(b.textContent)));
+  $("#k-form").addEventListener("submit", (e) => { e.preventDefault(); const s = $("#k-q").value.trim(); if (s) runK(s); });
+  LUX.views.correspondentia = { show() { document.title = "Correspondentia · Hermetic Axis · LUX ORDO"; if (!lastK) { let s = "wisdom"; try { s = sessionStorage.getItem("lux-k") || s; } catch (e) { /* none */ } runK(s); } } };
 })();
 
 /* ---- 90-main.js ---- */

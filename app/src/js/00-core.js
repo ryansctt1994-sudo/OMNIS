@@ -76,7 +76,8 @@
                         e.evidence === "interpretive" ? "1 4" : e.evidence === "rejected" ? "8 3 1 3" : null);
 
   // ---------- views and routing (plain hash names only)
-  const VIEWS = ["cathedral", "library", "oraculum", "choir", "sources", "geometria"];
+  const VIEWS = ["cathedral", "library", "oraculum", "choir", "sources", "geometria", "harmonia", "correspondentia"];
+  const AXIS = ["geometria", "harmonia", "correspondentia"];          // the three studios of Sphere VI, one nav entry
   LUX.views = {};
   LUX.go = (hash) => { if (location.hash !== "#" + hash) location.hash = hash; else LUX.route(); };
   LUX.openNode = (id) => LUX.go(LUX.slug.get(id));
@@ -86,7 +87,8 @@
     if (LUX.bySlug.has(h)) { view = "library"; nodeId = LUX.bySlug.get(h); }
     for (const v of VIEWS) LUX.$("#v-" + v).hidden = v !== view;
     LUX.$("#drawer-wrap").innerHTML = "";   // a passage drawer belongs to the page it was opened from
-    LUX.$$("nav.views a").forEach((a) => a.dataset.view === view ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+    LUX.$$("nav.views a").forEach((a) => a.dataset.view === view || (a.dataset.view === "axis" && AXIS.includes(view)) ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+    for (const v of VIEWS) if (v !== view && LUX.views[v] && LUX.views[v].hide) LUX.views[v].hide();
     const mod = LUX.views[view];
     if (mod && mod.show) mod.show(nodeId);
     if (nodeId) {

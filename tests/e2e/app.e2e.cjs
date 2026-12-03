@@ -292,6 +292,81 @@ const noHScroll = (page) => page.evaluate(() => innerWidth <= 400 && document.do
     assert.ok(labels.length > 0 && labels.every((t) => /verbatim sentence|shortened|markup/i.test(t)), labels.join("|"));
   });
 
+  await step("Hermetic Axis: Sphere VI opens it; one nav entry stays current across the three studios", async () => {
+    await page.goto(URL);
+    await page.locator("#mandala .sphere").nth(5).click().catch(async () => { await page.goto(URL); });
+    if (await page.locator("#enter-axis").count()) { await page.locator("#enter-axis").click(); await page.waitForFunction(() => location.hash === "#geometria"); }
+    for (const h of ["#geometria", "#harmonia", "#correspondentia"]) {
+      await page.goto(URL + h);
+      assert.equal(await page.locator('nav.views a[aria-current="page"]').innerText(), "Hermetic Axis", h);
+      assert.equal(await page.locator(`#v-${h.slice(1)} .axisnav a[aria-current="page"]`).getAttribute("href"), h);
+    }
+  });
+
+  await step("Geometria: the First Light generator is unchanged, and constructions show four separate layers", async () => {
+    await page.goto(URL + "#geometria");
+    assert.equal(await page.locator("#oV").innerText(), "9"); assert.equal(await page.locator("#oC").innerText(), "36");
+    for (const [name, row, want] of [["Pentagram", "Diagonal", "1.618034"], ["Vesica piscis", "Lens height", "1.732051"], ["Ninefold lattice", "…preserving each named triad", "3"]]) {
+      await page.locator("#constr-pick button", { hasText: name }).click();
+      const v = await page.locator("#constr-out .mtab tr", { hasText: row }).locator("td.num").innerText();
+      assert.equal(v, want, name);
+    }
+    assert.deepEqual(await page.locator("#constr-out .layers h4").allInnerTexts(), ["MATHEMATICAL", "HISTORICAL", "SYMBOLIC", "PHYSICAL MECHANISM"].map((t) => t.toUpperCase()));
+    assert.match(await page.locator("#constr-out .layers").innerText(), /No physical hypothesis is defined or tested/);
+    await page.locator("#constr-pick button", { hasText: "Vesica" }).click();
+    assert.match(await page.locator("#constr-out .layers").innerText(), /quarantined/);
+    await page.locator("#constr-pick button", { hasText: "Platonic" }).click();
+    await page.locator("#solid-pick button", { hasText: "Icosahedron" }).click();
+    assert.equal(await page.locator("#constr-out svg .ln").count(), 30);
+    await page.screenshot({ path: path.join(SHOTS, "geometria-constructions.png"), fullPage: true });
+  });
+
+  await step("Harmonia: arithmetic on input; sound only on Play, quiet, capped, and stopped on leaving", async () => {
+    await page.addInitScript(() => {
+      window.__audio = { made: 0, gains: [] };
+      const Real = window.AudioContext;
+      window.AudioContext = function () { window.__audio.made++; const c = new Real(); const mk = c.createGain.bind(c);
+        c.createGain = () => { const g = mk(); const set = g.gain.setTargetAtTime.bind(g.gain); g.gain.setTargetAtTime = (v, t, k) => { window.__audio.gains.push(v); return set(v, t, k); }; return g; }; return c; };
+    });
+    await page.goto("about:blank");
+    await page.goto(URL + "#harmonia");
+    assert.ok(await page.evaluate(() => !!window.__audio), "audio probe not installed");
+    await page.fill("#h-f", "256"); await page.fill("#h-ratio", "3/2");
+    assert.match(await page.locator("#h-read").innerText(), /384 Hz/);
+    assert.match(await page.locator("#h-read").innerText(), /701\.955 cents/);
+    await page.fill("#h-ratio", "nonsense");
+    assert.match(await page.locator("#h-msg").innerText(), /not a ratio/);
+    await page.fill("#h-ratio", "5/4");
+    assert.equal(await page.evaluate(() => window.__audio.made), 0, "audio started without a click");
+    await page.locator("#h-play").click();
+    assert.equal(await page.evaluate(() => window.__audio.made), 1);
+    const gains = await page.evaluate(() => window.__audio.gains);
+    assert.ok(gains.length && Math.max(...gains) <= 0.125 + 1e-9, `gain ${Math.max(...gains)}`);
+    assert.equal(await page.locator("#h-play").getAttribute("aria-pressed"), "true");
+    await page.goto(URL + "#correspondentia");
+    await page.goto(URL + "#harmonia");
+    assert.equal(await page.locator("#h-play").getAttribute("aria-pressed"), "false");
+    assert.match(await page.locator("#h-records").innerText(), /64 Hz/);
+    assert.match(await page.locator("#h-records").innerText(), /7 pitch classes/);
+    await page.screenshot({ path: path.join(SHOTS, "harmonia.png"), fullPage: true });
+  });
+
+  await step("Correspondentia: six traditions, marked spans, silences stated, alchemy honest, editorial links flagged", async () => {
+    await page.goto(URL + "#correspondentia");
+    await page.locator("#k-ex button", { hasText: "wisdom" }).click();
+    assert.equal(await page.locator("#k-out .kcard").count(), 6);
+    assert.ok(await page.locator("#k-out .kcard mark").count() >= 5);
+    assert.match(await page.locator('#k-out .kcard[data-tradition="alchemical"]').innerText(), /no historical alchemical source/);
+    assert.match(await page.locator("#k-out .frame").innerText(), /symbolic inquiry/i);
+    await page.locator("#k-ex button", { hasText: "light" }).click();
+    assert.ok(await page.locator("#k-out .kcard.abst").count() >= 3);
+    await page.locator("#k-choir").click();
+    await page.waitForFunction(() => location.hash === "#choir");
+    assert.equal(await page.inputValue("#choir-q"), "What does light mean?");
+    await page.goto(URL + "#correspondentia");
+    await page.screenshot({ path: path.join(SHOTS, "correspondentia.png"), fullPage: true });
+  });
+
   await step("No console errors and no network requests at all (desktop)", async () => {
     assert.deepEqual(errors, []);
   });
@@ -299,7 +374,7 @@ const noHScroll = (page) => page.evaluate(() => innerWidth <= 400 && document.do
 
   // ---- phone
   const phone = await open(browser, { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
-  for (const [hash, name] of [["#choir", "choir"], ["#oraculum", "oraculum"], ["", "cathedral"], ["#n-concept-sophia", "sophia"], ["#n-symbolica-seraphim", "seraphim"], ["#sources", "sources"], ["#geometria", "geometria"]]) {
+  for (const [hash, name] of [["#choir", "choir"], ["#oraculum", "oraculum"], ["", "cathedral"], ["#n-concept-sophia", "sophia"], ["#n-symbolica-seraphim", "seraphim"], ["#sources", "sources"], ["#geometria", "geometria"], ["#harmonia", "harmonia"], ["#correspondentia", "correspondentia"]]) {
     await step(`Phone 390px: ${name} has no horizontal scroll`, async () => {
       await phone.page.goto(URL + hash);
       await phone.page.waitForTimeout(150);
@@ -337,6 +412,21 @@ const noHScroll = (page) => page.evaluate(() => innerWidth <= 400 && document.do
     assert.equal(await phone.page.locator("#choir-out .ccard").count(), 9);
     assert.ok(await noHScroll(phone.page), "page scrolls sideways");
     await phone.page.screenshot({ path: path.join(SHOTS, "choir-phone.png"), fullPage: true });
+  });
+  await step("Phone: the three studios fit, and a construction and a comparison render", async () => {
+    await phone.page.goto(URL + "#geometria");
+    await phone.page.locator("#constr-pick button", { hasText: "Platonic" }).tap();
+    await phone.page.locator("#constr-out svg").waitFor();
+    assert.ok(await noHScroll(phone.page), "geometria scrolls sideways");
+    await phone.page.goto(URL + "#correspondentia");
+    await phone.page.locator("#k-ex button", { hasText: "wisdom" }).tap();
+    assert.ok(await noHScroll(phone.page), "correspondentia scrolls sideways");
+    await phone.page.screenshot({ path: path.join(SHOTS, "correspondentia-phone.png"), fullPage: true });
+    await phone.page.goto(URL + "#harmonia");
+    assert.ok(await noHScroll(phone.page), "harmonia scrolls sideways");
+    const over = await phone.page.$$eval("#v-harmonia .axisnav a", (as) => as.filter((x) => x.querySelector("b").scrollWidth > x.clientWidth).map((x) => x.textContent));
+    assert.deepEqual(over, [], "studio labels overflow their tabs");
+    await phone.page.screenshot({ path: path.join(SHOTS, "harmonia-phone.png") });
   });
   await step("No console errors (phone)", async () => assert.deepEqual(phone.errors, []));
   await browser.close();

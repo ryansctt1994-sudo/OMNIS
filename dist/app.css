@@ -384,3 +384,61 @@ button.cite:hover,button.cite:focus-visible{background:var(--gilt);color:var(--l
 .fid-window{border-color:var(--gilt-dim);color:var(--gilt)}
 .frame{margin:0;font-size:.95rem;color:var(--vellum-dim);display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline}
 .frame .always{flex-basis:100%;font-size:.88rem;font-style:italic}
+
+/* v0.5 · Hermetic Axis */
+.axisnav{margin:0 0 22px}
+.axisnav .studios{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--lapis-3);border-radius:2px}
+.axisnav a{display:flex;flex-direction:column;padding:10px 14px;text-decoration:none;color:var(--vellum-dim);border-right:1px solid var(--lapis-3);min-width:0}
+.axisnav a:last-child{border-right:0}
+.axisnav a b{font-family:var(--f-display);font-weight:400;font-size:1.25rem;letter-spacing:.04em;color:var(--vellum)}
+.axisnav a small{font-family:var(--f-mono);font-size:.6rem;letter-spacing:.12em;text-transform:uppercase}
+.axisnav a[aria-current="page"]{background:var(--lapis-2);box-shadow:inset 0 -2px 0 var(--gilt)}
+.axisnav a[aria-current="page"] b{color:var(--gilt)}
+.axhead h2{font-family:var(--f-display);font-weight:400;font-size:2.1rem;margin:0;line-height:1.1}
+.axhead .lede{max-width:70ch;margin:8px 0}
+.axis{display:flex;flex-direction:column;gap:18px;max-width:1180px}
+.constructions{margin-top:40px;border-top:1px solid var(--lapis-3);padding-top:28px;display:flex;flex-direction:column;gap:18px}
+details.rule summary{cursor:pointer;font-family:var(--f-mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gilt-dim)}
+.ruletext{white-space:pre-wrap;font-family:var(--f-body);font-size:.92rem;color:var(--vellum-dim);background:var(--lapis-2);padding:10px 12px;border-left:2px solid var(--gilt-dim);overflow-wrap:anywhere;margin:8px 0}
+.cpick button{font-family:var(--f-display);font-size:1rem;letter-spacing:.03em}
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:start}
+.cdraw{background:var(--lapis-2);border:1px solid var(--lapis-3);padding:10px}
+.cfig{width:100%;max-width:560px;aspect-ratio:1;display:block;margin:0 auto}
+.cfig circle{fill:none;stroke:var(--gilt);stroke-width:var(--sw);opacity:.85}
+.cfig .ln{stroke:var(--vellum);stroke-width:calc(var(--sw)*1.3)}
+.cfig .ln.back{opacity:.35;stroke-dasharray:calc(var(--sw)*4) calc(var(--sw)*3)}
+.cfig .dot{fill:var(--vellum);stroke:none}
+.cmeas h3{font-family:var(--f-display);font-weight:400;font-size:1.5rem;margin:0 0 10px}
+.mtab{width:100%;border-collapse:collapse;font-size:.95rem}
+.mtab th{font-family:var(--f-mono);font-weight:400;font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gilt-dim);text-align:left;border-bottom:1px solid var(--lapis-3);padding:4px 6px}
+.mtab td{border-bottom:1px solid var(--lapis-3);padding:6px;vertical-align:top;overflow-wrap:anywhere}
+.mtab td .note{display:block;font-size:.82rem;margin:2px 0 0}
+.mtab .num{font-family:var(--f-mono);font-size:.85rem;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.layers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.layers section{border:1px solid var(--lapis-3);border-top:2px solid var(--gilt-dim);padding:10px 12px;min-width:0;overflow-wrap:anywhere}
+.layers h4,.kcard h4{font-family:var(--f-mono);font-weight:400;font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gilt-dim);margin:0 0 6px}
+.layers .note{font-size:.9rem}
+.note.warn{color:var(--rubric)}
+ul.plain{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.hgrid{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:28px;align-items:start}
+.hctl{display:flex;flex-direction:column;gap:8px;min-width:0}
+.hctl label{font-family:var(--f-mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gilt-dim)}
+.hctl input[type=number],.hctl input[type=text]{background:var(--lapis-2);border:1px solid var(--lapis-3);color:var(--vellum);padding:9px 10px;font:inherit;font-family:var(--f-mono);border-radius:2px;width:100%}
+.audio{border-top:1px solid var(--lapis-3);padding-top:12px;margin-top:6px;display:flex;flex-direction:column;gap:6px}
+.hread{grid-template-columns:repeat(2,minmax(0,1fr))}
+.hread b{font-family:var(--f-mono);font-weight:400;font-size:.95rem;overflow-wrap:anywhere}
+.hread span{font-family:var(--f-mono);font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--vellum-dim)}
+#h-wave{width:100%;height:auto;aspect-ratio:15/4;display:block;margin-top:14px;border:1px solid var(--lapis-3)}
+.motifs .motif{border:1px solid var(--lapis-3);padding:12px 14px}
+.motif h4{font-family:var(--f-display);font-weight:400;font-size:1.2rem;margin:0 0 4px}
+.mprops{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;margin:8px 0;font-size:.92rem}
+.mprops dt{font-family:var(--f-mono);font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--vellum-dim);padding-top:3px}
+.mprops dd{margin:0;font-family:var(--f-mono);font-size:.85rem}
+.kgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}
+.kcard{background:var(--lapis-2);border:1px solid var(--lapis-3);border-top:2px solid var(--gilt-dim);padding:12px 14px;min-width:0;overflow-wrap:anywhere}
+.kcard.abst{border-top-color:var(--lapis-3);opacity:.86}
+.kcard h3{font-family:var(--f-display);font-weight:400;font-size:1.4rem;margin:0}
+.kcard .status{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--vellum-dim);margin:10px 0 2px}
+.kcard .kn{font-size:.85rem;border-top:1px solid var(--lapis-3);padding-top:6px;margin-top:10px}
+@media (max-width:980px){.cgrid,.hgrid{grid-template-columns:minmax(0,1fr)}.layers{grid-template-columns:repeat(2,minmax(0,1fr))}.kgrid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.layers{grid-template-columns:minmax(0,1fr)}.axisnav a{padding:8px 8px}.axisnav a b{font-size:.82rem;letter-spacing:0;overflow-wrap:anywhere}.axisnav a small{font-size:.5rem;letter-spacing:.06em}.hread{grid-template-columns:minmax(0,1fr)}}

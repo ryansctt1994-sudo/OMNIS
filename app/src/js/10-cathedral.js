@@ -88,7 +88,7 @@
       <div class="sect"><h3>In the Golden Thread</h3>
       ${hosts.length ? `<ul class="edges" style="list-style:none;margin:0;padding:0;gap:0">${hosts.map(edgeLine).join("")}</ul>`
         : `<p class="empty">No source in the corpus yet names what this sphere holds.</p>`}</div>
-      <div class="sect"><button class="btn quiet" data-node="${esc(s.id)}">Open sphere in the library</button></div>`;
+      <div class="sect"><button class="btn quiet" data-node="${esc(s.id)}">Open sphere in the library</button>${s.attributes.numeral === "VI" ? ` <a class="btn" href="#geometria" id="enter-axis">Enter the Hermetic Axis</a>` : ""}</div>`;
     wire(); mark();
   }
   function showThread(id) {

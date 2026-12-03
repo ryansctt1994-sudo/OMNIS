@@ -1,7 +1,7 @@
 {
   "name": "lux-ordo-os",
-  "version": "0.4.1",
-  "description": "LUX ORDO OS v0.4.1 Celestial Choir: a local-first, source-backed symbolic knowledge graph of the CATHEDRAL corpus, with deterministic inquiry (ORACULUM) and a council of nine interpretive lenses (CHOIR).",
+  "version": "0.5.0",
+  "description": "LUX ORDO OS v0.5 Hermetic Axis: a local-first, source-backed symbolic knowledge graph of the CATHEDRAL corpus, with deterministic inquiry (ORACULUM), a council of nine interpretive lenses (CHOIR), and three studios (GEOMETRIA, HARMONIA, CORRESPONDENTIA) that keep mathematics, history, symbolism and physical hypotheses apart.",
   "private": true,
   "type": "module",
   "scripts": {
@@ -12,6 +12,7 @@
     "export": "node tools/export.mjs",
     "ask": "node tools/oraculum.mjs",
     "choir": "node tools/choir.mjs",
+    "axis": "node tools/axis.mjs",
     "package": "node tools/package.mjs"
   },
   "engines": {

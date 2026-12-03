@@ -1,0 +1,194 @@
+{
+ "about": "HERMETIC AXIS (v0.5) configuration. It adds no knowledge records: it points the three studios at entries and passages already in the graph. Every list here is an editorial choice, labelled as such in the interface; it ratifies nothing.",
+ "rule": {
+  "extract": "glc:6.1",
+  "also": [
+   "glc:6.2",
+   "glc:6.3"
+  ],
+  "note": "GOD / LOGOS CANON §6.1 separates four layers for sacred geometry and harmonic diagrams: mathematical, historical, symbolic / spiritual, physical mechanism. The studios keep them apart."
+ },
+ "constructions": {
+  "vesica-piscis": {
+   "nodes": [
+    "legacy:vesica-piscis"
+   ],
+   "note": "The v0.1 entry has no corpus source and stays quarantined; no historical claim is made here."
+  },
+  "flower-of-life": {
+   "nodes": [
+    "artifact:144-432"
+   ],
+   "extracts": [
+    "glc:6.1",
+    "glc:6.2"
+   ],
+   "note": "Named only as a motif governed by §6.1 and as part of the 144/432 artifact, which is not itself in the corpus."
+  },
+  "pentagram": {
+   "nodes": [],
+   "note": "No passage in the corpus discusses the pentagram."
+  },
+  "hexagram": {
+   "nodes": [],
+   "note": "No passage in the corpus discusses the hexagram."
+  },
+  "platonic-solids": {
+   "nodes": [],
+   "note": "No passage in the corpus discusses the Platonic solids. (The corpus's “Platonic” entries are Neoplatonic metaphysics, not the solids.)"
+  },
+  "ninefold": {
+   "nodes": [
+    "formal:nonagon",
+    "choir:council"
+   ],
+   "extracts": [
+    "sym:readme:4"
+   ],
+   "note": "CHOIR SYMBOLICA README §4 states these counts; the studio recomputes them."
+  },
+  "mandala-144": {
+   "nodes": [
+    "lux:144",
+    "artifact:144-432",
+    "myth:144000"
+   ],
+   "extracts": [
+    "glc:6.2",
+    "glc:6.4"
+   ],
+   "note": "The Cathedral's outer ring; the 144/432 artifact; the 144,000 as worldbuilding."
+  }
+ },
+ "harmonia": {
+  "ratios": {
+   "node": "formal:harmonia",
+   "extract": "sym:readme:5"
+  },
+  "motifs": [
+   {
+    "node": "myth:lock",
+    "extract": "herm:act:I",
+    "hz": 64,
+    "text": "64 Hz",
+    "note": "The Lock: in the Lattice mythology, the Carians seal the Abyss at 64 Hz."
+   },
+   {
+    "node": "codex:iconography",
+    "extract": "codex:apocrypha:iconography",
+    "hz": 963,
+    "text": "963 Hz",
+    "note": "Apocryphal iconography: symbolic vocabulary, never mechanism."
+   }
+  ]
+ },
+ "traditions": [
+  {
+   "id": "hermetic",
+   "label": "Hermetic",
+   "lens": "herm:lens:hermetic",
+   "members": [
+    "hist:corpus-hermeticum",
+    "hist:golden-dawn",
+    "hist:thoth"
+   ],
+   "note": "HERMETIC's own lineage: Corpus Hermeticum, Renaissance Christian Cabala, the Golden Dawn."
+  },
+  {
+   "id": "kabbalistic",
+   "label": "Kabbalistic",
+   "lens": null,
+   "members": [
+    "hist:tree-of-life",
+    "hist:daath",
+    "seph:kether",
+    "seph:chokmah",
+    "seph:binah",
+    "seph:chesed",
+    "seph:geburah",
+    "seph:tiphareth",
+    "seph:netzach",
+    "seph:hod",
+    "seph:yesod",
+    "seph:malkuth",
+    "hist:lurianic",
+    "hist:tzimtzum",
+    "hist:shevirah",
+    "hist:tikkun",
+    "hist:shekhinah"
+   ],
+   "note": "The Tree of Life and its sefirot, Lurianic Kabbalah, Shekhinah. The Golden Dawn's Hermetic Qabalah is filed under Hermetic."
+  },
+  {
+   "id": "gnostic",
+   "label": "Gnostic",
+   "lens": null,
+   "members": [
+    "hist:pleroma",
+    "hist:aeons",
+    "hist:yaldabaoth",
+    "hist:archons-gnostic",
+    "hist:sophia-gnostic",
+    "hist:logos-valentinian",
+    "hist:zoe",
+    "hist:theletos",
+    "hist:monad-gnostic"
+   ],
+   "note": "Pleroma, aeons, demiurge, archons; Valentinian Sophia and Logos."
+  },
+  {
+   "id": "alchemical",
+   "label": "Alchemical",
+   "lens": null,
+   "members": [],
+   "note": "The corpus holds no historical alchemical source. LUX ORDO's Cognitive Alchemy thread is project-native and is not counted as alchemy."
+  },
+  {
+   "id": "neoplatonic",
+   "label": "Neoplatonic",
+   "lens": "herm:lens:neoplatonic",
+   "members": [
+    "hist:the-one",
+    "hist:nous",
+    "hist:world-soul",
+    "hist:nature"
+   ],
+   "note": "Plotinus' hypostases: the One, Intellect, Soul, Nature."
+  },
+  {
+   "id": "christian-mystical",
+   "label": "Christian mystical",
+   "lens": null,
+   "members": [
+    "hist:celestial-hierarchy",
+    "hist:wisdom-patristic",
+    "hist:sophiology",
+    "hist:theotokos"
+   ],
+   "note": "Pseudo-Dionysius, patristic Wisdom christology, Russian Sophiology, the Theotokos. The corpus itself does not call these “mystical”; the grouping is editorial."
+  }
+ ],
+ "symbols": [
+  "light",
+  "fire",
+  "water",
+  "wisdom",
+  "silence",
+  "word",
+  "tree",
+  "throne",
+  "thread"
+ ],
+ "project_native": {
+  "sources": [
+   "SRC-CODEX-SOPHIA",
+   "SRC-CODEX-MYTHOS",
+   "SRC-HERM1",
+   "SRC-HERM2",
+   "SRC-HERM3",
+   "SRC-HERM4",
+   "SRC-HERM5"
+  ],
+  "note": "LUX ORDO's own mythology: CODEX SOPHIA, Codex Mythos and the HERMETIC Lattice. GOD / LOGOS CANON, the Divine Atlas and the Loom Registry are the project's research and are not counted here."
+ }
+}

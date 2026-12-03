@@ -1,7 +1,7 @@
-# LUX ORDO OS · v0.4.1 Celestial Choir
+# LUX ORDO OS · v0.5 Hermetic Axis
 
-A local-first, source-backed knowledge graph of the CATHEDRAL corpus, with a deterministic inquiry engine and a council of nine interpretive lenses,
-inside the First Light interface (Cathedral mandala, Seven Spheres, Geometria).
+A local-first, source-backed knowledge graph of the CATHEDRAL corpus, with a deterministic inquiry engine, a council of nine interpretive lenses
+and three studios for geometry, harmony and correspondence, inside the First Light interface (Cathedral mandala, Seven Spheres, Geometria).
 
 Open `dist/index.html` directly in a browser. No server, build or network is needed: the fonts (SIL Open Font License) are bundled, and the page makes no network request.
 
@@ -13,6 +13,7 @@ Open `dist/index.html` directly in a browser. No server, build or network is nee
 | v0.3 Oraculum | Deterministic, source-bound inquiry over the graph |
 | v0.4 Celestial Choir | Review fixes (literal quotes, wider boundary, offline fonts, well-formed page); the Council of Nine |
 | v0.4.1 Corrective | Claimed words tied to their spans; title-only words named; three inquiry modes and a frame on every answer; explicit selection; packaging runs build and tests |
+| v0.5 Hermetic Axis | GEOMETRIA constructions, HARMONIA intervals, CORRESPONDENTIA comparison; four layers kept apart |
 
 Current graph: 295 entries, 462 typed links (42 of them editorial), 405 passages from 18 source files in hand, 13 versioned readings.
 
@@ -86,6 +87,42 @@ the nine CHOIR SYMBOLICA orders. Engine: `app/src/js/47-choir-engine.js`, shared
 The reviewer's nine examination questions were proposals, not sources, so the lenses do not use them; the prompts are
 built only from each order's atlas row and say so.
 
+## Hermetic Axis
+
+Sphere VI's lectern ("Enter the Hermetic Axis") and the **Hermetic Axis** nav entry open three studios, switched from a
+strip at the top of each. They use the existing graph, ORACULUM and the Choir; no knowledge record was added or changed.
+Their configuration, `data/schema/hermetic-axis.json`, only points at entries and passages already in the graph, and the
+build checks that every pointer resolves. CLI: `npm run axis -- compare wisdom`, `interval 256 3/2`, `frequency 432`,
+`construct pentagram` (add `--json`).
+
+**Four layers, never merged.** Every construction and motif is shown in four separate boxes, following GOD / LOGOS CANON
+Book VI §6.1 (cited, `glc:6.1`): *mathematical* (computed, true whatever anyone believes), *historical* (only where a corpus
+passage attests it), *symbolic* (only where a corpus passage reads it so, quoted and attributed), *physical mechanism*
+(always "no physical hypothesis is defined or tested in the corpus", with §6.1's own requirements). An empty layer says it
+is empty. Nothing claims that a form, number or frequency confers an ability or has a physical effect.
+
+- **GEOMETRIA.** The v0.1 Sacred Form Generator is unchanged above. Below it: vesica piscis, Flower of Life (1–3 rings),
+  pentagram, hexagram, the five Platonic solids, the ninefold lattice and the 144-point mandala, drawn as SVG and measured
+  (`app/src/js/70-axis-math.js`). Each measurement shows its exact form and its decimal value: the vesica's √3 height, the
+  pentagram's φ diagonal ratio, the solids' V, E, F, Euler characteristic, Schläfli symbol, dihedral angle, dual and symmetry
+  order, all computed from coordinates rather than typed in. Why only five solids is shown as the inequality
+  (p − 2)(q − 2) < 4. Symmetry counts for the ninefold lattice are found by brute force over the 18 dihedral symmetries and
+  checked against the Divine Atlas README's text.
+- **HARMONIA.** Enter a fundamental (Hz) and a ratio p/q. Shown: the second frequency, cents, the ratio in lowest terms,
+  periods, wavelengths in air at 343 m/s, the nearest equal-tempered note (A4 = 440 Hz), the common period, and a drawn
+  waveform of both tones and their sum. The just-intonation table from the corpus's HARMONIA formal model is recomputed
+  and checked. The corpus's own frequency motifs, the Carian Lock's 64 Hz (Lattice Act I) and 963 Hz (CODEX apocrypha,
+  iconography; apocryphal), are listed with their passages and their standing. **Sound** plays only when you press Play,
+  for three seconds, sine waves between 20 Hz and 4 kHz, at a default volume of 5% (gain 0.025) and a maximum of 25%
+  (gain 0.125); it stops when you leave the studio. No audio object exists before Play.
+- **CORRESPONDENTIA.** Name a symbol (light, fire, water, wisdom, silence, word, tree, throne, thread, or your own word).
+  Six cards: Hermetic, Kabbalistic, Gnostic, alchemical, Neoplatonic, Christian mystical. Each shows its library entries
+  that name the symbol and the passages behind them, with the word marked at its character span, plus the tradition's lens
+  prompts where HERMETIC supplies them. A tradition with no such passage says so ("silence in this library is not absence
+  in the tradition"). Typed links that cross traditions and touch the symbol are listed with register, evidence and
+  editorial status. LUX ORDO's own mythology is shown in its own section, never as a tradition. Buttons pass the symbol to
+  ORACULUM and to the Choir.
+
 ## Layout
 
 ```
@@ -94,12 +131,13 @@ corpus/supplement/     the Golden Thread source supplement: CODEX SOPHIA, Loom R
 corpus/conversation/   the LUX ORDO OS proposal and handoff note, transcribed verbatim
 legacy/v0.1/           First Light exactly as published
 data/schema/vocab.json controlled vocabularies (register, relation, evidence, canon standing, status, genealogy)
+data/schema/hermetic-axis.json  Hermetic Axis configuration: pointers only (constructions, ratios, motifs, tradition groupings, symbols)
 data/sources.json      source register: 36 sources with status, path, hash, provenance history
 data/extracts/*.json   passages (generated by tools/extract_corpus.py); _exclusions.json logs what was left out
 data/graph/*.json      entries and typed links, one file per shelf; interpretations.json holds the versions
 app/src/               interface: index.html, styles.css, fonts.css, fonts/ (OFL), js/ (concatenated in name order)
-tools/                 extract_corpus.py, build.mjs, export.mjs, oraculum.mjs, choir.mjs, package.mjs, lib/graph.mjs; author_v021.py (one-off, kept for the record)
-tests/                 graph, corpus-expansion, oraculum and choir tests (node:test); e2e/app.e2e.cjs (Playwright, file://)
+tools/                 extract_corpus.py, build.mjs, export.mjs, oraculum.mjs, choir.mjs, axis.mjs, package.mjs, lib/graph.mjs, lib/engines.mjs; author_v021.py (one-off, kept for the record)
+tests/                 graph, corpus-expansion, oraculum, choir, v0.4 regression and axis tests (node:test); e2e/app.e2e.cjs (Playwright, file://)
 tests/baseline/        v0.1 screenshots; v0.2 graph baseline; v0.4 graph baseline (every record hashed; changes fail)
 dist/                  built app (index.html is a complete document; dist/artifact/index.html is the same page as a body fragment for hosts that add their own skeleton)
 release/               npm run package: the full repository ZIP and the portable app ZIP, with SHA-256 sums
@@ -110,11 +148,12 @@ release/               npm run package: the full repository ZIP and the portable
 ```
 npm run extract      re-extract passages from both corpus folders (Python 3 standard library only)
 npm run build        validate the graph, then write dist/ (writes nothing if validation fails)
-npm test             extraction check + 66 tests: graph integrity, provenance, corpus expansion, Oraculum, Choir
-npm run test:e2e     build, then 37 browser checks at desktop and 390px phone width, offline
+npm test             extraction check + 76 tests: graph integrity, provenance, corpus expansion, Oraculum, Choir, v0.4 baseline, Hermetic Axis mathematics
+npm run test:e2e     build, then 44 browser checks at desktop and 390px phone width, offline
 npm run export -- --node concept:sophia --depth 2 --out sophia.json
 npm run ask -- "Did Jewish Wisdom influence the Johannine Logos?"
 npm run choir -- "Can reconciliation preserve freedom without abandoning justice?"
+npm run axis -- interval 256 3/2
 npm run package      build, npm test and the browser suite (stops on any failure), then release/*.zip, SHA256SUMS, TEST-RESULTS.txt
 ```
 
@@ -153,6 +192,14 @@ npm run package      build, npm test and the browser suite (stops on any failure
 - **v0.1 entries without a source are quarantined** (Ouroboros, Emerald Tablet, Vesica Piscis, Hermes Trismegistus).
 
 ## Limitations
+
+- **Hermetic Axis sources.** SacredGeoCore is registered but not supplied, and Joy Baseline, Jasmine Pulse and CODEX369 are
+  not in the corpus, so nothing from them was imported. There is no historical alchemical source, so the alchemical card is
+  always empty and says why. The corpus has no historical or symbolic passage on the pentagram, hexagram or Platonic solids;
+  their historical and symbolic layers are empty. The v0.1 Vesica Piscis entry stays quarantined (unsourced).
+- **Tradition groupings are editorial.** Which entries count as "Christian mystical" or "Kabbalistic" is a choice in the
+  configuration, labelled as such. Most traditions are silent for most symbols because the corpus is thin.
+- **Correspondentia matches words and their plain plurals only.** "Word" does not find Logos; synonyms are missed.
 
 - The Choir matches words. A lens reads a passage because it names a lens word, not because it understands it: "order"
   (the Dominions' atlas virtue) and "power" are common words and over-match; a passage may name "love" in a sense the
