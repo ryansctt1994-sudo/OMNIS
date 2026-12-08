@@ -371,7 +371,7 @@ Combined containment counts as demonstrated only when `isolation_status.py --req
 
 ## Not done (next slices)
 
-1. Repeat the reference-host validation on a second, non-GitHub host (another distribution or kernel) before relying on combined containment generally.
+1. Repeat the reference-host validation on a second, non-GitHub host (another distribution or kernel) before relying on combined containment generally; instructions, the exact reference-host configuration and the preserved evidence are in `REFERENCE_HOST.md`.
 2. Concurrent tracks. Execution is serialized today. Concurrency needs a scheduler and per-worker deadlines on one selector.
 3. Crash recovery: resuming or closing a session from an `OperationLog` left by a crashed host. The log is durable, but nothing reads it back into a live session yet.
 4. Authenticated remote workers (keys per spawn). Not needed while workers are local children.

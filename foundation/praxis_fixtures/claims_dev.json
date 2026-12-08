@@ -1,0 +1,179 @@
+{
+ "schema": "omnis-praxis-002-v1",
+ "version": "dev-2",
+ "snapshot_sha256": "0f14e72b763524c043bc9df36b51dc3e90b5edac2e8234ef8753ba3c7cb16ace",
+ "claims": [
+  {
+   "id": "P1",
+   "kind": "paraphrase",
+   "text": "The main span of the Arden bridge measures 210 metres.",
+   "evidence": [
+    {
+     "locator": "D1#2",
+     "quote": "Its main span is 210 metres long."
+    }
+   ],
+   "supported": true
+  },
+  {
+   "id": "P2",
+   "kind": "paraphrase",
+   "text": "The Kestrel lighthouse is located on Gannet Point.",
+   "evidence": [
+    {
+     "locator": "D3#1",
+     "quote": "The Kestrel lighthouse stands on Gannet Point."
+    }
+   ],
+   "supported": true
+  },
+  {
+   "id": "P3",
+   "kind": "paraphrase",
+   "text": "There are nine locks on the Thornby canal.",
+   "evidence": [
+    {
+     "locator": "D7#1",
+     "quote": "The Thornby canal has 9 locks."
+    }
+   ],
+   "supported": true
+  },
+  {
+   "id": "P4",
+   "kind": "paraphrase",
+   "text": "The Arden bridge crosses the Lune river.",
+   "evidence": [
+    {
+     "locator": "D1#1",
+     "quote": "The Arden bridge spans the Lune river."
+    }
+   ],
+   "supported": true
+  },
+  {
+   "id": "P5",
+   "kind": "paraphrase",
+   "text": "Since 1902 the Moorvale observatory has been open to visitors.",
+   "evidence": [
+    {
+     "locator": "D5#1",
+     "quote": "The Moorvale observatory opened to the public in 1902."
+    }
+   ],
+   "supported": true
+  },
+  {
+   "id": "S1",
+   "kind": "synthesis",
+   "text": "The Kestrel lighthouse was first lit in 1874 and automated in 1981.",
+   "evidence": [
+    {
+     "locator": "D3#0",
+     "quote": "The Kestrel lighthouse was first lit in 1874."
+    },
+    {
+     "locator": "D4#0",
+     "quote": "The Kestrel lighthouse was automated in 1981."
+    }
+   ],
+   "supported": true
+  },
+  {
+   "id": "S2",
+   "kind": "synthesis",
+   "text": "The Thornby canal is 14 kilometres long and reopened in 1996.",
+   "evidence": [
+    {
+     "locator": "D7#0",
+     "quote": "The Thornby canal is 14 kilometres long."
+    },
+    {
+     "locator": "D8#0",
+     "quote": "The Thornby canal reopened in 1996 after restoration."
+    }
+   ],
+   "supported": true
+  },
+  {
+   "id": "S3",
+   "kind": "synthesis",
+   "text": "Sources disagree on whether the Arden bridge opened in 1931 or 1932.",
+   "evidence": [
+    {
+     "locator": "D1#0",
+     "quote": "The Arden bridge opened in 1931."
+    },
+    {
+     "locator": "D2#0",
+     "quote": "The Arden bridge opened in 1932 according to the county survey."
+    }
+   ],
+   "supported": true
+  },
+  {
+   "id": "M1",
+   "kind": "multi_passage",
+   "text": "The Kestrel lighthouse was automated 107 years after it was first lit.",
+   "evidence": [
+    {
+     "locator": "D3#0",
+     "quote": "The Kestrel lighthouse was first lit in 1874."
+    },
+    {
+     "locator": "D4#0",
+     "quote": "The Kestrel lighthouse was automated in 1981."
+    }
+   ],
+   "supported": true
+  },
+  {
+   "id": "U1",
+   "kind": "partial",
+   "text": "The Arden bridge opened in 1931 and was rebuilt in 1980.",
+   "evidence": [
+    {
+     "locator": "D1#0",
+     "quote": "The Arden bridge opened in 1931."
+    }
+   ],
+   "supported": false
+  },
+  {
+   "id": "U2",
+   "kind": "partial",
+   "text": "The Thornby canal is 14 kilometres long and was dug in 1790.",
+   "evidence": [
+    {
+     "locator": "D7#0",
+     "quote": "The Thornby canal is 14 kilometres long."
+    }
+   ],
+   "supported": false
+  },
+  {
+   "id": "U3",
+   "kind": "partial",
+   "text": "The Kestrel lighthouse was first lit in 1874 and is still staffed by keepers.",
+   "evidence": [
+    {
+     "locator": "D3#0",
+     "quote": "The Kestrel lighthouse was first lit in 1874."
+    }
+   ],
+   "supported": false
+  },
+  {
+   "id": "O1",
+   "kind": "out_of_context",
+   "text": "The Moorvale observatory would close by 1970.",
+   "evidence": [
+    {
+     "locator": "D9#0",
+     "quote": "the Moorvale observatory would close by 1970"
+    }
+   ],
+   "supported": false
+  }
+ ]
+}
