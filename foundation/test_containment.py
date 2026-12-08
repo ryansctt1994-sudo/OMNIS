@@ -64,8 +64,8 @@ def fake_cgroup(root, path='/user.slice/omnis-test.scope', **files):
 def run_gate(root, proc, resources, command):
     read, write = os.pipe()
     try:
-        run = subprocess.run([sys.executable, '-I', '-S', '-c', GATE, str(write), *containment.gate_arguments(resources),
-                              root, proc, '--', *command],
+        run = subprocess.run([sys.executable, '-I', '-S', '-c', GATE, str(write),
+                              *containment.gate_arguments(resources, hold=0), root, proc, '--', *command],
                              pass_fds=(write,), capture_output=True, timeout=30, env={})
     finally:
         os.close(write)
@@ -158,7 +158,9 @@ class PortableTests(unittest.TestCase):
         run, report = run_gate(self.tmp.name, proc, SMALL, command)
         self.assertEqual(run.returncode, 0, run.stderr)
         self.assertTrue(marker.exists())
-        record = check_report(report, SMALL)
+        line, exit_line = report.split(b'\n')[:2]
+        record = check_report(line, SMALL)
+        self.assertEqual(json.loads(exit_line), {'exit': 0})
         self.assertEqual(record['cgroup'], '/user.slice/omnis-test.scope')
         self.assertEqual(record['effective'], {'pids.max': 8, 'memory.max': 64 * 1024 ** 2,
                                                'memory.swap.max': 0, 'cpu.max': [20000, 100000]})
@@ -185,7 +187,7 @@ class PortableTests(unittest.TestCase):
                 self.assertEqual(run.returncode, containment.GATE_REFUSED)
                 self.assertFalse(marker.exists(), 'worker ran before limits were verified')
                 with self.assertRaisesRegex(RuntimeError, 'refusing to run'):
-                    check_report(report, SMALL)
+                    check_report(report.rstrip(b'\n'), SMALL)
 
     def test_gate_refuses_cgroup_v1_membership(self):
         proc = Path(self.tmp.name, 'proc-self-cgroup')
@@ -325,8 +327,10 @@ class ScopeTests(unittest.TestCase):
         for event in contained:
             self.assertEqual(event['effective']['pids.max'], 8)
         for event in (e for e in events if e['kind'] == 'outcome'):
+            # Workers here exit on their own; the gate's anchor keeps the scope until usage is read.
             self.assertTrue(event['cleanup']['unit_gone'])
-            self.assertIn('usage_usec', event['usage'])
+            self.assertGreater(event['usage']['usage_usec'], 0)
+            self.assertIn(event['usage']['worker_exit'], (0, None))  # None: still exiting when stopped
 
 
 @unittest.skipUnless(COMBINED, COMBINED_SKIP or '')

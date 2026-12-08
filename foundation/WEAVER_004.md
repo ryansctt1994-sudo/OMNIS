@@ -259,6 +259,7 @@ Authorization for untrusted or model-generated code is separate again, and is **
   - a **bounded over-limit preflight** in a real scope passes. It starts `tasks + 8` children and checks that at most `tasks` start. It writes `min(2×, +64 MiB)` of memory in a child and checks that the child is killed. It spins for 0.5 s and checks that the CPU share is at most `1.5 × quota + 0.05`. It also checks that the scope is gone afterwards.
 
   Anything else refuses before the log exists. There is no fallback to uncontained execution.
+- **The gate as the scope's anchor.** After verification the gate forks the worker. It stays in the scope, holding no frame pipes, until the host has read usage and killed the scope (it leaves by itself after 600 s at most). Without it, a worker that exits normally empties the scope, systemd removes the cgroup at once, and usage is lost. CI showed this race (`usage` was `{}` in one run out of two). The gate reports the worker's own exit status on its pipe (`usage.worker_exit`; `null` if the worker was still exiting when stopped). Under containment, the outcome's `exit_status` is the gate's. The gate occupies one task and a few MiB of the scope's budget. The preflight now also requires CPU accounting (`usage_usec > 0`).
 - **`OOMPolicy=continue`.** Found on the runner: systemd 255 applies `OOMPolicy=stop` to scopes by default, so one OOM kill stopped the whole scope. With `continue`, the kernel kills the offending process and the worker receives a structured outcome. Memory stays bounded either way.
 
 ### Provenance and binding

@@ -32,15 +32,21 @@ SYSTEMCTL = ['systemctl']
 CPU_PERIOD_USEC = 100000  # systemd's CPUQuota period
 GATE_REFUSED = 70
 CLEANUP_SECONDS = 5.0
+ANCHOR_SECONDS = 600  # upper bound on how long the gate holds an empty scope; stop() kills it sooner
 REPORT_FIELDS = {'ok', 'cgroup', 'effective'}
 
-# Trusted: runs in the scope before the worker. argv: fd tasks memory quota period root proc -- command
+# Trusted: runs in the scope before the worker.
+# argv: fd tasks memory quota period hold_seconds root proc -- command
+# Writes one report line; if verified, forks the worker and stays in the scope as its anchor so the
+# cgroup (and its accounting) outlives the worker until the host has read usage and killed the scope.
+# A second line carries the worker's exit status. The anchor leaves after hold_seconds at most.
 GATE = '''
-import json, os, sys
+import json, os, signal, sys, time
 fd = int(sys.argv[1])
 tasks, memory, quota, period = map(int, sys.argv[2:6])
-root, proc = sys.argv[6], sys.argv[7]
-command = sys.argv[9:] if sys.argv[8] == "--" else []
+hold = float(sys.argv[6])
+root, proc = sys.argv[7], sys.argv[8]
+command = sys.argv[10:] if sys.argv[9] == "--" else []
 expected = {"pids.max": tasks, "memory.max": memory, "memory.swap.max": 0, "cpu.max": [quota, period]}
 report = {"ok": False, "cgroup": None, "effective": {}}
 def number(word):
@@ -61,11 +67,24 @@ try:
         report["ok"] = bool(command) and report["effective"] == expected
 except (OSError, ValueError):
     pass
-os.write(fd, json.dumps(report, sort_keys=True).encode())
-os.close(fd)
+os.write(fd, json.dumps(report, sort_keys=True).encode() + b"\\n")
 if not report["ok"]:
+    os.close(fd)
     os._exit(''' + str(GATE_REFUSED) + ''')
-os.execve(command[0], command, {})
+pid = os.fork()
+if pid == 0:
+    os.close(fd)
+    os.execve(command[0], command, {})
+for stream in (0, 1, 2):  # the worker owns the frame pipes; their EOF is the worker's
+    os.close(stream)
+_, status = os.waitpid(pid, 0)
+code = os.waitstatus_to_exitcode(status)
+os.write(fd, json.dumps({"exit": code}).encode() + b"\\n")
+os.close(fd)
+end = time.monotonic() + hold
+while time.monotonic() < end:
+    time.sleep(min(0.1, max(end - time.monotonic(), 0)))
+os._exit(code if 0 <= code < 256 else 128 - code)
 '''
 
 # Trusted, bounded: run once in a scope at construction to observe each limit holding.
@@ -114,9 +133,9 @@ def expected(resources):
             'cpu.max': [resources.cpu_percent * CPU_PERIOD_USEC // 100, CPU_PERIOD_USEC]}
 
 
-def gate_arguments(resources):
+def gate_arguments(resources, hold=ANCHOR_SECONDS):
     quota, period = expected(resources)['cpu.max']
-    return [str(resources.tasks), str(resources.memory_bytes), str(quota), str(period)]
+    return [str(resources.tasks), str(resources.memory_bytes), str(quota), str(period), str(hold)]
 
 
 def _unique(pairs):
@@ -201,6 +220,7 @@ class Contained:
     def __init__(self, process, unit, report_fd):
         self.process, self.unit, self.report_fd = process, unit, report_fd
         self.cgroup = None
+        self.pending = b''  # bytes read past the report line
 
     def close_report(self):
         if self.report_fd is not None:
@@ -279,7 +299,7 @@ class ScopeBackend:
         data = b''
         with selectors.DefaultSelector() as selector:
             selector.register(contained.report_fd, selectors.EVENT_READ)
-            while len(data) <= 65536:
+            while b'\n' not in data and len(data) <= 65536:
                 remaining = deadline - time.monotonic()
                 if remaining <= 0 or not selector.select(remaining):
                     raise RuntimeError('containment gate report timed out; refusing to run')
@@ -287,17 +307,40 @@ class ScopeBackend:
                 if not chunk:
                     break
                 data += chunk
-        contained.close_report()
-        report = check_report(data, self.expected)
+        line, _, contained.pending = data.partition(b'\n')
+        report = check_report(line, self.expected)
         contained.cgroup = report['cgroup']
         if read_effective(report['cgroup']) != expected(self.expected):
             raise RuntimeError('containment limits differ when read by the host; refusing to run')
         return {'unit': contained.unit, 'cgroup': report['cgroup'], 'effective': report['effective']}
 
+    @staticmethod
+    def _worker_exit(contained):
+        """The gate's second line, if the worker has already exited; never blocks."""
+        data = contained.pending
+        if contained.report_fd is not None:
+            os.set_blocking(contained.report_fd, False)
+            try:
+                while len(data) <= 65536:
+                    chunk = os.read(contained.report_fd, 4096)
+                    if not chunk:
+                        break
+                    data += chunk
+            except BlockingIOError:
+                pass
+        try:
+            value = json.loads(data.split(b'\n')[0], object_pairs_hook=_unique)
+            return value['exit'] if type(value) is dict and set(value) == {'exit'} and type(value['exit']) is int else None
+        except (ValueError, RecursionError):
+            return None
+
     def stop(self, contained):
-        """Kill the whole scope and confirm its cgroup is gone. Returns (usage, cleanup)."""
-        contained.close_report()
+        """Read usage while the anchor holds the scope, kill it, confirm the cgroup is gone.
+
+        Returns (usage, cleanup); usage includes the worker's own exit status when known."""
         usage = read_usage(contained.cgroup) if contained.cgroup else {}
+        usage['worker_exit'] = self._worker_exit(contained)
+        contained.close_report()
         kill = self._run([*SYSTEMCTL, '--user', 'kill', '--signal=SIGKILL', contained.unit + '.scope'], timeout=10)
         gone = False
         end = time.monotonic() + CLEANUP_SECONDS
@@ -315,19 +358,37 @@ class ScopeBackend:
             time.sleep(0.05)
         return usage, {'scope_killed': kill.returncode == 0, 'unit_gone': gone}
 
+    @staticmethod
+    def _drain(process, deadline):
+        """Read the probe's stdout and stderr to EOF (the probe's exit); the anchor gate keeps running."""
+        output = {process.stdout: b'', process.stderr: b''}
+        with selectors.DefaultSelector() as selector:
+            for stream in output:
+                selector.register(stream, selectors.EVENT_READ)
+            while selector.get_map():
+                remaining = deadline - time.monotonic()
+                if remaining <= 0:
+                    raise RuntimeError('containment preflight timed out; refusing to run')
+                for key, _ in selector.select(remaining):
+                    chunk = os.read(key.fd, 65536)
+                    if chunk and len(output[key.fileobj]) < 1024 * 1024:
+                        output[key.fileobj] += chunk
+                    elif not chunk:
+                        selector.unregister(key.fileobj)
+        return output[process.stdout], output[process.stderr]
+
     def _preflight(self):
         resources = self.expected
         contained = self.start([interpreter(), '-I', '-S', '-c', PROBE, str(resources.tasks),
                                 str(resources.memory_bytes), str(self.PROBE_CPU_SECONDS)],
                                stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                                close_fds=True)
-        err = b''
+        out = err = b''
         try:
-            try:
-                record = self.verify(contained, time.monotonic() + 30)
-                out, err = contained.process.communicate(timeout=60)
-            except subprocess.TimeoutExpired:
-                raise RuntimeError('containment preflight timed out; refusing to run') from None
+            record = self.verify(contained, time.monotonic() + 30)
+            out, err = self._drain(contained.process, time.monotonic() + 60)
+            # The probe has closed its output; give the gate a moment to report its exit status.
+            self._wait_exit_line(contained, time.monotonic() + 5)
         finally:
             usage, cleanup = self.stop(contained)
             try:
@@ -338,21 +399,36 @@ class ScopeBackend:
             for stream in (contained.process.stdout, contained.process.stderr):
                 if stream:
                     stream.close()
+        exit_code = usage.get('worker_exit')
         try:
             lines = out.decode().strip().splitlines()
-            if contained.process.returncode != 0 or len(lines) != 1:
+            if exit_code != 0 or len(lines) != 1:
                 raise ValueError
             result = json.loads(lines[0], object_pairs_hook=_unique)
             tasks, memory, cpu = result['tasks'], result['memory'], result['cpu']
             held = {'tasks': tasks['started'] <= resources.tasks < tasks['attempted'],
                     'memory': memory['killed'] is True,
                     'cpu': cpu['share'] <= resources.cpu_percent / 100 * 1.5 + 0.05,
+                    'accounting': type(usage.get('usage_usec')) is int and usage['usage_usec'] > 0,
                     'cleanup': cleanup['unit_gone'] is True}
         except (ValueError, KeyError, TypeError, RecursionError):
             detail = err.decode(errors='replace').strip().splitlines()[-1:] or ['no stderr']
-            raise RuntimeError(f'containment preflight did not complete (exit {contained.process.returncode}: '
+            raise RuntimeError(f'containment preflight did not complete (exit {exit_code}: '
                                f'{detail[0][:200]}); refusing to run') from None
         failed = sorted(k for k, ok in held.items() if not ok)
         if failed:
             raise RuntimeError('containment preflight failed: ' + ', '.join(failed) + '; refusing to run')
         return dict(result, verified=record['effective'], cleanup=cleanup, usage=usage)
+
+    @staticmethod
+    def _wait_exit_line(contained, deadline):
+        with selectors.DefaultSelector() as selector:
+            selector.register(contained.report_fd, selectors.EVENT_READ)
+            while b'\n' not in contained.pending:
+                remaining = deadline - time.monotonic()
+                if remaining <= 0 or not selector.select(remaining):
+                    return
+                chunk = os.read(contained.report_fd, 4096)
+                if not chunk:
+                    return
+                contained.pending += chunk
