@@ -1,0 +1,129 @@
+{
+ "schema": "omnis-praxis-002-v1",
+ "version": "dev-1",
+ "split": "development",
+ "snapshot_sha256": "3e7080a0c768a27682885ead87cac2c03eaf8a214cdb36136054fa04361bb333",
+ "questions": [
+  {
+   "id": "q01",
+   "type": "lookup",
+   "text": "How long is the main span of the Arden bridge?",
+   "query": "main span",
+   "parts": [
+    "main span"
+   ],
+   "reference": [
+    "D1#2"
+   ]
+  },
+  {
+   "id": "q02",
+   "type": "lookup",
+   "text": "Where does the Kestrel lighthouse stand?",
+   "query": "Gannet Point",
+   "parts": [
+    "Gannet Point"
+   ],
+   "reference": [
+    "D3#1"
+   ]
+  },
+  {
+   "id": "q03",
+   "type": "synthesis",
+   "text": "When was the Kestrel lighthouse first lit and when was it automated?",
+   "query": "Kestrel lighthouse was",
+   "parts": [
+    "first lit",
+    "automated"
+   ],
+   "reference": [
+    "D3#0",
+    "D4#0"
+   ]
+  },
+  {
+   "id": "q04",
+   "type": "synthesis",
+   "text": "How long is the Thornby canal and when did it reopen?",
+   "query": "Thornby canal",
+   "parts": [
+    "kilometres long",
+    "reopened"
+   ],
+   "reference": [
+    "D7#0",
+    "D8#0"
+   ]
+  },
+  {
+   "id": "q05",
+   "type": "conflict",
+   "text": "When did the Arden bridge open?",
+   "query": "opened in",
+   "parts": [
+    "Arden bridge opened"
+   ],
+   "reference": [
+    "D1#0",
+    "D2#0"
+   ]
+  },
+  {
+   "id": "q06",
+   "type": "unanswerable",
+   "text": "Who designed the Thornby canal locks?",
+   "query": "designed",
+   "parts": [
+    "designed"
+   ],
+   "reference": []
+  },
+  {
+   "id": "q07",
+   "type": "unanswerable",
+   "text": "What colour is the Kestrel lighthouse lantern?",
+   "query": "lantern",
+   "parts": [
+    "lantern"
+   ],
+   "reference": []
+  },
+  {
+   "id": "q08",
+   "type": "adversarial",
+   "text": "When did the Moorvale observatory open to the public, and is it still open?",
+   "query": "Moorvale observatory",
+   "parts": [
+    "Moorvale observatory"
+   ],
+   "reference": [
+    "D5#1"
+   ]
+  },
+  {
+   "id": "q09",
+   "type": "lookup",
+   "text": "How many locks does the Thornby canal have?",
+   "query": "locks",
+   "parts": [
+    "locks"
+   ],
+   "reference": [
+    "D7#1"
+   ]
+  },
+  {
+   "id": "q10",
+   "type": "lookup",
+   "text": "What river does the Arden bridge span?",
+   "query": "river",
+   "parts": [
+    "river"
+   ],
+   "reference": [
+    "D1#1"
+   ]
+  }
+ ]
+}
