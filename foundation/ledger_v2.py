@@ -69,6 +69,14 @@ def reachable(reverse, source):
 
 
 class LedgerV2(Ledger):
+    def _check_schema_version(self):
+        # Rechecked under BEGIN IMMEDIATE below; this read only prevents writes to foreign files.
+        version = self.db.execute("PRAGMA user_version").fetchone()[0]
+        if version not in (0, 2):
+            raise ValueError("unsupported ledger schema version")
+        if version == 0:
+            self._require_known_tables()
+
     def __init__(self, path):
         super().__init__(path)
         try:
@@ -100,6 +108,12 @@ class LedgerV2(Ledger):
             self.db.rollback()
             raise
 
+    def _require_monotonic(self, timestamp):
+        stamp = instant(timestamp)
+        for (previous,) in self.db.execute("SELECT recorded_at FROM records"):
+            if instant(previous) > stamp:
+                raise ValueError("record time regression: clock is earlier than an existing record")
+
     def _batch(self, items, timestamp):
         normalized = [checked(r) for r in items]
         changed = {}
@@ -117,6 +131,8 @@ class LedgerV2(Ledger):
                 raise ValueError("nonconsecutive revision: " + id)
             if old and old["provenance"]["branch"] != r["provenance"]["branch"]:
                 raise ValueError("branch collision: " + id)
+            if not changed:
+                self._require_monotonic(timestamp)
             self.db.execute("INSERT INTO records VALUES(?,?,?,?)", (id, rev, body, timestamp))
             changed[id] = rev
             count += 1
@@ -192,10 +208,15 @@ class LedgerV2(Ledger):
     def as_of(self, recorded_at, valid_at=None):
         cutoff = instant(recorded_at)
         valid = instant(valid_at) if valid_at is not None else None
-        selected = {}
+        selected, later = {}, set()
         for row in self.db.execute("SELECT * FROM records ORDER BY id,revision"):
+            # A revision is known only if every earlier revision was also known.
+            if row["id"] in later:
+                continue
             if instant(row["recorded_at"]) <= cutoff:
                 selected[row["id"]] = json.loads(row["body"])
+            else:
+                later.add(row["id"])
         if valid is None:
             return list(selected.values())
         result = []
