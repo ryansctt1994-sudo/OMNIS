@@ -138,4 +138,59 @@ class SchemaGateTests(unittest.TestCase):
                     self.assertEqual(path.read_bytes(), before)
 
 
+
+class CrossReviewFollowUpTests(unittest.TestCase):
+    """Cross-review 001: non-finite JSON, deep nesting, unrelated version-0 databases."""
+
+    def test_non_finite_and_deep_json_fail_as_integrity_errors(self):
+        from reaudit import parse_body
+        from receipts import load
+        for body in ('{"id": "P1", "x": NaN}', '{"id": "P1", "x": Infinity}', '{"id": "P1", "x": -Infinity}'):
+            with self.subTest(body=body):
+                with self.assertRaises(ValueError): parse_body(body)
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / 'receipt.json'
+            path.write_bytes(b'[' * 200000 + b']' * 200000)
+            with self.assertRaises(ValueError): load(path)
+
+    def test_unrelated_version_zero_database_refused_unchanged(self):
+        with tempfile.TemporaryDirectory() as d:
+            for name, sql in (('foreign', 'CREATE TABLE invoices(id, amount)'),
+                              ('shape', 'CREATE TABLE records(x)')):
+                path = Path(d) / (name + '.db')
+                with closing(sqlite3.connect(path)) as db, db:
+                    db.execute(sql)
+                before = path.read_bytes()
+                for opener in (LedgerV2, Ledger):
+                    with self.subTest(db=name, opener=opener.__name__):
+                        with self.assertRaises(ValueError): opener(path)
+                        self.assertEqual(path.read_bytes(), before)
+
+    def test_legacy_version_zero_ledger_still_migrates(self):
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / 'legacy.db'
+            old = Ledger(path)
+            old.put(record('G001'))
+            old.close()
+            new = LedgerV2(path)
+            try:
+                self.assertEqual(new.db.execute('PRAGMA user_version').fetchone()[0], 2)
+                self.assertEqual(len(new.history('G001')), 1)
+            finally:
+                new.close()
+
+    def test_concurrent_first_open_of_new_file(self):
+        import threading
+        with tempfile.TemporaryDirectory() as d:
+            for round_ in range(10):
+                path, errors = Path(d) / f'new{round_}.db', []
+                def attempt():
+                    try: LedgerV2(path).close()
+                    except Exception as exc: errors.append(repr(exc))
+                threads = [threading.Thread(target=attempt) for _ in range(8)]
+                for t in threads: t.start()
+                for t in threads: t.join()
+                self.assertEqual(errors, [])
+
+
 if __name__ == '__main__': unittest.main()

@@ -16,7 +16,7 @@ def digest(value):
 
 def stored_body(value):
     """Exact text propose() stores; verification requires the same text."""
-    return json.dumps(value, ensure_ascii=False, sort_keys=True)
+    return json.dumps(value, ensure_ascii=False, sort_keys=True, allow_nan=False)
 
 
 def parse_body(body):

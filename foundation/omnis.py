@@ -9,6 +9,9 @@ from pathlib import Path
 
 ID = re.compile(r"(?:[A-Za-z][A-Za-z0-9_-]*:)?[A-Za-z]+[0-9]+")
 DEPENDENCIES = {"depends_on", "derived_from"}
+LEGACY_TABLES = {"records": ["id", "revision", "body", "recorded_at"],
+                 "reviews": ["cause", "cause_revision", "affected", "affected_revision"],
+                 "imports": ["sha256", "name", "payload"]}
 
 def encode(value):
     return json.dumps(value, ensure_ascii=False, sort_keys=True, allow_nan=False)
@@ -38,8 +41,13 @@ class Ledger:
         self.db = sqlite3.connect(path)
         self.db.row_factory = sqlite3.Row
         try:
-            # Refuse an unsupported database before creating any table in it.
-            self._check_schema_version()
+            # Refuse an unsupported database before creating any table in it. One read
+            # transaction keeps the version and table checks on a single snapshot.
+            self.db.execute("BEGIN")
+            try:
+                self._check_schema_version()
+            finally:
+                self.db.rollback()
             self._create_tables()
         except BaseException:
             self.db.close()
@@ -47,6 +55,14 @@ class Ledger:
 
     def _check_schema_version(self):
         self._require_legacy_schema()
+        self._require_known_tables()
+
+    def _require_known_tables(self):
+        # user_version 0 is also SQLite's default: only adopt an empty or Build 001 database.
+        for (name,) in self.db.execute("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'"):
+            columns = [row[1] for row in self.db.execute("SELECT * FROM pragma_table_info(?)", (name,))]
+            if LEGACY_TABLES.get(name) != columns:
+                raise ValueError("unrecognized database: not an OMNIS ledger")
 
     def _create_tables(self):
         self.db.executescript("""

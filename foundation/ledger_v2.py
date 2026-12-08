@@ -71,8 +71,11 @@ def reachable(reverse, source):
 class LedgerV2(Ledger):
     def _check_schema_version(self):
         # Rechecked under BEGIN IMMEDIATE below; this read only prevents writes to foreign files.
-        if self.db.execute("PRAGMA user_version").fetchone()[0] not in (0, 2):
+        version = self.db.execute("PRAGMA user_version").fetchone()[0]
+        if version not in (0, 2):
             raise ValueError("unsupported ledger schema version")
+        if version == 0:
+            self._require_known_tables()
 
     def __init__(self, path):
         super().__init__(path)

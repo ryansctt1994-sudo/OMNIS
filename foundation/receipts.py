@@ -109,7 +109,11 @@ def load(path):
         data = stream.read(MAX_BYTES + 1)
     if len(data) > MAX_BYTES:
         raise ValueError('receipt size limit')
-    value = json.loads(data, object_pairs_hook=unique_pairs)
-    if data != canonical(value).encode('ascii'):
+    try:
+        value = json.loads(data, object_pairs_hook=unique_pairs)
+        exact = data == canonical(value).encode('ascii')
+    except RecursionError as exc:
+        raise ValueError('receipt nesting limit') from exc
+    if not exact:
         raise ValueError('noncanonical receipt')
     return value

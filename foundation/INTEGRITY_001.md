@@ -12,7 +12,7 @@ Independent audit by Claude Code. Scope: P0 only. No new runtime dependencies, n
 | Commands | `python -m pip install -r foundation/requirements-evidence.txt`; `python -m unittest discover -s foundation -v` (same as CI) |
 | Baseline result | **82 run, 82 passed**, 0 failed, 0 skipped. Matches the reported 82. |
 | Warnings | 2–6 nondeterministic `ResourceWarning: unclosed database`. Present at baseline. Cause: test fixtures use `with sqlite3.connect(...)`, which commits but does not close (`test_commitments.py`, `test_reaudit.py`). Test hygiene only. |
-| After this increment | **90 run, 90 passed** (82 unchanged + 8 new). Repeated 3 times; stable. |
+| After this increment | **94 run, 94 passed** (82 unchanged + 12 new, including the cross-review follow-up). Repeated; stable. |
 
 Reproducibility notes: CI pins Python 3.13 but only `pydantic` is pinned. Transitive packages float and no hashes are used. README says Python 3.10+, BUILD_002 says 3.11+, CI tests only 3.13. The root `README.md` is a one-line placeholder, and `foundation/README.md` still describes Build 001.
 
@@ -103,6 +103,20 @@ Areas reviewed with no defect found: Merkle domain separation (0x00/0x01), split
 
 The CI `pull_request` trigger now includes `foundation/**`, so pull requests stacked on the development branch get the same read-only regression run. Before this, PRs into `foundation/build-001` ran no CI.
 
+### Cross-review 001 follow-up (questions from an independent ChatGPT review of PR #2)
+
+Each question was answered with an executable probe; findings are labeled confirmed or theoretical.
+
+| Question | Result | Action |
+|---|---|---|
+| Non-finite numbers (NaN, ±Infinity, 1e999) at verification entry points | Every end-to-end verifier (`Journal.verify`, `journal_hashes`, `Stage` export/ingest, `receipts.load`) already rejected them with `ValueError`. The helper `reaudit.parse_body` alone accepted NaN; it was rejected later by the digest. | **Hardened, not a bypass.** `stored_body` now uses `allow_nan=False`, so the helper itself fails closed. |
+| Malformed or deep nesting, nested duplicate keys | Nested duplicate keys were rejected everywhere. `receipts.load` on 200,000-deep nesting raised `RecursionError`, not `ValueError` (pre-existing, but it still failed closed). | **Confirmed (minor).** `load` maps `RecursionError` to `ValueError`. |
+| Monotonic review-event timestamps | No query reads `review_events.recorded_at`. Order is `event_id`, and decisions are bound to exact revisions, not times. | **Theoretical; no change.** Apply the I-002 rule (reject regressions, prefix-consistent reads) when a temporal review query is added. |
+| Unrelated database with `user_version` 0 | **Confirmed defect** (same class as I-003). A foreign SQLite file (e.g. one with an `invoices` table), or one with a wrong-shaped `records` table, was adopted: OMNIS tables were added and it was stamped `user_version` 2. | At version 0, open only an empty database or one whose non-internal tables exactly match the Build 001 tables and columns. Otherwise refuse with nothing written. |
+| Concurrent initialization | Before this follow-up: 20 rounds × 8 threads, 0 errors. The first version of the table check **introduced a race**: an opener read version 0, then saw `review_events` committed by another opener's migration (66 of 160 opens failed). | Version and table checks now run in one read transaction, a single snapshot. 100 × 8 opens: 0 errors. Regression test `test_concurrent_first_open_of_new_file` fails without the fix. |
+
+Compatibility: a version-0 database containing extra tables is now refused instead of adopted. Build 001 ledgers and empty files are unaffected (tested). Indexes and views are not tables and do not trigger refusal.
+
 ## 5. Defensive economics (measured only)
 
 | Measure | Value |
@@ -110,7 +124,7 @@ The CI `pull_request` trigger now includes `foundation/**`, so pull requests sta
 | Detection | Manual reading of about 1,200 LOC plus 2 probe scripts. Automated tools found 0 issues and produced 0 false positives. |
 | Validation | 3 findings, each reproduced by an executable probe and then by a failing unit test (12 failing assertions on baseline) |
 | Remediation | 5 production files changed (+51/−12 lines), 1 helper module (27 lines), 8 tests |
-| Regression | 90/90 pass. Suite time ~0.25 s → ~0.29 s. |
+| Regression | 94/94 pass after the cross-review follow-up (82 original + 12 new). Suite time ~0.25 s → ~0.3–0.45 s (the concurrency test dominates). |
 | Operational overhead | ~7–8% on ledger writes. Writes are refused after a clock regression. |
 | Remaining exposure | Unauthenticated writers and whole-file rewrite (by design until signatures or external anchoring exist). Unpinned transitive dependencies and actions. Superlinear write cost. |
 
@@ -142,6 +156,10 @@ Acceptance for Increment 002: deterministic synthetic workers (cooperative, hang
 
 The Evidence 002 implementation and the exact historical claim-revision identities are not in this repository. No artifact for them exists on any branch (`main`, `foundation/build-001`). They remain open blockers, as CONSOLIDATION_001 states. Nothing was reconstructed.
 
-## 9. Statement of limits
+## 9. Recommendation: WEAVER 004 / Increment 002
+
+Conclude Increment 001 once PR #2 is reviewed. Begin Increment 002 with **one** vertical slice, not the whole runtime: a host process that runs one deterministic synthetic worker per track over framed stdin/stdout. Wall-clock deadlines are enforced by process-group kill, admitted operations are appended to the existing hash-chained journal before each response, and `receipts.seal` remains the finalization step. Build the adversarial synthetic workers (hang, flood, crash, malformed frame, injected-instruction records) **before** the cooperative one, so the acceptance tests define the boundary. Choose an OS isolation tool (bubblewrap, nsjail or a container runtime) only after measuring what it actually isolates on the target host; that choice is a runtime-dependency decision for Ryan. Do not connect a live model until this slice passes and the PRAXIS live-evaluation protocol is preregistered.
+
+## 10. Statement of limits
 
 This is a code-level audit of a small prototype at one commit. It is not a formal security assessment, a penetration test of a deployment, or evidence of research capability. Cryptographic and structural integrity checks say nothing about the truth of recorded claims (OEI-013, OEI-019).
