@@ -37,12 +37,18 @@ class Ledger:
     def __init__(self, path):
         self.db = sqlite3.connect(path)
         self.db.row_factory = sqlite3.Row
-        if type(self) is Ledger:
-            try:
-                self._require_legacy_schema()
-            except BaseException:
-                self.db.close()
-                raise
+        try:
+            # Refuse an unsupported database before creating any table in it.
+            self._check_schema_version()
+            self._create_tables()
+        except BaseException:
+            self.db.close()
+            raise
+
+    def _check_schema_version(self):
+        self._require_legacy_schema()
+
+    def _create_tables(self):
         self.db.executescript("""
         CREATE TABLE IF NOT EXISTS records(
           id TEXT, revision INTEGER, body TEXT NOT NULL, recorded_at TEXT NOT NULL,
