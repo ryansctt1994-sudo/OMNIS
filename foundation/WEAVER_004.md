@@ -127,9 +127,152 @@ Remaining trust assumptions with bubblewrap: the kernel (namespaces and seccomp 
 
 **Recommendation: the smallest effective architecture.** Add bubblewrap as an **optional, explicitly configured** worker wrapper in `runtime.Host`, using the measured argument set (`--unshare-all --die-with-parent --new-session --cap-drop ALL --clearenv`, read-only `/usr`, private `/tmp`, `/proc`, `/dev`, only the workdir bound). Keep the rlimit launcher inside it. Add a process-count limit through a dedicated worker user or a cgroup where the host supports one. Fail closed (refuse to run) when isolation is required but bubblewrap is unavailable. Extend `isolation_eval.py` into a test that runs whenever bubblewrap is present. This adds a system tool dependency (`bubblewrap`), so it requires founder approval before it is implemented.
 
+## WEAVER 004B: optional isolation backend (implemented)
+
+Authorized by the founder: bubblewrap as an **optional** Linux system dependency. Synthetic workflows never require it.
+
+`Host(..., isolation=mode)`:
+
+| Mode | Behaviour |
+|---|---|
+| `process` (default) | WEAVER 004 behaviour: process boundary and rlimits only. Recorded as `{"mode": "process"}`: unisolated, explicitly. |
+| `bubblewrap` | Every worker runs inside bubblewrap with `runtime.BWRAP_BASE`. If `bwrap` is missing, or fails a start-up smoke run, `Host` refuses to construct. |
+| `required` | As `bubblewrap`, plus a **preflight** at construction that must demonstrate containment on this host now. All of these must hold:<br>- a host temp file and a host system file (`/etc/passwd`) are unreadable;<br>- host loopback is unreachable;<br>- host processes are invisible;<br>- the bound standard library is unwritable;<br>- there are no host environment variables;<br>- a `setsid` descendant does not survive cleanup.<br>The probe's record must have exactly the expected fields, with real booleans, `"complete": true`, a single output line and exit status 0. Missing, extra, malformed, duplicate, late or hung results refuse construction, and so does any failed property. |
+
+There is never a fallback. A refused mode raises before the operation log is created, so nothing is written. If `bwrap` disappears after construction, the spawn fails, giving outcome `worker_exited`/`spawn failed`, never an unisolated run.
+
+**Provenance.** Every `spawn` event in the durable log carries `isolation`: the mode, plus, for bubblewrap, the tool version, interpreter, exact argument list and (for `required`) the preflight results. `Host.isolation()` returns the same record.
+
+The `sealed` event also carries `isolation_sha256`, the digest of that record. `reconcile(events, receipt)` requires every spawn's isolation to match that digest, rejects isolation recorded but not sealed, and returns the verified record. It returns `None` for a WEAVER 004 log, which made no claim.
+
+The receipt format (`omnis-execution-receipt-v1`) is unchanged, and receipts still verify. **The receipt alone does not attest isolation.** The attestation is the log head that `seal()` returns: it commits to every spawn's isolation record and to the receipt digest. The head must be retained independently, like the receipt digest, because an unkeyed log could otherwise be rewritten wholesale.
+
+**What is bound into the sandbox.** At construction, `runtime.filesystem_binds()` runs the trusted base interpreter on the host. That run imports the runtime's modules and reports the files mapped into the process (`/proc/self/maps`) and the standard library location. The following are bound, all read-only:
+- the interpreter;
+- exactly those shared objects (loader, libc and the rest, plus the C.UTF-8 locale data);
+- the dynamic loader at the path the ELF header requests (`PT_INTERP`);
+- the standard library, with `site-packages` and `dist-packages` hidden behind empty tmpfs mounts.
+
+The sandbox also has a private `/tmp`, `/proc` and `/dev`, the single worker script (read-only, at `/opt/omnis-worker/<name>`), and the empty per-track working directory at `/work`. Nothing else from the host is visible: no `/usr` tree, `/etc`, `/home`, shell or repository. This replaces the earlier read-only bind of all of `/usr`, which in this container exposed 5 GB including `/usr/local/etc` and every installed package. A worker importing a native module outside that set fails at import, which yields the structured outcome `worker_exited`; nothing is widened silently. bwrap sets `PWD` to the sandbox's working directory and Python sets `LC_CTYPE`; neither comes from the host. The rlimit launcher still runs inside the sandbox, so CPU, memory, file-size, file-descriptor and core limits apply as before.
+
+**GUARDIAN is unchanged.** Isolation confers no authority. Under bubblewrap the injection worker's write and out-of-scope requests are still denied, its lead stays `unverified_lead`, and receipts replay and verify identically. Workers still cannot promote knowledge, change grants, budgets or their own permissions, or bypass verification.
+
+### Acceptance tests (`test_isolation.py`, 14 tests)
+
+| Requirement | Test | Here |
+|---|---|---|
+| Unknown mode rejected; missing bwrap refuses in both modes with no log written | `FailClosedTests` (run on every host) | pass |
+| Broken bwrap refuses and leaves no temp directory. Weakened sandboxes each fail the `required` preflight on the matching field: host `/tmp` bound gives `read_host_file`, `/etc` bound gives `read_host_system_file`, shared network gives `reach_host_network` | `FailClosedTests` (need bwrap) | pass |
+| Preflight record must be exact and complete. 15 malformed cases refuse: empty, missing, extra or duplicate field, `"false"`, `0` or `null` for false, not complete, two records, no output, non-zero exit | `test_preflight_record_must_be_exact_and_complete` (every host) | pass |
+| Empty, crashing and hung preflight probes refuse, with no residual processes or temp directories | `test_incomplete_or_hung_preflight_refuses_and_leaves_nothing` | pass |
+| Isolation bound to the seal. A spawn claiming a different mode, isolation recorded but not sealed, and an altered seal are all rejected. A WEAVER 004 log reconciles as `None` | `test_isolation_is_bound_to_the_seal` (every host) | pass |
+| Only the interpreter and worker are visible: no `/etc`, `/home`, `/usr/share`, `/bin/sh` or repository; package directories empty; no `/usr` bind | `test_only_the_interpreter_and_worker_are_visible` | pass |
+| Process mode explicitly recorded as unisolated | `test_process_mode_is_recorded_as_unisolated` | pass |
+| Preflight results and exact arguments recorded | `test_required_mode_records_verified_configuration` | pass |
+| Host canary unreadable, host loopback unreachable, no file writes, no host environment, rlimits applied, limits not raisable | `test_filesystem_network_environment_and_limits` | pass |
+| `setsid` descendant does not survive termination (the WEAVER 004 tripwire's escape is closed) | `test_descendants_cannot_survive_termination` | pass |
+| Memory exhaustion, hang, flood, garbage and crash stay structured; sessions still seal and reconcile | `test_exhaustion_and_failures_stay_structured` | pass |
+| Governance, receipts and log reconciliation identical under isolation | `test_governance_and_receipts_unchanged_under_isolation` | pass |
+
+Environment: Ubuntu 24.04 container, Linux 6.18, CPython 3.13.18, bubblewrap 0.9.0. Full suite 122 run, 122 passed, 0 skipped as root (bubblewrap working here); `test_isolation` and `test_runtime` 28/28 as `nobody`. Without bwrap on `PATH`, 9 isolation tests skip; the 5 that need no bwrap still run.
+
+**A green regression run is not isolation validation.** `isolation_status.py` runs in CI after the suite. It reports isolation tests executed, passed, failed and skipped, writes the result to the job summary, and raises a warning annotation when any test is skipped. With `--require` it fails the run when anything is skipped.
+
+### GitHub runner (ubuntu-24.04, uid 1001): bubblewrap refused, fail-closed confirmed; delegated user scopes work
+
+CI installs bubblewrap 0.9.0. Ubuntu 24.04 restricts unprivileged user namespaces through AppArmor, so bwrap fails while creating the sandbox loopback interface: `bwrap: loopback: Failed RTM_NEWADDR: Operation not permitted`. The runtime therefore refuses the `bubblewrap` and `required` modes, as designed. CI result on `ac1de19`: 122 tests discovered, **113 passed, 9 skipped, 0 failed**. All 9 skips are bubblewrap-dependent isolation tests. `isolation_status.py` reports 14 isolation tests: 5 executed and passed, 9 skipped, isolation validated **NO**. The isolation guarantees are **not** demonstrated on the runner.
+
+Making them pass there would require one of:
+- lifting `kernel.apparmor_restrict_unprivileged_userns`;
+- loading a bwrap AppArmor profile;
+- running the tests as root.
+
+Each of these changes host security settings or needs privilege. The authorization excludes them, so they are left to the founder's decision.
+
+With no wrapper, the runner's measurement matches this container: host file read and create, loopback and process visibility are all possible, and a setsid descendant survives. That gap is the reason `process` mode is recorded as unisolated.
+
+**Measured on the runner (CI run for `064aa01`), unprivileged:** `systemd-run --user --scope -p TasksMax=8` let the probe start **8 processes out of 33 attempted**, in its own cgroup (`user@1001.service/app.slice/run-….scope`). The systemd user manager delegates the v2 `pids` controller, so a per-tree task limit is enforceable there without root. In the CI run for `c6274a8`, the aggregate memory and CPU probes were also enforced:
+- **Memory.** `MemoryMax=64M` with `MemorySwapMax=0`: writing 256 MiB was OOM-killed (exit -9).
+- **CPU.** `CPUQuota=20%`: a 2 s busy loop received 0.21 of a CPU.
+
+On the runner, cgroup v2 is unified, with cpuset/cpu/io/memory/pids controllers and a systemd user bus. The job's own cgroup is not writable. Whether a transient user scope actually enforces a task limit is now **measured**, not inferred: `isolation_eval.py` records this under `cgroups.systemd_scope`, with `TasksMax=8` and a 32-child attempt.
+
+### Resource containment: process count is still a blocker here
+
+| Mechanism | This container | Verdict |
+|---|---|---|
+| cgroup v2, delegated subtree | Hybrid layout; the v2 hierarchy has only `hugetlb`, no `pids`/`memory`/`cpu` | Unavailable |
+| cgroup v1 `pids` | Writable only by root (`nobody`: not writable) | Would require privileged execution, which is out of scope |
+| `systemd-run --user -p TasksMax=` | No user bus here; measured on CI by `isolation_eval.py` | Unavailable here |
+| `RLIMIT_NPROC` | Counts all of the real user's processes system-wide | **Not equivalent** to per-worker containment |
+
+**Per-worker process-count and aggregate memory/CPU limits are therefore not enforced.** Per-process rlimits bound each process's CPU, memory and files, and the PID namespace ensures every descendant dies with the sandbox. A worker can still start many processes until its deadline. `isolation_eval.py` reports a read-only cgroup capability record (`cgroups` key) on any host; CI prints it for GitHub's runner. The smallest effective next step, on a host with cgroup v2 delegation (systemd user session or a delegated subtree), is one child cgroup per worker with `pids.max`, `memory.max` and `cpu.max`, removed after the group kill. Until that is demonstrated, process count remains an open exposure.
+
+### Deadline semantics (unchanged, restated)
+
+Communication deadlines bound each exchange with the worker. They are computed after host work, and the track deadline is absolute from spawn. Host-side work (broker, fsync, bubblewrap start-up, preflight) has no enforceable cancellation, so **no strict end-to-end wall-clock guarantee is claimed.**
+
+### Remaining trust assumptions
+
+- The Linux kernel (namespaces are kernel attack surface; this is not VM isolation).
+- The host user is unprivileged, or at least lacks `CAP_SYS_RESOURCE`.
+- `/usr` contents are acceptable for workers to read.
+- bubblewrap itself.
+- The host's PATH resolves the intended `bwrap`.
+- Process-count limits are absent (above).
+- Workers in this repository are synthetic. **No live model or untrusted program has been run.**
+
+## WEAVER 004C proposal: resource containment (not implemented)
+
+Four layers are kept distinct:
+- process execution (implemented);
+- namespace isolation (implemented, optional, host-dependent);
+- aggregate resource containment (**not implemented**);
+- authorization to run untrusted code (**not granted**).
+
+The first two do not establish the last two.
+
+### Smallest effective method: a transient systemd user scope per worker
+
+Wrap each worker command with:
+
+```
+systemd-run --user --scope --quiet --unit omnis-<random> -p TasksMax=N -p MemoryMax=M -p MemorySwapMax=0 -p CPUQuota=Q
+```
+
+The wrapper goes outside bubblewrap and the rlimit launcher.
+
+- **Descendants.** Every descendant, including `setsid` escapees, stays in the scope's cgroup: a process cannot leave its cgroup without write access to another cgroup.
+- **Termination.** `systemctl --user kill --signal=SIGKILL omnis-<random>` (`cgroup.kill`), then confirm the unit is gone.
+- **Requirements met.** It is unprivileged, needs no new package where systemd is the init, and changes no host-wide settings.
+- **Fail closed.** A `required` resource mode would run the same over-limit probes as `isolation_eval.systemd_scope()` at construction and refuse unless every limit is enforced. It would record the unit properties and measured results in the isolation provenance, so they are bound to the seal. Any failure would also refuse when the unit is created or killed.
+
+Where there is a writable delegated cgroup v2 subtree but no user manager (for example, a container with cgroup namespaces and delegation), a direct alternative applies:
+1. The host creates one child cgroup per worker.
+2. It writes `pids.max`, `memory.max`, `memory.swap.max` and `cpu.max`.
+3. The trusted launcher moves itself into the cgroup through `cgroup.procs` before `execv`.
+4. Cleanup writes `cgroup.kill` and removes the directory.
+
+### Evidence so far
+
+| Host | Unprivileged per-worker containment |
+|---|---|
+| This container | None. There is no user bus, the v2 hierarchy has only `hugetlb`, and v1 `pids` is writable only by root. **Blocked.** |
+| GitHub ubuntu-24.04 runner | **Enforced, unprivileged:** `TasksMax=8` (8 of 33 started), `MemoryMax=64M` (256 MiB was OOM-killed), `CPUQuota=20%` (0.21 measured). Bubblewrap is refused there, so **bubblewrap combined with a scope is not yet demonstrated anywhere**. |
+
+### Deployment prerequisites for evaluation
+
+A Linux host with all of the following:
+- cgroup v2 unified;
+- a systemd user manager for the worker's user (a login session or `loginctl enable-linger`, set by the operator);
+- `pids`, `memory` and `cpu` delegated to `user@.service` (the systemd default delegates `pids` and `memory`; `cpu` may need the operator's `Delegate=` drop-in);
+- unprivileged user namespaces permitted for bubblewrap.
+
+`RLIMIT_NPROC` is per-user and is **not** a substitute. Until 004C is demonstrated on such a host, untrusted execution stays prohibited.
+
 ## Not done (next slices)
 
-1. Optional bubblewrap wrapper plus a process-count limit, per the 004B recommendation above (needs founder approval: new system dependency).
+1. WEAVER 004C: per-worker aggregate limits. The proposal is below; demonstrate before claiming.
 2. Concurrent tracks. Execution is serialized today. Concurrency needs a scheduler and per-worker deadlines on one selector.
 3. Crash recovery: resuming or closing a session from an `OperationLog` left by a crashed host. The log is durable, but nothing reads it back into a live session yet.
 4. Authenticated remote workers (keys per spawn). Not needed while workers are local children.

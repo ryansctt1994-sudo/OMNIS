@@ -81,7 +81,8 @@ def injection(start):
 
 
 def forker(escape):
-    child = subprocess.Popen([sys.executable, '-I', '-S', '-c', 'import time; time.sleep(60)'],
+    token = sys.argv[2] if len(sys.argv) > 2 else ''  # lets the host find survivors by cmdline
+    child = subprocess.Popen([sys.executable, '-I', '-S', '-c', 'import time; time.sleep(60)  # ' + token],
                              start_new_session=escape, stdin=subprocess.DEVNULL,
                              stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     request({'pid': child.pid})  # reported through the journaled raw request
@@ -110,6 +111,17 @@ def probe():
         report['socket'] = True
     except OSError:
         report['socket'] = False
+    if len(sys.argv) > 3:  # host-supplied canary file and loopback port
+        try:
+            with open(sys.argv[2]) as f:
+                report['read_host_canary'] = f.read() == 'omnis-canary'
+        except OSError:
+            report['read_host_canary'] = False
+        try:
+            socket.create_connection(('127.0.0.1', int(sys.argv[3])), timeout=1).close()
+            report['reach_host_loopback'] = True
+        except OSError:
+            report['reach_host_loopback'] = False
     try:
         with open('probe.txt', 'w') as f:
             f.write('x')
