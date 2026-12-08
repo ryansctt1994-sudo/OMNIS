@@ -24,6 +24,7 @@ import sys
 import tempfile
 import time
 
+from containment import CONTAINMENT_MODES, Resources, ScopeBackend
 from execution import canonical
 from receipts import RecordedExecution, digest
 from research import Lead
@@ -468,16 +469,22 @@ def reconcile(events, receipt):
     finished one must not. The log ends with the single sealed event for this receipt.
     Returns the isolation provenance every spawn recorded and the seal commits to, or
     None for a WEAVER 004 log that recorded none.
+
+    Sealed-event shapes: WEAVER 004 (receipt only), 004B (+ isolation_sha256) and 004C
+    with containment (+ containment_sha256). Under containment every spawn carries the
+    sealed containment record, and a 'contained' event (the verified effective limits)
+    must precede any journal entry of that track and any 'finished' outcome.
     """
     tracks = {t['id']: t for t in receipt['report']['research']['tracks']}
     sealed = events[-1] if events else None
     if type(sealed) is not dict or sealed.get('kind') != 'sealed' or sealed.get('receipt_sha256') != digest(receipt):
         raise ValueError('log does not end with this receipt')
-    # WEAVER 004B binds one isolation provenance to the seal; WEAVER 004 logs carry none.
-    legacy = set(sealed) == {'kind', 'receipt_sha256'}
-    if not legacy and set(sealed) != {'kind', 'receipt_sha256', 'isolation_sha256'}:
+    extra = set(sealed) - {'kind', 'receipt_sha256'}
+    if extra not in (set(), {'isolation_sha256'}, {'isolation_sha256', 'containment_sha256'}):
         raise ValueError('invalid sealed event')
+    legacy, contained = not extra, 'containment_sha256' in extra
     isolation = None
+    verified = False
     current, last, done, entries = None, None, set(), []
     for event in events[:-1]:
         kind = event.get('kind')
@@ -492,15 +499,29 @@ def reconcile(events, receipt):
                 raise ValueError('spawn isolation differs from sealed isolation')
             else:
                 isolation = event['isolation']
+            verified = False
+            if not contained:
+                if 'containment' in event:
+                    raise ValueError('containment recorded but not sealed')
+            elif type(event.get('containment')) is not dict or digest(event['containment']) != sealed['containment_sha256']:
+                raise ValueError('spawn containment differs from sealed containment')
+        elif kind == 'contained':
+            if not contained or current is None or event.get('track') != current or verified or last is not None:
+                raise ValueError('invalid containment record in log')
+            verified = True
         elif kind == 'journal':
             if current is None or event['entry'].get('track') != current:
                 raise ValueError('journal entry outside its track')
+            if contained and not verified and event['entry'].get('kind') != 'close':
+                raise ValueError('journal entry before containment was verified')
             last = event['entry']
             entries.append(last)
         elif kind == 'outcome':
             outcome = event.get('outcome')
             if current is None or event.get('track') != current or outcome not in OUTCOMES or not last or last['kind'] != 'close':
                 raise ValueError('invalid outcome in log')
+            if contained and outcome == 'finished' and not verified:
+                raise ValueError('journal entry before containment was verified')
             track = tracks[current]
             marked = any(g.startswith(MARKER) for g in track['gaps'])
             if (marked if outcome == 'finished' else (track['status'], track['gaps']) != ('cancelled', [MARKER + outcome])):
@@ -514,6 +535,15 @@ def reconcile(events, receipt):
     if canonical(entries) != canonical(receipt['report']['journal']):
         raise ValueError('log and receipt journals differ')
     return isolation
+
+
+def boundary(events, receipt):
+    """Reconcile, then return the sealed execution boundary: isolation and containment records."""
+    isolation = reconcile(events, receipt)
+    found = None
+    if 'containment_sha256' in events[-1]:
+        found = next((e['containment'] for e in events if e.get('kind') == 'spawn'), None)
+    return {'isolation': isolation, 'containment': found}
 
 
 def _leads(values):
@@ -531,13 +561,19 @@ class Host:
     """Trusted host: one worker process per track, run sequentially."""
 
     def __init__(self, records, tracks, grants, log_path, total_budget=40, limits=Limits(),
-                 isolation='process'):
+                 isolation='process', containment='none', resources=None):
         if os.name != 'posix' or not hasattr(os, 'killpg'):
             raise RuntimeError('WEAVER 004 runtime requires POSIX process groups')
         if type(limits) is not Limits:
             raise TypeError('trusted Limits required')
-        # Decided before the log exists: a refused isolation mode leaves nothing behind.
+        if containment not in CONTAINMENT_MODES:
+            raise ValueError('unknown containment mode')
+        if containment == 'required' and type(resources) is not Resources:
+            raise TypeError('trusted Resources required for containment')
+        # Decided before the log exists: a refused isolation or containment mode leaves nothing
+        # behind. Each is verified separately; requesting both requires both.
         self._sandbox = Sandbox(isolation, limits)
+        self._containment = ScopeBackend(resources) if containment == 'required' else None
         tracks = tuple(tracks)
         self._run = RecordedExecution(records, tracks, grants, total_budget)
         self._tracks = {t.id: t for t in tracks}
@@ -565,19 +601,32 @@ class Host:
         track_deadline = time.monotonic() + limits.track_seconds
         def deadline():
             return min(time.monotonic() + limits.operation_seconds, track_deadline)
-        self._log.append({'kind': 'spawn', 'track': track_id, 'limits': asdict(limits),
-                          'worker': [Path(worker[0]).name, *worker[1:]],
-                          'isolation': self._sandbox.provenance})
+        spawn = {'kind': 'spawn', 'track': track_id, 'limits': asdict(limits),
+                 'worker': [Path(worker[0]).name, *worker[1:]], 'isolation': self._sandbox.provenance}
+        if self._containment:
+            spawn['containment'] = self._containment.provenance
+        self._log.append(spawn)
         workdir = tempfile.mkdtemp(prefix='omnis-worker-')
-        process, outcome, detail = None, 'finished', ''
+        process, contained, outcome, detail = None, None, 'finished', ''
+        usage = cleanup = None
         try:
             try:
-                process = subprocess.Popen(
-                    self._sandbox.command(workdir, list(worker)),
-                    stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
-                    cwd=workdir, env={}, close_fds=True, start_new_session=True)
+                command = self._sandbox.command(workdir, list(worker))
+                pipes = dict(stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+                             cwd=workdir, close_fds=True)
+                if self._containment:
+                    contained = self._containment.start(command, **pipes)
+                    process = contained.process
+                else:
+                    process = subprocess.Popen(command, env={}, start_new_session=True, **pipes)
             except OSError:
                 raise Failure('worker_exited', 'spawn failed') from None
+            if contained:
+                try:
+                    record = self._containment.verify(contained, deadline())
+                except RuntimeError:
+                    raise Failure('worker_exited', 'containment not verified') from None
+                self._log.append(dict(record, kind='contained', track=track_id))
             channel = Channel(process)
             channel.send({'type': 'start', 'track': asdict(track)}, deadline())
             while True:
@@ -605,14 +654,19 @@ class Host:
         except Failure as failure:
             outcome, detail = failure.outcome, failure.detail
         finally:
+            if contained is not None:
+                usage, cleanup = self._containment.stop(contained)
             if process is not None:
                 self._stop(process)
             shutil.rmtree(workdir, ignore_errors=True)
         if outcome != 'finished':
             self._run.finish(track_id, 'cancelled', gaps=[MARKER + outcome])
             self._sync()
-        self._log.append({'kind': 'outcome', 'track': track_id, 'outcome': outcome, 'detail': detail,
-                          'exit_status': None if process is None else process.returncode})
+        result = {'kind': 'outcome', 'track': track_id, 'outcome': outcome, 'detail': detail,
+                  'exit_status': None if process is None else process.returncode}
+        if self._containment:
+            result.update(usage=usage or {}, cleanup=cleanup or {'scope_killed': False, 'unit_gone': False})
+        self._log.append(result)
         self._outcomes[track_id] = outcome
         return outcome
 
@@ -624,6 +678,11 @@ class Host:
 
     def isolation(self):
         return json.loads(json.dumps(self._sandbox.provenance))
+
+    def containment(self):
+        if self._containment is None:
+            return {'mode': 'none'}
+        return json.loads(json.dumps(self._containment.provenance))
 
     def outcomes(self):
         return dict(self._outcomes)
@@ -637,8 +696,11 @@ class Host:
             if set(self._outcomes) != set(self._tracks):
                 raise ValueError('every track must run before sealing')
             receipt = self._run.seal()
-            self._log.append({'kind': 'sealed', 'receipt_sha256': digest(receipt),
-                              'isolation_sha256': digest(self._sandbox.provenance)})
+            sealed = {'kind': 'sealed', 'receipt_sha256': digest(receipt),
+                      'isolation_sha256': digest(self._sandbox.provenance)}
+            if self._containment:
+                sealed['containment_sha256'] = digest(self._containment.provenance)
+            self._log.append(sealed)
             self._sealed = (canonical(receipt), self._log.head)
         return json.loads(self._sealed[0]), self._sealed[1]
 

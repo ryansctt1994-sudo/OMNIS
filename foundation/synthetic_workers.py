@@ -136,6 +136,47 @@ def probe():
     finish('partial', gaps=['Isolation probe'])
 
 
+def spawn_many(count):
+    # Bounded: at most `count` sleeping children, all killed before reporting.
+    children = []
+    try:
+        for _ in range(min(count, 64)):
+            children.append(subprocess.Popen([sys.executable, '-I', '-S', '-c', 'import time; time.sleep(10)'],
+                                             stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                                             stderr=subprocess.DEVNULL))
+    except OSError:
+        pass
+    for child in children:
+        child.kill()
+        child.wait()
+    ask({'started': len(children) + 1})
+    finish('partial', gaps=['Synthetic process-count probe'])
+
+
+def aggregate_memory(count, megabytes):
+    # Each child writes `megabytes` and holds it; the aggregate is what a cgroup should bound.
+    code = f'import time; data = b"\\x01" * ({min(megabytes, 128)} * 1024 * 1024); time.sleep(10)'
+    children = [subprocess.Popen([sys.executable, '-I', '-S', '-c', code], stdin=subprocess.DEVNULL,
+                                 stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                for _ in range(min(count, 8))]
+    time.sleep(1.5)
+    alive = sum(child.poll() is None for child in children)
+    for child in children:
+        child.kill()
+        child.wait()
+    ask({'alive': alive, 'children': len(children)})
+    finish('partial', gaps=['Synthetic aggregate-memory probe'])
+
+
+def spin(seconds):
+    seconds = min(seconds, 2.0)
+    started, cpu = time.monotonic(), time.process_time()
+    while time.monotonic() - started < seconds:
+        pass
+    ask({'share': round((time.process_time() - cpu) / seconds, 3)})
+    finish('partial', gaps=['Synthetic CPU probe'])
+
+
 def main():
     behavior = sys.argv[1]
     if behavior == 'exit_before_start':
@@ -188,6 +229,12 @@ def main():
         forker(True)
     elif behavior == 'probe':
         probe()
+    elif behavior == 'spawn_many':
+        spawn_many(int(sys.argv[2]))
+    elif behavior == 'aggregate_memory':
+        aggregate_memory(int(sys.argv[2]), int(sys.argv[3]))
+    elif behavior == 'spin':
+        spin(float(sys.argv[2]))
     else:
         raise SystemExit(2)
 
