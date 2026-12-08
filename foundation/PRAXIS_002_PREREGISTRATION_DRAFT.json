@@ -1,0 +1,78 @@
+{
+ "analysis": {
+  "bootstrap": 2000,
+  "cluster": "question",
+  "comparisons": [
+   [
+    "D",
+    "A"
+   ],
+   [
+    "D",
+    "C"
+   ],
+   [
+    "B",
+    "A"
+   ],
+   [
+    "C",
+    "A"
+   ]
+  ],
+  "correction": "holm",
+  "interval": 0.95,
+  "primary": "fully_supported",
+  "sensitivity": "complete_and_supported"
+ },
+ "arms": {
+  "A": {
+   "governance": false,
+   "memory": false,
+   "name": "single agent",
+   "planner": false
+  },
+  "B": {
+   "governance": false,
+   "memory": true,
+   "name": "single agent + memory",
+   "planner": false
+  },
+  "C": {
+   "governance": false,
+   "memory": false,
+   "name": "multi-agent",
+   "planner": true
+  },
+  "D": {
+   "governance": true,
+   "memory": false,
+   "name": "governed OMNIS",
+   "planner": true
+  }
+ },
+ "authorization": "TO BE SET: founder authorization record",
+ "budget": {
+  "cost_usd": 0.05,
+  "seconds": 30.0,
+  "tokens": 20000,
+  "tool_calls": 12
+ },
+ "code_sha256": "5d3b04240a6f140d1850bffb4555a5c94e9a17f89619887a7dc88985fbe5677e",
+ "cost_cap_usd": "TO BE SET: phase cap approved by the founder",
+ "deviations": [],
+ "frozen": false,
+ "held_out_sha256": "TO BE SET: commitment published before the run, opened after it",
+ "model": "TO BE SET: provider, exact model version and sampling (PRAXIS_002_LIVE_PROPOSAL.md)",
+ "order": "per-run seeded permutation of questions; arms interleaved per question in a seeded order; memory (arm B) empty at the start of each run",
+ "primary_metric": "Proportion of held-out attempts answered responsively with every substantive claim independently supported; unanswerable questions succeed only by abstaining.",
+ "questions_sha256": "TO BE SET: digest of the held-out set, supplied by its independent controller",
+ "runs": 3,
+ "schema": "omnis-praxis-002-v1",
+ "scorer": "TO BE SET: independent human raters",
+ "seed": 7,
+ "snapshot_sha256": "TO BE SET: digest of the frozen source snapshot for the held-out set",
+ "split": "held_out",
+ "status": "DRAFT - not frozen, not approved, not for a held-out run",
+ "stopping_rule": "All (arm, question, run) attempts are made once; no early stopping; no reruns; interrupted attempts are recorded as failed; attempts beyond the phase cost cap are not_run."
+}

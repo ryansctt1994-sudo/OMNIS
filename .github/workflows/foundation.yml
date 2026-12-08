@@ -1,0 +1,30 @@
+name: Foundation regression
+on:
+  push:
+    branches: [main, 'foundation/**']
+  pull_request:
+    branches: [main, 'foundation/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install evidence dependencies
+        run: python -m pip install -r foundation/requirements-evidence.txt
+      - name: Install optional WEAVER isolation tool (bubblewrap)
+        run: sudo apt-get update -q && sudo apt-get install -y --no-install-recommends bubblewrap
+      - name: Report measured worker isolation and cgroup capability (informational)
+        run: python foundation/isolation_eval.py
+      - name: Run public synthetic regression suite
+        run: python -m unittest discover -s foundation -v
+      - name: Report isolation and containment acceptance (executed / passed / skipped)
+        run: python foundation/isolation_status.py
