@@ -281,3 +281,17 @@ James Davis and the WEAVER OS team may be invited to review, subject to their ag
 ## Draft preregistration
 
 `PRAXIS_002_PREREGISTRATION_DRAFT.json` comes from `praxis.preregistration_draft`. It is unfrozen and marked DRAFT. The held-out digests, model, raters, phase cap and authorization are `TO BE SET`, so `run_experiment` refuses it. The live-model parameters are proposed separately in `PRAXIS_002_LIVE_PROPOSAL.md`.
+
+## Founder decisions recorded (after PR #7 review)
+
+1. The completeness reading (`complete_and_supported`) is accepted as a preregistered secondary outcome alongside the unchanged primary metric.
+2. The Phase 0 planning parameters are accepted (`praxis.PHASE0`). They are not yet an authorization to spend:
+   - the 11 development questions, across all four arms;
+   - 44 attempts;
+   - US$0.045 maximum per attempt;
+   - US$1.98 maximum reserved for attempts;
+   - US$2 absolute phase ceiling.
+3. Arm D's exact-quotation verifier is frozen as the experimental baseline. Semantic verification is recorded as a separate future initiative, `LOGOS_001.md`, and is not implemented.
+4. The protocol is not frozen until the provider, model, data handling and held-out custody are settled.
+
+An architecture-neutral summary for potential external review is in `PRAXIS_002_METHOD_SUMMARY.md`. It has not been transmitted.
