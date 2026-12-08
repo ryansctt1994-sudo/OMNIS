@@ -285,8 +285,21 @@ class ScopeTests(unittest.TestCase):
 
     def test_aggregate_memory_enforced_across_descendants(self):
         # Four children of 48 MiB each: every one fits its own rlimit, but not the 64 MiB aggregate.
-        self.assertEqual(self.host.run('a', [WORKERS, 'aggregate_memory', '4', '48']), 'finished')
-        self.assertLess(self.request_of('a')['alive'], 4)
+        # Near the limit, with no swap, the kernel reclaims file pages (interpreter code) before it
+        # OOM-kills, which can stall the tree for seconds. This test asserts the bound, not speed,
+        # so it uses wider deadlines than the shared host.
+        with tempfile.TemporaryDirectory() as d:
+            host = Host(*fixture(), Path(d) / 'log', total_budget=8, containment='required', resources=SMALL,
+                        limits=Limits(operation_seconds=20.0, track_seconds=30.0))
+            try:
+                self.assertEqual(host.run('a', [WORKERS, 'aggregate_memory', '4', '48']), 'finished')
+                request = json.loads(next(e['request'] for e in host.report()['journal'] if e['track'] == 'a'))
+                self.assertLess(request['alive'], 4)
+                outcome = next(e for e in verify_log(Path(d) / 'log') if e['kind'] == 'outcome')
+                self.assertLessEqual(outcome['usage'].get('memory.peak', 0), SMALL.memory_bytes)
+                self.assertGreaterEqual(outcome['usage'].get('memory.events.oom_kill', 1), 1)
+            finally:
+                host.close()
 
     def test_cpu_quota_enforced(self):
         self.assertEqual(self.host.run('a', [WORKERS, 'spin', '1.0']), 'finished')
