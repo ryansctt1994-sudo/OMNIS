@@ -197,7 +197,7 @@ With no wrapper, the runner's measurement matches this container: host file read
 
 On the runner, cgroup v2 is unified, with cpuset/cpu/io/memory/pids controllers and a systemd user bus. The job's own cgroup is not writable. Whether a transient user scope actually enforces a task limit is now **measured**, not inferred: `isolation_eval.py` records this under `cgroups.systemd_scope`, with `TasksMax=8` and a 32-child attempt.
 
-### Resource containment: process count is still a blocker here
+### Resource containment at WEAVER 004B (historical; addressed by WEAVER 004C below)
 
 | Mechanism | This container | Verdict |
 |---|---|---|
@@ -206,7 +206,7 @@ On the runner, cgroup v2 is unified, with cpuset/cpu/io/memory/pids controllers 
 | `systemd-run --user -p TasksMax=` | No user bus here; measured on CI by `isolation_eval.py` | Unavailable here |
 | `RLIMIT_NPROC` | Counts all of the real user's processes system-wide | **Not equivalent** to per-worker containment |
 
-**Per-worker process-count and aggregate memory/CPU limits are therefore not enforced.** Per-process rlimits bound each process's CPU, memory and files, and the PID namespace ensures every descendant dies with the sandbox. A worker can still start many processes until its deadline. `isolation_eval.py` reports a read-only cgroup capability record (`cgroups` key) on any host; CI prints it for GitHub's runner. The smallest effective next step, on a host with cgroup v2 delegation (systemd user session or a delegated subtree), is one child cgroup per worker with `pids.max`, `memory.max` and `cpu.max`, removed after the group kill. Until that is demonstrated, process count remains an open exposure.
+**Per-worker process-count and aggregate memory/CPU limits are therefore not enforced.** Per-process rlimits bound each process's CPU, memory and files, and the PID namespace ensures every descendant dies with the sandbox. A worker can still start many processes until its deadline. `isolation_eval.py` reports a read-only cgroup capability record (`cgroups` key) on any host; CI prints it for GitHub's runner. The smallest effective next step, on a host with cgroup v2 delegation (systemd user session or a delegated subtree), is one child cgroup per worker with `pids.max`, `memory.max` and `cpu.max`, removed after the group kill. Until that is demonstrated, process count remains an open exposure. *WEAVER 004C implements and validates that step with systemd user scopes on the GitHub runner. It remains unavailable in this container.*
 
 ### Deadline semantics (unchanged, restated)
 
@@ -216,63 +216,126 @@ Communication deadlines bound each exchange with the worker. They are computed a
 
 - The Linux kernel (namespaces are kernel attack surface; this is not VM isolation).
 - The host user is unprivileged, or at least lacks `CAP_SYS_RESOURCE`.
-- `/usr` contents are acceptable for workers to read.
+- The interpreter, its mapped shared objects and its standard library are acceptable for workers to read. Since the review gate, `/usr` is no longer bound.
 - bubblewrap itself.
-- The host's PATH resolves the intended `bwrap`.
-- Process-count limits are absent (above).
+- The host's PATH resolves the intended `bwrap`, `systemd-run` and `systemctl`.
+- With `containment='required'`: systemd's user manager and the kernel's cgroup v2 controllers. Without it, process count and aggregate memory and CPU are not limited per worker.
 - Workers in this repository are synthetic. **No live model or untrusted program has been run.**
 
-## WEAVER 004C proposal: resource containment (not implemented)
+## WEAVER 004C: aggregate resource containment (implemented, optional)
 
-Four layers are kept distinct:
-- process execution (implemented);
-- namespace isolation (implemented, optional, host-dependent);
-- aggregate resource containment (**not implemented**);
-- authorization to run untrusted code (**not granted**).
+Four properties are kept distinct, and each is recorded and reported on its own:
 
-The first two do not establish the last two.
+| Property | How it is obtained | Status |
+|---|---|---|
+| Process execution | `Host` default: one process per track, rlimits, deadlines, process-group kill | Implemented |
+| Namespace isolation | `isolation='bubblewrap'` or `'required'` (WEAVER 004B) | Implemented; validated in the development container, refused on the GitHub runner |
+| Aggregate resource containment | `containment='required', resources=Resources(...)` | Implemented; **validated on the GitHub runner**, unavailable in the development container |
+| Combined containment | Both of the above on one `Host` | Implemented; **not demonstrated on any host** |
 
-### Smallest effective method: a transient systemd user scope per worker
+Authorization for untrusted or model-generated code is separate again, and is **not granted**.
 
-Wrap each worker command with:
+### Design
 
-```
-systemd-run --user --scope --quiet --unit omnis-<random> -p TasksMax=N -p MemoryMax=M -p MemorySwapMax=0 -p CPUQuota=Q
-```
+`Host(..., containment='required', resources=Resources(tasks, memory_bytes, cpu_percent))` runs every worker in its own transient systemd user scope.
 
-The wrapper goes outside bubblewrap and the rlimit launcher.
+- **Scope properties:** `TasksMax`, `MemoryMax`, `MemorySwapMax=0`, `CPUQuota`, `OOMPolicy=continue`.
+- **The trusted gate (`containment.GATE`).** It runs first inside the scope, outside bubblewrap:
+  - it reads its own cgroup v2 path from `/proc/self/cgroup`;
+  - it reads the kernel's `pids.max`, `memory.max`, `memory.swap.max` and `cpu.max`;
+  - it writes them on a private pipe;
+  - it `execve`s the sandbox and worker with an empty environment **only if they equal the request**. Otherwise it exits 70 and nothing else runs.
+- **The host checks independently.** It validates the report (exact fields, absolute cgroup path without `..`, exact values), re-reads the same four files itself, and logs a `contained` event. Only then does it send the worker's first frame. A failed check gives the outcome `worker_exited` with "containment not verified".
+- **Order of wrappers:** `systemd-run scope → gate → bubblewrap (if isolation) → rlimit launcher → worker`.
+- **Stopping a worker.** The host:
+  1. reads usage (`cpu.stat` usage, throttled time, `memory.peak`, `pids.peak`, OOM events);
+  2. runs `systemctl --user kill --signal=SIGKILL` on the scope, which kills every process in the cgroup, `setsid` descendants included;
+  3. confirms cleanup when the cgroup directory disappears, or, if no cgroup was verified, when systemd reports the unit inactive.
+  The usage and `cleanup` record go into the outcome event.
+- **Fail closed at construction.** All of the following must hold:
+  - `systemd-run` and `systemctl` are present;
+  - cgroup v2 is mounted;
+  - systemd answers `--version`;
+  - a **bounded over-limit preflight** in a real scope passes. It starts `tasks + 8` children and checks that at most `tasks` start. It writes `min(2×, +64 MiB)` of memory in a child and checks that the child is killed. It spins for 0.5 s and checks that the CPU share is at most `1.5 × quota + 0.05`. It also checks that the scope is gone afterwards.
 
-- **Descendants.** Every descendant, including `setsid` escapees, stays in the scope's cgroup: a process cannot leave its cgroup without write access to another cgroup.
-- **Termination.** `systemctl --user kill --signal=SIGKILL omnis-<random>` (`cgroup.kill`), then confirm the unit is gone.
-- **Requirements met.** It is unprivileged, needs no new package where systemd is the init, and changes no host-wide settings.
-- **Fail closed.** A `required` resource mode would run the same over-limit probes as `isolation_eval.systemd_scope()` at construction and refuse unless every limit is enforced. It would record the unit properties and measured results in the isolation provenance, so they are bound to the seal. Any failure would also refuse when the unit is created or killed.
+  Anything else refuses before the log exists. There is no fallback to uncontained execution.
+- **`OOMPolicy=continue`.** Found on the runner: systemd 255 applies `OOMPolicy=stop` to scopes by default, so one OOM kill stopped the whole scope. With `continue`, the kernel kills the offending process and the worker receives a structured outcome. Memory stays bounded either way.
 
-Where there is a writable delegated cgroup v2 subtree but no user manager (for example, a container with cgroup namespaces and delegation), a direct alternative applies:
-1. The host creates one child cgroup per worker.
-2. It writes `pids.max`, `memory.max`, `memory.swap.max` and `cpu.max`.
-3. The trusted launcher moves itself into the cgroup through `cgroup.procs` before `execv`.
-4. Cleanup writes `cgroup.kill` and removes the directory.
+### Provenance and binding
 
-### Evidence so far
+| Record | Where | Bound by |
+|---|---|---|
+| Containment configuration: backend, systemd version, requested `Resources`, unit properties, cgroup root, preflight measurements | `containment` in every `spawn` event; `Host.containment()` | `containment_sha256` in the `sealed` event |
+| Verified effective limits and cgroup path per worker | `contained` event | log hash chain |
+| CPU and memory usage, and cleanup outcome per worker | `outcome` event (`usage`, `cleanup`) | log hash chain |
 
-| Host | Unprivileged per-worker containment |
+`reconcile` requires every spawn's containment to match the sealed digest. It requires the `contained` event before any journal operation and before a `finished` outcome, and rejects containment that is recorded but not sealed. `boundary(events, receipt)` returns `{'isolation': ..., 'containment': ...}`.
+
+Backward compatibility: with the default `containment='none'`, the spawn, outcome and seal shapes are exactly those of WEAVER 004B, and WEAVER 004 logs still reconcile. The receipt format `omnis-execution-receipt-v1` is unchanged.
+
+**Digests to retain independently, for verification:**
+- the receipt digest (`digest(receipt)`);
+- the operation-log head returned by `Host.seal()`.
+
+The head commits to the isolation and containment records, every verified limit and every cleanup outcome. The receipt alone attests none of these.
+
+### Acceptance tests (`test_containment.py`, 20 tests; written before the implementation)
+
+| Group | Tests | Development container | GitHub runner (`c9abc7c`) |
+|---|---|---|---|
+| Portable: validation, unknown mode, default shape unchanged, missing systemd, failed scope creation, no cgroup v2, combined requires both, gate executes only after verifying, gate refuses incorrect or missing limits (10 cases, including each controller unavailable), gate refuses v1-only membership, exact report, containment bound to the seal | 12 | 12 passed | 12 passed |
+| Scope: preflight measured and recorded, process count on the worker tree, aggregate memory across descendants, CPU quota, `setsid` descendants removed with the scope, incorrect effective limits refuse the worker (it never starts), governance, receipts and provenance preserved | 7 | skipped (no cgroup v2 unified hierarchy) | **7 passed** |
+| Combined (bubblewrap + scope) | 1 | skipped (no scope) | skipped (bubblewrap refused) |
+
+Full suite, development container: 142 discovered, 134 passed, 8 skipped. GitHub runner at `c9abc7c`: 142 discovered, **132 passed, 10 skipped**, 0 failed. `isolation_status.py` reports, for the runner: namespace isolation NO (9 skipped), aggregate containment **yes** (19/19), combined NO (1 skipped).
+
+All workloads are bounded: at most 64 sleeping children, at most 8 × 128 MiB, at most 2 s of spinning. Each one stays inside limits that the test itself sets.
+
+### Combined containment: blocker
+
+No available host provides both capabilities:
+- the development container has bubblewrap but no systemd user manager or unified cgroup v2;
+- the GitHub runner has delegated user scopes, but AppArmor refuses unprivileged user namespaces to bubblewrap.
+
+Making either work would mean changing host security policy or using privilege, both of which are excluded. **Combined containment is therefore unverified.** `CombinedTests` will run, rather than skip, on a host that meets the specification below.
+
+### Reference-host specification (same-host validation)
+
+A dedicated Linux machine or VM, not shared with production, with:
+
+| Requirement | Check |
 |---|---|
-| This container | None. There is no user bus, the v2 hierarchy has only `hugetlb`, and v1 `pids` is writable only by root. **Blocked.** |
-| GitHub ubuntu-24.04 runner | **Enforced, unprivileged:** `TasksMax=8` (8 of 33 started), `MemoryMax=64M` (256 MiB was OOM-killed), `CPUQuota=20%` (0.21 measured). Bubblewrap is refused there, so **bubblewrap combined with a scope is not yet demonstrated anywhere**. |
+| Linux ≥ 5.15 (≥ 6.1 adds `pids.peak`), x86_64 or arm64 | `uname -r` |
+| cgroup v2 unified hierarchy only | `test -f /sys/fs/cgroup/cgroup.controllers` and `stat -fc %T /sys/fs/cgroup` = `cgroup2fs` |
+| systemd ≥ 253 (`OOMPolicy` on scopes) with a running user manager for the test user (login session, or the operator's `loginctl enable-linger <user>`) | `systemctl --user is-system-running`; `systemd-run --version` |
+| `pids`, `memory` and `cpu` delegated to the user manager (systemd's default delegates `pids` and `memory`; `cpu` may need the operator's `Delegate=cpu cpuset io memory pids` drop-in for `user@.service`) | `cat /sys/fs/cgroup/user.slice/user-$(id -u).slice/user@$(id -u).service/cgroup.controllers` lists `cpu memory pids` |
+| Swap accounting present (`memory.swap.max` exists) | the file exists in the user service's cgroup |
+| Unprivileged user namespaces allowed for bubblewrap: not restricted by AppArmor, or a distribution-provided bwrap profile is in place, as an operator decision on that dedicated host | `bwrap --unshare-all --die-with-parent --ro-bind / / true` succeeds as the test user |
+| bubblewrap ≥ 0.8 | `bwrap --version` |
+| CPython 3.13, the repository checked out, a non-root test user | `python3 --version`; `id -u` ≠ 0 |
 
-### Deployment prerequisites for evaluation
+Examples that should meet this by default:
+- Debian 12 with a newer systemd from backports;
+- Fedora 39 or later;
+- Ubuntu 24.04 with the operator's AppArmor bwrap profile.
 
-A Linux host with all of the following:
-- cgroup v2 unified;
-- a systemd user manager for the worker's user (a login session or `loginctl enable-linger`, set by the operator);
-- `pids`, `memory` and `cpu` delegated to `user@.service` (the systemd default delegates `pids` and `memory`; `cpu` may need the operator's `Delegate=` drop-in);
-- unprivileged user namespaces permitted for bubblewrap.
+None has been provisioned. Doing so is the founder's decision.
 
-`RLIMIT_NPROC` is per-user and is **not** a substitute. Until 004C is demonstrated on such a host, untrusted execution stays prohibited.
+### Commands for authorized same-host validation
+
+Run as the non-root test user, from the repository root:
+
+```
+python3 foundation/isolation_eval.py > capability.json    # read-only discovery plus scope evidence
+python3 -m unittest discover -s foundation -v               # full regression
+python3 foundation/isolation_status.py --require             # exits 1 if any acceptance test skipped or failed
+```
+
+Combined containment counts as demonstrated only when `isolation_status.py --require` exits 0 on that host, with `Combined containment ... Validated on this host: yes`, and the logs and `capability.json` are retained with the commit hash.
 
 ## Not done (next slices)
 
-1. WEAVER 004C: per-worker aggregate limits. The proposal is below; demonstrate before claiming.
+1. Same-host validation of combined containment on a reference host (above).
 2. Concurrent tracks. Execution is serialized today. Concurrency needs a scheduler and per-worker deadlines on one selector.
 3. Crash recovery: resuming or closing a session from an `OperationLog` left by a crashed host. The log is durable, but nothing reads it back into a live session yet.
 4. Authenticated remote workers (keys per spawn). Not needed while workers are local children.
