@@ -247,8 +247,10 @@ class ScopeBackend:
 
     @staticmethod
     def properties(resources):
+        # OOMPolicy=continue: an aggregate-memory OOM kill removes the offending process (the kernel's
+        # choice) and the worker gets a structured outcome, instead of systemd stopping the scope.
         return [f'TasksMax={resources.tasks}', f'MemoryMax={resources.memory_bytes}', 'MemorySwapMax=0',
-                f'CPUQuota={resources.cpu_percent}%']
+                f'CPUQuota={resources.cpu_percent}%', 'OOMPolicy=continue']
 
     def command(self, unit, report_fd, inner):
         """systemd-run scope -> trusted gate -> inner (the sandbox/launcher command)."""
@@ -317,12 +319,13 @@ class ScopeBackend:
         resources = self.expected
         contained = self.start([interpreter(), '-I', '-S', '-c', PROBE, str(resources.tasks),
                                 str(resources.memory_bytes), str(self.PROBE_CPU_SECONDS)],
-                               stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+                               stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                                close_fds=True)
+        err = b''
         try:
             try:
                 record = self.verify(contained, time.monotonic() + 30)
-                out, _ = contained.process.communicate(timeout=60)
+                out, err = contained.process.communicate(timeout=60)
             except subprocess.TimeoutExpired:
                 raise RuntimeError('containment preflight timed out; refusing to run') from None
         finally:
@@ -332,8 +335,9 @@ class ScopeBackend:
             except (ProcessLookupError, PermissionError):
                 pass
             contained.process.wait()
-            if contained.process.stdout:
-                contained.process.stdout.close()
+            for stream in (contained.process.stdout, contained.process.stderr):
+                if stream:
+                    stream.close()
         try:
             lines = out.decode().strip().splitlines()
             if contained.process.returncode != 0 or len(lines) != 1:
@@ -345,7 +349,9 @@ class ScopeBackend:
                     'cpu': cpu['share'] <= resources.cpu_percent / 100 * 1.5 + 0.05,
                     'cleanup': cleanup['unit_gone'] is True}
         except (ValueError, KeyError, TypeError, RecursionError):
-            raise RuntimeError('containment preflight did not complete; refusing to run') from None
+            detail = err.decode(errors='replace').strip().splitlines()[-1:] or ['no stderr']
+            raise RuntimeError(f'containment preflight did not complete (exit {contained.process.returncode}: '
+                               f'{detail[0][:200]}); refusing to run') from None
         failed = sorted(k for k, ok in held.items() if not ok)
         if failed:
             raise RuntimeError('containment preflight failed: ' + ', '.join(failed) + '; refusing to run')
