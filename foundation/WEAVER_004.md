@@ -291,6 +291,19 @@ Full suite, development container: 142 discovered, 134 passed, 8 skipped. GitHub
 
 All workloads are bounded: at most 64 sleeping children, at most 8 × 128 MiB, at most 2 s of spinning. Each one stays inside limits that the test itself sets.
 
+### Effective-limit evidence (GitHub runner, `f1ebd1d`, systemd 255.4, uid 1001)
+
+The `isolation_eval.py` record (`containment` key) for `Resources(tasks=8, memory_bytes=64 MiB, cpu_percent=20)`:
+
+| Limit | Kernel value read by gate and host | Over-limit probe | Result |
+|---|---|---|---|
+| Process count | `pids.max` = 8 | 16 attempted | **8 started** |
+| Memory, no swap | `memory.max` = 67108864, `memory.swap.max` = 0 | 128 MiB written by a child | **killed (exit -9)** |
+| CPU | `cpu.max` = 20000 100000 | 0.5 s busy loop | **0.212 of a CPU** |
+| Cleanup | n/a | scope after the probe exited | **unit gone** |
+
+In the preflight, `scope_killed` is false and `usage` is empty because the probe had already exited and systemd had collected the scope. For workers stopped while they are running, both are recorded in the outcome event, and the scope tests assert that the unit is gone.
+
 ### Combined containment: blocker
 
 No available host provides both capabilities:
