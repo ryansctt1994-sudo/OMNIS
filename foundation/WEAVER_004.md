@@ -231,7 +231,7 @@ Four properties are kept distinct, and each is recorded and reported on its own:
 | Process execution | `Host` default: one process per track, rlimits, deadlines, process-group kill | Implemented |
 | Namespace isolation | `isolation='bubblewrap'` or `'required'` (WEAVER 004B) | Implemented; validated in the development container, refused on the GitHub runner |
 | Aggregate resource containment | `containment='required', resources=Resources(...)` | Implemented; **validated on the GitHub runner**, unavailable in the development container |
-| Combined containment | Both of the above on one `Host` | Implemented; **not demonstrated on any host** |
+| Combined containment | Both of the above on one `Host` | Implemented; **validated on the reference host** (disposable runner plus bwrap-only AppArmor profile); not shown on the default runner or in the development container |
 
 Authorization for untrusted or model-generated code is separate again, and is **not granted**.
 
@@ -311,13 +311,29 @@ The `isolation_eval.py` record (`containment` key) for `Resources(tasks=8, memor
 
 In the preflight, `scope_killed` is false and `usage` is empty because the probe had already exited and systemd had collected the scope. For workers stopped while they are running, both are recorded in the outcome event, and the scope tests assert that the unit is gone.
 
-### Combined containment: blocker
+### Combined containment: validated on the reference host (`e422e42`)
+
+Workflow `reference-host.yml`, run 48153681643, on GitHub's disposable ubuntu-24.04 VM (kernel 7.0.0-1020-azure, systemd 255.4, bubblewrap 0.9.0, uid 1001, unprivileged):
+
+- **Before configuration:** `check.sh` passed every requirement except "bubblewrap creates namespaces unprivileged".
+- **Operator step (founder-authorized):** loaded `reference-host/omnis-bwrap.apparmor`, which grants user namespaces to `/usr/bin/bwrap` only. `kernel.apparmor_restrict_unprivileged_userns` read 1 before and after, and an unconfined `unshare --user` was still refused.
+- **After configuration:** `check.sh` passed every requirement.
+- **Full suite:** 142 discovered, **142 passed, 0 skipped, 0 failed**.
+- **`isolation_status.py --require`** exited 0:
+  - namespace isolation 14/14;
+  - aggregate containment 19/19;
+  - **combined containment 1/1**: `isolation='required'` and `containment='required'` together; the worker tree was held to 8 processes; the sealed log binds both records.
+- **Bubblewrap candidate in `isolation_eval.py`:** no host file read or create, no loopback or resolver, host processes invisible, no `setsid` escape, 24.7 ms median start-up. The capability report is kept as the run's artifact.
+
+**Scope of this result.** It was demonstrated on one disposable VM type with synthetic, bounded workloads. It is not a claim about other kernels or distributions, about adversarial code or about side channels. It does not authorize untrusted or model-generated execution, which remains a separate founder decision.
+
+### Combined containment: why the development container and default runner cannot show it
 
 No available host provides both capabilities:
 - the development container has bubblewrap but no systemd user manager or unified cgroup v2;
 - the GitHub runner has delegated user scopes, but AppArmor refuses unprivileged user namespaces to bubblewrap.
 
-Making either work would mean changing host security policy or using privilege, both of which are excluded. **Combined containment is therefore unverified.** `CombinedTests` will run, rather than skip, on a host that meets the specification below.
+Making either work would mean changing host security policy or using privilege, both of which are excluded. Neither host can show combined containment by itself. The reference-host workflow above applies the documented operator step to a disposable runner.
 
 ### Reference-host specification (same-host validation)
 
@@ -339,7 +355,7 @@ Examples that should meet this by default:
 - Fedora 39 or later;
 - Ubuntu 24.04 with the operator's AppArmor bwrap profile.
 
-None has been provisioned. Doing so is the founder's decision.
+The founder authorized using GitHub's disposable runner as the reference host (`.github/workflows/reference-host.yml`). No other host has been provisioned.
 
 ### Commands for authorized same-host validation
 
@@ -355,7 +371,7 @@ Combined containment counts as demonstrated only when `isolation_status.py --req
 
 ## Not done (next slices)
 
-1. Same-host validation of combined containment on a reference host (above).
+1. Repeat the reference-host validation on a second, non-GitHub host (another distribution or kernel) before relying on combined containment generally.
 2. Concurrent tracks. Execution is serialized today. Concurrency needs a scheduler and per-worker deadlines on one selector.
 3. Crash recovery: resuming or closing a session from an `OperationLog` left by a crashed host. The log is durable, but nothing reads it back into a live session yet.
 4. Authenticated remote workers (keys per spawn). Not needed while workers are local children.
