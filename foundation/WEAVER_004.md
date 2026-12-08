@@ -174,13 +174,13 @@ The sandbox also has a private `/tmp`, `/proc` and `/dev`, the single worker scr
 | Memory exhaustion, hang, flood, garbage and crash stay structured; sessions still seal and reconcile | `test_exhaustion_and_failures_stay_structured` | pass |
 | Governance, receipts and log reconciliation identical under isolation | `test_governance_and_receipts_unchanged_under_isolation` | pass |
 
-Environment: Ubuntu 24.04 container, Linux 6.18, CPython 3.13.18, bubblewrap 0.9.0. Full suite 122/122 as root; `test_isolation` and `test_runtime` 28/28 as `nobody`. Without bwrap on `PATH`, 9 isolation tests skip; the 5 that need no bwrap still run.
+Environment: Ubuntu 24.04 container, Linux 6.18, CPython 3.13.18, bubblewrap 0.9.0. Full suite 122 run, 122 passed, 0 skipped as root (bubblewrap working here); `test_isolation` and `test_runtime` 28/28 as `nobody`. Without bwrap on `PATH`, 9 isolation tests skip; the 5 that need no bwrap still run.
 
 **A green regression run is not isolation validation.** `isolation_status.py` runs in CI after the suite. It reports isolation tests executed, passed, failed and skipped, writes the result to the job summary, and raises a warning annotation when any test is skipped. With `--require` it fails the run when anything is skipped.
 
 ### GitHub runner (ubuntu-24.04, uid 1001): bubblewrap refused, fail-closed confirmed; delegated user scopes work
 
-CI installs bubblewrap 0.9.0. Ubuntu 24.04 restricts unprivileged user namespaces through AppArmor, so bwrap fails while creating the sandbox loopback interface: `bwrap: loopback: Failed RTM_NEWADDR: Operation not permitted`. The runtime therefore refuses the `bubblewrap` and `required` modes, as designed. The 7 bubblewrap-dependent tests skip and the remaining 111 pass. The isolation guarantees are **not** demonstrated on the runner.
+CI installs bubblewrap 0.9.0. Ubuntu 24.04 restricts unprivileged user namespaces through AppArmor, so bwrap fails while creating the sandbox loopback interface: `bwrap: loopback: Failed RTM_NEWADDR: Operation not permitted`. The runtime therefore refuses the `bubblewrap` and `required` modes, as designed. CI result on `ac1de19`: 122 tests discovered, **113 passed, 9 skipped, 0 failed**. All 9 skips are bubblewrap-dependent isolation tests. `isolation_status.py` reports 14 isolation tests: 5 executed and passed, 9 skipped, isolation validated **NO**. The isolation guarantees are **not** demonstrated on the runner.
 
 Making them pass there would require one of:
 - lifting `kernel.apparmor_restrict_unprivileged_userns`;

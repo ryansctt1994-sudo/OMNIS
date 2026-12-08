@@ -150,9 +150,14 @@ def filesystem_binds():
     """
     python = interpreter()
     run = subprocess.run([python, '-I', '-S', '-c', FILES_PROBE], capture_output=True, timeout=30, env={})
-    if run.returncode:
-        raise RuntimeError('isolation unavailable: interpreter file probe failed; refusing to run')
-    found = json.loads(run.stdout)
+    try:
+        if run.returncode:
+            raise ValueError
+        found = json.loads(run.stdout)
+        if type(found) is not dict or type(found.get('mapped')) is not list:
+            raise ValueError
+    except (ValueError, RecursionError):
+        raise RuntimeError('isolation unavailable: interpreter file probe failed; refusing to run') from None
     binds = []
     libraries = sorted({os.path.realpath(found[k]) for k in ('stdlib', 'platstdlib')})
     for directory in libraries:
