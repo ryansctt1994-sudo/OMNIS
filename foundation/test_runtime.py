@@ -176,4 +176,132 @@ class RuntimeTests(unittest.TestCase):
             with self.assertRaises(ValueError): Limits(**bad)
 
 
+
+@unittest.skipUnless(POSIX, 'POSIX process groups required')
+class WeaverCrossReviewTests(unittest.TestCase):
+    """Cross-review of PR #3: log writes, spawn failure, sealing, lifecycle reconciliation."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.dir = Path(self.tmp.name)
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def host(self, name='log'):
+        return Host(*fixture(), self.dir / name, total_budget=8, limits=FAST)
+
+    def test_short_writes_completed_and_failed_writes_poison_log(self):
+        from unittest.mock import patch
+        from runtime import OperationLog
+        real = os.write
+        log = OperationLog(self.dir / 'short')
+        with patch('runtime.os.write', lambda fd, data: real(fd, bytes(data[:7]))):
+            head = log.append({'kind': 'x'})
+        self.assertEqual(verify_log(self.dir / 'short', head), [{'kind': 'x'}])
+        log.close()
+        for failing in ('runtime.os.fsync', 'runtime.os.write'):
+            with self.subTest(failing=failing):
+                log = OperationLog(self.dir / failing)
+                head = log.append({'kind': 'x'})
+                with patch(failing, side_effect=OSError(5, 'EIO')):
+                    with self.assertRaises(OSError): log.append({'kind': 'y'})
+                self.assertEqual(log.head, head)  # the host never commits an unsynced entry
+                with self.assertRaises(ValueError): log.append({'kind': 'z'})
+                if failing == 'runtime.os.write':
+                    self.assertEqual(verify_log(self.dir / failing, head), [{'kind': 'x'}])
+                else:  # the unsynced line reached the file: detected as a tail past the trusted head
+                    with self.assertRaises(ValueError): verify_log(self.dir / failing, head)
+                log.close()
+
+    def test_spawn_failure_is_structured_and_cleaned_up(self):
+        from unittest.mock import patch
+        host = self.host()
+        try:
+            before = {p for p in os.listdir(tempfile.gettempdir()) if p.startswith('omnis-worker-')}
+            with patch('runtime.subprocess.Popen', side_effect=OSError(24, 'EMFILE')):
+                self.assertEqual(host.run('a', [WORKERS, 'cooperative']), 'worker_exited')
+            after = {p for p in os.listdir(tempfile.gettempdir()) if p.startswith('omnis-worker-')}
+            self.assertEqual(after, before)
+            with self.assertRaises(ValueError): host.run('a', [WORKERS, 'cooperative'])
+            host.run('b', [WORKERS, 'cooperative'])
+            receipt, head = host.seal()
+            events = verify_log(self.dir / 'log', head)
+            reconcile(events, receipt)
+            self.assertEqual(events[2], dict(kind='outcome', track='a', outcome='worker_exited',
+                                             detail='spawn failed', exit_status=None))
+        finally:
+            host.close()
+
+    def test_host_error_mid_run_cannot_rerun_track(self):
+        from unittest.mock import patch
+        host = self.host()
+        try:
+            with patch.object(host, '_sync', side_effect=OSError(5, 'EIO')):
+                with self.assertRaises(OSError): host.run('a', [WORKERS, 'cooperative'])
+            with self.assertRaises(ValueError): host.run('a', [WORKERS, 'cooperative'])
+            with self.assertRaises(ValueError): host.seal()
+        finally:
+            host.close()
+
+    def test_seal_is_idempotent(self):
+        host = self.host()
+        try:
+            host.run('a', [WORKERS, 'cooperative'])
+            host.run('b', [WORKERS, 'cooperative'])
+            first = host.seal()
+            self.assertEqual(host.seal(), first)
+            first[0]['report']['research']['operations'] = -1
+            receipt, head = host.seal()
+            reconcile(verify_log(self.dir / 'log', head), receipt)
+        finally:
+            host.close()
+
+    def test_worker_cannot_forge_host_failure_marker(self):
+        import shutil
+        worker = self.dir / 'marker_worker.py'
+        shutil.copy(WORKERS, worker)
+        original = worker.read_text()
+        anchor = "    if behavior == 'cooperative':"
+        self.assertEqual(original.count(anchor), 1)
+        worker.write_text(original.replace(anchor, "    if behavior == 'marker':\n"
+            "        finish('cancelled', gaps=['worker outcome: deadline_exceeded'])\n"
+            "        hang()\n    elif behavior == 'cooperative':"))
+        host = self.host()
+        try:
+            self.assertEqual(host.run('a', [str(worker), 'marker']), 'protocol_violation')
+        finally:
+            host.close()
+
+    def test_reconcile_checks_lifecycle(self):
+        from runtime import OperationLog
+        host = self.host()
+        try:
+            host.run('a', [WORKERS, 'crash'])
+            host.run('b', [WORKERS, 'cooperative'])
+            receipt, head = host.seal()
+        finally:
+            host.close()
+        events = verify_log(self.dir / 'log', head)
+        reconcile(events, receipt)
+        def rewrite(name, changed):
+            log = OperationLog(self.dir / name)
+            for event in changed:
+                log.append(event)
+            log.close()
+            return verify_log(self.dir / name, log.head)
+        spawn_a = events[0]
+        variants = {
+            'no_lifecycle': [e for e in events if e['kind'] not in ('spawn', 'outcome')],
+            'false_finished': [dict(e, outcome='finished') if e['kind'] == 'outcome' and e['track'] == 'a' else e for e in events],
+            'missing_outcome': [e for e in events if not (e['kind'] == 'outcome' and e['track'] == 'a')],
+            'duplicate_spawn': [spawn_a] + events,
+            'sealed_twice': events + [events[-1]],
+            'journal_outside_track': [events[1], events[0]] + events[2:],
+        }
+        for name, changed in variants.items():
+            with self.subTest(variant=name):
+                with self.assertRaises(ValueError): reconcile(rewrite(name, changed), receipt)
+
+
 if __name__ == '__main__': unittest.main()

@@ -28,6 +28,8 @@ from strict_json import load_exact
 
 HEADER = struct.Struct('>I')
 MAX_INBOUND = 16384          # bytes in one worker frame; requests are <= 4096 characters
+MAX_OUTBOUND = 4 * 1024 ** 2  # host frames; responses are already bounded by the 1,000,000-character snapshot
+MARKER = 'worker outcome: '
 MAX_LOG_BYTES = 16 * 1024 * 1024
 OUTCOMES = ('finished', 'deadline_exceeded', 'protocol_violation', 'worker_exited', 'budget_exhausted')
 LEAD_FIELDS = {'claim', 'source', 'locator', 'access', 'excerpt'}
@@ -95,6 +97,8 @@ class Channel:
 
     def send(self, message, deadline):
         data = worker_text(message).encode()
+        if len(data) > MAX_OUTBOUND:
+            raise RuntimeError('host frame exceeds MAX_OUTBOUND')  # host invariant, not worker fault
         view = memoryview(HEADER.pack(len(data)) + data)
         while view:
             self._wait(self._in, selectors.EVENT_WRITE, deadline, 'worker not reading')
@@ -136,6 +140,7 @@ class OperationLog:
         path = Path(path)
         self._fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_APPEND | os.O_CLOEXEC, 0o600)
         self._seq, self._head, self._size = 0, '0' * 64, 0
+        self._failed = False
         directory = os.open(path.parent, os.O_RDONLY | os.O_DIRECTORY)
         try:
             os.fsync(directory)
@@ -147,16 +152,23 @@ class OperationLog:
         return self._head
 
     def append(self, event):
-        self._seq += 1
-        entry = {'seq': self._seq, 'previous': self._head, 'event': event}
+        if self._failed:
+            raise ValueError('operation log unusable after a failed write')
+        entry = {'seq': self._seq + 1, 'previous': self._head, 'event': event}
         entry['hash'] = digest(entry)
         line = (canonical(entry) + '\n').encode('ascii')
         if self._size + len(line) > MAX_LOG_BYTES:
             raise ValueError('operation log size limit')
-        os.write(self._fd, line)
-        os.fsync(self._fd)
-        self._size += len(line)
-        self._head = entry['hash']
+        try:
+            view = memoryview(line)
+            while view:  # os.write may write fewer bytes than asked
+                view = view[os.write(self._fd, view):]
+            os.fsync(self._fd)
+        except BaseException:
+            # The file may now end in a partial or unsynced line: stop, never guess.
+            self._failed = True
+            raise
+        self._seq, self._size, self._head = entry['seq'], self._size + len(line), entry['hash']
         return self._head
 
     def close(self):
@@ -188,13 +200,43 @@ def verify_log(path, expected_head=None):
 
 
 def reconcile(events, receipt):
-    """The durable log and the sealed receipt must record the same journal and digest."""
-    entries = [e['entry'] for e in events if e.get('kind') == 'journal']
-    sealed = [e for e in events if e.get('kind') == 'sealed']
+    """Check the log's lifecycle and that it records exactly this receipt's journal.
+
+    Each track: one spawn, its own journal entries ending in a close, one outcome; tracks do
+    not interleave. A non-finished outcome must match the host's cancellation marker and a
+    finished one must not. The log ends with the single sealed event for this receipt.
+    """
+    tracks = {t['id']: t for t in receipt['report']['research']['tracks']}
+    if not events or events[-1] != {'kind': 'sealed', 'receipt_sha256': digest(receipt)}:
+        raise ValueError('log does not end with this receipt')
+    current, last, done, entries = None, None, set(), []
+    for event in events[:-1]:
+        kind = event.get('kind')
+        if kind == 'spawn':
+            if current is not None or event.get('track') not in tracks or event['track'] in done:
+                raise ValueError('invalid spawn in log')
+            current, last = event['track'], None
+        elif kind == 'journal':
+            if current is None or event['entry'].get('track') != current:
+                raise ValueError('journal entry outside its track')
+            last = event['entry']
+            entries.append(last)
+        elif kind == 'outcome':
+            outcome = event.get('outcome')
+            if current is None or event.get('track') != current or outcome not in OUTCOMES or not last or last['kind'] != 'close':
+                raise ValueError('invalid outcome in log')
+            track = tracks[current]
+            marked = any(g.startswith(MARKER) for g in track['gaps'])
+            if (marked if outcome == 'finished' else (track['status'], track['gaps']) != ('cancelled', [MARKER + outcome])):
+                raise ValueError('outcome contradicts receipt')
+            done.add(current)
+            current = None
+        else:
+            raise ValueError('unexpected log event')
+    if current is not None or done != set(tracks):
+        raise ValueError('incomplete track lifecycle')
     if canonical(entries) != canonical(receipt['report']['journal']):
         raise ValueError('log and receipt journals differ')
-    if len(sealed) != 1 or sealed[0]['receipt_sha256'] != digest(receipt) or events[-1] is not sealed[0]:
-        raise ValueError('log does not end with this receipt')
 
 
 def _leads(values):
@@ -221,6 +263,8 @@ class Host:
         self._tracks = {t.id: t for t in tracks}
         self._limits = limits
         self._outcomes = {}
+        self._attempted = set()
+        self._sealed = None
         self._logged = 0
         self._log = OperationLog(log_path)
 
@@ -232,10 +276,11 @@ class Host:
         self._logged = len(journal)
 
     def run(self, track_id, worker):
-        if track_id not in self._tracks or track_id in self._outcomes:
+        if track_id not in self._tracks or track_id in self._attempted:
             raise ValueError('unknown or already run track')
         if type(worker) not in (list, tuple) or not worker or any(type(a) is not str for a in worker):
             raise ValueError('worker command must be a list of strings')
+        self._attempted.add(track_id)  # a host error mid-run must not allow a second attempt
         track, limits = self._tracks[track_id], self._limits
         track_deadline = time.monotonic() + limits.track_seconds
         def deadline():
@@ -244,12 +289,15 @@ class Host:
                           'worker': [Path(worker[0]).name, *worker[1:]]})
         workdir = tempfile.mkdtemp(prefix='omnis-worker-')
         rlimits = [limits.cpu_seconds, limits.memory_bytes, limits.open_files, limits.file_bytes, 0]
-        process = subprocess.Popen(
-            [sys.executable, '-I', '-S', '-c', LAUNCHER, *map(str, rlimits), *worker],
-            stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
-            cwd=workdir, env={}, close_fds=True, start_new_session=True)
-        outcome, detail = 'finished', ''
+        process, outcome, detail = None, 'finished', ''
         try:
+            try:
+                process = subprocess.Popen(
+                    [sys.executable, '-I', '-S', '-c', LAUNCHER, *map(str, rlimits), *worker],
+                    stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+                    cwd=workdir, env={}, close_fds=True, start_new_session=True)
+            except OSError:
+                raise Failure('worker_exited', 'spawn failed') from None
             channel = Channel(process)
             channel.send({'type': 'start', 'track': asdict(track)}, deadline())
             while True:
@@ -265,8 +313,8 @@ class Host:
                 elif kind == 'finish' and set(message) == {'type', 'status', 'leads', 'gaps'}:
                     try:
                         gaps = message['gaps']
-                        if type(gaps) is not list:
-                            raise ValueError('invalid gaps')
+                        if type(gaps) is not list or any(type(g) is str and g.startswith(MARKER) for g in gaps):
+                            raise ValueError('invalid gaps')  # the failure marker is host-only
                         self._run.finish(track_id, message['status'], _leads(message['leads']), gaps)
                     except (TypeError, ValueError):
                         raise Failure('protocol_violation', 'invalid finish') from None
@@ -277,13 +325,14 @@ class Host:
         except Failure as failure:
             outcome, detail = failure.outcome, failure.detail
         finally:
-            self._stop(process)
+            if process is not None:
+                self._stop(process)
             shutil.rmtree(workdir, ignore_errors=True)
         if outcome != 'finished':
-            self._run.finish(track_id, 'cancelled', gaps=['worker outcome: ' + outcome])
+            self._run.finish(track_id, 'cancelled', gaps=[MARKER + outcome])
             self._sync()
         self._log.append({'kind': 'outcome', 'track': track_id, 'outcome': outcome, 'detail': detail,
-                          'exit_status': process.returncode})
+                          'exit_status': None if process is None else process.returncode})
         self._outcomes[track_id] = outcome
         return outcome
 
@@ -305,12 +354,14 @@ class Host:
         return self._run._runner.report()
 
     def seal(self):
-        """Seal once every track has run; the log ends with the receipt digest."""
-        if set(self._outcomes) != set(self._tracks):
-            raise ValueError('every track must run before sealing')
-        receipt = self._run.seal()
-        self._log.append({'kind': 'sealed', 'receipt_sha256': digest(receipt)})
-        return receipt, self._log.head
+        """Seal once every track has run; later calls return the same receipt and head."""
+        if self._sealed is None:
+            if set(self._outcomes) != set(self._tracks):
+                raise ValueError('every track must run before sealing')
+            receipt = self._run.seal()
+            self._log.append({'kind': 'sealed', 'receipt_sha256': digest(receipt)})
+            self._sealed = (canonical(receipt), self._log.head)
+        return json.loads(self._sealed[0]), self._sealed[1]
 
     def close(self):
         self._log.close()
