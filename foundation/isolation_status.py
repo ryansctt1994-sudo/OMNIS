@@ -9,15 +9,18 @@ ScopeTests) and combined containment (test_containment CombinedTests).
     python foundation/isolation_status.py            # exit 1 only on failure or error
     python foundation/isolation_status.py --require  # also exit 1 if anything skipped
 """
+import json
 import os
 from pathlib import Path
 import sys
 import unittest
 
+from acceptance_gate import scope_availability, verdict
+
 
 GROUPS = (
     ('Namespace isolation (bubblewrap)', 'test_isolation'),
-    ('Aggregate resource containment (systemd scope)', 'test_containment.PortableTests', 'test_containment.ScopeTests'),
+    ('Aggregate resource containment (systemd scope)', 'test_acceptance_gate', 'test_containment_oracle', 'test_containment.PortableTests', 'test_containment.ScopeTests'),
     ('Combined containment (bubblewrap + scope, one host)', 'test_containment.CombinedTests'),
 )
 
@@ -31,16 +34,31 @@ def run(names):
 def main():
     here = Path(__file__).resolve().parent
     sys.path.insert(0, str(here))
-    lines, broken_total, skipped_total = ['### WEAVER isolation and containment acceptance', ''], 0, 0
+    availability = scope_availability()
+    lines = ['### WEAVER isolation and containment acceptance', '',
+             'Scope prerequisite diagnostic: ' + json.dumps(availability, sort_keys=True), '']
+    broken_total, skipped_total, unresolved_groups = 0, 0, 0
     failures = []
     for title, *names in GROUPS:
         result = run(names)
         skipped = [(test.id().split('.', 1)[1], reason) for test, reason in result.skipped]
-        broken = len(result.failures) + len(result.errors)
-        executed = result.testsRun - len(skipped)
-        validated = not skipped and not broken
-        lines += [f'**{title}**: {result.testsRun} tests; executed {executed}; passed {executed - broken}; '
-                  f'failed {broken}; skipped {len(skipped)}. Validated on this host: **{"yes" if validated else "NO"}**']
+        # Subtest failures are distinct observations, not extra test cases.
+        def case_id(test):
+            return getattr(test, 'test_case', test).id()
+        failed_ids = {case_id(test) for test, _ in result.failures + result.errors}
+        failed_ids.update(case_id(test) for test in result.unexpectedSuccesses)
+        skipped_ids = {case_id(test) for test, _ in result.skipped}
+        uncertain_ids = skipped_ids | {case_id(test) for test, _ in result.expectedFailures}
+        uncertain_ids -= failed_ids
+        broken = len(failed_ids)
+        executed = max(0, result.testsRun - len(skipped_ids))
+        passed = max(0, result.testsRun - broken - len(uncertain_ids))
+        gate = verdict(passed, broken, len(uncertain_ids))
+        validated = gate == 'PASS'
+        unresolved_groups += gate == 'INCONCLUSIVE'
+        lines += [f'**{title}**: {result.testsRun} tests; executed {executed}; passed {passed}; '
+                  f'failed {broken}; skipped {len(skipped)}. Acceptance: **{gate}**. '
+                  f'Validated on this host: **{"yes" if validated else "NO"}**']
         reasons = sorted({reason for _, reason in skipped})
         lines += [f'  - {len(skipped)} skipped: {reason}' for reason in reasons]
         broken_total += broken
@@ -60,7 +78,7 @@ def main():
               'on this host; the regression result does not demonstrate the skipped properties.')
     for test, trace in failures:
         print(f'\nFAILED {test.id()}\n{trace}', file=sys.stderr)
-    return 1 if broken_total or (skipped_total and '--require' in sys.argv[1:]) else 0
+    return 1 if broken_total or (unresolved_groups and '--require' in sys.argv[1:]) else 0
 
 
 if __name__ == '__main__':
