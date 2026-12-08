@@ -6,6 +6,7 @@ from datetime import datetime, timezone
 import hashlib
 import json
 from pathlib import Path
+import chronicle
 from omnis import Ledger, validate, encode, DEPENDENCIES
 
 POLICY = "final-graph-v2"
@@ -93,7 +94,9 @@ class LedgerV2(Ledger):
                       UNIQUE(cause,cause_revision,affected,affected_revision,disposition))""")
                     self.db.execute("""INSERT INTO review_events(cause,cause_revision,affected,affected_revision,disposition,reviewer,rationale,recorded_at,policy)
                       SELECT cause,cause_revision,affected,affected_revision,'pending','legacy','Migrated obligation; original flag time unavailable',NULL,'per-record-v1' FROM reviews ORDER BY cause,cause_revision,affected,affected_revision""")
+                    chronicle.install_table(self.db, "review_events")
                     self.db.execute("PRAGMA user_version=2")
+                chronicle.check(self.db, 2)
         except BaseException:
             self.close()
             raise
