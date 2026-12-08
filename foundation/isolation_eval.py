@@ -209,12 +209,48 @@ def cgroups():
     if pids is not None:
         path = os.path.join('/sys/fs/cgroup/pids', pids.lstrip('/'))
         r['v1_pids_writable'] = os.access(path, os.W_OK)
-    runtime_dir = f'/run/user/{os.getuid()}/bus'
-    r['systemd_user_bus'] = os.path.exists(runtime_dir)
-    r['per_worker_pids_limit_unprivileged'] = bool(
-        r.get('v2_own_writable') and r.get('v2_controllers') and 'pids' in r['v2_controllers'] and os.getuid() != 0
-        or r['systemd_user_bus'])
+    r['systemd_user_bus'] = os.path.exists(f'/run/user/{os.getuid()}/bus')
+    r['systemd_scope'] = systemd_scope() if r['systemd_user_bus'] else {'available': False, 'reason': 'no systemd user bus'}
     return r
+
+
+SCOPE_TASKS_MAX = 8
+
+
+def count_children(attempts=32):
+    """Inside a candidate scope: how many processes can this tree actually hold?"""
+    children = []
+    try:
+        for _ in range(attempts):
+            children.append(subprocess.Popen([sys.executable, '-I', '-S', '-c', 'import time; time.sleep(5)'],
+                                             stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                                             stderr=subprocess.DEVNULL))
+    except OSError:
+        pass
+    for child in children:
+        child.kill()
+        child.wait()
+    with open('/proc/self/cgroup') as f:
+        cgroup = f.read().strip()
+    print(json.dumps({'processes_started': len(children) + 1, 'cgroup': cgroup}), flush=True)
+
+
+def systemd_scope():
+    """Measure, not infer: does an unprivileged transient user scope enforce a per-tree task limit?"""
+    if shutil.which('systemd-run') is None:
+        return {'available': False, 'reason': 'systemd-run not installed'}
+    command = ['systemd-run', '--user', '--scope', '--quiet', '-p', f'TasksMax={SCOPE_TASKS_MAX}',
+               '-p', 'MemoryMax=256M', interpreter(), '-I', '-S', str(SCRIPT), '--count-children']
+    run = None
+    try:
+        run = subprocess.run(command, capture_output=True, timeout=60)
+        result = json.loads(run.stdout.decode().strip().splitlines()[-1])
+    except (OSError, subprocess.SubprocessError, ValueError, IndexError):
+        lines = run.stderr.decode(errors='replace').strip().splitlines() if run else []
+        return {'available': False, 'reason': (lines[-1] if lines else 'scope did not run')[:300]}
+    result.update(available=True, tasks_max=SCOPE_TASKS_MAX,
+                  limit_enforced=result['processes_started'] <= SCOPE_TASKS_MAX)
+    return result
 
 
 def safe_evaluate(name):
@@ -228,6 +264,9 @@ def safe_evaluate(name):
 def main():
     if sys.argv[1:2] == ['--probe']:
         probe(sys.argv[2], int(sys.argv[3]), sys.argv[4])
+        return
+    if sys.argv[1:2] == ['--count-children']:
+        count_children()
         return
     report = {'host_uid': os.getuid(), 'python': sys.version.split()[0], 'cgroups': cgroups(),
               'results': [safe_evaluate(name) for name in CANDIDATES]}

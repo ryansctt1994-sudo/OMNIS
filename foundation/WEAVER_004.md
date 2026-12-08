@@ -162,13 +162,28 @@ There is never a fallback. A refused mode raises before the operation log is cre
 
 Environment: Ubuntu 24.04 container, Linux 6.18, CPython 3.13.18, bubblewrap 0.9.0. Full suite 118/118 as root; `test_isolation` and `test_runtime` 24/24 as `nobody`. Without bwrap on `PATH`, 118 pass with 7 skipped: the bubblewrap tests skip and the fail-closed test still runs. `required` construction including preflight takes 0.26 s; per-worker start-up overhead is within run-to-run noise (median 14–22 ms with and without the wrapper across runs).
 
+### GitHub runner (ubuntu-24.04, uid 1001): bubblewrap refused, fail-closed confirmed
+
+CI installs bubblewrap 0.9.0. Ubuntu 24.04 restricts unprivileged user namespaces through AppArmor, so bwrap fails while creating the sandbox loopback interface: `bwrap: loopback: Failed RTM_NEWADDR: Operation not permitted`. The runtime therefore refuses the `bubblewrap` and `required` modes, as designed. The 7 bubblewrap-dependent tests skip and the remaining 111 pass. The isolation guarantees are **not** demonstrated on the runner.
+
+Making them pass there would require one of:
+- lifting `kernel.apparmor_restrict_unprivileged_userns`;
+- loading a bwrap AppArmor profile;
+- running the tests as root.
+
+Each of these changes host security settings or needs privilege. The authorization excludes them, so they are left to the founder's decision.
+
+With no wrapper, the runner's measurement matches this container: host file read and create, loopback and process visibility are all possible, and a setsid descendant survives. That gap is the reason `process` mode is recorded as unisolated.
+
+On the runner, cgroup v2 is unified, with cpuset/cpu/io/memory/pids controllers and a systemd user bus. The job's own cgroup is not writable. Whether a transient user scope actually enforces a task limit is now **measured**, not inferred: `isolation_eval.py` records this under `cgroups.systemd_scope`, with `TasksMax=8` and a 32-child attempt.
+
 ### Resource containment: process count is still a blocker here
 
 | Mechanism | This container | Verdict |
 |---|---|---|
 | cgroup v2, delegated subtree | Hybrid layout; the v2 hierarchy has only `hugetlb`, no `pids`/`memory`/`cpu` | Unavailable |
 | cgroup v1 `pids` | Writable only by root (`nobody`: not writable) | Would require privileged execution, which is out of scope |
-| `systemd-run --user -p TasksMax=` | No user bus | Unavailable |
+| `systemd-run --user -p TasksMax=` | No user bus here; measured on CI by `isolation_eval.py` | Unavailable here |
 | `RLIMIT_NPROC` | Counts all of the real user's processes system-wide | **Not equivalent** to per-worker containment |
 
 **Per-worker process-count and aggregate memory/CPU limits are therefore not enforced.** Per-process rlimits bound each process's CPU, memory and files, and the PID namespace ensures every descendant dies with the sandbox. A worker can still start many processes until its deadline. `isolation_eval.py` reports a read-only cgroup capability record (`cgroups` key) on any host; CI prints it for GitHub's runner. The smallest effective next step, on a host with cgroup v2 delegation (systemd user session or a delegated subtree), is one child cgroup per worker with `pids.max`, `memory.max` and `cpu.max`, removed after the group kill. Until that is demonstrated, process count remains an open exposure.
