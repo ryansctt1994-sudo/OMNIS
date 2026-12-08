@@ -137,3 +137,39 @@ To approve, the founder:
 - approves or amends the per-attempt ceilings, the phase 0 cap and its deadline.
 
 Phases 1 and 2 are decided after the phase 0 report.
+
+## Phase 0 readiness checklist
+
+Each item must be done and recorded before the first paid call. ☐ = open.
+
+**Decisions (founder)**
+- ☐ Provider and exact model version chosen. Confirm against the provider's model listing that the identifier is a fixed snapshot, not an alias.
+- ☐ Prices recorded from the provider's official pricing page on the day of approval: input, output, reasoning-token billing and any long-context tier.
+- ☐ Data handling confirmed in writing: retention period, no training on inputs, and zero-data-retention eligibility where it is required.
+- ☐ Phase 0 spend of US$2 approved, with a deadline.
+
+**Configuration (manifest)**
+- ☐ Thinking or reasoning mode and effort level fixed, and identical for every role and arm. Sampling parameters the provider no longer accepts are left out, and the omission is recorded.
+- ☐ Output cap per call (the adapter's `max_output_tokens`) set. It must cover reasoning tokens where the provider bills them as output.
+- ☐ Worst-case cost per call at that cap checked: input estimate plus the cap, times prices. It must leave room for about six calls within the US$0.045 per-attempt ceiling, or the cap must be lowered.
+- ☐ Input count from the provider's token-counting endpoint, or a conservative estimate whose error is measured on the development set.
+
+**Adapter (code, reviewed before use)**
+- ☐ A `LiveModel` subclass implementing `count_input`, `max_output_tokens`, `describe` and `complete(request, timeout)`.
+- ☐ The client's automatic retries are disabled, so every billable request passes through the meter.
+- ☐ The provider's maximum-output parameter is set to the cap, and the remaining time is passed as the timeout.
+- ☐ Responses are constrained to the action vocabulary by structured output where available, and validated by the harness regardless.
+- ☐ The run stops if the provider's response names a model other than the manifest's.
+- ☐ Reported usage, including reasoning tokens, is recorded verbatim. Missing usage is charged at the reservation (already enforced).
+- ☐ Offline tests against prerecorded provider responses, with no network access.
+
+**Environment**
+- ☐ The API key is held as a network secret for the provider host only: never in the repository, logs or manifest. Requested only after approval.
+- ☐ The network allowlist has exactly one inference host.
+- ☐ The model client runs under the same WEAVER containment profile for every arm, on the reference host.
+
+**Run and after**
+- ☐ The manifest is frozen, and its digest is recorded before the first call.
+- ☐ Stop conditions are monitored (section 8).
+- ☐ After the run, the provider's billing record is reconciled against the results log.
+- ☐ The report is published within 7 days, whatever the outcome.
