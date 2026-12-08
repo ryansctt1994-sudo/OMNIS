@@ -88,9 +88,48 @@ Every adversarial case is followed by a cooperative track in the same session, a
 
 Measured overhead (20 runs): a cooperative track, from spawn through one operation and finish, takes 26.9 ms median, 36.5 ms max, including per-entry fsync. Seal, log verification and reconcile take 1.6 ms median.
 
+## Cross-review follow-up (independent ChatGPT review of PR #3)
+
+Each observation was reproduced with a probe before any change. Every fix has a regression test that fails without it (`WeaverCrossReviewTests`, 6 tests).
+
+| Observation | Finding | Change |
+|---|---|---|
+| 1. `OperationLog.append`: partial writes, fsync failure, sequence | **Confirmed.** A short `os.write` left a torn line while the host carried on. After a failed fsync, sequence state had already advanced, so the next append produced a log that no longer verified. | Loop until the whole line is written. Advance seq/head/size only after fsync succeeds. Any write or fsync error marks the log unusable and refuses further appends; nothing is retried or guessed. An unsynced line that reached the file shows up as a tail past the host's trusted head. |
+| 2. Deadline semantics | **Clarified, no defect.** Each send/receive gets a fresh per-exchange deadline computed *after* host work (broker, fsync), so host time never shortens a worker's window. The track deadline is absolute from spawn and does include host time. Host work has no deadline of its own: it is bounded by the snapshot caps and is not worker-controllable (workers cannot write files). | Documented here. The residual risk is misattributing a host stall longer than the track deadline as `deadline_exceeded`. |
+| 3. Startup failure | **Confirmed.** A `Popen` failure leaked the temporary directory, left a spawn with no outcome, and allowed the track to run again. | Spawn failure becomes outcome `worker_exited`, detail `spawn failed`, `exit_status` null. The workdir is always removed. A track can be attempted only once, even if the host raises mid-run, and an unfinished attempt blocks sealing. |
+| 4. Repeated `Host.seal` | **Confirmed.** A second call appended a second `sealed` event and broke reconcile. | `seal` is idempotent: it returns the same receipt (as a fresh copy) and head, and appends nothing. |
+| 5. Outbound and aggregate limits | **Bounded already; made explicit.** Responses derive from a snapshot capped at 1,000,000 characters. Inbound is at most (budget + 1) frames × 16 KiB, about 1 MiB at the maximum budget of 60. | `MAX_OUTBOUND` = 4 MiB is asserted on every host frame. Exceeding it is a host invariant error (`RuntimeError`), not blamed on the worker. |
+| 6. Reconcile lifecycle | **Confirmed.** A log with its spawn/outcome events removed, or one claiming a crashed track `finished`, still reconciled. | `reconcile` now checks, per track: one spawn → its own journal entries, ending in a close → one outcome, with no interleaving. It also checks every track is present, the outcome is consistent with the receipt (host failure marker present exactly when not `finished`), and that the log ends with the single `sealed` event. Workers can no longer send gaps starting with the host marker `worker outcome: `. |
+
+Tests: 102 → 108, all passing, repeated runs, as root and as `nobody`. No worker processes or `omnis-worker-*` directories left behind.
+
+## WEAVER 004B: isolation candidates (measured)
+
+`python foundation/isolation_eval.py` runs one probe under each candidate. It wraps the runtime's own rlimit launcher, with a host canary file, a host loopback listener and an escape token. Results in this environment (Ubuntu 24.04 container, CPython 3.13.18), identical as root and as `nobody`:
+
+| Property | No wrapper (current runtime) | bubblewrap 0.9.0 | rootless/rootful Podman 4.9.3 |
+|---|---|---|---|
+| Read a host file | **yes** | no | not measurable here |
+| Create a host file | **yes** | no | — |
+| Reach host loopback / resolve DNS | **yes / yes** | no / no | — |
+| See host processes | **yes** | no (own PID namespace) | — |
+| `setsid` child survives cleanup | **yes** | no (PID namespace torn down) | — |
+| Raise own hard limits (unprivileged) | no | no | — |
+| Process-count limit | none (49 started) | none (49 started) | `--pids-limit` needs the cgroup pids controller |
+| Startup, median of 5 | 14.0–21.5 ms | 17.8–20.5 ms | — |
+| Install / maintenance | — | Ubuntu main package, one setuid-free binary, no daemon | Ubuntu package with runc/crun, storage, cgroups; failed here |
+
+Podman could not start in this nested container. Rootful failed because runc could not mount cgroups. With `--cgroups=disabled`, runc rejects NoCgroups. Rootless needs a writable `$HOME`, subordinate IDs and cgroup v2 delegation. That is an operational-burden data point, not a verdict on Podman. **nsjail** is not packaged for Ubuntu 24.04; it would have to be built from source and maintained, so it was not measured.
+
+Process-count limits: bubblewrap does not provide one. `RLIMIT_NPROC` is not a usable substitute: it counts every process of the real user system-wide. With a limit of 16, only 3 children could start. A reliable limit needs a dedicated user per worker or a cgroup (`systemd-run --user -p TasksMax=` or Podman `--pids-limit` on a cgroup v2 host).
+
+Remaining trust assumptions with bubblewrap: the kernel (namespaces and seccomp are kernel attack surface, so this is not VM isolation); the host user's privileges (never run privileged root); what is bound read-only (`/usr` is visible to the worker); CPU, memory and file limits still come from rlimits; no process-count limit. gVisor and Firecracker give stronger kernel isolation, with considerably more operational weight; they are not justified until real untrusted code is in scope.
+
+**Recommendation: the smallest effective architecture.** Add bubblewrap as an **optional, explicitly configured** worker wrapper in `runtime.Host`, using the measured argument set (`--unshare-all --die-with-parent --new-session --cap-drop ALL --clearenv`, read-only `/usr`, private `/tmp`, `/proc`, `/dev`, only the workdir bound). Keep the rlimit launcher inside it. Add a process-count limit through a dedicated worker user or a cgroup where the host supports one. Fail closed (refuse to run) when isolation is required but bubblewrap is unavailable. Extend `isolation_eval.py` into a test that runs whenever bubblewrap is present. This adds a system tool dependency (`bubblewrap`), so it requires founder approval before it is implemented.
+
 ## Not done (next slices)
 
-1. OS isolation evaluation: probe bubblewrap/nsjail/container candidates with `synthetic_workers.py probe`, then decide (founder approval required for any dependency).
+1. Optional bubblewrap wrapper plus a process-count limit, per the 004B recommendation above (needs founder approval: new system dependency).
 2. Concurrent tracks. Execution is serialized today. Concurrency needs a scheduler and per-worker deadlines on one selector.
 3. Crash recovery: resuming or closing a session from an `OperationLog` left by a crashed host. The log is durable, but nothing reads it back into a live session yet.
 4. Authenticated remote workers (keys per spawn). Not needed while workers are local children.
