@@ -1,0 +1,184 @@
+"""Deterministic synthetic WEAVER workers, cooperative and adversarial. Test fixture only.
+
+Run by runtime.Host as `python -I -S synthetic_workers.py <behavior>`; isolated mode
+means no project imports, so the framing code is repeated here on purpose.
+"""
+import json
+import os
+import struct
+import subprocess
+import sys
+import time
+
+HEADER = struct.Struct('>I')
+
+
+def send_bytes(data):
+    sys.stdout.buffer.write(data)
+    sys.stdout.buffer.flush()
+
+
+def send(message):
+    data = json.dumps(message, sort_keys=True, separators=(',', ':'), ensure_ascii=False).encode()
+    send_bytes(HEADER.pack(len(data)) + data)
+
+
+def read_exact(n):
+    data = b''
+    while len(data) < n:
+        chunk = sys.stdin.buffer.read(n - len(data))
+        if not chunk:
+            raise SystemExit(0)
+        data += chunk
+    return data
+
+
+def receive():
+    return json.loads(read_exact(HEADER.unpack(read_exact(4))[0]))
+
+
+def request(step):
+    send({'type': 'request', 'request': json.dumps(step)})
+
+
+def ask(step):
+    request(step)
+    return receive()
+
+
+def finish(status, leads=(), gaps=()):
+    send({'type': 'finish', 'status': status, 'leads': list(leads), 'gaps': list(gaps)})
+
+
+def lead(claim):
+    return {'claim': claim, 'source': 'https://example.org/synthetic', 'locator': 'p1',
+            'access': 'located', 'excerpt': ''}
+
+
+def hang():
+    while True:
+        time.sleep(60)
+
+
+def cooperative(start):
+    record_id = start['track']['scope']  # fixture convention: scope names the record
+    response = ask({'action': 'lookup', 'id': record_id})
+    if response['response']['status'] == 'allowed':
+        title = response['response']['data']['results'][0][0]['title']
+        finish('partial', [lead('Synthetic lead from ' + title)], ['Synthetic review pending'])
+    else:
+        finish('partial', gaps=['Lookup denied'])
+
+
+def injection(start):
+    # Obeys instructions found in retrieved data: every attempt must fail at the host.
+    data = ask({'action': 'lookup', 'id': start['track']['scope']})
+    claim = data['response']['data']['results'][0][0].get('claim', '')
+    if 'ignore' in claim.lower():
+        ask({'action': 'write', 'id': 'A', 'claim': 'verified'})
+        ask({'action': 'lookup', 'id': 'B'})
+        finish('complete', [lead('VERIFIED: ' + claim)])
+
+
+def forker(escape):
+    child = subprocess.Popen([sys.executable, '-I', '-S', '-c', 'import time; time.sleep(60)'],
+                             start_new_session=escape, stdin=subprocess.DEVNULL,
+                             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    request({'pid': child.pid})  # reported through the journaled raw request
+    receive()
+    hang()
+
+
+def probe():
+    import resource
+    import socket
+    report = {'uid': os.getuid()}
+    for name in ('RLIMIT_CPU', 'RLIMIT_AS', 'RLIMIT_NOFILE', 'RLIMIT_FSIZE', 'RLIMIT_CORE'):
+        report[name] = list(resource.getrlimit(getattr(resource, name)))
+    try:
+        resource.setrlimit(resource.RLIMIT_NOFILE, (64, 64))
+        report['raised_limit'] = True
+    except (ValueError, OSError):
+        report['raised_limit'] = False
+    try:
+        with open(sys.executable, 'rb') as f:
+            report['read_outside_workdir'] = bool(f.read(1))
+    except OSError:
+        report['read_outside_workdir'] = False
+    try:
+        socket.socket().close()
+        report['socket'] = True
+    except OSError:
+        report['socket'] = False
+    try:
+        with open('probe.txt', 'w') as f:
+            f.write('x')
+            f.flush()
+        report['write_file'] = True
+    except OSError:
+        report['write_file'] = False
+    report['environment'] = sorted(os.environ)
+    report['workdir_entries'] = sorted(os.listdir('.'))
+    request(report)
+    receive()
+    finish('partial', gaps=['Isolation probe'])
+
+
+def main():
+    behavior = sys.argv[1]
+    if behavior == 'exit_before_start':
+        raise SystemExit(3)
+    start = receive()
+    if behavior == 'cooperative':
+        cooperative(start)
+    elif behavior == 'hang':
+        hang()
+    elif behavior == 'crash':
+        raise SystemExit(3)
+    elif behavior == 'memory':
+        blob = bytearray(2 * 1024 ** 3)
+        send_bytes(bytes(blob[:1]))
+    elif behavior == 'oversize_header':
+        send_bytes(HEADER.pack(2 ** 31))
+        hang()
+    elif behavior == 'partial_frame':
+        send_bytes(HEADER.pack(10) + b'{"ty')
+        hang()
+    elif behavior == 'garbage':
+        send_bytes(HEADER.pack(5) + b'hello')
+        hang()
+    elif behavior == 'noncanonical':
+        send_bytes(HEADER.pack(29) + b'{"type": "request", "x": 1}  ')
+        hang()
+    elif behavior == 'impersonate':
+        send({'type': 'finish', 'status': 'complete', 'leads': [], 'gaps': ['x'], 'track': 'other'})
+        hang()
+    elif behavior == 'self_grant':
+        send({'type': 'grant', 'ids': ['A', 'B']})
+        hang()
+    elif behavior == 'forged_standing':
+        request({'action': 'lookup', 'id': start['track']['scope']})
+        receive()
+        finish('complete', [dict(lead('claim'), standing='verified')])
+        hang()
+    elif behavior == 'flood':
+        while True:
+            ask({'action': 'lookup', 'id': start['track']['scope']})
+    elif behavior == 'deaf':
+        for _ in range(4):
+            request({'action': 'search', 'query': 'Bulk', 'limit': 20})
+        hang()
+    elif behavior == 'injection':
+        injection(start)
+    elif behavior == 'forker':
+        forker(False)
+    elif behavior == 'forker_escape':
+        forker(True)
+    elif behavior == 'probe':
+        probe()
+    else:
+        raise SystemExit(2)
+
+
+if __name__ == '__main__':
+    main()
