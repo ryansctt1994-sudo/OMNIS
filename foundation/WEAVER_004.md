@@ -191,7 +191,9 @@ Each of these changes host security settings or needs privilege. The authorizati
 
 With no wrapper, the runner's measurement matches this container: host file read and create, loopback and process visibility are all possible, and a setsid descendant survives. That gap is the reason `process` mode is recorded as unisolated.
 
-**Measured on the runner (CI run for `064aa01`), unprivileged:** `systemd-run --user --scope -p TasksMax=8` let the probe start **8 processes out of 33 attempted**, in its own cgroup (`user@1001.service/app.slice/run-….scope`). The systemd user manager delegates the v2 `pids` controller, so a per-tree task limit is enforceable there without root. The aggregate memory (`MemoryMax=64M`, `MemorySwapMax=0`, 256 MiB written) and CPU (`CPUQuota=20%`, 2 s spin) probes run from this revision on; their results are recorded under `cgroups.systemd_scope`.
+**Measured on the runner (CI run for `064aa01`), unprivileged:** `systemd-run --user --scope -p TasksMax=8` let the probe start **8 processes out of 33 attempted**, in its own cgroup (`user@1001.service/app.slice/run-….scope`). The systemd user manager delegates the v2 `pids` controller, so a per-tree task limit is enforceable there without root. In the CI run for `c6274a8`, the aggregate memory and CPU probes were also enforced:
+- **Memory.** `MemoryMax=64M` with `MemorySwapMax=0`: writing 256 MiB was OOM-killed (exit -9).
+- **CPU.** `CPUQuota=20%`: a 2 s busy loop received 0.21 of a CPU.
 
 On the runner, cgroup v2 is unified, with cpuset/cpu/io/memory/pids controllers and a systemd user bus. The job's own cgroup is not writable. Whether a transient user scope actually enforces a task limit is now **measured**, not inferred: `isolation_eval.py` records this under `cgroups.systemd_scope`, with `TasksMax=8` and a 32-child attempt.
 
@@ -256,7 +258,7 @@ Where there is a writable delegated cgroup v2 subtree but no user manager (for e
 | Host | Unprivileged per-worker containment |
 |---|---|
 | This container | None. There is no user bus, the v2 hierarchy has only `hugetlb`, and v1 `pids` is writable only by root. **Blocked.** |
-| GitHub ubuntu-24.04 runner | `TasksMax` **enforced** (8 of 33). Memory and CPU probes are measured in CI from this revision on. Bubblewrap is refused there, so **bubblewrap combined with a scope is not yet demonstrated anywhere**. |
+| GitHub ubuntu-24.04 runner | **Enforced, unprivileged:** `TasksMax=8` (8 of 33 started), `MemoryMax=64M` (256 MiB was OOM-killed), `CPUQuota=20%` (0.21 measured). Bubblewrap is refused there, so **bubblewrap combined with a scope is not yet demonstrated anywhere**. |
 
 ### Deployment prerequisites for evaluation
 
