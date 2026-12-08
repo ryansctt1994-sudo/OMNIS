@@ -1,0 +1,12 @@
+# OMNIS reference-host operator configuration (WEAVER 004C), Ubuntu >= 23.10 with
+# kernel.apparmor_restrict_unprivileged_userns=1. Grants user-namespace creation to the
+# bubblewrap binary only; the system-wide restriction stays in force for everything else.
+# Apply only on a dedicated validation host, as an operator decision:
+#   sudo install -m 0644 omnis-bwrap.apparmor /etc/apparmor.d/omnis-bwrap
+#   sudo apparmor_parser -r /etc/apparmor.d/omnis-bwrap
+abi <abi/4.0>,
+include <tunables/global>
+
+profile omnis-bwrap /usr/bin/bwrap flags=(unconfined) {
+  userns,
+}
