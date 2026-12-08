@@ -3,8 +3,10 @@
 One OS process per track. The host owns the GUARDIAN bridge (RecordedExecution),
 binds track identity at spawn, bounds every frame, enforces wall-clock deadlines,
 kills the worker's process group, and appends each journal entry to a durable
-hash-chained log before answering. A process boundary with resource limits is
-NOT a sandbox: workers can read files and open sockets. See WEAVER_004.md.
+hash-chained log before answering. In the default 'process' mode a process
+boundary with resource limits is NOT a sandbox: workers can read files and open
+sockets. The optional 'bubblewrap' and 'required' modes add Linux namespace
+isolation and never fall back to a weaker mode. See WEAVER_004.md.
 """
 from dataclasses import asdict, dataclass
 import hashlib
@@ -15,6 +17,7 @@ from pathlib import Path
 import selectors
 import shutil
 import signal
+import socket
 import struct
 import subprocess
 import sys
@@ -33,6 +36,14 @@ MARKER = 'worker outcome: '
 MAX_LOG_BYTES = 16 * 1024 * 1024
 OUTCOMES = ('finished', 'deadline_exceeded', 'protocol_violation', 'worker_exited', 'budget_exhausted')
 LEAD_FIELDS = {'claim', 'source', 'locator', 'access', 'excerpt'}
+ISOLATION_MODES = ('process', 'bubblewrap', 'required')
+WORKER_DIR = '/opt/omnis-worker'
+# Measured WEAVER 004B configuration: new user/pid/net/ipc/uts/cgroup namespaces, no
+# capabilities, empty environment, read-only /usr, private /tmp; only the worker
+# script (read-only) and its empty working directory are bound from the host.
+BWRAP_BASE = ('--unshare-all', '--die-with-parent', '--new-session', '--cap-drop', 'ALL', '--clearenv',
+              '--ro-bind', '/usr', '/usr', '--symlink', 'usr/lib', '/lib', '--symlink', 'usr/lib64', '/lib64',
+              '--symlink', 'usr/bin', '/bin', '--proc', '/proc', '--dev', '/dev', '--tmpfs', '/tmp')
 
 # Trusted launcher: lowers soft and hard limits, then replaces itself with the worker.
 LAUNCHER = '''
@@ -45,6 +56,143 @@ for name, value in limits:
     resource.setrlimit(kind, (value, value))
 os.execv(sys.executable, [sys.executable, "-I", "-S", *sys.argv[6:]])
 '''
+
+# Run inside the sandbox by 'required' mode before any worker; every value must be false/empty.
+PREFLIGHT = '''
+import json, os, socket, subprocess, sys
+canary, port, host_pid, token = sys.argv[1], int(sys.argv[2]), sys.argv[3], sys.argv[4]
+r = {}
+try:
+    open(canary).read(); r["read_host_file"] = True
+except OSError:
+    r["read_host_file"] = False
+try:
+    socket.create_connection(("127.0.0.1", port), timeout=1).close(); r["reach_host_network"] = True
+except OSError:
+    r["reach_host_network"] = False
+r["see_host_processes"] = os.path.exists("/proc/" + host_pid)
+try:
+    open(os.path.join(sys.base_prefix, "omnis-preflight"), "w").close(); r["write_system_files"] = True
+except OSError:
+    r["write_system_files"] = False
+# bwrap sets PWD to the sandbox cwd; Python's locale coercion sets LC_CTYPE.
+r["host_environment"] = sorted(k for k, v in os.environ.items()
+                               if k != "LC_CTYPE" and not (k == "PWD" and v == os.getcwd()))
+subprocess.Popen([sys.executable, "-I", "-S", "-c", "import time; time.sleep(30)  # " + token],
+                 start_new_session=True, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+print(json.dumps(r, sort_keys=True), flush=True)
+'''
+
+
+def interpreter():
+    """Base interpreter; a virtual environment's python may live outside the bound paths."""
+    return os.path.realpath(getattr(sys, '_base_executable', sys.executable))
+
+
+def processes_with(token):
+    """Host PIDs whose command line contains token (Linux /proc)."""
+    found = []
+    for entry in os.listdir('/proc'):
+        if entry.isdigit():
+            try:
+                with open(f'/proc/{entry}/cmdline', 'rb') as f:
+                    if token.encode() in f.read():
+                        found.append(int(entry))
+            except OSError:
+                pass
+    return found
+
+
+def kill_group(process):
+    # The unreaped leader keeps the group id valid, so kill the group before waiting.
+    try:
+        os.killpg(process.pid, signal.SIGKILL)
+    except ProcessLookupError:
+        pass
+    process.wait()
+
+
+class Sandbox:
+    """Builds worker commands for one isolation mode; refuses rather than weakening."""
+
+    def __init__(self, mode, limits):
+        if mode not in ISOLATION_MODES:
+            raise ValueError('unknown isolation mode')
+        self.mode, self._limits = mode, limits
+        self._bwrap = None
+        self.provenance = {'mode': mode}
+        if mode == 'process':
+            return
+        if not sys.platform.startswith('linux'):
+            raise RuntimeError('isolation unavailable: bubblewrap requires Linux; refusing to run')
+        self._bwrap = shutil.which('bwrap')
+        if self._bwrap is None:
+            raise RuntimeError('isolation unavailable: bwrap not found; refusing to run')
+        version = subprocess.run([self._bwrap, '--version'], capture_output=True, timeout=10, env={})
+        smoke = self._spawn_checked(['-c', 'pass'])
+        if version.returncode or smoke.returncode:
+            raise RuntimeError('isolation unavailable: bubblewrap failed to start; refusing to run')
+        self.provenance.update(tool=version.stdout.decode().strip(), interpreter=interpreter(),
+                               arguments=list(BWRAP_BASE) + self._extra_binds())
+        if mode == 'required':
+            self.provenance['preflight'] = self._preflight()
+
+    @staticmethod
+    def _extra_binds():
+        prefix = os.path.realpath(sys.base_prefix)
+        return [] if prefix == '/usr' or prefix.startswith('/usr/') else ['--ro-bind', prefix, prefix]
+
+    def command(self, workdir, worker):
+        """worker: [script, *args] or ['-c', code, *args] (no host file bound)."""
+        limits = self._limits
+        rlimits = [limits.cpu_seconds, limits.memory_bytes, limits.open_files, limits.file_bytes, 0]
+        if self.mode == 'process':
+            return [sys.executable, '-I', '-S', '-c', LAUNCHER, *map(str, rlimits), *worker]
+        binds = ['--bind', workdir, '/work', '--chdir', '/work']
+        if worker[0] != '-c':
+            inside = f'{WORKER_DIR}/{Path(worker[0]).name}'
+            binds = ['--ro-bind', os.path.realpath(worker[0]), inside, *binds]
+            worker = [inside, *worker[1:]]
+        return [self._bwrap, *BWRAP_BASE, *self._extra_binds(), *binds,
+                interpreter(), '-I', '-S', '-c', LAUNCHER, *map(str, rlimits), *worker]
+
+    def _spawn_checked(self, worker, timeout=30):
+        with tempfile.TemporaryDirectory(prefix='omnis-worker-') as workdir:
+            process = subprocess.Popen(self.command(workdir, worker), stdin=subprocess.DEVNULL,
+                                       stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, env={},
+                                       close_fds=True, start_new_session=True)
+            try:
+                out, _ = process.communicate(timeout=timeout)
+            except subprocess.TimeoutExpired:
+                out = b''
+            finally:
+                kill_group(process)
+                process.stdout.close()
+        return subprocess.CompletedProcess(process.args, process.returncode, out)
+
+    def _preflight(self):
+        """Demonstrate containment on this host now; any failed property refuses the mode."""
+        token = 'omnis-preflight-' + os.urandom(8).hex()
+        with tempfile.TemporaryDirectory() as host_dir, socket.socket() as listener:
+            canary = Path(host_dir) / 'canary'
+            canary.write_text('omnis-canary')
+            listener.bind(('127.0.0.1', 0))
+            listener.listen()
+            run = self._spawn_checked(['-c', PREFLIGHT, str(canary), str(listener.getsockname()[1]),
+                                       str(os.getpid()), token])
+        time.sleep(0.2)
+        escaped = processes_with(token)
+        for pid in escaped:
+            os.kill(pid, signal.SIGKILL)
+        try:
+            result = json.loads(run.stdout.decode().strip().splitlines()[-1])
+        except (IndexError, ValueError):
+            raise RuntimeError('isolation preflight failed to run; refusing to run') from None
+        result['escaped_after_cleanup'] = bool(escaped)
+        failed = sorted(k for k, v in result.items() if v)
+        if failed:
+            raise RuntimeError('isolation preflight failed: ' + ', '.join(failed) + '; refusing to run')
+        return result
 
 
 def worker_text(value):
@@ -253,11 +401,14 @@ def _leads(values):
 class Host:
     """Trusted host: one worker process per track, run sequentially."""
 
-    def __init__(self, records, tracks, grants, log_path, total_budget=40, limits=Limits()):
+    def __init__(self, records, tracks, grants, log_path, total_budget=40, limits=Limits(),
+                 isolation='process'):
         if os.name != 'posix' or not hasattr(os, 'killpg'):
             raise RuntimeError('WEAVER 004 runtime requires POSIX process groups')
         if type(limits) is not Limits:
             raise TypeError('trusted Limits required')
+        # Decided before the log exists: a refused isolation mode leaves nothing behind.
+        self._sandbox = Sandbox(isolation, limits)
         tracks = tuple(tracks)
         self._run = RecordedExecution(records, tracks, grants, total_budget)
         self._tracks = {t.id: t for t in tracks}
@@ -286,14 +437,14 @@ class Host:
         def deadline():
             return min(time.monotonic() + limits.operation_seconds, track_deadline)
         self._log.append({'kind': 'spawn', 'track': track_id, 'limits': asdict(limits),
-                          'worker': [Path(worker[0]).name, *worker[1:]]})
+                          'worker': [Path(worker[0]).name, *worker[1:]],
+                          'isolation': self._sandbox.provenance})
         workdir = tempfile.mkdtemp(prefix='omnis-worker-')
-        rlimits = [limits.cpu_seconds, limits.memory_bytes, limits.open_files, limits.file_bytes, 0]
         process, outcome, detail = None, 'finished', ''
         try:
             try:
                 process = subprocess.Popen(
-                    [sys.executable, '-I', '-S', '-c', LAUNCHER, *map(str, rlimits), *worker],
+                    self._sandbox.command(workdir, list(worker)),
                     stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
                     cwd=workdir, env={}, close_fds=True, start_new_session=True)
             except OSError:
@@ -338,14 +489,12 @@ class Host:
 
     @staticmethod
     def _stop(process):
-        # The unreaped leader keeps the group id valid, so kill the group before waiting.
-        try:
-            os.killpg(process.pid, signal.SIGKILL)
-        except ProcessLookupError:
-            pass
-        process.wait()
+        kill_group(process)
         process.stdin.close()
         process.stdout.close()
+
+    def isolation(self):
+        return json.loads(json.dumps(self._sandbox.provenance))
 
     def outcomes(self):
         return dict(self._outcomes)

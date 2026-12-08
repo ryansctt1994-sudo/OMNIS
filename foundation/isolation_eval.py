@@ -78,10 +78,9 @@ def probe(canary, port, token):
 # ---- host side ------------------------------------------------------------
 
 def bwrap_prefix(workdir, script_inside):
-    return ['bwrap', '--unshare-all', '--die-with-parent', '--new-session', '--cap-drop', 'ALL',
-            '--clearenv', '--ro-bind', '/usr', '/usr', '--symlink', 'usr/lib', '/lib',
-            '--symlink', 'usr/lib64', '/lib64', '--symlink', 'usr/bin', '/bin',
-            '--proc', '/proc', '--dev', '/dev', '--tmpfs', '/tmp',
+    """Exactly the runtime's bubblewrap configuration, so what is measured is what ships."""
+    from runtime import BWRAP_BASE, Sandbox
+    return ['bwrap', *BWRAP_BASE, *Sandbox._extra_binds(),
             '--ro-bind', str(SCRIPT.parent), script_inside, '--bind', workdir, '/work', '--chdir', '/work']
 
 
@@ -182,12 +181,56 @@ def evaluate(name, runs=5):
     return result
 
 
+def cgroups():
+    """Read-only report of what per-worker resource containment this host could offer."""
+    r = {'uid': os.getuid()}
+    try:
+        with open('/proc/self/cgroup') as f:
+            lines = f.read().splitlines()
+    except OSError:
+        return dict(r, available=False)
+    own = next((l.split('::', 1)[1] for l in lines if l.startswith('0::')), None)
+    r['v2_only'] = os.path.exists('/sys/fs/cgroup/cgroup.controllers')
+    r['v1_hierarchies'] = sorted(l.split(':')[1] for l in lines if not l.startswith('0::'))
+    root = '/sys/fs/cgroup' if r['v2_only'] else '/sys/fs/cgroup/unified'
+    if own is not None and os.path.isdir(root):
+        path = os.path.join(root, own.lstrip('/'))
+        def read(name):
+            try:
+                with open(os.path.join(path, name)) as f:
+                    return f.read().split()
+            except OSError:
+                return None
+        r['v2_own_cgroup'] = own
+        r['v2_controllers'] = read('cgroup.controllers')
+        r['v2_own_writable'] = os.access(path, os.W_OK)
+        r['v2_subtree_control'] = read('cgroup.subtree_control')
+    pids = next((l.split(':', 2)[2] for l in lines if l.split(':')[1:2] == ['pids']), None)
+    if pids is not None:
+        path = os.path.join('/sys/fs/cgroup/pids', pids.lstrip('/'))
+        r['v1_pids_writable'] = os.access(path, os.W_OK)
+    runtime_dir = f'/run/user/{os.getuid()}/bus'
+    r['systemd_user_bus'] = os.path.exists(runtime_dir)
+    r['per_worker_pids_limit_unprivileged'] = bool(
+        r.get('v2_own_writable') and r.get('v2_controllers') and 'pids' in r['v2_controllers'] and os.getuid() != 0
+        or r['systemd_user_bus'])
+    return r
+
+
+def safe_evaluate(name):
+    """A candidate that hangs or crashes is a measured result, not a harness failure."""
+    try:
+        return evaluate(name)
+    except (OSError, subprocess.SubprocessError, ValueError) as exc:
+        return {'candidate': name, 'available': False, 'reason': f'{type(exc).__name__}: {exc}'[:300]}
+
+
 def main():
     if sys.argv[1:2] == ['--probe']:
         probe(sys.argv[2], int(sys.argv[3]), sys.argv[4])
         return
-    report = {'host_uid': os.getuid(), 'python': sys.version.split()[0],
-              'results': [evaluate(name) for name in CANDIDATES]}
+    report = {'host_uid': os.getuid(), 'python': sys.version.split()[0], 'cgroups': cgroups(),
+              'results': [safe_evaluate(name) for name in CANDIDATES]}
     print(json.dumps(report, indent=2, sort_keys=True))
 
 
