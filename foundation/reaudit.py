@@ -4,6 +4,7 @@ import json
 import sqlite3
 from datetime import datetime, timezone
 from pathlib import Path
+from strict_json import load_exact
 
 ZERO = '0' * 64
 
@@ -11,6 +12,18 @@ ZERO = '0' * 64
 def digest(value):
     return hashlib.sha256(json.dumps(value, sort_keys=True, ensure_ascii=False,
                                     separators=(',', ':'), allow_nan=False).encode()).hexdigest()
+
+
+def stored_body(value):
+    """Exact text propose() stores; verification requires the same text."""
+    return json.dumps(value, ensure_ascii=False, sort_keys=True)
+
+
+def parse_body(body):
+    value = load_exact(body, stored_body, 'journal integrity failure')
+    if type(value.get('id')) is not str:
+        raise ValueError('journal integrity failure')
+    return value
 
 
 class Journal:
@@ -35,7 +48,7 @@ class Journal:
         previous = ZERO
         for expected_seq, row in enumerate(self.db.execute('SELECT * FROM proposals ORDER BY seq'), 1):
             seq, id, body, stamp, parent, hash_ = row
-            value = json.loads(body)
+            value = parse_body(body)
             if seq != expected_seq or id != value['id'] or parent != previous or hash_ != digest([seq, value, stamp, parent]):
                 raise ValueError('journal integrity failure')
             previous = hash_
@@ -71,7 +84,7 @@ class Journal:
             seq = self.db.execute('SELECT COUNT(*) FROM proposals').fetchone()[0] + 1
             stamp = datetime.now(timezone.utc).isoformat()
             self.db.execute('INSERT INTO proposals VALUES(?,?,?,?,?,?)',
-                            (seq,value['id'],json.dumps(value,ensure_ascii=False,sort_keys=True),stamp,parent,digest([seq,value,stamp,parent])))
+                            (seq,value['id'],stored_body(value),stamp,parent,digest([seq,value,stamp,parent])))
             self.db.commit()
             return True
         except BaseException:

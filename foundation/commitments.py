@@ -4,6 +4,7 @@ import json
 import secrets
 import sqlite3
 from pathlib import Path
+from reaudit import parse_body
 
 ALGORITHM = 'omnis-merkle-sha256-v1'
 ZERO = '0' * 64
@@ -101,7 +102,7 @@ def journal_hashes(path, expected_head=None):
         previous, hashes = ZERO, []
         for i, row in enumerate(db.execute('SELECT seq,id,body,recorded_at,previous,hash FROM proposals ORDER BY seq'), 1):
             seq, id_, body, stamp, parent, event_hash = row
-            value = json.loads(body)
+            value = parse_body(body)
             if seq != i or id_ != value['id'] or parent != previous or h(canonical([seq, value, stamp, parent])).hex() != event_hash:
                 raise ValueError('invalid journal chain')
             hashes.append(event_hash)

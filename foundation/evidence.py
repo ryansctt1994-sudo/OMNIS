@@ -4,6 +4,7 @@ import json
 import sqlite3
 from datetime import datetime, timezone
 from typing import Literal
+from strict_json import load_exact
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 
@@ -84,8 +85,8 @@ class Stage:
 
     @staticmethod
     def checked_payload(kind, namespace, id_, stored_digest, body):
-        value = json.loads(body)
-        if kind not in ('assessment', 'correction') or not isinstance(value, dict) or value.get('namespace') != namespace or value.get('id') != id_ or fingerprint(value) != stored_digest:
+        value = load_exact(body, canonical, 'staged payload integrity failure')
+        if kind not in ('assessment', 'correction') or value.get('namespace') != namespace or value.get('id') != id_ or fingerprint(value) != stored_digest:
             raise ValueError('staged payload integrity failure')
         return value
 
