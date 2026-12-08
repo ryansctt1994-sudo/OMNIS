@@ -37,7 +37,30 @@ The adapter is written against the provider's documented request format as a `Li
 | Wall-clock time | 120 s | `Budget.seconds` |
 | Cost | US$0.05, using the provider's published per-token prices recorded in the manifest | `Budget.cost_usd` |
 
-Each ceiling is checked before and after every model call. Hitting one ends the attempt as `budget_exhausted`, and the attempt stays in the denominator.
+**Enforcement is prospective.** Before every call, the harness reserves the call's worst case at the manifest's prices: the input count plus the output cap, which covers reasoning tokens. It makes the call only if that reservation fits what remains (`Meter.call`).
+
+Afterwards, actual input, output and reasoning tokens are charged. Two cases are charged the full reservation:
+- a failed request;
+- a response with missing or invalid usage.
+
+Usage above the reservation is recorded as an adapter fault and ends the attempt. Hitting any ceiling ends the attempt as `budget_exhausted`, and the attempt stays in the denominator.
+
+The live adapter must also:
+- disable the provider client's automatic retries, so every billable request passes through the meter;
+- set the provider's own maximum-output parameter to the output cap;
+- pass the remaining time as the request timeout;
+- record the provider's reported usage fields, including reasoning tokens, verbatim.
+
+After each phase the provider's billing record is reconciled against the results log. Any difference is reported.
+
+**Is US$0.05 per attempt realistic?** This must be checked for the chosen model before approval. At the chosen model's published prices, compute:
+- the cost of the 20,000-token ceiling as all input;
+- the same as all output;
+- the cost of a typical attempt (about six calls for arms C and D).
+
+If the token ceiling costs more than US$0.05 at output prices, the cost ceiling, not the token ceiling, will end long attempts. That is acceptable only if it is stated in the manifest.
+
+The synthetic runs use about 300–550 tokens per attempt. That figure is not a guide to live usage.
 
 ## 4. Total cost and phases
 
@@ -45,11 +68,11 @@ Each phase needs its own approval. The cap is a hard stop, computed from the met
 
 | Phase | Scope | Attempts | Hard cap |
 |---|---|---|---|
-| 0. Smoke | Development set, 1 run, 4 arms (10 questions) | 40 | US$2 |
+| 0. Smoke | Development fixtures (11 questions), 1 run, 4 arms, per-attempt cost ceiling US$0.045 so that 44 × 0.045 = US$1.98 fits the cap | 44 | US$2 |
 | 1. Development | Development set (~30 questions), 3 runs, 4 arms | 360 | US$20 |
 | 2. Held-out | Held-out set (≥ 100 questions), 3 runs, 4 arms, frozen manifest | ≥ 1,200 | US$60 + 10% contingency for the actual question count, fixed in the manifest |
 
-The worst case is the per-attempt cost ceiling times the number of attempts, so each cap is reachable only if every attempt hits its ceiling. The proposed caps sit at or above that bound for phases 0 and 1. For phase 2 the cap is set from the final question count before freezing.
+The phase cap is in the manifest (`cost_cap_usd`) and is enforced prospectively. An attempt starts only if the spend so far plus its full ceiling fits. Otherwise it is recorded as `not_run` and counts as a failure. The worst case is the per-attempt cost ceiling times the number of attempts, so each cap is reachable only if every attempt hits its ceiling. The proposed caps sit at or above that bound for phases 0 and 1. For phase 2 the cap is set from the final question count before freezing.
 
 ## 5. Tools and execution
 
@@ -96,6 +119,15 @@ Approval would cover only the phase and parameters approved, on the reference ho
 - code execution;
 - persistent deployment;
 - any change to host security policy.
+
+## Phase 0 preparation (done; nothing run)
+
+- `praxis.PHASE0` holds the proposed Phase 0 settings: 1 run, US$2 cap, and per-attempt ceilings of 20,000 tokens, 12 tool calls, 120 s and US$0.045.
+- `test_praxis.py` runs a dry rehearsal with a priced synthetic model:
+  - all 44 attempts run;
+  - none is `not_run`;
+  - recorded spend stays under the cap.
+- A provider adapter has not been written. It is written only after the provider and model are chosen, and reviewed before use.
 
 ## Decision requested
 

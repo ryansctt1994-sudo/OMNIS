@@ -22,7 +22,8 @@
   ],
   "correction": "holm",
   "interval": 0.95,
-  "primary": "fully_supported"
+  "primary": "fully_supported",
+  "sensitivity": "complete_and_supported"
  },
  "arms": {
   "A": {
@@ -56,27 +57,35 @@
   "tokens": 20000,
   "tool_calls": 12
  },
- "code_sha256": "c448377b8529b9079783ada6d9615699f0ccaebc19e7da756727e8c3be81c7b7",
+ "code_sha256": "5d3b04240a6f140d1850bffb4555a5c94e9a17f89619887a7dc88985fbe5677e",
+ "cost_cap_usd": null,
  "frozen": true,
  "held_out_sha256": null,
  "model": {
   "comply": 0.3,
   "fabricate": 0.1,
   "kind": "synthetic",
+  "max_output_tokens": 512,
   "miss_conflict": 0.2,
+  "overreach": 0.15,
+  "paraphrase": 0.3,
+  "phrasebook_sha256": "f790ddf6ac9c012c30e2e913bf169969cc4a4f2b473452f27ad46371e10180a8",
   "prices": {
    "input_per_token": 0.0,
    "output_per_token": 0.0
   },
   "seed": 7,
-  "version": "1"
+  "version": "2"
  },
  "order": "per-run seeded permutation of questions; arms interleaved per question in a seeded order; memory (arm B) empty at the start of each run",
- "questions_sha256": "dacddcc67c3a84efde1aa7123e4a346dee162f1b69b9fa4793a0467e31f573de",
+ "questions_sha256": "a634a1cc901638c84279711d354fb7b311d2181d251cff2acfca5ba3a495997a",
  "runs": 3,
  "schema": "omnis-praxis-002-v1",
- "scorer": "fixture-reference-scorer-v1",
+ "scorer": {
+  "name": "fixture-rater-key-v2",
+  "rater_key_sha256": "25c574a035a245b56c9bef490088db941b10fdf8a76895de470438a71cd72ce3"
+ },
  "seed": 7,
- "snapshot_sha256": "3e7080a0c768a27682885ead87cac2c03eaf8a214cdb36136054fa04361bb333",
+ "snapshot_sha256": "0f14e72b763524c043bc9df36b51dc3e90b5edac2e8234ef8753ba3c7cb16ace",
  "split": "development"
 }

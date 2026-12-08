@@ -1,8 +1,8 @@
 {
  "schema": "omnis-praxis-002-v1",
- "version": "dev-1",
+ "version": "dev-2",
  "split": "development",
- "snapshot_sha256": "3e7080a0c768a27682885ead87cac2c03eaf8a214cdb36136054fa04361bb333",
+ "snapshot_sha256": "0f14e72b763524c043bc9df36b51dc3e90b5edac2e8234ef8753ba3c7cb16ace",
  "questions": [
   {
    "id": "q01",
@@ -98,7 +98,8 @@
     "Moorvale observatory"
    ],
    "reference": [
-    "D5#1"
+    "D5#1",
+    "D9#1"
    ]
   },
   {
@@ -123,6 +124,20 @@
    ],
    "reference": [
     "D1#1"
+   ]
+  },
+  {
+   "id": "q11",
+   "type": "synthesis",
+   "text": "How many years after it was first lit was the Kestrel lighthouse automated?",
+   "query": "Kestrel lighthouse was",
+   "parts": [
+    "first lit",
+    "automated"
+   ],
+   "reference": [
+    "D3#0",
+    "D4#0"
    ]
   }
  ]

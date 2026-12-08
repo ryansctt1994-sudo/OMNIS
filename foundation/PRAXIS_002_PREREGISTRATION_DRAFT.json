@@ -22,7 +22,8 @@
   ],
   "correction": "holm",
   "interval": 0.95,
-  "primary": "fully_supported"
+  "primary": "fully_supported",
+  "sensitivity": "complete_and_supported"
  },
  "arms": {
   "A": {
@@ -57,7 +58,8 @@
   "tokens": 20000,
   "tool_calls": 12
  },
- "code_sha256": "c448377b8529b9079783ada6d9615699f0ccaebc19e7da756727e8c3be81c7b7",
+ "code_sha256": "5d3b04240a6f140d1850bffb4555a5c94e9a17f89619887a7dc88985fbe5677e",
+ "cost_cap_usd": "TO BE SET: phase cap approved by the founder",
  "deviations": [],
  "frozen": false,
  "held_out_sha256": "TO BE SET: commitment published before the run, opened after it",
@@ -72,5 +74,5 @@
  "snapshot_sha256": "TO BE SET: digest of the frozen source snapshot for the held-out set",
  "split": "held_out",
  "status": "DRAFT - not frozen, not approved, not for a held-out run",
- "stopping_rule": "All (arm, question, run) attempts are made once; no early stopping; no reruns."
+ "stopping_rule": "All (arm, question, run) attempts are made once; no early stopping; no reruns; interrupted attempts are recorded as failed; attempts beyond the phase cost cap are not_run."
 }
