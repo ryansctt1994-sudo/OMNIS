@@ -283,6 +283,15 @@ def systemd_scope():
     return result
 
 
+def containment_evidence():
+    """Construct the runtime's own scope backend; its preflight is the effective-limit evidence."""
+    from containment import Resources, ScopeBackend
+    try:
+        return ScopeBackend(Resources(tasks=8, memory_bytes=64 * 1024 ** 2, cpu_percent=20)).provenance
+    except (RuntimeError, OSError) as exc:
+        return {'available': False, 'reason': str(exc)[:300]}
+
+
 def safe_evaluate(name):
     """A candidate that hangs or crashes is a measured result, not a harness failure."""
     try:
@@ -299,6 +308,7 @@ def main():
         count_children()
         return
     report = {'host_uid': os.getuid(), 'python': sys.version.split()[0], 'cgroups': cgroups(),
+              'containment': containment_evidence(),
               'results': [safe_evaluate(name) for name in CANDIDATES]}
     print(json.dumps(report, indent=2, sort_keys=True))
 
