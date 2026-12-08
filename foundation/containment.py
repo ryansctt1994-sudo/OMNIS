@@ -312,7 +312,8 @@ class ScopeBackend:
         contained.cgroup = report['cgroup']
         if read_effective(report['cgroup']) != expected(self.expected):
             raise RuntimeError('containment limits differ when read by the host; refusing to run')
-        return {'unit': contained.unit, 'cgroup': report['cgroup'], 'effective': report['effective']}
+        return {'unit': contained.unit, 'cgroup': report['cgroup'], 'effective': report['effective'],
+                'baseline_usage': read_usage(contained.cgroup)}
 
     @staticmethod
     def _worker_exit(contained):

@@ -17,7 +17,7 @@ import unittest
 
 GROUPS = (
     ('Namespace isolation (bubblewrap)', 'test_isolation'),
-    ('Aggregate resource containment (systemd scope)', 'test_containment.PortableTests', 'test_containment.ScopeTests'),
+    ('Aggregate resource containment (systemd scope)', 'test_containment_oracle', 'test_containment.PortableTests', 'test_containment.ScopeTests'),
     ('Combined containment (bubblewrap + scope, one host)', 'test_containment.CombinedTests'),
 )
 
