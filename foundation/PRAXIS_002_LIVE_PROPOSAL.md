@@ -140,7 +140,7 @@ Phases 1 and 2 are decided after the phase 0 report.
 
 ## Phase 0 readiness checklist
 
-Each item must be done and recorded before the first paid call. ☐ = open.
+Each item must be done and recorded before the first paid call. ☐ = open. Status of each item after Phase 0 preparation: [PRAXIS_002_PHASE0.md](PRAXIS_002_PHASE0.md).
 
 **Decisions (founder)**
 - ☐ Provider and exact model version chosen. Confirm against the provider's model listing that the identifier is a fixed snapshot, not an alias.
