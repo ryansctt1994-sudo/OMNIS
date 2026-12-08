@@ -26,6 +26,9 @@ class Journal:
             CREATE TRIGGER IF NOT EXISTS no_update BEFORE UPDATE ON proposals
             BEGIN SELECT RAISE(ABORT,'append only'); END;
             CREATE TRIGGER IF NOT EXISTS no_delete BEFORE DELETE ON proposals
+            BEGIN SELECT RAISE(ABORT,'append only'); END;
+            CREATE TRIGGER IF NOT EXISTS no_replace BEFORE INSERT ON proposals
+            WHEN EXISTS(SELECT 1 FROM proposals WHERE seq=NEW.seq OR id=NEW.id)
             BEGIN SELECT RAISE(ABORT,'append only'); END;''')
 
     def verify(self, expected_head=None):

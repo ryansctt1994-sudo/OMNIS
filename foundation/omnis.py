@@ -37,6 +37,12 @@ class Ledger:
     def __init__(self, path):
         self.db = sqlite3.connect(path)
         self.db.row_factory = sqlite3.Row
+        if type(self) is Ledger:
+            try:
+                self._require_legacy_schema()
+            except BaseException:
+                self.db.close()
+                raise
         self.db.executescript("""
         CREATE TABLE IF NOT EXISTS records(
           id TEXT, revision INTEGER, body TEXT NOT NULL, recorded_at TEXT NOT NULL,
@@ -47,6 +53,10 @@ class Ledger:
         CREATE TABLE IF NOT EXISTS imports(
           sha256 TEXT PRIMARY KEY, name TEXT NOT NULL, payload TEXT NOT NULL);
         """)
+    def _require_legacy_schema(self):
+        if self.db.execute("PRAGMA user_version").fetchone()[0] != 0:
+            raise ValueError("legacy writer cannot open or write a migrated ledger")
+
     def close(self):
         self.db.close()
     def get(self, id):
@@ -92,6 +102,8 @@ class Ledger:
         return True
     def put(self, record):
         with self.db:
+            self.db.execute("BEGIN IMMEDIATE")
+            self._require_legacy_schema()
             return self._put(record)
     def ingest(self, path):
         path = Path(path)
@@ -108,6 +120,8 @@ class Ledger:
             raise ValueError("expected record list or checkpoint delta")
         count = 0
         with self.db:
+            self.db.execute("BEGIN IMMEDIATE")
+            self._require_legacy_schema()
             if self.db.execute("SELECT 1 FROM imports WHERE sha256=?", (digest,)).fetchone():
                 return 0
             for original in items:

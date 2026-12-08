@@ -74,19 +74,36 @@ class Stage:
         self.db = sqlite3.connect(path)
         self.db.execute('CREATE TABLE IF NOT EXISTS staged(kind TEXT, namespace TEXT, id TEXT, digest TEXT NOT NULL, body TEXT NOT NULL, recorded_at TEXT NOT NULL, PRIMARY KEY(kind,namespace,id))')
 
+        self.db.executescript("""CREATE TRIGGER IF NOT EXISTS staged_no_update BEFORE UPDATE ON staged
+            BEGIN SELECT RAISE(ABORT,'append only'); END;
+            CREATE TRIGGER IF NOT EXISTS staged_no_delete BEFORE DELETE ON staged
+            BEGIN SELECT RAISE(ABORT,'append only'); END;
+            CREATE TRIGGER IF NOT EXISTS staged_no_replace BEFORE INSERT ON staged
+            WHEN EXISTS(SELECT 1 FROM staged WHERE kind=NEW.kind AND namespace=NEW.namespace AND id=NEW.id)
+            BEGIN SELECT RAISE(ABORT,'append only'); END;""")
+
+    @staticmethod
+    def checked_payload(kind, namespace, id_, stored_digest, body):
+        value = json.loads(body)
+        if kind not in ('assessment', 'correction') or not isinstance(value, dict) or value.get('namespace') != namespace or value.get('id') != id_ or fingerprint(value) != stored_digest:
+            raise ValueError('staged payload integrity failure')
+        return value
+
     def ingest(self, assessments, corrections):
         rows = [(kind, model.model_validate(r).model_dump()) for kind, model, items in [('assessment', Assessment, assessments), ('correction', Correction, corrections)] for r in items]
         seen = set()
         count = 0
         with self.db:
+            self.db.execute("BEGIN IMMEDIATE")
             for kind, r in rows:
                 key = (kind, r['namespace'], r['id'])
                 if key in seen:
                     raise ValueError('duplicate ID in batch')
                 seen.add(key)
                 digest = fingerprint(r)
-                old = self.db.execute('SELECT digest FROM staged WHERE kind=? AND namespace=? AND id=?', key).fetchone()
+                old = self.db.execute('SELECT digest,body FROM staged WHERE kind=? AND namespace=? AND id=?', key).fetchone()
                 if old:
+                    self.checked_payload(*key, *old)
                     if old[0] != digest:
                         raise ValueError('immutable identity collision')
                     continue
@@ -95,7 +112,7 @@ class Stage:
         return count
 
     def export(self):
-        return [(kind, json.loads(body)) for kind, body in self.db.execute('SELECT kind,body FROM staged ORDER BY kind,namespace,id')]
+        return [(kind, self.checked_payload(kind, namespace, id_, stored_digest, body)) for kind, namespace, id_, stored_digest, body in self.db.execute('SELECT kind,namespace,id,digest,body FROM staged ORDER BY kind,namespace,id')]
 
     def close(self):
         self.db.close()
