@@ -6,6 +6,7 @@ non-working candidate is reported with its error, never assumed.
 
     python foundation/isolation_eval.py            # JSON report on stdout
 """
+import functools
 import json
 import os
 from pathlib import Path
@@ -77,10 +78,16 @@ def probe(canary, port, token):
 
 # ---- host side ------------------------------------------------------------
 
+@functools.cache
+def runtime_binds():
+    from runtime import filesystem_binds  # computed once, as runtime.Sandbox does
+    return tuple(filesystem_binds())
+
+
 def bwrap_prefix(workdir, script_inside):
     """Exactly the runtime's bubblewrap configuration, so what is measured is what ships."""
-    from runtime import BWRAP_BASE, Sandbox
-    return ['bwrap', *BWRAP_BASE, *Sandbox._extra_binds(),
+    from runtime import BWRAP_BASE
+    return ['bwrap', *BWRAP_BASE, *runtime_binds(),
             '--ro-bind', str(SCRIPT.parent), script_inside, '--bind', workdir, '/work', '--chdir', '/work']
 
 
@@ -235,21 +242,44 @@ def count_children(attempts=32):
     print(json.dumps({'processes_started': len(children) + 1, 'cgroup': cgroup}), flush=True)
 
 
+def scope_run(properties, arguments, timeout=60):
+    """Run the trusted interpreter in a transient, unprivileged systemd user scope."""
+    command = ['systemd-run', '--user', '--scope', '--quiet', *(f'-p{p}' for p in properties),
+               interpreter(), '-I', '-S', *arguments]
+    return subprocess.run(command, capture_output=True, timeout=timeout)
+
+
+MEMORY_HOG = 'data = b"\\x01" * (256 * 1024 * 1024); print(len(data))'
+CPU_SPIN = ('import time\nend = time.monotonic() + 2\nwhile time.monotonic() < end: pass\n'
+            'print(round(time.process_time() / 2, 3))')
+
+
 def systemd_scope():
-    """Measure, not infer: does an unprivileged transient user scope enforce a per-tree task limit?"""
+    """Measure, not infer: does an unprivileged transient user scope enforce per-tree limits?
+
+    Process count (TasksMax), aggregate memory (MemoryMax, no swap) and CPU (CPUQuota)
+    are each tried against a workload that exceeds them.
+    """
     if shutil.which('systemd-run') is None:
         return {'available': False, 'reason': 'systemd-run not installed'}
-    command = ['systemd-run', '--user', '--scope', '--quiet', '-p', f'TasksMax={SCOPE_TASKS_MAX}',
-               '-p', 'MemoryMax=256M', interpreter(), '-I', '-S', str(SCRIPT), '--count-children']
     run = None
     try:
-        run = subprocess.run(command, capture_output=True, timeout=60)
+        run = scope_run([f'TasksMax={SCOPE_TASKS_MAX}'], [str(SCRIPT), '--count-children'])
         result = json.loads(run.stdout.decode().strip().splitlines()[-1])
     except (OSError, subprocess.SubprocessError, ValueError, IndexError):
         lines = run.stderr.decode(errors='replace').strip().splitlines() if run else []
         return {'available': False, 'reason': (lines[-1] if lines else 'scope did not run')[:300]}
     result.update(available=True, tasks_max=SCOPE_TASKS_MAX,
                   limit_enforced=result['processes_started'] <= SCOPE_TASKS_MAX)
+    try:
+        memory = scope_run(['MemoryMax=64M', 'MemorySwapMax=0'], ['-c', MEMORY_HOG])
+        result['memory'] = {'memory_max': '64M', 'attempted_bytes': 256 * 1024 ** 2,
+                            'exit': memory.returncode, 'limit_enforced': memory.returncode != 0}
+        cpu = scope_run(['CPUQuota=20%'], ['-c', CPU_SPIN])
+        share = float(cpu.stdout.decode().strip().splitlines()[-1])
+        result['cpu'] = {'cpu_quota': '20%', 'measured_share': share, 'limit_enforced': share <= 0.3}
+    except (OSError, subprocess.SubprocessError, ValueError, IndexError) as exc:
+        result['aggregate_error'] = f'{type(exc).__name__}: {exc}'[:300]
     return result
 
 
@@ -257,7 +287,7 @@ def safe_evaluate(name):
     """A candidate that hangs or crashes is a measured result, not a harness failure."""
     try:
         return evaluate(name)
-    except (OSError, subprocess.SubprocessError, ValueError) as exc:
+    except (OSError, RuntimeError, subprocess.SubprocessError, ValueError) as exc:
         return {'candidate': name, 'available': False, 'reason': f'{type(exc).__name__}: {exc}'[:300]}
 
 

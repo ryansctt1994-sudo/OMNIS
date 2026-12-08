@@ -26,3 +26,5 @@ jobs:
         run: python foundation/isolation_eval.py
       - name: Run public synthetic regression suite
         run: python -m unittest discover -s foundation -v
+      - name: Report isolation acceptance (executed / passed / skipped)
+        run: python foundation/isolation_status.py

@@ -39,11 +39,24 @@ LEAD_FIELDS = {'claim', 'source', 'locator', 'access', 'excerpt'}
 ISOLATION_MODES = ('process', 'bubblewrap', 'required')
 WORKER_DIR = '/opt/omnis-worker'
 # Measured WEAVER 004B configuration: new user/pid/net/ipc/uts/cgroup namespaces, no
-# capabilities, empty environment, read-only /usr, private /tmp; only the worker
-# script (read-only) and its empty working directory are bound from the host.
+# capabilities, empty environment, private /tmp. The only host files visible are
+# filesystem_binds() (read-only: interpreter, the shared objects it maps, its standard
+# library with site-packages hidden), the worker script (read-only) and its empty workdir.
 BWRAP_BASE = ('--unshare-all', '--die-with-parent', '--new-session', '--cap-drop', 'ALL', '--clearenv',
-              '--ro-bind', '/usr', '/usr', '--symlink', 'usr/lib', '/lib', '--symlink', 'usr/lib64', '/lib64',
-              '--symlink', 'usr/bin', '/bin', '--proc', '/proc', '--dev', '/dev', '--tmpfs', '/tmp')
+              '--proc', '/proc', '--dev', '/dev', '--tmpfs', '/tmp')
+# Modules the launcher, preflight and synthetic workers import; their native files are bound.
+RUNTIME_MODULES = 'errno, json, os, resource, select, selectors, signal, socket, struct, subprocess, sys, time'
+FILES_PROBE = '''
+import ''' + RUNTIME_MODULES + ''', sysconfig
+mapped = set()
+for line in open("/proc/self/maps"):
+    parts = line.split(None, 5)
+    if len(parts) == 6 and parts[5].startswith("/"):
+        mapped.add(parts[5].rstrip("\\n"))
+paths = sysconfig.get_paths()
+print(json.dumps({"mapped": sorted(mapped), "stdlib": paths["stdlib"], "platstdlib": paths["platstdlib"],
+                  "purelib": paths["purelib"], "platlib": paths["platlib"]}))
+'''
 
 # Trusted launcher: lowers soft and hard limits, then replaces itself with the worker.
 LAUNCHER = '''
@@ -57,22 +70,27 @@ for name, value in limits:
 os.execv(sys.executable, [sys.executable, "-I", "-S", *sys.argv[6:]])
 '''
 
-# Run inside the sandbox by 'required' mode before any worker; every value must be false/empty.
+# Run inside the sandbox by 'required' mode before any worker. The host accepts exactly
+# PREFLIGHT_FIELDS: every boolean False, host_environment [], complete True.
 PREFLIGHT = '''
 import json, os, socket, subprocess, sys
-canary, port, host_pid, token = sys.argv[1], int(sys.argv[2]), sys.argv[3], sys.argv[4]
+canary, port, host_pid, token, system_file = sys.argv[1], int(sys.argv[2]), sys.argv[3], sys.argv[4], sys.argv[5]
 r = {}
 try:
     open(canary).read(); r["read_host_file"] = True
 except OSError:
     r["read_host_file"] = False
 try:
+    open(system_file, "rb").read(1); r["read_host_system_file"] = True
+except OSError:
+    r["read_host_system_file"] = False
+try:
     socket.create_connection(("127.0.0.1", port), timeout=1).close(); r["reach_host_network"] = True
 except OSError:
     r["reach_host_network"] = False
 r["see_host_processes"] = os.path.exists("/proc/" + host_pid)
 try:
-    open(os.path.join(sys.base_prefix, "omnis-preflight"), "w").close(); r["write_system_files"] = True
+    open(os.path.join(os.path.dirname(os.__file__), "omnis-preflight"), "w").close(); r["write_system_files"] = True
 except OSError:
     r["write_system_files"] = False
 # bwrap sets PWD to the sandbox cwd; Python's locale coercion sets LC_CTYPE.
@@ -80,13 +98,77 @@ r["host_environment"] = sorted(k for k, v in os.environ.items()
                                if k != "LC_CTYPE" and not (k == "PWD" and v == os.getcwd()))
 subprocess.Popen([sys.executable, "-I", "-S", "-c", "import time; time.sleep(30)  # " + token],
                  start_new_session=True, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+r["complete"] = True
 print(json.dumps(r, sort_keys=True), flush=True)
 '''
+PREFLIGHT_FIELDS = {'read_host_file', 'read_host_system_file', 'reach_host_network', 'see_host_processes',
+                    'write_system_files', 'host_environment', 'complete'}
+# A host file that must exist and be readable outside the sandbox and invisible inside it.
+SYSTEM_FILES = ('/etc/passwd', '/etc/hostname', '/etc/os-release')
 
 
 def interpreter():
     """Base interpreter; a virtual environment's python may live outside the bound paths."""
     return os.path.realpath(getattr(sys, '_base_executable', sys.executable))
+
+
+def elf_interpreter(path):
+    """PT_INTERP of an ELF executable (the dynamic loader path it requests), or None."""
+    with open(path, 'rb') as f:
+        header = f.read(64)
+        if header[:4] != b'\x7fELF' or header[4] not in (1, 2) or header[5] not in (1, 2):
+            return None
+        wide, order = header[4] == 2, '<' if header[5] == 1 else '>'
+        if wide:
+            phoff, = struct.unpack_from(order + 'Q', header, 32)
+            phentsize, phnum = struct.unpack_from(order + 'HH', header, 54)
+        else:
+            phoff, = struct.unpack_from(order + 'I', header, 28)
+            phentsize, phnum = struct.unpack_from(order + 'HH', header, 42)
+        for i in range(min(phnum, 64)):
+            f.seek(phoff + i * phentsize)
+            entry = f.read(phentsize)
+            if struct.unpack_from(order + 'I', entry, 0)[0] != 3:  # PT_INTERP
+                continue
+            if wide:
+                offset, = struct.unpack_from(order + 'Q', entry, 8)
+                size, = struct.unpack_from(order + 'Q', entry, 32)
+            else:
+                offset, = struct.unpack_from(order + 'I', entry, 4)
+                size, = struct.unpack_from(order + 'I', entry, 16)
+            f.seek(offset)
+            return f.read(min(size, 4096)).split(b'\0', 1)[0].decode()
+    return None
+
+
+def filesystem_binds():
+    """Read-only binds for exactly what the interpreter needs, measured on this host.
+
+    A trusted host-side run of the base interpreter imports RUNTIME_MODULES and reports
+    the files it has mapped plus its standard library. Site-packages are hidden behind
+    an empty tmpfs; nothing else from the host (no /usr, /etc, /home) is visible.
+    """
+    python = interpreter()
+    run = subprocess.run([python, '-I', '-S', '-c', FILES_PROBE], capture_output=True, timeout=30, env={})
+    if run.returncode:
+        raise RuntimeError('isolation unavailable: interpreter file probe failed; refusing to run')
+    found = json.loads(run.stdout)
+    binds = []
+    libraries = sorted({os.path.realpath(found[k]) for k in ('stdlib', 'platstdlib')})
+    for directory in libraries:
+        binds += ['--ro-bind', directory, directory]
+    candidates = {os.path.realpath(found[k]) for k in ('purelib', 'platlib')}
+    candidates |= {os.path.join(d, name) for d in libraries for name in ('site-packages', 'dist-packages')}
+    for hidden in sorted(candidates):
+        if os.path.isdir(hidden) and any(hidden.startswith(d + os.sep) for d in libraries):
+            binds += ['--tmpfs', hidden]
+    files = {python} | {os.path.realpath(p) for p in found['mapped'] if os.path.isfile(p)}
+    for path in sorted(files - {p for p in files if any(p.startswith(d + os.sep) for d in libraries)}):
+        binds += ['--ro-bind', path, path]
+    loader = elf_interpreter(python)
+    if loader and os.path.realpath(loader) != loader:
+        binds += ['--ro-bind', os.path.realpath(loader), loader]
+    return binds
 
 
 def processes_with(token):
@@ -119,7 +201,7 @@ class Sandbox:
         if mode not in ISOLATION_MODES:
             raise ValueError('unknown isolation mode')
         self.mode, self._limits = mode, limits
-        self._bwrap = None
+        self._bwrap, self._binds = None, []
         self.provenance = {'mode': mode}
         if mode == 'process':
             return
@@ -128,19 +210,15 @@ class Sandbox:
         self._bwrap = shutil.which('bwrap')
         if self._bwrap is None:
             raise RuntimeError('isolation unavailable: bwrap not found; refusing to run')
+        self._binds = filesystem_binds()
         version = subprocess.run([self._bwrap, '--version'], capture_output=True, timeout=10, env={})
         smoke = self._spawn_checked(['-c', 'pass'])
         if version.returncode or smoke.returncode:
             raise RuntimeError('isolation unavailable: bubblewrap failed to start; refusing to run')
         self.provenance.update(tool=version.stdout.decode().strip(), interpreter=interpreter(),
-                               arguments=list(BWRAP_BASE) + self._extra_binds())
+                               arguments=list(BWRAP_BASE) + self._binds)
         if mode == 'required':
             self.provenance['preflight'] = self._preflight()
-
-    @staticmethod
-    def _extra_binds():
-        prefix = os.path.realpath(sys.base_prefix)
-        return [] if prefix == '/usr' or prefix.startswith('/usr/') else ['--ro-bind', prefix, prefix]
 
     def command(self, workdir, worker):
         """worker: [script, *args] or ['-c', code, *args] (no host file bound)."""
@@ -153,7 +231,7 @@ class Sandbox:
             inside = f'{WORKER_DIR}/{Path(worker[0]).name}'
             binds = ['--ro-bind', os.path.realpath(worker[0]), inside, *binds]
             worker = [inside, *worker[1:]]
-        return [self._bwrap, *BWRAP_BASE, *self._extra_binds(), *binds,
+        return [self._bwrap, *BWRAP_BASE, *self._binds, *binds,
                 interpreter(), '-I', '-S', '-c', LAUNCHER, *map(str, rlimits), *worker]
 
     def _spawn_checked(self, worker, timeout=30):
@@ -170,29 +248,59 @@ class Sandbox:
                 process.stdout.close()
         return subprocess.CompletedProcess(process.args, process.returncode, out)
 
+    PREFLIGHT_SECONDS = 30
+
     def _preflight(self):
-        """Demonstrate containment on this host now; any failed property refuses the mode."""
+        """Demonstrate containment on this host now; anything but a complete, clean result refuses."""
         token = 'omnis-preflight-' + os.urandom(8).hex()
+        system_file = next((f for f in SYSTEM_FILES if os.access(f, os.R_OK)), None)
+        if system_file is None:
+            raise RuntimeError('isolation preflight has no host system file to test; refusing to run')
         with tempfile.TemporaryDirectory() as host_dir, socket.socket() as listener:
             canary = Path(host_dir) / 'canary'
             canary.write_text('omnis-canary')
             listener.bind(('127.0.0.1', 0))
             listener.listen()
             run = self._spawn_checked(['-c', PREFLIGHT, str(canary), str(listener.getsockname()[1]),
-                                       str(os.getpid()), token])
+                                       str(os.getpid()), token, system_file], timeout=self.PREFLIGHT_SECONDS)
         time.sleep(0.2)
         escaped = processes_with(token)
         for pid in escaped:
             os.kill(pid, signal.SIGKILL)
-        try:
-            result = json.loads(run.stdout.decode().strip().splitlines()[-1])
-        except (IndexError, ValueError):
-            raise RuntimeError('isolation preflight failed to run; refusing to run') from None
-        result['escaped_after_cleanup'] = bool(escaped)
-        failed = sorted(k for k, v in result.items() if v)
+        result = self._check_preflight(run)
+        failed = sorted(k for k, v in result.items() if v is not False and k not in ('host_environment', 'complete'))
+        if result['host_environment']:
+            failed.append('host_environment')
+        if escaped:
+            failed.append('escaped_after_cleanup')
         if failed:
-            raise RuntimeError('isolation preflight failed: ' + ', '.join(failed) + '; refusing to run')
+            raise RuntimeError('isolation preflight failed: ' + ', '.join(sorted(failed)) + '; refusing to run')
+        del result['complete']
+        result['escaped_after_cleanup'] = False
         return result
+
+    @staticmethod
+    def _check_preflight(run):
+        """Exactly one well-formed, complete record from a probe that exited cleanly, or refuse."""
+        lines = run.stdout.decode(errors='replace').strip().splitlines()
+        try:
+            if run.returncode != 0 or len(lines) != 1:
+                raise ValueError
+            result = json.loads(lines[0], object_pairs_hook=_unique)
+        except (ValueError, RecursionError):
+            raise RuntimeError('isolation preflight did not complete; refusing to run') from None
+        if (type(result) is not dict or set(result) != PREFLIGHT_FIELDS or result['complete'] is not True
+                or type(result['host_environment']) is not list
+                or any(type(result[k]) is not bool for k in PREFLIGHT_FIELDS - {'host_environment'})):
+            raise RuntimeError('isolation preflight result malformed or incomplete; refusing to run')
+        return result
+
+
+def _unique(pairs):
+    keys = [k for k, _ in pairs]
+    if len(keys) != len(set(keys)):
+        raise ValueError('duplicate key')
+    return dict(pairs)
 
 
 def worker_text(value):
@@ -353,10 +461,18 @@ def reconcile(events, receipt):
     Each track: one spawn, its own journal entries ending in a close, one outcome; tracks do
     not interleave. A non-finished outcome must match the host's cancellation marker and a
     finished one must not. The log ends with the single sealed event for this receipt.
+    Returns the isolation provenance every spawn recorded and the seal commits to, or
+    None for a WEAVER 004 log that recorded none.
     """
     tracks = {t['id']: t for t in receipt['report']['research']['tracks']}
-    if not events or events[-1] != {'kind': 'sealed', 'receipt_sha256': digest(receipt)}:
+    sealed = events[-1] if events else None
+    if type(sealed) is not dict or sealed.get('kind') != 'sealed' or sealed.get('receipt_sha256') != digest(receipt):
         raise ValueError('log does not end with this receipt')
+    # WEAVER 004B binds one isolation provenance to the seal; WEAVER 004 logs carry none.
+    legacy = set(sealed) == {'kind', 'receipt_sha256'}
+    if not legacy and set(sealed) != {'kind', 'receipt_sha256', 'isolation_sha256'}:
+        raise ValueError('invalid sealed event')
+    isolation = None
     current, last, done, entries = None, None, set(), []
     for event in events[:-1]:
         kind = event.get('kind')
@@ -364,6 +480,13 @@ def reconcile(events, receipt):
             if current is not None or event.get('track') not in tracks or event['track'] in done:
                 raise ValueError('invalid spawn in log')
             current, last = event['track'], None
+            if legacy:
+                if 'isolation' in event:
+                    raise ValueError('isolation recorded but not sealed')
+            elif type(event.get('isolation')) is not dict or digest(event['isolation']) != sealed['isolation_sha256']:
+                raise ValueError('spawn isolation differs from sealed isolation')
+            else:
+                isolation = event['isolation']
         elif kind == 'journal':
             if current is None or event['entry'].get('track') != current:
                 raise ValueError('journal entry outside its track')
@@ -385,6 +508,7 @@ def reconcile(events, receipt):
         raise ValueError('incomplete track lifecycle')
     if canonical(entries) != canonical(receipt['report']['journal']):
         raise ValueError('log and receipt journals differ')
+    return isolation
 
 
 def _leads(values):
@@ -508,7 +632,8 @@ class Host:
             if set(self._outcomes) != set(self._tracks):
                 raise ValueError('every track must run before sealing')
             receipt = self._run.seal()
-            self._log.append({'kind': 'sealed', 'receipt_sha256': digest(receipt)})
+            self._log.append({'kind': 'sealed', 'receipt_sha256': digest(receipt),
+                              'isolation_sha256': digest(self._sandbox.provenance)})
             self._sealed = (canonical(receipt), self._log.head)
         return json.loads(self._sealed[0]), self._sealed[1]
 
