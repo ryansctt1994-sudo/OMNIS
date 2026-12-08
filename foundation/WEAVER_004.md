@@ -282,15 +282,21 @@ The head commits to the isolation and containment records, every verified limit 
 
 ### Acceptance tests (`test_containment.py`, 20 tests; written before the implementation)
 
-| Group | Tests | Development container | GitHub runner (`c9abc7c`) |
+| Group | Tests | Development container | GitHub runner (`ed6b8a1`) |
 |---|---|---|---|
 | Portable: validation, unknown mode, default shape unchanged, missing systemd, failed scope creation, no cgroup v2, combined requires both, gate executes only after verifying, gate refuses incorrect or missing limits (10 cases, including each controller unavailable), gate refuses v1-only membership, exact report, containment bound to the seal | 12 | 12 passed | 12 passed |
-| Scope: preflight measured and recorded, process count on the worker tree, aggregate memory across descendants, CPU quota, `setsid` descendants removed with the scope, incorrect effective limits refuse the worker (it never starts), governance, receipts and provenance preserved | 7 | skipped (no cgroup v2 unified hierarchy) | **7 passed** |
+| Scope (runner at `ed6b8a1`): preflight measured and recorded, process count on the worker tree, aggregate memory across descendants, CPU quota, `setsid` descendants removed with the scope, incorrect effective limits refuse the worker (it never starts), governance, receipts and provenance preserved | 7 | skipped (no cgroup v2 unified hierarchy) | **7 passed** |
 | Combined (bubblewrap + scope) | 1 | skipped (no scope) | skipped (bubblewrap refused) |
 
-Full suite, development container: 142 discovered, 134 passed, 8 skipped. GitHub runner at `c9abc7c`: 142 discovered, **132 passed, 10 skipped**, 0 failed. `isolation_status.py` reports, for the runner: namespace isolation NO (9 skipped), aggregate containment **yes** (19/19), combined NO (1 skipped).
+Full suite, development container: 142 discovered, 134 passed, 8 skipped. GitHub runner at `ed6b8a1`: 142 discovered, **132 passed, 10 skipped**, 0 failed. `isolation_status.py` reports, for the runner: namespace isolation NO (9 skipped), aggregate containment **yes** (19/19), combined NO (1 skipped).
 
 All workloads are bounded: at most 64 sleeping children, at most 8 × 128 MiB, at most 2 s of spinning. Each one stays inside limits that the test itself sets.
+
+### Liveness near the memory limit (found on the runner)
+
+With `MemorySwapMax=0`, a tree that grows to just under `MemoryMax` makes the kernel reclaim file-backed pages, including interpreter code, before it OOM-kills. That can stall the worker for seconds. On the runner, a worker with four 48 MiB children missed a 4 s exchange deadline: the outcome was `deadline_exceeded`, the bound held and the tree was killed.
+
+**Memory is bounded, but latency under memory pressure is not.** The track deadline still ends the attempt. The acceptance test therefore checks the bound itself, with wider deadlines: `memory.peak` ≤ limit, at least one OOM kill in the scope's `memory.events`, and fewer than four children alive. Setting `MemoryHigh` below `MemoryMax`, to throttle before the hard limit, is a possible later refinement; it is not measured here.
 
 ### Effective-limit evidence (GitHub runner, `f1ebd1d`, systemd 255.4, uid 1001)
 
