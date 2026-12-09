@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>OMNIS Mythos Laboratory</title>
-<meta name="claude:search" content="Ten live experiments where mythology meets mathematics: a hand-cranked Antikythera mechanism with its Metonic and Saros spirals, a spiral of stacked musical fifths you can listen to, sand settling on a vibrating Chladni plate, a chart showing that ancient calendar cycles such as the Metonic and Saros sit on the frontier of best possible approximations, a generator of the geometric hallucination patterns the visual cortex produces, a sunflower seed spiral with an adjustable divergence angle, a digital-root wheel that shows why doubling skips 3, 6 and 9, two hundred oscillators falling into step under the Kuramoto model, and Turing reaction-diffusion growing spots and stripes, and a fractal coastline whose dimension is measured with shrinking rulers. Sliders and presets drive each drawing.">
+<meta name="claude:search" content="Ten live experiments where mythology meets mathematics: a hand-cranked Antikythera mechanism with its Metonic and Saros spirals, a spiral of stacked musical fifths you can listen to, sand settling on a vibrating Chladni plate, a chart showing that ancient calendar cycles such as the Metonic and Saros sit on the frontier of best possible approximations, a generator of the geometric hallucination patterns the visual cortex produces, a sunflower seed spiral with an adjustable divergence angle, a digital-root wheel that shows why doubling skips 3, 6 and 9, two hundred oscillators falling into step under the Kuramoto model, and Turing reaction-diffusion growing spots and stripes, a fractal coastline whose dimension is measured with shrinking rulers, and random Boolean gene networks tuned from frozen to chaotic, with the reference sweep that tests whether coordination peaks at the edge of chaos. Sliders and presets drive each drawing.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
@@ -30,6 +30,9 @@ th,td{text-align:left;padding:6px 8px;border-top:1px solid var(--rule)}
 th{color:var(--soft);font-weight:600}
 td.n{text-align:right;white-space:nowrap}
 .att{color:var(--brass);font-weight:600}
+.tblwrap{overflow-x:auto}
+@media(min-width:861px){#lofig{position:sticky;top:0;height:min(100vh,1000px);min-height:640px;align-self:start}}
+@media(max-width:860px){#lofig{min-height:160vw}}
 @media(max-width:860px){.exp.on{grid-template-columns:minmax(0,1fr)}.exp .fig{border-right:0;min-height:92vw}.pair{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,2fr)}}
 </style>
 </head>
@@ -52,6 +55,7 @@ td.n{text-align:right;white-space:nowrap}
   <a class="btn" href="#sync">Falling into step</a>
   <a class="btn" href="#turing">Turing patterns</a>
   <a class="btn" href="#fractal">Coastline</a>
+  <a class="btn" href="#loom">Edge of chaos</a>
 </nav>
 
 <section class="exp" id="x-cycles">
@@ -209,7 +213,25 @@ td.n{text-align:right;white-space:nowrap}
     <p class="readout">Lanes. Evidence: the ruler method and the dimension (Richardson 1961; Mandelbrot 1967, Science); the Koch curve's dimension log 4 / log 3 is exact. Interpretation: that natural coasts, rivers, lungs and ferns are fractal over a limited range of scales, which holds approximately and only between a smallest and largest size. Interpretation: that some African village layouts and textiles were designed with self-similar scaling (Eglash 1999, African Fractals; argued from fieldwork and still debated). Speculation: that fractal self-similarity is the "as above, so below" of the hermetic tradition.</p>
   </div>
 </section>
-<footer class="foot">OMNIS Mythos Laboratory, Discovery Sweep 001 and Expeditions 002 and 003. For order without period, see the girih test in the <a href="mysteries.html#girih">Observatory of Mysteries</a>. Lanes as in the Atlas: what is computed here is evidence; what it is said to mean is marked as interpretation or speculation.</footer>
+<section class="exp" id="x-loom">
+  <div class="fig" id="lofig"><canvas id="locan" role="img" aria-label="A gene network's states over time with one flipped gene's spreading effect, and the reference curves of frozen share, damage and coordination against sensitivity"></canvas></div>
+  <div class="side">
+    <h2>The loom at the edge of chaos</h2>
+    <p>Ninety-six genes each read K others and switch on or off by a random rule. Time runs down the picture: each row is the whole network one step later. A twin network starts identical except for one flipped gene, and the cells where the twins differ are drawn in red. With few inputs or one-sided rules the flip dies out and most genes freeze. With many inputs it spreads through everything. Between the two lies a critical line, where one flip disturbs on average one other gene.</p>
+    <div class="ctl"><label for="lok">Inputs each gene reads (K) <span id="lokv"></span></label><input type="range" id="lok" min="1" max="5" step="1" value="2"></div>
+    <div class="ctl"><label for="lop">How often a rule says "on" (bias p) <span id="lopv"></span></label><input type="range" id="lop" min="0.02" max="0.5" step="0.001" value="0.5"></div>
+    <div class="row"><button class="btn primary" type="button" id="logo">New network</button><button class="btn" type="button" id="loedge">Set to the edge</button></div>
+    <div class="big" id="lobig"></div>
+    <p class="readout" id="loread"></p>
+    <h3>The test</h3>
+    <p class="readout" id="lopred"></p>
+    <h3>Counting attractors exactly</h3>
+    <div class="tblwrap"><table id="loatt"></table></div>
+    <p class="readout" id="loattread"></p>
+    <p class="readout">Lanes. Evidence: the model (Kauffman 1969), the sensitivity &lambda; = 2p(1&minus;p)K (Derrida and Pomeau 1986), and everything measured here (tools/loom_bench.py, seed 369). Evidence from abstracts read: for finite networks coordination peaks near the edge, slightly on the chaotic side (Ribeiro and others 2008); attractor numbers do not grow as &radic;N (Bilke and Sjunnesson 2001; Samuelsson and Troein 2003). Interpretation: Kauffman's reading of cell types as attractors. Contested: that computation peaks at the edge of chaos (Mitchell, Hraber and Crutchfield 1993). Speculation: the Loom Principle itself (SOPHIA&ndash;LOGOS H-B). This model rhymes with it; it proves nothing about creation.</p>
+  </div>
+</section>
+<footer class="foot">OMNIS Mythos Laboratory, Discovery Sweep 001, Expeditions 002 to 004 and LEX CREATIONIS Bench 1. For order without period, see the girih test in the <a href="mysteries.html#girih">Observatory of Mysteries</a>. Lanes as in the Atlas: what is computed here is evidence; what it is said to mean is marked as interpretation or speculation.</footer>
 
 <script src="kb.js"></script>
 <script>
@@ -656,8 +678,101 @@ $("frk").addEventListener("input", () => fractal(false));
 $("frh").addEventListener("input", () => fractal(false));
 $("frgo").addEventListener("click", () => fractal(true));
 
+/* ---------- LEX CREATIONIS Bench 1: random Boolean networks ---------- */
+const LOOM = window.OMNIS_LOOM, LN = 96, LT = 120;
+let loSeed = 1, lo = null;
+const mulberry = a => () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const loLam = (K, p) => 2 * p * (1 - p) * K;
+function loNet(N, K, p, rnd) {
+  const inp = new Int32Array(N * K), tab = new Uint8Array(N << K), pool = new Int32Array(N);
+  for (let i = 0; i < N; i++) { for (let j = 0; j < N; j++) pool[j] = j; for (let k = 0; k < K; k++) { const j = k + Math.floor(rnd() * (N - k)), t = pool[k]; pool[k] = pool[j]; pool[j] = t; inp[i * K + k] = pool[k]; } }
+  for (let a = 0; a < tab.length; a++) tab[a] = rnd() < p ? 1 : 0;
+  return {N, K, inp, tab};
+}
+function loStep(net, x, y) { const {N, K, inp, tab} = net; for (let i = 0; i < N; i++) { let idx = 0; for (let k = 0; k < K; k++) idx |= x[inp[i * K + k]] << k; y[i] = tab[(i << K) + idx]; } }
+function loBuild(K, p) {
+  const rnd = mulberry(loSeed * 7919 + K * 131 + Math.round(p * 1000)), net = loNet(LN, K, p, rnd), N = LN;
+  const x = new Uint8Array(N).map(() => rnd() < .5 ? 1 : 0), y = x.slice(), flip = 24 + Math.floor(rnd() * 48); y[flip] ^= 1;
+  const A = [x.slice()], B = [y.slice()];
+  for (let t = 1; t < LT; t++) { const a = new Uint8Array(N), b = new Uint8Array(N); loStep(net, A[t - 1], a); loStep(net, B[t - 1], b); A.push(a); B.push(b); }
+  let dsum = 0; const S = 300, u = new Uint8Array(N), v = new Uint8Array(N), ua = new Uint8Array(N), va = new Uint8Array(N);
+  for (let s = 0; s < S; s++) { for (let i = 0; i < N; i++) u[i] = rnd() < .5 ? 1 : 0; v.set(u); v[Math.floor(rnd() * N)] ^= 1; loStep(net, u, ua); loStep(net, v, va); for (let i = 0; i < N; i++) dsum += ua[i] !== va[i]; }
+  let frozen = 0; const R = 30;
+  for (let r = 0; r < R; r++) {
+    let c = new Uint8Array(N).map(() => rnd() < .5 ? 1 : 0), d = new Uint8Array(N);
+    for (let t = 0; t < 300; t++) { loStep(net, c, d); [c, d] = [d, c]; }
+    const first = c.slice(), still = new Uint8Array(N).fill(1);
+    for (let t = 0; t < 39; t++) { loStep(net, c, d); [c, d] = [d, c]; for (let i = 0; i < N; i++) if (c[i] !== first[i]) still[i] = 0; }
+    for (let i = 0; i < N; i++) frozen += still[i];
+  }
+  const diff = A.map((a, t) => a.reduce((n, ai, i) => n + (ai !== B[t][i]), 0));
+  let died = -1; for (let t = 1; t < LT; t++) if (diff[t] === 0) { died = t; break; }
+  return {K, p, seed: loSeed, A, B, flip, diff, died, derrida: dsum / S, frozen: frozen / (R * N)};
+}
+const loFit = (ctx, texts, maxW) => texts.find(t => ctx.measureText(t).width <= maxW) || texts[texts.length - 1];
+function loLegend(ctx, items, x0, y, maxX, r) {
+  let x = x0; ctx.font = `${12 * r}px "IBM Plex Sans",sans-serif`;
+  for (const [col, text] of items) { const w = ctx.measureText(text).width + 22 * r; if (x + w > maxX && x > x0) { x = x0; y += 16 * r; } ctx.fillStyle = col; ctx.fillRect(x, y - 8 * r, 12 * r, 3 * r); ctx.fillStyle = css("--soft"); ctx.fillText(text, x + 16 * r, y - 3 * r); x += w; }
+  return y;
+}
+function loom(fresh) {
+  const K = +$("lok").value, p = +$("lop").value, L = loLam(K, p);
+  $("lokv").textContent = K; $("lopv").textContent = p.toFixed(3);
+  if (fresh === true) loSeed += 1;
+  if (!lo || lo.K !== K || lo.p !== p || lo.seed !== loSeed) lo = loBuild(K, p);
+  const cv = $("locan"), {w, h, r} = fit(cv), ctx = cv.getContext("2d");
+  ctx.fillStyle = css("--bg"); ctx.fillRect(0, 0, w, h);
+  /* space-time picture */
+  const top = Math.round(h * .5), pad = 14 * r, off = document.createElement("canvas"); off.width = LN; off.height = LT;
+  const img = new ImageData(LN, LT), cOff = hex(css("--deep") || "#0f2f78"), cOn = hex(css("--soft") || "#c9d3ec"), cHit = hex(css("--sp") || "#f2613f");
+  for (let t = 0; t < LT; t++) for (let i = 0; i < LN; i++) { const q = 4 * (t * LN + i), col = lo.A[t][i] !== lo.B[t][i] ? cHit : lo.A[t][i] ? cOn : cOff; img.data[q] = col[0]; img.data[q + 1] = col[1]; img.data[q + 2] = col[2]; img.data[q + 3] = 255; }
+  off.getContext("2d").putImageData(img, 0, 0);
+  const capH = 20 * r, boxW = w - 2 * pad, boxH = top - pad - capH;
+  ctx.imageSmoothingEnabled = false; ctx.drawImage(off, pad, pad + capH, boxW, boxH);
+  ctx.fillStyle = css("--soft"); ctx.font = `${12 * r}px "IBM Plex Sans",sans-serif`;
+  ctx.fillText(loFit(ctx, [`96 genes across, ${LT} steps down; red = where the twin with gene ${lo.flip + 1} flipped differs`, `Time runs down; red = where the flipped twin differs`, `Red = where the twins differ`], boxW), pad, pad + 12 * r);
+  const fx = pad + (lo.flip + .5) * boxW / LN; ctx.fillStyle = css("--sp"); ctx.beginPath(); ctx.moveTo(fx - 5 * r, pad + capH - 7 * r); ctx.lineTo(fx + 5 * r, pad + capH - 7 * r); ctx.lineTo(fx, pad + capH - 1 * r); ctx.fill();
+  /* reference curves */
+  const B = LOOM.bias_sweep, KS = LOOM.k_sweep, cmax = Math.max(...B.map(q => q.coord), ...KS.map(q => q.coord));
+  const x0 = 44 * r, x1 = w - 16 * r, legendY = loLegend(ctx, [[css("--ink"), "frozen share"], [css("--in"), "damage where the flip survived (dashed: theory)"], [css("--brass"), "coordination, scaled to its highest"], [css("--sp"), "this network"]], x0, top + 30 * r, x1, r);
+  const y1 = legendY + 14 * r, y0 = h - 44 * r, XM = 2.6;
+  const X = l => x0 + (x1 - x0) * l / XM, Y = v => y0 - (y0 - y1) * v;
+  ctx.strokeStyle = css("--rule"); ctx.lineWidth = r; ctx.strokeRect(x0, y1, x1 - x0, y0 - y1);
+  ctx.setLineDash([4 * r, 4 * r]); ctx.beginPath(); ctx.moveTo(X(1), y1); ctx.lineTo(X(1), y0); ctx.stroke(); ctx.setLineDash([]);
+  ctx.fillStyle = css("--soft"); ctx.fillText("edge", X(1) + 5 * r, y0 - 6 * r);
+  ctx.textAlign = "center"; for (const l of [0, .5, 1, 1.5, 2, 2.5]) ctx.fillText(String(l), X(l), y0 + 15 * r); ctx.textAlign = "start";
+  ctx.fillText("1", x0 - 14 * r, y1 + 10 * r); ctx.fillText("0", x0 - 14 * r, y0);
+  ctx.textAlign = "center"; ctx.fillText(loFit(ctx, [`sensitivity λ: lines vary the bias at K = ${LOOM.k_for_bias_sweep}; dots are K = 1 to 5 at p = ½`, `λ: lines K = ${LOOM.k_for_bias_sweep}, bias varied; dots K = 1 to 5`, "sensitivity λ"], w - 8 * r), w / 2, y0 + 32 * r); ctx.textAlign = "start";
+  const line = (key, col, scale = 1, dash = false) => { ctx.strokeStyle = col; ctx.lineWidth = 2 * r; ctx.setLineDash(dash ? [5 * r, 4 * r] : []); ctx.beginPath(); B.forEach((q, i) => { const xx = X(q.lambda), yy = Y(q[key] / scale); i ? ctx.lineTo(xx, yy) : ctx.moveTo(xx, yy); }); ctx.stroke(); ctx.setLineDash([]); };
+  line("frozen", css("--ink")); line("damage_if_alive", css("--in")); line("damage_annealed", css("--in"), 1, true); line("coord", css("--brass"), cmax);
+  ctx.strokeStyle = css("--brass"); ctx.lineWidth = r; for (const q of B) { ctx.beginPath(); ctx.moveTo(X(q.lambda), Y((q.coord - q.coord_se) / cmax)); ctx.lineTo(X(q.lambda), Y((q.coord + q.coord_se) / cmax)); ctx.stroke(); }
+  for (const q of KS) { ctx.fillStyle = css("--ink"); ctx.beginPath(); ctx.arc(X(q.lambda), Y(q.frozen), 3.5 * r, 0, 2 * Math.PI); ctx.fill(); ctx.strokeStyle = css("--brass"); ctx.lineWidth = 1.5 * r; ctx.beginPath(); ctx.arc(X(q.lambda), Y(q.coord / cmax), 4 * r, 0, 2 * Math.PI); ctx.stroke(); }
+  if (L <= XM) { ctx.strokeStyle = css("--sp"); ctx.lineWidth = 2 * r; ctx.beginPath(); ctx.moveTo(X(L), y1); ctx.lineTo(X(L), y0); ctx.stroke(); }
+  /* readouts */
+  const regime = L < .85 ? "Ordered" : L <= 1.15 ? "At the edge" : "Chaotic";
+  $("lobig").textContent = `${regime}: λ = ${L.toFixed(2)}`;
+  const last = lo.diff[LT - 1];
+  $("loread").textContent = `λ = 2p(1−p)K = ${L.toFixed(2)}: the expected number of genes one flip disturbs in the next step. Measured on this network: ${lo.derrida.toFixed(2)}. After the network settles, ${Math.round(lo.frozen * 100)}% of its genes never change. ` +
+    (lo.died > 0 ? `The flipped gene's effect died out after ${lo.died} step${lo.died === 1 ? "" : "s"}.` : `After ${LT} steps the twins still differ in ${last} of 96 genes.`) +
+    (K === 1 ? " With one input per gene, λ cannot pass ½: these networks are always ordered." : "");
+  const v = LOOM.verdict, pk = v.coordination_peak, k2 = KS.find(q => q.k === 2), kb1 = B.find(q => Math.abs(q.lambda - 1) < 1e-9);
+  $("lopred").textContent = `Written before the run: ${LOOM.prediction.coordination} It fails if ${LOOM.prediction.fails_if}. ` +
+    `Result (${LOOM.nets_per_point} networks of ${LOOM.n} genes per point): coordination is highest at λ ${pk.lambda} (${pk.value.toFixed(2)} ± ${pk.se.toFixed(2)}), and every point within one error of it lies between ${pk.band[0]} and ${pk.band[1]}. ` +
+    `${v.peak_inside_band && v.peak_is_interior ? "The prediction held" : "The prediction failed"}, on the chaotic side of the edge, as Ribeiro and others report. The frozen share falls throughout, and where a flip survives its damage matches the Derrida–Pomeau theory. ` +
+    `One caution: λ is not the whole story. At λ = 1, unbiased networks with K = 2 reach ${k2.coord.toFixed(2)}, against ${kb1.coord.toFixed(2)} for biased ones with K = 4.`;
+  const A = LOOM.attractors;
+  $("loatt").innerHTML = `<tr><th>Genes</th><th>Exact (mean)</th><th>Median</th><th>Found by ${A[0].starts} starts</th><th>Missed</th></tr>` +
+    A.map(a => `<tr><td class="n">${a.n}</td><td class="n">${a.exact_mean.toFixed(2)}</td><td class="n">${a.exact_median}</td><td class="n">${a.found_mean.toFixed(2)}</td><td class="n">${Math.round(a.missed_share * 100)}%</td></tr>`).join("");
+  const a0 = A[0], aN = A[A.length - 1], amax = Math.max(...A.map(a => a.exact_max));
+  $("loattread").textContent = `For small networks at K = 2, every one of the 2^N states is followed to the cycle it ends in, so attractors are counted exactly (${A.map(a => a.nets).join(", ")} networks at the sizes listed). Following ${a0.starts} random starts, as Kauffman did, misses ${Math.round(a0.missed_share * 100)}% of them at ${a0.n} genes and ${Math.round(aN.missed_share * 100)}% at ${aN.n}, because some attractors drain very few states. ` +
+    `The mean sits above the median: the typical network has two attractors, and a few have many (up to ${amax}). These sizes are too small to tell √N growth from linear; enumerations to 32 genes found linear growth, and the mean has been proved to outgrow any power of N.`;
+}
+for (const id of ["lok", "lop"]) $(id).addEventListener("input", () => loom(false));
+$("logo").addEventListener("click", () => loom(true));
+$("loedge").addEventListener("click", () => { let K = +$("lok").value; if (K < 2) { K = 2; $("lok").value = 2; } $("lop").value = ((1 - Math.sqrt(1 - 2 / K)) / 2).toFixed(3); loom(false); });
+
 /* ---------- routing ---------- */
-const DRAW = {cycles, form, phyllotaxis: phyllo, numbers, antikythera, fifths, chladni: () => chladni(false), sync: () => sync(false), turing: () => turing(false), fractal: () => fractal(false)};
+const DRAW = {cycles, form, phyllotaxis: phyllo, numbers, antikythera, fifths, chladni: () => chladni(false), sync: () => sync(false), turing: () => turing(false), fractal: () => fractal(false), loom: () => loom(false)};
 function route() {
   stopAnim();
   const h = (location.hash || "#cycles").slice(1), key = DRAW[h] ? h : "cycles";
@@ -670,7 +785,7 @@ function route() {
 let current = route();
 window.addEventListener("hashchange", () => { current = route(); });
 const ro = new ResizeObserver(() => { if (current !== "sync" && current !== "turing") DRAW[current](); });
-for (const id of ["cyfig", "nsvg", "pcan", "fseen", "aksvg", "ffsvg", "chcan", "frcan"]) ro.observe($(id));
+for (const id of ["cyfig", "nsvg", "pcan", "fseen", "aksvg", "ffsvg", "chcan", "frcan", "locan"]) ro.observe($(id));
 }
 </script>
 </body>

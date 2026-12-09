@@ -164,7 +164,7 @@ function renderPanel() {
 }
 function claimRow(c) {
   const grade = [c.id, c.v, c.verdict ? (c.verdict === "unsupported" ? "Unsupported" : "Disputed") : ""].filter(Boolean).join(" · ");
-  return `<li><span class="dot l-${c.lane}" title="${LANE_NAME[c.lane]}"></span><span>${c.verdict ? `<b class="verdict">${c.verdict === "unsupported" ? "Unsupported:" : "Disputed:"}</b> ` : ""}${esc(c.text)}<span class="src">${LANE_NAME[c.lane]}${grade ? " · " + esc(grade) : ""}${c.src ? " · " + esc(c.src) : ""}${c.note ? " · " + esc(c.note) : ""}${/^https?:/.test(c.url || "") ? ` · <a href="${esc(c.url)}" rel="noopener" target="_blank">source opened${c.pass ? " in " + esc(c.pass) : ""}</a>` : (c.url ? " · read in " + esc(c.url) : "")}</span></span></li>`;
+  return `<li><span class="dot l-${c.lane}" title="${LANE_NAME[c.lane]}"></span><span>${c.verdict ? `<b class="verdict">${c.verdict === "unsupported" ? "Unsupported:" : "Disputed:"}</b> ` : ""}${esc(c.text)}<span class="src">${LANE_NAME[c.lane]}${grade ? " · " + esc(grade) : ""}${c.src ? " · " + esc(c.src) : ""}${c.note ? " · " + esc(c.note) : ""}${/^https?:/.test(c.url || "") ? ` · <a href="${esc(c.url)}" rel="noopener" target="_blank">${c.v === "V3" ? "source opened" + (c.pass ? " in " + esc(c.pass) : "") : "source" + (c.pass ? " located in " + esc(c.pass) : "")}</a>` : (c.url ? " · read in " + esc(c.url) : "")}</span></span></li>`;
 }
 function linkRow(m, e) {
   const lane = e ? e.lane : m.lane;

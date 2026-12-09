@@ -19,6 +19,8 @@ import tuning  # noqa: E402
 import mysteries  # noqa: E402
 import apply_expedition_003  # noqa: E402
 import apply_expedition_004  # noqa: E402
+import apply_bench_001  # noqa: E402
+import loom_bench  # noqa: E402
 from validate_kb import validate  # noqa: E402
 
 KB = json.loads((HERE.parent / "kb" / "omnis_kb.json").read_text(encoding="utf-8"))
@@ -355,6 +357,90 @@ class Expedition004(unittest.TestCase):
     def test_apply_is_idempotent(self):
         kb = json.loads((HERE.parent / "kb" / "omnis_kb.json").read_text(encoding="utf-8"))
         self.assertEqual(apply_expedition_004.apply(copy.deepcopy(kb)), kb)
+
+
+class Bench001(unittest.TestCase):
+    """LEX CREATIONIS Bench 1: random Boolean networks."""
+    SRC = HERE.parent / "kb" / "sources" / "loom_bench.json"
+
+    def test_bias_for_inverts_lambda(self):
+        for k in (2, 3, 4, 5):
+            for x in (0.3, 1.0, k / 2):
+                self.assertAlmostEqual(loom_bench.lam(k, loom_bench.bias_for(x, k)), x, places=9)
+
+    def test_annealed_damage_vanishes_below_the_edge(self):
+        self.assertEqual(loom_bench.annealed_damage(2, 0.25), 0.0)     # lambda 0.75
+        self.assertAlmostEqual(loom_bench.annealed_damage(4, 0.5), 0.4563, places=3)
+
+    def test_measured_spread_matches_derrida_pomeau(self):
+        rng = loom_bench.np.random.default_rng(1)
+        for k, p in ((2, 0.5), (4, 0.5), (4, 0.15)):
+            got = sum(loom_bench.derrida(loom_bench.make_net(80, k, p, rng), rng) for _ in range(6)) / 6
+            self.assertAlmostEqual(got, loom_bench.lam(k, p), delta=0.15)
+
+    def test_ordered_networks_freeze_and_chaotic_ones_do_not(self):
+        rng = loom_bench.np.random.default_rng(2)
+        f1 = loom_bench.dynamics(loom_bench.make_net(60, 1, 0.5, rng), rng, runs=20, transient=100, window=20)[0]
+        f5 = loom_bench.dynamics(loom_bench.make_net(60, 5, 0.5, rng), rng, runs=20, transient=100, window=20)[0]
+        self.assertGreater(f1, 0.8)
+        self.assertLess(f5, 0.1)
+
+    def test_attractors_of_a_hand_built_map(self):
+        succ = loom_bench.np.array([1, 2, 0, 3, 3, 4])   # a 3-cycle, and a fixed point drained by 4 and 5
+        lengths, basins, of = loom_bench.attractors(succ)
+        self.assertEqual(sorted(zip(lengths, basins.tolist())), [(1, 3), (3, 3)])
+        self.assertEqual(len(set(of[[3, 4, 5]].tolist())), 1)
+
+    def test_copying_network_has_every_state_as_a_fixed_point(self):
+        np = loom_bench.np
+        net = (np.array([[0], [1], [2]]), np.array([[0, 1]] * 3, dtype=np.uint8))
+        lengths, basins, _ = loom_bench.attractors(loom_bench.successors(net))
+        self.assertEqual(lengths, [1] * 8)
+
+    def test_sampling_never_finds_more_than_exist(self):
+        rng = loom_bench.np.random.default_rng(3)
+        for _ in range(10):
+            lengths, _, of = loom_bench.attractors(loom_bench.successors(loom_bench.make_net(10, 2, 0.5, rng)))
+            self.assertLessEqual(loom_bench.sampled_count(of, rng, 20), len(lengths))
+
+    def test_pair_mi_counts_a_copied_bit_as_one_bit(self):
+        rng = loom_bench.np.random.default_rng(4)
+        A = rng.integers(0, 2, size=(4000, 2))
+        self.assertAlmostEqual(loom_bench.pair_mi(A, A[:, ::-1]), 1.0, delta=0.01)
+        self.assertLess(loom_bench.pair_mi(A, rng.integers(0, 2, size=(4000, 2))), 0.01)
+
+    def test_reference_run_records_prediction_and_verdict(self):
+        d = json.loads(self.SRC.read_text(encoding="utf-8"))
+        self.assertIn("before the reference run", d["prediction"]["written"])
+        v = d["verdict"]
+        self.assertTrue(v["peak_inside_band"] and v["peak_is_interior"] and v["frozen_falls"])
+        self.assertLess(v["derrida_max_error"], 0.04)
+        self.assertTrue(v["attractors_undercounted"] and v["mean_exceeds_median"])
+
+    def test_kb_claims_agree_with_the_reference_run(self):
+        d = json.loads(self.SRC.read_text(encoding="utf-8"))
+        text = " ".join(c["text"] for c in next(n for n in KB["nodes"] if n["id"] == "boolean-networks")["claims"])
+        pk = d["verdict"]["coordination_peak"]
+        self.assertIn(f"λ = {pk['lambda']} ({pk['value']:.2f} ± {pk['se']:.2f})", text)
+        self.assertIn(f"between λ {pk['band'][0]} and {pk['band'][1]}", text)
+        top = d["bias_sweep"][-1]
+        self.assertIn(f"{top['damage_if_alive']:.3f} against {top['damage_annealed']:.3f}", text)
+        k2 = next(r for r in d["k_sweep"] if r["k"] == 2)
+        b1 = next(r for r in d["bias_sweep"] if abs(r["lambda"] - 1) < 1e-9)
+        self.assertIn(f"{k2['coord']:.2f} ± {k2['coord_se']:.2f}", text)
+        self.assertIn(f"{b1['coord']:.2f} ± {b1['coord_se']:.2f}", text)
+        a = d["attractors"]
+        self.assertIn(f"misses {round(a[0]['missed_share'] * 100)}% of them at N = {a[0]['n']} and "
+                      f"{round(a[-1]['missed_share'] * 100)}% at N = {a[-1]['n']}", text)
+
+    def test_loom_principle_stays_in_the_speculation_lane(self):
+        n = next(x for x in KB["nodes"] if x["id"] == "boolean-networks")
+        loom = [c for c in n["claims"] if "Loom Principle" in c["text"]]
+        self.assertEqual([c["lane"] for c in loom], ["speculation"])
+
+    def test_apply_is_idempotent(self):
+        kb = json.loads((HERE.parent / "kb" / "omnis_kb.json").read_text(encoding="utf-8"))
+        self.assertEqual(apply_bench_001.apply(copy.deepcopy(kb)), kb)
 
 
 if __name__ == "__main__":

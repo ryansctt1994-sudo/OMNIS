@@ -9,6 +9,10 @@ Engineering qualification work) and cites none of it as support.
 
 Start here:
 
+- [`findings/LOOM_001.md`](findings/LOOM_001.md): LEX CREATIONIS Bench 1.
+  Gene networks swept from frozen to chaotic; coordination peaks just past
+  the edge, as predicted before the run, and exact attractor counts show what
+  sampling misses. Live in the Laboratory, tab "Edge of chaos".
 - [`CONSOLIDATION_001.md`](CONSOLIDATION_001.md): the SOPHIA–LOGOS
   expeditions and the Grand Consolidation relay reconciled with this tree:
   two identities, one ledger of figures, one label crosswalk, the taxonomy
@@ -76,6 +80,8 @@ python3 mythos/tools/import_creatures.py DIR # re-read creature audit 002
 python3 mythos/tools/apply_verification.py   # apply verification pass VP-001 (idempotent)
 python3 mythos/tools/apply_expedition_003.py # apply Expedition 003 KB additions (idempotent)
 python3 mythos/tools/apply_expedition_004.py # apply Expedition 004 KB changes (idempotent)
+python3 mythos/tools/loom_bench.py --json mythos/kb/sources/loom_bench.json  # Bench 1 reference run
+python3 mythos/tools/apply_bench_001.py      # apply Bench 1 KB node and edges (idempotent)
 python3 mythos/tools/mysteries.py            # Nebra, ʻOumuamua, girih and Hypogeum numbers
 python3 mythos/tools/cipher_lab.py latin.txt italian.txt english.txt  # cipher tests
 python3 mythos/kb/sources/cosmologies.py     # regenerate cosmologies.json

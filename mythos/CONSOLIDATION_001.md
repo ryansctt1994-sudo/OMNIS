@@ -235,3 +235,11 @@ The relay's faculty table (§10) is preserved as received. It was cut off at "M�
 - The Checkpoint 004 inventory and the CARTOGRAPH atlas are not in this repository.
 - The §6 findings rely on knowledge of the literature. Where a source was read this session it is named. Everything else is marked as not yet checked.
 - This consolidation interprets; it does not ratify.
+
+## Addendum, same day: Bench 1 built
+
+Decision 5 was taken: the steward asked for Bench 1. It is now in the Laboratory (tab "Edge of chaos"), and the result is in [`findings/LOOM_001.md`](findings/LOOM_001.md).
+- **Prediction, fixed before the run:** coordination peaks between λ 0.7 and 1.6.
+- **Result:** the peak is at λ 1.4, with every point within one standard error of it between 1.2 and 1.4. The prediction held, on the chaotic side of the edge.
+- **Correction to SL-002 §4:** exact attractor counts add to the §6 notes. Kauffman's √N scaling did not survive exact enumeration (Bilke and Sjunnesson 2001; Samuelsson and Troein 2003; abstracts read).
+- **What did not change:** H-B enters the KB only as a speculation-lane claim on the node `boolean-networks`. Decision 1 on the lane crosswalk is still yours.
