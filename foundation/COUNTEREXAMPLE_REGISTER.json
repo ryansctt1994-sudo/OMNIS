@@ -1,0 +1,271 @@
+{
+  "register": "OMNIS-COUNTEREXAMPLE-REGISTER",
+  "version": 1,
+  "standing": "CANDIDATE_UNRATIFIED W0 O0 HOLD",
+  "rule": "No record is marked resolved without corresponding evidence; REPORTED records are the source project's claims, not OMNIS verification.",
+  "records": [
+    {
+      "id": "CX-C13",
+      "title": "Coordinated rollback of database and anchor",
+      "original_project": "Mandate 001 (TASK 004)",
+      "source_version": "n/a",
+      "expected_behavior": "Rollback detected",
+      "actual_behavior": "Undetectable locally: chain verify and CHRONICLE snapshot digest both agree; detected only against a newer checkpoint held outside the rollback domain",
+      "reproduction_status": "REPRODUCED_IN_OMNIS (TESTED)",
+      "omnis_applicability": "Applies to CHRONICLE ledger, Evidence commitments and authority state",
+      "evidence": [
+        "foundation/test_chronicle_continuity.py",
+        "foundation/test_resurrection.py",
+        "foundation/CHRONICLE_CONTINUITY_004.md §4"
+      ],
+      "resolution": "NOT RESOLVABLE LOCALLY; pinned as known limit (B6)"
+    },
+    {
+      "id": "CX-LUMEN-10",
+      "title": "Lumen ten historical counterexamples",
+      "original_project": "Lumen",
+      "source_version": "unknown",
+      "expected_behavior": "—",
+      "actual_behavior": "—",
+      "reproduction_status": "NOT_LOCATED",
+      "omnis_applicability": "Unknown",
+      "evidence": "Not on default branches of Lumen@9cb65a8, Lumen-Nexus@cbc9b34, Lumen-Elpis@bacc257; likely in the missing \"Lumen Adversarial Validation\" document (B8). Not reconstructed.",
+      "resolution": "OPEN"
+    },
+    {
+      "id": "CX-LUMEN-IDCONT",
+      "title": "Lumen #2 identity-continuity probes: truncation, coherent forged chain, empty history, unwitnessed self-report",
+      "original_project": "Lumen (via Weaver_Os review)",
+      "source_version": "Weaver_Os@f9b4a81 docs/consolidation/LUMEN_FAMILY_REVIEW_2026-11-12.md",
+      "expected_behavior": "Each detected or refused",
+      "actual_behavior": "REPORTED as a checklist; OMNIS: truncation -> REGRESSED and forged chain -> FORKED against a retained checkpoint (TESTED); both undetectable without one; reports never self-certify (NOT_ESTABLISHED fields, TESTED); empty history vs checkpoint -> REGRESSED (by construction, not separately tested)",
+      "reproduction_status": "REPORTED_ELSEWHERE; partially reproduced in OMNIS",
+      "omnis_applicability": "Applies to CHRONICLE continuity",
+      "evidence": [
+        "foundation/test_chronicle_continuity.py"
+      ],
+      "resolution": "OPEN"
+    },
+    {
+      "id": "CX-LUMEN-CHRONICLE-RESUME-001",
+      "title": "Chronicle per-instance head forks the chain; torn last line blocks reopen",
+      "original_project": "Lumen",
+      "source_version": "Weaver_Os@f9b4a81 governance/consolidation-v0.1/WC4R002_LUMEN.md (Lumen main 4a3240c)",
+      "expected_behavior": "Single chain; crash-safe reopen",
+      "actual_behavior": "Fork / JSONDecodeError (REPORTED)",
+      "reproduction_status": "REPORTED_ELSEWHERE (owner CI)",
+      "omnis_applicability": "OMNIS CHRONICLE uses SQLite transactions, not per-instance heads; not reproduced here",
+      "evidence": [
+        "Weaver_Os@f9b4a81 WC4R002_LUMEN.md"
+      ],
+      "resolution": "OPEN"
+    },
+    {
+      "id": "CX-LUMEN-RECEIPT-BIND-001",
+      "title": "Receipt claim substitution accepted",
+      "original_project": "Lumen",
+      "source_version": "Weaver_Os@f9b4a81 WC4R002_LUMEN.md",
+      "expected_behavior": "Substituted claim refused",
+      "actual_behavior": "Accepted at baseline (REPORTED)",
+      "reproduction_status": "REPORTED_ELSEWHERE (owner CI)",
+      "omnis_applicability": "OMNIS receipts.verify binds configuration and replays the journal (test_receipts); claim substitution not separately tested",
+      "evidence": [
+        "Weaver_Os@f9b4a81 WC4R002_LUMEN.md"
+      ],
+      "resolution": "OPEN"
+    },
+    {
+      "id": "CX-MUTANTS-004-006",
+      "title": "Surviving verification mutants",
+      "original_project": "OMNIS",
+      "source_version": "7c53745",
+      "expected_behavior": "All guard mutants killed",
+      "actual_behavior": "TASK 004: 0/8 survived; TASK 006: 2/10 survived at first run (independent consumed register; operation-conflict branch)",
+      "reproduction_status": "REPRODUCED_IN_OMNIS (TESTED)",
+      "omnis_applicability": "OMNIS",
+      "evidence": [
+        "foundation/integration_001/evidence/task004-mutations.txt",
+        "foundation/integration_001/evidence/task006-mutations.txt"
+      ],
+      "resolution": "Survivors killed after tests were added (TESTED); mutation sets are finite, not exhaustive"
+    },
+    {
+      "id": "CX-NAN",
+      "title": "NaN fail-open",
+      "original_project": "unspecified (mandate list)",
+      "source_version": "n/a",
+      "expected_behavior": "NaN refused",
+      "actual_behavior": "OMNIS strict reader (strict_json.load_exact) refuses NaN/Infinity (WX-CJSON-1 X04/X05, TESTED); Python json.loads accepts them. Numeric threshold paths not audited for NaN",
+      "reproduction_status": "PARTIALLY_CHECKED",
+      "omnis_applicability": "OMNIS readers and any threshold comparison",
+      "evidence": [
+        "foundation/integration_001/evidence/task004-wx-cjson-1-evaluation.json"
+      ],
+      "resolution": "OPEN"
+    },
+    {
+      "id": "CX-THRESHOLD",
+      "title": "Threshold boundary inconsistencies",
+      "original_project": "unspecified",
+      "source_version": "n/a",
+      "expected_behavior": "—",
+      "actual_behavior": "—",
+      "reproduction_status": "NOT_RUN",
+      "omnis_applicability": "Not examined in this increment",
+      "evidence": [],
+      "resolution": "OPEN"
+    },
+    {
+      "id": "CX-ENUM",
+      "title": "Missing-enum exception failures",
+      "original_project": "unspecified",
+      "source_version": "n/a",
+      "expected_behavior": "—",
+      "actual_behavior": "—",
+      "reproduction_status": "NOT_RUN",
+      "omnis_applicability": "Not examined in this increment",
+      "evidence": [],
+      "resolution": "OPEN"
+    },
+    {
+      "id": "CX-CANON",
+      "title": "Receipt/digest serialization discrepancies",
+      "original_project": "Weaver_Os C-CANON-001; OMNIS",
+      "source_version": "Weaver_Os@f9b4a81; OMNIS 05bb451",
+      "expected_behavior": "One canonical profile",
+      "actual_behavior": "No OMNIS serializer conforms to WX-CJSON-1 (UTF-16 key order, ASCII escaping, whitespace); strict reader accepts nested floats, lone surrogates and unsafe integers",
+      "reproduction_status": "REPRODUCED_IN_OMNIS (TESTED)",
+      "omnis_applicability": "OMNIS digests (execution, commitments, evidence, ledger bodies)",
+      "evidence": [
+        "foundation/CHRONICLE_CONTINUITY_004.md §3.1"
+      ],
+      "resolution": "OPEN (B10: changes pinned digests)"
+    },
+    {
+      "id": "CX-FALSE-GREEN",
+      "title": "False-green import / test discovery",
+      "original_project": "Weaver_Os P0-007 (REPORTED); OMNIS",
+      "source_version": "Weaver_Os@f9b4a81 docs/P0_009_RECONCILED_SOURCE_PROTOCOL.md",
+      "expected_behavior": "Missing or skipped tests never count as passing",
+      "actual_behavior": "OMNIS: acceptance groups count skipped and inconclusive separately and refuse PASS (TESTED, acceptance_gate); full import-origin audit is TASK 010, not run",
+      "reproduction_status": "PARTIALLY_CHECKED",
+      "omnis_applicability": "OMNIS CI accounting",
+      "evidence": [
+        "foundation/test_acceptance_gate.py",
+        "foundation/isolation_status.py"
+      ],
+      "resolution": "OPEN"
+    },
+    {
+      "id": "CX-FABRICATED",
+      "title": "Fabricated but internally consistent evidence accepted",
+      "original_project": "unspecified",
+      "source_version": "n/a",
+      "expected_behavior": "Refused or flagged",
+      "actual_behavior": "Not examined here (TASK 007)",
+      "reproduction_status": "NOT_RUN",
+      "omnis_applicability": "SENTINEL and evidence admission",
+      "evidence": [],
+      "resolution": "OPEN"
+    },
+    {
+      "id": "CX-BUDGET-SETSID",
+      "title": "Incomplete resource mediation: setsid descendant escapes process-group kill",
+      "original_project": "OMNIS WEAVER",
+      "source_version": "integration head",
+      "expected_behavior": "All descendants removed",
+      "actual_behavior": "Escapes in plain process mode (tripwire test); removed under bubblewrap or scope (TESTED)",
+      "reproduction_status": "REPRODUCED_IN_OMNIS (TESTED)",
+      "omnis_applicability": "Plain process mode",
+      "evidence": [
+        "foundation/WEAVER_ORACLE_003.md §4",
+        "foundation/PROCESS_MODE_POLICY_001.md"
+      ],
+      "resolution": "OPEN (B9 policy decision)"
+    },
+    {
+      "id": "CX-CHOIR-SAT",
+      "title": "Choir detector saturation",
+      "original_project": "Choir",
+      "source_version": "not located",
+      "expected_behavior": "—",
+      "actual_behavior": "—",
+      "reproduction_status": "NOT_LOCATED",
+      "omnis_applicability": "Unknown",
+      "evidence": [
+        "B7"
+      ],
+      "resolution": "OPEN"
+    },
+    {
+      "id": "CX-MISSING-INSTR",
+      "title": "Missing instrumentation treated as success",
+      "original_project": "OMNIS WEAVER (pre-Oracle 001/002); OMNIS Oracle 003 diagnostics",
+      "source_version": "f3e5375 / 1149b59 / 6de6aa5",
+      "expected_behavior": "Missing evidence is INCONCLUSIVE",
+      "actual_behavior": "Historically: deadline treated as FAIL / skipped groups ambiguous (REPORTED in WEAVER_ORACLE_001/002); in Oracle 003, zero diagnostics had no positive control until 6de6aa5",
+      "reproduction_status": "REPRODUCED_IN_OMNIS (TESTED)",
+      "omnis_applicability": "WEAVER acceptance",
+      "evidence": [
+        "foundation/WEAVER_ORACLE_003.md §6.4-6.6"
+      ],
+      "resolution": "Diagnostic counters validated on both runner types at 7c53745 (TESTED, one run each)"
+    },
+    {
+      "id": "CX-ORACLE3-KEYERROR",
+      "title": "Acceptance test assumed every journal entry has a request",
+      "original_project": "OMNIS",
+      "source_version": "dce37ab",
+      "expected_behavior": "Parse operation events only",
+      "actual_behavior": "KeyError on close entries; both CI jobs red",
+      "reproduction_status": "REPRODUCED_IN_OMNIS (TESTED)",
+      "omnis_applicability": "WEAVER acceptance",
+      "evidence": [
+        "foundation/integration_001/evidence/ci-job-147929105976-regression-dce37ab-FAILED.log"
+      ],
+      "resolution": "Fixed in 01b8d82/7284727 with portable regressions (TESTED in CI)"
+    },
+    {
+      "id": "CX-STALL",
+      "title": "Over-limit memory stimulus stalls (deadline, cleanup not confirmed)",
+      "original_project": "OMNIS WEAVER",
+      "source_version": "ff0914b (first), 7284727",
+      "expected_behavior": "Reporter finishes",
+      "actual_behavior": "1 of 20 instrumented stimulus executions stalled; INCONCLUSIVE",
+      "reproduction_status": "OBSERVED_INTERMITTENT",
+      "omnis_applicability": "WEAVER containment acceptance",
+      "evidence": [
+        "foundation/WEAVER_ORACLE_003.md §6.2, §6.6"
+      ],
+      "resolution": "OPEN (B1); cause not established"
+    },
+    {
+      "id": "CX-CATHEDRAL-F1",
+      "title": "Time and revocation epochs are caller arguments of the resource owner",
+      "original_project": "Weaver--Cathedral-",
+      "source_version": "Weaver--Cathedral-@c78b90b core/authority/protected_commit.py:408",
+      "expected_behavior": "Owner holds freshness",
+      "actual_behavior": "Caller supplies now and epochs (INSPECTED)",
+      "reproduction_status": "INSPECTED; modeled in OMNIS (TESTED on model)",
+      "omnis_applicability": "Any OMNIS protected effect (TASK 012)",
+      "evidence": [
+        "foundation/GUARDIAN_AUTHORITY_005_006.md §3"
+      ],
+      "resolution": "OPEN (B11)"
+    },
+    {
+      "id": "CX-CATHEDRAL-F2",
+      "title": "Consumed grants share the state database; restore resurrects them",
+      "original_project": "Weaver--Cathedral-",
+      "source_version": "Weaver--Cathedral-@c78b90b core/authority/protected_commit.py:276",
+      "expected_behavior": "Single use survives restore",
+      "actual_behavior": "Resurrected under restore (INSPECTED; TESTED on OMNIS model)",
+      "reproduction_status": "INSPECTED; modeled in OMNIS (TESTED on model)",
+      "omnis_applicability": "Any OMNIS protected effect",
+      "evidence": [
+        "foundation/test_resurrection.py"
+      ],
+      "resolution": "OPEN (B6, B11)"
+    }
+  ]
+}

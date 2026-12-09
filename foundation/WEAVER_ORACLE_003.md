@@ -154,3 +154,14 @@ Logs: `integration_001/evidence/ci-job-147939477030-regression-6de6aa5-FAILED.lo
 4. The process-mode `setsid` exposure (§4), which is deliberate and documented. Policy: PROCESS_MODE_POLICY_001.md (PROPOSED; founder decision).
 5. `read_effective` is still path-based (§3a).
 6. The 20-attempt protocol is not executed, and will not be until it is frozen and separately authorized.
+
+### 6.6 `7c53745`: both workflows PASS; diagnostics validated on both runner types
+
+| Head | Job | Suite | Aggregate | Memory verdict | Diagnostic control |
+|---|---|---|---|---|---|
+| `7c53745` | regression 147943046935 | 338 discovered, 328 passed, 10 skipped, 0 failed, 0 errors | 63/63 PASS | **PASS**, twice | **PASS**, twice: `pgscan` 85024–94240, `pgsteal` 84896–84928, `pgmajfault` 2, `workingset_refault_file` 65536, no OOM kill; workdir filesystem `ext4` |
+| `7c53745` | reference host 147943047189 | 338 discovered, 338 passed | 63/63 PASS (namespace 14/14, combined 1/1) | **PASS**, twice | **PASS**, twice |
+
+- **Every diagnostic counter now has a passing positive control on both runner types.** The zeros recorded in the stalled run (default runner, §6.2) for `pgscan`, `pgsteal`, `pgmajfault` and both refault counters are therefore measured zeros. **For that run, the file-reclaim/refault hypothesis of §2 is contradicted** (TESTED, conditional on per-cgroup `memory.stat` being the right observable). The CPU-throttled OOM retry hypothesis remains MODELED.
+- After the 4 MiB fsync change, the control passed where it had been OOM-killed before. That is consistent with dirty pages awaiting writeback being the earlier obstacle. It is one run each, which does not establish it.
+- **Stall tally:** 20 stimulus executions with diagnostics (at `01b8d82`, `7284727`, `05bb451`, `6de6aa5` and `7c53745`); 1 stalled. The non-stalled runs range from `oom` 7 to 2120 and CPU 0.10–0.39 s. Higher-`oom` runs take more CPU and wall time, which fits a continuum with the stall at its extreme. That is an observation, not a model.

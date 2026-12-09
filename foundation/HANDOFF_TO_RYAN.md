@@ -8,7 +8,7 @@ Standing: **CANDIDATE_UNRATIFIED · W0 · O0 · HOLD.** Nothing here is ratified
 |---|---|---|---|
 | 001 Repository audit | Done, with blockers B7, B8, B15 and B16 | REPOSITORY_AUDIT_001.md | `c97fc3c` |
 | 002 Integration | Integrated head of #9–#13 built; CI green on it (`c97fc3c`) | INTEGRATION_DEPENDENCY_MAP.md, INTEGRATED_QUALIFICATION_REPORT.md | `b94be10`…`80b453c`, `c97fc3c`, `c4bb7b1` |
-| 003 WEAVER Oracle 003 | Instrument built and corrected. **Gate not consistently met:** an intermittent stall (1 in 12) turns the default runner red with INCONCLUSIVE. No criterion was weakened. | WEAVER_ORACLE_003.md, CONTAINMENT_QUALIFICATION_PROTOCOL_001.md (PROPOSED + Amendment A), PROCESS_MODE_POLICY_001.md (PROPOSED) | `dce37ab`, `01b8d82`, `7284727`, `6de6aa5`, `7c53745` |
+| 003 WEAVER Oracle 003 | Instrument built and corrected. **Gate not consistently met:** an intermittent stall (1 in 20 stimulus executions) turns the default runner red with INCONCLUSIVE. No criterion was weakened. | WEAVER_ORACLE_003.md, CONTAINMENT_QUALIFICATION_PROTOCOL_001.md (PROPOSED + Amendment A), PROCESS_MODE_POLICY_001.md (PROPOSED) | `dce37ab`, `01b8d82`, `7284727`, `6de6aa5`, `7c53745` |
 | 004 CHRONICLE continuity | Prefix-consistency verifier plus the **C13 mandatory regression** (ledger chains and Evidence commitments). No rollback resistance is claimed. Authenticated identity is BLOCKED (B5). | CHRONICLE_CONTINUITY_004.md | `05bb451`, `7c53745` |
 | 005 GUARDIAN authority | Evaluated. OMNIS has no authenticated effects. Cathedral ADR-0001 inspected; findings C-F1 and C-F2. Rust runtime, GIE and Choir not located (B7). | GUARDIAN_AUTHORITY_005_006.md §2–3 | `7c53745` |
 | 006 Authority resurrection | 13 synthetic regressions × 3 freshness sources; the table of which threats need independent freshness | GUARDIAN_AUTHORITY_005_006.md §4 | `7c53745` |
@@ -23,7 +23,7 @@ Standing: **CANDIDATE_UNRATIFIED · W0 · O0 · HOLD.** Nothing here is ratified
 | `7284727` | **FAILED**: memory stall, INCONCLUSIVE | 295/295 |
 | `05bb451` | 316 discovered, 306 passed, 10 skipped | 316/316 |
 | `6de6aa5` | **FAILED**: diagnostic control INCONCLUSIVE (worker OOM-killed) | 322/322 |
-| `7c53745` | see PR #14 and WEAVER_ORACLE_003.md | see PR #14 |
+| `7c53745` | 338 discovered, 328 passed, 10 skipped (diagnostic control PASS) | 338/338 |
 
 All job logs are kept in `integration_001/evidence/`.
 
@@ -35,7 +35,7 @@ All job logs are kept in `integration_001/evidence/`.
   - The C13 rollback is **not** detectable locally, and is detectable against a newer checkpoint held elsewhere.
   - A local resource owner cannot resist a database restore. Independent freshness can, except under a coordinated rollback of everything.
 - **Not established.**
-  - The stall's cause. File reclaim is contradicted for the stalled run (a measured `pgscan` of 0). CPU-throttled OOM retries are only MODELED.
+  - The stall's cause. File reclaim/refault is contradicted for the stalled run: every diagnostic counter now has a passing positive control on both runner types, and all of them read 0 in that run. CPU-throttled OOM retries are only MODELED.
   - Containment for arbitrary or adversarial workloads.
   - Rollback resistance of any kind.
   - Authenticated authority anywhere in OMNIS.
