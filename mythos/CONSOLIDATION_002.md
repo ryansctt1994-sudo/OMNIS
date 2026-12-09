@@ -36,8 +36,9 @@ metaphors (section 5.4) but belongs with Engineering.
 
 ## 2. What R1 already holds
 
-The Grand Cosmic Loom Master Codex R1 (9 Dec 2026, 6,615 words by `wc`; the covering report's 6,674 is off by 59)
-is a careful reading edition. Its register has 41 entries: 33 sources (S01 to S33, counting four parts of S15
+The Grand Cosmic Loom Master Codex R1 (9 Dec 2026) has 6,674 words, as its covering report says. A first count here
+gave 6,615, because `wc` was run in a byte locale, which skips words made only of symbols such as →. It is a careful
+reading edition. Its register has 41 entries: 33 sources (S01 to S33, counting four parts of S15
 separately), plus 5 local manuscripts (L01 to L05). Six items that this sweep first took to be missing are in R1
 already:
 
