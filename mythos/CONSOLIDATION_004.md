@@ -22,16 +22,19 @@ speculation.
   creature audit (6 exact, plus the Wendigo/Windigo spelling variant); 11 do not; 1
   (Piasa Bird) is already a KB node. The codex's status labels are the codex's own. They are
   not audit grades. See `kb/sources/cryptid_crosswalk.json`.
-- **Book of Errors**: every located edition is the same draft. The repository copy is
-  byte-identical to the Dropbox Oct 4 draft (SHA-256 `af77b439…`). The Dropbox and Drive
-  PDFs are the same size and carry the same text.
+- **Book of Errors**: the repository Markdown is byte-identical to the Dropbox Oct 4 draft
+  (SHA-256 `af77b439…`). The Dropbox PDF is a different state of the same draft: it is archived
+  unchanged, and its text holds Parable I in full but not Parables II or III (see §2).
 
 ## 2. Corrections
 
 - CONS-003 listed "the later Book of Errors PDF (Parables IV and V)" as something to read.
-  The located PDF has no Parables IV or V written out; they appear only as rows in a
-  table. No located copy writes them. The "later edition" in CONS-003 did not exist.
-  This is recorded here, not silently changed.
+  The located PDF is not a later edition. Its text (`pdftotext`) holds Parable I in full and
+  the chronicle table, and no Parables II to V. The Markdown holds I to III. Parables IV and V
+  are rows in a table in every copy located. This correction also supersedes an earlier
+  statement in this document that the PDF carried the same text as the Markdown; a size match
+  and a connector read are not a byte or text match. The Dropbox PDF is now archived and hashed.
+  The correction is recorded here, not silently changed. Undiscovered material is not ruled out.
 - The audit's grades for the matched Cryptid entries are weak. Mothman, Jersey Devil and
   Loch Ness are V2 "partly supported", but their sources are a blog, a press release and a
   passing mention. Kappa and Thunderbird are V1. Windigo and Mokele-mbembe are V0. A matched
@@ -41,7 +44,7 @@ speculation.
 
 | ID | Before | Now | Basis |
 |---|---|---|---|
-| CX-15 | open | **resolved** | The Book of Errors copies are identical through Parable III; IV and V are unwritten in every copy located. The steward still confirms the reference label. |
+| CX-15 | open | **resolved** (as a variant question) | The Markdown and the Dropbox PDF are different states of one draft: Markdown I–III, PDF I only. No located copy writes IV or V. The steward still confirms the reference label. |
 | CX-17 | open | **open** (partly crosswalked) | 7 of 18 Cryptid entries are in the 103-record audit. The 225-record atlas is not in this repository, so the comparison cannot close. |
 | CX-01 | open | open, blocked | The Infinite Cosmic Loom document (Drive `1Ihwr9hd…`, 544,754 bytes) returns only whitespace through the connector. |
 
@@ -90,6 +93,6 @@ These mandate items were not reached in this increment. They are not claimed her
 3. Confirm the LogOS.Primus version mapping by opening each file ID.
 4. Provide the 225-record Creature Atlas, or confirm that the 103-record audit is the
    comparison basis for CX-17.
-5. Confirm the reference label for the Book of Errors (CX-15). The text question is settled:
-   there is one written draft, through Parable III.
+5. Confirm the reference label for the Book of Errors (CX-15). The variants are now identified:
+   the Markdown (I–III) and the PDF (I only), with IV and V unwritten in both.
 6. Decide whether the ARCANA namespaces should replace the bare name in the KB's node tags.

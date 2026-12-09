@@ -24,18 +24,19 @@ each ID to confirm the mapping before citing any version.
 the entries are in the file, not only the rendered view. They are crosswalked in
 `kb/sources/cryptid_crosswalk.json`.
 
-## Checked, not re-archived
+## Book of Errors
 
-The Book of Errors copies are already in `research/book-of-errors-2026-10-04.md`:
+The repository Markdown (`research/book-of-errors-2026-10-04.md`) is byte-identical to the
+Dropbox Oct 4 draft (SHA-256 `af77b4391108244f…`).
 
-- Dropbox `CHOIR/_superseded/The Book of Errors (Oct 4 draft).md` is byte-identical to
-  the repository file (SHA-256 `af77b439…`).
-- Dropbox `CHOIR/_superseded/The Book of Errors (1).pdf` is 123,588 bytes, the same size as
-  the Drive `The Book of Errors.pdf` (`1T3Lzl7JjyAKFVpLV4wClb_6oG_HIjBLD`). Its text, read
-  through the connector, is the same draft: Parables I to III in full, with Parables IV and V
-  listed in a table but not written. Its SHA-256 is `4f58eca246b5f6bc7e7e…`.
+The Dropbox PDF `CHOIR/_superseded/The Book of Errors (1).pdf` is archived as
+`book-of-errors/The Book of Errors (1) dropbox-superseded.pdf` (123,588 bytes, SHA-256 `4f58eca246b5f6bc7e7e364f6ff4fcd5a341df73725ce0b0b1c38a20a82fd513`).
+Its text, extracted with `pdftotext`, contains **Parable I in full** and the chronicle table. It does
+**not** contain Parables II or III. It is therefore an earlier state of the same draft, not a later
+edition. The Drive PDF `The Book of Errors.pdf` (`1T3Lzl7JjyAKFVpLV4wClb_6oG_HIjBLD`) is the same size
+and read the same way through the connector; that is a text match, not a byte match.
 
-No located edition contains Parables IV or V written out.
+No located copy writes Parables IV or V in full.
 
 ## Not recovered
 

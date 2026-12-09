@@ -682,7 +682,8 @@ class Consolidation004(unittest.TestCase):
         for rel in ["logos-primus/LOGOS_PRIMUS_drive-1642x_modified-2026-03-28.md",
                     "logos-primus/LOGOS_PRIMUS_drive-1x3IJ_2025-09-30.md",
                     "logos-primus/LOGOS_PRIMUS_drive-1j7rd_2025-10-01.md",
-                    "cryptid-field-codex/Cryptid Field Codex.html"]:
+                    "cryptid-field-codex/Cryptid Field Codex.html",
+                    "book-of-errors/The Book of Errors (1) dropbox-superseded.pdf"]:
             digest = hashlib.sha256((base / rel).read_bytes()).hexdigest()
             self.assertIn(digest, readme, rel)
 
@@ -690,6 +691,15 @@ class Consolidation004(unittest.TestCase):
         import hashlib
         digest = hashlib.sha256((self.ROOT / "research/book-of-errors-2026-10-04.md").read_bytes()).hexdigest()
         self.assertTrue(digest.startswith("af77b4391108244f"))
+
+    def test_archived_book_of_errors_pdf_is_an_earlier_variant(self):
+        # Correction (2026-12-09): the located PDF is not a later edition with
+        # Parables IV/V; it holds Parable I only. A size or text match with the
+        # Drive copy is not byte identity, so the README must not claim it.
+        cx15 = {i["id"]: i for i in self._load("kb/sources/contradictions.json")["items"]}["CX-15"]
+        self.assertIn("Parable I", cx15["update_2026_12_09"])
+        readme = (self.ROOT / "research/recovered-2026-12-09/README.md").read_text(encoding="utf-8")
+        self.assertIn("4f58eca246b5f6bc7e7e364f6ff4fcd5a341df73725ce0b0b1c38a20a82fd513", readme)
 
     def test_cx15_is_resolved_and_keeps_its_original_resolution(self):
         items = {i["id"]: i for i in self._load("kb/sources/contradictions.json")["items"]}

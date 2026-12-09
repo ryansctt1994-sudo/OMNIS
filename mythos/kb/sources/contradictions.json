@@ -97,7 +97,7 @@
    "status": "resolved",
    "resolution": "The Museum uses the Oct 4 draft, archived unchanged at research/book-of-errors-2026-10-04.md, because it is the one R1 read. The later PDF should be checked for Parables IV and V.",
    "sources": ["S29", "X18"], "nodes": ["choir-architecture"],
-   "update_2026_12_09": "Checked. The repository copy (research/book-of-errors-2026-10-04.md) is byte-identical to the Dropbox Oct 4 draft. The Dropbox PDF 'The Book of Errors (1).pdf' is the same size as the Drive PDF and carries the same text: Parables I to III in full, Parables IV and V only in a table. No located edition writes IV or V, so the 'later PDF' is not a later edition. The steward still confirms the reference label; the content question is settled."},
+   "update_2026_12_09": "Checked. The repository copy (research/book-of-errors-2026-10-04.md) is byte-identical to the Dropbox Oct 4 draft (SHA-256 af77b439...). The Dropbox PDF 'The Book of Errors (1).pdf' (SHA-256 4f58eca2..., archived in research/recovered-2026-12-09/book-of-errors/) is a different state of the same draft: its text holds Parable I in full and the chronicle table, but not Parables II and III. No located copy writes Parables IV or V. The PDF is therefore an earlier variant, not a later edition. The reference label is still the steward's to confirm, and undiscovered material is not ruled out."},
   {"id": "CX-16", "topic": "AT 27 or AT 39?",
    "a": "Earlier ancient-tech branch: 27 records",
    "b": "Checkpoint 002 (Pass 4): 39 records",
