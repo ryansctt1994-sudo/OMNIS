@@ -237,3 +237,5 @@ That is **consistent with** the CPU-throttled OOM-retry hypothesis. It is not a 
 
 B1 stays open. Its scope is widened from "default runner" to "both runners".
 
+**Addendum: later heads `c492950`, `77e8722`, `448aff8`** (logs retained and read). All six jobs pass, and all 12 memory executions PASS. **Running tally: 60 executions, 57 PASS, 3 INCONCLUSIVE** (default runner 28/30, reference host 29/30). Passing heads do not resolve an intermittent stall.
+

@@ -402,6 +402,22 @@
         "foundation/test_logos_contracts.py"
       ],
       "resolution": "OPEN by design; requires independently retained expected digests (B6)"
+    },
+    {
+      "id": "CX-AUTHORITY-GENESIS-ON-MISSING",
+      "title": "Missing independent freshness store is silently re-created as genesis",
+      "original_project": "OMNIS (synthetic model resurrection_model.Freshness)",
+      "source_version": "77e8722 (characterised in follow-up)",
+      "expected_behavior": "After genesis, a missing authority is unreachable and every commit is refused",
+      "actual_behavior": "Freshness() writes a genesis state whenever the file is absent. Deleting the store and reconstructing the host lets a consumed grant commit again: the effect happens twice. A database restore alone is refused (state_regressed).",
+      "reproduction_status": "REPRODUCED (synthetic model only)",
+      "omnis_applicability": "Any protected-effect design with an independent freshness store (TASK 012 PE-5)",
+      "evidence": [
+        "foundation/test_resurrection.py SpecificationGapTests.test_missing_authority_recreated_as_genesis_gap",
+        "foundation/PROTECTED_EFFECT_SPEC_012.md PE-5, NC-21"
+      ],
+      "resolution": "OPEN: specified (explicit genesis); not implemented; the model is a test specimen",
+      "note": "Cheaper than C13: needs deletion, not a consistent old state."
     }
   ]
 }

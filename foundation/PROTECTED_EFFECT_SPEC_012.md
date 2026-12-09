@@ -86,6 +86,7 @@ Each requirement names the failure it prevents. Negative controls are listed in 
 - Verify with the pinned key over the canonical grant bytes before any state-changing step.
 - Use a scheme with no malleability that matters here. Ed25519 is the candidate (decision D1, B5).
 - Refuse on any parse, profile or encoding error (malformed Unicode, NaN or infinity, duplicate keys) **before** verification, using the strict parser (`strict_json`).
+- Validate proposal field types against a schema: integers are integers, and `bool` is not an integer. A refusal is a refusal code, not an uncontrolled exception. The synthetic model commits `True` and `1.5` as amounts, and lets NaN and lone surrogates escape as `IntegrityError` and `UnicodeEncodeError` (characterised; no state change results).
 - *Prevents:* forged and altered grants, and parser-differential grants.
 
 **PE-5. Freshness and revocation.**
@@ -97,6 +98,7 @@ Each requirement names the failure it prevents. Negative controls are listed in 
   - outside `[not_before, expires_at)` → refuse;
   - the owner's journal length below the authority's high-water mark → refuse (`state_regressed`).
 - If the authority is unreachable, the commit is **refused**: fail closed. The liveness cost is accepted (D4).
+- **Genesis is explicit.** Creating an authority is a distinct, recorded operation. After genesis, a missing or empty authority is *unreachable* (refuse), never *new*. An owner whose journal is non-empty must refuse to pair with a genesis-state authority. *Prevents:* CX-AUTHORITY-GENESIS-ON-MISSING. In the synthetic model, deleting the authority's file and reconstructing the host resurrects a consumed grant, so the effect happens twice. This needs no consistent old state, unlike C13 (`test_resurrection.SpecificationGapTests.test_missing_authority_recreated_as_genesis_gap`).
 - *Prevents:* revoked or expired grants via caller argument (C-F1), clock rollback, and database-only restores.
 
 **PE-6. Single-use consumption.**
@@ -153,29 +155,37 @@ Each requirement names the failure it prevents. Negative controls are listed in 
 |---|---|---|---|
 | NC-1 | Proposal re-serialised (semantically equal, different bytes) | `proposal_digest_mismatch` | to write (`test_logos_contracts.ExactBindingTests` covers PRAXIS, not effects) |
 | NC-2 | Caller supplies an "expected digest" or verified flag | ignored; owner recomputes | to write |
-| NC-3 | Grant for another owner or resource, validly signed | `binding_mismatch` | partial: `test_ordinary_rejections_in_every_mode` covers a grant for another *operation*, refused as `proposal_digest_mismatch`. The `binding_mismatch` path, resource and owner id: to write. |
+| NC-3 | Grant for another owner or resource, validly signed | `binding_mismatch` | resource: `SpecificationGapTests.test_resource_binding_mismatch_refused` (conforms). Owner: `test_grant_replays_across_owners_gap`, a **gap**: the model has no owner identity, so the grant commits on both owners. |
 | NC-4 | Owner attempts to mint a grant | impossible: no signing path, no private key | to write (structural: the key material is absent) |
 | NC-5 | Forged or altered signature; unknown key id | `grant_signature_invalid` | `test_ordinary_rejections_in_every_mode` (HMAC stand-in); key id to write |
-| NC-6 | Malformed Unicode, NaN, duplicate keys in the grant or proposal | refused before verification | to write (the `strict_json` behaviour is tested separately) |
+| NC-6 | Malformed Unicode, NaN, duplicate keys, wrong types | refused before verification, with a refusal code | characterised: `test_malformed_values_escape_as_uncontrolled_exceptions` (safe, but not a refusal code) and `test_proposal_field_types_unvalidated_gap` (**gap**: `bool` and `float` commit). Duplicate keys do not arise in the model's in-memory input. |
 | NC-7 | Revoked grant, no rollback | `revoked` | `test_revocation_without_rollback` |
 | NC-8 | Revoked grant after the database is restored from backup | `revoked` (independent mode) | `test_revoked_grant_restored_from_backup` |
 | NC-9 | Old epoch or time passed by the caller | refused: no such parameter exists | `caller` mode in `test_revoked_grant_restored_from_backup` and `test_expired_grant_after_clock_rollback` shows the failure. The design removes the parameter. |
 | NC-10 | Clock set back; clock and database rolled back | `clock_regressed` / `expired` | `test_expired_grant_after_clock_rollback`, `test_expired_grant_after_clock_and_database_rollback` |
 | NC-11 | Consumed grant restored from obsolete state | `grant_consumed` / `state_regressed` | `test_consumed_grant_restored_from_obsolete_state`, `test_consumed_grant_restored_then_journal_regrown` |
 | NC-12 | `operation_id` reused with changed semantics | `operation_conflict` | `test_operation_id_reuse_with_changed_semantics` |
-| NC-13 | Exact retry after expiry, with an invalid signature | refused (D3) | to write (the current model answers before validation, as in C-F3) |
+| NC-13 | Exact retry after expiry, with an invalid signature | refused (D3) | `test_exact_retry_answered_before_signature_check_gap`, a **gap**: `ALREADY_COMMITTED` is returned to a forged MAC. No second effect. |
 | NC-14 | Crash after burn, before commit | no effect; grant spent; no reuse; **later operations still live after reconciliation** | partial: `test_interrupted_transaction_recovery` shows safety (no effect, no reuse), and in independent mode also the liveness failure (`state_regressed` for everything). The reconciliation control: to write. |
 | NC-15 | Stale authorisation after recovery | refused | `test_stale_authorization_following_recovery` |
-| NC-16 | Freshness authority unreachable | refused (fail closed) | to write |
+| NC-16 | Freshness authority unreachable | refused (fail closed) | `test_missing_authority_refuses_without_effect`: safe, no effect, but an uncontrolled `FileNotFoundError` rather than a refusal code |
+| NC-21 | Authority deleted, then host reconstructed | refused: the authority is missing, not new | `test_missing_authority_recreated_as_genesis_gap`, a **gap**: genesis is re-created silently, and **the effect happens twice** |
 | NC-17 | Precondition digest stale | `precondition_mismatch` | to write |
 | NC-18 (**H6**) | Effect occurs with no journal entry; journal entry with no effect | observer → `DIVERGED`; `UNCONFIRMED` | to write. **Mandatory:** carried from LOGOS_CONTRACTS_008.md §4. |
 | NC-19 | Effect dispatched twice (lost acknowledgement, retried without idempotency) | observer → `DIVERGED` | to write |
 | NC-20 (**C13**) | Database, mirror and authority rolled back together | **resurrected**: documented limit; only the observer detects | `test_coordinated_database_and_checkpoint_rollback` (pinned limit). Detection control to write. |
 
-Count, all on a synthetic model:
-- **9 existing:** NC-5, 7–12, 15 and 20. NC-5 (key id) and NC-20 (detection) each also have a part still to write.
-- **2 partial:** NC-3 and NC-14.
-- **9 to write:** NC-1, 2, 4, 6, 13 and 16–19.
+Count, all on a synthetic model, 21 controls:
+- **9 pre-existing:** NC-5, 7–12, 15 and 20. NC-5 (key id) and NC-20 (detection) each also have a part still to write.
+- **5 characterised in the follow-up** (`SpecificationGapTests`): NC-3, 6, 13, 16 and 21. Of these, NC-3 (owner), NC-6 (types), NC-13 and NC-21 are pinned **gaps**.
+- **1 partial:** NC-14 (reconciliation).
+- **6 to write:** NC-1, 2, 4, 17, 18 and 19. NC-2, NC-4, NC-17, NC-18 and NC-19 need structures the model does not have: a digest parameter, key separation, a precondition, an observer.
+
+**Negative control on the gap tests (follow-up).** Two faithful fixes were applied to a scratch copy of the model, never to the repository:
+- genesis recorded by a marker, refusing when the store goes missing afterwards;
+- a MAC-only check before an exact retry.
+
+Each fix was detected by exactly its own gap test, and by nothing else in `test_resurrection.py`.
 
 ## 6. What a conforming implementation would still not establish
 

@@ -10,7 +10,9 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from resurrection_model import Freshness, Owner, Rejected, backup, issue
+import sqlite3
+
+from resurrection_model import Freshness, Owner, Rejected, _mac, backup, digest, issue
 
 KEY = b'synthetic-issuer-key-for-tests-only'
 T0 = datetime(2026, 12, 9, 12, 0, tzinfo=timezone.utc)
@@ -255,6 +257,115 @@ class ResurrectionMatrix(unittest.TestCase):
             # this model does not have.
             'independent': ((0, 0), 'state_regressed', 'state_regressed', 0, 0)})
 
+
+
+class SpecificationGapTests(unittest.TestCase):
+    """TASK 012 characterisation: how the synthetic model behaves today on negative controls that
+    PROTECTED_EFFECT_SPEC_012.md marked "to write".
+
+    These pin observed behaviour; they are not conformance tests. A test named ``*_gap`` records a
+    divergence from the specification (the PE requirement is named) and is expected to FAIL once the
+    model is upgraded, at which point it must be rewritten as a conformance test, not deleted.
+    """
+
+    def each_mode(self, threat):
+        results = {}
+        for mode in ResurrectionMatrix.MODES:
+            with tempfile.TemporaryDirectory() as d:
+                results[mode] = threat(World(d, mode), Path(d))
+        return results
+
+    def assertAllModes(self, results, expected):
+        self.assertEqual(results, {mode: expected for mode in ResurrectionMatrix.MODES})
+
+    # NC-3 (conforms): a validly MACed grant whose resource differs from the proposal's.
+    def test_resource_binding_mismatch_refused(self):
+        def threat(w, d):
+            p = proposal('op-1')
+            g = {'grant_id': 'g-1', 'proposal_digest': digest(p), 'operation_id': 'op-1',
+                 'resource': 'counter-b', 'epoch': 0,
+                 'not_before': T0.isoformat(), 'expires_at': (T0 + 5 * MIN).isoformat()}
+            return w.commit(p, dict(g, mac=_mac(KEY, g)), T0 + MIN), w.owner.value('counter-a')
+        self.assertAllModes(self.each_mode(threat), ('binding_mismatch', 0))
+
+    # NC-3 (gap, PE-2): the model has no owner identity, so one grant commits on every owner that
+    # shares the issuer key.
+    def test_grant_replays_across_owners_gap(self):
+        def threat(w, d):
+            p = proposal('op-1')
+            g = w.grant(p, 'g-1')
+            (d / 'second').mkdir()
+            other = World(d / 'second', w.mode)
+            return w.commit(p, g, T0 + MIN), other.commit(p, g, T0 + MIN)
+        self.assertAllModes(self.each_mode(threat), ('COMMITTED', 'COMMITTED'))
+
+    # NC-13 (gap, PE-6 / D3): an exact retry is answered from the stored result before any grant
+    # check, so a forged MAC after expiry still receives ALREADY_COMMITTED (as Cathedral C-F3).
+    # No second effect occurs; what leaks is the stored result to an unauthenticated caller.
+    def test_exact_retry_answered_before_signature_check_gap(self):
+        def threat(w, d):
+            p = proposal('op-1')
+            g = w.grant(p, 'g-1')
+            first = w.commit(p, g, T0 + MIN)
+            retry = w.commit(p, dict(g, mac='0' * 64), T0 + 60 * MIN)
+            return first, retry, w.owner.effects_of('g-1')
+        self.assertAllModes(self.each_mode(threat), ('COMMITTED', 'ALREADY_COMMITTED', 1))
+
+    # NC-16 (conforms on safety, not on form): an unreachable independent store stops the commit
+    # with no state change or effect, but as an uncontrolled exception rather than a refusal code.
+    def test_missing_authority_refuses_without_effect(self):
+        with tempfile.TemporaryDirectory() as d:
+            w = World(d, 'independent')
+            p = proposal('op-1')
+            g = w.grant(p, 'g-1')
+            w.freshness.path.unlink()
+            with self.assertRaises(FileNotFoundError):
+                w.owner.commit(p, g, T0 + MIN)
+            self.assertEqual((w.owner.value('counter-a'), w.owner.effects_of('g-1')), (0, 0))
+
+    # New (gap, PE-5): a missing authority is silently re-created as genesis by Freshness(), so
+    # deleting one file and reconstructing the host resurrects a consumed grant: the effect
+    # happens twice. Cheaper than C13: no consistent old authority state is needed.
+    def test_missing_authority_recreated_as_genesis_gap(self):
+        with tempfile.TemporaryDirectory() as d:
+            w = World(d, 'independent')
+            p = proposal('op-1')
+            g = w.grant(p, 'g-1')
+            saved = w.checkpoint()
+            self.assertEqual(w.commit(p, g, T0 + MIN), 'COMMITTED')
+            w.restore(saved)
+            self.assertEqual(w.commit(p, g, T0 + 2 * MIN), 'state_regressed')   # restore alone: refused
+            w.freshness.path.unlink()
+            rebuilt = World(d, 'independent')
+            self.assertEqual(rebuilt.freshness.get(),
+                             {'consumed': [], 'epoch': 0, 'journal_length': 0, 'time_floor': None})
+            self.assertEqual(rebuilt.commit(p, g, T0 + 3 * MIN), 'COMMITTED')
+            self.assertEqual(rebuilt.owner.effects_of('g-1'), 2)
+
+    # NC-6 (gap, PE-4): proposal field types are not validated; bool and float amounts commit.
+    def test_proposal_field_types_unvalidated_gap(self):
+        def threat(w, d, amount):
+            p = proposal('op-1', amount=amount)
+            return w.commit(p, w.grant(p, 'g-1'), T0 + MIN), w.owner.value('counter-a')
+        for amount, value in ((True, 1), (1.5, 1.5)):
+            with self.subTest(amount=amount):
+                self.assertAllModes(self.each_mode(lambda w, d: threat(w, d, amount)), ('COMMITTED', value))
+
+    # NC-6 (conforms on safety, not on form): NaN and lone surrogates escape as uncontrolled
+    # exceptions, after the grant check, with no state change, burn or effect.
+    def test_malformed_values_escape_as_uncontrolled_exceptions(self):
+        cases = ((proposal('op-1', amount=float('nan')), sqlite3.IntegrityError),
+                 (proposal('op-\ud800'), UnicodeEncodeError))
+        for p, error in cases:
+            for mode in ResurrectionMatrix.MODES:
+                with self.subTest(error=error.__name__, mode=mode), tempfile.TemporaryDirectory() as d:
+                    w = World(d, mode)
+                    g = w.grant(p, 'g-1')
+                    with self.assertRaises(error):
+                        w.owner.commit(p, g, T0 + MIN, caller_epoch=0 if mode == 'caller' else None)
+                    self.assertEqual((w.owner.value('counter-a'), w.owner.effects_of('g-1')), (0, 0))
+                    if w.freshness:
+                        self.assertEqual(w.freshness.get()['consumed'], [])
 
 if __name__ == '__main__':
     unittest.main()

@@ -82,7 +82,7 @@ Corrected tally, `01b8d82` to `3d73a23`: 40 memory executions, **38 PASS, 2 INCO
 
 At `fa0b581` (147963583443 / 147963583713) both jobs pass, at 379/379 with the identity census PASS, and all four memory executions PASS. The running tally is 44 executions: 42 PASS, 2 INCONCLUSIVE.
 
-At `8c046e2` (147965811516 / 147965811503) the regression job passes. The **reference-host job fails**: its suite passes (399/399, census PASS), but the report step's memory execution is INCONCLUSIVE. This is stall 3, the first on the reference host (WEAVER_ORACLE_003.md §6.8). The corrected gate turned the job red. **Running tally: 48 executions, 45 PASS, 3 INCONCLUSIVE.**
+At `8c046e2` (147965811516 / 147965811503) the regression job passes. The **reference-host job fails**: its suite passes (399/399, census PASS), but the report step's memory execution is INCONCLUSIVE. This is stall 3, the first on the reference host (WEAVER_ORACLE_003.md §6.8). The corrected gate turned the job red. **Running tally: 48 executions, 45 PASS, 3 INCONCLUSIVE.** `c492950`, `77e8722` and `448aff8` then pass on both runners (402 tests, census PASS, memory PASS ×12), giving **60 executions: 57 PASS, 3 INCONCLUSIVE**.
 
 Raw logs: `integration_001/evidence/ci-job-147943668785-regression-4eab47f-INCONCLUSIVE.log`, `integration_001/evidence/ci-job-1479453079*-49389a7.log`, `ci-job-14795133671*-7b32dda.log`, `ci-job-14795133677*-7b32dda.log`.
 
