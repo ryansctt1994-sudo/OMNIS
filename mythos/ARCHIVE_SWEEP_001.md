@@ -206,3 +206,81 @@ Sweep 001 used this only through its summaries:
    tradition-lane claims needing sources.
 6. Everything in the speculation pile: Syzygy, Orion, Hollow Earth, Carian,
    Archon, the Vatican prediction. Each is kept clearly labelled.
+
+---
+
+## 9. Housekeeping carried out (2026-12-09, on your instruction)
+
+Every deletion below went to Dropbox **Deleted files**, so each one can
+be restored. I deleted only after checking that Dropbox's content hash
+was identical to a copy that stays. Older drafts were **moved, not
+deleted**, into `_superseded/` subfolders next to the version that
+replaces them.
+
+### Deleted (byte-identical duplicates)
+
+| Removed | Identical copy kept |
+|---|---|
+| `/chatgpt consoldated projects/MYTHOS_AND_LOOM/` (whole folder) | `/WEAVER_NEXUS/07_MYTHOS_AND_LOOM/` (all 44 files hash-matched) |
+| 4 × `atlantis_prime_covenant_archive.html`: `02_ENGINEERING/Cathedral/`, `02_ENGINEERING/CATHEDRAL_LINEAGE/cathedral 2…/`, and the same two under `chatgpt consoldated projects/CATHEDRAL/` | `07_MYTHOS_AND_LOOM/atlantis_prime_covenant_archive.html` |
+| `CADENCE/cadence_wrld_method_v0_6-1.zip` | `CADENCE/_superseded/cadence_wrld_method_v0_6.zip` |
+| Intake copies of `choir-architecture` v0.9, v1.0, v1.1 and `cadence_wrld_method` v0_1, v0_2, v0_3 | The same files in `CHOIR/_superseded/` and `CADENCE/_superseded/` |
+| `90_PROBABLE_DUPLICATES/Loom_Mythos_Atlas_v0.3.0-1 (1).html` | `LOOM/Loom_Mythos_Atlas_v0.3.0.html` |
+| `loom-registry-divine-feminine-v0-1-1.md` | `DIVINE/loom-registry-divine-feminine-v0-1.md` |
+| `LUX_ORDO_Unified_Codex_Handoff_v1_9_…-1.md` | `LUX_ORDO/LUX_ORDO_Unified_Codex_Handoff_v1_9_OBSERVATIONAL_2026-10-12.md` |
+| `/New/The Mythos _ Logos Codex — The Grand Cosmic Loom.md`, `/New/math-mythos-keep-overview.pdf` | The same files in `07_MYTHOS_AND_LOOM/2026-12-05_Intake/Mythos_and_theology/` |
+
+### Draft series consolidated: the current version and how it was chosen
+
+| Series | Current version (the one to use) | Why | Moved to `_superseded/` |
+|---|---|---|---|
+| HERMETIC | `HERMETIC/HERMETIC.html` (was `(4) (1)`) | The order is (5) → (1) → (2) → (3) → (4). Every distinct string in (3) is in (4), and (4) has all 13 sections, including *The Grand Cosmic Tragedy* and *The Infinite Table*. The earlier versions' features (Tree, Grimoire, Oracle, Sky, Daemon, Canon plugins, seals, moon) are all present in (4). | (1), (2), (3), (5) |
+| Mythos · Logos · Praxis | `Mythos-Logos-Praxis-0.1.1-integrated.html` (2026-10-06) | A superset of the base page; it adds the `derive` suite. The page says its views are "generated from registry.json, never edited", so I kept it as is rather than hand-merging. | base `.html`, `(1).html` (the 2026-09-14 dashboard) |
+| Lux Ordo codex | `LUX_ORDO_OS_MYTHOS_LOGOS_CODEX_v1.7.1P_CORRECTED` | A corrigendum of v1.7-P that itself says "unchanged original preserved separately". | v1.7P |
+| Lux Ordo handoff | `LUX_ORDO_Unified_Codex_Handoff_v1_9_OBSERVATIONAL` (moved in from intake) | This is **not** a codex successor. It declares itself observational, not ratified, and says it "does not supersede the declared MYTHOS / LOGOS Codex". It sits beside the codex rather than replacing it. | none |
+| CHOIR | `choir-architecture-v1.3-handoff.zip` | Same kernel and tests as v1.3, plus HANDOFF.md, the spec, the Book of Errors and a longer property suite. **171/171 tests pass** (with `hypothesis` installed). | v0.9, v1.0, v1.1, v1.2, v1.3; Book of Errors Oct 4 draft (.md) and PDF (the current one is `docs/` inside the handoff zip) |
+| CADENCE | `cadence_wrld_method_v0_7.zip`, `cadence-brother-mentor-v0.2.zip` | v0_7 contains every file from v0_1 to v0_6. **42/42 tests pass.** | v0_1 to v0_6; mentor v0.1 |
+| Crucible | `CRUCIBLE/The Crucible.html` (was `(3) (1)`) | The live-match, Academy ranks and Closing stances version. Apart from refactored code, the only text the earlier single-device versions have that it lacks is one tagline. | (1)(1), (2)(1), (4), the 155-byte `.md` stub |
+| Repair Room | `CRUCIBLE/The Repair Room.html` (was `(1) (1)`) | Adds live rooms and seats to (2). | (2) |
+| divine-loom schema | `DIVINE/divine-loom-v0.1.schema.json` (was `-1`) | Stricter: an exact blocked-implication set and a typed provenance witness. | the earlier schema |
+| Divine Knowledge contract | `divine_knowledge_v1_8_closure_contract (frozen).md` is the frozen contract; `DKS_v1.8.1_SUPERSEDING_CONTRACT_CANDIDATE.md` is the candidate | v1.8.1 says it is "not yet designated as file-level authority", so both stay visible. | the pre-freeze v1.8 draft |
+
+### Filed from the intake pile into `07_MYTHOS_AND_LOOM/`
+
+- **LOOM/**: Loom Mythos Atlas v0.3.0, Quasicrystal Loom.
+- **CREATURES/** (new): Cryptid Field Codex.
+- **DIVINE/** (new): divine-loom v0.1, schema, divine-feminine registry and
+  function matrix, Divine portfolio, mechanical-closure zip, v1.8 / v1.8.1
+  contracts.
+- **SYZYGY/** (new): world bible, world terminal, Giza-01 living memory and
+  notes.
+- **LUX_ORDO/**: v1.9 handoff, v3.1 overview addendum, overall chat,
+  portfolio page, Codex Sophia.
+- **MYTHOS_LOGOS_PRAXIS/**: `Mythos · Logos · Praxis.md`.
+- **CRUCIBLE/** (new): Crucible, Repair Room, Steelman Gauntlet, from the
+  intake pile and `loose_2026-12-04/`.
+- **CADENCE/**: cadence-brother-mentor.
+- **WRITINGS/** (new): dionysus-singularity, ROFKARGRAH FINIS REGUM, poems.
+
+### Deliberately left alone
+
+- **Engineering files in the intake pile** (Weaver core, WN-E3, status
+  reports and so on), to keep Mythos separate from Engineering.
+- **`ANIMA_CONSTRUCT_EXPERIMENT`, `AGENT_TIDE_IDENTITY`, `CR1_FAMILY`, and
+  the two `ARISTOTLE_SUMMARY` files.** By content these are Engineering or
+  game-design run summaries (Lean proofs), not myth. The two ARISTOTLE
+  files are different runs, not drafts of one file.
+- **The Choir Architecture PDFs and .docx**: their order isn't clear from
+  metadata, and the current spec lives in the v1.3 handoff zip.
+- **The empty OMNIS `Canonical/` and `AN_Checkpoint_001/`**: they may be
+  placeholders the agentic workflow expects.
+- **Drive.** Its connector refuses changes to files it didn't create, and
+  every Mythos file it returned is marked `canTrash: false`. Duplicates
+  there are listed for manual cleanup:
+  - `Codex_Sophia_Canon_of_the_Weaver.docx` ×2
+  - `grand_chronicle.html` ×3
+  - `zorel_omega_core_codex.html` ×2
+  - `wolfs-inn-nexus.html` ×2
+  - `GCOS Esoteric Tech Framework Analysis.pdf` ×2
+  - `Sentinel-Substrate-organized.pdf` ×2
+  - `LogOS.Primus Research Vectors Unveiled` ×3 Docs plus a PDF
