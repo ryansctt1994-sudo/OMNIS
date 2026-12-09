@@ -3,6 +3,7 @@
 import copy
 import json
 import math
+import re
 import sys
 import unittest
 from pathlib import Path
@@ -646,6 +647,62 @@ class RealmCrosswalk(unittest.TestCase):
 
     def test_the_lens_is_marked_proposed(self):
         self.assertIn("proposed", self.cw["meta"]["status"])
+
+
+class Consolidation004(unittest.TestCase):
+    """First increment: recovered manuscripts, the Cryptid crosswalk, contradiction updates."""
+
+    ROOT = Path(__file__).resolve().parent.parent
+
+    def _load(self, rel):
+        return json.loads((self.ROOT / rel).read_text(encoding="utf-8"))
+
+    def test_cryptid_crosswalk_counts_and_audit_ids_are_real(self):
+        cw = self._load("kb/sources/cryptid_crosswalk.json")
+        audit = {r["omn_id"]: r for r in self._load("kb/sources/creature_audit_002.json")["records"]}
+        self.assertEqual(cw["summary"], {"entries": 18, "in_audit_103": 7, "not_in_audit": 11, "kb_nodes": 1})
+        for e in cw["entries"]:
+            if e["audit_match"]:
+                rec = audit[e["audit_match"]["omn_id"]]
+                self.assertEqual(rec["name"], e["audit_match"]["audit_name"])
+                self.assertEqual(rec["v_level"], e["audit_match"]["v_level"])
+
+    def test_archived_cryptid_page_still_has_the_eighteen_entries(self):
+        html = (self.ROOT / "research/recovered-2026-12-09/cryptid-field-codex/Cryptid Field Codex.html").read_text(encoding="utf-8")
+        block = html[html.index("const DATA = [") : html.index("\n];", html.index("const DATA"))]
+        names = re.findall(r'name:"([^"]+)"', block)
+        cw = self._load("kb/sources/cryptid_crosswalk.json")
+        self.assertEqual(len(names), 18)
+        self.assertEqual(names, [e["name"] for e in cw["entries"]])
+
+    def test_recovered_file_hashes_match_the_readme(self):
+        import hashlib
+        base = self.ROOT / "research/recovered-2026-12-09"
+        readme = (base / "README.md").read_text(encoding="utf-8")
+        for rel in ["logos-primus/LOGOS_PRIMUS_drive-1642x_modified-2026-03-28.md",
+                    "logos-primus/LOGOS_PRIMUS_drive-1x3IJ_2025-09-30.md",
+                    "logos-primus/LOGOS_PRIMUS_drive-1j7rd_2025-10-01.md",
+                    "cryptid-field-codex/Cryptid Field Codex.html"]:
+            digest = hashlib.sha256((base / rel).read_bytes()).hexdigest()
+            self.assertIn(digest, readme, rel)
+
+    def test_book_of_errors_repo_copy_is_the_dropbox_oct4_draft(self):
+        import hashlib
+        digest = hashlib.sha256((self.ROOT / "research/book-of-errors-2026-10-04.md").read_bytes()).hexdigest()
+        self.assertTrue(digest.startswith("af77b4391108244f"))
+
+    def test_cx15_is_resolved_and_keeps_its_original_resolution(self):
+        items = {i["id"]: i for i in self._load("kb/sources/contradictions.json")["items"]}
+        cx15 = items["CX-15"]
+        self.assertEqual(cx15["status"], "resolved")
+        self.assertIn("The Museum uses the Oct 4 draft", cx15["resolution"])  # original text kept
+        self.assertIn("update_2026_12_09", cx15)
+        self.assertIn("X18", cx15["sources"])
+
+    def test_cx17_stays_open_with_its_partial_crosswalk(self):
+        items = {i["id"]: i for i in self._load("kb/sources/contradictions.json")["items"]}
+        self.assertEqual(items["CX-17"]["status"], "open")
+        self.assertIn("cryptid_crosswalk.json", items["CX-17"]["update_2026_12_09"])
 
 
 if __name__ == "__main__":

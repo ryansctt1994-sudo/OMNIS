@@ -9,6 +9,14 @@ Engineering qualification work) and cites none of it as support.
 
 Start here:
 
+- [`CONSOLIDATION_004.md`](CONSOLIDATION_004.md): the first increment of the Architecture of
+  Return. It records what the connectors could recover, two contradiction updates (CX-15 resolved,
+  CX-17 partly crosswalked), and what remains blocked: the Infinite Cosmic Loom, the Orion-9 text and
+  the 225-record atlas.
+- [`research/recovered-2026-12-09/`](research/recovered-2026-12-09/README.md): LogOS.Primus (three
+  versions) and the Cryptid Field Codex, with hashes and provenance.
+- [`kb/sources/cryptid_crosswalk.json`](kb/sources/cryptid_crosswalk.json): the 18 Cryptid entries
+  against the 103-record creature audit.
 - [`kb/sources/realm_crosswalk.json`](kb/sources/realm_crosswalk.json): a proposed,
   unratified lens mapping the twelve CARTOGRAPH domains onto the KB's realms, with
   NEXUS and SONUS recorded as unmapped and the ARCANA collision left open.
