@@ -9,6 +9,11 @@ Engineering qualification work) and cites none of it as support.
 
 Start here:
 
+- [`CONSOLIDATION_001.md`](CONSOLIDATION_001.md): the SOPHIA–LOGOS
+  expeditions and the Grand Consolidation relay reconciled with this tree:
+  two identities, one ledger of figures, one label crosswalk, the taxonomy
+  collision, a check of the claims, and decisions for the steward. The
+  originals are archived unchanged in [`sophia_logos/`](sophia_logos/).
 - [`EXPEDITION_004.md`](EXPEDITION_004.md): sources read, the Hypogeum
   correction (whole-tone ratios, not equal steps), the cipher laboratory, the
   Map of Cosmologies and a fractal coastline tab.
