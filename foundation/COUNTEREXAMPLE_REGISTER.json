@@ -229,15 +229,18 @@
       "id": "CX-STALL",
       "title": "Over-limit memory stimulus stalls (deadline, cleanup not confirmed)",
       "original_project": "OMNIS WEAVER",
-      "source_version": "ff0914b (first), 7284727",
+      "source_version": "ff0914b (first), 7284727 (suite step), 4eab47f (report step)",
       "expected_behavior": "Reporter finishes",
-      "actual_behavior": "1 of 20 instrumented stimulus executions stalled; INCONCLUSIVE",
+      "actual_behavior": "2 INCONCLUSIVE of 40 instrumented memory executions (01b8d82..3d73a23), both on the default runner; deadline_exceeded, oom 18,260-29,016, oom_kill 1, reclaim counters 0",
       "reproduction_status": "OBSERVED_INTERMITTENT",
       "omnis_applicability": "WEAVER containment acceptance",
       "evidence": [
-        "foundation/WEAVER_ORACLE_003.md §6.2, §6.6"
+        "foundation/WEAVER_ORACLE_003.md §6.2, §6.7",
+        "foundation/integration_001/evidence/ci-job-147933757174-regression-7284727-FAILED.log",
+        "foundation/integration_001/evidence/ci-job-147943668785-regression-4eab47f-INCONCLUSIVE.log"
       ],
-      "resolution": "OPEN (B1); cause not established"
+      "resolution": "OPEN (B1); cause not established",
+      "note": "First recorded as 1 of 20, then 1 of 28; corrected after independent review found the 4eab47f stall."
     },
     {
       "id": "CX-CATHEDRAL-F1",
@@ -340,6 +343,21 @@
         "foundation/test_sentinel_custody.py"
       ],
       "resolution": "OPEN (B20)"
+    },
+    {
+      "id": "CX-REPORT-GREEN-INCONCLUSIVE",
+      "title": "An executed INCONCLUSIVE acceptance case left the default-runner job green",
+      "original_project": "OMNIS CI (isolation_status.py)",
+      "source_version": "OMNIS@4eab47f, job 147943668785",
+      "expected_behavior": "An inconclusive executed containment test never yields a green step",
+      "actual_behavior": "Without --require, isolation_status.py exited 0; the job concluded success with aggregate containment INCONCLUSIVE (TESTED from the retained log)",
+      "reproduction_status": "TESTED (log; regression test test_isolation_status.ExitStatusTests)",
+      "omnis_applicability": "Default-runner regression workflow",
+      "evidence": [
+        "foundation/integration_001/evidence/ci-job-147943668785-regression-4eab47f-INCONCLUSIVE.log",
+        "foundation/test_isolation_status.py"
+      ],
+      "resolution": "FIXED in isolation_status.exit_status (CI evidence pending on this head)"
     }
   ]
 }

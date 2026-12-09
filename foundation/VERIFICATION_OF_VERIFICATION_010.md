@@ -144,6 +144,23 @@ Each retained job log, with its timestamps stripped, was checked against the sou
 - **CX-ALLSKIP-OK** (TESTED, mitigated by `suite_census.py`): an all-skipped suite exits 0.
 - **CX-OPT-ASSERT** (TESTED, fixed): the mutation-script guards were stripped by `-O`.
 - **CX-TEE-MASK** (TESTED, mitigated since `7284727`, now also on the capability step): `| tee` masks a failing exit status.
-- **B18** (new, PROPOSED): direct tests for `isolation_status.py` group arithmetic.
+- **B18** (new, PROPOSED): direct tests for `isolation_status.py` group arithmetic. *Resolved later; see §7.*
 - **B19** (new, decision for Ryan): whether to extend mutation testing beyond Tasks 004 and 006, which needs a module order and time budget.
 - No founder decision is needed for the census itself. It only adds refusals.
+
+## 7. Follow-up after independent review
+
+- **Missed failure mode.** `isolation_status.py` exited 0 when an executed test was INCONCLUSIVE and `--require` was absent. This let a stall at `4eab47f` sit under a green job (CX-REPORT-GREEN-INCONCLUSIVE).
+  - §2C of this record tested unittest's exit codes, not the report's, so it did not catch this. That was a gap in this task.
+  - **Fixed:** `exit_status()` now fails on any executed-inconclusive case.
+- **B18 resolved.** The per-group arithmetic is now a pure `tally()`, with 14 direct tests in `test_isolation_status.py`. Those cover subtests counting once, a failure dominating an inconclusive in the same case, class-level errors, all-skipped groups and grouped skip reasons.
+- **Census by identity, not count.** `suite_census.py` now requires the executed test ids to be exactly the defined ids, each once. Two cases this refuses:
+  - a lost test compensated by a repeated or undefined one;
+  - an unknown or malformed summary field (UNREADABLE).
+
+  Subtest lines and worker output are not counted as tests.
+- **Per-runner skip policy.** The default runner now runs `--allow isolation`, so a loss of systemd scopes there can no longer pass silently.
+  - An all-skipped run whose skips are all in permitted categories still passes the default policy by design. The skips are reported.
+  - The reference host's `--no-skips` refuses it.
+- **Replay.** The new census replayed over all 24 retained full CI logs, each against its own commit's source, agrees with every recorded verdict and gives no false findings.
+

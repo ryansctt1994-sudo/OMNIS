@@ -29,13 +29,13 @@ jobs:
         run: |
           set -o pipefail   # the suite's exit status, not tee's, decides this step
           python -m unittest discover -s foundation -v 2>&1 | tee suite.log
-      - name: Suite census (every defined test ran; skips only where containment is unavailable)
+      - name: Suite census (every defined test ran once; skips only where bubblewrap is unavailable)
         # unittest reports OK even when every test is skipped; this refuses that.
         if: ${{ !cancelled() }}
         shell: bash
         run: |
           set -o pipefail
-          python foundation/suite_census.py suite.log 2>&1 | tee census.log
+          python foundation/suite_census.py suite.log --allow isolation 2>&1 | tee census.log   # this runner has systemd scopes: they must run
       - name: Report isolation and containment acceptance (executed / passed / skipped)
         # Runs even if the suite failed, to keep diagnostic evidence; the job still fails.
         if: ${{ !cancelled() }}

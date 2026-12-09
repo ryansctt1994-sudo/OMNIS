@@ -68,6 +68,7 @@ Each later head's full record is in WEAVER_ORACLE_003.md §6 and HANDOFF_TO_RYAN
 | Head | Regression (default runner) | Reference host | Suite census (new at `7b32dda`) | Oracle 003 memory verdict |
 |---|---|---|---|---|
 | `49389a7` (147945307991 / 147945308251) | 338 discovered, 328 passed, 10 skipped | 338/338 | not yet present | PASS on both |
+| `4eab47f` (147943668785 / 147943669174) | job **green**, but the report step's memory execution was **INCONCLUSIVE** (stall 2; WEAVER_ORACLE_003.md §6.7) | 338/338 | not yet present | suite PASS; report step INCONCLUSIVE on the default runner |
 | `7b32dda` (147951336776 / 147951336719) | 347 discovered, 337 passed, 10 skipped | 347/347 | **PASS** on both: 10 policy skips (bubblewrap unavailable) on the default runner; 0 skips with `--no-skips` on the reference host | PASS on both |
 
 Acceptance on the default runner at `7b32dda`:
@@ -77,7 +78,9 @@ Acceptance on the default runner at `7b32dda`:
 
 The reference host passes all three groups.
 
-Raw logs: `integration_001/evidence/ci-job-1479453079*-49389a7.log`, `ci-job-14795133671*-7b32dda.log`, `ci-job-14795133677*-7b32dda.log`.
+Corrected tally, `01b8d82` to `3d73a23`: 40 memory executions, **38 PASS, 2 INCONCLUSIVE**, both on the default runner. These are exploratory observations, not a reliability estimate.
+
+Raw logs: `integration_001/evidence/ci-job-147943668785-regression-4eab47f-INCONCLUSIVE.log`, `integration_001/evidence/ci-job-1479453079*-49389a7.log`, `ci-job-14795133671*-7b32dda.log`, `ci-job-14795133677*-7b32dda.log`.
 
 ## 5. Qualification status
 

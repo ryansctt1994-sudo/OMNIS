@@ -162,8 +162,37 @@ Logs: `integration_001/evidence/ci-job-147939477030-regression-6de6aa5-FAILED.lo
 | `7c53745` | regression 147943046935 | 338 discovered, 328 passed, 10 skipped, 0 failed, 0 errors | 63/63 PASS | **PASS**, twice | **PASS**, twice: `pgscan` 85024–94240, `pgsteal` 84896–84928, `pgmajfault` 2, `workingset_refault_file` 65536, no OOM kill; workdir filesystem `ext4` |
 | `7c53745` | reference host 147943047189 | 338 discovered, 338 passed | 63/63 PASS (namespace 14/14, combined 1/1) | **PASS**, twice | **PASS**, twice |
 
-- **Every diagnostic counter now has a passing positive control on both runner types.** The zeros recorded in the stalled run (default runner, §6.2) for `pgscan`, `pgsteal`, `pgmajfault` and both refault counters are therefore measured zeros. **For that run, the file-reclaim/refault hypothesis of §2 is contradicted** (TESTED, conditional on per-cgroup `memory.stat` being the right observable). The CPU-throttled OOM retry hypothesis remains MODELED.
+- **Every diagnostic counter now has a passing positive control on both runner types.** The zeros recorded in the stalled run (default runner, §6.2) for `pgscan`, `pgsteal`, `pgmajfault` and both refault counters are therefore measured zeros. **For that run, the file-reclaim/refault hypothesis of §2 is strongly disfavoured, not excluded** (TESTED that the counters can register activity; conditional on per-cgroup `memory.stat` being the right observable, and on reclaim not occurring outside the counters' scope). *Wording corrected after independent review: "contradicted" overstated it.* The CPU-throttled OOM retry hypothesis remains MODELED.
 - After the 4 MiB fsync change, the control passed where it had been OOM-killed before. That is consistent with dirty pages awaiting writeback being the earlier obstacle. It is one run each, which does not establish it.
 - **Stall tally:** 20 stimulus executions with diagnostics (at `01b8d82`, `7284727`, `05bb451`, `6de6aa5` and `7c53745`); 1 stalled.
   - **Update after `7b32dda`:** 28 executions, after 4 more at `49389a7` and 4 at `7b32dda`. All 8 new runs passed, with `oom` 6–1961 and the diagnostic control passing on both runners at both heads.
-  - The tally is **1 in 28**. Nothing in containment changed at either head, so this is more observation, not a fix. B1 stays open. The non-stalled runs range from `oom` 7 to 2120 and CPU 0.10–0.39 s. Higher-`oom` runs take more CPU and wall time, which fits a continuum with the stall at its extreme. That is an observation, not a model.
+  - ~~The tally is **1 in 28**.~~ **Superseded by §6.7:** that figure omitted the `4eab47f`, `4848334` and `3d73a23` jobs, and so missed a second stall. Nothing in containment changed at these heads, so this is more observation, not a fix. B1 stays open. The non-stalled runs range from `oom` 7 to 2120 and CPU 0.10–0.39 s. Higher-`oom` runs take more CPU and wall time, which fits a continuum with the stall at its extreme. That is an observation, not a model.
+
+### 6.7 Correction: a second stall at `4eab47f`, under a green job (TESTED from the retained log)
+
+An independent review of the CI logs found what this record had missed. `4eab47f` had been listed as "pass (docs only)" without its log being read.
+- **Where:** default runner, job 147943668785 (workflow 48198276509), job conclusion **success**.
+- **When:** the second execution, in the acceptance-report step (`isolation_status.py`).
+- **Result:** the memory stimulus ended `deadline_exceeded` after 20.824 s, so its verdict was **INCONCLUSIVE**.
+- **Retained:** the log is now kept as `integration_001/evidence/ci-job-147943668785-regression-4eab47f-INCONCLUSIVE.log`.
+
+| Stall | Head, job | Step | Wall | `oom` | `oom_kill` | `memory.peak` | Reclaim counters | Full pressure | Cleanup |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | `7284727`, 147933757174 | suite | 29.86 s | 29,016 | 1 | 62,140,416 | all 0 | 1.36 s | not confirmed |
+| 2 | `4eab47f`, 147943668785 | acceptance report | 20.824 s | 18,260 | 1 | 62,144,512 | all 0 | 1.15 s | confirmed |
+
+"Reclaim counters" are `pgscan`, `pgsteal`, `pgmajfault` and both `workingset_refault` counters.
+
+**Corrected tally** (recounted from every retained job log, `01b8d82` through `3d73a23`):
+- **40 executions: 38 PASS, 2 INCONCLUSIVE.**
+- Default runner: 18 of 20. Reference host: 20 of 20.
+- These are exploratory observations across changing revisions, not a prospective reliability campaign. They give no reliability estimate.
+
+**Hypotheses.** The two stalls share a signature: thousands of OOM events, exactly one OOM kill, zero reclaim counters, and more than a second of full memory pressure. That neither confirms nor excludes the CPU-throttled OOM retry hypothesis (MODELED). File reclaim remains strongly disfavoured, not excluded.
+
+**Gate defect exposed (CX-REPORT-GREEN-INCONCLUSIVE, TESTED).**
+- Without `--require`, `isolation_status.py` exited 0 when an *executed* test was inconclusive. The default runner cannot use `--require`, because its bubblewrap groups always skip.
+- So a stall in the report step left the job green, while the same stall in the suite step turned it red. This record and B1 had said INCONCLUSIVE "turns the job red". That was true only for the suite step.
+- **Corrected in the next commit:** `exit_status` now returns 1 for any executed-inconclusive case, with or without `--require`. Skip-only INCONCLUSIVE groups still need `--require` to fail.
+- No acceptance criterion, deadline or quota changed. The report can no longer be greener than the suite.
+
