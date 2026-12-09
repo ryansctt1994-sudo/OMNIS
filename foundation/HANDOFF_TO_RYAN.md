@@ -1,0 +1,66 @@
+# Handoff to Ryan: Mandate 001, P0 (Tasks 001–006)
+
+Standing: **CANDIDATE_UNRATIFIED · W0 · O0 · HOLD.** Nothing here is ratified, merged, published or promoted. PR #14 (`ccr-77f80940-w53vza` → `foundation/build-001`) is a **draft integration candidate: do not merge**. The constituent PRs #9–#13 stay the units of review, and their original branches are untouched.
+
+## Where each P0 task stands
+
+| Task | Status | Record | Key commits |
+|---|---|---|---|
+| 001 Repository audit | Done, with blockers B7, B8, B15 and B16 | REPOSITORY_AUDIT_001.md | `c97fc3c` |
+| 002 Integration | Integrated head of #9–#13 built; CI green on it (`c97fc3c`) | INTEGRATION_DEPENDENCY_MAP.md, INTEGRATED_QUALIFICATION_REPORT.md | `b94be10`…`80b453c`, `c97fc3c`, `c4bb7b1` |
+| 003 WEAVER Oracle 003 | Instrument built and corrected. **Gate not consistently met:** an intermittent stall (1 in 12) turns the default runner red with INCONCLUSIVE. No criterion was weakened. | WEAVER_ORACLE_003.md, CONTAINMENT_QUALIFICATION_PROTOCOL_001.md (PROPOSED + Amendment A), PROCESS_MODE_POLICY_001.md (PROPOSED) | `dce37ab`, `01b8d82`, `7284727`, `6de6aa5`, `7c53745` |
+| 004 CHRONICLE continuity | Prefix-consistency verifier plus the **C13 mandatory regression** (ledger chains and Evidence commitments). No rollback resistance is claimed. Authenticated identity is BLOCKED (B5). | CHRONICLE_CONTINUITY_004.md | `05bb451`, `7c53745` |
+| 005 GUARDIAN authority | Evaluated. OMNIS has no authenticated effects. Cathedral ADR-0001 inspected; findings C-F1 and C-F2. Rust runtime, GIE and Choir not located (B7). | GUARDIAN_AUTHORITY_005_006.md §2–3 | `7c53745` |
+| 006 Authority resurrection | 13 synthetic regressions × 3 freshness sources; the table of which threats need independent freshness | GUARDIAN_AUTHORITY_005_006.md §4 | `7c53745` |
+
+## CI at each exact head (both workflows)
+
+| Head | Regression (default runner) | Reference host |
+|---|---|---|
+| `c97fc3c` | 272 discovered, 262 passed, 10 skipped | 272/272 |
+| `dce37ab` | FAILED (`KeyError: 'request'`) | FAILED (same) |
+| `01b8d82` | 288 discovered, 278 passed, 10 skipped | 288/288 |
+| `7284727` | **FAILED**: memory stall, INCONCLUSIVE | 295/295 |
+| `05bb451` | 316 discovered, 306 passed, 10 skipped | 316/316 |
+| `6de6aa5` | **FAILED**: diagnostic control INCONCLUSIVE (worker OOM-killed) | 322/322 |
+| `7c53745` | see PR #14 and WEAVER_ORACLE_003.md | see PR #14 |
+
+All job logs are kept in `integration_001/evidence/`.
+
+## What is established, and what is not
+
+- **Established (TESTED).**
+  - The 64 MiB aggregate memory bound acts on the CI runners in every executed stimulus run, with valid negative and positive controls.
+  - The collector sees reclaim, major faults and refaults on the reference host.
+  - The C13 rollback is **not** detectable locally, and is detectable against a newer checkpoint held elsewhere.
+  - A local resource owner cannot resist a database restore. Independent freshness can, except under a coordinated rollback of everything.
+- **Not established.**
+  - The stall's cause. File reclaim is contradicted for the stalled run (a measured `pgscan` of 0). CPU-throttled OOM retries are only MODELED.
+  - Containment for arbitrary or adversarial workloads.
+  - Rollback resistance of any kind.
+  - Authenticated authority anywhere in OMNIS.
+  - Independence of any witness.
+  - The behaviour of Cathedral's code under execution (inspected only).
+
+## Decisions only you can make
+
+See OPEN_BLOCKERS.md. The ones that unblock the most:
+1. **B1/B2:** how to proceed on the stall. Freeze the protocol with Amendment A (exploratory CPU-quota arm outside the gate), or set another direction.
+2. **B5/B6:** key custody (and the `cryptography` dependency), and whether an independently controlled freshness or checkpoint store should exist.
+3. **B7/B8:** where the Cathedral Rust runtime, GIE, Choir and Decision Memory live, and the seven reference documents.
+4. **B9:** the process-mode policy (recommended: an explicit, audited trust declaration).
+5. **B12:** whether sibling repositories' code may be executed for review.
+6. **B14:** merges, which are yours only.
+
+## Corrections made during this work (not hidden)
+
+- CI accounting in the reports now uses discovered / passed / skipped / failed / errors. Earlier text said "272 run, OK".
+- SENTINEL attribution was restated: independence is *not proven*.
+- CHRONICLE_CONTINUITY_004 first said OMNIS had no consistency proofs between checkpoints. `consistency.py` already had them, and the record was corrected.
+- Two mutation survivors in TASK 006 exposed missing tests, which were added.
+- A test helper was briefly inserted between a skip decorator and its class. That was caught before commit (the suite would otherwise have run scope tests unguarded locally) and fixed.
+
+## Next steps once you've decided
+
+- TASK 003: run the frozen protocol, or follow the direction chosen in B1.
+- P1, Tasks 007–012: TASK 012 (integrated protected-effect specimen) can build on `resurrection_model.py` and `chronicle_continuity.py` once B5 is decided.
