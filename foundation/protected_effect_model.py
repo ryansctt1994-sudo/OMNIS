@@ -226,6 +226,7 @@ class Owner:
                     self._verify(grant)                   # D3: no stored answer to an unverified grant
                     if (prior[0], prior[1]) != (digest, grant['grant_id']):
                         raise Rejected('operation_conflict')
+                    self._check_binding(proposal, digest, grant)
                     db.execute('ROLLBACK')
                     return dict(json.loads(prior[2]), status='ALREADY_COMMITTED')
                 state = self._check(db, proposal, digest, grant, now)
@@ -274,14 +275,17 @@ class Owner:
         if not verify(grant):
             raise Rejected('grant_signature_invalid')
 
-    def _check(self, db, proposal, digest, grant, now):
-        self._verify(grant)
+    def _check_binding(self, proposal, digest, grant):
         if not hmac.compare_digest(grant['proposal_digest'], digest):
             raise Rejected('proposal_digest_mismatch')
         if (grant['owner_id'], grant['operation_id'], grant['resource'], grant['verb']) != \
                 (self.owner_id, proposal['operation_id'], proposal['resource'], proposal['verb']) \
                 or proposal['owner_id'] != self.owner_id:
             raise Rejected('binding_mismatch')
+
+    def _check(self, db, proposal, digest, grant, now):
+        self._verify(grant)
+        self._check_binding(proposal, digest, grant)
         state = self.authority.get()                      # raises authority_unreachable
         if state['authority_id'] != db.execute('SELECT authority_id FROM meta').fetchone()[0]:
             raise Rejected('authority_mismatch')
