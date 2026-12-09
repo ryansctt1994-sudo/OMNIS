@@ -20,6 +20,8 @@ Start here:
   cycles sit on the mathematical frontier.
 - [`findings/HARMONY_001.md`](findings/HARMONY_001.md): musical scales close
   the circle of fifths the same way.
+- [`findings/VERIFICATION_001.md`](findings/VERIFICATION_001.md): the first
+  verification pass: 62 subjects taken back to their sources.
 
 ## Open the Observatory
 
@@ -58,6 +60,7 @@ python3 mythos/tools/frontier.py             # unexplored realm pairs and leads
 python3 mythos/tools/import_at.py parse DIR  # re-read AT Checkpoint 002 files
 python3 mythos/tools/import_at.py merge      # merge it into the KB (idempotent)
 python3 mythos/tools/import_creatures.py DIR # re-read creature audit 002
+python3 mythos/tools/apply_verification.py   # apply verification pass VP-001 (idempotent)
 ```
 
 Python 3.9 or later, standard library only.

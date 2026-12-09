@@ -9,6 +9,7 @@ edge has a lane; edges join real nodes; house mythology stays in the
 speculation lane; no edge claims more than its kind allows.
 """
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -133,8 +134,13 @@ def stats(kb):
         "edge_lanes": dict(Counter(e["lane"] for e in edges)),
         "kinds": dict(Counter(n["kind"] for n in nodes)),
         "realms": dict(Counter(r for n in nodes for r in n["realms"])),
-        "unchecked": sum(1 for n in nodes if n["checked"] == "unchecked"),
+        "unchecked": sum(1 for n in nodes if not_opened(n)),
     }
+
+
+def not_opened(n):
+    """Never checked, or checked only as far as V0/V1: no source content was read."""
+    return n["checked"] == "unchecked" or bool(re.search(r"\bV[01]$", n["checked"]))
 
 
 def main(argv):
@@ -150,7 +156,7 @@ def main(argv):
     print(f"OK: {s['nodes']} nodes, {s['edges']} edges")
     print("  node lanes:", s["node_lanes"])
     print("  edge lanes:", s["edge_lanes"])
-    print("  unchecked nodes (sources not yet opened):", s["unchecked"])
+    print("  nodes whose sources are not yet read (unchecked, V0 or V1):", s["unchecked"])
     return 0
 
 

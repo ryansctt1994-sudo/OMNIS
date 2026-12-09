@@ -13,6 +13,7 @@ sys.path.insert(0, str(HERE))
 import build_observatory  # noqa: E402
 import cycles  # noqa: E402
 import frontier  # noqa: E402
+import apply_verification  # noqa: E402
 import import_at  # noqa: E402
 import tuning  # noqa: E402
 from validate_kb import validate  # noqa: E402
@@ -207,6 +208,40 @@ class RecoveredArchives(unittest.TestCase):
         for r in self.ca["records"]:
             if r["kb_node"]:
                 self.assertIn(r["kb_node"], ids)
+
+
+class VerificationPass(unittest.TestCase):
+    """VP-001: the pass is applied, idempotent, and never loses a claim."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.vp = apply_verification.load_pass()
+        cls.by_id = {n["id"]: n for n in KB["nodes"]}
+
+    def test_every_pass_node_is_marked(self):
+        for nid in self.vp.V:
+            self.assertTrue(self.by_id[nid]["checked"].startswith("VP-001"), nid)
+
+    def test_applying_again_changes_nothing(self):
+        kb = copy.deepcopy(KB)
+        stats = apply_verification.apply(kb, self.vp)
+        self.assertEqual((stats["replaced"], stats["added"]), (0, 0))
+        self.assertEqual(kb, KB)
+
+    def test_corrected_claims_are_kept(self):
+        kept = [c for n in KB["nodes"] for c in n.get("superseded_claims", []) if c.get("superseded_by") == "VP-001"]
+        self.assertEqual(len(kept), 5)
+
+    def test_read_claims_name_what_was_read(self):
+        # V2 and above mean a source was opened, so each must say which (computed V5 excepted).
+        for n in KB["nodes"]:
+            for c in n["claims"]:
+                if c.get("pass") == "VP-001" and c["v"] in ("V2", "V3", "V4"):
+                    self.assertTrue(c.get("url"), (n["id"], c["text"][:40]))
+
+    def test_disputes_found_in_the_pass(self):
+        disputed = {n["id"] for n in KB["nodes"] for c in n["claims"] if c.get("pass") == "VP-001" and c.get("verdict") == "disputed"}
+        self.assertEqual(disputed, {"girih", "maya-calendar-round", "nebra-disc", "oumuamua"})
 
 
 if __name__ == "__main__":
