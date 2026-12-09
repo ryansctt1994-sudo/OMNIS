@@ -17,8 +17,10 @@ Standing: **CANDIDATE_UNRATIFIED · W0 · O0 · HOLD.** Nothing here is ratified
 
 | Task | Status | Record |
 |---|---|---|
-| 009 Counterexample register | 24 records; nothing marked resolved without evidence; Lumen's ten and the Choir case NOT_LOCATED | COUNTEREXAMPLE_REGISTER.json |
+| 009 Counterexample register | 28 records; nothing marked resolved without evidence; Lumen's ten and the Choir case NOT_LOCATED | COUNTEREXAMPLE_REGISTER.json |
 | 007 SENTINEL evidence custody | Mutation score raised from 12/19 to 19/19 with 7 gap tests; 20,000-case fuzz raised nothing. Fabrication, selective reporting, replay and run independence pinned as limits. New finding S-F1: a non-discriminating control conforms (B20). OMNIS's own evidence: `TEST_EVIDENCE_MANIFEST.json`; all 20 retained CI logs byte-identical to GitHub's copies. | SENTINEL_CUSTODY_007.md, TEST_EVIDENCE_MANIFEST.json |
+| 007A SENTINEL control proposal | `inconclusive_control` and a declared-negative-control label specified with 11 test vectors (v1 column verified against the code). **Not implemented**: awaits B20. | SENTINEL_CONTROL_PROPOSAL_007A.md |
+| 008 LOGOS contracts | LOGOS is unimplemented; the contracts of the existing verifiers (strict JSON, receipts, Evidence gate, PRAXIS arm D) are stated and tested (20 tests). Findings: L-F1 self-declared V5 provenance (B21), L-F2 locator aliases, L-F3 late surrogate error. The ten Lumen counterexamples are still not located (Drive and Dropbox searched). WX-CJSON-1 profile-registry migration proposed (B10). | LOGOS_CONTRACTS_008.md |
 | 010 Verification of verification | Discovery, import origins, exit codes, `-O`/`-OO` and missing-dependency behaviour checked. Two defects found and corrected: an all-skipped run passes (now refused by `suite_census.py` in both workflows), and the mutation scripts' guards were `-O`-strippable asserts (fixed; results unchanged). | VERIFICATION_OF_VERIFICATION_010.md |
 
 ## CI at each exact head (both workflows)
@@ -72,6 +74,7 @@ See OPEN_BLOCKERS.md. The ones that unblock the most:
 - CHRONICLE_CONTINUITY_004 first said OMNIS had no consistency proofs between checkpoints. `consistency.py` already had them, and the record was corrected.
 - Two mutation survivors in TASK 006 exposed missing tests, which were added.
 - The stall tally was wrong: I reported "1 in 28" after skipping three heads' logs, missing the `4eab47f` stall. An independent review caught it. Correct figure: 2 in 40.
+- `isolation_status.py` now fails on an executed INCONCLUSIVE case. That file belongs to PRs #12/#13, so the fix lives only in #14 until it's carried back (B22).
 - TASK 010 found that the mutation scripts' pattern guards were bare asserts, which `python -O` removes. Fixed. Both campaigns re-ran with byte-identical results.
 - A test helper was briefly inserted between a skip decorator and its class. That was caught before commit (the suite would otherwise have run scope tests unguarded locally) and fixed.
 

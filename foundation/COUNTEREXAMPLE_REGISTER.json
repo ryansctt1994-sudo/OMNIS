@@ -358,6 +358,49 @@
         "foundation/test_isolation_status.py"
       ],
       "resolution": "FIXED in isolation_status.exit_status (CI evidence pending on this head)"
+    },
+    {
+      "id": "CX-EVIDENCE-SELFDECLARED",
+      "title": "Evidence V5 gate admits self-declared, case-variant provenance roots (L-F1)",
+      "original_project": "OMNIS Evidence 001 (base a744bce)",
+      "source_version": "OMNIS@fa0b581 foundation/evidence.py Assessment.gate",
+      "expected_behavior": "Independence is established by something other than the submitter's claim",
+      "actual_behavior": "Invented roots and case variants of one root pass the V5 'disjoint declared roots' check (TESTED)",
+      "reproduction_status": "TESTED (pinned in test_logos_contracts.ProvenanceAdmissionTests)",
+      "omnis_applicability": "Any graded evidence submission; staging only, no ledger promotion",
+      "evidence": [
+        "foundation/test_logos_contracts.py",
+        "foundation/LOGOS_CONTRACTS_008.md"
+      ],
+      "resolution": "OPEN (B21)"
+    },
+    {
+      "id": "CX-PRAXIS-LOCATOR-ALIAS",
+      "title": "PRAXIS arm D accepts several locator strings for one sentence (L-F2)",
+      "original_project": "OMNIS PRAXIS (PR #9 lineage)",
+      "source_version": "OMNIS@fa0b581 foundation/praxis.py GovernedTools.verified",
+      "expected_behavior": "A locator is an exact identifier",
+      "actual_behavior": "'#01', Arabic-Indic and fullwidth digits name the same sentence; claim text must still match exactly (TESTED)",
+      "reproduction_status": "TESTED (pinned)",
+      "omnis_applicability": "Citation identity in PRAXIS records; no unsupported claim admitted",
+      "evidence": [
+        "foundation/test_logos_contracts.py"
+      ],
+      "resolution": "OPEN, low severity; arm D frozen for PRAXIS 002"
+    },
+    {
+      "id": "CX-RECEIPT-EXPECTED-DIGEST",
+      "title": "Receipt substitution succeeds when the expected digest is substituted too",
+      "original_project": "OMNIS receipts",
+      "source_version": "OMNIS@fa0b581 foundation/receipts.py verify",
+      "expected_behavior": "A verifier detects that a different genuine run was supplied",
+      "actual_behavior": "Refused against the original digest; accepted once its own digest is supplied: the expected digest's provenance is the whole defence (TESTED)",
+      "reproduction_status": "TESTED (pinned)",
+      "omnis_applicability": "Any receipt whose expected digest is not independently retained",
+      "evidence": [
+        "foundation/test_logos_contracts.py"
+      ],
+      "resolution": "OPEN by design; requires independently retained expected digests (B6)"
     }
   ]
 }
