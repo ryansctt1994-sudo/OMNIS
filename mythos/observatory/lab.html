@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>OMNIS Mythos Laboratory</title>
-<meta name="claude:search" content="Seven live experiments where mythology meets mathematics: a hand-cranked Antikythera mechanism with its Metonic and Saros spirals, a spiral of stacked musical fifths you can listen to, sand settling on a vibrating Chladni plate, a chart showing that ancient calendar cycles such as the Metonic and Saros sit on the frontier of best possible approximations, a generator of the geometric hallucination patterns the visual cortex produces, a sunflower seed spiral with an adjustable divergence angle, and a digital-root wheel that shows why doubling skips 3, 6 and 9. Sliders and presets drive each drawing.">
+<meta name="claude:search" content="Nine live experiments where mythology meets mathematics: a hand-cranked Antikythera mechanism with its Metonic and Saros spirals, a spiral of stacked musical fifths you can listen to, sand settling on a vibrating Chladni plate, a chart showing that ancient calendar cycles such as the Metonic and Saros sit on the frontier of best possible approximations, a generator of the geometric hallucination patterns the visual cortex produces, a sunflower seed spiral with an adjustable divergence angle, a digital-root wheel that shows why doubling skips 3, 6 and 9, two hundred oscillators falling into step under the Kuramoto model, and Turing reaction-diffusion growing spots and stripes. Sliders and presets drive each drawing.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
@@ -39,7 +39,7 @@ td.n{text-align:right;white-space:nowrap}
     <h1>OMNIS Mythos Laboratory</h1>
     <p>Experiments where the sky, the eye, the seed head and the number wheel are run, not just described. Every drawing is computed live in this page.</p>
   </div>
-  <nav><a class="btn" href="index.html">Atlas</a><a class="btn" href="frontier.html">Frontier</a><a class="btn" href="bestiary.html">Bestiary</a></nav>
+  <nav><a class="btn" href="index.html">Atlas</a><a class="btn" href="mysteries.html">Mysteries</a><a class="btn" href="frontier.html">Frontier</a><a class="btn" href="bestiary.html">Bestiary</a></nav>
 </header>
 <nav class="tabs" aria-label="Experiments">
   <a class="btn" href="#cycles">Calendar cycles</a>
@@ -49,6 +49,8 @@ td.n{text-align:right;white-space:nowrap}
   <a class="btn" href="#antikythera">Antikythera</a>
   <a class="btn" href="#fifths">Spiral of fifths</a>
   <a class="btn" href="#chladni">Chladni plate</a>
+  <a class="btn" href="#sync">Falling into step</a>
+  <a class="btn" href="#turing">Turing patterns</a>
 </nav>
 
 <section class="exp" id="x-cycles">
@@ -160,7 +162,40 @@ td.n{text-align:right;white-space:nowrap}
     <p class="readout">Lanes. Evidence: that sand marks nodal lines (Chladni 1787). Model: the formula is the textbook approximation for a square plate, not an exact free-plate solution (Ritz 1909); real plates bend the lines. Speculation: that such figures underlie sacred geometry (hypothesis geometry-in-the-eye has the better-tested version).</p>
   </div>
 </section>
-<footer class="foot">OMNIS Mythos Laboratory, Discovery Sweep 001 and Expedition 002. Lanes as in the Atlas: what is computed here is evidence; what it is said to mean is marked as interpretation or speculation.</footer>
+<section class="exp" id="x-sync">
+  <div class="fig" id="syfig"><canvas id="sycan" role="img" aria-label="Oscillators moving around a circle, with the history of how closely they move together"></canvas></div>
+  <div class="side">
+    <h2>Falling into step</h2>
+    <p>Two hundred oscillators run around the circle, each at its own natural speed, like fireflies that each flash at their own rate. Each is pulled a little toward the others. Below a certain pull they stay scattered. Above it a crowd forms and moves as one. Kuramoto's model gives the threshold exactly.</p>
+    <div class="ctl"><label for="syk">Pull toward the others (coupling K) <span id="sykv"></span></label><input type="range" id="syk" min="0" max="4" step="0.05" value="1.6"></div>
+    <div class="ctl"><label for="syg">Spread of natural speeds <span id="sygv"></span></label><input type="range" id="syg" min="0.1" max="1" step="0.05" value="0.5"></div>
+    <div class="row"><button class="btn primary" type="button" id="sygo">Scatter them again</button></div>
+    <div class="big" id="sybig"></div>
+    <p class="readout" id="syread"></p>
+    <p class="readout">Lanes. Evidence: the model and its threshold, K = 2 × spread for this spread of speeds (Kuramoto 1975; review by Strogatz 2000). Interpretation: that fireflies, heart pacemaker cells and clapping crowds follow it, which holds approximately and has been tested case by case. Speculation: the old image of the cosmos in concert (harmony-of-spheres).</p>
+  </div>
+</section>
+
+<section class="exp" id="x-turing">
+  <div class="fig" id="tufig"><canvas id="tucan" role="img" aria-label="Two chemicals reacting and spreading, forming spots or stripes"></canvas></div>
+  <div class="side">
+    <h2>Patterns that draw themselves</h2>
+    <p>Two chemicals spread across a dish. One feeds the other, and they spread at different speeds. From an almost uniform start, spots, stripes and coral appear with no plan. Turing proposed this in 1952 as how an embryo could mark itself; the Gray-Scott version here was mapped by Pearson in 1993.</p>
+    <div class="ctl"><label for="tup">Feed and removal rates</label><select id="tup">
+      <option value="0.0367,0.0649">Dividing spots</option>
+      <option value="0.029,0.057">Maze of stripes</option>
+      <option value="0.0545,0.062">Coral</option>
+      <option value="0.039,0.058">Leopard spots</option>
+      <option value="0.014,0.054">Waves</option>
+    </select></div>
+    <div class="row"><button class="btn primary" type="button" id="tugo">Start again</button></div>
+    <p class="readout">Or select a point in the dish to add a drop of the second chemical there.</p>
+    <div class="big" id="tubig"></div>
+    <p class="readout" id="turead"></p>
+    <p class="readout">Lanes. Evidence: the mathematics (Turing 1952; Pearson 1993), and reaction-diffusion patterns made in real chemical gels. Interpretation: that particular animal markings, such as zebrafish stripes and digit spacing, arise this way, which is supported for some cases and argued for others. Speculation: that the same rule draws sacred ornament.</p>
+  </div>
+</section>
+<footer class="foot">OMNIS Mythos Laboratory, Discovery Sweep 001 and Expeditions 002 and 003. For order without period, see the girih test in the <a href="mysteries.html#girih">Observatory of Mysteries</a>. Lanes as in the Atlas: what is computed here is evidence; what it is said to mean is marked as interpretation or speculation.</footer>
 
 <script src="kb.js"></script>
 <script>
@@ -459,9 +494,106 @@ function chladni(reset) {
 for (const id of ["chn", "chm", "chs"]) $(id).addEventListener("input", () => chladni(true));
 $("chgo").addEventListener("click", () => chladni(true));
 
+/* ---------- Kuramoto synchronization ---------- */
+let anim = null;
+const stopAnim = () => { cancelAnimationFrame(anim); anim = null; };
+const reduceMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+let sy = null;
+function syInit() {
+  const g = +$("syg").value; let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const N = 200, th = [], om = [];
+  for (let i = 0; i < N; i++) { th.push(rnd() * 2 * Math.PI); om.push(g * Math.tan(Math.PI * ((i + .5) / N - .5))); }
+  sy = {th, om, hist: [], g};
+}
+function syStep(K) {
+  const {th, om} = sy, N = th.length, dt = .05;
+  let c = 0, s = 0; for (const t of th) { c += Math.cos(t); s += Math.sin(t); } c /= N; s /= N;
+  const r = Math.hypot(c, s), psi = Math.atan2(s, c);
+  for (let i = 0; i < N; i++) th[i] += dt * (om[i] + K * r * Math.sin(psi - th[i]));
+  sy.hist.push(r); if (sy.hist.length > 600) sy.hist.shift();
+  return [r, psi];
+}
+function sync(reset) {
+  const K = +$("syk").value, g = +$("syg").value, Kc = 2 * g;
+  $("sykv").textContent = K.toFixed(2); $("sygv").textContent = g.toFixed(2);
+  if (reset === true || !sy || sy.g !== g) syInit();
+  const cv = $("sycan"), ctx = cv.getContext("2d");
+  const frame = () => {
+    const {w, h, r} = fit(cv); let rr = 0, psi = 0;
+    for (let i = 0; i < 4; i++) [rr, psi] = syStep(K);
+    const top = h * .68, cx = w / 2, cy = top / 2, R = Math.min(w, top) * .38;
+    ctx.fillStyle = css("--bg"); ctx.fillRect(0, 0, w, h);
+    ctx.strokeStyle = css("--rule"); ctx.lineWidth = r; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 2 * Math.PI); ctx.stroke();
+    ctx.fillStyle = css("--in");
+    for (const t of sy.th) { ctx.beginPath(); ctx.arc(cx + R * Math.cos(t), cy + R * Math.sin(t), 3.2 * r, 0, 2 * Math.PI); ctx.fill(); }
+    ctx.strokeStyle = css("--brass"); ctx.lineWidth = 3 * r; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + R * rr * Math.cos(psi), cy + R * rr * Math.sin(psi)); ctx.stroke();
+    const x0 = 40 * r, x1 = w - 16 * r, y0 = h - 28 * r, y1 = top + 18 * r;
+    ctx.strokeStyle = css("--rule"); ctx.lineWidth = r; ctx.strokeRect(x0, y1, x1 - x0, y0 - y1);
+    if (K > Kc) { const rt = Math.sqrt(1 - Kc / K), yt = y0 - rt * (y0 - y1); ctx.setLineDash([4 * r, 4 * r]); ctx.strokeStyle = css("--soft"); ctx.beginPath(); ctx.moveTo(x0, yt); ctx.lineTo(x1, yt); ctx.stroke(); ctx.setLineDash([]); }
+    ctx.strokeStyle = css("--brass"); ctx.lineWidth = 2 * r; ctx.beginPath();
+    sy.hist.forEach((v, i) => { const x = x0 + (x1 - x0) * i / 599, y = y0 - v * (y0 - y1); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }); ctx.stroke();
+    ctx.fillStyle = css("--soft"); ctx.font = `${12 * r}px "IBM Plex Sans",sans-serif`;
+    ctx.fillText("togetherness over time (1 = all in step; dashed = theory)", x0, y1 - 6 * r); ctx.fillText("1", 22 * r, y1 + 10 * r); ctx.fillText("0", 22 * r, y0);
+    $("sybig").textContent = `Togetherness ${rr.toFixed(2)}`;
+    $("syread").textContent = K < Kc
+      ? `The pull ${K.toFixed(2)} is below the threshold ${Kc.toFixed(2)} (twice the spread). Theory: they stay scattered, apart from chance clumps of a finite crowd.`
+      : `The pull ${K.toFixed(2)} is above the threshold ${Kc.toFixed(2)}. Theory predicts togetherness ${Math.sqrt(1 - Kc / K).toFixed(2)}: the slow and fast outliers keep running free while the middle locks.`;
+  };
+  stopAnim();
+  if (reduceMotion()) { for (let i = 0; i < 300; i++) syStep(K); frame(); return; }
+  const loop = () => { frame(); anim = requestAnimationFrame(loop); }; loop();
+}
+for (const id of ["syk", "syg"]) $(id).addEventListener("input", () => sync(false));
+$("sygo").addEventListener("click", () => sync(true));
+
+/* ---------- Gray-Scott morphogenesis ---------- */
+const TN = 160; let tu = null;
+function tuSeed(x, y, rad) { for (let j = -rad; j <= rad; j++) for (let i = -rad; i <= rad; i++) { const a = ((y + j + TN) % TN) * TN + (x + i + TN) % TN; if (i * i + j * j <= rad * rad) { tu.u[a] = .5; tu.v[a] = .25; } } }
+function tuInit() {
+  tu = {u: new Float32Array(TN * TN).fill(1), v: new Float32Array(TN * TN), n: 0};
+  let seed = 5; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  for (let k = 0; k < 14; k++) tuSeed(Math.floor(rnd() * TN), Math.floor(rnd() * TN), 3 + Math.floor(rnd() * 4));
+}
+function tuStep(F, k) {
+  const {u, v} = tu, U = new Float32Array(u), V = new Float32Array(v);
+  for (let y = 0; y < TN; y++) { const ym = ((y + TN - 1) % TN) * TN, yp = ((y + 1) % TN) * TN, yc = y * TN;
+    for (let x = 0; x < TN; x++) { const xm = (x + TN - 1) % TN, xp = (x + 1) % TN, a = yc + x;
+      const lu = .2 * (U[ym + x] + U[yp + x] + U[yc + xm] + U[yc + xp]) + .05 * (U[ym + xm] + U[ym + xp] + U[yp + xm] + U[yp + xp]) - U[a];
+      const lv = .2 * (V[ym + x] + V[yp + x] + V[yc + xm] + V[yc + xp]) + .05 * (V[ym + xm] + V[ym + xp] + V[yp + xm] + V[yp + xp]) - V[a];
+      const uvv = U[a] * V[a] * V[a];
+      u[a] = U[a] + lu - uvv + F * (1 - U[a]); v[a] = V[a] + .5 * lv + uvv - (F + k) * V[a]; } }
+  tu.n++;
+}
+const hex = c => { c = c.replace("#", ""); if (c.length === 3) c = [...c].map(x => x + x).join(""); return [0, 2, 4].map(i => parseInt(c.slice(i, i + 2), 16) || 0); };
+function turing(reset) {
+  const [F, k] = $("tup").value.split(",").map(Number), cv = $("tucan"), ctx = cv.getContext("2d");
+  if (reset === true || !tu) tuInit();
+  const img = new ImageData(TN, TN), off = document.createElement("canvas"); off.width = off.height = TN;
+  const draw = () => {
+    const {w, h} = fit(cv), lo = hex(css("--bg") || "#0b2a6e"), hi = hex(css("--brass") || "#d9b45a");
+    for (let a = 0; a < TN * TN; a++) { const t = Math.min(1, tu.v[a] * 3); for (let c = 0; c < 3; c++) img.data[4 * a + c] = lo[c] + (hi[c] - lo[c]) * t; img.data[4 * a + 3] = 255; }
+    off.getContext("2d").putImageData(img, 0, 0);
+    const side = Math.min(w, h) - 24; ctx.fillStyle = css("--bg"); ctx.fillRect(0, 0, w, h); ctx.imageSmoothingEnabled = true;
+    ctx.drawImage(off, (w - side) / 2, (h - side) / 2, side, side); tu.box = [(w - side) / 2, (h - side) / 2, side];
+    $("tubig").textContent = `Feed ${F}, removal ${k}`;
+    $("turead").textContent = `Step ${tu.n}. Every pixel follows the same two local rules; nothing in the code describes a spot or a stripe. Small changes in the two rates switch the pattern family, which is why Pearson could map them as regions of one diagram.`;
+  };
+  stopAnim();
+  if (reduceMotion()) { while (tu.n < 4000) tuStep(F, k); draw(); return; }
+  const loop = () => { for (let i = 0; i < 12; i++) tuStep(F, k); draw(); if (tu.n < 20000) anim = requestAnimationFrame(loop); }; loop();
+}
+$("tup").addEventListener("input", () => turing(true));
+$("tugo").addEventListener("click", () => turing(true));
+$("tucan").addEventListener("click", e => {
+  if (!tu || !tu.box) return; const b = $("tucan").getBoundingClientRect(), r = $("tucan").width / b.width, [ox, oy, side] = tu.box;
+  const x = Math.floor(((e.clientX - b.left) * r - ox) / side * TN), y = Math.floor(((e.clientY - b.top) * r - oy) / side * TN);
+  if (x >= 0 && y >= 0 && x < TN && y < TN) { tuSeed(x, y, 4); if (!anim) turing(false); }
+});
+
 /* ---------- routing ---------- */
-const DRAW = {cycles, form, phyllotaxis: phyllo, numbers, antikythera, fifths, chladni: () => chladni(false)};
+const DRAW = {cycles, form, phyllotaxis: phyllo, numbers, antikythera, fifths, chladni: () => chladni(false), sync: () => sync(false), turing: () => turing(false)};
 function route() {
+  stopAnim();
   const h = (location.hash || "#cycles").slice(1), key = DRAW[h] ? h : "cycles";
   for (const k of Object.keys(DRAW)) $("x-" + k).classList.toggle("on", k === key);
   document.querySelectorAll(".tabs a").forEach(a => a.setAttribute("aria-current", a.getAttribute("href") === "#" + key ? "page" : "false"));
@@ -471,7 +603,7 @@ function route() {
 }
 let current = route();
 window.addEventListener("hashchange", () => { current = route(); });
-const ro = new ResizeObserver(() => DRAW[current]());
+const ro = new ResizeObserver(() => { if (current !== "sync" && current !== "turing") DRAW[current](); });
 for (const id of ["cyfig", "nsvg", "pcan", "fseen", "aksvg", "ffsvg", "chcan"]) ro.observe($(id));
 }
 </script>

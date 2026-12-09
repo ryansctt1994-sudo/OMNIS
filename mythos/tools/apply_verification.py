@@ -45,7 +45,11 @@ def apply(kb, vp):
     for nid, entry in vp.V.items():
         node = by_id[nid]  # KeyError means the pass names a node that does not exist
         stats["nodes"] += 1
+        later = [c for c in node.get("superseded_claims", [])
+                 if c.get("pass") == tag and c.get("superseded_by") != tag]
         for i, rec in sorted(entry.get("claims", {}).items()):
+            if any(c.get("note") == rec.get("note") and c.get("v") == rec["v"] for c in later):
+                continue  # a later record (e.g. EXPEDITION-003) superseded this claim; positions moved
             claim = node["claims"][i]
             rep = rec.get("replace")
             if rep and claim["text"] != rep["text"]:
@@ -108,7 +112,8 @@ def main(argv):
     if "--check" in argv:
         return 0
     KB_PATH.write_text(json.dumps(kb, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    OUT.write_text(json.dumps(records(kb, vp), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    if not OUT.exists():  # the record is written once; later expeditions append their own
+        OUT.write_text(json.dumps(records(kb, vp), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     return 0
 
 

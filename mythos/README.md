@@ -9,6 +9,9 @@ Engineering qualification work) and cites none of it as support.
 
 Start here:
 
+- [`EXPEDITION_003.md`](EXPEDITION_003.md): the Observatory of Mysteries:
+  five open disputes turned into instruments (girih, ʻOumuamua, Nebra, the
+  Voynich script, the Hypogeum), the girih correction, and two new lab tabs.
 - [`EXPEDITION_002.md`](EXPEDITION_002.md): the Living Cosmos expedition:
   the ancient technology checkpoint and creature audit recovered, the
   harmony finding, new instruments, and what comes next.
@@ -27,7 +30,8 @@ Start here:
 
 Open `observatory/index.html` (the Atlas), `observatory/lab.html` (the
 Laboratory), `observatory/frontier.html` (where the knowledge base is thin)
-or `observatory/bestiary.html` (the audited creatures) in a browser. They need no server and no build tools: the data
+`observatory/mysteries.html` (five disputes as instruments) or
+`observatory/bestiary.html` (the audited creatures) in a browser. They need no server and no build tools: the data
 is in `observatory/kb.js`.
 
 ## Work on the knowledge base
@@ -61,6 +65,9 @@ python3 mythos/tools/import_at.py parse DIR  # re-read AT Checkpoint 002 files
 python3 mythos/tools/import_at.py merge      # merge it into the KB (idempotent)
 python3 mythos/tools/import_creatures.py DIR # re-read creature audit 002
 python3 mythos/tools/apply_verification.py   # apply verification pass VP-001 (idempotent)
+python3 mythos/tools/apply_expedition_003.py # apply Expedition 003 KB additions (idempotent)
+python3 mythos/tools/mysteries.py            # Nebra, ʻOumuamua and girih numbers
+python3 mythos/tools/unknown_script.py ZL.txt a.txt b.txt  # Unknown Language Laboratory
 ```
 
 Python 3.9 or later, standard library only.

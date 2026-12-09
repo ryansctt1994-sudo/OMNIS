@@ -16,6 +16,8 @@ import frontier  # noqa: E402
 import apply_verification  # noqa: E402
 import import_at  # noqa: E402
 import tuning  # noqa: E402
+import mysteries  # noqa: E402
+import apply_expedition_003  # noqa: E402
 from validate_kb import validate  # noqa: E402
 
 KB = json.loads((HERE.parent / "kb" / "omnis_kb.json").read_text(encoding="utf-8"))
@@ -242,6 +244,66 @@ class VerificationPass(unittest.TestCase):
     def test_disputes_found_in_the_pass(self):
         disputed = {n["id"] for n in KB["nodes"] for c in n["claims"] if c.get("pass") == "VP-001" and c.get("verdict") == "disputed"}
         self.assertEqual(disputed, {"girih", "maya-calendar-round", "nebra-disc", "oumuamua"})
+
+
+class ObservatoryOfMysteries(unittest.TestCase):
+    """Expedition 003: each instrument's headline result, recomputed."""
+
+    def test_nebra_date_moves_the_arcs_less_than_half_a_degree(self):
+        a, b = mysteries.solstice_span(51.28, -1599), mysteries.solstice_span(51.28, -599)
+        self.assertLess(abs(a - b), 0.5)
+        self.assertGreater(82 - a, 1.0)  # the find site misses 82 by more than the date effect
+
+    def test_nebra_82_degrees_fits_about_51_9_north(self):
+        self.assertAlmostEqual(mysteries.latitude_for_span(82.0, -1599), 51.88, delta=0.02)
+
+    def test_obliquity_was_larger_in_the_bronze_age(self):
+        self.assertAlmostEqual(mysteries.obliquity(-1599), 23.88, delta=0.01)
+        self.assertLess(mysteries.obliquity(2000), 23.44)
+
+    def test_penrose_never_repeats_periodic_does(self):
+        pen = mysteries.best_translation(mysteries.penrose_vertices())[0]
+        per = mysteries.best_translation(mysteries.periodic_discs())[0]
+        self.assertLess(pen, 0.95)
+        self.assertEqual(per, 1.0)
+
+    def test_oumuamua_water_fails_on_gas_not_energy(self):
+        a = mysteries.energy_limited_accel(40, 500, "H2O")
+        self.assertGreater(a, mysteries.OBSERVED_A1)
+        q = mysteries.required_production((240, 40, 40), 500, "H2O")
+        self.assertGreater(q / mysteries.WATER_LIMIT, 50)
+
+    def test_oumuamua_nitrogen_passes_the_energy_check(self):
+        self.assertGreater(mysteries.energy_limited_accel(40, 1000, "N2"), mysteries.OBSERVED_A1)
+
+    def test_sail_area_to_mass(self):
+        self.assertAlmostEqual(mysteries.sail_area_to_mass(), 0.542, places=2)
+
+    def test_voynich_script_is_more_predictable_than_every_language(self):
+        st = json.loads((HERE.parent / "kb" / "sources" / "voynich_stats.json").read_text(encoding="utf-8"))
+        rows = {r["label"]: r for r in st["rows"]}
+        langs = [r for k, r in rows.items() if "Voynich" not in k]
+        voy = [r for k, r in rows.items() if "Voynich" in k]
+        self.assertTrue(langs and voy)
+        self.assertLess(max(r["h2"] for r in voy), min(r["h2"] for r in langs))
+
+
+class Expedition003(unittest.TestCase):
+    def test_girih_summary_is_the_stewards_wording_and_the_old_one_is_kept(self):
+        g = next(n for n in KB["nodes"] if n["id"] == "girih")
+        self.assertTrue(g["summary"].endswith("Its precise mathematical classification remains disputed."))
+        self.assertIn("five centuries before Penrose", g["superseded_summary"][0]["text"])
+        self.assertEqual(g["superseded_claims"][0]["superseded_by"], "EXPEDITION-003")
+
+    def test_quasicrystal_reading_is_not_in_the_evidence_lane(self):
+        g = next(n for n in KB["nodes"] if n["id"] == "girih")
+        for c in g["claims"]:
+            if "quasicrystal" in c["text"] and "translation test" not in c["text"]:
+                self.assertNotEqual(c["lane"], "evidence", c["text"])
+
+    def test_apply_is_idempotent(self):
+        kb = json.loads((HERE.parent / "kb" / "omnis_kb.json").read_text(encoding="utf-8"))
+        self.assertEqual(apply_expedition_003.apply(copy.deepcopy(kb)), kb)
 
 
 if __name__ == "__main__":
