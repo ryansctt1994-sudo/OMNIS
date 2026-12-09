@@ -207,7 +207,40 @@ def read_usage(cgroup):
                     usage['memory.events.' + key] = int(value)
     except OSError:
         pass
+    usage.update(read_diagnostics(directory))
+    try:
+        # Scope identity: the cgroup directory's inode. A cgroup removed and recreated under the same
+        # path gets a new inode, so a before/after pair with equal inodes was read from one scope.
+        usage['scope.inode'] = os.stat(directory).st_ino
+    except OSError:
+        pass
     return usage
+
+
+DIAGNOSTIC_STAT = ('workingset_refault_file', 'workingset_refault_anon', 'pgmajfault', 'pgscan', 'pgsteal')
+
+
+def read_diagnostics(directory):
+    """Cumulative reclaim and pressure counters, for diagnosing stalls. Never used as acceptance evidence."""
+    out = {}
+    try:
+        with open(os.path.join(directory, 'memory.stat')) as f:
+            for line in f:
+                key, _, value = line.partition(' ')
+                if key in DIAGNOSTIC_STAT and value.strip().isdigit():
+                    out['memory.stat.' + key] = int(value)
+    except OSError:
+        pass
+    try:
+        with open(os.path.join(directory, 'memory.pressure')) as f:
+            for line in f:
+                kind, _, rest = line.partition(' ')
+                fields = dict(item.partition('=')[::2] for item in rest.split())
+                if kind in ('some', 'full') and fields.get('total', '').isdigit():
+                    out[f'memory.pressure.{kind}_total_usec'] = int(fields['total'])
+    except OSError:
+        pass
+    return out
 
 
 def interpreter():

@@ -15,7 +15,7 @@ from pathlib import Path
 import sys
 import unittest
 
-from acceptance_gate import scope_availability, verdict
+from acceptance_gate import AcceptanceResult, scope_availability, verdict
 
 
 GROUPS = (
@@ -28,7 +28,7 @@ GROUPS = (
 def run(names):
     suite = unittest.TestSuite(unittest.defaultTestLoader.loadTestsFromName(n) for n in names)
     with open(os.devnull, 'w') as sink:
-        return unittest.TextTestRunner(stream=sink, verbosity=0).run(suite)
+        return unittest.TextTestRunner(stream=sink, verbosity=0, resultclass=AcceptanceResult).run(suite)
 
 
 def main():
@@ -45,10 +45,12 @@ def main():
         # Subtest failures are distinct observations, not extra test cases.
         def case_id(test):
             return getattr(test, 'test_case', test).id()
+        undecided = result.inconclusive
         failed_ids = {case_id(test) for test, _ in result.failures + result.errors}
         failed_ids.update(case_id(test) for test in result.unexpectedSuccesses)
         skipped_ids = {case_id(test) for test, _ in result.skipped}
-        uncertain_ids = skipped_ids | {case_id(test) for test, _ in result.expectedFailures}
+        undecided_ids = {case_id(test) for test, _ in undecided}
+        uncertain_ids = skipped_ids | undecided_ids | {case_id(test) for test, _ in result.expectedFailures}
         uncertain_ids -= failed_ids
         broken = len(failed_ids)
         executed = max(0, result.testsRun - len(skipped_ids))
@@ -57,13 +59,17 @@ def main():
         validated = gate == 'PASS'
         unresolved_groups += gate == 'INCONCLUSIVE'
         lines += [f'**{title}**: {result.testsRun} tests; executed {executed}; passed {passed}; '
-                  f'failed {broken}; skipped {len(skipped)}. Acceptance: **{gate}**. '
+                  f'failed {broken}; inconclusive {len(undecided_ids - failed_ids)}; skipped {len(skipped)}. '
+                  f'Acceptance: **{gate}**. '
                   f'Validated on this host: **{"yes" if validated else "NO"}**']
         reasons = sorted({reason for _, reason in skipped})
         lines += [f'  - {len(skipped)} skipped: {reason}' for reason in reasons]
+        lines += [f'  - inconclusive: {case_id(test).split(".", 1)[1]}: {str(trace).strip().splitlines()[-1][:300]}'
+                  for test, trace in undecided if case_id(test) not in failed_ids]
         broken_total += broken
         skipped_total += len(skipped)
-        failures += result.failures + result.errors
+        failures += [('FAILED', t, tr) for t, tr in result.failures + result.errors]
+        failures += [('INCONCLUSIVE', t, tr) for t, tr in undecided]
     if skipped_total:
         lines.append('')
         lines.append('Skipped acceptance tests are not verified security properties.')
@@ -76,8 +82,8 @@ def main():
     if skipped_total and os.environ.get('GITHUB_ACTIONS'):
         print(f'::warning title=Containment not fully validated::{skipped_total} acceptance tests skipped '
               'on this host; the regression result does not demonstrate the skipped properties.')
-    for test, trace in failures:
-        print(f'\nFAILED {test.id()}\n{trace}', file=sys.stderr)
+    for label, test, trace in failures:
+        print(f'\n{label} {test.id()}\n{trace}', file=sys.stderr)
     return 1 if broken_total or (unresolved_groups and '--require' in sys.argv[1:]) else 0
 
 

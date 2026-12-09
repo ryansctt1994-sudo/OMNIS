@@ -49,5 +49,44 @@ class AcceptanceGateTests(unittest.TestCase):
                 self.assertEqual(scope_availability(root)['state'], 'unknown')
 
 
+
+class AcceptanceResultTests(unittest.TestCase):
+    """INCONCLUSIVE is decided by exception type, never by message text."""
+
+    def outcome(self, body):
+        import io
+        from acceptance_gate import AcceptanceResult
+
+        class Case(unittest.TestCase):
+            def test(self):
+                body(self)
+        runner = unittest.TextTestRunner(stream=io.StringIO(), resultclass=AcceptanceResult)
+        result = runner.run(unittest.defaultTestLoader.loadTestsFromTestCase(Case))
+        return len(result.failures), len(result.inconclusive), result.wasSuccessful()
+
+    def test_inconclusive_is_neither_failure_nor_pass(self):
+        from containment_oracle import Inconclusive
+
+        def body(case):
+            raise Inconclusive('reporter did not finish')
+        self.assertEqual(self.outcome(body), (0, 1, False))
+
+    def test_inconclusive_inside_a_subtest(self):
+        from containment_oracle import Inconclusive
+
+        def body(case):
+            with case.subTest(track='b'):
+                raise Inconclusive('x')
+        self.assertEqual(self.outcome(body), (0, 1, False))
+
+    def test_spoofed_message_is_a_failure(self):
+        def body(case):
+            case.fail('looks fine\ncontainment_oracle.Inconclusive: not really')
+        self.assertEqual(self.outcome(body), (1, 0, False))
+
+    def test_ordinary_failure_and_pass(self):
+        self.assertEqual(self.outcome(lambda case: case.assertEqual(1, 2)), (1, 0, False))
+        self.assertEqual(self.outcome(lambda case: None), (0, 0, True))
+
 if __name__ == '__main__':
     unittest.main()

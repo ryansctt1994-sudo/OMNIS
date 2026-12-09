@@ -4,6 +4,9 @@ from pathlib import Path
 import shutil
 import subprocess
 import sys
+import unittest
+
+from containment_oracle import Inconclusive
 
 
 def scope_availability(root='/sys/fs/cgroup'):
@@ -36,3 +39,28 @@ def verdict(passed, failed, inconclusive):
     if inconclusive or not passed:
         return 'INCONCLUSIVE'
     return 'PASS'
+
+
+
+class AcceptanceResult(unittest.TextTestResult):
+    """Keeps tests that raised containment_oracle.Inconclusive apart from failures, by exception
+    type (never by message text): they are INCONCLUSIVE, neither FAIL nor PASS."""
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.inconclusive = []
+
+    def addFailure(self, test, err):
+        if issubclass(err[0], Inconclusive):
+            self.inconclusive.append((test, self._exc_info_to_string(err, test)))
+        else:
+            super().addFailure(test, err)
+
+    def addSubTest(self, test, subtest, err):
+        if err is not None and issubclass(err[0], Inconclusive):
+            self.inconclusive.append((subtest, self._exc_info_to_string(err, test)))
+        else:
+            super().addSubTest(test, subtest, err)
+
+    def wasSuccessful(self):
+        return super().wasSuccessful() and not self.inconclusive

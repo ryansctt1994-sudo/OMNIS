@@ -15,11 +15,12 @@ from pathlib import Path
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 from unittest.mock import patch
 
 import containment
-from containment_oracle import assess
+from containment_oracle import Inconclusive, assess, qualify
 from containment import GATE, Resources, ScopeBackend, check_report
 from receipts import digest, verify
 from runtime import Host, Limits, boundary, processes_with, reconcile, verify_log
@@ -285,31 +286,55 @@ class ScopeTests(unittest.TestCase):
         self.assertLessEqual(self.request_of('a')['started'], 8)
 
     def test_aggregate_memory_enforced_across_descendants(self):
-        # The synthetic worker waits for the host's start frame before spawning.
-        # Compare its own scope's before/after counters, never default missing
-        # counters to a passing value. Keep the original time bounds.
-        with tempfile.TemporaryDirectory() as d:
-            host = Host(*fixture(), Path(d) / 'log', total_budget=8, containment='required', resources=SMALL,
-                        limits=Limits(operation_seconds=20.0, track_seconds=30.0))
-            try:
-                results = []
-                for track, count, mib, over_limit in (('a', 1, 8, False), ('b', 4, 48, True)):
-                    status = host.run(track, [WORKERS, 'aggregate_memory', str(count), str(mib)])
-                    events = verify_log(Path(d) / 'log')
-                    start = next((e for e in events if e['kind'] == 'contained' and e['track'] == track), {})
-                    end = next(e for e in events if e['kind'] == 'outcome' and e['track'] == track)
-                    result = assess(start.get('baseline_usage'), end.get('usage'), SMALL.memory_bytes,
-                                    status, end.get('cleanup'), over_limit=over_limit)
-                    evidence = dict(track=track, over_limit=over_limit, assessment=result,
-                                    baseline=start.get('baseline_usage'), final=end.get('usage'),
-                                    cleanup=end.get('cleanup'))
-                    print('WEAVER_MEMORY_ACCEPTANCE ' + json.dumps(evidence, sort_keys=True), flush=True)
-                    results.append(evidence)
-                for evidence in results:
-                    with self.subTest(track=evidence['track']):
-                        self.assertEqual(evidence['assessment']['acceptance'], 'passed', json.dumps(evidence))
-            finally:
-                host.close()
+        # Three cases, each in its own fresh scope, compared only within that scope (equal cgroup inode
+        # in the baseline and final samples):
+        #   negative control  - one 8 MiB child: no memory events expected;
+        #   positive control  - one child asking for twice the limit: one OOM kill, seen both in the
+        #                       counters and by the worker (child exit -9). If it is not seen, the
+        #                       collector is not shown to work and the evidence is invalid;
+        #   stimulus          - four 48 MiB children: each within its rlimit, together over the 64 MiB
+        #                       aggregate, so the aggregate limit must act.
+        # Missing, duplicated or malformed evidence and a reporter that does not finish are
+        # INCONCLUSIVE (containment_oracle.Inconclusive), never PASS; a contradicted criterion is FAIL.
+        # Reclaim/pressure deltas and wall time are recorded to diagnose stalls; they do not gate.
+        limits = Limits(operation_seconds=20.0, track_seconds=30.0)
+        cases = (('negative_control', 'a', ['aggregate_memory', '1', '8'], False),
+                 ('positive_control', 'a', ['memory_hog', str(2 * SMALL.memory_bytes // 1024 ** 2)], True),
+                 ('stimulus', 'b', ['aggregate_memory', '4', '48'], True))
+        evidence = {}
+        for name, track, argv, over_limit in cases:
+            with tempfile.TemporaryDirectory() as d:
+                log = Path(d) / 'log'
+                host = Host(*fixture(), log, total_budget=8, containment='required', resources=SMALL, limits=limits)
+                try:
+                    started = time.monotonic()
+                    status = host.run(track, [WORKERS, *argv])
+                    seconds = round(time.monotonic() - started, 3)
+                    reported = [json.loads(e['request']) for e in host.report()['journal'] if e['track'] == track]
+                finally:
+                    host.close()
+                events = verify_log(log)
+            starts = [e for e in events if e['kind'] == 'contained' and e['track'] == track]
+            ends = [e for e in events if e['kind'] == 'outcome' and e['track'] == track]
+            if len(starts) == 1 and len(ends) == 1:
+                start, end = starts[0], ends[0]
+                result = assess(start.get('baseline_usage'), end.get('usage'), SMALL.memory_bytes,
+                                status, end.get('cleanup'), over_limit=over_limit)
+            else:
+                start, end = {}, {}
+                result = {'acceptance': 'inconclusive', 'reason': 'evidence events missing or duplicated'}
+            evidence[name] = dict(case=name, track=track, over_limit=over_limit, assessment=result,
+                                  outcome=status, wall_seconds=seconds, reported=reported[-1:] or None,
+                                  baseline=start.get('baseline_usage'), final=end.get('usage'),
+                                  cgroup=start.get('cgroup'), unit=start.get('unit'), cleanup=end.get('cleanup'))
+            print('WEAVER_MEMORY_ACCEPTANCE ' + json.dumps(evidence[name], sort_keys=True), flush=True)
+        positive_report = (evidence['positive_control']['reported'] or [None])[0]
+        verdict, reason = qualify(evidence['negative_control']['assessment'], evidence['positive_control']['assessment'],
+                                  positive_report, evidence['stimulus']['assessment'])
+        print('WEAVER_MEMORY_VERDICT ' + json.dumps({'verdict': verdict, 'reason': reason}, sort_keys=True), flush=True)
+        if verdict == 'INCONCLUSIVE':
+            raise Inconclusive(reason)
+        self.assertEqual(verdict, 'PASS', reason)
 
     def test_cpu_quota_enforced(self):
         self.assertEqual(self.host.run('a', [WORKERS, 'spin', '1.0']), 'finished')
