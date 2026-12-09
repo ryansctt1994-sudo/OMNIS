@@ -1,0 +1,2550 @@
+{
+ "source": {
+  "title": "OMNIS AT Checkpoint 002 (Pass 4)",
+  "dropbox_folder": "/agentic/OMNIS/AT_Checkpoint_002/",
+  "compiled": "2026-12-07",
+  "files_modified": "2026-12-08",
+  "parts": [
+   {
+    "part": 1,
+    "bytes": 19099,
+    "dropbox_content_hash": "576aa81870cfc22fd8aa51fab0294639db278075e67f061b879c935c10c0229d"
+   },
+   {
+    "part": 2,
+    "bytes": 21015,
+    "dropbox_content_hash": "c61599b62ed68acbc99dfa27ace16426c57d01d62a708feb0066dc572d05eee5"
+   },
+   {
+    "part": 3,
+    "bytes": 17151,
+    "dropbox_content_hash": "311266f5c52a4bd6f91d8e403e510cb965ca116c0766c4c5799c233ed7427447"
+   },
+   {
+    "part": 4,
+    "bytes": 24347,
+    "dropbox_content_hash": "fcf4464c2e2c263a03e273ab7a4d95afaed9b1687d250c61129fd3df8b9afc32"
+   }
+  ],
+  "note": "Parsed by mythos/tools/import_at.py. The originals are unchanged in Dropbox."
+ },
+ "records": [
+  {
+   "id": "AT-01",
+   "name": "Wootz crucible steel and Damascus blades",
+   "claims": [
+    {
+     "id": "AT-01-C1",
+     "text": "Crucible steel ingots were made in South India; a hoard of 60 uniform ingots was found at Konasamudram, Telangana.",
+     "v": "V3",
+     "class": "Materially evidenced",
+     "sources": "P02",
+     "locator": "abstract",
+     "access": "abstract",
+     "notes": "Carried from Pass 3; not re-opened."
+    },
+    {
+     "id": "AT-01-C2",
+     "text": "Indian iron and steel were shipped from Ariaca to Adulis in the 1st c. CE.",
+     "v": "V3",
+     "class": "Historically attested in primary sources",
+     "sources": "S01",
+     "locator": "Periplus §6",
+     "access": "full translation",
+     "notes": "Product type (crucible or other) not stated."
+    },
+    {
+     "id": "AT-01-C3",
+     "text": "Indian steel served as a quality benchmark in medieval Islamic writing on steel (al-Kindi, al-Biruni, Tusi).",
+     "v": "V5",
+     "class": "Historically attested in primary sources",
+     "sources": "S07; S01",
+     "locator": "Alipour & Rehren 2014 text-sources section; Periplus §6",
+     "access": "full text",
+     "notes": "Two independent lines: 1st-c. Greek trade text and medieval Arabic/Persian texts both treat Indian steel as a recognised commodity."
+    },
+    {
+     "id": "AT-01-C4",
+     "text": "Crucible steel was being made in South India by the late 1st mill. BCE (Kodumanal crucibles; Mel-Siruvalur prills).",
+     "v": "V2",
+     "class": "Academically interpreted",
+     "sources": "S02",
+     "locator": "abstract",
+     "access": "abstract",
+     "notes": "Authors call the evidence preliminary."
+    },
+    {
+     "id": "AT-01-C5",
+     "text": "Carbon nanotubes and cementite nanowires occur in a 17th-c. Damascus sabre.",
+     "v": "V3",
+     "class": "Academically interpreted",
+     "sources": "P01",
+     "locator": "abstract",
+     "access": "abstract",
+     "notes": "One sample."
+    },
+    {
+     "id": "AT-01-C6",
+     "text": "Wootz is 2,500 years old and vanished around 1100 CE.",
+     "v": "V0",
+     "class": "Unsupported by current evidence",
+     "sources": "S10",
+     "locator": "article text",
+     "access": "full text",
+     "notes": "Popular article, no attribution; conflicts with Islamic texts and Konasamudram ingots that place production well after 1100."
+    }
+   ],
+   "region": "South Asia; traded to Near East",
+   "period": "Crucible steel from late 1st mill. BCE (prelim.) to 19th c. CE",
+   "domain": "Ferrous metallurgy",
+   "evidence_class": "Materially evidenced",
+   "v_level": "V3",
+   "source_quality": "Peer-reviewed (abstracts) plus one ancient primary text",
+   "accessibility": "abstract; primary text in full translation",
+   "evidence_type": "Material (ingots, crucibles, blades); textual (trade)",
+   "physical_existence": "Yes, ingots and blades survive",
+   "cultural_authority": "Scholarly archaeometallurgy; no living-tradition claim assessed",
+   "status": "updated",
+   "pass_4_annotation": "Added: Periplus attests 'Indian iron and steel' shipped to Adulis in the 1st c. CE, product type unstated. Early South Indian crucible evidence (Kodumanal, Mel-Siruvalur) is preliminary. A 2026 Live Science piece states wootz is 2,500 years old and 'vanished c. 1100 CE' without attribution; graded Unsupported as stated.",
+   "related": "AT-02; AT-04; AT-28; AT-29; AT-30",
+   "sources": "P01; P02; S01; S02; S07; S10"
+  },
+  {
+   "id": "AT-02",
+   "name": "Wind-powered iron furnaces (Samanalawewa)",
+   "claims": [
+    {
+     "id": "AT-02-C1",
+     "text": "Wind-driven furnaces on west-facing slopes at Samanalawewa smelted iron in the 1st mill. CE.",
+     "v": "V3",
+     "class": "Archaeologically documented",
+     "sources": "S03",
+     "locator": "abstract",
+     "access": "abstract",
+     "notes": ""
+    },
+    {
+     "id": "AT-02-C2",
+     "text": "Replica smelts in these furnaces produced high-carbon steel.",
+     "v": "V3",
+     "class": "Materially evidenced",
+     "sources": "S03",
+     "locator": "abstract",
+     "access": "abstract",
+     "notes": ""
+    },
+    {
+     "id": "AT-02-C3",
+     "text": "These furnaces may have contributed to South Asian steel supply.",
+     "v": "V2",
+     "class": "Academically interpreted",
+     "sources": "S03",
+     "locator": "abstract",
+     "access": "abstract",
+     "notes": "Hedged in the source; not a demonstrated trade link."
+    }
+   ],
+   "region": "Sri Lanka",
+   "period": "1st mill. CE",
+   "domain": "Ferrous metallurgy",
+   "evidence_class": "Archaeologically documented",
+   "v_level": "V3",
+   "source_quality": "Peer-reviewed (abstracts)",
+   "accessibility": "abstract",
+   "evidence_type": "Material (furnace sites); experimental (replica smelts)",
+   "physical_existence": "Yes, furnace remains",
+   "cultural_authority": "Scholarly archaeology",
+   "status": "updated",
+   "pass_4_annotation": "Correction to Pass 1-3: these are bloomery-type furnaces making high-carbon steel directly, a different process from crucible steel. Juleff 1996 says only that they 'may have contributed' to South Asian steel; the Pass 1-3 phrase 'possible upstream source' should be read that way. Sri Lankan crucible steel is a separate record (AT-29).",
+   "related": "AT-01; AT-29",
+   "sources": "S03; S04"
+  },
+  {
+   "id": "AT-03",
+   "name": "Sub-Saharan iron smelting (Nok, Haya, wider debate)",
+   "claims": [
+    {
+     "id": "AT-03-C1",
+     "text": "Nok iron smelting dates to around 280 BC (Taruga).",
+     "v": "V3",
+     "class": "Archaeologically documented",
+     "sources": "P04; S15",
+     "locator": "Archaeology magazine 2011 report",
+     "access": "full text",
+     "notes": "Pass 1-3 figure; reported date from Fagg's work."
+    },
+    {
+     "id": "AT-03-C2",
+     "text": "An Intini furnace dates to 519-410 BC.",
+     "v": "V2",
+     "class": "Archaeologically documented",
+     "sources": "S15",
+     "locator": "Archaeology magazine 2011 (Breunig quoted)",
+     "access": "full text",
+     "notes": "Reported in a magazine; radiocarbon plateau caveats noted."
+    },
+    {
+     "id": "AT-03-C3",
+     "text": "Haya furnaces preheated the air blast and made carbon steel 1,500-2,000 years ago.",
+     "v": "V3",
+     "class": "Academically interpreted",
+     "sources": "S11; S12",
+     "locator": "Schmidt & Avery 1978 abstract; Dungworth 1998 review",
+     "access": "abstract; full text",
+     "notes": "Dungworth: 'on balance' preheating occurred. Was Disputed in Pass 1-3."
+    },
+    {
+     "id": "AT-03-C4",
+     "text": "Preheating raised blast temperature only modestly (about 10 °C on Rehder's model).",
+     "v": "V2",
+     "class": "Academically interpreted",
+     "sources": "S12; S13",
+     "locator": "Dungworth 1998 review (summarising Rehder)",
+     "access": "full text; citation only",
+     "notes": "Rehder chapter itself not read."
+    },
+    {
+     "id": "AT-03-C5",
+     "text": "African iron smelting arose independently rather than by diffusion.",
+     "v": "V2",
+     "class": "Disputed",
+     "sources": "S16; P03",
+     "locator": "Killick 2015 abstract; Miller & van der Merwe 1994 abstract",
+     "access": "abstract",
+     "notes": "Killick's abstract favours African invention; the debate is not closed. Alpern 2005 could not be opened."
+    }
+   ],
+   "region": "West, East and Northeast Africa",
+   "period": "1st mill. BCE onward",
+   "domain": "Ferrous metallurgy",
+   "evidence_class": "Archaeologically documented; Haya preheating Academically interpreted (was Disputed)",
+   "v_level": "V3",
+   "source_quality": "Peer-reviewed review, abstracts, magazine report",
+   "accessibility": "mixed: full text (Dungworth review), abstracts, one source inaccessible",
+   "evidence_type": "Material (furnaces, slag); radiocarbon; experimental (Haya reconstructions)",
+   "physical_existence": "Yes, furnaces and slag",
+   "cultural_authority": "Scholarly archaeology; Haya smelters' own knowledge informed the 1970s reconstructions",
+   "status": "updated",
+   "pass_4_annotation": "Correction to Pass 1-3: Nok's 280 BCE figure is the Taruga date reported by Fagg; Breunig's team reports an Intini date of 519-410 BC, with radiocarbon caveats. Haya preheating moves from Disputed toward supported: Dungworth's 1998 review concludes 'on balance' preheating occurred, while Rehder's model allows only about 10 °C of gain, so the size of the effect stays open. Alpern 2005 could not be opened.",
+   "related": "AT-31; AT-38",
+   "sources": "P03; P04; P05; S11; S12; S13; S15; S16; S17"
+  },
+  {
+   "id": "AT-04",
+   "name": "Ulfberht swords",
+   "claims": [
+    {
+     "id": "AT-04-C1",
+     "text": "Some +VLFBERH+T blades are hypereutectoid steel (1.2-1.6% C): 9 of 14 in Williams's Group A.",
+     "v": "V3",
+     "class": "Materially evidenced",
+     "sources": "S08",
+     "locator": "Williams 2009, results",
+     "access": "full text",
+     "notes": ""
+    },
+    {
+     "id": "AT-04-C2",
+     "text": "These blades were forged from crucible steel imported from the Middle East or Central Asia via the Volga.",
+     "v": "V2",
+     "class": "Disputed",
+     "sources": "S08; S09; P06",
+     "locator": "Williams 2009 discussion; Föll lecture script",
+     "access": "full text",
+     "notes": "Critics: no independent confirmation; slag-free hypereutectoid bloomery steel possible; no chemical provenance."
+    },
+    {
+     "id": "AT-04-C3",
+     "text": "Ulfberht blades date from about AD 800 into the 11th c.",
+     "v": "V2",
+     "class": "Archaeologically documented",
+     "sources": "S09",
+     "locator": "Föll script (citing Stalsberg 2008)",
+     "access": "full text",
+     "notes": "Stalsberg not read directly."
+    }
+   ],
+   "region": "Frankish and Viking Europe",
+   "period": "c. 800 to 11th c. CE",
+   "domain": "Ferrous metallurgy",
+   "evidence_class": "Materially evidenced; crucible-steel identification and origin Disputed",
+   "v_level": "V3",
+   "source_quality": "Peer-reviewed full text plus a university lecture script",
+   "accessibility": "full text",
+   "evidence_type": "Material (blades, metallography)",
+   "physical_existence": "Yes, many blades survive",
+   "cultural_authority": "Scholarly",
+   "status": "updated",
+   "pass_4_annotation": "Added Williams 2009 (44 swords): 9 of 14 Group A blades (+VLFBERH+T) are hypereutectoid at 1.2-1.6% C; he argues all 14 could be crucible steel imported via the Volga. Critics (Föll, summarising Buchwald, Geibig, Lehmann, Stalsberg) note no independent confirmation, slag-free hypereutectoid bloomery steel is possible, and some blades are piled. Both the material identification and the origin are disputed; no chemical provenance link exists.",
+   "related": "AT-01; AT-28",
+   "sources": "P06; S08; S09"
+  },
+  {
+   "id": "AT-05",
+   "name": "Delhi iron pillar",
+   "claims": [
+    {
+     "id": "AT-05-C1",
+     "text": "The pillar's corrosion resistance comes from about 0.25% phosphorus forming a protective film.",
+     "v": "V3",
+     "class": "Materially evidenced",
+     "sources": "P07",
+     "locator": "IUPAC article text",
+     "access": "full text",
+     "notes": "Carried from Pass 3."
+    },
+    {
+     "id": "AT-05-C2",
+     "text": "Delhi's relatively dry air also limits rusting.",
+     "v": "V0",
+     "class": "Unknown",
+     "sources": "",
+     "locator": "",
+     "access": "",
+     "notes": "Not checked in any pass."
+    }
+   ],
+   "region": "Gupta India",
+   "period": "c. 400 CE",
+   "domain": "Ferrous metallurgy",
+   "evidence_class": "Materially evidenced",
+   "v_level": "V3",
+   "source_quality": "Society magazine summarising peer-reviewed work",
+   "accessibility": "full text",
+   "evidence_type": "Material (the pillar)",
+   "physical_existence": "Yes, standing",
+   "cultural_authority": "Scholarly",
+   "status": "unchanged",
+   "pass_4_annotation": "Not re-researched in Pass 4. Dry-air factor remains unchecked.",
+   "related": "AT-01",
+   "sources": "P07"
+  },
+  {
+   "id": "AT-06",
+   "name": "Roman concrete and self-healing lime clasts",
+   "claims": [
+    {
+     "id": "AT-06-C1",
+     "text": "Lime clasts show hot mixing with quicklime and let Roman concrete self-heal cracks.",
+     "v": "V3",
+     "class": "Materially evidenced",
+     "sources": "P08",
+     "locator": "abstract",
+     "access": "abstract",
+     "notes": "Carried from Pass 3."
+    }
+   ],
+   "region": "Roman Mediterranean",
+   "period": "c. 2nd c. BCE to 4th c. CE",
+   "domain": "Materials, construction",
+   "evidence_class": "Materially evidenced",
+   "v_level": "V3",
+   "source_quality": "Peer-reviewed (abstract)",
+   "accessibility": "abstract",
+   "evidence_type": "Material (structures, samples); experimental (test mixes)",
+   "physical_existence": "Yes",
+   "cultural_authority": "Scholarly",
+   "status": "unchanged",
+   "pass_4_annotation": "Not re-researched in Pass 4.",
+   "sources": "P08"
+  },
+  {
+   "id": "AT-07",
+   "name": "Lycurgus cup dichroic glass",
+   "claims": [
+    {
+     "id": "AT-07-C1",
+     "text": "The cup's dichroism comes from gold and silver nanoparticles about 70 nm across.",
+     "v": "V2",
+     "class": "Materially evidenced",
+     "sources": "P09; S35",
+     "locator": "encyclopedia text; Freestone 2007 metadata",
+     "access": "full text; metadata only",
+     "notes": "Rests on the encyclopedia until Freestone 2007 is read."
+    }
+   ],
+   "region": "Late Roman",
+   "period": "c. 290-325 CE",
+   "domain": "Glass",
+   "evidence_class": "Materially evidenced",
+   "v_level": "V2",
+   "source_quality": "Encyclopedia; peer-reviewed source located but not read",
+   "accessibility": "metadata only",
+   "evidence_type": "Material (the cup, British Museum)",
+   "physical_existence": "Yes",
+   "cultural_authority": "Museum and scholarly",
+   "status": "updated",
+   "pass_4_annotation": "Encyclopedia source replaced in part: Freestone, Meeks, Sax & Higgitt 2007 (Gold Bulletin 40:270-277) located, but only its metadata could be opened, so the nanoparticle figures still rest on the encyclopedia and stay at V2.",
+   "sources": "P09; S35"
+  },
+  {
+   "id": "AT-08",
+   "name": "Egyptian blue",
+   "claims": [
+    {
+     "id": "AT-08-C1",
+     "text": "Egyptian blue is a calcium copper silicate made from about 3000 BCE, the first known synthetic pigment.",
+     "v": "V3",
+     "class": "Materially evidenced",
+     "sources": "P10",
+     "locator": "page text",
+     "access": "full text",
+     "notes": "Carried from Pass 3."
+    },
+    {
+     "id": "AT-08-C2",
+     "text": "Egyptian blue luminesces in near-infrared, revealing invisible traces.",
+     "v": "V3",
+     "class": "Materially evidenced",
+     "sources": "P10",
+     "locator": "page text",
+     "access": "full text",
+     "notes": ""
+    }
+   ],
+   "region": "Egypt and Mediterranean",
+   "period": "c. 3000 BCE to Roman period",
+   "domain": "Pigment synthesis",
+   "evidence_class": "Materially evidenced",
+   "v_level": "V3",
+   "source_quality": "Institutional science page",
+   "accessibility": "full text",
+   "evidence_type": "Material (pigment on artefacts)",
+   "physical_existence": "Yes",
+   "cultural_authority": "Scholarly",
+   "status": "unchanged",
+   "pass_4_annotation": "Not re-researched in Pass 4.",
+   "related": "AT-09",
+   "sources": "P10"
+  },
+  {
+   "id": "AT-09",
+   "name": "Maya blue",
+   "claims": [
+    {
+     "id": "AT-09-C1",
+     "text": "Maya blue binds indigo into palygorskite clay.",
+     "v": "V3",
+     "class": "Materially evidenced",
+     "sources": "P11",
+     "locator": "abstract",
+     "access": "abstract",
+     "notes": ""
+    },
+    {
+     "id": "AT-09-C2",
+     "text": "The pigment was made during ritual, with copal as part of the process.",
+     "v": "V2",
+     "class": "Academically interpreted",
+     "sources": "P11",
+     "locator": "abstract",
+     "access": "abstract",
+     "notes": "Authors' interpretation from one bowl."
+    }
+   ],
+   "region": "Maya lowlands",
+   "period": "Classic to Postclassic",
+   "domain": "Pigment, ritual chemistry",
+   "evidence_class": "Materially evidenced; in-ritual production Academically interpreted",
+   "v_level": "V3",
+   "source_quality": "Peer-reviewed (abstract)",
+   "accessibility": "abstract",
+   "evidence_type": "Material (residue on bowl)",
+   "physical_existence": "Yes",
+   "cultural_authority": "Scholarly",
+   "status": "unchanged",
+   "pass_4_annotation": "Not re-researched in Pass 4.",
+   "related": "AT-08",
+   "sources": "P11"
+  },
+  {
+   "id": "AT-10",
+   "name": "Mesoamerican rubber processing",
+   "claims": [
+    {
+     "id": "AT-10-C1",
+     "text": "Mesoamericans processed latex with morning glory juice by about 1600 BCE, tuning ratios for different products.",
+     "v": "V3",
+     "class": "Materially evidenced",
+     "sources": "P12",
+     "locator": "article text",
+     "access": "full text (news)",
+     "notes": "News summary of Hosler et al. 1999, Science; paper itself not read."
+    }
+   ],
+   "region": "Mesoamerica",
+   "period": "By c. 1600 BCE",
+   "domain": "Polymers",
+   "evidence_class": "Materially evidenced",
+   "v_level": "V3",
+   "source_quality": "University news on peer-reviewed paper",
+   "accessibility": "full text (news)",
+   "evidence_type": "Material; experimental",
+   "physical_existence": "Yes, balls and figurines",
+   "cultural_authority": "Scholarly",
+   "status": "unchanged",
+   "pass_4_annotation": "Not re-researched in Pass 4.",
+   "sources": "P12"
+  },
+  {
+   "id": "AT-11",
+   "name": "Antikythera mechanism",
+   "claims": [
+    {
+     "id": "AT-11-C1",
+     "text": "The mechanism is a geared astronomical calculator tracking lunar and eclipse cycles.",
+     "v": "V5",
+     "class": "Archaeologically documented",
+     "sources": "P13; P14",
+     "locator": "Freeth et al. 2021 text; Carman & Evans via Archaeology 2014",
+     "access": "full text",
+     "notes": "Independent research groups agree on function."
+    },
+    {
+     "id": "AT-11-C2",
+     "text": "The front display showed Sun, Moon and five planets.",
+     "v": "V2",
+     "class": "Hypothetical reconstruction",
+     "sources": "P13",
+     "locator": "Freeth et al. 2021 text",
+     "access": "full text",
+     "notes": "No surviving gears for that part."
+    },
+    {
+     "id": "AT-11-C3",
+     "text": "The eclipse cycle's epoch is 205 BCE.",
+     "v": "V2",
+     "class": "Disputed",
+     "sources": "P14",
+     "locator": "article text",
+     "access": "full text",
+     "notes": "Jones 2020 proposes other dates (not checked)."
+    },
+    {
+     "id": "AT-11-C4",
+     "text": "The wreck dates to the 1st c. BCE; Cicero describes similar geared spheres.",
+     "v": "V0",
+     "class": "Unknown",
+     "sources": "",
+     "locator": "",
+     "access": "",
+     "notes": "Not checked in any pass."
+    }
+   ],
+   "region": "Hellenistic Greek",
+   "period": "c. 205-60 BCE",
+   "domain": "Astronomical computing",
+   "evidence_class": "Archaeologically documented; front-gearing reconstruction Hypothetical",
+   "v_level": "V3",
+   "source_quality": "Peer-reviewed full text plus magazine",
+   "accessibility": "full text",
+   "evidence_type": "Material (82 fragments); CT imaging",
+   "physical_existence": "Yes",
+   "cultural_authority": "Scholarly",
+   "status": "unchanged",
+   "pass_4_annotation": "Not re-researched. Wreck date and Cicero's 'spheres' remain unchecked (V0).",
+   "related": "AT-12; AT-13",
+   "sources": "P13; P14"
+  },
+  {
+   "id": "AT-12",
+   "name": "Su Song's astronomical clock tower",
+   "claims": [
+    {
+     "id": "AT-12-C1",
+     "text": "Su Song's tower (1088-1094) used a water wheel and escapement to drive an armillary sphere, globe and time figures.",
+     "v": "V2",
+     "class": "Historically attested in primary sources",
+     "sources": "P15; S36",
+     "locator": "encyclopedia text; Heavenly Clockwork publisher page",
+     "access": "full text; publisher page",
+     "notes": "Standard study located but not read."
+    },
+    {
+     "id": "AT-12-C2",
+     "text": "Su Song's treatise Xin Yixiang Fayao (1092/1094) describes and illustrates the machine.",
+     "v": "V2",
+     "class": "Historically attested in primary sources",
+     "sources": "P15; S36",
+     "locator": "encyclopedia text",
+     "access": "full text",
+     "notes": ""
+    }
+   ],
+   "region": "Song China, Kaifeng",
+   "period": "1088-1094 CE",
+   "domain": "Clockwork, astronomy",
+   "evidence_class": "Historically attested in primary sources",
+   "v_level": "V2",
+   "source_quality": "Encyclopedia; scholarly monograph located but not read",
+   "accessibility": "publisher page only",
+   "evidence_type": "Textual (Xin Yixiang Fayao)",
+   "physical_existence": "No, dismantled after 1127; modern replicas exist",
+   "cultural_authority": "Primary Chinese text; Needham's scholarship",
+   "status": "updated",
+   "pass_4_annotation": "Encyclopedia source replaced in part: Needham, Wang Ling & Price, Heavenly Clockwork (1960; 2nd ed. 2008) located as the standard study, but only its publisher page could be opened. Details stay at V2 until the book is read.",
+   "related": "AT-11; AT-13",
+   "sources": "P15; S36"
+  },
+  {
+   "id": "AT-13",
+   "name": "al-Jazari's mechanical devices",
+   "claims": [
+    {
+     "id": "AT-13-C1",
+     "text": "al-Jazari's 1206 book describes 50 devices with build instructions, including a crank-and-rod pump.",
+     "v": "V2",
+     "class": "Historically attested in primary sources",
+     "sources": "P16; S37",
+     "locator": "encyclopedia text; Hill 1974 citation",
+     "access": "full text; citation only",
+     "notes": ""
+    },
+    {
+     "id": "AT-13-C2",
+     "text": "al-Jazari's musical automaton boat was programmable.",
+     "v": "V1",
+     "class": "Academically interpreted",
+     "sources": "P16",
+     "locator": "encyclopedia text",
+     "access": "full text",
+     "notes": "Rests on one reconstruction."
+    }
+   ],
+   "region": "Artuqid Upper Mesopotamia",
+   "period": "1206 CE",
+   "domain": "Mechanics, automata",
+   "evidence_class": "Historically attested in primary sources",
+   "v_level": "V2",
+   "source_quality": "Encyclopedia; translation located as citation",
+   "accessibility": "citation only",
+   "evidence_type": "Textual (illustrated treatise)",
+   "physical_existence": "Manuscripts survive; devices known from text and reconstructions",
+   "cultural_authority": "Primary Arabic text; Hill's translation",
+   "status": "updated",
+   "pass_4_annotation": "Encyclopedia source replaced in part: Hill's 1974 translation located through a BSOAS 38(1):151-153 review (reviewer named on the page as O. B. Tibbetts). Neither the translation nor the review text was read, so device details stay at V2.",
+   "related": "AT-11; AT-12",
+   "sources": "P16; S37"
+  },
+  {
+   "id": "AT-14",
+   "name": "Qanats",
+   "claims": [
+    {
+     "id": "AT-14-C1",
+     "text": "UNESCO lists 11 Iranian qanats as 'The Persian Qanat', still managed by local water-share councils.",
+     "v": "V3",
+     "class": "Archaeologically documented",
+     "sources": "P17",
+     "locator": "listing text",
+     "access": "full text",
+     "notes": ""
+    },
+    {
+     "id": "AT-14-C2",
+     "text": "Qanats originated in the early 1st mill. BCE.",
+     "v": "V0",
+     "class": "Unknown",
+     "sources": "",
+     "locator": "",
+     "access": "",
+     "notes": "Not checked in any pass."
+    }
+   ],
+   "region": "Iran, then Middle East, N. Africa, Spain, Americas",
+   "period": "1st mill. BCE (unchecked) to present",
+   "domain": "Hydraulics",
+   "evidence_class": "Archaeologically documented; living tradition",
+   "v_level": "V3",
+   "source_quality": "UNESCO listing",
+   "accessibility": "full text",
+   "evidence_type": "Material (working systems)",
+   "physical_existence": "Yes, many still flow",
+   "cultural_authority": "Living communities manage water shares",
+   "status": "unchanged",
+   "pass_4_annotation": "Not re-researched. Origin date still unchecked.",
+   "related": "AT-15; AT-34; AT-36",
+   "sources": "P17"
+  },
+  {
+   "id": "AT-15",
+   "name": "Angkor water network",
+   "claims": [
+    {
+     "id": "AT-15-C1",
+     "text": "Angkor was a low-density urban complex of about 900-1,000 km² linked by water infrastructure.",
+     "v": "V3",
+     "class": "Archaeologically documented",
+     "sources": "P18",
+     "locator": "article text",
+     "access": "full text",
+     "notes": ""
+    },
+    {
+     "id": "AT-15-C2",
+     "text": "Water-network problems contributed to Angkor's decline.",
+     "v": "V2",
+     "class": "Academically interpreted",
+     "sources": "P18",
+     "locator": "article text",
+     "access": "full text",
+     "notes": ""
+    }
+   ],
+   "region": "Khmer Cambodia",
+   "period": "9th-15th c. CE",
+   "domain": "Hydraulics, urban",
+   "evidence_class": "Archaeologically documented",
+   "v_level": "V3",
+   "source_quality": "Peer-reviewed full text",
+   "accessibility": "full text",
+   "evidence_type": "Remote sensing; material",
+   "physical_existence": "Yes",
+   "cultural_authority": "Scholarly",
+   "status": "unchanged",
+   "pass_4_annotation": "Not re-researched.",
+   "related": "AT-14; AT-34; AT-36",
+   "sources": "P18"
+  },
+  {
+   "id": "AT-16",
+   "name": "Waru waru raised fields",
+   "claims": [
+    {
+     "id": "AT-16-C1",
+     "text": "About 82,000 ha of relict raised fields lie around Lake Titicaca, used c. 1000 BCE to the start of the Common Era.",
+     "v": "V3",
+     "class": "Archaeologically documented",
+     "sources": "P19",
+     "locator": "article text",
+     "access": "full text",
+     "notes": ""
+    },
+    {
+     "id": "AT-16-C2",
+     "text": "Rebuilt raised fields gave high yields in 1981-86 trials.",
+     "v": "V3",
+     "class": "Materially evidenced",
+     "sources": "P19",
+     "locator": "article text",
+     "access": "full text",
+     "notes": ""
+    }
+   ],
+   "region": "Lake Titicaca basin",
+   "period": "c. 1000 BCE to 1st c. CE",
+   "domain": "Agriculture",
+   "evidence_class": "Archaeologically documented",
+   "v_level": "V3",
+   "source_quality": "Museum magazine by excavator",
+   "accessibility": "full text",
+   "evidence_type": "Material; experimental rehabilitation",
+   "physical_existence": "Yes",
+   "cultural_authority": "Quechua farmers took part in the rebuild",
+   "status": "unchanged",
+   "pass_4_annotation": "Not re-researched.",
+   "related": "AT-35",
+   "sources": "P19"
+  },
+  {
+   "id": "AT-17",
+   "name": "Terra preta (Amazonian dark earth)",
+   "claims": [
+    {
+     "id": "AT-17-C1",
+     "text": "Amazonian dark earths were made deliberately.",
+     "v": "V2",
+     "class": "Academically interpreted",
+     "sources": "P20",
+     "locator": "abstract",
+     "access": "abstract",
+     "notes": "Strengthened by 2023 study, not closed."
+    }
+   ],
+   "region": "Amazon basin",
+   "period": "Pre-Columbian",
+   "domain": "Soil engineering",
+   "evidence_class": "Materially evidenced; deliberate making Academically interpreted",
+   "v_level": "V3",
+   "source_quality": "Peer-reviewed (abstract)",
+   "accessibility": "abstract",
+   "evidence_type": "Material (soils); ethnographic comparison",
+   "physical_existence": "Yes",
+   "cultural_authority": "Modern Indigenous practice compared in the study",
+   "status": "unchanged",
+   "pass_4_annotation": "Not re-researched.",
+   "sources": "P20"
+  },
+  {
+   "id": "AT-18",
+   "name": "Khipu (Inka and colonial)",
+   "claims": [
+    {
+     "id": "AT-18-C1",
+     "text": "Six Santa Valley khipus match a 1670 Spanish census, with colour and attachment encoding social categories.",
+     "v": "V3",
+     "class": "Academically interpreted",
+     "sources": "P21",
+     "locator": "article text",
+     "access": "full text (news)",
+     "notes": "One matched set."
+    },
+    {
+     "id": "AT-18-C2",
+     "text": "Inka khipus record numbers in base 10 by knot type and position.",
+     "v": "V3",
+     "class": "Archaeologically documented",
+     "sources": "P21; S34",
+     "locator": "news text; Urton 2014 abstract",
+     "access": "full text; abstract",
+     "notes": ""
+    }
+   ],
+   "region": "Andes",
+   "period": "c. 15th-17th c.",
+   "domain": "Information recording",
+   "evidence_class": "Archaeologically documented; reading Academically interpreted",
+   "v_level": "V3",
+   "source_quality": "University news on peer-reviewed paper; peer-reviewed abstract",
+   "accessibility": "full text (news); abstract",
+   "evidence_type": "Material (cords); archival match",
+   "physical_existence": "Yes",
+   "cultural_authority": "Scholarly",
+   "status": "updated",
+   "pass_4_annotation": "Linked to new antecedent AT-39 (Wari khipus, AD 600-1000, Urton 2014). Pass 1-3 dating 'c. 15th-17th c.' covers Inka khipus only; the device family is older.",
+   "related": "AT-39",
+   "sources": "P21; S34"
+  },
+  {
+   "id": "AT-19",
+   "name": "Polynesian wayfinding",
+   "claims": [
+    {
+     "id": "AT-19-C1",
+     "text": "In 1976 Hōkūleʻa sailed Maui to Tahiti without instruments, navigated by Mau Piailug.",
+     "v": "V3",
+     "class": "Traditionally claimed; experimentally demonstrated",
+     "sources": "P22",
+     "locator": "account text",
+     "access": "full text",
+     "notes": ""
+    }
+   ],
+   "region": "Pacific",
+   "period": "Living tradition",
+   "domain": "Navigation",
+   "evidence_class": "Traditionally claimed; experimentally demonstrated",
+   "v_level": "V3",
+   "source_quality": "Participant account",
+   "accessibility": "full text",
+   "evidence_type": "Experimental voyage; living practice",
+   "physical_existence": "Practice, not object",
+   "cultural_authority": "Micronesian and Polynesian navigators hold this knowledge",
+   "status": "updated",
+   "pass_4_annotation": "Linked to AT-37 (Marshallese wave piloting), a separately documented Pacific system. Checkpoint 002 links creature records OMN-00162 to AT-19 by voyaging theme only; that is a thematic edge, not evidence.",
+   "related": "AT-37",
+   "sources": "P22"
+  },
+  {
+   "id": "AT-20",
+   "name": "Viking sunstone",
+   "claims": [
+    {
+     "id": "AT-20-C1",
+     "text": "Iceland spar can locate the sun through polarised skylight to within a few degrees under cloud.",
+     "v": "V3",
+     "class": "Hypothetical reconstruction",
+     "sources": "P23",
+     "locator": "news text",
+     "access": "full text",
+     "notes": ""
+    },
+    {
+     "id": "AT-20-C2",
+     "text": "Vikings used sunstones for navigation.",
+     "v": "V1",
+     "class": "Hypothetical reconstruction",
+     "sources": "P23",
+     "locator": "news text",
+     "access": "full text",
+     "notes": "Saga mention only; no Viking-age find."
+    }
+   ],
+   "region": "Norse North Atlantic",
+   "period": "c. 9th-11th c.",
+   "domain": "Navigation, optics",
+   "evidence_class": "Hypothetical reconstruction",
+   "v_level": "V3",
+   "source_quality": "Society news on peer-reviewed paper",
+   "accessibility": "full text",
+   "evidence_type": "Textual (saga mention); experimental physics",
+   "physical_existence": "No Viking-age sunstone found",
+   "cultural_authority": "Saga text",
+   "status": "unchanged",
+   "pass_4_annotation": "Not re-researched. Alderney crystal remains unchecked.",
+   "related": "AT-19; AT-37",
+   "sources": "P23"
+  },
+  {
+   "id": "AT-21",
+   "name": "Inca polygonal masonry",
+   "claims": [
+    {
+     "id": "AT-21-C1",
+     "text": "Inca blocks were shaped by pounding with harder hammerstones.",
+     "v": "V3",
+     "class": "Archaeologically documented",
+     "sources": "P24; S28",
+     "locator": "NOVA Q&A; Protzen & Nair 2013",
+     "access": "full text; first part of book",
+     "notes": ""
+    },
+    {
+     "id": "AT-21-C2",
+     "text": "Inca stone was melted or chemically softened.",
+     "v": "V1",
+     "class": "Unsupported by current evidence",
+     "sources": "P24",
+     "locator": "Q&A text",
+     "access": "full text",
+     "notes": "Rejected by the source."
+    },
+    {
+     "id": "AT-21-C3",
+     "text": "Cramp sockets at Ollantaytambo were compared with those at Pumapunku.",
+     "v": "V3",
+     "class": "Academically interpreted",
+     "sources": "S28",
+     "locator": "p. xii",
+     "access": "first part of book",
+     "notes": "Ubbelohde-Doering's comparison as reported by Protzen & Nair."
+    }
+   ],
+   "region": "Cusco region",
+   "period": "15th c. CE",
+   "domain": "Construction",
+   "evidence_class": "Archaeologically documented",
+   "v_level": "V3",
+   "source_quality": "Broadcaster Q&A with scholar; scholarly monograph (partial)",
+   "accessibility": "full text; first part of book",
+   "evidence_type": "Material; experimental",
+   "physical_existence": "Yes",
+   "cultural_authority": "Scholarly",
+   "status": "updated",
+   "pass_4_annotation": "Linked to AT-35: Protzen & Nair (2013, p. xii) note Ubbelohde-Doering compared cramp sockets at Ollantaytambo and Pumapunku. Protzen's own work now partly read through that book.",
+   "related": "AT-35",
+   "sources": "P24; S28"
+  },
+  {
+   "id": "AT-22",
+   "name": "Wetted-sand sledge transport",
+   "claims": [
+    {
+     "id": "AT-22-C1",
+     "text": "Wetting sand to the right degree roughly halves sledge pulling force.",
+     "v": "V3",
+     "class": "Materially evidenced",
+     "sources": "P25",
+     "locator": "news text",
+     "access": "full text (news)",
+     "notes": ""
+    },
+    {
+     "id": "AT-22-C2",
+     "text": "The Djehutihotep painting shows water poured to ease the sledge.",
+     "v": "V2",
+     "class": "Academically interpreted",
+     "sources": "P25",
+     "locator": "news text",
+     "access": "full text (news)",
+     "notes": "Ritual reading also possible."
+    }
+   ],
+   "region": "Middle Kingdom Egypt",
+   "period": "Middle Kingdom (tomb of Djehutihotep)",
+   "domain": "Construction, logistics",
+   "evidence_class": "Academically interpreted (iconographic support)",
+   "v_level": "V3",
+   "source_quality": "University news on peer-reviewed paper",
+   "accessibility": "full text (news)",
+   "evidence_type": "Iconographic; experimental physics",
+   "physical_existence": "Tomb painting survives",
+   "cultural_authority": "Scholarly",
+   "status": "unchanged",
+   "pass_4_annotation": "Not re-researched.",
+   "sources": "P25"
+  },
+  {
+   "id": "AT-23",
+   "name": "Chavín acoustic architecture",
+   "claims": [
+    {
+     "id": "AT-23-C1",
+     "text": "Chavín galleries transmit and filter sound, and conch trumpets were found there.",
+     "v": "V3",
+     "class": "Materially evidenced",
+     "sources": "P26",
+     "locator": "project page",
+     "access": "full text",
+     "notes": ""
+    },
+    {
+     "id": "AT-23-C2",
+     "text": "Sound design shaped ritual experience.",
+     "v": "V2",
+     "class": "Academically interpreted",
+     "sources": "P26",
+     "locator": "project page",
+     "access": "full text",
+     "notes": "Framed as a hypothesis by the project."
+    }
+   ],
+   "region": "Chavín de Huántar, Peru",
+   "period": "1st mill. BCE",
+   "domain": "Acoustics",
+   "evidence_class": "Materially evidenced; ritual effect Academically interpreted",
+   "v_level": "V3",
+   "source_quality": "Research project page",
+   "accessibility": "full text",
+   "evidence_type": "Material (pututus, galleries); acoustic measurement",
+   "physical_existence": "Yes",
+   "cultural_authority": "Scholarly",
+   "status": "unchanged",
+   "pass_4_annotation": "Not re-researched.",
+   "sources": "P26"
+  },
+  {
+   "id": "AT-24",
+   "name": "'Baghdad battery'",
+   "claims": [
+    {
+     "id": "AT-24-C1",
+     "text": "The jar held a copper cylinder and iron rod set in bitumen, found 1936 near Khujut Rabu.",
+     "v": "V3",
+     "class": "Materially evidenced",
+     "sources": "P27; S39",
+     "locator": "encyclopedia; Bazes 2026",
+     "access": "full text",
+     "notes": ""
+    },
+    {
+     "id": "AT-24-C2",
+     "text": "The jar was used as a galvanic battery.",
+     "v": "V1",
+     "class": "Unsupported by current evidence",
+     "sources": "P27; S39",
+     "locator": "encyclopedia; Bazes 2026 conclusions",
+     "access": "full text",
+     "notes": "No wires or use evidence; Bazes argues the strongest case but shows only capability."
+    },
+    {
+     "id": "AT-24-C3",
+     "text": "A replica with a tin-air outer cell gives over 1.1 V per cell and over 1.4 V combined.",
+     "v": "V2",
+     "class": "Hypothetical reconstruction",
+     "sources": "S39",
+     "locator": "Bazes 2026 experimental section",
+     "access": "full text",
+     "notes": "Single unreviewed working paper; not replicated."
+    },
+    {
+     "id": "AT-24-C4",
+     "text": "The jar was used for analgesic electrical treatment.",
+     "v": "V1",
+     "class": "Hypothetical reconstruction",
+     "sources": "S38",
+     "locator": "citation",
+     "access": "citation only",
+     "notes": "Keyser 1993 not read."
+    },
+    {
+     "id": "AT-24-C5",
+     "text": "The jar dates to the 1st c. CE (Parthian) rather than Sasanian.",
+     "v": "V2",
+     "class": "Disputed",
+     "sources": "S39; P27",
+     "locator": "Bazes 2026; encyclopedia (Simpson)",
+     "access": "full text",
+     "notes": "Two positions; context poorly recorded."
+    }
+   ],
+   "region": "Khujut Rabu, Iraq",
+   "period": "Parthian or Sasanian (disputed)",
+   "domain": "Contested anomaly",
+   "evidence_class": "Unsupported by current evidence (as a battery); capability Disputed",
+   "v_level": "V3",
+   "source_quality": "Encyclopedia; peer-reviewed citation; 2026 working paper",
+   "accessibility": "full text (Bazes); citation only (Keyser)",
+   "evidence_type": "Material (jar); experimental replicas",
+   "physical_existence": "Yes, the jar",
+   "cultural_authority": "Scholarly",
+   "status": "updated",
+   "pass_4_annotation": "Encyclopedia source replaced: Keyser 1993 (JNES 52:81-98, analgesia hypothesis) located as citation. New challenge: Bazes 2026 (Sino-Platonic Papers 377) reports a tin-air outer cell giving over 1.1 V per cell and over 1.4 V combined, and calls this the strongest evidence for König's hypothesis. That shows capability, not historical use; the class stays Unsupported for use. Bazes dates the site to the 1st c. CE, conflicting with Simpson's Sasanian dating.",
+   "sources": "P27; S38; S39"
+  },
+  {
+   "id": "AT-25",
+   "name": "'Dendera light'",
+   "claims": [
+    {
+     "id": "AT-25-C1",
+     "text": "The relief is on the south wall of Crypt 1-C at Dendera, about 54 BCE under Ptolemy XII.",
+     "v": "V3",
+     "class": "Archaeologically documented",
+     "sources": "S41",
+     "locator": "image record",
+     "access": "full record",
+     "notes": ""
+    },
+    {
+     "id": "AT-25-C2",
+     "text": "The relief shows a snake emerging from a lotus, named in the captions as a god, not a lamp.",
+     "v": "V3",
+     "class": "Academically interpreted",
+     "sources": "S41; P28; S40",
+     "locator": "image record; encyclopedia; Waitkus citation",
+     "access": "full record; full text; citation only",
+     "notes": ""
+    },
+    {
+     "id": "AT-25-C3",
+     "text": "The relief depicts an electric lamp.",
+     "v": "V0",
+     "class": "Unsupported by current evidence",
+     "sources": "P28",
+     "locator": "encyclopedia text",
+     "access": "full text",
+     "notes": "Lamp idea traced to a joke recorded by Lockyer in 1894."
+    }
+   ],
+   "region": "Temple of Hathor, Dendera, Egypt",
+   "period": "Crypt reliefs c. 54 BCE (Ptolemy XII)",
+   "domain": "Contested anomaly",
+   "evidence_class": "Unsupported by current evidence",
+   "v_level": "V3",
+   "source_quality": "University image record; text edition located as citation",
+   "accessibility": "full record; citation only",
+   "evidence_type": "Iconographic and epigraphic",
+   "physical_existence": "Yes, reliefs",
+   "cultural_authority": "Hieroglyphic captions name the god",
+   "status": "updated",
+   "pass_4_annotation": "Encyclopedia source replaced: Northern Arizona University image record places the relief on the south wall of Crypt 1-C, about 54 BCE under Ptolemy XII, showing a snake emerging from a lotus. Waitkus 1997 (MÄS 47), the text edition of the crypt inscriptions, located as citation. Fills the date Pass 1-3 left unchecked.",
+   "sources": "P28; S40; S41"
+  },
+  {
+   "id": "AT-26",
+   "name": "Greek fire",
+   "claims": [
+    {
+     "id": "AT-26-C1",
+     "text": "Greek fire was used from about 672 CE, sprayed through siphons from ships.",
+     "v": "V3",
+     "class": "Historically attested in primary sources",
+     "sources": "P29; S42",
+     "locator": "encyclopedia; Haldon 2006 introduction",
+     "access": "full text; introduction",
+     "notes": ""
+    },
+    {
+     "id": "AT-26-C2",
+     "text": "Greek fire was petroleum-based.",
+     "v": "V3",
+     "class": "Academically interpreted",
+     "sources": "S42",
+     "locator": "introduction",
+     "access": "introduction only",
+     "notes": "'Widely agreed' per Haldon; recipe still Unknown."
+    },
+    {
+     "id": "AT-26-C3",
+     "text": "Greek fire was delivered as catapult-thrown projectiles rather than sprayed.",
+     "v": "V1",
+     "class": "Disputed",
+     "sources": "S42",
+     "locator": "introduction (reporting Korres)",
+     "access": "introduction only",
+     "notes": "Minority proposal."
+    }
+   ],
+   "region": "Byzantine",
+   "period": "From c. 672 CE",
+   "domain": "Incendiary chemistry",
+   "evidence_class": "Historically attested; recipe Unknown",
+   "v_level": "V3",
+   "source_quality": "Peer-reviewed chapter introduction via a history site",
+   "accessibility": "introduction only",
+   "evidence_type": "Textual; experimental reconstruction",
+   "physical_existence": "No surviving apparatus",
+   "cultural_authority": "Byzantine texts",
+   "status": "updated",
+   "pass_4_annotation": "Encyclopedia source replaced: Haldon 2006 ('Greek fire' revisited) says a petroleum base is widely agreed and rejects explosive theories; Korres instead proposes catapult-thrown projectiles; De administrando imperio lists crude-oil sources. Only the chapter's introduction was read.",
+   "sources": "P29; S42"
+  },
+  {
+   "id": "AT-27",
+   "name": "Archimedes' burning mirrors",
+   "claims": [
+    {
+     "id": "AT-27-C1",
+     "text": "The sources closest to the siege mention no burning mirrors; the first to name mirrors is Anthemius (c. 500 CE).",
+     "v": "V3",
+     "class": "Historically attested in primary sources",
+     "sources": "P30",
+     "locator": "page text",
+     "access": "full text",
+     "notes": ""
+    },
+    {
+     "id": "AT-27-C2",
+     "text": "Flat mirrors can ignite a wooden ship mock-up in clear sun.",
+     "v": "V3",
+     "class": "Materially evidenced",
+     "sources": "P31",
+     "locator": "test page",
+     "access": "full text",
+     "notes": "Physical possibility only."
+    }
+   ],
+   "region": "Syracuse",
+   "period": "214-212 BCE (claimed)",
+   "domain": "Contested anomaly, optics",
+   "evidence_class": "Disputed",
+   "v_level": "V3",
+   "source_quality": "Academic web page; university course test",
+   "accessibility": "full text",
+   "evidence_type": "Textual (late sources); experimental",
+   "physical_existence": "No",
+   "cultural_authority": "Classical texts",
+   "status": "unchanged",
+   "pass_4_annotation": "Not re-researched.",
+   "sources": "P30; P31"
+  },
+  {
+   "id": "AT-28",
+   "name": "Central Asian crucible steel (Merv and Akhsiket)",
+   "claims": [
+    {
+     "id": "AT-28-C1",
+     "text": "Merv produced crucible steel by co-fusion of cast and wrought iron in the 9th to early 10th c.",
+     "v": "V4",
+     "class": "Archaeologically documented",
+     "sources": "S05; S07",
+     "locator": "Feuerbach et al. 1996 abstract; Alipour & Rehren 2014",
+     "access": "abstract; full text",
+     "notes": ""
+    },
+    {
+     "id": "AT-28-C2",
+     "text": "Akhsiket made crucible steel by the 'Ferghana process' from the early 9th to late 12th c.",
+     "v": "V4",
+     "class": "Archaeologically documented",
+     "sources": "S06; S07",
+     "locator": "Rehren & Papakhristu 2000; Alipour & Rehren 2014",
+     "access": "full text",
+     "notes": ""
+    },
+    {
+     "id": "AT-28-C3",
+     "text": "Akhsiket left over 100,000 crucibles, with ingots of about 4.5 kg and output of at least about 1,100 kg a year.",
+     "v": "V4",
+     "class": "Archaeologically documented",
+     "sources": "S06",
+     "locator": "Rehren & Papakhristu 2000, results and discussion",
+     "access": "full text",
+     "notes": "Output is the authors' estimate."
+    },
+    {
+     "id": "AT-28-C4",
+     "text": "Akhsiket's output exceeded local demand and was exported.",
+     "v": "V2",
+     "class": "Academically interpreted",
+     "sources": "S06",
+     "locator": "discussion",
+     "access": "full text",
+     "notes": "Destinations not named."
+    }
+   ],
+   "region": "Turkmenistan (Merv); Ferghana Valley, Uzbekistan (Akhsiket)",
+   "period": "9th to late 12th c. CE",
+   "domain": "Ferrous metallurgy",
+   "evidence_class": "Archaeologically documented",
+   "v_level": "V4",
+   "source_quality": "Peer-reviewed full text and abstract",
+   "accessibility": "full text; abstract",
+   "evidence_type": "Material (crucibles, slag, prills)",
+   "physical_existence": "Yes, over 100,000 crucibles at Akhsiket",
+   "cultural_authority": "Scholarly",
+   "status": "new",
+   "pass_4_annotation": "Two distinct crucible processes: co-fusion at Merv (cast iron plus wrought iron) and the 'Ferghana process' at Akhsiket. Akhsiket's output exceeded local demand, but no paper names where it went. This is the leading candidate source for Williams's Ulfberht hypothesis, not a demonstrated one.",
+   "related": "AT-01; AT-04; AT-30",
+   "sources": "S05; S06; S07"
+  },
+  {
+   "id": "AT-29",
+   "name": "Sri Lankan crucible steel (Hattota Amune)",
+   "claims": [
+    {
+     "id": "AT-29-C1",
+     "text": "Crucible steel was made at Hattota Amune, Sri Lanka, in the 1st mill. AD.",
+     "v": "V3",
+     "class": "Archaeologically documented",
+     "sources": "S04",
+     "locator": "abstract",
+     "access": "abstract",
+     "notes": ""
+    }
+   ],
+   "region": "Sri Lanka",
+   "period": "1st mill. CE",
+   "domain": "Ferrous metallurgy",
+   "evidence_class": "Archaeologically documented",
+   "v_level": "V3",
+   "source_quality": "Peer-reviewed (abstract)",
+   "accessibility": "abstract",
+   "evidence_type": "Material (crucible remains)",
+   "physical_existence": "Yes",
+   "cultural_authority": "Scholarly",
+   "status": "new",
+   "pass_4_annotation": "Separate from the wind furnaces (AT-02). Gives Sri Lanka two steel routes, bloomery and crucible.",
+   "related": "AT-01; AT-02",
+   "sources": "S04"
+  },
+  {
+   "id": "AT-30",
+   "name": "Islamic textual tradition of crucible steel (pulad)",
+   "claims": [
+    {
+     "id": "AT-30-C1",
+     "text": "al-Biruni recorded a crucible steel recipe naming Harāt.",
+     "v": "V3",
+     "class": "Historically attested in primary sources",
+     "sources": "S07",
+     "locator": "Alipour & Rehren 2014 text-sources section",
+     "access": "full text",
+     "notes": "Primary text not read."
+    },
+    {
+     "id": "AT-30-C2",
+     "text": "Tusi (13th c.) compared local Chāhaki blades with Indian ones, which they were at first mistaken for.",
+     "v": "V3",
+     "class": "Historically attested in primary sources",
+     "sources": "S07",
+     "locator": "text-sources section",
+     "access": "full text",
+     "notes": "Primary text not read."
+    }
+   ],
+   "region": "Iran, Central Asia, Iraq",
+   "period": "8th/9th to 16th c. CE",
+   "domain": "Ferrous metallurgy (texts)",
+   "evidence_class": "Historically attested in primary sources",
+   "v_level": "V3",
+   "source_quality": "Peer-reviewed full text summarising primary texts",
+   "accessibility": "full text (secondary); primary texts not read",
+   "evidence_type": "Textual",
+   "physical_existence": "Manuscripts",
+   "cultural_authority": "Medieval Arabic and Persian scholars",
+   "status": "new",
+   "pass_4_annotation": "Primary texts are known here only through Alipour & Rehren 2014's summaries; held at V3 until the texts or their editions are read.",
+   "related": "AT-01; AT-28",
+   "sources": "S07"
+  },
+  {
+   "id": "AT-31",
+   "name": "Meroitic iron production",
+   "claims": [
+    {
+     "id": "AT-31-C1",
+     "text": "Meroitic iron production lasted over 1,000 years, on 97 radiocarbon dates.",
+     "v": "V3",
+     "class": "Archaeologically documented",
+     "sources": "S14",
+     "locator": "results",
+     "access": "full text",
+     "notes": ""
+    },
+    {
+     "id": "AT-31-C2",
+     "text": "Production began by the 5th c. BC at the latest, possibly the 8th c. BC.",
+     "v": "V3",
+     "class": "Archaeologically documented",
+     "sources": "S14",
+     "locator": "dating discussion",
+     "access": "full text",
+     "notes": "Earlier start is possible, not shown."
+    },
+    {
+     "id": "AT-31-C3",
+     "text": "Meroe was an industrial-scale 'Birmingham of Africa'.",
+     "v": "V1",
+     "class": "Unsupported by current evidence",
+     "sources": "S14",
+     "locator": "discussion",
+     "access": "full text",
+     "notes": "Authors: slag volume is not yet a reliable measure of scale."
+    }
+   ],
+   "region": "Middle Nile, Sudan (Meroe, Hamadab)",
+   "period": "By 5th c. BC at latest, to c. 6th c. AD",
+   "domain": "Ferrous metallurgy",
+   "evidence_class": "Archaeologically documented",
+   "v_level": "V3",
+   "source_quality": "Peer-reviewed full text",
+   "accessibility": "full text",
+   "evidence_type": "Material (furnaces, slag); radiocarbon",
+   "physical_existence": "Yes",
+   "cultural_authority": "Scholarly",
+   "status": "new",
+   "pass_4_annotation": "97 radiocarbon dates show over 1,000 years of production. The 'Birmingham of Africa' scale image is not supported: the authors say slag volume is not yet a reliable measure of output. Held at V3 because the start date is a range with a possible earlier origin.",
+   "related": "AT-03",
+   "sources": "S14"
+  },
+  {
+   "id": "AT-32",
+   "name": "Igbo-Ukwu bronzes",
+   "claims": [
+    {
+     "id": "AT-32-C1",
+     "text": "The Igbo-Ukwu finds date to the 10th-13th c., with Igbo Isaiah's final use in the 11th-12th c.",
+     "v": "V4",
+     "class": "Archaeologically documented",
+     "sources": "S19; S18",
+     "locator": "McIntosh 2022 dating section; Okafor & Phillips 1992 citation",
+     "access": "full text; citation only",
+     "notes": ""
+    },
+    {
+     "id": "AT-32-C2",
+     "text": "The bronzes are leaded bronze and copper, not brass.",
+     "v": "V4",
+     "class": "Materially evidenced",
+     "sources": "S19",
+     "locator": "composition section",
+     "access": "full text",
+     "notes": ""
+    },
+    {
+     "id": "AT-32-C3",
+     "text": "Most metal came from Benue Rift ores about 100 km away; one group matches Tunisian ores.",
+     "v": "V4",
+     "class": "Materially evidenced",
+     "sources": "S19",
+     "locator": "provenance section",
+     "access": "full text",
+     "notes": "Lead-isotope matching."
+    },
+    {
+     "id": "AT-32-C4",
+     "text": "Glass beads came from Mesopotamia/Iran and Ile-Ife via a Niger/Gao route.",
+     "v": "V4",
+     "class": "Materially evidenced",
+     "sources": "S19",
+     "locator": "bead section",
+     "access": "full text",
+     "notes": ""
+    },
+    {
+     "id": "AT-32-C5",
+     "text": "Wax models used latex, allowing sheets 0.3 mm thick.",
+     "v": "V1",
+     "class": "Hypothetical reconstruction",
+     "sources": "S19",
+     "locator": "casting section",
+     "access": "full text",
+     "notes": "Labelled speculative by the author."
+    }
+   ],
+   "region": "Southeastern Nigeria",
+   "period": "10th-13th c. CE",
+   "domain": "Non-ferrous metallurgy, casting",
+   "evidence_class": "Archaeologically documented; latex lost-wax Hypothetical",
+   "v_level": "V4",
+   "source_quality": "Peer-reviewed full text",
+   "accessibility": "full text",
+   "evidence_type": "Material (bronzes, beads); radiocarbon; lead isotopes",
+   "physical_existence": "Yes",
+   "cultural_authority": "Scholarly; Igbo community context not assessed",
+   "status": "new",
+   "pass_4_annotation": "Leaded bronze and copper, not brass. Local ore is likely for most metal (Benue Rift), with one group matching Tunisian ore. Glass beads show long-distance trade to Mesopotamia/Iran and Ile-Ife.",
+   "related": "AT-33; AT-03",
+   "sources": "S18; S19; S20"
+  },
+  {
+   "id": "AT-33",
+   "name": "Great Zimbabwe stone architecture",
+   "claims": [
+    {
+     "id": "AT-33-C1",
+     "text": "Stone building at Great Zimbabwe began in the late 12th or early 13th c. and peaked in the 14th-15th c.",
+     "v": "V3",
+     "class": "Archaeologically documented",
+     "sources": "S21",
+     "locator": "abstract",
+     "access": "abstract",
+     "notes": ""
+    },
+    {
+     "id": "AT-33-C2",
+     "text": "Great Zimbabwe developed in a polycentric setting.",
+     "v": "V2",
+     "class": "Academically interpreted",
+     "sources": "S21",
+     "locator": "abstract",
+     "access": "abstract",
+     "notes": ""
+    }
+   ],
+   "region": "Zimbabwe plateau",
+   "period": "Late 12th/13th c. to 16th/17th c. CE",
+   "domain": "Construction, urbanism",
+   "evidence_class": "Archaeologically documented",
+   "v_level": "V3",
+   "source_quality": "Peer-reviewed (abstract)",
+   "accessibility": "abstract",
+   "evidence_type": "Material; radiocarbon",
+   "physical_existence": "Yes, standing walls",
+   "cultural_authority": "Scholarly; Shona descendant communities not assessed",
+   "status": "new",
+   "pass_4_annotation": "Only the abstract of Chirikure et al. 2013 was read; the polycentric reading is theirs. Construction method not yet researched.",
+   "related": "AT-32",
+   "sources": "S21"
+  },
+  {
+   "id": "AT-34",
+   "name": "Ma'rib Dam",
+   "claims": [
+    {
+     "id": "AT-34-C1",
+     "text": "An earth dam existed by the 6th c. BC at the latest.",
+     "v": "V2",
+     "class": "Disputed",
+     "sources": "S23; S24",
+     "locator": "museum record; press interview with Vogt",
+     "access": "full record; full text",
+     "notes": "Early inscriptions were reused after the 454/455 breaches."
+    },
+    {
+     "id": "AT-34-C2",
+     "text": "The present Northern Sluice is Abraha's work of 548 AD; an earlier one probably dates to Sharahbil Yafur in 456.",
+     "v": "V3",
+     "class": "Historically attested in primary sources",
+     "sources": "S22",
+     "locator": "abstract",
+     "access": "abstract",
+     "notes": ""
+    },
+    {
+     "id": "AT-34-C3",
+     "text": "The dam was about 650 m long and 20 m high and watered an oasis of about 21 x 8 km.",
+     "v": "V3",
+     "class": "Archaeologically documented",
+     "sources": "S25; S24",
+     "locator": "encyclopedia excerpt; press interview",
+     "access": "excerpt; full text",
+     "notes": ""
+    },
+    {
+     "id": "AT-34-C4",
+     "text": "The dam finally failed about 600 CE.",
+     "v": "V2",
+     "class": "Historically attested in primary sources",
+     "sources": "S25",
+     "locator": "excerpt",
+     "access": "excerpt",
+     "notes": ""
+    }
+   ],
+   "region": "Yemen (Saba)",
+   "period": "6th c. BC at latest to c. 600 CE",
+   "domain": "Hydraulics",
+   "evidence_class": "Archaeologically documented; earliest date Disputed",
+   "v_level": "V3",
+   "source_quality": "Peer-reviewed abstract; museum record; press interview; encyclopedia excerpt",
+   "accessibility": "abstract; full record; excerpt",
+   "evidence_type": "Material; epigraphic",
+   "physical_existence": "Yes, sluices survive",
+   "cultural_authority": "Sabaean inscriptions",
+   "status": "new",
+   "pass_4_annotation": "Early inscriptions were reused in later rebuilds, so they may not date the structures they sit in. The OpenEdition chapter and the DASI inscription database were behind bot checks and were not opened.",
+   "related": "AT-14; AT-15; AT-36",
+   "sources": "S22; S23; S24; S25"
+  },
+  {
+   "id": "AT-35",
+   "name": "Tiwanaku cast architectural cramps",
+   "claims": [
+    {
+     "id": "AT-35-C1",
+     "text": "Pumapunku cramps are ternary copper-arsenic-nickel bronze (about 2.55% As, 1.75% Ni).",
+     "v": "V4",
+     "class": "Materially evidenced",
+     "sources": "S27; S26",
+     "locator": "Lechtman & Macfarlane 2005 results; Lechtman 1996",
+     "access": "full text",
+     "notes": ""
+    },
+    {
+     "id": "AT-35-C2",
+     "text": "The cramps were cast in place, poured molten into sockets carved across both blocks.",
+     "v": "V5",
+     "class": "Materially evidenced",
+     "sources": "S26; S27; S28",
+     "locator": "Lechtman 1996; Lechtman & Macfarlane 2005; Protzen & Nair 2013",
+     "access": "full text",
+     "notes": "Separate analytical and architectural studies agree."
+    },
+    {
+     "id": "AT-35-C3",
+     "text": "These are the only cast ternary bronze known from Tiwanaku.",
+     "v": "V4",
+     "class": "Materially evidenced",
+     "sources": "S27",
+     "locator": "discussion",
+     "access": "full text",
+     "notes": ""
+    },
+    {
+     "id": "AT-35-C4",
+     "text": "The ores are highland; the nickel source is unknown.",
+     "v": "V4",
+     "class": "Unknown",
+     "sources": "S27",
+     "locator": "discussion",
+     "access": "full text",
+     "notes": ""
+    }
+   ],
+   "region": "Tiwanaku, Bolivia (Pumapunku)",
+   "period": "Middle Horizon (exact dates not checked in Pass 4)",
+   "domain": "Metallurgy, construction",
+   "evidence_class": "Materially evidenced",
+   "v_level": "V4",
+   "source_quality": "Peer-reviewed full text; scholarly monograph",
+   "accessibility": "full text",
+   "evidence_type": "Material (cramps, sockets); chemical analysis",
+   "physical_existence": "Yes",
+   "cultural_authority": "Scholarly",
+   "status": "new",
+   "pass_4_annotation": "The cramps were poured molten into the sockets, not hammered in; their arsenic-nickel bronze is unique in Tiwanaku. The nickel source is unknown.",
+   "related": "AT-21; AT-16",
+   "sources": "S26; S27; S28"
+  },
+  {
+   "id": "AT-36",
+   "name": "Hohokam canal systems",
+   "claims": [
+    {
+     "id": "AT-36-C1",
+     "text": "Major Hohokam canal systems were built AD 600-700, extended 900-1100, and abandoned about 1450.",
+     "v": "V3",
+     "class": "Archaeologically documented",
+     "sources": "S29",
+     "locator": "landmark page",
+     "access": "full page",
+     "notes": ""
+    },
+    {
+     "id": "AT-36-C2",
+     "text": "The network exceeded 700 miles of canals irrigating over 100,000 acres.",
+     "v": "V2",
+     "class": "Archaeologically documented",
+     "sources": "S29",
+     "locator": "landmark page",
+     "access": "full page",
+     "notes": "Society page, no primary survey cited."
+    },
+    {
+     "id": "AT-36-C3",
+     "text": "The largest canal sections were about 13 ft deep by 12 ft wide, with silted canals replaced.",
+     "v": "V3",
+     "class": "Archaeologically documented",
+     "sources": "S29; S30",
+     "locator": "landmark page; Schroeder 1943 extract",
+     "access": "full page; extract",
+     "notes": ""
+    }
+   ],
+   "region": "Salt and Gila valleys, Arizona",
+   "period": "c. AD 600 to c. 1450",
+   "domain": "Hydraulics, agriculture",
+   "evidence_class": "Archaeologically documented",
+   "v_level": "V3",
+   "source_quality": "Professional society landmark page; peer-reviewed extract",
+   "accessibility": "full page; extract",
+   "evidence_type": "Material (canal remains, mapping)",
+   "physical_existence": "Partly, some routes reused by modern canals",
+   "cultural_authority": "O'odham descendant communities not assessed",
+   "status": "new",
+   "pass_4_annotation": "The mileage and acreage figures come from the ASCE page, not a primary survey; they need a peer-reviewed source to reach V4.",
+   "related": "AT-14; AT-15; AT-34",
+   "sources": "S29; S30"
+  },
+  {
+   "id": "AT-37",
+   "name": "Marshall Islands stick charts and wave piloting",
+   "claims": [
+    {
+     "id": "AT-37-C1",
+     "text": "Stick charts were teaching and memory devices, not carried at sea; three types: mattang, rebbelib, meddo.",
+     "v": "V5",
+     "class": "Traditionally claimed",
+     "sources": "S31; S32",
+     "locator": "Genz et al. 2009; LoC blog",
+     "access": "full text",
+     "notes": "Ethnographic study and national collection agree."
+    },
+    {
+     "id": "AT-37-C2",
+     "text": "Navigators pilot by reading swell patterns (kōkļaļ, dilep, booj) around islands.",
+     "v": "V4",
+     "class": "Traditionally claimed",
+     "sources": "S31",
+     "locator": "text",
+     "access": "full text",
+     "notes": ""
+    },
+    {
+     "id": "AT-37-C3",
+     "text": "Buoy data matched a wave feature (nit in kōt) used by navigators.",
+     "v": "V4",
+     "class": "Materially evidenced",
+     "sources": "S31",
+     "locator": "results",
+     "access": "full text",
+     "notes": "Reflected waves were not detected; dilep not explained."
+    },
+    {
+     "id": "AT-37-C4",
+     "text": "Korent Joel navigated a 220 km voyage by wave piloting.",
+     "v": "V4",
+     "class": "Traditionally claimed; experimentally demonstrated",
+     "sources": "S31",
+     "locator": "text",
+     "access": "full text",
+     "notes": ""
+    }
+   ],
+   "region": "Marshall Islands",
+   "period": "Pre-contact to present",
+   "domain": "Navigation",
+   "evidence_class": "Traditionally claimed; partly instrument-verified",
+   "v_level": "V4",
+   "source_quality": "Peer-reviewed full text; national library blog",
+   "accessibility": "full text",
+   "evidence_type": "Material (charts); ethnographic; oceanographic buoy data",
+   "physical_existence": "Yes, charts in collections; practice revived",
+   "cultural_authority": "Marshallese navigators (Korent Joel and others) hold the knowledge",
+   "status": "new",
+   "pass_4_annotation": "Charts were memorised teaching devices, not carried at sea. Buoy data matched one wave feature but did not detect reflected waves, and one swell feature (dilep) is not yet explained in physical terms.",
+   "related": "AT-19; AT-20",
+   "sources": "S31; S32"
+  },
+  {
+   "id": "AT-38",
+   "name": "Chinese cast iron and decarburised steel",
+   "claims": [
+    {
+     "id": "AT-38-C1",
+     "text": "Iron was cast in China by the 5th c. BCE, with possibly accidental pieces at Tianma-Qucun from the 9th-8th c. BCE.",
+     "v": "V3",
+     "class": "Archaeologically documented",
+     "sources": "S33",
+     "locator": "text",
+     "access": "full text",
+     "notes": "Venue unconfirmed."
+    },
+    {
+     "id": "AT-38-C2",
+     "text": "Cast iron was made malleable by the 5th c. BCE and decarburised to steel by about the 4th c. BCE.",
+     "v": "V3",
+     "class": "Archaeologically documented",
+     "sources": "S33",
+     "locator": "text",
+     "access": "full text",
+     "notes": ""
+    },
+    {
+     "id": "AT-38-C3",
+     "text": "The Han state ran about 30 iron sites; Yangcheng yielded 1,158 objects.",
+     "v": "V3",
+     "class": "Archaeologically documented",
+     "sources": "S33",
+     "locator": "text",
+     "access": "full text",
+     "notes": ""
+    }
+   ],
+   "region": "China",
+   "period": "9th-8th c. BCE (possibly accidental) onward",
+   "domain": "Ferrous metallurgy",
+   "evidence_class": "Archaeologically documented",
+   "v_level": "V3",
+   "source_quality": "Scholarly PDF from a university site; venue not confirmed",
+   "accessibility": "full text",
+   "evidence_type": "Material (artefacts, sites)",
+   "physical_existence": "Yes",
+   "cultural_authority": "Scholarly",
+   "status": "new",
+   "pass_4_annotation": "A separate route to steel (from cast iron downward) rather than from bloomery or crucible. Venue of the Han & Chen paper is unconfirmed, which keeps this at V3.",
+   "related": "AT-01; AT-03; AT-31",
+   "sources": "S33"
+  },
+  {
+   "id": "AT-39",
+   "name": "Wari khipus",
+   "claims": [
+    {
+     "id": "AT-39-C1",
+     "text": "Four of eight Middle Horizon khipus date by AMS to AD 600-1000.",
+     "v": "V3",
+     "class": "Archaeologically documented",
+     "sources": "S34",
+     "locator": "abstract",
+     "access": "abstract",
+     "notes": ""
+    },
+    {
+     "id": "AT-39-C2",
+     "text": "Wari khipus used base five; the Inka adapted the device to base ten.",
+     "v": "V2",
+     "class": "Academically interpreted",
+     "sources": "S34",
+     "locator": "abstract",
+     "access": "abstract",
+     "notes": ""
+    }
+   ],
+   "region": "Peru (Middle Horizon)",
+   "period": "AD 600-1000",
+   "domain": "Information recording",
+   "evidence_class": "Archaeologically documented",
+   "v_level": "V3",
+   "source_quality": "Peer-reviewed (abstract)",
+   "accessibility": "abstract",
+   "evidence_type": "Material (khipus); AMS dating",
+   "physical_existence": "Yes",
+   "cultural_authority": "Scholarly",
+   "status": "new",
+   "pass_4_annotation": "Earlier khipu tradition the Inka adapted. Only the abstract was read.",
+   "related": "AT-18",
+   "sources": "S34",
+   "s17": "Alpern, S.B. 2005. Did they or didn't they invent it? Iron in sub-Saharan Africa. History in Africa 32. https://muse.jhu.edu/article/187874 (inaccessible (verification wall); peer-reviewed article; Pass 4 (failed))",
+   "ma'rib_chapter": "OpenEdition chapter on Ma'rib hydraulics. Bot check; not worked around.",
+   "dasi_2391": "DASI inscription database entry. Bot check; not worked around.",
+   "s13": "Rehder, J.E. & Schmidt, P.R. 1996. Use of preheated air in primitive furnaces: comments on views of Avery and Schmidt. In The Culture and Technology of African Iron Production, 234-239. https://core.tdar.org/document/418546/use-of-preheated-air-in-primitive-furnaces-comments-on-views-of-avery-and-schmidt (citation only; book chapter; Pass 4)",
+   "s18": "Okafor, E.E. & Phillips, P. 1992. New 14C ages from Nsukka, Nigeria, and the origins of African metallurgy. Antiquity 66:686-688. https://www.cambridge.org/core/journals/antiquity/article/new-14c-ages-from-nsukka-nigeria-and-the-origins-of-african-metallurgy/6F55CA184A35436F469A85BF303DF206 (citation only (no abstract); peer-reviewed note; Pass 4)",
+   "s35": "Freestone, I., Meeks, N., Sax, M. & Higgitt, C. 2007. The Lycurgus Cup: a Roman nanotechnology. Gold Bulletin 40:270-277. https://link.springer.com/article/10.1007/bf03215599 (metadata and references only; peer-reviewed article; Pass 4)",
+   "s36": "Needham, J., Wang Ling & Price, D.J. de S. 1960 (2nd ed. 2008, supplement by J.H. Combridge). Heavenly Clockwork. Cambridge University Press. https://www.cambridge.org/9780521087162 (publisher description and contents; scholarly monograph; Pass 4)",
+   "s37": "Hill, D.R. (tr.) 1974. The Book of Knowledge of Ingenious Mechanical Devices by al-Jazari. Reidel; reviewed in BSOAS 38(1):151-153 (1975). https://www.cambridge.org/core/product/C59BC7A4F4D5EA8946F8E1F0FF1BB7E8 (citation only (review preview); translation of primary text; Pass 4)",
+   "s38": "Keyser, P.T. 1993. The purpose of the Parthian galvanic cells: a first-century A.D. electric battery used for analgesia. Journal of Near Eastern Studies 52:81-98. https://zenon.dainst.org/Record/000608941/Description (citation only; peer-reviewed article; Pass 4)",
+   "s40": "Waitkus, W. 1997. Die Texte in den unteren Krypten des Hathortempels von Dendera. Munchner Agyptologische Studien 47. https://zenon.dainst.org/Record/000198182 (citation only; scholarly monograph (text edition); Pass 4)",
+   "radiocarbon": "Arizona Radiocarbon journal article. Redirected to homepage.",
+   "s01": "Schoff, W.H. (tr.) 1912. The Periplus of the Erythraean Sea, sections 6, 8, 10 (Univ. of Washington Silk Road text). https://depts.washington.edu/silkroad/texts/periplus/periplus.html (full text (translation); primary text in translation; Pass 4)",
+   "s02": "Srinivasan, S. & Griffiths, D. 1996. Crucible steel in South India: preliminary investigations on crucibles from some newly identified sites. MRS Proceedings 462:111. https://www.cambridge.org/core/journals/mrs-online-proceedings-library-archive/article/abs/crucible-steel-in-south-indiapreliminary-investigations-on-crucibles-from-some-newly-identified-sites/0C7F9DB996F0DD5758502D8F62201947 (abstract; peer-reviewed proceedings; Pass 4)",
+   "s03": "Juleff, G. 1996. An ancient wind-powered iron smelting technology in Sri Lanka. Nature 379:60-63. https://www.nature.com/articles/379060a0 (abstract; peer-reviewed article; Pass 3 and Pass 4)",
+   "s04": "Juleff, G. 2015. Crucible steel at Hattota Amune, Sri Lanka, in the first millennium AD: archaeology and contextualisation. Conference paper, NIAS (Exeter repository). https://ore.exeter.ac.uk/repository/handle/10871/20522 (abstract; conference paper; Pass 4)",
+   "s05": "Feuerbach, A., Merkel, J.F. & Griffiths, D.R. 1996. Production of crucible steel by co-fusion: archaeometallurgical evidence from the ninth-early tenth century at the site of Merv, Turkmenistan. MRS Proceedings 462:105. https://www.cambridge.org/core/product/CC4416D5A26DC57AF4B8557086062E4C (abstract; peer-reviewed proceedings; Pass 4)",
+   "s06": "Rehren, Th. & Papakhristu, O. 2000. Cutting edge technology: the Ferghana process of medieval crucible steel smelting. Metalla 7.2:55-69. https://discovery-pp.ucl.ac.uk/93654/1/Rehren_Cutting_edge_technology_-_the_Ferghana_p.pdf (full text; peer-reviewed article; Pass 4)",
+   "s07": "Alipour, R. & Rehren, Th. 2014. Persian pulad production: Chahak tradition. Journal of Islamic Archaeology 1(2):231-261. https://discovery.ucl.ac.uk/1462402/1/Alipour%20et%20al.%20Persian%20Pul%C4%81d%20Production%20.pdf (full text; peer-reviewed article; Pass 4)",
+   "s08": "Williams, A. 2009. A metallurgical study of some Viking swords. Gladius 29:121-184. https://gladius.revistas.csic.es/index.php/gladius/article/download/218/222/226 (full text; peer-reviewed article; Pass 4)",
+   "s09": "Foll, H. Iron, Steel and Swords (lecture script, Univ. of Kiel), 11.4.3 Ulfberht swords; cites Stalsberg 2008, Geibig 1991, Buchwald, Lehmann (unpublished). https://www.tf.uni-kiel.de/matwis/amat/iss/kap_b/backbone/rb_4_3.html (full text; academic lecture script, not peer-reviewed; Pass 4)",
+   "s10": "Chapman, K. 2026. Excerpt from The Age of Alchemy, Live Science, 8 Aug 2026. https://www.livescience.com/chemistry/these-were-harder-than-any-other-blades-cut-sharper-and-cost-more-how-ancient-sri-lankans-created-steel-of-legends-by-harnessing-monsoons (full text; popular book excerpt; Pass 4)",
+   "s11": "Schmidt, P. & Avery, D.H. 1978. Complex iron smelting and prehistoric culture in Tanzania. Science 201(4361):1085-1089. https://scilit.com/publications/e04c725bfe38913545ad19060c9d31cb (abstract (index record); peer-reviewed article; Pass 4)",
+   "s12": "Dungworth, D. 1998. African iron production: a review of recent publications. assemblage 4. https://archaeologydataservice.ac.uk/archives/view/assemblage/html/4/4schmidt.html (full text; review essay; Pass 4)",
+   "s14": "Humphris, J. & Scheibner, T. 2017. A new radiocarbon chronology for ancient iron production in the Meroe region of Sudan. African Archaeological Review 34:377-413. https://link.springer.com/article/10.1007/s10437-017-9267-x (full text; peer-reviewed article; Pass 4)",
+   "s15": "Atwood, R. 2011. The Nok of Nigeria. Archaeology magazine, 1 July 2011 (reports Breunig and Rupp). https://archaeology.org/issues/online/features/the-nok-of-nigeria/ (full text; popular science magazine; Pass 4)",
+   "s16": "Killick, D. 2015. Invention and innovation in African iron-smelting technologies. Cambridge Archaeological Journal 25(1):307-319. https://www.cambridge.org/core/journals/cambridge-archaeological-journal/article/invention-and-innovation-in-african-ironsmelting-technologies/BAAF3D221ED58DA1B0719E34B13934E8 (abstract; peer-reviewed article; Pass 4)",
+   "s19": "McIntosh, S.K. 2022. Igbo-Ukwu at 50: a symposium on recent archaeological research and analysis. African Archaeological Review 39(4):369-385. https://pmc.ncbi.nlm.nih.gov/articles/PMC9640786 (full text; peer-reviewed article; Pass 4)",
+   "s20": "Apley, A. 2001. Igbo-Ukwu (ca. 9th century). Heilbrunn Timeline of Art History, Metropolitan Museum of Art. https://www.metmuseum.org/en/essays/igbo-ukwu-ca-9th-century (full text; museum essay; Pass 4)",
+   "s21": "Chirikure, S., Pollard, M., Manyanga, M. & Bandama, F. 2013. A Bayesian chronology for Great Zimbabwe: re-threading the sequence of a vandalised monument. Antiquity 87(337):854-872. https://www.cambridge.org/core/journals/antiquity/article/abs/bayesian-chronology-for-great-zimbabwe-rethreading-the-sequence-of-a-vandalised-monument/0BFAF99EA338FB35BE0056D50BD8BF65 (abstract; peer-reviewed article; Pass 4)",
+   "s22": "Vogt, B. Der aktuelle Forschungsstand zum Grossen Damm von Marib, Jemen, nach der Winterkampagne 2005/2006. Zeitschrift fur Archaologie Aussereuropaischer Kulturen 2:121-141 (vol. 2007, published online 2023). https://publications.dainst.org/journals/zaak/article/view/4186 (abstract; peer-reviewed article; Pass 4)",
+   "s23": "British Museum, object 103021 (W_1909-0612-2), Sabaean inscription with curatorial note on Marib irrigation. https://www.britishmuseum.org/collection/object/W_1909-0612-2 (full record; museum collection record; Pass 4)",
+   "s24": "Zick, M. 2003. Der groesste Damm der antiken Welt. wissenschaft.de, 1 June 2003 (quotes B. Vogt, DAI). https://www.wissenschaft.de/allgemein/der-groesste-damm-der-antiken-welt/ (full text; popular science report; Pass 4)",
+   "s25": "Harrower, M.J. 2016. Dams and irrigation in ancient Arabia. Encyclopaedia of the History of Science, Technology, and Medicine in Non-Western Cultures (Springer). https://link.springer.com/referenceworkentry/10.1007/978-94-007-7747-7_9119 (excerpt; scholarly encyclopedia; Pass 4)",
+   "s26": "Lechtman, H. 1996. El bronce y el horizonte medio. Boletin del Museo del Oro 41. https://publicaciones.banrepcultural.org/index.php/bmo/article/download/6918/7163/14025 (full text; peer-reviewed article; Pass 4)",
+   "s27": "Lechtman, H. & Macfarlane, A.W. 2005. La metalurgia del bronce en los Andes Sur Centrales: Tiwanaku y San Pedro de Atacama. Estudios Atacamenos 30:7-27. https://www.redalyc.org/pdf/315/31503002.pdf (full text; peer-reviewed article; Pass 4)",
+   "s28": "Protzen, J.-P. & Nair, S. 2013. The Stones of Tiahuanaco. Cotsen Institute Monograph 75. https://escholarship.org/content/qt2192r04f/qt2192r04f.pdf (full text (first 100k characters read); scholarly monograph; Pass 4)",
+   "s29": "American Society of Civil Engineers. Hohokam Canal System, historic civil engineering landmark page. https://www.asce.org/about-civil-engineering/history-and-heritage/historic-landmarks/hohokam-canal-system (full text; professional society page; Pass 4)",
+   "s30": "Schroeder, A.H. 1943. Prehistoric canals in the Salt River Valley, Arizona. American Antiquity 8(4):380-386. https://www.cambridge.org/core/journals/american-antiquity/article/prehistoric-canals-in-the-salt-river-valley-arizona/4671355E3D6F2DD115A29FC801B69D30 (first-page extract; peer-reviewed article; Pass 4)",
+   "s31": "Genz, J., Aucan, J., Merrifield, M., Finney, B., Joel, K. & Kelen, A. 2009. Wave navigation in the Marshall Islands: comparing indigenous and Western scientific knowledge of the ocean. Oceanography 22(2):234-245. https://data-ww3.ifremer.fr/BIB/Genz_etal_OCEANOGRAPHY2009.pdf (full text; peer-reviewed article; Pass 4)",
+   "s32": "Smith, C. 2021. The unique seafaring charts of the Marshall Islands. Library of Congress, Worlds Revealed blog, 17 Nov 2021. https://blogs.loc.gov/maps/2021/11/the-unique-seafaring-charts-of-the-marshall-islands/ (full text; institutional blog; Pass 4)",
+   "s33": "Han Rubin & Chen Jianli. Casting iron in ancient China (PDF hosted by Peking University School of Archaeology; venue and year not stated in the file). https://archaeology.pku.edu.cn/2013Casting-iron-in-ancient-China.pdf (full text; scholarly chapter, venue unconfirmed; Pass 4)",
+   "s34": "Urton, G. 2014. From Middle Horizon cord-keeping to the rise of Inka khipus in the central Andes. Antiquity 88(339):205-221. https://www.cambridge.org/core/journals/antiquity/article/abs/from-middle-horizon-cordkeeping-to-the-rise-of-inka-khipus-in-the-central-andes/04964C31803194A5EA0F1565617F00C9 (abstract; peer-reviewed article; Pass 4)",
+   "s39": "Bazes, A. 2026. The Baghdad battery: experimental verification of a 2,000-year-old device capable of driving visible and useful electrochemical reactions at over 1.4 volts. Sino-Platonic Papers 377. https://sino-platonic.org/complete/spp377_baghdad_battery.pdf (full text; occasional-paper series (editorial review); Pass 4)",
+   "s41": "Northern Arizona University, The Hidden Harm of Pseudoscience (museum studies), item 6358: Dendera Light, Hathor Temple Crypt 1-C south wall. https://ac.nau.edu/omeka-s/s/the-hidden-harm-of-pseudoscience/item/6358 (full record; university catalogue record (student-curated); Pass 4)",
+   "s42": "Haldon, J. 2006. 'Greek fire' revisited: current and recent research. In E. Jeffreys (ed.), Byzantine Style, Religion and Civilization (CUP), introduction as reposted by Medievalists.net. https://www.medievalists.net/2017/09/greek-fire-revisited-current-recent-research/ (introduction only; book chapter; Pass 4)",
+   "p01": "Reibold, M. et al. 2006. Carbon nanotubes in an ancient Damascus sabre. Nature 444:286. https://pubmed.ncbi.nlm.nih.gov/17108950/ (abstract; peer-reviewed article; Pass 3)",
+   "p02": "Jaikishan, S., Desai, P. & Rehren, Th. 2021. Advances in Archaeomaterials (Konasamudram ingot hoard). https://doaj.org/article/22168632c70c477ebd719802be7e8c17 (abstract; peer-reviewed article; Pass 3)",
+   "p03": "Miller, D.E. & van der Merwe, N.J. 1994. Early metal working in sub-Saharan Africa: a review of recent research. Journal of African History. https://www.cambridge.org/core/journals/journal-of-african-history/article/abs/early-metal-working-in-subsaharan-africa-a-review-of-recent-research/64A702CBB43803F07F9E9276D547B962 (abstract; peer-reviewed review; Pass 3)",
+   "p04": "Wikipedia, Nok iron smelting. https://en.wikipedia.org/wiki/Nok_Iron_Smelting (full text; encyclopedia; Pass 3)",
+   "p05": "Eggert, M.K.H. 1987. On the alleged complexity of early and recent iron smelting in Africa (tDAR citation). https://core.tdar.org/document/415465/on-the-alleged-complexity-of-early-and-recent-iron-smelting-in-africa-further-comments-on-the-preheating-hypothesis (citation only; peer-reviewed article; Pass 3)",
+   "p06": "Kucypera, P. & Hosek, J. 2014. Fasciculi Archaeologiae Historicae 27. https://journals.iaepan.pl/fah/article/view/1470 (article page; peer-reviewed article; Pass 3)",
+   "p07": "IUPAC Chemistry International 2005, on Balasubramaniam's Delhi pillar work. https://old.iupac.org/publications/ci/2005/2706/3_veazey.html (full text; society magazine; Pass 3)",
+   "p08": "Seymour, L.M. et al. 2023. Science Advances (Roman concrete hot mixing). https://ui.adsabs.harvard.edu/abs/2023SciA....9D1602S (abstract; peer-reviewed article; Pass 3)",
+   "p09": "Wikipedia, Lycurgus Cup. https://en.wikipedia.org/wiki/Lycurgus_Cup (full text; encyclopedia; Pass 3)",
+   "p10": "ISIS Neutron and Muon Source, First synthetic pigment. https://www.isis.stfc.ac.uk/science-highlights/first-synthetic-pigment/ (full text; institutional page; Pass 3)",
+   "p11": "Arnold, D.E. et al. 2008. Antiquity 82:151-164 (Maya blue). https://www.cambridge.org/core/journals/antiquity/article/abs/first-direct-evidence-for-the-production-of-maya-blue-rediscovery-of-a-technology/7C2ECE8C12BFC7332C906FDDCE76751B (abstract; peer-reviewed article; Pass 3)",
+   "p12": "MIT News 1999 on Hosler, Burkett & Tarkanian, Science. https://news.mit.edu/1999/rubber-0714 (full text; university news; Pass 3)",
+   "p13": "Freeth, T. et al. 2021. Scientific Reports (Antikythera cosmos). https://pmc.ncbi.nlm.nih.gov/articles/PMC7955085 (full text; peer-reviewed article; Pass 3)",
+   "p14": "Archaeology magazine 2014 on Carman & Evans. https://archaeology.org/news/2014/12/01/141201-antikythera-mechanism-eclipses (full text; popular science magazine; Pass 3)",
+   "p15": "Wikipedia, Su Song. https://en.wikipedia.org/wiki/Su_Song (full text; encyclopedia; Pass 3)",
+   "p16": "Wikipedia, Ismail al-Jazari. https://en.wikipedia.org/wiki/Ismail_al-Jazari (full text; encyclopedia; Pass 3)",
+   "p17": "UNESCO World Heritage 1506, The Persian Qanat. https://whc.unesco.org/en/list/1506 (full text; institutional page; Pass 3)",
+   "p18": "Evans, D. et al. 2007. PNAS 104:14277 (Angkor). https://pmc.ncbi.nlm.nih.gov/articles/PMC1964867 (full text; peer-reviewed article; Pass 3)",
+   "p19": "Erickson, C. Expedition magazine (Penn Museum), raised fields. https://www.penn.museum/sites/expedition/raised-field-agriculture-in-the-lake-titicaca-basin/ (full text; museum magazine; Pass 3)",
+   "p20": "Schmidt, M.J. et al. 2023. Science Advances (Amazonian dark earth). https://ui.adsabs.harvard.edu/abs/2023SciA....9H8499S (abstract; peer-reviewed article; Pass 3)",
+   "p21": "Harvard Gazette 2017 on Medrano and Urton. https://news.harvard.edu/gazette/story/2017/08/a-students-mines-voices-from-the-incan-past (full text; university news; Pass 3)",
+   "p22": "Finney, B. 1976 voyage account (Hokulea archive). https://archive.hokulea.com/holokai/1976/ben_finney.html (full text; participant account; Pass 3)",
+   "p23": "Royal Society 2011, Mysteries of the Viking sunstone. https://royalsociety.org/news/2011/mysteries-of-the-viking-sunstone/ (full text; society news; Pass 3)",
+   "p24": "NOVA expert Q&A on Inca masonry (J.-P. Protzen). https://www.pbs.org/wgbh/nova/inca1/qanda.html (full text; broadcaster Q&A with scholar; Pass 3)",
+   "p25": "University of Amsterdam on Fall et al. 2014, PRL. https://iop.uva.nl/content/news/2014/00/prl-egyptian-pyramids.html (full text; university news; Pass 3)",
+   "p26": "Stanford CCRMA Chavin acoustics project. https://ccrma.stanford.edu/groups/chavin/project.html (full text; research project page; Pass 3)",
+   "p27": "Wikipedia, Baghdad Battery. https://en.wikipedia.org/wiki/Baghdad_Battery (full text; encyclopedia; Pass 3)",
+   "p28": "Wikipedia, Dendera light. https://en.wikipedia.org/wiki/Dendera_light (full text; encyclopedia; Pass 3)",
+   "p29": "Wikipedia, Greek fire. https://en.wikipedia.org/wiki/Greek_fire (full text; encyclopedia; Pass 3)",
+   "p30": "Rorres, C. Burning mirrors legend (NYU). https://math.nyu.edu/Archimedes/Mirrors/legend/legend.html (full text; academic web page; Pass 3)",
+   "p31": "MIT 2.009 2005 burning-mirror test. https://web.mit.edu/2.009_gallery/www/2005_other/archimedes/10_ArchimedesResult.html (full text; university course page; Pass 3)"
+  }
+ ],
+ "relations": [
+  {
+   "from": "AT-01",
+   "to": "AT-30",
+   "type": "documented transmission",
+   "basis": "Indian steel named as benchmark and comparison in Islamic texts",
+   "sources": "S07"
+  },
+  {
+   "from": "AT-01",
+   "to": "Adulis trade (Periplus)",
+   "type": "documented transmission",
+   "basis": "Indian iron and steel shipped to Adulis, 1st c. CE",
+   "sources": "S01"
+  },
+  {
+   "from": "AT-28",
+   "to": "AT-04",
+   "type": "hypothesised transmission",
+   "basis": "Crucible ingots via the Volga (Williams); disputed, no provenance link",
+   "sources": "S08; S09"
+  },
+  {
+   "from": "AT-28",
+   "to": "AT-01",
+   "type": "parallel development",
+   "basis": "Merv and Akhsiket processes differ from South Indian crucible steel",
+   "sources": "S05; S06; S07"
+  },
+  {
+   "from": "AT-02",
+   "to": "AT-29",
+   "type": "parallel development",
+   "basis": "Bloomery and crucible steel in Sri Lanka",
+   "sources": "S03; S04"
+  },
+  {
+   "from": "AT-02",
+   "to": "AT-01",
+   "type": "possible contribution",
+   "basis": "Juleff: 'may have contributed'",
+   "sources": "S03"
+  },
+  {
+   "from": "AT-38",
+   "to": "AT-03",
+   "type": "parallel development",
+   "basis": "Cast-iron route versus bloomery",
+   "sources": "S33; P03"
+  },
+  {
+   "from": "AT-38",
+   "to": "AT-31",
+   "type": "parallel development",
+   "basis": "Cast-iron route versus bloomery",
+   "sources": "S33; S14"
+  },
+  {
+   "from": "AT-03",
+   "to": "AT-31",
+   "type": "open question",
+   "basis": "Diffusion or independent invention in African iron",
+   "sources": "S16; S14; S17"
+  },
+  {
+   "from": "AT-32",
+   "to": "Mesopotamia/Iran glass",
+   "type": "documented transmission",
+   "basis": "Plant-ash glass beads at Igbo-Ukwu",
+   "sources": "S19"
+  },
+  {
+   "from": "AT-32",
+   "to": "Ile-Ife glass",
+   "type": "documented transmission",
+   "basis": "High-alumina beads at Igbo-Ukwu",
+   "sources": "S19"
+  },
+  {
+   "from": "AT-39",
+   "to": "AT-18",
+   "type": "antecedent",
+   "basis": "Inka adapted Wari khipus",
+   "sources": "S34"
+  },
+  {
+   "from": "AT-35",
+   "to": "AT-21",
+   "type": "architectural comparison",
+   "basis": "Cramp sockets at Ollantaytambo and Pumapunku compared",
+   "sources": "S28"
+  },
+  {
+   "from": "AT-37",
+   "to": "AT-19",
+   "type": "shared domain",
+   "basis": "Pacific non-instrument navigation, separately documented",
+   "sources": "S31; P22"
+  },
+  {
+   "from": "AT-14",
+   "to": "AT-34",
+   "type": "parallel development",
+   "basis": "Independent water-management traditions",
+   "sources": "P17; S22"
+  },
+  {
+   "from": "AT-15",
+   "to": "AT-36",
+   "type": "parallel development",
+   "basis": "Independent water-management traditions",
+   "sources": "P18; S29"
+  },
+  {
+   "from": "AT-11",
+   "to": "AT-12",
+   "type": "shared domain",
+   "basis": "Geared astronomical models, no transmission claimed",
+   "sources": "P13; P15"
+  }
+ ],
+ "disputes": [
+  {
+   "record": "AT-03",
+   "question": "Haya preheating: real and meaningful?",
+   "a": "Schmidt & Avery 1978; Dungworth 1998 'on balance' yes",
+   "b": "Rehder model: about 10 °C only; Eggert 1987 critique",
+   "status": "Leans supported for occurrence; size of effect open"
+  },
+  {
+   "record": "AT-03",
+   "question": "Nok earliest iron date",
+   "a": "Taruga c. 280 BC",
+   "b": "Intini 519-410 BC",
+   "status": "Both reported; radiocarbon plateau limits precision"
+  },
+  {
+   "record": "AT-04",
+   "question": "Are Ulfberht hypereutectoid blades crucible steel?",
+   "a": "Williams 2009: yes, likely imported",
+   "b": "Föll summarising Buchwald, Geibig, Lehmann: bloomery possible, local origin",
+   "status": "Open; needs chemical provenance"
+  },
+  {
+   "record": "AT-01",
+   "question": "Age and end of wootz",
+   "a": "Live Science 2026: 2,500 years, vanished c. 1100",
+   "b": "Alipour & Rehren: textual tradition to 13th c. and later; Konasamudram ingots",
+   "status": "Popular claim unsupported as stated"
+  },
+  {
+   "record": "AT-24",
+   "question": "Could the jar work as a cell, and when is it from?",
+   "a": "Bazes 2026: over 1.4 V tin-air design; 1st c. CE",
+   "b": "Simpson: Sasanian; no use evidence",
+   "status": "Capability shown in one paper; use unsupported"
+  },
+  {
+   "record": "AT-26",
+   "question": "How was Greek fire delivered?",
+   "a": "Haldon: siphon spray, petroleum",
+   "b": "Korres: catapult projectiles",
+   "status": "Siphon reading is majority"
+  },
+  {
+   "record": "AT-34",
+   "question": "Earliest Ma'rib dam",
+   "a": "Vogt/BM: 6th c. BC at latest",
+   "b": "Inscriptions reused after 454/455, so early dates uncertain",
+   "status": "Open"
+  },
+  {
+   "record": "AT-31",
+   "question": "Scale of Meroe iron",
+   "a": "Popular 'Birmingham of Africa'",
+   "b": "Humphris & Scheibner: slag volume not yet reliable",
+   "status": "Scale claim unsupported"
+  }
+ ],
+ "unresolved": [
+  "Where did Ulfberht's hypereutectoid steel come from? Needs trace-element or isotope provenance (AT-04).",
+  "When did crucible steel start in South India? Kodumanal and Mel-Siruvalur evidence is preliminary (AT-01).",
+  "How reliable are early Nok dates given the radiocarbon plateau (AT-03)?",
+  "How much did Haya preheating actually raise blast temperature (AT-03)?",
+  "Where did Akhsiket's surplus steel go (AT-28)?",
+  "What is the earliest Ma'rib dam, given reused inscriptions (AT-34)?",
+  "How do the Igbo-Ukwu deposits relate in sequence (AT-32)?",
+  "Where did Tiwanaku's nickel come from (AT-35)?",
+  "What primary survey supports the Hohokam 700-mile and 100,000-acre figures (AT-36)?",
+  "How exactly did the Inka turn Wari base-five khipus into base ten (AT-39)?",
+  "Will the Bazes tin-air result replicate, and is the jar Parthian or Sasanian (AT-24)?",
+  "What physical wave process does the Marshallese dilep describe (AT-37)?"
+ ],
+ "frontier": [
+  "Trace-element or lead-isotope provenance on Ulfberht blades versus Akhsiket and Merv ingots (would settle AT-04).",
+  "Read the primary Islamic steel texts in edition, not only through Alipour & Rehren (AT-30).",
+  "Open the remaining citation-only sources: Freestone 2007, Heavenly Clockwork, Hill 1974, Keyser 1993, Waitkus 1997 (AT-07, 12, 13, 24, 25).",
+  "Great Zimbabwe construction methods and Mapungubwe gold work (AT-33).",
+  "Pass 5 domains still unworked: acoustics beyond Chavín, optics and lenses, early medicine and surgery tools, textile machinery.",
+  "Descendant-community knowledge for Hohokam (O'odham), Igbo-Ukwu and Great Zimbabwe, which this pass did not assess."
+ ],
+ "bibliography": {
+  "S17": {
+   "cite": "Alpern, S.B. 2005. Did they or didn't they invent it? Iron in sub-Saharan Africa. History in Africa 32.",
+   "short": "Alpern 2005",
+   "url": "https://muse.jhu.edu/article/187874",
+   "access": ""
+  },
+  "S13": {
+   "cite": "Rehder, J.E. & Schmidt, P.R. 1996. Use of preheated air in primitive furnaces: comments on views of Avery and Schmidt. In The Culture and Technology of African Iron Production, 234-239.",
+   "short": "Rehder & Schmidt 1996",
+   "url": "https://core.tdar.org/document/418546/use-of-preheated-air-in-primitive-furnaces-comments-on-views-of-avery-and-schmidt",
+   "access": "citation only; book chapter; Pass 4"
+  },
+  "S18": {
+   "cite": "Okafor, E.E. & Phillips, P. 1992. New 14C ages from Nsukka, Nigeria, and the origins of African metallurgy. Antiquity 66:686-688.",
+   "short": "Okafor & Phillips 1992",
+   "url": "https://www.cambridge.org/core/journals/antiquity/article/new-14c-ages-from-nsukka-nigeria-and-the-origins-of-african-metallurgy/6F55CA184A35436F469A85BF303DF206",
+   "access": "citation only (no abstract); peer-reviewed note; Pass 4"
+  },
+  "S35": {
+   "cite": "Freestone, I., Meeks, N., Sax, M. & Higgitt, C. 2007. The Lycurgus Cup: a Roman nanotechnology. Gold Bulletin 40:270-277.",
+   "short": "Freestone, Meeks, Sax & Higgitt 2007",
+   "url": "https://link.springer.com/article/10.1007/bf03215599",
+   "access": "metadata and references only; peer-reviewed article; Pass 4"
+  },
+  "S36": {
+   "cite": "Needham, J., Wang Ling & Price, D.J. de S. 1960 (2nd ed. 2008, supplement by J.H. Combridge). Heavenly Clockwork. Cambridge University Press.",
+   "short": "Needham, Wang & Price 1960",
+   "url": "https://www.cambridge.org/9780521087162",
+   "access": "publisher description and contents; scholarly monograph; Pass 4"
+  },
+  "S37": {
+   "cite": "Hill, D.R. (tr.) 1974. The Book of Knowledge of Ingenious Mechanical Devices by al-Jazari. Reidel; reviewed in BSOAS 38(1):151-153 (1975).",
+   "short": "Hill 1974",
+   "url": "https://www.cambridge.org/core/product/C59BC7A4F4D5EA8946F8E1F0FF1BB7E8",
+   "access": "citation only (review preview); translation of primary text; Pass 4"
+  },
+  "S38": {
+   "cite": "Keyser, P.T. 1993. The purpose of the Parthian galvanic cells: a first-century A.D. electric battery used for analgesia. Journal of Near Eastern Studies 52:81-98.",
+   "short": "Keyser 1993",
+   "url": "https://zenon.dainst.org/Record/000608941/Description",
+   "access": "citation only; peer-reviewed article; Pass 4"
+  },
+  "S40": {
+   "cite": "Waitkus, W. 1997. Die Texte in den unteren Krypten des Hathortempels von Dendera. Munchner Agyptologische Studien 47.",
+   "short": "Waitkus 1997",
+   "url": "https://zenon.dainst.org/Record/000198182",
+   "access": "citation only; scholarly monograph (text edition); Pass 4"
+  },
+  "S01": {
+   "cite": "Schoff, W.H. (tr.) 1912. The Periplus of the Erythraean Sea, sections 6, 8, 10 (Univ. of Washington Silk Road text).",
+   "short": "Schoff 1912",
+   "url": "https://depts.washington.edu/silkroad/texts/periplus/periplus.html",
+   "access": "full text (translation); primary text in translation; Pass 4"
+  },
+  "S02": {
+   "cite": "Srinivasan, S. & Griffiths, D. 1996. Crucible steel in South India: preliminary investigations on crucibles from some newly identified sites. MRS Proceedings 462:111.",
+   "short": "Srinivasan & Griffiths 1996",
+   "url": "https://www.cambridge.org/core/journals/mrs-online-proceedings-library-archive/article/abs/crucible-steel-in-south-indiapreliminary-investigations-on-crucibles-from-some-newly-identified-sites/0C7F9DB996F0DD5758502D8F62201947",
+   "access": "abstract; peer-reviewed proceedings; Pass 4"
+  },
+  "S03": {
+   "cite": "Juleff, G. 1996. An ancient wind-powered iron smelting technology in Sri Lanka. Nature 379:60-63.",
+   "short": "Juleff 1996",
+   "url": "https://www.nature.com/articles/379060a0",
+   "access": "abstract; peer-reviewed article; Pass 3 and Pass 4"
+  },
+  "S04": {
+   "cite": "Juleff, G. 2015. Crucible steel at Hattota Amune, Sri Lanka, in the first millennium AD: archaeology and contextualisation. Conference paper, NIAS (Exeter repository).",
+   "short": "Juleff 2015",
+   "url": "https://ore.exeter.ac.uk/repository/handle/10871/20522",
+   "access": "abstract; conference paper; Pass 4"
+  },
+  "S05": {
+   "cite": "Feuerbach, A., Merkel, J.F. & Griffiths, D.R. 1996. Production of crucible steel by co-fusion: archaeometallurgical evidence from the ninth-early tenth century at the site of Merv, Turkmenistan. MRS Proceedings 462:105.",
+   "short": "Feuerbach, Merkel & Griffiths 1996",
+   "url": "https://www.cambridge.org/core/product/CC4416D5A26DC57AF4B8557086062E4C",
+   "access": "abstract; peer-reviewed proceedings; Pass 4"
+  },
+  "S06": {
+   "cite": "Rehren, Th. & Papakhristu, O. 2000. Cutting edge technology: the Ferghana process of medieval crucible steel smelting. Metalla 7.2:55-69.",
+   "short": "Rehren & Papakhristu 2000",
+   "url": "https://discovery-pp.ucl.ac.uk/93654/1/Rehren_Cutting_edge_technology_-_the_Ferghana_p.pdf",
+   "access": "full text; peer-reviewed article; Pass 4"
+  },
+  "S07": {
+   "cite": "Alipour, R. & Rehren, Th. 2014. Persian pulad production: Chahak tradition. Journal of Islamic Archaeology 1(2):231-261.",
+   "short": "Alipour & Rehren 2014",
+   "url": "https://discovery.ucl.ac.uk/1462402/1/Alipour%20et%20al.%20Persian%20Pul%C4%81d%20Production%20.pdf",
+   "access": "full text; peer-reviewed article; Pass 4"
+  },
+  "S08": {
+   "cite": "Williams, A. 2009. A metallurgical study of some Viking swords. Gladius 29:121-184.",
+   "short": "Williams 2009",
+   "url": "https://gladius.revistas.csic.es/index.php/gladius/article/download/218/222/226",
+   "access": "full text; peer-reviewed article; Pass 4"
+  },
+  "S09": {
+   "cite": "Foll, H. Iron, Steel and Swords (lecture script, Univ. of Kiel), 11.4.3 Ulfberht swords; cites Stalsberg 2008, Geibig 1991, Buchwald, Lehmann (unpublished).",
+   "short": "Föll, Iron, Steel and Swords (lecture script)",
+   "url": "https://www.tf.uni-kiel.de/matwis/amat/iss/kap_b/backbone/rb_4_3.html",
+   "access": "full text; academic lecture script, not peer-reviewed; Pass 4"
+  },
+  "S10": {
+   "cite": "Chapman, K. 2026. Excerpt from The Age of Alchemy, Live Science, 8 Aug 2026.",
+   "short": "Chapman 2026",
+   "url": "https://www.livescience.com/chemistry/these-were-harder-than-any-other-blades-cut-sharper-and-cost-more-how-ancient-sri-lankans-created-steel-of-legends-by-harnessing-monsoons",
+   "access": "full text; popular book excerpt; Pass 4"
+  },
+  "S11": {
+   "cite": "Schmidt, P. & Avery, D.H. 1978. Complex iron smelting and prehistoric culture in Tanzania. Science 201(4361):1085-1089.",
+   "short": "Schmidt & Avery 1978",
+   "url": "https://scilit.com/publications/e04c725bfe38913545ad19060c9d31cb",
+   "access": "abstract (index record); peer-reviewed article; Pass 4"
+  },
+  "S12": {
+   "cite": "Dungworth, D. 1998. African iron production: a review of recent publications. assemblage 4.",
+   "short": "Dungworth 1998",
+   "url": "https://archaeologydataservice.ac.uk/archives/view/assemblage/html/4/4schmidt.html",
+   "access": "full text; review essay; Pass 4"
+  },
+  "S14": {
+   "cite": "Humphris, J. & Scheibner, T. 2017. A new radiocarbon chronology for ancient iron production in the Meroe region of Sudan. African Archaeological Review 34:377-413.",
+   "short": "Humphris & Scheibner 2017",
+   "url": "https://link.springer.com/article/10.1007/s10437-017-9267-x",
+   "access": "full text; peer-reviewed article; Pass 4"
+  },
+  "S15": {
+   "cite": "Atwood, R. 2011. The Nok of Nigeria. Archaeology magazine, 1 July 2011 (reports Breunig and Rupp).",
+   "short": "Atwood 2011",
+   "url": "https://archaeology.org/issues/online/features/the-nok-of-nigeria/",
+   "access": "full text; popular science magazine; Pass 4"
+  },
+  "S16": {
+   "cite": "Killick, D. 2015. Invention and innovation in African iron-smelting technologies. Cambridge Archaeological Journal 25(1):307-319.",
+   "short": "Killick 2015",
+   "url": "https://www.cambridge.org/core/journals/cambridge-archaeological-journal/article/invention-and-innovation-in-african-ironsmelting-technologies/BAAF3D221ED58DA1B0719E34B13934E8",
+   "access": "abstract; peer-reviewed article; Pass 4"
+  },
+  "S19": {
+   "cite": "McIntosh, S.K. 2022. Igbo-Ukwu at 50: a symposium on recent archaeological research and analysis. African Archaeological Review 39(4):369-385.",
+   "short": "McIntosh 2022",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9640786",
+   "access": "full text; peer-reviewed article; Pass 4"
+  },
+  "S20": {
+   "cite": "Apley, A. 2001. Igbo-Ukwu (ca. 9th century). Heilbrunn Timeline of Art History, Metropolitan Museum of Art.",
+   "short": "Apley 2001",
+   "url": "https://www.metmuseum.org/en/essays/igbo-ukwu-ca-9th-century",
+   "access": "full text; museum essay; Pass 4"
+  },
+  "S21": {
+   "cite": "Chirikure, S., Pollard, M., Manyanga, M. & Bandama, F. 2013. A Bayesian chronology for Great Zimbabwe: re-threading the sequence of a vandalised monument. Antiquity 87(337):854-872.",
+   "short": "Chirikure, Pollard, Manyanga & Bandama 2013",
+   "url": "https://www.cambridge.org/core/journals/antiquity/article/abs/bayesian-chronology-for-great-zimbabwe-rethreading-the-sequence-of-a-vandalised-monument/0BFAF99EA338FB35BE0056D50BD8BF65",
+   "access": "abstract; peer-reviewed article; Pass 4"
+  },
+  "S22": {
+   "cite": "Vogt, B. Der aktuelle Forschungsstand zum Grossen Damm von Marib, Jemen, nach der Winterkampagne 2005/2006. Zeitschrift fur Archaologie Aussereuropaischer Kulturen 2:121-141 (vol. 2007, published online 2023).",
+   "short": "Vogt 2007",
+   "url": "https://publications.dainst.org/journals/zaak/article/view/4186",
+   "access": "abstract; peer-reviewed article; Pass 4"
+  },
+  "S23": {
+   "cite": "British Museum, object 103021 (W_1909-0612-2), Sabaean inscription with curatorial note on Marib irrigation.",
+   "short": "British Museum object 103021",
+   "url": "https://www.britishmuseum.org/collection/object/W_1909-0612-2",
+   "access": "full record; museum collection record; Pass 4"
+  },
+  "S24": {
+   "cite": "Zick, M. 2003. Der groesste Damm der antiken Welt. wissenschaft.de, 1 June 2003 (quotes B. Vogt, DAI).",
+   "short": "Zick 2003",
+   "url": "https://www.wissenschaft.de/allgemein/der-groesste-damm-der-antiken-welt/",
+   "access": "full text; popular science report; Pass 4"
+  },
+  "S25": {
+   "cite": "Harrower, M.J. 2016. Dams and irrigation in ancient Arabia. Encyclopaedia of the History of Science, Technology, and Medicine in Non-Western Cultures (Springer).",
+   "short": "Harrower 2016",
+   "url": "https://link.springer.com/referenceworkentry/10.1007/978-94-007-7747-7_9119",
+   "access": "excerpt; scholarly encyclopedia; Pass 4"
+  },
+  "S26": {
+   "cite": "Lechtman, H. 1996. El bronce y el horizonte medio. Boletin del Museo del Oro 41.",
+   "short": "Lechtman 1996",
+   "url": "https://publicaciones.banrepcultural.org/index.php/bmo/article/download/6918/7163/14025",
+   "access": "full text; peer-reviewed article; Pass 4"
+  },
+  "S27": {
+   "cite": "Lechtman, H. & Macfarlane, A.W. 2005. La metalurgia del bronce en los Andes Sur Centrales: Tiwanaku y San Pedro de Atacama. Estudios Atacamenos 30:7-27.",
+   "short": "Lechtman & Macfarlane 2005",
+   "url": "https://www.redalyc.org/pdf/315/31503002.pdf",
+   "access": "full text; peer-reviewed article; Pass 4"
+  },
+  "S28": {
+   "cite": "Protzen, J.-P. & Nair, S. 2013. The Stones of Tiahuanaco. Cotsen Institute Monograph 75.",
+   "short": "Protzen & Nair 2013",
+   "url": "https://escholarship.org/content/qt2192r04f/qt2192r04f.pdf",
+   "access": "full text (first 100k characters read); scholarly monograph; Pass 4"
+  },
+  "S29": {
+   "cite": "American Society of Civil Engineers. Hohokam Canal System, historic civil engineering landmark page.",
+   "short": "ASCE Hohokam landmark page",
+   "url": "https://www.asce.org/about-civil-engineering/history-and-heritage/historic-landmarks/hohokam-canal-system",
+   "access": "full text; professional society page; Pass 4"
+  },
+  "S30": {
+   "cite": "Schroeder, A.H. 1943. Prehistoric canals in the Salt River Valley, Arizona. American Antiquity 8(4):380-386.",
+   "short": "Schroeder 1943",
+   "url": "https://www.cambridge.org/core/journals/american-antiquity/article/prehistoric-canals-in-the-salt-river-valley-arizona/4671355E3D6F2DD115A29FC801B69D30",
+   "access": "first-page extract; peer-reviewed article; Pass 4"
+  },
+  "S31": {
+   "cite": "Genz, J., Aucan, J., Merrifield, M., Finney, B., Joel, K. & Kelen, A. 2009. Wave navigation in the Marshall Islands: comparing indigenous and Western scientific knowledge of the ocean. Oceanography 22(2):234-245.",
+   "short": "Genz, Aucan, Merrifield, Finney, Joel & Kelen 2009",
+   "url": "https://data-ww3.ifremer.fr/BIB/Genz_etal_OCEANOGRAPHY2009.pdf",
+   "access": "full text; peer-reviewed article; Pass 4"
+  },
+  "S32": {
+   "cite": "Smith, C. 2021. The unique seafaring charts of the Marshall Islands. Library of Congress, Worlds Revealed blog, 17 Nov 2021.",
+   "short": "Smith 2021",
+   "url": "https://blogs.loc.gov/maps/2021/11/the-unique-seafaring-charts-of-the-marshall-islands/",
+   "access": "full text; institutional blog; Pass 4"
+  },
+  "S33": {
+   "cite": "Han Rubin & Chen Jianli. Casting iron in ancient China (PDF hosted by Peking University School of Archaeology; venue and year not stated in the file).",
+   "short": "Han & Chen, Casting iron in ancient China",
+   "url": "https://archaeology.pku.edu.cn/2013Casting-iron-in-ancient-China.pdf",
+   "access": "full text; scholarly chapter, venue unconfirmed; Pass 4"
+  },
+  "S34": {
+   "cite": "Urton, G. 2014. From Middle Horizon cord-keeping to the rise of Inka khipus in the central Andes. Antiquity 88(339):205-221.",
+   "short": "Urton 2014",
+   "url": "https://www.cambridge.org/core/journals/antiquity/article/abs/from-middle-horizon-cordkeeping-to-the-rise-of-inka-khipus-in-the-central-andes/04964C31803194A5EA0F1565617F00C9",
+   "access": "abstract; peer-reviewed article; Pass 4"
+  },
+  "S39": {
+   "cite": "Bazes, A. 2026. The Baghdad battery: experimental verification of a 2,000-year-old device capable of driving visible and useful electrochemical reactions at over 1.4 volts. Sino-Platonic Papers 377.",
+   "short": "Bazes 2026",
+   "url": "https://sino-platonic.org/complete/spp377_baghdad_battery.pdf",
+   "access": "full text; occasional-paper series (editorial review); Pass 4"
+  },
+  "S41": {
+   "cite": "Northern Arizona University, The Hidden Harm of Pseudoscience (museum studies), item 6358: Dendera Light, Hathor Temple Crypt 1-C south wall.",
+   "short": "NAU image record 6358",
+   "url": "https://ac.nau.edu/omeka-s/s/the-hidden-harm-of-pseudoscience/item/6358",
+   "access": "full record; university catalogue record (student-curated); Pass 4"
+  },
+  "S42": {
+   "cite": "Haldon, J. 2006. 'Greek fire' revisited: current and recent research. In E. Jeffreys (ed.), Byzantine Style, Religion and Civilization (CUP), introduction as reposted by Medievalists.net.",
+   "short": "Haldon 2006",
+   "url": "https://www.medievalists.net/2017/09/greek-fire-revisited-current-recent-research/",
+   "access": "introduction only; book chapter; Pass 4"
+  },
+  "P01": {
+   "cite": "Reibold, M. et al. 2006. Carbon nanotubes in an ancient Damascus sabre. Nature 444:286.",
+   "short": "Reibold et al. 2006",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/17108950/",
+   "access": "abstract; peer-reviewed article; Pass 3"
+  },
+  "P02": {
+   "cite": "Jaikishan, S., Desai, P. & Rehren, Th. 2021. Advances in Archaeomaterials (Konasamudram ingot hoard).",
+   "short": "Jaikishan, Desai & Rehren 2021",
+   "url": "https://doaj.org/article/22168632c70c477ebd719802be7e8c17",
+   "access": "abstract; peer-reviewed article; Pass 3"
+  },
+  "P03": {
+   "cite": "Miller, D.E. & van der Merwe, N.J. 1994. Early metal working in sub-Saharan Africa: a review of recent research. Journal of African History.",
+   "short": "Miller & van der Merwe 1994",
+   "url": "https://www.cambridge.org/core/journals/journal-of-african-history/article/abs/early-metal-working-in-subsaharan-africa-a-review-of-recent-research/64A702CBB43803F07F9E9276D547B962",
+   "access": "abstract; peer-reviewed review; Pass 3"
+  },
+  "P04": {
+   "cite": "Wikipedia, Nok iron smelting.",
+   "short": "Wikipedia, Nok iron smelting",
+   "url": "https://en.wikipedia.org/wiki/Nok_Iron_Smelting",
+   "access": "full text; encyclopedia; Pass 3"
+  },
+  "P05": {
+   "cite": "Eggert, M.K.H. 1987. On the alleged complexity of early and recent iron smelting in Africa (tDAR citation).",
+   "short": "Eggert 1987",
+   "url": "https://core.tdar.org/document/415465/on-the-alleged-complexity-of-early-and-recent-iron-smelting-in-africa-further-comments-on-the-preheating-hypothesis",
+   "access": "citation only; peer-reviewed article; Pass 3"
+  },
+  "P06": {
+   "cite": "Kucypera, P. & Hosek, J. 2014. Fasciculi Archaeologiae Historicae 27.",
+   "short": "Kucypera & Hosek 2014",
+   "url": "https://journals.iaepan.pl/fah/article/view/1470",
+   "access": "article page; peer-reviewed article; Pass 3"
+  },
+  "P07": {
+   "cite": "IUPAC Chemistry International 2005, on Balasubramaniam's Delhi pillar work.",
+   "short": "IUPAC Chemistry International 2005",
+   "url": "https://old.iupac.org/publications/ci/2005/2706/3_veazey.html",
+   "access": "full text; society magazine; Pass 3"
+  },
+  "P08": {
+   "cite": "Seymour, L.M. et al. 2023. Science Advances (Roman concrete hot mixing).",
+   "short": "Seymour et al. 2023",
+   "url": "https://ui.adsabs.harvard.edu/abs/2023SciA....9D1602S",
+   "access": "abstract; peer-reviewed article; Pass 3"
+  },
+  "P09": {
+   "cite": "Wikipedia, Lycurgus Cup.",
+   "short": "Wikipedia, Lycurgus Cup",
+   "url": "https://en.wikipedia.org/wiki/Lycurgus_Cup",
+   "access": "full text; encyclopedia; Pass 3"
+  },
+  "P10": {
+   "cite": "ISIS Neutron and Muon Source, First synthetic pigment.",
+   "short": "ISIS, First synthetic pigment",
+   "url": "https://www.isis.stfc.ac.uk/science-highlights/first-synthetic-pigment/",
+   "access": "full text; institutional page; Pass 3"
+  },
+  "P11": {
+   "cite": "Arnold, D.E. et al. 2008. Antiquity 82:151-164 (Maya blue).",
+   "short": "Arnold et al. 2008",
+   "url": "https://www.cambridge.org/core/journals/antiquity/article/abs/first-direct-evidence-for-the-production-of-maya-blue-rediscovery-of-a-technology/7C2ECE8C12BFC7332C906FDDCE76751B",
+   "access": "abstract; peer-reviewed article; Pass 3"
+  },
+  "P12": {
+   "cite": "MIT News 1999 on Hosler, Burkett & Tarkanian, Science.",
+   "short": "MIT News 1999 on Hosler, Burkett & Tarkanian, Science",
+   "url": "https://news.mit.edu/1999/rubber-0714",
+   "access": "full text; university news; Pass 3"
+  },
+  "P13": {
+   "cite": "Freeth, T. et al. 2021. Scientific Reports (Antikythera cosmos).",
+   "short": "Freeth et al. 2021",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7955085",
+   "access": "full text; peer-reviewed article; Pass 3"
+  },
+  "P14": {
+   "cite": "Archaeology magazine 2014 on Carman & Evans.",
+   "short": "Archaeology magazine 2014 on Carman & Evans",
+   "url": "https://archaeology.org/news/2014/12/01/141201-antikythera-mechanism-eclipses",
+   "access": "full text; popular science magazine; Pass 3"
+  },
+  "P15": {
+   "cite": "Wikipedia, Su Song.",
+   "short": "Wikipedia, Su Song",
+   "url": "https://en.wikipedia.org/wiki/Su_Song",
+   "access": "full text; encyclopedia; Pass 3"
+  },
+  "P16": {
+   "cite": "Wikipedia, Ismail al-Jazari.",
+   "short": "Wikipedia, Ismail al-Jazari",
+   "url": "https://en.wikipedia.org/wiki/Ismail_al-Jazari",
+   "access": "full text; encyclopedia; Pass 3"
+  },
+  "P17": {
+   "cite": "UNESCO World Heritage 1506, The Persian Qanat.",
+   "short": "UNESCO WHC 1506",
+   "url": "https://whc.unesco.org/en/list/1506",
+   "access": "full text; institutional page; Pass 3"
+  },
+  "P18": {
+   "cite": "Evans, D. et al. 2007. PNAS 104:14277 (Angkor).",
+   "short": "Evans et al. 2007",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1964867",
+   "access": "full text; peer-reviewed article; Pass 3"
+  },
+  "P19": {
+   "cite": "Erickson, C. Expedition magazine (Penn Museum), raised fields.",
+   "short": "Erickson, Expedition (Penn Museum)",
+   "url": "https://www.penn.museum/sites/expedition/raised-field-agriculture-in-the-lake-titicaca-basin/",
+   "access": "full text; museum magazine; Pass 3"
+  },
+  "P20": {
+   "cite": "Schmidt, M.J. et al. 2023. Science Advances (Amazonian dark earth).",
+   "short": "Schmidt et al. 2023",
+   "url": "https://ui.adsabs.harvard.edu/abs/2023SciA....9H8499S",
+   "access": "abstract; peer-reviewed article; Pass 3"
+  },
+  "P21": {
+   "cite": "Harvard Gazette 2017 on Medrano and Urton.",
+   "short": "Harvard Gazette 2017 on Medrano and Urton",
+   "url": "https://news.harvard.edu/gazette/story/2017/08/a-students-mines-voices-from-the-incan-past",
+   "access": "full text; university news; Pass 3"
+  },
+  "P22": {
+   "cite": "Finney, B. 1976 voyage account (Hokulea archive).",
+   "short": "Finney 1976 voyage account",
+   "url": "https://archive.hokulea.com/holokai/1976/ben_finney.html",
+   "access": "full text; participant account; Pass 3"
+  },
+  "P23": {
+   "cite": "Royal Society 2011, Mysteries of the Viking sunstone.",
+   "short": "Royal Society 2011, Mysteries of the Viking sunstone",
+   "url": "https://royalsociety.org/news/2011/mysteries-of-the-viking-sunstone/",
+   "access": "full text; society news; Pass 3"
+  },
+  "P24": {
+   "cite": "NOVA expert Q&A on Inca masonry (J.-P. Protzen).",
+   "short": "NOVA Q&A with Protzen",
+   "url": "https://www.pbs.org/wgbh/nova/inca1/qanda.html",
+   "access": "full text; broadcaster Q&A with scholar; Pass 3"
+  },
+  "P25": {
+   "cite": "University of Amsterdam on Fall et al. 2014, PRL.",
+   "short": "Univ. of Amsterdam on Fall et al. 2014",
+   "url": "https://iop.uva.nl/content/news/2014/00/prl-egyptian-pyramids.html",
+   "access": "full text; university news; Pass 3"
+  },
+  "P26": {
+   "cite": "Stanford CCRMA Chavin acoustics project.",
+   "short": "Stanford CCRMA Chavín project",
+   "url": "https://ccrma.stanford.edu/groups/chavin/project.html",
+   "access": "full text; research project page; Pass 3"
+  },
+  "P27": {
+   "cite": "Wikipedia, Baghdad Battery.",
+   "short": "Wikipedia, Baghdad Battery",
+   "url": "https://en.wikipedia.org/wiki/Baghdad_Battery",
+   "access": "full text; encyclopedia; Pass 3"
+  },
+  "P28": {
+   "cite": "Wikipedia, Dendera light.",
+   "short": "Wikipedia, Dendera light",
+   "url": "https://en.wikipedia.org/wiki/Dendera_light",
+   "access": "full text; encyclopedia; Pass 3"
+  },
+  "P29": {
+   "cite": "Wikipedia, Greek fire.",
+   "short": "Wikipedia, Greek fire",
+   "url": "https://en.wikipedia.org/wiki/Greek_fire",
+   "access": "full text; encyclopedia; Pass 3"
+  },
+  "P30": {
+   "cite": "Rorres, C. Burning mirrors legend (NYU).",
+   "short": "Rorres, Burning mirrors (NYU)",
+   "url": "https://math.nyu.edu/Archimedes/Mirrors/legend/legend.html",
+   "access": "full text; academic web page; Pass 3"
+  },
+  "P31": {
+   "cite": "MIT 2.009 2005 burning-mirror test.",
+   "short": "MIT 2.009 mirror test 2005",
+   "url": "https://web.mit.edu/2.009_gallery/www/2005_other/archimedes/10_ArchimedesResult.html",
+   "access": "full text; university course page; Pass 3"
+  }
+ }
+}

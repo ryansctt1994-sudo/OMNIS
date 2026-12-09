@@ -12,6 +12,9 @@ sys.path.insert(0, str(HERE))
 
 import build_observatory  # noqa: E402
 import cycles  # noqa: E402
+import frontier  # noqa: E402
+import import_at  # noqa: E402
+import tuning  # noqa: E402
 from validate_kb import validate  # noqa: E402
 
 KB = json.loads((HERE.parent / "kb" / "omnis_kb.json").read_text(encoding="utf-8"))
@@ -136,6 +139,74 @@ class NumberWheel(unittest.TestCase):
     def test_base_thirteen_doubling_is_trapped(self):
         # Roots work modulo 12, which shares the factor 2 with the multiplier.
         self.assertEqual(self.orbit(13), [1, 2, 4, 8])
+
+
+class SpiralOfFifths(unittest.TestCase):
+    """HARMONY-001: which numbers of notes close the circle of fifths well."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.a = tuning.analyse()
+        cls.rows = {r["q"]: r for r in cls.a["attested"]}
+
+    def test_scales_of_5_7_12_53_are_best_for_their_size(self):
+        for q in (5, 7, 12, 53):
+            self.assertTrue(self.rows[q]["best_first_kind"], q)
+
+    def test_the_17_note_gamut_is_the_counter_case(self):
+        self.assertFalse(self.rows[17]["best_first_kind"])
+
+    def test_commas(self):
+        self.assertAlmostEqual(self.a["pythagorean_comma_cents"], 23.46, places=2)
+        self.assertAlmostEqual(self.a["mercator_comma_cents"], 3.615, places=3)
+
+    def test_continued_fraction_of_the_fifth(self):
+        self.assertEqual(self.a["cf"][:10], [0, 1, 1, 2, 2, 3, 1, 5, 2, 23])
+
+
+class Frontier(unittest.TestCase):
+
+    def test_frontier_is_deterministic(self):
+        self.assertEqual(frontier.frontier(KB), frontier.frontier(copy.deepcopy(KB)))
+
+    def test_leads_are_never_existing_threads(self):
+        joined = {frozenset((e["a"], e["b"])) for e in KB["edges"]}
+        for lead in frontier.frontier(KB)["leads"]:
+            self.assertNotIn(frozenset((lead["a"], lead["b"])), joined)
+
+    def test_realm_pair_count(self):
+        st = frontier.frontier(KB)["stats"]
+        n = len(frontier.frontier(KB)["realms"])
+        self.assertEqual(st["realm_pairs"], n * (n - 1) // 2)
+
+
+class RecoveredArchives(unittest.TestCase):
+
+    @classmethod
+    def setUpClass(cls):
+        src = HERE.parent / "kb" / "sources"
+        cls.cp = json.loads((src / "at_cp002.json").read_text(encoding="utf-8"))
+        cls.ca = json.loads((src / "creature_audit_002.json").read_text(encoding="utf-8"))
+
+    def test_checkpoint_has_39_records(self):
+        self.assertEqual(len(self.cp["records"]), 39)
+
+    def test_at_merge_is_idempotent(self):
+        # The KB already holds the merge, so merging again must change nothing.
+        kb = copy.deepcopy(KB)
+        added, _, edges = import_at.merge(kb, self.cp)
+        self.assertEqual((added, edges), (0, 0))
+        self.assertEqual(kb, KB)
+
+    def test_creature_register_has_103_records(self):
+        self.assertEqual(len(self.ca["records"]), 103)
+        self.assertEqual(len(self.ca["records"]), len({r["omn_id"] for r in self.ca["records"]}))
+
+    def test_creature_kb_links_resolve(self):
+        ids = {n["id"] for n in KB["nodes"]}
+        for r in self.ca["records"]:
+            if r["kb_node"]:
+                self.assertIn(r["kb_node"], ids)
 
 
 if __name__ == "__main__":

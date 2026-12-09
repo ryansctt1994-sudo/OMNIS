@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>OMNIS Mythos Laboratory</title>
-<meta name="claude:search" content="Four live experiments where mythology meets mathematics: a chart showing that ancient calendar cycles such as the Metonic and Saros sit on the frontier of best possible approximations, a generator of the geometric hallucination patterns the visual cortex produces, a sunflower seed spiral with an adjustable divergence angle, and a digital-root wheel that shows why doubling skips 3, 6 and 9. Sliders and presets drive each drawing.">
+<meta name="claude:search" content="Seven live experiments where mythology meets mathematics: a hand-cranked Antikythera mechanism with its Metonic and Saros spirals, a spiral of stacked musical fifths you can listen to, sand settling on a vibrating Chladni plate, a chart showing that ancient calendar cycles such as the Metonic and Saros sit on the frontier of best possible approximations, a generator of the geometric hallucination patterns the visual cortex produces, a sunflower seed spiral with an adjustable divergence angle, and a digital-root wheel that shows why doubling skips 3, 6 and 9. Sliders and presets drive each drawing.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
@@ -39,13 +39,16 @@ td.n{text-align:right;white-space:nowrap}
     <h1>OMNIS Mythos Laboratory</h1>
     <p>Experiments where the sky, the eye, the seed head and the number wheel are run, not just described. Every drawing is computed live in this page.</p>
   </div>
-  <nav><a class="btn" href="index.html">Atlas</a></nav>
+  <nav><a class="btn" href="index.html">Atlas</a><a class="btn" href="frontier.html">Frontier</a><a class="btn" href="bestiary.html">Bestiary</a></nav>
 </header>
 <nav class="tabs" aria-label="Experiments">
   <a class="btn" href="#cycles">Calendar cycles</a>
   <a class="btn" href="#form">Form constants</a>
   <a class="btn" href="#phyllotaxis">Golden angle</a>
   <a class="btn" href="#numbers">Number wheel</a>
+  <a class="btn" href="#antikythera">Antikythera</a>
+  <a class="btn" href="#fifths">Spiral of fifths</a>
+  <a class="btn" href="#chladni">Chladni plate</a>
 </nav>
 
 <section class="exp" id="x-cycles">
@@ -111,7 +114,53 @@ td.n{text-align:right;white-space:nowrap}
     <p class="readout">The famous Tesla line about 3, 6 and 9 has no located primary source. The arithmetic needs no borrowed authority.</p>
   </div>
 </section>
-<footer class="foot">OMNIS Mythos Laboratory, Discovery Sweep 001. Lanes as in the Atlas: what is computed here is evidence; what it is said to mean is marked as interpretation or speculation.</footer>
+
+<section class="exp" id="x-antikythera">
+  <div class="fig" id="akfig"><svg id="aksvg" role="img" aria-label="Antikythera mechanism dials: front zodiac with Sun and Moon, back Metonic and Saros spirals"></svg></div>
+  <div class="side">
+    <h2>Turn the Antikythera crank</h2>
+    <p>One turn of the main wheel is one year. The front shows the Sun and the Moon on the zodiac; the back counts months on two spirals: 235 cells in 5 turns (the Metonic cycle) and 223 cells in 4 turns (the Saros eclipse cycle). Both numbers are convergent cycles, so the crank is turning the same arithmetic as the calendar chart.</p>
+    <div class="ctl"><label for="akday">Days since the start of a Saros <span id="akdayv"></span></label><input type="range" id="akday" min="0" max="6940" step="1" value="0"></div>
+    <div class="row"><button class="btn primary" type="button" id="akplay" aria-pressed="false">Turn the crank</button><button class="btn" type="button" id="akmonth">+1 month</button><button class="btn" type="button" id="akyear">+1 year</button></div>
+    <div class="big" id="akbig"></div>
+    <p class="readout" id="akread"></p>
+    <p class="readout">Lanes. Evidence: the spirals, their 235 and 223 cells, the 4-year games dial and the 3-turn exeligmos dial survive in the fragments (AT-11, Freeth et al. 2021). The Moon's speed-up comes from a pin-and-slot gear pair (Freeth et al. 2006; not yet opened in this pass). Hypothetical: the planets on the front (AT-11-C2), not drawn here. Computed: the eclipse marks come from modern mean elements and approximate eclipse limits, not from the mechanism's own glyphs.</p>
+  </div>
+</section>
+
+<section class="exp" id="x-fifths">
+  <div class="fig" id="fffig"><svg id="ffsvg" role="img" aria-label="Spiral of stacked fifths around the octave circle"></svg></div>
+  <div class="side">
+    <h2>The circle of fifths does not close</h2>
+    <p>Each step adds a pure fifth (3:2) and folds the result back into one octave, which is the full circle. The spiral never returns to its start. The best places to stop are the continued-fraction convergents of log2(3/2): the same mathematics that fixed the Metonic and Saros cycles.</p>
+    <div class="ctl"><label for="ffn">Fifths stacked <span id="ffnv"></span></label><input type="range" id="ffn" min="1" max="60" step="1" value="12"></div>
+    <div class="row" id="ffpre"></div>
+    <div class="big" id="ffbig"></div>
+    <p class="readout" id="ffread"></p>
+    <div class="row"><button class="btn" type="button" id="ffplay">Hear the gap</button></div>
+    <p class="readout" id="ffaudio">Plays the starting note, then the note reached after the fifths, brought back into the same octave. Quiet sine tones, under two seconds.</p>
+    <div class="scroll"><table><thead><tr><th>Scale</th><th class="n">Notes</th><th>Kind</th><th class="n">Gap, cents</th></tr></thead><tbody id="fftab"></tbody></table></div>
+    <p class="readout">Lanes. Evidence: the arithmetic (tools/tuning.py). Tradition, unchecked: the attributions to Han China, Greece, Jing Fang and Safi al-Din. Finding HARMONY-001.</p>
+  </div>
+</section>
+
+<section class="exp" id="x-chladni">
+  <div class="fig" id="chfig"><canvas id="chcan" role="img" aria-label="Sand gathering on the nodal lines of a vibrating square plate"></canvas></div>
+  <div class="side">
+    <h2>Sound draws its own geometry</h2>
+    <p>Sand on a vibrating plate is thrown off the parts that move and comes to rest on the still lines. Chladni showed the figures in 1787. Here the plate is an idealised square whose modes add two crossed standing waves.</p>
+    <div class="row">
+      <div class="ctl" style="flex:1"><label for="chn">n <span id="chnv"></span></label><input type="range" id="chn" min="1" max="9" step="1" value="3"></div>
+      <div class="ctl" style="flex:1"><label for="chm">m <span id="chmv"></span></label><input type="range" id="chm" min="0" max="9" step="1" value="1"></div>
+    </div>
+    <div class="ctl"><label for="chs">Mixing of the two waves</label><select id="chs"><option value="-1">Opposite: diagonal figures</option><option value="1">Same: cross figures</option></select></div>
+    <div class="row"><button class="btn primary" type="button" id="chgo">Sprinkle again</button></div>
+    <div class="big" id="chbig"></div>
+    <p class="readout" id="chread"></p>
+    <p class="readout">Lanes. Evidence: that sand marks nodal lines (Chladni 1787). Model: the formula is the textbook approximation for a square plate, not an exact free-plate solution (Ritz 1909); real plates bend the lines. Speculation: that such figures underlie sacred geometry (hypothesis geometry-in-the-eye has the better-tested version).</p>
+  </div>
+</section>
+<footer class="foot">OMNIS Mythos Laboratory, Discovery Sweep 001 and Expedition 002. Lanes as in the Atlas: what is computed here is evidence; what it is said to mean is marked as interpretation or speculation.</footer>
 
 <script src="kb.js"></script>
 <script>
@@ -260,8 +309,158 @@ function numbers() {
 }
 for (const id of ["nb", "nm"]) $(id).addEventListener("input", numbers);
 
+
+/* ---------- Antikythera ---------- */
+const P = C.periods, SYN = P.synodic_month, DRA = P.draconic_month, ANO = P.anomalistic_month, YR = P.tropical_year;
+const SIGNS = ["Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo", "Libra", "Scorpio", "Sagittarius", "Capricorn", "Aquarius", "Pisces"];
+const mod = (a, n) => ((a % n) + n) % n;
+// eclipse possibilities in the 223 months of one Saros, from mean elements (epoch: new moon at a node)
+const SOLAR_LIM = 16.5, LUNAR_LIM = 11;
+const nodeDist = d => { const f = mod(d, 180); return Math.min(f, 180 - f); };
+const ECL = [...Array(223).keys()].map(k => ({
+  sun: nodeDist(360 * k * SYN / DRA) < SOLAR_LIM,
+  moon: nodeDist(360 * (k + .5) * SYN / DRA) < LUNAR_LIM}));
+let akTimer = null;
+function antikythera() {
+  const t = +$("akday").value, svg = $("aksvg"), W = svg.clientWidth, H = svg.clientHeight;
+  $("akdayv").textContent = t;
+  if (!W) return;
+  const months = Math.floor(t / SYN), lun = mod(t / SYN, 1);
+  const sunL = mod(360 * t / YR, 360), anom = 360 * t / ANO, eq = 6.289 * Math.sin(anom * Math.PI / 180);
+  const moonL = mod(sunL + 360 * lun + eq, 360);
+  const met = mod(months, 235), sar = mod(months, 223), exe = mod(Math.floor(months / 223), 3), cal = mod(Math.floor(months / 235), 4), games = mod(Math.floor(t / YR), 4);
+  // leave room under each dial for its caption
+  const wide = W > H * 1.2, R = wide ? Math.min(W / 4.3, (H - 60) / 2.1) : Math.min(W / 2.2, (H - 80) / 4.5);
+  const F = wide ? [W * .27, (H - 30) / 2] : [W / 2, 20 + R], B = wide ? [W * .73, (H - 30) / 2] : [W / 2, H - 40 - R * 1.02];
+  const pol = (c, r, deg) => [c[0] + r * Math.cos((deg - 90) * Math.PI / 180), c[1] + r * Math.sin((deg - 90) * Math.PI / 180)];
+  let o = "";
+  // front dial
+  o += `<circle cx="${F[0]}" cy="${F[1]}" r="${R}" fill="var(--deep)" stroke="var(--rule)" stroke-width="2"/>`;
+  for (let i = 0; i < 12; i++) {
+    const [x1, y1] = pol(F, R, i * 30), [x2, y2] = pol(F, R * .78, i * 30), [tx, ty] = pol(F, R * .89, i * 30 + 15);
+    o += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--rule)"/>`;
+    if (R > 120) o += `<text x="${tx}" y="${ty}" dy=".35em" text-anchor="middle" font-size="${R > 180 ? 12 : 10}">${SIGNS[i].slice(0, R > 180 ? 9 : 3)}</text>`;
+  }
+  o += `<circle cx="${F[0]}" cy="${F[1]}" r="${R * .78}" fill="none" stroke="var(--rule)"/>`;
+  const [sx, sy] = pol(F, R * .7, sunL), [mx, my] = pol(F, R * .52, moonL);
+  o += `<line x1="${F[0]}" y1="${F[1]}" x2="${sx}" y2="${sy}" stroke="var(--brass)" stroke-width="3"/><circle cx="${sx}" cy="${sy}" r="${R * .06}" fill="var(--brass)"/>`;
+  o += `<line x1="${F[0]}" y1="${F[1]}" x2="${mx}" y2="${my}" stroke="var(--ink)" stroke-width="2.5"/>`;
+  // moon phase ball: lit fraction from elongation
+  const pr = R * .085, ph = lun * 2 * Math.PI, k = Math.cos(ph), lit = lun < .5 ? 1 : -1;
+  o += `<circle cx="${mx}" cy="${my}" r="${pr}" fill="#0b1f50" stroke="var(--ink)"/>`;
+  o += `<path d="M ${mx} ${my - pr} A ${pr} ${pr} 0 0 ${lit > 0 ? 1 : 0} ${mx} ${my + pr} A ${Math.abs(k) * pr} ${pr} 0 0 ${(k > 0) === (lit > 0) ? 0 : 1} ${mx} ${my - pr}" fill="var(--ink)"/>`;
+  o += `<text x="${F[0]}" y="${F[1] + R + 22}" text-anchor="middle" font-size="13">Front: zodiac, Sun (gold), Moon and its phase</text>`;
+  // back spirals
+  const spiral = (c, r0, r1, turns, cells, cur, label, marks) => {
+    let s = "";
+    const steps = turns * 120;
+    let d = "";
+    for (let i = 0; i <= steps; i++) { const f = i / steps, [x, y] = pol(c, r0 + (r1 - r0) * f, f * turns * 360); d += (i ? "L" : "M") + x.toFixed(1) + " " + y.toFixed(1); }
+    s += `<path d="${d}" fill="none" stroke="var(--rule)" stroke-width="1.2"/>`;
+    if (marks) marks.forEach((m, i) => { if (!m.sun && !m.moon) return; const f = (i + .5) / cells, [x, y] = pol(c, r0 + (r1 - r0) * f, f * turns * 360); s += `<circle cx="${x}" cy="${y}" r="2.6" fill="${m.sun ? "var(--brass)" : "var(--in)"}"/>`; });
+    const f = (cur + .5) / cells, [px, py] = pol(c, r0 + (r1 - r0) * f, f * turns * 360);
+    s += `<line x1="${c[0]}" y1="${c[1]}" x2="${px}" y2="${py}" stroke="var(--ink)" stroke-width="2"/><circle cx="${px}" cy="${py}" r="5" fill="var(--ink)"/>`;
+    s += `<text x="${c[0]}" y="${c[1]}" dy=".35em" text-anchor="middle" font-size="12" style="fill:var(--ink)">${label}</text>`;
+    return s;
+  };
+  const top = [B[0], B[1] - R * .52], bot = [B[0], B[1] + R * .52], rr = R * .47;
+  o += `<rect x="${B[0] - R}" y="${B[1] - R * 1.02}" width="${2 * R}" height="${R * 2.04}" rx="14" fill="var(--deep)" stroke="var(--rule)" stroke-width="2"/>`;
+  o += spiral(top, rr * .25, rr, 5, 235, met, "Metonic", null);
+  o += spiral(bot, rr * .25, rr, 4, 223, sar, "Saros", ECL);
+  o += `<text x="${B[0]}" y="${B[1] + R * 1.02 + 22}" text-anchor="middle" font-size="13">Back: Metonic (235 cells) above, Saros (223) below</text>`;
+  svg.innerHTML = o;
+  const e = ECL[sar], here = lun < .5 ? (e.sun ? "a solar eclipse is possible at this new moon" : "") : (e.moon ? "a lunar eclipse is possible at this full moon" : "");
+  $("akbig").textContent = `Month ${met + 1} of 235 · ${sar + 1} of 223`;
+  $("akread").textContent = `Sun in ${SIGNS[Math.floor(sunL / 30)]} ${(sunL % 30).toFixed(1)}°, Moon in ${SIGNS[Math.floor(moonL / 30)]} ${(moonL % 30).toFixed(1)}° (anomaly correction ${eq >= 0 ? "+" : "−"}${Math.abs(eq).toFixed(1)}°). Games dial year ${games + 1} of 4; exeligmos turn ${exe + 1} of 3; Callippic quarter ${cal + 1} of 4. Eclipse marks on the Saros spiral: ${ECL.filter(m => m.sun).length} solar (gold) and ${ECL.filter(m => m.moon).length} lunar (blue) possibilities in 223 months${here ? "; " + here : ""}.`;
+}
+$("akday").addEventListener("input", antikythera);
+$("akmonth").addEventListener("click", () => { $("akday").value = Math.min(6940, Math.round(+$("akday").value + SYN)); antikythera(); });
+$("akyear").addEventListener("click", () => { $("akday").value = Math.min(6940, Math.round(+$("akday").value + YR)); antikythera(); });
+$("akplay").addEventListener("click", () => {
+  const b = $("akplay");
+  if (akTimer) { clearInterval(akTimer); akTimer = null; b.setAttribute("aria-pressed", "false"); b.textContent = "Turn the crank"; return; }
+  b.setAttribute("aria-pressed", "true"); b.textContent = "Stop";
+  akTimer = setInterval(() => { const v = +$("akday").value + 2; $("akday").value = v > 6940 ? 0 : v; antikythera(); }, matchMedia("(prefers-reduced-motion: reduce)").matches ? 400 : 40);
+});
+
+/* ---------- spiral of fifths ---------- */
+const T = window.OMNIS_TUNING, X5 = T.value;
+const FPRE = [5, 7, 12, 17, 41, 53];
+$("ffpre").innerHTML = FPRE.map(n => `<button class="btn" type="button" data-n="${n}">${n}</button>`).join("");
+$("ffpre").addEventListener("click", e => { const b = e.target.closest("[data-n]"); if (!b) return; $("ffn").value = b.dataset.n; fifths(); });
+const BEST = new Set(T.best_approximations.map(f => +f.split("/")[1]));
+const CONV = new Set(T.convergents.map(f => +f.split("/")[1]));
+$("fftab").innerHTML = T.attested.map(a => `<tr><td>${esc(a.name)}</td><td class="n">${a.q}</td><td>${a.convergent ? "convergent" : a.semiconvergent ? "semiconvergent" : "neither"}${a.best_first_kind ? ", best of its size" : ", not best"}</td><td class="n">${a.comma_cents.toFixed(2)}</td></tr>`).join("");
+function fifths() {
+  const N = +$("ffn").value, svg = $("ffsvg"), W = svg.clientWidth, H = svg.clientHeight;
+  $("ffnv").textContent = N;
+  if (!W) return;
+  const cx = W / 2, cy = H / 2, R = Math.min(W, H) / 2 - 36, r0 = R * .35;
+  const at = (k) => { const a = mod(k * X5, 1) * 360 - 90, r = r0 + (R - r0) * k / Math.max(N, 1); return [cx + r * Math.cos(a * Math.PI / 180), cy + r * Math.sin(a * Math.PI / 180)]; };
+  let o = `<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="var(--rule)"/><circle cx="${cx}" cy="${cy}" r="${r0}" fill="none" stroke="var(--rule)" stroke-dasharray="3 5"/>`;
+  for (let i = 0; i < 12; i++) { const a = (i / 12 * 360 - 90) * Math.PI / 180; o += `<line x1="${cx + r0 * .8 * Math.cos(a)}" y1="${cy + r0 * .8 * Math.sin(a)}" x2="${cx + R * 1.04 * Math.cos(a)}" y2="${cy + R * 1.04 * Math.sin(a)}" stroke="var(--rule)" stroke-width=".7"/>`; }
+  let d = "";
+  for (let k = 0; k <= N; k++) { const [x, y] = at(k); d += (k ? "L" : "M") + x.toFixed(1) + " " + y.toFixed(1); }
+  o += `<path d="${d}" fill="none" stroke="var(--in)" stroke-width="1.4" opacity=".75"/>`;
+  for (let k = 0; k <= N; k++) { const [x, y] = at(k); o += `<circle cx="${x}" cy="${y}" r="${k === 0 || k === N ? 6 : 3.2}" fill="${k === 0 ? "var(--brass)" : k === N ? "var(--sp)" : "var(--ink)"}"/>`; }
+  const [ex, ey] = at(N), [sx0, sy0] = [cx + R * 1.0 * Math.cos(-Math.PI / 2), cy - R];
+  svg.innerHTML = o + `<text x="${cx}" y="${cy - R - 12}" text-anchor="middle" font-size="13">start (gold) · after ${N} fifths (red) · one full circle = one octave</text>`;
+  const p = Math.round(N * X5), gap = 1200 * (N * X5 - p);
+  $("ffbig").textContent = `${N} fifths ≈ ${p} octaves: ${gap >= 0 ? "+" : "−"}${Math.abs(gap).toFixed(2)} cents`;
+  const tag = CONV.has(N) ? "a convergent, and the best stopping place of its size" : BEST.has(N) ? "a semiconvergent, and the best stopping place of its size" : "not a best approximation: some smaller number of fifths closes more nearly";
+  $("ffread").textContent = `${N} is ${tag}. A cent is 1/100 of an equal-tempered semitone; most listeners notice about 5 to 10 cents.`;
+}
+$("ffn").addEventListener("input", fifths);
+let audio = null;
+$("ffplay").addEventListener("click", () => {
+  try {
+    audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+    const N = +$("ffn").value, p = Math.round(N * X5), f0 = 293.66, f1 = f0 * Math.pow(2, N * X5 - p);
+    const beep = (f, at) => { const o = audio.createOscillator(), g = audio.createGain(); o.type = "sine"; o.frequency.value = f; g.gain.setValueAtTime(0, audio.currentTime + at); g.gain.linearRampToValueAtTime(.08, audio.currentTime + at + .05); g.gain.linearRampToValueAtTime(0, audio.currentTime + at + .75); o.connect(g).connect(audio.destination); o.start(audio.currentTime + at); o.stop(audio.currentTime + at + .8); };
+    beep(f0, 0); beep(f1, .85);
+    $("ffaudio").textContent = `Played ${f0.toFixed(2)} Hz, then ${f1.toFixed(2)} Hz.`;
+  } catch (_) { $("ffaudio").textContent = "Sound is not available in this browser frame."; }
+});
+
+/* ---------- Chladni plate ---------- */
+let chGrains = null, chRaf = null;
+function chField(n, m, s) { const PI = Math.PI; return (x, y) => Math.cos(n * PI * x) * Math.cos(m * PI * y) + s * Math.cos(m * PI * x) * Math.cos(n * PI * y); }
+function chladni(reset) {
+  const n = +$("chn").value, m = +$("chm").value, s = +$("chs").value, cv = $("chcan"), {w, h, r} = fit(cv), ctx = cv.getContext("2d");
+  $("chnv").textContent = n; $("chmv").textContent = m;
+  const f = chField(n, m, s), side = Math.min(w, h) - 24 * r, ox = (w - side) / 2, oy = (h - side) / 2;
+  const degenerate = n === m && s === -1;
+  if (reset || !chGrains) { chGrains = []; let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647; for (let i = 0; i < 9000; i++) chGrains.push([rnd(), rnd()]); }
+  const step = () => {
+    const e = 1e-3;
+    for (const g of chGrains) {
+      const v = f(g[0], g[1]), gx = (Math.abs(f(g[0] + e, g[1])) - Math.abs(f(g[0] - e, g[1]))) / (2 * e), gy = (Math.abs(f(g[0], g[1] + e)) - Math.abs(f(g[0], g[1] - e))) / (2 * e);
+      const amp = Math.min(1, Math.abs(v));
+      g[0] = Math.min(1, Math.max(0, g[0] - .004 * gx / (1 + n + m) + (Math.random() - .5) * .01 * amp));
+      g[1] = Math.min(1, Math.max(0, g[1] - .004 * gy / (1 + n + m) + (Math.random() - .5) * .01 * amp));
+    }
+  };
+  const draw = () => {
+    ctx.fillStyle = css("--bg"); ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = "#0b2a6e"; ctx.fillRect(ox, oy, side, side);
+    ctx.strokeStyle = css("--rule"); ctx.strokeRect(ox, oy, side, side);
+    ctx.fillStyle = css("--brass");
+    const sz = Math.max(1.2, r * 1.3);
+    for (const g of chGrains) ctx.fillRect(ox + g[0] * side, oy + g[1] * side, sz, sz);
+  };
+  cancelAnimationFrame(chRaf);
+  if (degenerate) { chGrains = chGrains.map(() => [Math.random(), Math.random()]); draw(); $("chbig").textContent = "This mix cancels itself"; $("chread").textContent = "With n = m, opposite mixing gives zero everywhere: the plate does not move, so the sand never settles. Choose different n and m."; return; }
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce) { for (let i = 0; i < 160; i++) step(); draw(); }
+  else { let k = 0; const run = () => { for (let i = 0; i < 3; i++) step(); draw(); if (++k < 70) chRaf = requestAnimationFrame(run); }; run(); }
+  $("chbig").textContent = `Mode (${n}, ${m}), ${s < 0 ? "opposite" : "same"} mixing`;
+  $("chread").textContent = `In this idealised model the pitch rises with n² + m² = ${n * n + m * m}: higher modes ring higher and draw finer figures. Swapping n and m gives the same pitch, which is why the two waves can mix at all.`;
+}
+for (const id of ["chn", "chm", "chs"]) $(id).addEventListener("input", () => chladni(true));
+$("chgo").addEventListener("click", () => chladni(true));
+
 /* ---------- routing ---------- */
-const DRAW = {cycles, form, phyllotaxis: phyllo, numbers};
+const DRAW = {cycles, form, phyllotaxis: phyllo, numbers, antikythera, fifths, chladni: () => chladni(false)};
 function route() {
   const h = (location.hash || "#cycles").slice(1), key = DRAW[h] ? h : "cycles";
   for (const k of Object.keys(DRAW)) $("x-" + k).classList.toggle("on", k === key);
@@ -273,7 +472,7 @@ function route() {
 let current = route();
 window.addEventListener("hashchange", () => { current = route(); });
 const ro = new ResizeObserver(() => DRAW[current]());
-for (const id of ["cyfig", "nsvg", "pcan", "fseen"]) ro.observe($(id));
+for (const id of ["cyfig", "nsvg", "pcan", "fseen", "aksvg", "ffsvg", "chcan"]) ro.observe($(id));
 }
 </script>
 </body>

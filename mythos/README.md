@@ -9,17 +9,23 @@ Engineering qualification work) and cites none of it as support.
 
 Start here:
 
+- [`EXPEDITION_002.md`](EXPEDITION_002.md): the Living Cosmos expedition:
+  the ancient technology checkpoint and creature audit recovered, the
+  harmony finding, new instruments, and what comes next.
 - [`DISCOVERY_SWEEP_001.md`](DISCOVERY_SWEEP_001.md): what was recovered,
   what was found, what was built, what comes next.
 - [`CHARTER.md`](CHARTER.md): the four lanes (evidence, interpretation,
   tradition, speculation) and the rules that keep them apart.
 - [`findings/CYCLES_001.md`](findings/CYCLES_001.md): ancient calendar
   cycles sit on the mathematical frontier.
+- [`findings/HARMONY_001.md`](findings/HARMONY_001.md): musical scales close
+  the circle of fifths the same way.
 
 ## Open the Observatory
 
-Open `observatory/index.html` (the Atlas) or `observatory/lab.html` (the
-Laboratory) in a browser. They need no server and no build tools: the data
+Open `observatory/index.html` (the Atlas), `observatory/lab.html` (the
+Laboratory), `observatory/frontier.html` (where the knowledge base is thin)
+or `observatory/bestiary.html` (the audited creatures) in a browser. They need no server and no build tools: the data
 is in `observatory/kb.js`.
 
 ## Work on the knowledge base
@@ -42,6 +48,16 @@ speculation lane; a "parallel" whose note claims descent; and a creative
 python3 mythos/tools/cycles.py             # table
 python3 mythos/tools/cycles.py --markdown  # findings table
 python3 mythos/tools/cycles.py --json      # everything
+```
+
+## Other tools
+
+```sh
+python3 mythos/tools/tuning.py --markdown    # HARMONY-001 table
+python3 mythos/tools/frontier.py             # unexplored realm pairs and leads
+python3 mythos/tools/import_at.py parse DIR  # re-read AT Checkpoint 002 files
+python3 mythos/tools/import_at.py merge      # merge it into the KB (idempotent)
+python3 mythos/tools/import_creatures.py DIR # re-read creature audit 002
 ```
 
 Python 3.9 or later, standard library only.

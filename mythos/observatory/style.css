@@ -50,6 +50,8 @@ input[type=range]{accent-color:var(--brass);width:100%;min-height:44px}
 .links button:focus-visible{outline:2px solid var(--brass)}
 .links .dot{margin-top:7px}
 .links .k{color:var(--soft);font-size:13px}
+.verdict{color:var(--ink);font-weight:600;text-decoration:underline wavy var(--sp);text-underline-offset:4px}
+details>summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
 .q{border-left:3px solid var(--brass);padding:4px 0 4px 12px;margin:0 0 10px;color:var(--ink)}
 .sec{font-family:"IBM Plex Sans",sans-serif;font-size:15px;font-weight:600;color:var(--soft);margin:18px 0 6px}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--soft)}

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OMNIS Mythos Frontier</title>
+<meta name="claude:search" content="A map of where the OMNIS Mythos knowledge base is thin: a matrix of the fifteen realms showing which pairs are joined by threads and which are unexplored, research leads computed from the graph, open questions by realm, the queue of subjects whose sources have not been opened, and the disputes and frontier of the ancient technology checkpoint.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+main{padding:8px max(4vw,16px) 40px;display:grid;gap:36px}
+section>p{margin:6px 0 14px;color:var(--soft);max-width:72ch}
+.stats{display:flex;flex-wrap:wrap;gap:10px 28px;margin:14px 0 0}
+.stat b{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:40px;line-height:1}
+.stat span{color:var(--soft);font-size:14px}
+table{border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:6px 8px;border-top:1px solid var(--rule);text-align:left;vertical-align:top}
+th{color:var(--soft);font-weight:600}
+.matrix td,.matrix th{border:1px solid var(--rule);text-align:center;min-width:44px;height:40px;padding:2px}
+.matrix th.r{text-align:right;white-space:nowrap;padding-right:8px}
+.matrix th.c{writing-mode:vertical-rl;transform:rotate(180deg);height:auto;padding:8px 2px;white-space:nowrap}
+.matrix td.gap{outline:2px dashed var(--sp);outline-offset:-5px;color:var(--sp)}
+.matrix td.self{background:transparent;color:transparent}
+.cellbtn{all:unset;cursor:pointer;display:block;width:100%;height:100%;min-height:36px;line-height:36px}
+.cellbtn:focus-visible{outline:2px solid var(--brass)}
+.list{list-style:none;padding:0;margin:0;max-width:900px}
+.list li{border-top:1px solid var(--rule);padding:10px 0}
+.list a{color:var(--ink)}
+.why{display:block;color:var(--soft);font-size:14px}
+.bars{display:grid;grid-template-columns:max-content minmax(0,1fr) max-content;gap:6px 12px;align-items:center;max-width:720px}
+.bar{height:14px;background:var(--in);border-radius:3px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px}
+#detail{min-height:2em}
+</style>
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>The Frontier</h1>
+    <p>Where the knowledge base is thin. Everything on this page is computed from the graph by tools/frontier.py. A lead is a suggestion to investigate, never a thread: it joins the Atlas only after someone checks it and records it in a lane.</p>
+    <div class="stats" id="stats"></div>
+  </div>
+  <nav><a class="btn" href="index.html">Atlas</a><a class="btn" href="lab.html">Laboratory</a><a class="btn" href="bestiary.html">Bestiary</a></nav>
+</header>
+<main>
+  <section aria-labelledby="h-matrix">
+    <h2 id="h-matrix">Bridges between realms</h2>
+    <p>Each cell counts the threads that join two realms. The colour of the number is the strongest lane among them. Dashed red cells are unexplored: no thread joins those realms yet. Select a cell to see its threads.</p>
+    <div class="scroll"><table class="matrix" id="matrix"></table></div>
+    <div id="detail" aria-live="polite"></div>
+  </section>
+  <section aria-labelledby="h-leads">
+    <h2 id="h-leads">Leads</h2>
+    <p>Pairs of subjects with no thread between them that already share two or more neighbours, then pairs in different realms that share three or more distinctive words.</p>
+    <ul class="list" id="leads"></ul>
+  </section>
+  <div class="two">
+    <section aria-labelledby="h-q">
+      <h2 id="h-q">Open questions by realm</h2>
+      <p>How many questions the subjects in each realm leave open.</p>
+      <div class="bars" id="qbars"></div>
+    </section>
+    <section aria-labelledby="h-u">
+      <h2 id="h-u">Verification queue</h2>
+      <p>Subjects written from general knowledge whose sources have not yet been opened. They are reported, not verified.</p>
+      <ul class="list" id="queue"></ul>
+    </section>
+  </div>
+  <section aria-labelledby="h-at">
+    <h2 id="h-at">Ancient technology: disputes and the next pass</h2>
+    <p id="atsrc"></p>
+    <div class="scroll"><table><thead><tr><th>Record</th><th>Question</th><th>Position A</th><th>Position B</th><th>Status</th></tr></thead><tbody id="disputes"></tbody></table></div>
+    <div class="two" style="margin-top:20px">
+      <div><h3>Unresolved</h3><ul class="list" id="unresolved"></ul></div>
+      <div><h3>Frontier for Pass 5</h3><ul class="list" id="pass5"></ul></div>
+    </div>
+  </section>
+</main>
+<footer class="foot">OMNIS Mythos, Expedition 002. Lanes as in the Atlas: chalk evidence, blue interpretation, ochre tradition, red speculation.</footer>
+<script src="kb.js"></script>
+<script>
+{
+const KB = window.OMNIS_KB, FR = window.OMNIS_FRONTIER, AT = window.OMNIS_AT;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+const byId = new Map(KB.nodes.map(n => [n.id, n]));
+const COL = {evidence: "var(--ev)", interpretation: "var(--in)", tradition: "var(--tr)", speculation: "var(--sp)"};
+const link = id => `<a href="index.html#${encodeURIComponent(id)}">${esc(byId.get(id) ? byId.get(id).title : id)}</a>`;
+const s = FR.stats;
+const unchecked = KB.nodes.filter(n => n.checked === "unchecked");
+$("stats").innerHTML = [[s.nodes, "subjects"], [s.edges, "threads"], [s.unexplored_pairs + " of " + s.realm_pairs, "realm pairs unexplored"], [s.leads_total, "leads"], [unchecked.length, "awaiting verification"]]
+  .map(([b, t]) => `<div class="stat"><b>${esc(b)}</b><span>${esc(t)}</span></div>`).join("");
+
+/* matrix */
+const R = FR.realms, cell = new Map(FR.bridges.map(b => [b.a + "|" + b.b, b]));
+const get = (x, y) => cell.get([x, y].sort().join("|"));
+let h = `<thead><tr><th></th>${R.map(r => `<th class="c" scope="col">${esc(r)}</th>`).join("")}</tr></thead><tbody>`;
+for (const x of R) {
+  h += `<tr><th class="r" scope="row">${esc(x)}</th>`;
+  for (const y of R) {
+    if (x === y) { h += `<td class="self" aria-hidden="true"></td>`; continue; }
+    const b = get(x, y), n = b ? b.threads : 0;
+    const bg = n ? `background:color-mix(in srgb,var(--in) ${Math.min(55, 8 + n * 6)}%,transparent)` : "";
+    h += `<td class="${n ? "" : "gap"}" style="${bg}"><button type="button" class="cellbtn" data-x="${esc(x)}" data-y="${esc(y)}" aria-label="${esc(x)} and ${esc(y)}: ${n} thread${n === 1 ? "" : "s"}" style="color:${n ? COL[b.strongest] : "var(--sp)"};font-weight:600">${n || "·"}</button></td>`;
+  }
+  h += "</tr>";
+}
+$("matrix").innerHTML = h + "</tbody>";
+$("matrix").addEventListener("click", e => {
+  const b = e.target.closest(".cellbtn"); if (!b) return;
+  const x = b.dataset.x, y = b.dataset.y;
+  const es = KB.edges.filter(ed => { const A = byId.get(ed.a).realms, B = byId.get(ed.b).realms; return (A.includes(x) && B.includes(y)) || (A.includes(y) && B.includes(x)); });
+  $("detail").innerHTML = `<h3 style="margin:14px 0 6px">${esc(x)} and ${esc(y)}</h3>` + (es.length
+    ? `<ul class="list">${es.map(ed => `<li><span class="dot l-${ed.lane}"></span> ${link(ed.a)} — ${link(ed.b)}<span class="why">${esc(ed.kind)}, ${esc(ed.lane)} · ${esc(ed.note)}</span></li>`).join("")}</ul>`
+    : `<p>No thread joins these realms yet. This is open ground.</p>`);
+});
+
+/* leads */
+$("leads").innerHTML = FR.leads.map(l => `<li>${link(l.a)} and ${link(l.b)}<span class="why">${esc(l.kind)}: ${l.why.map(w => byId.get(w) ? esc(byId.get(w).title) : esc(w)).join(", ")} · ${esc(l.realms.join(", "))}</span></li>`).join("") || "<li>No leads: every candidate is already joined.</li>";
+
+/* questions */
+const qmax = Math.max(1, ...Object.values(FR.questions_by_realm));
+$("qbars").innerHTML = Object.entries(FR.questions_by_realm).sort((a, b) => b[1] - a[1])
+  .map(([r, n]) => `<span>${esc(r)}</span><span class="bar" style="width:${n / qmax * 100}%" aria-hidden="true"></span><span>${n}</span>`).join("");
+
+/* queue */
+$("queue").innerHTML = unchecked.sort((a, b) => a.realms[0].localeCompare(b.realms[0]) || a.title.localeCompare(b.title))
+  .map(n => `<li>${link(n.id)}<span class="why">${esc(n.realms.join(", "))} · ${n.claims.length} claim${n.claims.length === 1 ? "" : "s"}</span></li>`).join("");
+
+/* AT registers */
+$("atsrc").textContent = `From ${AT.source.title}, compiled ${AT.source.compiled}, read from Dropbox ${AT.source.dropbox_folder}. The originals are unchanged.`;
+const rec = t => esc(t).replace(/AT-(\d\d)/g, m => { const n = KB.nodes.find(x => x.origin === m); return n ? `<a href="index.html#${n.id}">${m}</a>` : m; });
+$("disputes").innerHTML = AT.disputes.map(d => `<tr><td>${rec(d.record)}</td><td>${esc(d.question)}</td><td>${esc(d.a)}</td><td>${esc(d.b)}</td><td>${esc(d.status)}</td></tr>`).join("");
+$("unresolved").innerHTML = AT.unresolved.map(u => `<li>${rec(u)}</li>`).join("");
+$("pass5").innerHTML = AT.frontier.map(u => `<li>${rec(u)}</li>`).join("");
+}
+</script>
+</body>
+</html>

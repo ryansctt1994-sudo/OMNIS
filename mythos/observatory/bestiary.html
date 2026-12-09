@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OMNIS Mythos Bestiary</title>
+<meta name="claude:search" content="The register of the OMNIS Creature Atlas: 103 mythic creatures and cryptids with their audit grade, verification level from V0 to V5, source quality and the corrections proposed for each, filterable by level, grade and name.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+main{padding:8px max(4vw,16px) 40px}
+.levels{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+.lv{border:1px solid var(--rule);border-radius:12px;padding:8px 14px;min-width:84px}
+.lv b{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:32px;line-height:1}
+.lv span{color:var(--soft);font-size:13px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px;margin-top:16px}
+.card{border:1px solid var(--rule);border-radius:14px;padding:14px 16px;background:var(--panel);display:flex;flex-direction:column;gap:6px}
+.card h3{font-size:24px}
+.card .id{color:var(--soft);font-size:13px}
+.card p{margin:0;font-size:14px;color:var(--soft)}
+.v{font-variant-numeric:tabular-nums;font-weight:600}
+.cryptid{outline:1px dashed var(--sp);outline-offset:-5px}
+details summary{color:var(--ink);font-size:14px}
+details li{font-size:14px;color:var(--soft);margin:6px 0}
+#count{color:var(--soft);margin:10px 0 0}
+</style>
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>The Bestiary</h1>
+    <p>Every creature in the OMNIS Creature Atlas audit, with how well its record is supported. The grade is about the record's sources, not about whether the creature exists: these are cultural beings, attested in stories, art and texts.</p>
+  </div>
+  <nav><a class="btn" href="index.html">Atlas</a><a class="btn" href="lab.html">Laboratory</a><a class="btn" href="frontier.html">Frontier</a></nav>
+</header>
+<div class="tools">
+  <input type="search" id="q" placeholder="Find a creature" aria-label="Find a creature">
+  <select id="lv" aria-label="Verification level"><option value="">All levels</option></select>
+  <select id="gr" aria-label="Audit grade"><option value="">All grades</option></select>
+  <label><input type="checkbox" id="fix"> With corrections</label>
+</div>
+<main>
+  <div class="levels" id="levels"></div>
+  <p class="readout" style="color:var(--soft);font-size:14px;max-width:80ch">V0 discovery lead · V1 source located · V2 name attested · V3 descriptively supported · V4 every substantive claim cited · V5 cross-validated by independent sources. Dashed red cards are reports of living creatures (cryptids): physical existence unsupported, reports only.</p>
+  <p id="count" aria-live="polite"></p>
+  <div class="cards" id="cards"></div>
+</main>
+<footer class="foot" id="foot"></footer>
+<script src="kb.js"></script>
+<script>
+{
+const B = window.OMNIS_BESTIARY, KB = window.OMNIS_KB;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+const recs = B.records, LV = ["V0", "V1", "V2", "V3", "V4", "V5"];
+const count = k => recs.filter(r => r.v_level === k).length;
+$("levels").innerHTML = LV.map(k => `<div class="lv"><b>${count(k)}</b><span>${k}</span></div>`).join("");
+$("lv").innerHTML += LV.map(k => `<option>${k}</option>`).join("");
+$("gr").innerHTML += [...new Set(recs.map(r => r.grade))].sort().map(g => `<option>${esc(g)}</option>`).join("");
+$("foot").textContent = `${B.source.title}, read from Dropbox ${B.source.dropbox_folder}. ${B.source.note}`;
+function draw() {
+  const q = $("q").value.trim().toLowerCase(), lv = $("lv").value, gr = $("gr").value, fx = $("fix").checked;
+  const show = recs.filter(r => (!q || r.name.toLowerCase().includes(q) || r.omn_id.toLowerCase().includes(q)) && (!lv || r.v_level === lv) && (!gr || r.grade === gr) && (!fx || r.corrections.length));
+  $("count").textContent = `${show.length} of ${recs.length} creatures`;
+  $("cards").innerHTML = show.map(r => `<article class="card${/unsupported/.test(r.physical_existence) ? " cryptid" : ""}">
+    <span class="id">${esc(r.omn_id)} · ${esc(r.original_tier)} · ${esc(r.audit_batch)}</span>
+    <h3>${esc(r.name)}</h3>
+    <p><span class="v">${esc(r.v_level)}</span> · ${esc(r.grade)}</p>
+    <p>${esc(r.source_quality)}; ${esc(r.access)}; authority: ${esc(r.cultural_authority)}</p>
+    ${r.note ? `<p>${esc(r.note)}</p>` : ""}
+    ${r.kb_node ? `<p><a href="index.html#${encodeURIComponent(r.kb_node)}">Open in the Atlas</a></p>` : ""}
+    ${r.corrections.length ? `<details><summary>${r.corrections.length} proposed correction${r.corrections.length === 1 ? "" : "s"}</summary><ul>${r.corrections.map(c => `<li><b>${esc(c.correction_id)}</b> ${esc(c.problem)} → ${esc(c.proposed_fix)} <i>(${esc(c.repair_status || "open")})</i></li>`).join("")}</ul></details>` : ""}
+  </article>`).join("");
+}
+for (const id of ["q", "lv", "gr", "fix"]) $(id).addEventListener("input", draw);
+draw();
+}
+</script>
+</body>
+</html>

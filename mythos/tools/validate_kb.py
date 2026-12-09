@@ -150,7 +150,7 @@ def main(argv):
     print(f"OK: {s['nodes']} nodes, {s['edges']} edges")
     print("  node lanes:", s["node_lanes"])
     print("  edge lanes:", s["edge_lanes"])
-    print("  unchecked nodes (Sweep 001, not yet opened):", s["unchecked"])
+    print("  unchecked nodes (sources not yet opened):", s["unchecked"])
     return 0
 
 

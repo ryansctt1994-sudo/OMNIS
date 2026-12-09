@@ -20,6 +20,8 @@
     <button class="btn primary" id="wander" type="button" aria-pressed="false">Wander</button>
     <button class="btn" id="mystery" type="button">Open a mystery</button>
     <a class="btn" href="lab.html">Laboratory</a>
+    <a class="btn" href="frontier.html">Frontier</a>
+    <a class="btn" href="bestiary.html">Bestiary</a>
   </nav>
 </header>
 <div class="tools">
@@ -34,7 +36,7 @@
 </main>
 <footer class="foot">
   <span id="stats"></span>
-  Lanes follow the OMNIS Mythos Charter: a thread is never stronger than its weakest reason, and a parallel is resemblance, not descent. Nodes marked "unchecked" were written in Discovery Sweep 001 and await a pass that opens their sources.
+  Lanes follow the OMNIS Mythos Charter: a thread is never stronger than its weakest reason, and a parallel is resemblance, not descent. Nodes marked "unchecked" were written from general knowledge and await a pass that opens their sources. Claims from AT Checkpoint 002 carry their V-level (V0 lead to V5 cross-validated).
 </footer>
 <script src="kb.js"></script>
 <script>
@@ -152,10 +154,15 @@ function renderPanel() {
     </div>
     <p class="summary">${esc(n.summary)}</p>
     <h3 class="sec">Claims, each in its lane</h3>
-    <ul class="claims">${n.claims.map(c => `<li><span class="dot l-${c.lane}" title="${LANE_NAME[c.lane]}"></span><span>${esc(c.text)}<span class="src">${LANE_NAME[c.lane]}${c.src ? " · " + esc(c.src) : ""}</span></span></li>`).join("")}</ul>
+    <ul class="claims">${n.claims.map(claimRow).join("")}</ul>
+    ${(n.superseded_claims || []).length ? `<details><summary class="sec">${n.superseded_claims.length} earlier claim${n.superseded_claims.length === 1 ? "" : "s"}, superseded by ${esc(n.superseded_claims[0].superseded_by)}</summary><ul class="claims">${n.superseded_claims.map(claimRow).join("")}</ul></details>` : ""}
     ${n.questions.length ? `<h3 class="sec">Open questions</h3>${n.questions.map(q => `<p class="q">${esc(q)}</p>`).join("")}` : ""}
     <h3 class="sec">${links.length} thread${links.length === 1 ? "" : "s"}</h3>
     <ul class="links">${links.map(x => linkRow(byId.get(x.other), x.e)).join("")}</ul>`;
+}
+function claimRow(c) {
+  const grade = [c.id, c.v, c.verdict ? (c.verdict === "unsupported" ? "Unsupported" : "Disputed") : ""].filter(Boolean).join(" · ");
+  return `<li><span class="dot l-${c.lane}" title="${LANE_NAME[c.lane]}"></span><span>${c.verdict ? `<b class="verdict">${c.verdict === "unsupported" ? "Unsupported:" : "Disputed:"}</b> ` : ""}${esc(c.text)}<span class="src">${LANE_NAME[c.lane]}${grade ? " · " + esc(grade) : ""}${c.src ? " · " + esc(c.src) : ""}${c.note ? " · " + esc(c.note) : ""}</span></span></li>`;
 }
 function linkRow(m, e) {
   const lane = e ? e.lane : m.lane;
