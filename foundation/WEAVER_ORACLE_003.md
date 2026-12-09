@@ -196,3 +196,5 @@ An independent review of the CI logs found what this record had missed. `4eab47f
 - **Corrected in the next commit:** `exit_status` now returns 1 for any executed-inconclusive case, with or without `--require`. Skip-only INCONCLUSIVE groups still need `--require` to fail.
 - No acceptance criterion, deadline or quota changed. The report can no longer be greener than the suite.
 
+**Addendum, `fa0b581` (jobs 147963583443 and 147963583713; logs retained and read).** Both jobs pass. Each records two memory executions, all four PASS. The running tally is **44 executions: 42 PASS, 2 INCONCLUSIVE**. Default runner 20 of 22, reference host 22 of 22. This head carries the gate fix, but no stall occurred, so the fix's behaviour on a real stall is shown only by its unit tests (`test_isolation_status.ExitStatusTests`), not by CI. These are still exploratory observations, not a reliability estimate.
+

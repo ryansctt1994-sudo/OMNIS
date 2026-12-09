@@ -80,6 +80,8 @@ The reference host passes all three groups.
 
 Corrected tally, `01b8d82` to `3d73a23`: 40 memory executions, **38 PASS, 2 INCONCLUSIVE**, both on the default runner. These are exploratory observations, not a reliability estimate.
 
+At `fa0b581` (147963583443 / 147963583713) both jobs pass, at 379/379 with the identity census PASS, and all four memory executions PASS. The running tally is 44 executions: 42 PASS, 2 INCONCLUSIVE.
+
 Raw logs: `integration_001/evidence/ci-job-147943668785-regression-4eab47f-INCONCLUSIVE.log`, `integration_001/evidence/ci-job-1479453079*-49389a7.log`, `ci-job-14795133671*-7b32dda.log`, `ci-job-14795133677*-7b32dda.log`.
 
 ## 5. Qualification status
