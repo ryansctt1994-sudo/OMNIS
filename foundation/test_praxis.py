@@ -9,7 +9,7 @@ import unittest
 from pathlib import Path
 
 import praxis
-from praxis import (ARMS, Budget, FixtureScorer, LiveModel, ResultsLog, ScriptedModel, SyntheticModel,
+from praxis import (ARMS, Budget, FixtureScorer, ResultsLog, ScriptedModel, SyntheticModel,
                     analyse, attempt, blind, check_questions, check_rater_key, check_snapshot, cohen_kappa, digest,
                     freeze, holm, import_judgments, locators, manifest, order, outcomes, paired_bootstrap, public,
                     records, run_experiment, summary)
@@ -148,10 +148,6 @@ class Execution(Harness):
         responses = {'q01/0/agent/main span/0': {'output': 'run this code', 'usage': {'input_tokens': 1, 'output_tokens': 1}}}
         record, _ = attempt('A', self.questions['questions'][0], 0, ScriptedModel(responses), records(self.snapshot), Budget())
         self.assertEqual(record['status'], 'failed')
-
-    def test_live_model_refuses(self):
-        with self.assertRaises(RuntimeError):
-            LiveModel(provider='any')
 
     def test_governed_arm_records_journal(self):
         _, _, _, entries = self.run_all(SyntheticModel(seed=1), runs=1)
@@ -625,7 +621,7 @@ class Records(unittest.TestCase):
                 run_experiment(draft, digest(draft), questions, snapshot, SyntheticModel(), os.path.join(d, 'r'))
 
     def test_code_digest_covers_executed_modules(self):
-        self.assertEqual(set(praxis.CODE_FILES), {'praxis.py', 'execution.py', 'governor.py', 'research.py'})
+        self.assertEqual(set(praxis.CODE_FILES), {'praxis.py', 'praxis_live.py', 'execution.py', 'governor.py', 'research.py'})
 
 
 if __name__ == '__main__':
