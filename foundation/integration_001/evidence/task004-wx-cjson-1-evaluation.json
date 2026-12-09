@@ -1,0 +1,100 @@
+{
+  "profile": "WX-CJSON-1",
+  "readers": {
+    "json.loads (Python default)": {
+      "accepted_reject_vectors": [
+        "X01-float",
+        "X02-float-integral",
+        "X03-exponent",
+        "X04-nan",
+        "X05-infinity",
+        "X06-duplicate-key",
+        "X07-bom",
+        "X09-lone-surrogate",
+        "X10-int-over-safe",
+        "X11-int-under-safe",
+        "X14-dup-key-nested"
+      ],
+      "accepted_when_wrapped_in_object": [
+        "X01-float",
+        "X02-float-integral",
+        "X03-exponent",
+        "X04-nan",
+        "X05-infinity",
+        "X06-duplicate-key",
+        "X09-lone-surrogate",
+        "X10-int-over-safe",
+        "X11-int-under-safe",
+        "X14-dup-key-nested"
+      ],
+      "rejected": 3
+    },
+    "strict_json.load_exact(execution.canonical)": {
+      "accepted_reject_vectors": [],
+      "accepted_when_wrapped_in_object": [
+        "X01-float",
+        "X02-float-integral",
+        "X09-lone-surrogate",
+        "X10-int-over-safe",
+        "X11-int-under-safe"
+      ],
+      "rejected": 14
+    }
+  },
+  "reject_count": 14,
+  "serializers": {
+    "commitments.canonical (journal chain)": {
+      "agree": 18,
+      "diverge": [
+        "V12-key-order-utf16"
+      ]
+    },
+    "evidence.canonical (fingerprint)": {
+      "agree": 18,
+      "diverge": [
+        "V12-key-order-utf16"
+      ]
+    },
+    "execution.canonical (receipts digest)": {
+      "agree": 13,
+      "diverge": [
+        "V09-unicode-literal",
+        "V10-u2028-literal",
+        "V11-del-literal",
+        "V12-key-order-utf16",
+        "V13-key-order-latin1",
+        "V17-unicode-escape-equivalence"
+      ]
+    },
+    "omnis.encode (records.body storage)": {
+      "agree": 10,
+      "diverge": [
+        "V03-scalars",
+        "V04-key-order-ascii",
+        "V05-whitespace-removed",
+        "V12-key-order-utf16",
+        "V13-key-order-latin1",
+        "V14-max-safe-int",
+        "V15-nested",
+        "V16-escaped-key",
+        "V19-receipt-shaped"
+      ]
+    },
+    "reaudit.stored_body (proposals storage)": {
+      "agree": 10,
+      "diverge": [
+        "V03-scalars",
+        "V04-key-order-ascii",
+        "V05-whitespace-removed",
+        "V12-key-order-utf16",
+        "V13-key-order-latin1",
+        "V14-max-safe-int",
+        "V15-nested",
+        "V16-escaped-key",
+        "V19-receipt-shaped"
+      ]
+    }
+  },
+  "valid_count": 19,
+  "vectors_sha256": "c88eacfb89084d9a962b42f8905b145450b4d3d4573481b6f12bc7a4f7fdc9e5"
+}

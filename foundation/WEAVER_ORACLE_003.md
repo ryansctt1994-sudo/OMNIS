@@ -72,11 +72,48 @@ Logs for `01b8d82`: `integration_001/evidence/ci-job-147930073294-regression-01b
 
 The memory evidence at `01b8d82` covers four executions (two per job). In each one, the negative control had zero events, and the positive control had `oom_kill` 1 with `memory.peak` 62136320–62148608 (below the 67108864 limit). The worker reported `child_exit` −9. The stimulus had `oom_kill` 2–3 and `memory.peak` ≤ 62398464, and the reporter finished. In one stimulus run `memory.events.max` was 35378 and the full-pressure total 82859 µs, against 165–242 and ≤ 578 µs in the other three. That variation is recorded, not explained.
 
-The corrective commit that follows `01b8d82` must pass both workflows before Oracle 003 is considered to pass its CI gates. Its results are recorded in the PR and the next revision of this section.
+### 6.1 `7284727` (corrective commit): reference host PASS, default runner FAILED (INCONCLUSIVE stall)
+
+| Head | Job | Suite | Namespace | Aggregate | Combined | Memory verdict |
+|---|---|---|---|---|---|---|
+| `7284727` | regression 147933757174 | **FAILED**: 295 discovered, 284 passed, 10 skipped, **1 failed** (`Inconclusive: stimulus: scope cleanup not confirmed`), 0 errors | 5 of 14 executed: INCONCLUSIVE (expected on this runner) | 57/57 PASS (second execution, same job) | INCONCLUSIVE (needs bwrap) | **INCONCLUSIVE** in the suite; PASS in the second execution |
+| `7284727` | reference host 147933757340 | 295 discovered, 295 passed, 0 skipped | **14/14 PASS** | **57/57 PASS** | **1/1 PASS** | **PASS**, twice |
+
+Logs: `integration_001/evidence/ci-job-147933757174-regression-7284727-FAILED.log` and `ci-job-147933757340-reference-host-7284727.log`.
+
+**Oracle 003 has therefore not passed both CI gates at `7284727`.** `01b8d82` passed both. No criterion, deadline or limit was changed in response. The job is red because the oracle refused to call a stalled run anything but INCONCLUSIVE, which is the behaviour this increment was built to produce.
+
+**Evidence preservation (item 9) worked on a real failure.** The suite step failed with the suite's exit status. The acceptance step still ran. The `regression-evidence-…` artifact (8918 bytes) was uploaded, and the job concluded `failure`. This session could not download the artifact (its storage host is not on this environment's network allowlist), but the suite's full output is in the job log anyway, through `tee`. The artifact was named after the PR's merge commit (`github.sha`). The workflows now use the PR head SHA.
+
+### 6.2 The stall, observed with diagnostics for the first time
+
+Every stimulus run with diagnostics (four executions at `01b8d82`, four at `7284727`). CPU, throttled time and pressure are deltas over the case. `throttled_usec` is summed across CPUs, so it can exceed wall time.
+
+| Job, execution | Outcome | `oom_kill` | `oom` | `max` | CPU s | throttled s | full pressure s | wall s |
+|---|---|---|---|---|---|---|---|---|
+| 147930073294 (`01b8d82`), suite / status | finished / finished | 2 / 3 | 2080 / 12 | 35378 / 242 | 0.37 / 0.10 | 4.69 / 1.18 | 0.083 / 0.001 | 1.90 / 1.62 |
+| 147930073341 (`01b8d82`), suite / status | finished / finished | 3 / 3 | 8 / 8 | 165 / 211 | 0.14 / 0.14 | 1.56 / 1.47 | 0.000 / 0.001 | 1.66 / 1.67 |
+| **147933757174 (`7284727`), suite** | **deadline_exceeded** | **1** | **29016** | **493329** | **5.97** | **19.39** | **1.361** | **29.86** |
+| 147933757174 (`7284727`), status | finished | 2 | 1427 | 24280 | 0.39 | 3.10 | 0.081 | 1.96 |
+| 147933757340 (`7284727`), suite / status | finished / finished | 3 / 4 | 13 / 22 | 296 / 474 | 0.12 / 0.10 | 1.18 / 1.16 | 0.001 / 0.001 | 1.72 / 1.70 |
+
+In the stalled run the worker made no report (`reported: []`). `pids.current` was still 6 at the final sample. `scope_killed` was true, but `unit_gone` was false, so cleanup was not confirmed.
+
+**What this shows (TESTED, from the counters as read):**
+- The stall is a distribution, not a binary. Six of the eight stimulus runs had `oom` 8–22 and CPU ≤ 0.14 s. Two had `oom` 1427–2080 and CPU about 0.4 s, and finished. One had `oom` 29016 with a single kill, and stalled.
+- In the stalled run the scope used 5.97 s of CPU in about 30 s of wall time. That is the whole 20% CPU quota (`CPUQuota=20%` from `SMALL`). Many OOM events with almost no kills means the memory controller hit `memory.max` and the OOM path repeatedly without killing a further victim.
+- `workingset_refault_file`/`anon`, `pgscan`, `pgsteal` and `pgmajfault` were **0 in every run**, the stalled one included.
+
+**What it does not show:**
+- **The file-reclaim/refault hypothesis of §2 is not supported by this run.** If the counters are read correctly, a stall without any refaults, scans or major faults is the outcome §2 said would refute it. The diagnostic counters have no positive control of their own, though: nothing shows the collector would report a non-zero refault. So this is recorded as *not supported*, not as *refuted*.
+- **A second hypothesis, MODELED and not established:** an OOM retry loop throttled by the CPU quota. After the first kill, the survivors keep faulting against `memory.max`. While the previous victim is still exiting, the kernel takes the OOM path without choosing a new victim. That retry work, the victim's exit and the reporter all share a 20% quota, so the scope can spend its whole quota without progress. This fits the CPU-at-quota, high-`oom` and low-`oom_kill` pattern. Nothing here shows the mechanism.
+- **What would discriminate (PROPOSED, not executed):** the same stimulus under the same memory limit with the CPU quota removed or raised, against the 20% quota, under the frozen protocol. The kernel's OOM-victim state is not observable from these counters.
+
+No limit, deadline or quota is changed here. Changing the quota or the deadline to make the stall go away would be the suppression the review rules out.
 
 ## 7. Open
 
-1. Root cause of the stall. This needs a stalled run that has the diagnostics (§2).
+1. Root cause of the stall. A stalled run with diagnostics now exists (§6.2). It does not support the file-reclaim hypothesis, and it suggests a CPU-quota-throttled OOM retry loop (MODELED). Neither is established. A positive control for the diagnostic counters and a CPU-quota arm in the protocol are proposed.
 2. An event-driven workload, replacing the fixed `sleep(1.5)` in `aggregate_memory`. It is proposed but not changed here, so that the existing stimulus stays comparable.
 3. A second, independent host, and the protocol's freeze and run (founder).
 4. The process-mode `setsid` exposure (§4), which is deliberate and documented. Policy: PROCESS_MODE_POLICY_001.md (PROPOSED; founder decision).
