@@ -311,6 +311,35 @@
         "foundation/integration_001/evidence/task010-verification-audit.json"
       ],
       "resolution": "FIXED: pipefail on suite/acceptance since 7284727; shell: bash on the capability step in this commit"
+    },
+    {
+      "id": "CX-SENTINEL-FABRICATION",
+      "title": "Invented, consistent SENTINEL evidence classifies candidate_conforms",
+      "original_project": "OMNIS SENTINEL (PR #10)",
+      "source_version": "OMNIS@4848334 foundation/sentinel.py",
+      "expected_behavior": "A classification reflects observed evidence",
+      "actual_behavior": "A packet and artifacts invented outright classify candidate_conforms; the result carries no signer, time or custody (TESTED)",
+      "reproduction_status": "TESTED (pinned in test_sentinel_custody.CustodyLimitTests)",
+      "omnis_applicability": "Any use of SENTINEL results as evidence",
+      "evidence": [
+        "foundation/test_sentinel_custody.py",
+        "foundation/SENTINEL_CUSTODY_007.md"
+      ],
+      "resolution": "OPEN (B5, B6); documented limitation, not fixable inside review()"
+    },
+    {
+      "id": "CX-SENTINEL-CONTROL",
+      "title": "SENTINEL accepts a non-discriminating baseline control (S-F1)",
+      "original_project": "OMNIS SENTINEL (PR #10)",
+      "source_version": "OMNIS@4848334 foundation/sentinel.py Scope",
+      "expected_behavior": "The baseline shows the instrument can observe a difference from the expected trial outcome",
+      "actual_behavior": "Scope accepts baseline_expected == trial_expected; an instrument stuck on one value conforms (TESTED)",
+      "reproduction_status": "TESTED (pinned)",
+      "omnis_applicability": "Every SENTINEL scope",
+      "evidence": [
+        "foundation/test_sentinel_custody.py"
+      ],
+      "resolution": "OPEN (B20)"
     }
   ]
 }

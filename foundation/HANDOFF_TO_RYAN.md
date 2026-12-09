@@ -17,7 +17,8 @@ Standing: **CANDIDATE_UNRATIFIED · W0 · O0 · HOLD.** Nothing here is ratified
 
 | Task | Status | Record |
 |---|---|---|
-| 009 Counterexample register | 22 records; nothing marked resolved without evidence; Lumen's ten and the Choir case NOT_LOCATED | COUNTEREXAMPLE_REGISTER.json |
+| 009 Counterexample register | 24 records; nothing marked resolved without evidence; Lumen's ten and the Choir case NOT_LOCATED | COUNTEREXAMPLE_REGISTER.json |
+| 007 SENTINEL evidence custody | Mutation score raised from 12/19 to 19/19 with 7 gap tests; 20,000-case fuzz raised nothing. Fabrication, selective reporting, replay and run independence pinned as limits. New finding S-F1: a non-discriminating control conforms (B20). OMNIS's own evidence: `TEST_EVIDENCE_MANIFEST.json`; all 20 retained CI logs byte-identical to GitHub's copies. | SENTINEL_CUSTODY_007.md, TEST_EVIDENCE_MANIFEST.json |
 | 010 Verification of verification | Discovery, import origins, exit codes, `-O`/`-OO` and missing-dependency behaviour checked. Two defects found and corrected: an all-skipped run passes (now refused by `suite_census.py` in both workflows), and the mutation scripts' guards were `-O`-strippable asserts (fixed; results unchanged). | VERIFICATION_OF_VERIFICATION_010.md |
 
 ## CI at each exact head (both workflows)
@@ -34,6 +35,7 @@ Standing: **CANDIDATE_UNRATIFIED · W0 · O0 · HOLD.** Nothing here is ratified
 | `4eab47f` | pass (docs only) | pass |
 | `49389a7` | 338 discovered, 328 passed, 10 skipped | 338/338 |
 | `7b32dda` | 347 discovered, 337 passed, 10 skipped; suite census PASS | 347/347; census PASS with no skips |
+| `4848334` | pass (docs only) | pass |
 
 All job logs are kept in `integration_001/evidence/`.
 
