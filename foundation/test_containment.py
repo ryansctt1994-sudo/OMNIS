@@ -19,6 +19,7 @@ import unittest
 from unittest.mock import patch
 
 import containment
+from containment_oracle import assess
 from containment import GATE, Resources, ScopeBackend, check_report
 from receipts import digest, verify
 from runtime import Host, Limits, boundary, processes_with, reconcile, verify_log
@@ -284,20 +285,29 @@ class ScopeTests(unittest.TestCase):
         self.assertLessEqual(self.request_of('a')['started'], 8)
 
     def test_aggregate_memory_enforced_across_descendants(self):
-        # Four children of 48 MiB each: every one fits its own rlimit, but not the 64 MiB aggregate.
-        # Near the limit, with no swap, the kernel reclaims file pages (interpreter code) before it
-        # OOM-kills, which can stall the tree for seconds. This test asserts the bound, not speed,
-        # so it uses wider deadlines than the shared host.
+        # The synthetic worker waits for the host's start frame before spawning.
+        # Compare its own scope's before/after counters, never default missing
+        # counters to a passing value. Keep the original time bounds.
         with tempfile.TemporaryDirectory() as d:
             host = Host(*fixture(), Path(d) / 'log', total_budget=8, containment='required', resources=SMALL,
                         limits=Limits(operation_seconds=20.0, track_seconds=30.0))
             try:
-                self.assertEqual(host.run('a', [WORKERS, 'aggregate_memory', '4', '48']), 'finished')
-                request = json.loads(next(e['request'] for e in host.report()['journal'] if e['track'] == 'a'))
-                self.assertLess(request['alive'], 4)
-                outcome = next(e for e in verify_log(Path(d) / 'log') if e['kind'] == 'outcome')
-                self.assertLessEqual(outcome['usage'].get('memory.peak', 0), SMALL.memory_bytes)
-                self.assertGreaterEqual(outcome['usage'].get('memory.events.oom_kill', 1), 1)
+                results = []
+                for track, count, mib, over_limit in (('a', 1, 8, False), ('b', 4, 48, True)):
+                    status = host.run(track, [WORKERS, 'aggregate_memory', str(count), str(mib)])
+                    events = verify_log(Path(d) / 'log')
+                    start = next((e for e in events if e['kind'] == 'contained' and e['track'] == track), {})
+                    end = next(e for e in events if e['kind'] == 'outcome' and e['track'] == track)
+                    result = assess(start.get('baseline_usage'), end.get('usage'), SMALL.memory_bytes,
+                                    status, end.get('cleanup'), over_limit=over_limit)
+                    evidence = dict(track=track, over_limit=over_limit, assessment=result,
+                                    baseline=start.get('baseline_usage'), final=end.get('usage'),
+                                    cleanup=end.get('cleanup'))
+                    print('WEAVER_MEMORY_ACCEPTANCE ' + json.dumps(evidence, sort_keys=True), flush=True)
+                    results.append(evidence)
+                for evidence in results:
+                    with self.subTest(track=evidence['track']):
+                        self.assertEqual(evidence['assessment']['acceptance'], 'passed', json.dumps(evidence))
             finally:
                 host.close()
 
