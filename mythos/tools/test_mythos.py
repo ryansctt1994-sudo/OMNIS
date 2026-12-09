@@ -1,0 +1,740 @@
+#!/usr/bin/env python3
+"""Tests for the OMNIS Mythos instruments. Run: python3 -m unittest mythos/tools/test_mythos.py"""
+import copy
+import json
+import math
+import re
+import sys
+import unittest
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+
+import build_observatory  # noqa: E402
+import cycles  # noqa: E402
+import frontier  # noqa: E402
+import apply_verification  # noqa: E402
+import import_at  # noqa: E402
+import tuning  # noqa: E402
+import mysteries  # noqa: E402
+import apply_expedition_003  # noqa: E402
+import apply_expedition_004  # noqa: E402
+import apply_bench_001  # noqa: E402
+import apply_consolidation_002  # noqa: E402
+import apply_consolidation_003  # noqa: E402
+import apo_lab  # noqa: E402
+import build_source_register  # noqa: E402
+import divine_matrix  # noqa: E402
+import loom_bench  # noqa: E402
+from validate_kb import validate  # noqa: E402
+
+KB = json.loads((HERE.parent / "kb" / "omnis_kb.json").read_text(encoding="utf-8"))
+
+
+class KnowledgeBase(unittest.TestCase):
+    def test_kb_is_valid(self):
+        self.assertEqual(validate(KB), [])
+
+    def test_observatory_data_is_in_sync(self):
+        self.assertEqual(build_observatory.main(["x", "--check"]), 0)
+
+    def _broken(self, mutate):
+        kb = copy.deepcopy(KB)
+        mutate(kb)
+        return validate(kb)
+
+    def test_house_mythology_cannot_claim_evidence(self):
+        def m(kb):
+            next(n for n in kb["nodes"] if n["kind"] == "house")["lane"] = "evidence"
+        self.assertTrue(any("house mythology" in e for e in self._broken(m)))
+
+    def test_edge_to_missing_node_is_caught(self):
+        self.assertTrue(self._broken(
+            lambda kb: kb["edges"].append({"a": "typhon", "b": "nowhere", "kind": "parallel",
+                                           "lane": "speculation", "note": "x"})))
+
+    def test_evidence_claim_needs_source(self):
+        def m(kb):
+            kb["nodes"][0]["claims"].append({"lane": "evidence", "text": "unsourced"})
+        self.assertTrue(any("need a source" in e for e in self._broken(m)))
+
+    def test_inspires_edges_are_speculation(self):
+        def m(kb):
+            next(e for e in kb["edges"] if e["kind"] == "inspires")["lane"] = "evidence"
+        self.assertTrue(any("inspires" in e for e in self._broken(m)))
+
+    def test_parallel_cannot_claim_descent(self):
+        def m(kb):
+            e = next(e for e in kb["edges"] if e["kind"] == "parallel" and e["lane"] == "evidence")
+            e["note"] = "One is derived from the other."
+        self.assertTrue(any("claims descent" in e for e in self._broken(m)))
+
+    def test_every_realm_is_used_or_proposed(self):
+        used = {r for n in KB["nodes"] for r in n["realms"]}
+        self.assertEqual(used, set(KB["meta"]["realms"]))
+
+
+class ContinuedFractions(unittest.TestCase):
+    def test_pi(self):
+        cf = cycles.continued_fraction(math.pi, 5)
+        self.assertEqual(cf, [3, 7, 15, 1, 292])
+        self.assertIn((355, 113), cycles.convergents(cf))
+
+    def test_golden_ratio_gives_fibonacci(self):
+        phi = (1 + 5 ** 0.5) / 2
+        conv = cycles.convergents(cycles.continued_fraction(phi, 10))
+        self.assertEqual(conv[:6], [(1, 1), (2, 1), (3, 2), (5, 3), (8, 5), (13, 8)])
+
+    def test_semiconvergents_exclude_convergents(self):
+        cf = [1, 13, 1, 16]
+        self.assertIn((239, 223), cycles.semiconvergents(cf))
+        self.assertNotIn((254, 237), cycles.semiconvergents(cf))
+
+
+class AncientCycles(unittest.TestCase):
+    rows = {r["name"]: r for r in cycles.analyse()}
+
+    def test_metonic_and_octaeteris_are_convergents(self):
+        self.assertEqual(self.rows["Metonic cycle"]["kind"], "convergent")
+        self.assertEqual(self.rows["Octaeteris"]["kind"], "convergent")
+
+    def test_saros_draconic_convergent_anomalistic_not(self):
+        self.assertEqual(self.rows["Saros (draconic)"]["kind"], "convergent")
+        self.assertEqual(self.rows["Saros (anomalistic)"]["kind"], "semiconvergent")
+
+    def test_jupiter_71_is_the_odd_one_out(self):
+        self.assertEqual(self.rows["Jupiter goal-year (71)"]["kind"], "semiconvergent")
+        self.assertEqual(self.rows["Jupiter goal-year (83)"]["kind"], "convergent")
+
+    def test_every_attested_cycle_is_best_for_its_length(self):
+        for name, r in self.rows.items():
+            self.assertTrue(r["best_for_size"], name)
+
+    def test_a_poor_cycle_is_not_best(self):
+        x = cycles.PERIODS["tropical_year"] / cycles.PERIODS["synodic_month"]
+        # 7 years = 87 months is beaten by 3 years = 37 months.
+        self.assertFalse(cycles.best_for_size(x, 87, 7))
+        self.assertEqual(cycles.classify(x, 87, 7), "neither")
+
+    def test_legendre_implies_convergent(self):
+        for r in self.rows.values():
+            if r["legendre"]:
+                self.assertEqual(r["kind"], "convergent", r["name"])
+
+    def test_summary_counts_distinct_fractions(self):
+        s = cycles.summary(cycles.analyse())
+        self.assertEqual(s["distinct_cycles"], 11)
+        self.assertEqual(s["convergents"] + s["semiconvergents"] + s["neither"], 11)
+        self.assertEqual(s["neither"], 0)
+
+
+class NumberWheel(unittest.TestCase):
+    """The 3-6-9 claim in the knowledge base, checked."""
+
+    @staticmethod
+    def orbit(base, mult=2, start=1):
+        m = base - 1
+        seen, x = [], start % m
+        while x not in seen:
+            seen.append(x)
+            x = (x * mult) % m
+        return [s or m for s in seen]
+
+    def test_base_ten_doubling_skips_three_six_nine(self):
+        self.assertEqual(self.orbit(10), [1, 2, 4, 8, 7, 5])
+
+    def test_base_twelve_doubling_misses_only_the_top_root(self):
+        # Roots work modulo 11 and 2 is a primitive root mod 11.
+        self.assertEqual(sorted(self.orbit(12)), list(range(1, 11)))
+
+    def test_base_thirteen_doubling_is_trapped(self):
+        # Roots work modulo 12, which shares the factor 2 with the multiplier.
+        self.assertEqual(self.orbit(13), [1, 2, 4, 8])
+
+
+class SpiralOfFifths(unittest.TestCase):
+    """HARMONY-001: which numbers of notes close the circle of fifths well."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.a = tuning.analyse()
+        cls.rows = {r["q"]: r for r in cls.a["attested"]}
+
+    def test_scales_of_5_7_12_53_are_best_for_their_size(self):
+        for q in (5, 7, 12, 53):
+            self.assertTrue(self.rows[q]["best_first_kind"], q)
+
+    def test_the_17_note_gamut_is_the_counter_case(self):
+        self.assertFalse(self.rows[17]["best_first_kind"])
+
+    def test_commas(self):
+        self.assertAlmostEqual(self.a["pythagorean_comma_cents"], 23.46, places=2)
+        self.assertAlmostEqual(self.a["mercator_comma_cents"], 3.615, places=3)
+
+    def test_continued_fraction_of_the_fifth(self):
+        self.assertEqual(self.a["cf"][:10], [0, 1, 1, 2, 2, 3, 1, 5, 2, 23])
+
+
+class Frontier(unittest.TestCase):
+
+    def test_frontier_is_deterministic(self):
+        self.assertEqual(frontier.frontier(KB), frontier.frontier(copy.deepcopy(KB)))
+
+    def test_leads_are_never_existing_threads(self):
+        joined = {frozenset((e["a"], e["b"])) for e in KB["edges"]}
+        for lead in frontier.frontier(KB)["leads"]:
+            self.assertNotIn(frozenset((lead["a"], lead["b"])), joined)
+
+    def test_realm_pair_count(self):
+        st = frontier.frontier(KB)["stats"]
+        n = len(frontier.frontier(KB)["realms"])
+        self.assertEqual(st["realm_pairs"], n * (n - 1) // 2)
+
+
+class RecoveredArchives(unittest.TestCase):
+
+    @classmethod
+    def setUpClass(cls):
+        src = HERE.parent / "kb" / "sources"
+        cls.cp = json.loads((src / "at_cp002.json").read_text(encoding="utf-8"))
+        cls.ca = json.loads((src / "creature_audit_002.json").read_text(encoding="utf-8"))
+
+    def test_checkpoint_has_39_records(self):
+        self.assertEqual(len(self.cp["records"]), 39)
+
+    def test_at_merge_is_idempotent(self):
+        # The KB already holds the merge, so merging again must change nothing.
+        kb = copy.deepcopy(KB)
+        added, _, edges = import_at.merge(kb, self.cp)
+        self.assertEqual((added, edges), (0, 0))
+        self.assertEqual(kb, KB)
+
+    def test_creature_register_has_103_records(self):
+        self.assertEqual(len(self.ca["records"]), 103)
+        self.assertEqual(len(self.ca["records"]), len({r["omn_id"] for r in self.ca["records"]}))
+
+    def test_creature_kb_links_resolve(self):
+        ids = {n["id"] for n in KB["nodes"]}
+        for r in self.ca["records"]:
+            if r["kb_node"]:
+                self.assertIn(r["kb_node"], ids)
+
+    def test_no_correction_is_dropped(self):
+        # corrections_v2.csv holds CA002-001 to 050. Two name creatures the audit did not grade;
+        # the first import dropped them silently (found in Consolidation 002).
+        attached = [c["correction_id"] for r in self.ca["records"] for c in r["corrections"]]
+        loose = [c["correction_id"] for c in self.ca["unattached_corrections"]]
+        everything = sorted(attached + loose)
+        self.assertEqual(everything, [f"CA002-{i:03d}" for i in range(1, 51)])
+        graded = {r["omn_id"] for r in self.ca["records"]}
+        for c in self.ca["unattached_corrections"]:
+            self.assertNotIn(c["omn_id"], graded)
+
+
+class VerificationPass(unittest.TestCase):
+    """VP-001: the pass is applied, idempotent, and never loses a claim."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.vp = apply_verification.load_pass()
+        cls.by_id = {n["id"]: n for n in KB["nodes"]}
+
+    def test_every_pass_node_is_marked(self):
+        for nid in self.vp.V:
+            self.assertTrue(self.by_id[nid]["checked"].startswith("VP-001"), nid)
+
+    def test_applying_again_changes_nothing(self):
+        kb = copy.deepcopy(KB)
+        stats = apply_verification.apply(kb, self.vp)
+        self.assertEqual((stats["replaced"], stats["added"]), (0, 0))
+        self.assertEqual(kb, KB)
+
+    def test_corrected_claims_are_kept(self):
+        kept = [c for n in KB["nodes"] for c in n.get("superseded_claims", []) if c.get("superseded_by") == "VP-001"]
+        self.assertEqual(len(kept), 5)
+
+    def test_read_claims_name_what_was_read(self):
+        # V2 and above mean a source was opened, so each must say which (computed V5 excepted).
+        for n in KB["nodes"]:
+            for c in n["claims"]:
+                if c.get("pass") == "VP-001" and c["v"] in ("V2", "V3", "V4"):
+                    self.assertTrue(c.get("url"), (n["id"], c["text"][:40]))
+
+    def test_disputes_found_in_the_pass(self):
+        disputed = {n["id"] for n in KB["nodes"] for c in n["claims"] if c.get("pass") == "VP-001" and c.get("verdict") == "disputed"}
+        self.assertEqual(disputed, {"girih", "maya-calendar-round", "nebra-disc", "oumuamua"})
+
+
+class ObservatoryOfMysteries(unittest.TestCase):
+    """Expedition 003: each instrument's headline result, recomputed."""
+
+    def test_nebra_date_moves_the_arcs_less_than_half_a_degree(self):
+        a, b = mysteries.solstice_span(51.28, -1599), mysteries.solstice_span(51.28, -599)
+        self.assertLess(abs(a - b), 0.5)
+        self.assertGreater(82 - a, 1.0)  # the find site misses 82 by more than the date effect
+
+    def test_nebra_82_degrees_fits_about_51_9_north(self):
+        self.assertAlmostEqual(mysteries.latitude_for_span(82.0, -1599), 51.88, delta=0.02)
+
+    def test_obliquity_was_larger_in_the_bronze_age(self):
+        self.assertAlmostEqual(mysteries.obliquity(-1599), 23.88, delta=0.01)
+        self.assertLess(mysteries.obliquity(2000), 23.44)
+
+    def test_penrose_never_repeats_periodic_does(self):
+        pen = mysteries.best_translation(mysteries.penrose_vertices())[0]
+        per = mysteries.best_translation(mysteries.periodic_discs())[0]
+        self.assertLess(pen, 0.95)
+        self.assertEqual(per, 1.0)
+
+    def test_oumuamua_water_fails_on_gas_not_energy(self):
+        a = mysteries.energy_limited_accel(40, 500, "H2O")
+        self.assertGreater(a, mysteries.OBSERVED_A1)
+        q = mysteries.required_production((240, 40, 40), 500, "H2O")
+        self.assertGreater(q / mysteries.WATER_LIMIT, 50)
+
+    def test_oumuamua_nitrogen_passes_the_energy_check(self):
+        self.assertGreater(mysteries.energy_limited_accel(40, 1000, "N2"), mysteries.OBSERVED_A1)
+
+    def test_sail_area_to_mass(self):
+        self.assertAlmostEqual(mysteries.sail_area_to_mass(), 0.542, places=2)
+
+    def test_voynich_script_is_more_predictable_than_every_language(self):
+        st = json.loads((HERE.parent / "kb" / "sources" / "voynich_stats.json").read_text(encoding="utf-8"))
+        rows = {r["label"]: r for r in st["rows"]}
+        langs = [r for k, r in rows.items() if "Voynich" not in k]
+        voy = [r for k, r in rows.items() if "Voynich" in k]
+        self.assertTrue(langs and voy)
+        self.assertLess(max(r["h2"] for r in voy), min(r["h2"] for r in langs))
+
+
+class Expedition003(unittest.TestCase):
+    def test_girih_summary_is_the_stewards_wording_and_the_old_one_is_kept(self):
+        g = next(n for n in KB["nodes"] if n["id"] == "girih")
+        self.assertTrue(g["summary"].endswith("Its precise mathematical classification remains disputed."))
+        self.assertIn("five centuries before Penrose", g["superseded_summary"][0]["text"])
+        self.assertEqual(g["superseded_claims"][0]["superseded_by"], "EXPEDITION-003")
+
+    def test_quasicrystal_reading_is_not_in_the_evidence_lane(self):
+        g = next(n for n in KB["nodes"] if n["id"] == "girih")
+        for c in g["claims"]:
+            if "quasicrystal" in c["text"] and "translation test" not in c["text"]:
+                self.assertNotEqual(c["lane"], "evidence", c["text"])
+
+    def test_apply_is_idempotent(self):
+        kb = json.loads((HERE.parent / "kb" / "omnis_kb.json").read_text(encoding="utf-8"))
+        self.assertEqual(apply_expedition_003.apply(copy.deepcopy(kb)), kb)
+
+
+class Expedition004(unittest.TestCase):
+    SRC = HERE.parent / "kb" / "sources"
+
+    def test_hypogeum_peaks_are_equal_in_ratio_not_in_hz(self):
+        sp = mysteries.spacing(mysteries.WOLFE_PEAKS)
+        self.assertLess(sp["ratio"], 0.12)
+        self.assertGreater(sp["hz"], 0.3)
+        fit = mysteries.ladder_fit(mysteries.WOLFE_PEAKS)
+        self.assertLess(fit["equal_ratio"] * 4, fit["equal_step"])
+
+    def test_tube_harmonics_are_equal_in_hz_not_in_ratio(self):
+        sp = mysteries.spacing([37.3 * n for n in range(1, 10)])
+        self.assertLess(sp["hz"], 1e-9)
+        self.assertGreater(sp["ratio"], 0.4)
+
+    def test_chance_of_an_even_pick_grows_with_candidate_peaks(self):
+        a, b = mysteries.pick_chance(15, 2000), mysteries.pick_chance(40, 2000)
+        self.assertLess(a, 0.01)
+        self.assertGreater(b, 0.1)
+
+    def test_no_cipher_procedure_matches_length_predictability_and_doubling(self):
+        d = json.loads((self.SRC / "cipher_lab.json").read_text(encoding="utf-8"))
+        rows = {r["scheme"]: r for r in d["rows"]}
+        self.assertLess(rows["verbose"]["h2"][0], 2.4)          # predictability reachable...
+        self.assertGreater(rows["verbose"]["mean_word"][0], 9)  # ...only with long words
+        self.assertLess(rows["verbose"]["repeats"][1], 1)       # and no doubling
+        self.assertLess(rows["table"]["hapax"][1], 0.01)        # tables: tiny vocabulary
+        hits = [h for t in d["tradeoff"]["texts"] for h in t["hits"]]
+        self.assertTrue(all(h["rigidity"] < 0.75 and h["repeats"] < 3 for h in hits))
+
+    def test_cosmologies_cells_are_sourced(self):
+        d = json.loads((self.SRC / "cosmologies.json").read_text(encoding="utf-8"))
+        motifs = {m["id"] for m in d["motifs"]}
+        for cu in d["cultures"]:
+            for c in cu["cells"]:
+                self.assertIn(c["motif"], motifs)
+                self.assertTrue(c["src"])
+                if c["v"] == "V3":
+                    self.assertTrue(c["url"], (cu["id"], c["motif"]))
+
+    def test_chamber_modes_correction_keeps_the_old_reading(self):
+        n = next(x for x in KB["nodes"] if x["id"] == "chamber-modes")
+        self.assertIn("one long dimension", n["superseded_title"][0]["text"])
+        self.assertIn("ratio", n["summary"])
+
+    def test_apply_is_idempotent(self):
+        kb = json.loads((HERE.parent / "kb" / "omnis_kb.json").read_text(encoding="utf-8"))
+        self.assertEqual(apply_expedition_004.apply(copy.deepcopy(kb)), kb)
+
+
+class Bench001(unittest.TestCase):
+    """LEX CREATIONIS Bench 1: random Boolean networks."""
+    SRC = HERE.parent / "kb" / "sources" / "loom_bench.json"
+
+    def test_bias_for_inverts_lambda(self):
+        for k in (2, 3, 4, 5):
+            for x in (0.3, 1.0, k / 2):
+                self.assertAlmostEqual(loom_bench.lam(k, loom_bench.bias_for(x, k)), x, places=9)
+
+    def test_annealed_damage_vanishes_below_the_edge(self):
+        self.assertEqual(loom_bench.annealed_damage(2, 0.25), 0.0)     # lambda 0.75
+        self.assertAlmostEqual(loom_bench.annealed_damage(4, 0.5), 0.4563, places=3)
+
+    def test_measured_spread_matches_derrida_pomeau(self):
+        rng = loom_bench.np.random.default_rng(1)
+        for k, p in ((2, 0.5), (4, 0.5), (4, 0.15)):
+            got = sum(loom_bench.derrida(loom_bench.make_net(80, k, p, rng), rng) for _ in range(6)) / 6
+            self.assertAlmostEqual(got, loom_bench.lam(k, p), delta=0.15)
+
+    def test_ordered_networks_freeze_and_chaotic_ones_do_not(self):
+        rng = loom_bench.np.random.default_rng(2)
+        f1 = loom_bench.dynamics(loom_bench.make_net(60, 1, 0.5, rng), rng, runs=20, transient=100, window=20)[0]
+        f5 = loom_bench.dynamics(loom_bench.make_net(60, 5, 0.5, rng), rng, runs=20, transient=100, window=20)[0]
+        self.assertGreater(f1, 0.8)
+        self.assertLess(f5, 0.1)
+
+    def test_attractors_of_a_hand_built_map(self):
+        succ = loom_bench.np.array([1, 2, 0, 3, 3, 4])   # a 3-cycle, and a fixed point drained by 4 and 5
+        lengths, basins, of = loom_bench.attractors(succ)
+        self.assertEqual(sorted(zip(lengths, basins.tolist())), [(1, 3), (3, 3)])
+        self.assertEqual(len(set(of[[3, 4, 5]].tolist())), 1)
+
+    def test_copying_network_has_every_state_as_a_fixed_point(self):
+        np = loom_bench.np
+        net = (np.array([[0], [1], [2]]), np.array([[0, 1]] * 3, dtype=np.uint8))
+        lengths, basins, _ = loom_bench.attractors(loom_bench.successors(net))
+        self.assertEqual(lengths, [1] * 8)
+
+    def test_sampling_never_finds_more_than_exist(self):
+        rng = loom_bench.np.random.default_rng(3)
+        for _ in range(10):
+            lengths, _, of = loom_bench.attractors(loom_bench.successors(loom_bench.make_net(10, 2, 0.5, rng)))
+            self.assertLessEqual(loom_bench.sampled_count(of, rng, 20), len(lengths))
+
+    def test_pair_mi_counts_a_copied_bit_as_one_bit(self):
+        rng = loom_bench.np.random.default_rng(4)
+        A = rng.integers(0, 2, size=(4000, 2))
+        self.assertAlmostEqual(loom_bench.pair_mi(A, A[:, ::-1]), 1.0, delta=0.01)
+        self.assertLess(loom_bench.pair_mi(A, rng.integers(0, 2, size=(4000, 2))), 0.01)
+
+    def test_reference_run_records_prediction_and_verdict(self):
+        d = json.loads(self.SRC.read_text(encoding="utf-8"))
+        self.assertIn("before the reference run", d["prediction"]["written"])
+        v = d["verdict"]
+        self.assertTrue(v["peak_inside_band"] and v["peak_is_interior"] and v["frozen_falls"])
+        self.assertLess(v["derrida_max_error"], 0.04)
+        self.assertTrue(v["attractors_undercounted"] and v["mean_exceeds_median"])
+
+    def test_kb_claims_agree_with_the_reference_run(self):
+        d = json.loads(self.SRC.read_text(encoding="utf-8"))
+        text = " ".join(c["text"] for c in next(n for n in KB["nodes"] if n["id"] == "boolean-networks")["claims"])
+        pk = d["verdict"]["coordination_peak"]
+        self.assertIn(f"λ = {pk['lambda']} ({pk['value']:.2f} ± {pk['se']:.2f})", text)
+        self.assertIn(f"between λ {pk['band'][0]} and {pk['band'][1]}", text)
+        top = d["bias_sweep"][-1]
+        self.assertIn(f"{top['damage_if_alive']:.3f} against {top['damage_annealed']:.3f}", text)
+        k2 = next(r for r in d["k_sweep"] if r["k"] == 2)
+        b1 = next(r for r in d["bias_sweep"] if abs(r["lambda"] - 1) < 1e-9)
+        self.assertIn(f"{k2['coord']:.2f} ± {k2['coord_se']:.2f}", text)
+        self.assertIn(f"{b1['coord']:.2f} ± {b1['coord_se']:.2f}", text)
+        a = d["attractors"]
+        self.assertIn(f"misses {round(a[0]['missed_share'] * 100)}% of them at N = {a[0]['n']} and "
+                      f"{round(a[-1]['missed_share'] * 100)}% at N = {a[-1]['n']}", text)
+
+    def test_loom_principle_stays_in_the_speculation_lane(self):
+        n = next(x for x in KB["nodes"] if x["id"] == "boolean-networks")
+        loom = [c for c in n["claims"] if "Loom Principle" in c["text"]]
+        self.assertEqual([c["lane"] for c in loom], ["speculation"])
+
+    def test_apply_is_idempotent(self):
+        kb = json.loads((HERE.parent / "kb" / "omnis_kb.json").read_text(encoding="utf-8"))
+        self.assertEqual(apply_bench_001.apply(copy.deepcopy(kb)), kb)
+
+
+class Consolidation002(unittest.TestCase):
+    """The Dropbox and Drive sweep of 9 Dec 2026."""
+
+    def setUp(self):
+        self.by = {n["id"]: n for n in KB["nodes"]}
+
+    def test_apply_is_idempotent(self):
+        kb = json.loads((HERE.parent / "kb" / "omnis_kb.json").read_text(encoding="utf-8"))
+        self.assertEqual(apply_consolidation_002.apply(copy.deepcopy(kb)), kb)
+
+    def test_replaced_summary_is_kept(self):
+        old = self.by["grand-cosmic-loom"]["superseded_summary"]
+        self.assertTrue(any(o["superseded_by"] == "CONS-002" for o in old))
+
+    def test_carian_numbers(self):
+        claims = " ".join(c["text"] for c in self.by["carian-incursion"]["claims"])
+        digest = "9c4f1e8a2b3d6c7f5a0e1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2"  # as printed in the PDF
+        self.assertIn(f"has {len(digest)} hexadecimal digits", claims)
+        self.assertNotEqual(len(digest), 64)
+        self.assertIn(f"{100e6 / 90000:,.1f} Hz", claims)
+
+    def test_hermetica_claims_rest_on_the_atlas_at_v1(self):
+        added = [c for n in KB["nodes"] for c in n["claims"]
+                 if c.get("pass") == "CONS-002" and "Hermetic Knowledge Atlas" in c["src"]]
+        self.assertEqual(len(added), 6)
+        self.assertEqual({c["v"] for c in added}, {"V1"})
+
+    def test_no_single_use_download_links_are_committed(self):
+        # Source links and folder references are kept (approved 9 Dec 2026). Temporary download URLs are not:
+        # anyone holding one can fetch the file once, so they never belong in the tree.
+        bad = "dropbox" + "usercontent.com"
+        for f in HERE.parent.rglob("*"):
+            if f.is_file() and f.suffix in (".md", ".json", ".py", ".js", ".html", ".csv"):
+                self.assertNotIn(bad, f.read_text(encoding="utf-8", errors="replace"), str(f.relative_to(HERE.parent)))
+
+
+class Consolidation003(unittest.TestCase):
+    """Recovered research, reproduced and merged with its provenance."""
+    ROOT = HERE.parent
+
+    def setUp(self):
+        self.by = {n["id"]: n for n in KB["nodes"]}
+
+    def load(self, name):
+        return json.loads((self.ROOT / "kb" / "sources" / name).read_text(encoding="utf-8"))
+
+    def test_apply_is_idempotent(self):
+        kb = json.loads((self.ROOT / "kb" / "omnis_kb.json").read_text(encoding="utf-8"))
+        self.assertEqual(apply_consolidation_003.apply(copy.deepcopy(kb)), kb)
+
+    def test_r1_is_archived_byte_for_byte(self):
+        import hashlib
+        data = (self.ROOT / "codex" / "GRAND_COSMIC_LOOM_MASTER_CODEX_R1_2026-12-09.md").read_bytes()
+        self.assertEqual(hashlib.sha256(data).hexdigest(), self.load("codex_r1_map.json")["meta"]["sha256"])
+
+    def test_apo_package_checksums_match(self):
+        import hashlib
+        pkg = self.ROOT / "research" / "apo-research"
+        lines = (pkg / "SHA256SUMS").read_text(encoding="utf-8").split("\n")
+        sums = [line.split("  ", 1) for line in lines if line.strip()]
+        self.assertEqual(len(sums), 9)
+        for digest, name in sums:
+            self.assertEqual(hashlib.sha256((pkg / name).read_bytes()).hexdigest(), digest, name)
+
+    def test_apo_package_reproduces_its_results(self):
+        import shutil
+        import subprocess
+        import tempfile
+        pkg = self.ROOT / "research" / "apo-research"
+        with tempfile.TemporaryDirectory() as tmp:
+            run = Path(tmp) / "apo"
+            shutil.copytree(pkg, run)
+            for script in ("selftest.py", "run_all.py"):
+                p = subprocess.run([sys.executable, "-I", script], cwd=run, capture_output=True, text=True, timeout=120)
+                self.assertEqual(p.returncode, 0, p.stderr)
+            self.assertIn("76440 evaluations agree", subprocess.run(
+                [sys.executable, "-I", "selftest.py"], cwd=run, capture_output=True, text=True, timeout=120).stdout)
+            self.assertEqual((run / "RESULTS.json").read_bytes(), (pkg / "RESULTS.json").read_bytes())
+
+    def test_exact_half_and_the_divergence_criterion(self):
+        from fractions import Fraction
+        prod = Fraction(1)
+        for t in range(1000):
+            prod *= 1 - Fraction(1, (t + 2) ** 2)
+        self.assertEqual(prod, Fraction(1002, 2 * 1001))
+        d = apo_lab.build()
+        self.assertTrue(all(d["closed_forms"].values()))
+        seq = {r["id"]: r for r in d["sequences"]}
+        self.assertAlmostEqual(seq["inverse-square"]["at_10000"], 0.5, places=4)
+        self.assertLess(seq["harmonic"]["at_10000"], 1e-3)
+        self.assertAlmostEqual(seq["geometric"]["at_10000"], 0.288788095, places=8)
+
+    def test_generated_sources_are_current(self):
+        self.assertEqual(json.dumps(apo_lab.build(), indent=1, ensure_ascii=False) + "\n",
+                         (self.ROOT / "kb" / "sources" / "apo_lab.json").read_text(encoding="utf-8"))
+        self.assertEqual(divine_matrix.render(), (self.ROOT / "kb" / "sources" / "divine_matrix.json").read_text(encoding="utf-8"))
+        self.assertEqual(build_source_register.render(), (self.ROOT / "kb" / "sources" / "source_register.json").read_text(encoding="utf-8"))
+
+    def test_divine_matrix_recount(self):
+        d = self.load("divine_matrix.json")
+        self.assertEqual(d["figures"], 15)
+        self.assertEqual(d["threshold_at_least_moderate"], 15)
+        self.assertEqual(d["logos_row"]["scores"]["Threshold"], 3)
+        self.assertIn("Barbelo (Gnostic)", d["strong_descent"])
+        claims = " ".join(c["text"] for c in self.by["divine-feminine-threshold"]["claims"])
+        self.assertIn("all 15 figures", claims)
+
+    def test_register_covers_every_cited_source_and_node(self):
+        ids = {s["id"] for s in self.load("source_register.json")["sources"]}
+        self.assertEqual(sum(s["registered_by"] == "R1" for s in self.load("source_register.json")["sources"]), 41)
+        museum, cx, codex = self.load("museum.json"), self.load("contradictions.json"), self.load("codex_r1_map.json")
+        halls = {h["id"] for h in museum["halls"]}
+        cited, nodes = [], []
+        for e in museum["exhibits"]:
+            self.assertIn(e["hall"], halls)
+            self.assertTrue(e["exposed_by"].strip(), e["id"])
+            cited += e["sources"]
+            nodes += e["nodes"]
+        for x in cx["items"]:
+            self.assertIn(x["status"], cx["meta"]["status_values"])
+            cited += x["sources"]
+            nodes += x["nodes"]
+        for v in codex["volumes"]:
+            for ch in v["chapters"]:
+                cited += ch["sources"]
+                nodes += ch["nodes"]
+        self.assertEqual(sorted(set(cited) - ids), [])
+        self.assertEqual(sorted(set(nodes) - set(self.by)), [])
+        self.assertEqual(sum(len(v["chapters"]) for v in codex["volumes"]), 25)  # prologue + 24 chapters
+
+    def test_parable_one_arithmetic(self):
+        self.assertLess(0.5 * 1 + 0.3 * 0 + 0.2 * 0, 0.6)   # pure self-origination can never halt
+        w = {"S": 1.0, "B": 0.6, "E": 0.4}
+        self.assertGreaterEqual(w["S"], 0.6)
+        self.assertGreaterEqual(w["B"], 0.6)
+        self.assertEqual(w["E"], 0.4)                      # reaches 'ground' (0.4), never 'halt'
+
+    def test_cons_002_claims_now_carry_their_links(self):
+        missing = [(n["id"], c["src"]) for n in KB["nodes"] for c in n["claims"]
+                   if c.get("pass") == "CONS-002" and "url" not in c]
+        # Only the claim sourced to R1 itself has no link: R1 is archived in this repository.
+        self.assertEqual([m[0] for m in missing], ["grand-cosmic-loom"])
+
+    def test_new_house_and_tradition_nodes_keep_their_lanes(self):
+        self.assertEqual(self.by["choir-architecture"]["lane"], "speculation")
+        self.assertEqual(self.by["apokatastasis"]["lane"], "tradition")
+        apo = self.by["apo-opportunity-acceptance"]
+        self.assertEqual({c["v"] for c in apo["claims"] if c["lane"] == "evidence"}, {"V5"})
+        self.assertIn("METAPHYSICALLY OPEN", " ".join(c.get("note", "") for c in apo["claims"]))
+
+class RealmCrosswalk(unittest.TestCase):
+    """The proposed CARTOGRAPH-to-realm lens (CONS-003 follow-up). A lens, not a classification."""
+
+    ROOT = Path(__file__).resolve().parent.parent
+
+    def setUp(self):
+        self.cw = json.loads((self.ROOT / "kb" / "sources" / "realm_crosswalk.json").read_text(encoding="utf-8"))
+        self.kb = json.loads((self.ROOT / "kb" / "omnis_kb.json").read_text(encoding="utf-8"))
+        self.realms = set(self.kb["meta"]["realms"])
+
+    def test_twelve_domains_with_the_relay_names(self):
+        names = [x["domain"] for x in self.cw["domains"]]
+        self.assertEqual(names, ["ARCHĒ", "THEOS", "COSMOS", "SOPHIA", "PSYCHE", "GNOSIS", "LOGOS",
+                                 "CHRONOS", "ALCHEMIA", "MYTHOS", "ESCHATON", "ARCANA"])
+
+    def test_every_named_realm_exists_and_every_domain_maps_somewhere(self):
+        for x in self.cw["domains"]:
+            self.assertTrue(x["realms"], x["domain"])
+            self.assertTrue(set(x["realms"]) <= self.realms, x["domain"])
+
+    def test_every_realm_is_mapped_or_recorded_as_unmapped_with_a_reason(self):
+        reached = {r for x in self.cw["domains"] for r in x["realms"]}
+        unmapped = {u["realm"]: u["reason"] for u in self.cw["unmapped_realms"]}
+        self.assertEqual(set(unmapped) & reached, set())
+        self.assertEqual(self.realms - reached, set(unmapped))
+        self.assertTrue(all(len(r) > 40 for r in unmapped.values()))
+
+    def test_the_arcana_collision_is_recorded_not_resolved(self):
+        names = [c["name"] for c in self.cw["collisions"]]
+        self.assertIn("ARCANA", names)
+        arcana = next(c for c in self.cw["collisions"] if c["name"] == "ARCANA")
+        self.assertIn("open steward decision", arcana["status"])
+        alch = next(x for x in self.cw["domains"] if x["domain"] == "ALCHEMIA")
+        self.assertEqual(alch["realms"], ["ARCANA"])  # namespaced, not reassigned
+
+    def test_the_lens_is_marked_proposed(self):
+        self.assertIn("proposed", self.cw["meta"]["status"])
+
+
+class Consolidation004(unittest.TestCase):
+    """First increment: recovered manuscripts, the Cryptid crosswalk, contradiction updates."""
+
+    ROOT = Path(__file__).resolve().parent.parent
+
+    def _load(self, rel):
+        return json.loads((self.ROOT / rel).read_text(encoding="utf-8"))
+
+    def test_cryptid_crosswalk_counts_and_audit_ids_are_real(self):
+        cw = self._load("kb/sources/cryptid_crosswalk.json")
+        audit = {r["omn_id"]: r for r in self._load("kb/sources/creature_audit_002.json")["records"]}
+        self.assertEqual(cw["summary"], {"entries": 18, "in_audit_103": 7, "not_in_audit": 11, "kb_nodes": 1})
+        for e in cw["entries"]:
+            if e["audit_match"]:
+                rec = audit[e["audit_match"]["omn_id"]]
+                self.assertEqual(rec["name"], e["audit_match"]["audit_name"])
+                self.assertEqual(rec["v_level"], e["audit_match"]["v_level"])
+
+    def test_archived_cryptid_page_still_has_the_eighteen_entries(self):
+        html = (self.ROOT / "research/recovered-2026-12-09/cryptid-field-codex/Cryptid Field Codex.html").read_text(encoding="utf-8")
+        block = html[html.index("const DATA = [") : html.index("\n];", html.index("const DATA"))]
+        names = re.findall(r'name:"([^"]+)"', block)
+        cw = self._load("kb/sources/cryptid_crosswalk.json")
+        self.assertEqual(len(names), 18)
+        self.assertEqual(names, [e["name"] for e in cw["entries"]])
+
+    def test_recovered_file_hashes_match_the_readme(self):
+        import hashlib
+        base = self.ROOT / "research/recovered-2026-12-09"
+        readme = (base / "README.md").read_text(encoding="utf-8")
+        for rel in ["logos-primus/LOGOS_PRIMUS_drive-1642x_modified-2026-03-28.md",
+                    "logos-primus/LOGOS_PRIMUS_drive-1x3IJ_2025-09-30.md",
+                    "logos-primus/LOGOS_PRIMUS_drive-1j7rd_2025-10-01.md",
+                    "cryptid-field-codex/Cryptid Field Codex.html",
+                    "book-of-errors/The Book of Errors (1) dropbox-superseded.pdf"]:
+            digest = hashlib.sha256((base / rel).read_bytes()).hexdigest()
+            self.assertIn(digest, readme, rel)
+
+    def test_book_of_errors_repo_copy_is_the_dropbox_oct4_draft(self):
+        import hashlib
+        digest = hashlib.sha256((self.ROOT / "research/book-of-errors-2026-10-04.md").read_bytes()).hexdigest()
+        self.assertTrue(digest.startswith("af77b4391108244f"))
+
+    def test_archived_book_of_errors_pdf_is_an_earlier_variant(self):
+        # Correction (2026-12-09): the located PDF is not a later edition with
+        # Parables IV/V; it holds Parable I only. A size or text match with the
+        # Drive copy is not byte identity, so the README must not claim it.
+        cx15 = {i["id"]: i for i in self._load("kb/sources/contradictions.json")["items"]}["CX-15"]
+        self.assertIn("Parable I", cx15["update_2026_12_09"])
+        readme = (self.ROOT / "research/recovered-2026-12-09/README.md").read_text(encoding="utf-8")
+        self.assertIn("4f58eca246b5f6bc7e7e364f6ff4fcd5a341df73725ce0b0b1c38a20a82fd513", readme)
+
+    def test_logos_primus_comparison_and_register(self):
+        doc = (self.ROOT / "research/logos-primus/COMPARISON_001.md").read_text(encoding="utf-8")
+        self.assertIn("one text", doc.lower())
+        self.assertIn("byte-identical", doc)
+        reg = {s["id"]: s for s in self._load("kb/sources/source_register.json")["sources"]}
+        self.assertEqual(reg["X18"]["use"], "Later edition of S29")   # original kept
+        self.assertIn("EARLIER variant", reg["X18"]["update_2026_12_09"])
+        self.assertIn("1642xcEgVqGzy0MBFirq6Gcphs1iC1cBUnZIFFvrfLZA", reg["X26"]["url"])
+        museum = {e["id"]: e for e in self._load("kb/sources/museum.json")["exhibits"]}
+        self.assertEqual([museum[m]["hall"] for m in ("M-29", "M-30", "M-31")], ["ours", "record", "formal"])
+
+    def test_logos_primus_bodies_a_and_b_are_identical(self):
+        base = self.ROOT / "research/recovered-2026-12-09/logos-primus"
+        body = lambda f: (base / f).read_text(encoding="utf-8").split("Works cited")[0]
+        a = body("LOGOS_PRIMUS_drive-1642x_modified-2026-03-28.md")
+        b = body("LOGOS_PRIMUS_drive-1x3IJ_2025-09-30.md")
+        c = body("LOGOS_PRIMUS_drive-1j7rd_2025-10-01.md")
+        self.assertGreater(len(a), 50000)
+        self.assertEqual(a.split("\n#", 1)[1], b.split("\n#", 1)[1])
+        self.assertNotEqual(a, c)
+
+    def test_cx15_is_resolved_and_keeps_its_original_resolution(self):
+        items = {i["id"]: i for i in self._load("kb/sources/contradictions.json")["items"]}
+        cx15 = items["CX-15"]
+        self.assertEqual(cx15["status"], "resolved")
+        self.assertIn("The Museum uses the Oct 4 draft", cx15["resolution"])  # original text kept
+        self.assertIn("update_2026_12_09", cx15)
+        self.assertIn("X18", cx15["sources"])
+
+    def test_cx17_stays_open_with_its_partial_crosswalk(self):
+        items = {i["id"]: i for i in self._load("kb/sources/contradictions.json")["items"]}
+        self.assertEqual(items["CX-17"]["status"], "open")
+        self.assertIn("cryptid_crosswalk.json", items["CX-17"]["update_2026_12_09"])
+
+
+if __name__ == "__main__":
+    unittest.main()

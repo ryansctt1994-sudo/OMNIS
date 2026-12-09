@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Observatory of Mysteries</title>
+<meta name="claude:search" content="Five open questions turned into instruments. Test whether a girih pattern is periodic or quasiperiodic by shifting it onto itself. Weigh the explanations for the interstellar object ʻOumuamua's push against the energy sunlight supplies and the gas no telescope saw. Compute the solstice arcs of the Nebra sky disc for any latitude and century. Compare the Voynich manuscript's letter statistics with Latin, Italian and English, or paste your own text. Find the resonant modes of a stone chamber like the Ħal Saflieni Hypogeum.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.tabs{display:flex;gap:8px;flex-wrap:wrap;padding:12px max(4vw,16px);border-bottom:1px solid var(--rule)}
+.exp{display:none}
+.exp.on{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+.exp .fig{min-height:min(640px,82vw);border-right:1px solid var(--rule)}
+.fig.flow{min-height:0;padding:18px max(3vw,16px) 28px;display:flex;flex-direction:column;gap:16px}
+.fig.flow>svg{position:static;width:100%;height:auto}
+.side{padding:22px max(3vw,16px) 32px;background:var(--panel);display:flex;flex-direction:column;gap:12px}
+.side p{margin:0}
+.ctl{display:grid;gap:4px}
+.ctl label{font-size:14px;color:var(--soft)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px}
+.big{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(28px,3.6vw,40px);line-height:1.08}
+.readout{font-variant-numeric:tabular-nums;color:var(--soft);font-size:15px}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:6px 8px;border-top:1px solid var(--rule);vertical-align:top}
+th{color:var(--soft);font-weight:600}
+td.n,th.n{text-align:right;white-space:nowrap}
+.pass{color:#9be3a6}.fail{color:var(--sp)}.warn{color:var(--tr)}
+.poss{list-style:none;padding:0;margin:0}
+.poss li{display:grid;grid-template-columns:14px minmax(0,1fr);gap:10px;padding:8px 0;border-top:1px solid var(--rule)}
+.poss .dot{margin-top:7px}
+.poss b{font-weight:600}
+.poss span.s{display:block;color:var(--soft);font-size:13px}
+.seat{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;align-items:center;border:1px dashed var(--rule);border-radius:12px;padding:10px 12px}
+.seat p{font-size:14px;color:var(--soft)}
+.seat b{color:var(--ink)}
+textarea{font:inherit;font-size:15px;color:var(--ink);background:var(--deep);border:1px solid var(--rule);border-radius:10px;padding:10px;width:100%;min-height:120px}
+.vx{display:block;margin-top:6px;font-family:ui-monospace,Menlo,monospace;font-size:14px;color:var(--soft);background:var(--deep);border-radius:8px;padding:8px 10px;overflow-wrap:anywhere}
+.fig.square{align-self:start;aspect-ratio:1/1;min-height:0;max-height:calc(100svh - 120px);position:sticky;top:0}
+.cap{position:absolute;left:12px;top:10px;font-size:14px;color:var(--soft);background:color-mix(in srgb,var(--bg) 75%,transparent);padding:2px 8px;border-radius:6px;pointer-events:none}
+@media(max-width:860px){.exp.on{grid-template-columns:minmax(0,1fr)}.exp .fig{border-right:0;min-height:92vw}.fig.flow{min-height:0}.fig.square{position:relative;max-height:none;width:100%}}
+@media(max-width:520px){.two{grid-template-columns:1fr}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>Observatory of Mysteries</h1>
+    <p>Five questions the verification pass left open, each made into an instrument. Change the variables, see what each explanation needs to be true, and see why scholars disagree. The seat of the verdict stays empty until the evidence fills it.</p>
+  </div>
+  <nav><a class="btn" href="index.html">Atlas</a><a class="btn" href="lab.html">Laboratory</a><a class="btn" href="cosmologies.html">Cosmologies</a><a class="btn" href="frontier.html">Frontier</a><a class="btn" href="bestiary.html">Bestiary</a><a class="btn" href="codex.html">Codex</a><a class="btn" href="museum.html">Museum</a></nav>
+</header>
+<nav class="tabs" aria-label="Investigations">
+  <a class="btn" href="#girih">The geometry mystery</a>
+  <a class="btn" href="#oumuamua">The interstellar mystery</a>
+  <a class="btn" href="#nebra">The ancient sky</a>
+  <a class="btn" href="#voynich">The unknown script</a>
+  <a class="btn" href="#temple">The acoustic temple</a>
+</nav>
+
+<!-- 1. GIRIH -->
+<section class="exp" id="x-girih">
+  <div class="fig square" id="gfig"><canvas id="gcan" role="img" aria-label="A rhomb tiling with a shifted copy laid over it; matching vertices are marked"></canvas><span class="cap" id="gcap"></span></div>
+  <div class="side">
+    <h2>Is the Darb-i Imam pattern periodic?</h2>
+    <p>Lu and Steinhardt (2007) read the 1453 Isfahan shrine's girih as nearly quasicrystalline. Makovicky (2007) answered that it is periodic: quasicrystalline discs set on a repeating lattice. The test that separates the two is simple. A periodic pattern lands exactly on itself when shifted by one period. A quasiperiodic one never does, however you shift it, though it comes close everywhere.</p>
+    <div class="ctl"><label for="gmodel">Model</label>
+      <select id="gmodel"><option value="q">Quasiperiodic: a Penrose rhomb tiling</option><option value="p">Periodic: Penrose discs on a lattice</option></select></div>
+    <div class="two">
+      <div class="ctl"><label for="grad">Disc radius <span id="gradv"></span></label><input type="range" id="grad" min="1.6" max="3.6" step="0.1" value="2.6"></div>
+      <div class="ctl"><label for="gper">Lattice period <span id="gperv"></span></label><input type="range" id="gper" min="4.5" max="8" step="0.1" value="6"></div>
+    </div>
+    <div class="row"><button class="btn primary" type="button" id="gbest">Find the best shift</button><button class="btn" type="button" id="gzero">Clear shift</button></div>
+    <p class="readout">Or select any vertex in the drawing to shift the copy so the centre lands there.</p>
+    <div class="big" id="gbig">No shift</div>
+    <p class="readout" id="gread"></p>
+    <h3>The possibilities</h3>
+    <ul class="poss">
+      <li><span class="dot l-interpretation"></span><span><b>Quasicrystalline design.</b> The makers had a subdivision rule that grows the pattern without repeating it. <span class="s">Lu and Steinhardt 2007, Science · predicts no exact shift anywhere in the full panel</span></span></li>
+      <li><span class="dot l-interpretation"></span><span><b>Periodic design with quasicrystalline ornament.</b> Decagonal discs, derived from the older Maragha pattern, placed on a lattice. <span class="s">Makovicky 2007, Science (comment) · predicts an exact shift of one lattice period</span></span></li>
+      <li><span class="dot l-speculation"></span><span><b>Both, in the makers' minds.</b> Craftsmen may have worked locally with tiles and never asked the global question at all. <span class="s">OMNIS conjecture</span></span></li>
+    </ul>
+    <p class="readout"><b>What would decide it:</b> a survey of the whole panel, including its edges and repairs, to see whether any shift maps it onto itself.</p>
+    <div class="seat" data-seat></div>
+    <p class="readout">Atlas: <a href="index.html#girih">Girih tiles</a> · <a href="index.html#quasicrystals">Quasicrystals</a> · <a href="index.html#hat-monotile">The hat</a></p>
+  </div>
+</section>
+
+<!-- 2. OUMUAMUA -->
+<section class="exp" id="x-oumuamua">
+  <div class="fig flow"><svg id="osvg" viewBox="0 0 640 380" role="img" aria-label="Largest push each explanation can supply, against the observed push"></svg>
+    <div class="scroll"><table><thead><tr><th>Explanation</th><th class="n">Largest push sunlight allows</th><th class="n">Gas it must shed</th><th>Seen?</th></tr></thead><tbody id="otab"></tbody></table></div></div>
+  <div class="side">
+    <h2>What pushed ʻOumuamua?</h2>
+    <p>In 2017 the first known interstellar object left the Sun slightly faster than gravity allows. The extra push fell off with distance like sunlight. No coma, dust or gas was seen. Every explanation has to pay for that push twice: in energy, and in the gas it would have to throw off.</p>
+    <div class="ctl"><label for="opre">Shape</label><select id="opre">
+      <option value="240,40,40">Cigar, 240 × 40 × 40 m (Spitzer upper size, 6:1)</option>
+      <option value="115,111,19">Pancake, 115 × 111 × 19 m</option>
+      <option value="45,44,7.5">N₂ ice fragment at observation, 45 × 44 × 7.5 m (Jackson and Desch 2021)</option></select></div>
+    <div class="two">
+      <div class="ctl"><label for="othin">Thinnest axis <span id="othinv"></span></label><input type="range" id="othin" min="1" max="200" step="0.5" value="40"></div>
+      <div class="ctl"><label for="orho">Density <span id="orhov"></span></label><input type="range" id="orho" min="100" max="3000" step="50" value="500"></div>
+    </div>
+    <div class="big" id="obig"></div>
+    <p class="readout" id="oread"></p>
+    <h3>The possibilities</h3>
+    <ul class="poss">
+      <li><span class="dot l-interpretation"></span><span><b>Water ice, like a comet.</b> Sunlight can afford it if the body is thin, but it must shed far more water than the 4 × 10²³ molecules a second allowed by the observations. <span class="s">Sekanina 2019, arXiv:1905.00935</span></span></li>
+      <li><span class="dot l-interpretation"></span><span><b>Carbon monoxide or dioxide.</b> Cheap to sublimate, but Spitzer saw no CO or CO₂. <span class="s">Trilling et al. 2018, AJ</span></span></li>
+      <li><span class="dot l-interpretation"></span><span><b>Nitrogen ice, a shard of an exo-Pluto.</b> Cheap and invisible to those observations; needs a body shrunk to a thin chip by the time we saw it. <span class="s">Jackson and Desch 2021</span></span></li>
+      <li><span class="dot l-interpretation"></span><span><b>Hydrogen made in ice by cosmic rays.</b> Released on warming; invisible. Contested in a published Matters Arising. <span class="s">Bergner and Seligman 2023, Nature · disputed</span></span></li>
+      <li><span class="dot l-speculation"></span><span><b>Pushed by light, like a sail.</b> Needs about 0.54 m² per kg: a sheet about a millimetre thick, or a fluffy aggregate far less dense than snow. <span class="s">Bialy and Loeb 2018 (artificial sail); Sekanina 2019 (natural dust aggregate)</span></span></li>
+    </ul>
+    <p class="readout"><b>What would decide it:</b> a spectrum of the next such object while it is still close. 3I/ATLAS (2025) is now being watched for exactly this.</p>
+    <div class="seat" data-seat></div>
+    <p class="readout">Atlas: <a href="index.html#oumuamua">ʻOumuamua</a> · <a href="index.html#wow-signal">The Wow! signal</a></p>
+  </div>
+</section>
+
+<!-- 3. NEBRA -->
+<section class="exp" id="x-nebra">
+  <div class="fig square" id="nfig"><svg id="nsvg2" role="img" aria-label="The sky disc with its horizon arcs, compared with the computed solstice span"></svg></div>
+  <div class="side">
+    <h2>Can the sky date the Nebra disc?</h2>
+    <p>The two gold arcs on the disc's rim each span about 82°. Schlosser read them as the horizon between the summer and winter solstice sunsets (and sunrises) seen from the find site. The disc's date is disputed: Early Bronze Age, about 1600 BCE, or Iron Age, about 600 BCE. Earth's tilt has changed since then, so the arcs ought to hold the answer. Do they?</p>
+    <div class="ctl"><label for="nlat">Latitude <span id="nlatv"></span></label><input type="range" id="nlat" min="35" max="62" step="0.01" value="51.28"></div>
+    <div class="ctl"><label for="nyear">Year <span id="nyearv"></span></label><input type="range" id="nyear" min="-4000" max="2000" step="50" value="-1600"></div>
+    <div class="ctl"><label for="nalt">Height of the horizon <span id="naltv"></span></label><input type="range" id="nalt" min="-0.83" max="3" step="0.01" value="-0.83"></div>
+    <div class="row"><button class="btn" type="button" data-ny="-1600">1600 BCE</button><button class="btn" type="button" data-ny="-600">600 BCE</button><button class="btn" type="button" id="nfit">Find the latitude that gives 82°</button></div>
+    <div class="big" id="nbig"></div>
+    <p class="readout" id="nread"></p>
+    <h3>The possibilities</h3>
+    <ul class="poss">
+      <li><span class="dot l-evidence"></span><span><b>Early Bronze Age, about 1600 BCE.</b> The bronze swords and axes found with it, the metal analyses and the find circumstances. <span class="s">Pernicka et al. 2020</span></span></li>
+      <li><span class="dot l-interpretation"></span><span><b>Iron Age.</b> The find circumstances are doubted, and the disc is judged on its own style. <span class="s">Gebhard and Krause 2020 · disputed</span></span></li>
+      <li><span class="dot l-interpretation"></span><span><b>The arcs are solstice horizons.</b> They fit a latitude near the find site. <span class="s">Schlosser (not opened this pass); extended by a 2024 preprint, arXiv:2411.17307</span></span></li>
+    </ul>
+    <p class="readout"><b>What the instrument shows:</b> the arcs carry the latitude, not the date. Moving from 1600 to 600 BCE changes the span by under half a degree, less than the precision of a hand-hammered gold arc. The date must come from the ground.</p>
+    <div class="seat" data-seat></div>
+    <p class="readout">Atlas: <a href="index.html#nebra-disc">Nebra sky disc</a> · <a href="index.html#precession">Precession</a> · <a href="index.html#great-year">The Great Year</a></p>
+  </div>
+</section>
+
+<!-- 4. VOYNICH -->
+<section class="exp" id="x-voynich">
+  <div class="fig flow">
+    <svg id="vsvg" viewBox="0 0 640 300" role="img" aria-label="How predictable the next letter is, Voynich against three languages"></svg>
+    <div class="scroll"><table><thead><tr><th>Text</th><th class="n">Next letter (bits)</th><th class="n">Word</th><th class="n">Zipf</th><th class="n">Rigidity</th><th class="n">Repeats ‰</th></tr></thead><tbody id="vtab"></tbody></table></div>
+    <div class="ctl"><label for="vtext">Test your own text: paste a few thousand words in any language written in Latin letters</label><textarea id="vtext" placeholder="Paste text here"></textarea></div>
+    <div class="row"><button class="btn primary" type="button" id="vgo">Measure it</button><span class="readout" id="vmsg" aria-live="polite"></span></div>
+    <p class="readout">The manuscript's first lines, in the EVA transliteration (ZL file, voynich.nu): <span class="vx" id="vex"></span></p>
+    <h3>Cipher test: can a known procedure make text like this?</h3>
+    <p class="readout">Caesar's Latin, turned into cipher text seven ways by <code>tools/cipher_lab.py</code>, each with 20 random keys, and measured the same way. Ranges run over the keys. Gold marks a measure that lands near the Voynich value.</p>
+    <div class="scroll"><table><thead><tr><th>Procedure</th><th class="n">Next letter</th><th class="n">Word</th><th class="n">Rigidity</th><th class="n">Repeats ‰</th><th class="n">Used once</th></tr></thead><tbody id="ctab"></tbody></table></div>
+    <p class="readout" id="cread"></p>
+  </div>
+  <div class="side">
+    <h2>What kind of text is the Voynich manuscript?</h2>
+    <p>No one can read it, but anyone can count it. These measures were computed on 30,000 words from each text by <code>tools/unknown_script.py</code>.</p>
+    <div class="big" id="vbig"></div>
+    <p class="readout" id="vread"></p>
+    <h3>The possibilities</h3>
+    <ul class="poss">
+      <li><span class="dot l-interpretation"></span><span><b>A natural language in an unknown script.</b> Its word frequencies follow Zipf's law like a language, and its keywords cluster by section. <span class="s">Montemurro and Zanette 2013, PLoS ONE</span></span></li>
+      <li><span class="dot l-speculation"></span><span><b>A verbose cipher.</b> Each plain letter written as several glyphs. Tested below: it makes the next glyph as predictable as the Voynich's and fixes glyphs to positions, but it doubles the word length, and it never makes doubled words. <span class="s">tools/cipher_lab.py (computed)</span></span></li>
+      <li><span class="dot l-speculation"></span><span><b>Meaningless text made by a procedure.</b> A grille or table makes word-like strings of the right length, but from a small stock of words, used over and over: almost no word appears once, against 72% in the Voynich. <span class="s">tools/cipher_lab.py (computed); Rugg 2004 proposed the method; source not opened</span></span></li>
+    </ul>
+    <p class="readout"><b>What would decide it:</b> a reading that holds across sections, or a generating procedure that reproduces all these statistics at once, including the doubled words.</p>
+    <div class="seat" data-seat></div>
+    <p class="readout">Atlas: <a href="index.html#voynich">Voynich manuscript</a> · <a href="index.html#rongorongo">Rongorongo</a> · <a href="index.html#linear-a">Linear A</a></p>
+  </div>
+</section>
+
+<!-- 5. ACOUSTIC TEMPLE -->
+<section class="exp" id="x-temple">
+  <div class="fig flow"><svg id="tsvg" viewBox="0 0 640 360" role="img" aria-label="Resonant frequencies of the chamber, with the measured Hypogeum peaks for comparison"></svg></div>
+  <div class="side">
+    <h2>Was the Hypogeum tuned?</h2>
+    <p>Malta's Ħal Saflieni Hypogeum is a Neolithic underground burial complex. Popular accounts speak of a resonance near 110 Hz in the "Oracle Room". The measurements in print find something else: earlier studies report resonances at 70 and 82 Hz, and Wolfe, Swanson and Till (2020) measure nine prominent peaks from 37 to 93 Hz. Each step between their peaks is close to a musical whole tone (a ratio of 9:8 or 10:9). They argue that the builders shaped several chambers together to make this. Can an ordinary shape do it, and how likely is it by chance?</p>
+    <div class="ctl"><label for="tshape">Shape of the space</label><select id="tshape">
+      <option value="meas">Measured: the nine peaks of Wolfe, Swanson and Till 2020</option><option value="box">Chamber: a box of three dimensions</option><option value="tube">Passage: one long dimension, closed at both ends</option><option value="helm">Niche and chamber: a Helmholtz resonator</option></select></div>
+    <div class="two" id="tbox" hidden>
+      <div class="ctl"><label for="tl">Length <span id="tlv"></span></label><input type="range" id="tl" min="1" max="12" step="0.05" value="4.6"></div>
+      <div class="ctl"><label for="tw">Width <span id="twv"></span></label><input type="range" id="tw" min="1" max="12" step="0.05" value="3.1"></div>
+      <div class="ctl"><label for="th">Height <span id="thv"></span></label><input type="range" id="th" min="1" max="6" step="0.05" value="2.4"></div>
+    </div>
+    <div class="two" id="thelm" hidden>
+      <div class="ctl"><label for="tv">Chamber volume <span id="tvv"></span></label><input type="range" id="tv" min="1" max="80" step="0.5" value="20"></div>
+      <div class="ctl"><label for="ta">Opening area <span id="tav"></span></label><input type="range" id="ta" min="0.05" max="2" step="0.01" value="0.5"></div>
+      <div class="ctl"><label for="tn">Opening depth <span id="tnv"></span></label><input type="range" id="tn" min="0.1" max="2" step="0.05" value="0.6"></div>
+    </div>
+    <div class="row"><button class="btn primary" type="button" id="tplay">Play the first nine pitches</button></div>
+    <p class="readout" id="taudio">Played two octaves up so small speakers can sound them; the ratios between them are unchanged.</p>
+    <div class="big" id="tbig"></div>
+    <p class="readout" id="tread"></p>
+    <h3>Chance test</h3>
+    <p class="readout">Scatter some number of random peaks between 37.2 and 92.5 Hz, then pick the seven that sit nearest to an even whole-tone ladder between those two ends, as an analyst choosing "prominent" peaks could. How often is the picked set as even as the measured one?</p>
+    <div class="ctl"><label for="tk">Candidate peaks in the band <span id="tkv"></span></label><input type="range" id="tk" min="9" max="50" step="1" value="20"></div>
+    <div class="big" id="tchance"></div>
+    <p class="readout" id="tchread"></p>
+    <h3>The possibilities</h3>
+    <ul class="poss">
+      <li><span class="dot l-interpretation"></span><span><b>Shaped on purpose.</b> The builders tuned several walls and chambers together, and the whole-tone spacing may have mattered to them. <span class="s">Wolfe, Swanson, Till 2020, JAS Reports (read: arXiv 2010.13697)</span></span></li>
+      <li><span class="dot l-interpretation"></span><span><b>Chosen by the eye.</b> A cave has many weak peaks; picking the "prominent" ones can find an even scale in a crowded spectrum. <span class="s">The chance test on this page; the selection question the study must answer</span></span></li>
+      <li><span class="dot l-interpretation"></span><span><b>A by-product of carving.</b> Chambers of similar size ring at similar low pitches; the builders cut them for burial and ritual, and the sound came with the shape. <span class="s">OMNIS reading; the null hypothesis</span></span></li>
+      <li><span class="dot l-speculation"></span><span><b>Made for altered states at 110 Hz.</b> <span class="s">Popular accounts; the earlier measurements Wolfe et al. cite report 70 and 82 Hz, not 110</span></span></li>
+    </ul>
+    <p class="readout"><b>What the instrument shows:</b> no single simple shape gives the measured pattern. A box rings at crowded, uneven pitches. A long passage gives the harmonic series, whose steps are equal in Hz, so its ratios shrink (2:1, 3:2, 4:3…); it is whole-tone-like only around its 8th to 10th harmonics. The measured peaks are equal in ratio instead: an equal-ratio ladder fits them four times better than an equal-step one. Whether that is design or selection turns on how many peaks the full spectrum holds, which is what would decide it.</p>
+    <p class="readout"><b>Corrected in Expedition 004.</b> Expedition 003 read "evenly spaced" as equal steps in Hz and pointed to one long dimension. Reading the paper showed the spacing is equal in ratio. The earlier text is kept in the Atlas.</p>
+    <div class="seat" data-seat></div>
+    <p class="readout">Atlas: <a href="index.html#hal-saflieni">Ħal Saflieni</a> · <a href="index.html#chladni">Chladni figures</a> · <a href="index.html#convergent-scales">Convergent scales</a></p>
+  </div>
+</section>
+
+<footer class="foot">Lanes as in the Atlas: chalk evidence, blue interpretation, ochre tradition, red speculation. The empty seat is the Empty Throne, a LUX ORDO house symbol (speculation lane), borrowed here as a design rule only. The numbers are computed in this page and, for the girih, ʻOumuamua and Nebra instruments, also by <code>tools/mysteries.py</code>, which the tests check.</footer>
+<script src="kb.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const fmt = (x, d = 2) => Number(x).toLocaleString("en-GB", {maximumFractionDigits: d, minimumFractionDigits: d});
+const sci = x => { if (!isFinite(x) || x <= 0) return "0"; const e = Math.floor(Math.log10(x)), m = x / 10 ** e; return `${m.toFixed(1)} × 10${String(e).replace(/-/, "⁻").replace(/\d/g, d => "⁰¹²³⁴⁵⁶⁷⁸⁹"[d])}`; };
+
+/* the empty seat */
+const SEAT = `<svg viewBox="0 0 56 56" width="56" height="56" aria-hidden="true"><path d="M16 10v36M40 10v36M16 30h24M16 12c4-4 20-4 24 0M12 46h32" fill="none" stroke="var(--brass)" stroke-width="2.4" stroke-linecap="round"/><path d="M19 15h18v13H19z" fill="none" stroke="var(--rule)" stroke-dasharray="3 3"/></svg><p><b>The seat of the verdict is empty.</b> No explanation is enthroned here until the evidence decides.</p>`;
+document.querySelectorAll("[data-seat]").forEach(el => el.innerHTML = SEAT);
+
+/* ---------- 1. girih ---------- */
+const E5 = [0, 1, 2, 3, 4].map(j => [Math.cos(2 * Math.PI * j / 5), Math.sin(2 * Math.PI * j / 5)]);
+const GAMMA = [0.1, 0.2, -0.3, 0.15, -0.15];
+function penrose(n) {
+  const seen = new Map();
+  for (let r = 0; r < 5; r++) for (let s = r + 1; s < 5; s++) {
+    const [a1, a2] = E5[r], [b1, b2] = E5[s], det = a1 * b2 - a2 * b1;
+    for (let kr = -n; kr <= n; kr++) for (let ks = -n; ks <= n; ks++) {
+      const cr = kr - GAMMA[r], cs = ks - GAMMA[s], zx = (cr * b2 - cs * a2) / det, zy = (a1 * cs - b1 * cr) / det;
+      const K = E5.map((e, j) => Math.ceil(zx * e[0] + zy * e[1] + GAMMA[j]));
+      for (const dr of [0, 1]) for (const ds of [0, 1]) {
+        K[r] = kr + dr; K[s] = ks + ds;
+        let x = 0, y = 0; for (let j = 0; j < 5; j++) { x += K[j] * E5[j][0]; y += K[j] * E5[j][1]; }
+        const key = x.toFixed(4) + "," + y.toFixed(4); if (!seen.has(key)) seen.set(key, [x, y]);
+      }
+    }
+  }
+  return [...seen.values()];
+}
+const PEN = penrose(9), PEN5 = penrose(5);
+function periodicDiscs(R, P, reach = 3) {
+  const disc = PEN5.filter(p => Math.hypot(...p) <= R), out = [], seen = new Set();
+  for (let i = -reach; i <= reach; i++) for (let j = -reach; j <= reach; j++) {
+    const ox = i * P + j * P / 2, oy = j * P * Math.sqrt(3) / 2;
+    for (const [x, y] of disc) { const k = (x + ox).toFixed(4) + "," + (y + oy).toFixed(4); if (!seen.has(k)) { seen.add(k); out.push([x + ox, y + oy]); } }
+  }
+  return out;
+}
+function grid(pts, eps) { const g = new Map(); for (const p of pts) { const k = Math.round(p[0] / eps) + "," + Math.round(p[1] / eps); (g.get(k) || g.set(k, []).get(k)).push(p); } return g; }
+function hit(g, x, y, eps) {
+  const gx = Math.round(x / eps), gy = Math.round(y / eps);
+  for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) for (const p of g.get((gx + dx) + "," + (gy + dy)) || []) if (Math.hypot(p[0] - x, p[1] - y) < eps) return true;
+  return false;
+}
+const EPS = 0.12, REGION = 6;
+function matchFrac(pts, g, t) { const ins = pts.filter(p => Math.hypot(...p) <= REGION); let k = 0; for (const p of ins) if (hit(g, p[0] + t[0], p[1] + t[1], EPS)) k++; return k / ins.length; }
+let G = {pts: [], g: null, t: null, frac: 1, best: null, edges: []};
+function edgesOf(pts) {
+  const g = grid(pts, 0.5), out = [];
+  for (const p of pts) { const gx = Math.round(p[0] / .5), gy = Math.round(p[1] / .5);
+    for (let dx = -3; dx <= 3; dx++) for (let dy = -3; dy <= 3; dy++) for (const q of g.get((gx + dx) + "," + (gy + dy)) || [])
+      if ((q[0] > p[0] || (q[0] === p[0] && q[1] > p[1])) && Math.abs(Math.hypot(q[0] - p[0], q[1] - p[1]) - 1) < 1e-3) out.push([p, q]); }
+  return out;
+}
+function girihBuild() {
+  const model = $("gmodel").value, R = +$("grad").value, P = +$("gper").value;
+  $("gradv").textContent = R.toFixed(1); $("gperv").textContent = P.toFixed(1);
+  $("grad").disabled = $("gper").disabled = model === "q";
+  G.pts = model === "q" ? PEN : periodicDiscs(R, P);
+  G.g = grid(G.pts, EPS); G.edges = edgesOf(G.pts); G.t = null; G.best = null;
+  girihText(); girih();
+}
+function girihText() {
+  const model = $("gmodel").value;
+  $("gcap").textContent = model === "q" ? "Penrose rhomb tiling (de Bruijn pentagrid)" : "Penrose discs repeated on a lattice";
+  if (!G.t) { $("gbig").textContent = "No shift"; $("gread").textContent = "Gold marks will show where the shifted copy lands on a vertex of the original."; return; }
+  $("gbig").textContent = `${(G.frac * 100).toFixed(1)}% of vertices land on a vertex`;
+  const L = Math.hypot(...G.t).toFixed(2);
+  $("gread").textContent = G.best
+    ? (model === "q"
+      ? `Best of every shift up to 8 units: ${(G.best * 100).toFixed(1)}%, by ${L} units. No shift reaches 100%: the pattern is quasiperiodic. It almost repeats everywhere and exactly repeats nowhere.`
+      : `Best of every shift up to 8 units: ${(G.best * 100).toFixed(1)}%, by ${L} units, which is one lattice period. The pattern is periodic, though each disc inside it is quasicrystalline.`)
+    : `Shift of ${L} units. Try "Find the best shift" to search them all.`;
+}
+function girih() {
+  const c = $("gcan"), r = c.getBoundingClientRect(), dpr = devicePixelRatio || 1;
+  if (!r.width) return;
+  c.width = r.width * dpr; c.height = r.height * dpr;
+  const x = c.getContext("2d"); x.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const css = getComputedStyle(document.documentElement), ink = css.getPropertyValue("--ink"), brass = css.getPropertyValue("--brass"), rule = css.getPropertyValue("--rule"), sp = css.getPropertyValue("--sp");
+  const S = Math.min(r.width, r.height) / 19, cx = r.width / 2, cy = r.height / 2;
+  G.view = {S, cx, cy};
+  x.clearRect(0, 0, r.width, r.height);
+  x.lineWidth = 1; x.strokeStyle = ink; x.globalAlpha = .75; x.beginPath();
+  for (const [p, q] of G.edges) { x.moveTo(cx + p[0] * S, cy - p[1] * S); x.lineTo(cx + q[0] * S, cy - q[1] * S); }
+  x.stroke(); x.globalAlpha = 1;
+  x.strokeStyle = rule; x.setLineDash([4, 4]); x.beginPath(); x.arc(cx, cy, REGION * S, 0, 2 * Math.PI); x.stroke(); x.setLineDash([]);
+  if (G.t) {
+    const [tx, ty] = G.t;
+    x.strokeStyle = brass; x.globalAlpha = .55; x.beginPath();
+    for (const [p, q] of G.edges) if (Math.hypot(...p) <= REGION + 1) { x.moveTo(cx + (p[0] + tx) * S, cy - (p[1] + ty) * S); x.lineTo(cx + (q[0] + tx) * S, cy - (q[1] + ty) * S); }
+    x.stroke(); x.globalAlpha = 1;
+    for (const p of G.pts) if (Math.hypot(...p) <= REGION) {
+      const ok = hit(G.g, p[0] + tx, p[1] + ty, EPS);
+      x.fillStyle = ok ? brass : sp; x.beginPath(); x.arc(cx + (p[0] + tx) * S, cy - (p[1] + ty) * S, ok ? 2.6 : 3.2, 0, 2 * Math.PI); x.fill();
+    }
+  }
+}
+function centre() { return G.pts.reduce((a, p) => Math.hypot(...p) < Math.hypot(...a) ? p : a); }
+function setShift(t) { G.t = t; G.frac = matchFrac(G.pts, G.g, t); girihText(); girih(); }
+$("gbest").addEventListener("click", () => {
+  const c = centre(); let best = [0, null];
+  for (const p of G.pts) { const t = [p[0] - c[0], p[1] - c[1]], L = Math.hypot(...t); if (L >= 1.5 && L <= 8) { const f = matchFrac(G.pts, G.g, t); if (f > best[0]) best = [f, t]; } }
+  G.best = best[0]; setShift(best[1]);
+});
+$("gzero").addEventListener("click", () => { G.t = null; G.best = null; girihText(); girih(); });
+$("gcan").addEventListener("click", e => {
+  const r = e.currentTarget.getBoundingClientRect(), {S, cx, cy} = G.view, px = (e.clientX - r.left - cx) / S, py = -(e.clientY - r.top - cy) / S;
+  const v = G.pts.reduce((a, p) => Math.hypot(p[0] - px, p[1] - py) < Math.hypot(a[0] - px, a[1] - py) ? p : a), c = centre();
+  G.best = null; setShift([v[0] - c[0], v[1] - c[1]]);
+});
+for (const id of ["gmodel", "grad", "gper"]) $(id).addEventListener("input", girihBuild);
+
+/* ---------- 2. oumuamua ---------- */
+const SOLAR = 1361, OBS = 4.92e-6, WATER_LIMIT = 4e23, NA = 6.02214076e23;
+const VOL = [
+  {k: "H2O", name: "Water ice", L: 2.8e6, v: 400, M: 0.018, seen: "fail", why: "limit 4 × 10²³ a second"},
+  {k: "CO", name: "Carbon monoxide", L: 2.9e5, v: 300, M: 0.028, seen: "fail", why: "Spitzer saw none"},
+  {k: "N2", name: "Nitrogen ice", L: 2.5e5, v: 300, M: 0.028, seen: "pass", why: "invisible to those observations"},
+  {k: "H2", name: "Trapped hydrogen", L: 4.5e5, v: 1000, M: 0.002, seen: "pass", why: "invisible; disputed"}];
+function oumuamua() {
+  const dims = $("opre").value.split(",").map(Number), thin = +$("othin").value, rho = +$("orho").value;
+  $("othinv").textContent = thin + " m"; $("orhov").textContent = rho + " kg/m³";
+  const [a, b] = dims, mass = rho * Math.PI / 6 * a * b * thin;
+  const rows = VOL.map(o => {
+    const amax = 1.5 * 0.9 * SOLAR * o.v / (o.L * rho * thin);
+    const q = OBS * mass / o.v / o.M * NA;
+    const seen = o.k === "H2O" ? (q > WATER_LIMIT ? "fail" : "pass") : o.seen;
+    return {...o, amax, q, seen};
+  });
+  const am = OBS / (2 * SOLAR / 299792458), sheet = 1 / (rho * am);
+  const svg = $("osvg"), W = 640, H = 380, x0 = 150, x1 = 620, lo = -8, hi = -1;
+  const X = v => x0 + (Math.log10(Math.max(v, 1e-9)) - lo) / (hi - lo) * (x1 - x0);
+  let o = `<text x="${x0}" y="22" font-size="14">Largest push each gas can give, if all absorbed sunlight goes into it (m/s², log scale)</text>`;
+  for (let e = lo; e <= hi; e++) o += `<line x1="${X(10 ** e)}" y1="36" x2="${X(10 ** e)}" y2="${H - 40}" stroke="var(--rule)"/><text x="${X(10 ** e)}" y="${H - 18}" text-anchor="middle" font-size="12">10${String(e).replace("-", "⁻").replace(/\d/g, d => "⁰¹²³⁴⁵⁶⁷⁸⁹"[d])}</text>`;
+  rows.forEach((r, i) => {
+    const y = 56 + i * 64, ok = r.amax >= OBS;
+    o += `<text x="${x0 - 10}" y="${y + 18}" text-anchor="end" font-size="14" style="fill:var(--ink)">${esc(r.name)}</text>`;
+    o += `<rect x="${x0}" y="${y}" width="${Math.max(2, X(r.amax) - x0)}" height="28" rx="4" fill="${ok ? "var(--in)" : "var(--sp)"}" opacity=".85"/>`;
+  });
+  o += `<line x1="${X(OBS)}" y1="40" x2="${X(OBS)}" y2="${H - 40}" stroke="var(--brass)" stroke-width="3"/><text x="${X(OBS) + 6}" y="${H - 46}" font-size="13" style="fill:var(--brass)">observed 4.9 × 10⁻⁶</text>`;
+  svg.innerHTML = o;
+  $("otab").innerHTML = rows.map(r => `<tr><td>${esc(r.name)}</td><td class="n ${r.amax >= OBS ? "pass" : "fail"}">${sci(r.amax)} m/s²</td><td class="n">${sci(r.q)} /s</td><td class="${r.seen}">${r.seen === "pass" ? "Not ruled out" : "Ruled out"}: ${esc(r.why)}</td></tr>`).join("")
+    + `<tr><td>Sunlight on a sail</td><td class="n">needs ${am.toFixed(2)} m²/kg</td><td class="n">none</td><td class="warn">A sheet ${sheet < 0.01 ? (sheet * 1000).toFixed(1) + " mm" : sheet.toFixed(2) + " m"} thick at this density</td></tr>`;
+  const alive = rows.filter(r => r.amax >= OBS && r.seen === "pass").map(r => r.name.toLowerCase());
+  $("obig").textContent = alive.length ? `Still standing: ${alive.join(" and ")}` : "No gas survives both checks";
+  const thickMax = 1.5 * 0.9 * SOLAR * 400 / (2.8e6 * rho * OBS);
+  $("oread").textContent = `Body mass about ${sci(mass)} kg. Only the thinnest axis enters the energy check: for an ellipsoid lit on its broad face the two long axes cancel. At this density sunlight could drive water only if the body were under ${thickMax.toFixed(0)} m thick; but water must also be seen, and it was not.`;
+}
+$("opre").addEventListener("input", () => { $("othin").value = $("opre").value.split(",")[2]; oumuamua(); });
+for (const id of ["othin", "orho"]) $(id).addEventListener("input", oumuamua);
+
+/* ---------- 3. nebra ---------- */
+function obliquity(year) { const t = (year - 2000) / 10000, c = [84381.448, -4680.93, -1.55, 1999.25, -51.38, -249.67, -39.05, 7.12, 27.87, 5.79, 2.45]; return c.reduce((s, k, i) => s + k * t ** i, 0) / 3600; }
+function az(lat, dec, alt) { const r = Math.PI / 180, x = (Math.sin(dec * r) - Math.sin(lat * r) * Math.sin(alt * r)) / (Math.cos(lat * r) * Math.cos(alt * r)); return Math.acos(Math.max(-1, Math.min(1, x))) / r; }
+function span(lat, year, alt) { const e = obliquity(year); return az(lat, -e, alt) - az(lat, e, alt); }
+function latFor(target, year, alt) { let lo = 0, hi = 65; for (let i = 0; i < 60; i++) { const m = (lo + hi) / 2; if (span(m, year, alt) < target) lo = m; else hi = m; } return (lo + hi) / 2; }
+// The slider counts historical years: -1600 is 1600 BCE (there is no year 0). Astronomy counts 1 BCE as 0.
+const yr = y => y < 0 ? `${-y} BCE` : `${Math.max(1, y)} CE`, astro = y => y < 0 ? y + 1 : y;
+function nebra() {
+  const lat = +$("nlat").value, y = +$("nyear").value, alt = +$("nalt").value;
+  $("nlatv").textContent = lat.toFixed(2) + "° N"; $("nyearv").textContent = yr(y); $("naltv").textContent = alt.toFixed(2) + "°";
+  const s = span(lat, astro(y), alt), s16 = span(lat, -1599, alt), s06 = span(lat, -599, alt);
+  const svg = $("nsvg2"), W = svg.clientWidth, H = svg.clientHeight; if (!W) return;
+  const cx = W / 2, cy = H / 2, R = Math.min(W, H) * .38, rad = Math.PI / 180;
+  const arc = (c, half, rr) => { const a0 = (c - half) * rad, a1 = (c + half) * rad; return `M ${cx + rr * Math.sin(a0)} ${cy - rr * Math.cos(a0)} A ${rr} ${rr} 0 0 1 ${cx + rr * Math.sin(a1)} ${cy - rr * Math.cos(a1)}`; };
+  let o = `<circle cx="${cx}" cy="${cy}" r="${R}" fill="#0f2a5f" stroke="var(--rule)" stroke-width="2"/>`;
+  // Pleiades and stars, decorative and fixed
+  const stars = [[.2, -.45], [.35, -.2], [-.4, .3], [-.2, -.5], [.5, .25], [-.55, -.15], [.1, .55], [-.1, .2], [.42, .5], [-.35, .58]];
+  for (const [sx, sy] of stars) o += `<circle cx="${cx + sx * R * .8}" cy="${cy + sy * R * .8}" r="${R * .025}" fill="var(--brass)"/>`;
+  for (const [sx, sy] of [[-.08, -.18], [-.02, -.12], [.04, -.2], [-.05, -.26], [.02, -.3], [.08, -.13], [-.12, -.08]]) o += `<circle cx="${cx + sx * R}" cy="${cy + sy * R}" r="${R * .02}" fill="var(--brass)"/>`;
+  o += `<circle cx="${cx - R * .32}" cy="${cy + R * .02}" r="${R * .16}" fill="var(--brass)"/>`;
+  o += `<path d="M ${cx + R * .2} ${cy - R * .05} a ${R * .17} ${R * .17} 0 1 0 ${R * .05} ${R * .3} a ${R * .13} ${R * .13} 0 1 1 ${-R * .05} ${-R * .3}" fill="var(--brass)"/>`;
+  // arcs: published 82 deg (dashed) and computed (gold), east and west
+  for (const c of [90, 270]) {
+    o += `<path d="${arc(c, 41, R * 1.08)}" fill="none" stroke="var(--soft)" stroke-width="2" stroke-dasharray="5 5"/>`;
+    o += `<path d="${arc(c, s / 2, R * .95)}" fill="none" stroke="var(--brass)" stroke-width="${R * .06}" stroke-linecap="butt"/>`;
+  }
+  o += `<text x="${cx}" y="${cy + R + 34}" text-anchor="middle" font-size="13">Gold: computed span · dashed: the disc's arcs as published, about 82°</text>`;
+  svg.innerHTML = o;
+  $("nbig").textContent = `Solstice span ${s.toFixed(2)}°`;
+  $("nread").textContent = `Tilt of Earth's axis in ${yr(y)}: ${obliquity(astro(y)).toFixed(3)}°. At this latitude, 1600 BCE gives ${s16.toFixed(2)}° and 600 BCE gives ${s06.toFixed(2)}°: the redate moves the arcs by ${Math.abs(s16 - s06).toFixed(2)}°. An 82° arc fits latitude ${latFor(82, astro(y), alt).toFixed(2)}° N in ${yr(y)}; the find site is 51.28° N.`;
+}
+for (const id of ["nlat", "nyear", "nalt"]) $(id).addEventListener("input", nebra);
+document.querySelectorAll("[data-ny]").forEach(b => b.addEventListener("click", () => { $("nyear").value = b.dataset.ny; nebra(); }));
+$("nfit").addEventListener("click", () => { $("nlat").value = latFor(82, astro(+$("nyear").value), +$("nalt").value).toFixed(2); nebra(); });
+
+/* ---------- 4. voynich ---------- */
+const VOY = window.OMNIS_VOYNICH, CIPH = window.OMNIS_CIPHERS;
+const CNAME = {plain: "Plain Latin (no cipher)", substitution: "Letter for letter", verbose: "Verbose: each letter as 1-3 glyphs", "verbose-pos": "Verbose, by position in the word", lossy: "Verbose, after merging letters", abjad: "Latin without vowels", table: "Table and grille (meaningless)", "table-sticky": "Table, with deliberate doubling"};
+const CNEAR = {h2: .15, mean_word: 1, rigidity: .04, repeats: 3, hapax: .08};
+function ciphers() {
+  if (!CIPH) return;
+  const T = CIPH.target, cell = (r, k, d) => { const [a, b] = r[k], near = Math.abs(a - T[k]) <= CNEAR[k] || Math.abs(b - T[k]) <= CNEAR[k] || (a <= T[k] && T[k] <= b);
+    return `<td class="n${near ? " att" : ""}">${a.toFixed(d)}${b !== a ? "–" + b.toFixed(d) : ""}</td>`; };
+  $("ctab").innerHTML = `<tr><td class="att">Voynich (target)</td><td class="n att">${T.h2}</td><td class="n att">${T.mean_word}</td><td class="n att">${T.rigidity}</td><td class="n att">${T.repeats}</td><td class="n att">${T.hapax}</td></tr>` +
+    CIPH.rows.map(r => `<tr><td>${esc(CNAME[r.scheme] || r.scheme)}</td>${cell(r, "h2", 2)}${cell(r, "mean_word", 1)}${cell(r, "rigidity", 2)}${cell(r, "repeats", 1)}${cell(r, "hapax", 2)}</tr>`).join("");
+  const t = CIPH.tradeoff, hits = t.texts.reduce((a, x) => a + x.hits.length, 0), tried = t.texts.reduce((a, x) => a + x.tried, 0);
+  $("cread").textContent = `No procedure matches all five. Shorter verbose ciphers, with some letters as one glyph and some as two, were tried ${tried} times on Latin, Italian and English: ${hits} reached the Voynich's predictability (${t.h2_max} bits or less) while keeping words to ${t.len_max} glyphs or fewer, and ${hits === 1 ? "that one misses" : "those miss"} the rigidity and the doubled words. The doubled words and the rich vocabulary together are the hardest pair to reproduce: a cipher of real text keeps its vocabulary but never doubles, and a table doubles only if told to, with a tiny vocabulary.`;
+}
+let vrows = VOY.rows.filter(r => r.key !== "voynich-a" && r.key !== "voynich-b").slice();
+function measure(words) {
+  words = words.slice(0, 30000);
+  const text = words.join(" "), single = new Map(), pair = new Map();
+  for (let i = 0; i < text.length; i++) { single.set(text[i], (single.get(text[i]) || 0) + 1); if (i < text.length - 1) { const p = text.slice(i, i + 2); pair.set(p, (pair.get(p) || 0) + 1); } }
+  const H = m => { let n = 0, h = 0; for (const c of m.values()) n += c; for (const c of m.values()) h -= c / n * Math.log2(c / n); return h; };
+  const freq = new Map(); for (const w of words) freq.set(w, (freq.get(w) || 0) + 1);
+  const ranked = [...freq.values()].sort((a, b) => b - a).slice(0, 1000), xs = ranked.map((_, i) => Math.log(i + 1)), ys = ranked.map(Math.log);
+  const mx = xs.reduce((a, b) => a + b, 0) / xs.length, my = ys.reduce((a, b) => a + b, 0) / ys.length;
+  let num = 0, den = 0; xs.forEach((x, i) => { num += (x - mx) * (ys[i] - my); den += (x - mx) ** 2; });
+  const pos = new Map(); let total = 0;
+  for (const w of words) for (let i = 0; i < w.length; i++) {
+    const k = w.length < 2 ? "s" : i === 0 ? "i" : i === w.length - 1 ? "f" : "m";
+    const m = pos.get(w[i]) || pos.set(w[i], {}).get(w[i]); m[k] = (m[k] || 0) + 1; total++;
+  }
+  let rig = 0; for (const m of pos.values()) rig += Math.max(...Object.values(m));
+  let rep = 0; for (let i = 1; i < words.length; i++) if (words[i] === words[i - 1]) rep++;
+  return {words: words.length, h2: H(pair) - H(single), mean_word: words.reduce((a, w) => a + w.length, 0) / words.length, zipf: num / den, rigidity: rig / total, repeats: rep / words.length * 1000};
+}
+function voynich() {
+  ciphers();
+  const vy = VOY.rows.find(r => r.key === "voynich-eva"), langs = VOY.rows.filter(r => !r.key.startsWith("voynich"));
+  const svg = $("vsvg"), x0 = 220, x1 = 620, max = 3.6, X = v => x0 + v / max * (x1 - x0);
+  let o = `<text x="${x0}" y="20" font-size="14">How unpredictable the next letter is (bits); lower is more predictable</text>`;
+  for (let v = 0; v <= 3.5; v += 0.5) o += `<line x1="${X(v)}" y1="30" x2="${X(v)}" y2="270" stroke="var(--rule)"/><text x="${X(v)}" y="290" text-anchor="middle" font-size="12">${v}</text>`;
+  vrows.forEach((r, i) => {
+    const y = 38 + i * (226 / vrows.length), h = Math.min(26, 226 / vrows.length - 6), isV = r.key.startsWith("voynich");
+    o += `<text x="${x0 - 10}" y="${y + h * .7}" text-anchor="end" font-size="13" style="fill:var(--ink)">${esc(r.label)}</text><rect x="${x0}" y="${y}" width="${X(r.h2) - x0}" height="${h}" rx="4" fill="${isV ? "var(--brass)" : r.key === "yours" ? "var(--sp)" : "var(--in)"}"/><text x="${X(r.h2) + 6}" y="${y + h * .7}" font-size="12">${r.h2.toFixed(2)}</text>`;
+  });
+  svg.setAttribute("viewBox", `0 0 640 ${300}`); svg.innerHTML = o;
+  $("vtab").innerHTML = vrows.map(r => `<tr><td>${esc(r.label)}</td><td class="n">${r.h2.toFixed(2)}</td><td class="n">${r.mean_word.toFixed(2)}</td><td class="n">${r.zipf.toFixed(2)}</td><td class="n">${r.rigidity.toFixed(2)}</td><td class="n">${r.repeats.toFixed(1)}</td></tr>`).join("");
+  const lmean = langs.reduce((a, r) => a + r.h2, 0) / langs.length, merged = VOY.rows.find(r => r.key === "voynich-glyphs");
+  $("vbig").textContent = `${(lmean - vy.h2).toFixed(2)} bits more predictable than the languages`;
+  const A = VOY.rows.find(r => r.key === "voynich-a"), B = VOY.rows.find(r => r.key === "voynich-b");
+  $("vread").textContent = `Merging EVA's multi-letter glyphs into single signs raises the figure only to ${merged.h2.toFixed(2)}, so the transliteration explains under a quarter of the gap: the predictability is in the script. Its word frequencies are language-like (Zipf ${vy.zipf.toFixed(2)}). But its glyphs keep to fixed places in the word more strictly (${vy.rigidity.toFixed(2)} against ${Math.max(...langs.map(r => r.rigidity)).toFixed(2)} at most), and it repeats a word immediately about ten times as often. Currier's two "languages" differ too: A ${A.h2.toFixed(2)}, B ${B.h2.toFixed(2)}.`;
+}
+$("vex").textContent = VOY.excerpt_f1r;
+$("vgo").addEventListener("click", () => {
+  const words = ($("vtext").value.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").match(/[a-z]+/g) || []);
+  if (words.length < 300) { $("vmsg").textContent = `Only ${words.length} words: paste at least 300, ideally several thousand.`; return; }
+  const m = measure(words);
+  vrows = vrows.filter(r => r.key !== "yours").concat([{key: "yours", label: `Your text (${words.length.toLocaleString("en-GB")} words)`, ...m}]);
+  $("vmsg").textContent = words.length < 5000 ? "Measured. Short texts give rough figures; 5,000 words or more compare fairly." : "Measured.";
+  voynich();
+});
+
+/* ---------- 5. acoustic temple ---------- */
+const C = 343, WOLFE = [37.2, 41.0, 46.1, 50.4, 57.1, 64.3, 72.7, 81.8, 92.5];
+let tmodes = [];
+const cvOf = xs => { const m = xs.reduce((a, b) => a + b, 0) / xs.length; return Math.sqrt(xs.reduce((a, x) => a + (x - m) ** 2, 0) / xs.length) / m; };
+const spacing = fs => ({hz: cvOf(fs.slice(1).map((f, i) => f - fs[i])), ratio: cvOf(fs.slice(1).map((f, i) => Math.log(f / fs[i])))});
+const TOBS = spacing(WOLFE);
+function chance(K, trials = 3000) {
+  const lo = Math.log(37.2), hi = Math.log(92.5), s = (hi - lo) / 8; let seed = 99, hit = 0, n = 0;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  for (let t = 0; t < trials; t++) {
+    const c = Array.from({length: K}, () => lo + rnd() * (hi - lo));
+    const p = [lo]; for (let k = 1; k < 8; k++) p.push(c.reduce((a, v) => Math.abs(v - (lo + k * s)) < Math.abs(a - (lo + k * s)) ? v : a, Infinity)); p.push(hi);
+    n++; if (p.slice(1).every((v, i) => v > p[i]) && cvOf(p.slice(1).map((v, i) => v - p[i])) <= TOBS.ratio) hit++;
+  }
+  return hit / n;
+}
+function temple() {
+  const shape = $("tshape").value;
+  $("tbox").hidden = shape === "helm" || shape === "meas"; $("thelm").hidden = shape !== "helm";
+  $("tw").closest(".ctl").hidden = $("th").closest(".ctl").hidden = shape === "tube";
+  const L = +$("tl").value, Wd = +$("tw").value, Hh = +$("th").value, V = +$("tv").value, A = +$("ta").value, N = +$("tn").value;
+  $("tlv").textContent = L.toFixed(2) + " m"; $("twv").textContent = Wd.toFixed(2) + " m"; $("thv").textContent = Hh.toFixed(2) + " m";
+  $("tvv").textContent = V + " m³"; $("tav").textContent = A.toFixed(2) + " m²"; $("tnv").textContent = N.toFixed(2) + " m";
+  const fmax = 200; let modes = [];
+  if (shape === "meas") modes = WOLFE.slice();
+  else if (shape === "box") { for (let a = 0; a < 20; a++) for (let b = 0; b < 20; b++) for (let c = 0; c < 12; c++) { if (!a && !b && !c) continue; const f = C / 2 * Math.hypot(a / L, b / Wd, c / Hh); if (f <= fmax) modes.push(f); } }
+  else if (shape === "tube") { for (let n = 1; C * n / (2 * L) <= fmax; n++) modes.push(C * n / (2 * L)); }
+  else { const r = Math.sqrt(A / Math.PI), Le = N + 1.7 * r; modes.push(C / (2 * Math.PI) * Math.sqrt(A / (V * Le))); }
+  modes.sort((a, b) => a - b); tmodes = modes;
+  const distinct = modes.filter((f, i) => !i || f - modes[i - 1] > 3).slice(0, 9);
+  const svg = $("tsvg"), x0 = 40, x1 = 620, X = f => x0 + f / fmax * (x1 - x0);
+  let o = `<rect x="${X(85)}" y="30" width="${X(180) - X(85)}" height="270" fill="var(--in)" opacity=".10"/><text x="${X(132)}" y="48" text-anchor="middle" font-size="12">low male voice</text>`;
+  o += `<rect x="${X(110)}" y="30" width="${X(114) - X(110)}" height="270" fill="var(--sp)" opacity=".35"/><text x="${X(112)}" y="66" text-anchor="middle" font-size="11" style="fill:var(--sp)">110–114 Hz (popular claim)</text>`;
+  for (let f = 0; f <= fmax; f += 25) o += `<text x="${X(f)}" y="345" text-anchor="middle" font-size="12">${f}</text>`;
+  for (const f of WOLFE) o += `<line x1="${X(f)}" y1="250" x2="${X(f)}" y2="300" stroke="var(--brass)" stroke-width="3"/>`;
+  o += `<text x="${X(37.2)}" y="242" font-size="11" style="fill:var(--brass)">measured (Wolfe et al. 2020)</text>`;
+  if (shape !== "meas") for (const f of modes) o += `<line x1="${X(f)}" y1="90" x2="${X(f)}" y2="230" stroke="var(--ink)" stroke-width="1.4" opacity=".75"/>`;
+  o += `<line x1="${x0}" y1="300" x2="${x1}" y2="300" stroke="var(--rule)"/><text x="${x0}" y="20" font-size="14">Resonant frequencies up to 200 Hz${shape === "meas" ? "" : ": model above, measured below"}</text>`;
+  svg.innerHTML = o;
+  if (shape === "helm") {
+    $("tbig").textContent = `One pitch: ${modes[0].toFixed(1)} Hz`;
+    $("tread").textContent = `A Helmholtz resonator has one strong low pitch, set by the chamber's volume and the opening. It cannot make a scale on its own; nine such niches of graded sizes could.`;
+  } else {
+    const sp = distinct.length > 2 ? spacing(distinct) : {hz: 0, ratio: 0};
+    $("tbig").textContent = `Uneven by ${(sp.hz * 100).toFixed(0)}% in Hz, ${(sp.ratio * 100).toFixed(0)}% in ratio`;
+    const lead = shape === "meas" ? "The measured peaks: their steps grow from 3.8 to 10.7 Hz, but every step is a ratio between 1.09 and 1.13, close to a whole tone (1.12)."
+      : shape === "tube" ? "The harmonic series: perfectly even in Hz, so the ratio between neighbours shrinks as the pitch rises."
+      : "A box: three dimensions compete, and the pitches crowd together unevenly in both senses.";
+    $("tread").textContent = `${lead} First ${distinct.length} distinct pitches (closer than 3 Hz counts as one, about the smallest difference a listener notices). 0% would be a perfectly even ladder. The measured set: ${(TOBS.hz * 100).toFixed(0)}% in Hz, ${(TOBS.ratio * 100).toFixed(0)}% in ratio.`;
+  }
+  const K = +$("tk").value; $("tkv").textContent = K;
+  const p = chance(K);
+  $("tchance").textContent = p < 0.001 ? "Under 1 in 1000" : `${(p * 100).toFixed(1)}% of random spectra`;
+  $("tchread").textContent = `With ${K} candidate peaks between 37 and 93 Hz, an analyst could pick a set as even as the measured one ${p < 0.001 ? "almost never" : `in about ${(p * 100).toFixed(1)}% of random spectra`}. With 20 or fewer the even scale is hard to get by chance; with 40 or more it becomes common. Counting every local peak in the published spectrum would decide which world we are in.`;
+}
+for (const id of ["tshape", "tl", "tw", "th", "tv", "ta", "tn", "tk"]) $(id).addEventListener("input", temple);
+let actx = null;
+$("tplay").addEventListener("click", () => {
+  try {
+    const fs = tmodes.filter((f, i) => !i || f - tmodes[i - 1] > 3).slice(0, 9); if (!fs.length) return;
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    fs.forEach((f, i) => { const o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime + i * .45;
+      o.frequency.value = f * 4; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.12, t + .05); g.gain.linearRampToValueAtTime(0, t + .42);
+      o.connect(g).connect(actx.destination); o.start(t); o.stop(t + .44); });
+    $("taudio").textContent = `Played ${fs.length} pitches two octaves up, from ${(fs[0] * 4).toFixed(0)} to ${(fs[fs.length - 1] * 4).toFixed(0)} Hz; the ratios between them are unchanged.`;
+  } catch (_) { $("taudio").textContent = "Sound is not available in this browser frame."; }
+});
+
+/* ---------- routing ---------- */
+const DRAW = {girih, oumuamua, nebra, voynich, temple};
+let built = false;
+function route() {
+  const h = (location.hash || "#girih").slice(1), key = DRAW[h] ? h : "girih";
+  for (const k of Object.keys(DRAW)) $("x-" + k).classList.toggle("on", k === key);
+  document.querySelectorAll(".tabs a").forEach(a => { const on = a.getAttribute("href") === "#" + key; a.setAttribute("aria-current", on ? "page" : "false"); a.classList.toggle("primary", on); });
+  if (key === "girih" && !built) { built = true; girihBuild(); }
+  requestAnimationFrame(DRAW[key]);
+  return key;
+}
+let current = route();
+window.addEventListener("hashchange", () => { current = route(); });
+const ro = new ResizeObserver(() => DRAW[current]());
+for (const id of ["gfig", "nfig"]) ro.observe($(id));
+}
+</script>
+</body>
+</html>

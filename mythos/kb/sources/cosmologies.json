@@ -1,0 +1,374 @@
+{
+ "motifs": [
+  {
+   "id": "waters",
+   "name": "Primordial waters",
+   "gloss": "Before the world, a sea or deep."
+  },
+  {
+   "id": "egg",
+   "name": "Cosmic egg",
+   "gloss": "The world or its maker hatches from an egg."
+  },
+  {
+   "id": "body",
+   "name": "A body becomes the world",
+   "gloss": "A being is killed or given up and its parts become sky, earth and sea."
+  },
+  {
+   "id": "separate",
+   "name": "Sky parted from earth",
+   "gloss": "Sky and earth begin joined and are pushed or cut apart."
+  },
+  {
+   "id": "tree",
+   "name": "World tree or axis",
+   "gloss": "A tree or pillar joins the levels of the world."
+  },
+  {
+   "id": "diver",
+   "name": "Earth-diver",
+   "gloss": "An animal dives to fetch the mud the land is made from."
+  },
+  {
+   "id": "churn",
+   "name": "Churning",
+   "gloss": "The world's treasures are churned out of an ocean."
+  },
+  {
+   "id": "word",
+   "name": "Creation by word",
+   "gloss": "Things come to be because they are spoken."
+  }
+ ],
+ "cultures": [
+  {
+   "id": "babylon",
+   "name": "Babylonian",
+   "text": "Enuma Elish",
+   "cells": [
+    {
+     "motif": "waters",
+     "says": "Apsu and Tiamat, the sweet and salt waters, mingle before anything is named.",
+     "src": "Enuma Elish I.1-5",
+     "v": "V1",
+     "url": null
+    },
+    {
+     "motif": "body",
+     "says": "Marduk splits Tiamat 'like a flat fish into two halves'; one half becomes the covering of heaven.",
+     "src": "Enuma Elish IV.137-138 (King 1902)",
+     "v": "V3",
+     "url": "https://archive.org/details/the-seven-tablets-of-creation.-vol.-1"
+    },
+    {
+     "motif": "separate",
+     "says": "The two halves of Tiamat's body are set as heaven above and earth below.",
+     "src": "Enuma Elish IV.137-140 (King 1902)",
+     "v": "V3",
+     "url": "https://archive.org/details/the-seven-tablets-of-creation.-vol.-1"
+    }
+   ]
+  },
+  {
+   "id": "hebrew",
+   "name": "Hebrew",
+   "text": "Genesis 1",
+   "cells": [
+    {
+     "motif": "waters",
+     "says": "'darkness over the surface of the deep and a wind from God sweeping over the water'",
+     "src": "Genesis 1:2 (JPS 2006 via Sefaria)",
+     "v": "V3",
+     "url": "https://www.sefaria.org/Genesis.1.2"
+    },
+    {
+     "motif": "separate",
+     "says": "An expanse is set 'in the midst of the water, that it may separate water from water'; it is called Sky.",
+     "src": "Genesis 1:6-8",
+     "v": "V3",
+     "url": "https://www.sefaria.org/Genesis.1.6"
+    },
+    {
+     "motif": "word",
+     "says": "'God said, “Let there be light”; and there was light.'",
+     "src": "Genesis 1:3",
+     "v": "V3",
+     "url": "https://www.sefaria.org/Genesis.1.3"
+    }
+   ]
+  },
+  {
+   "id": "greek",
+   "name": "Greek",
+   "text": "Hesiod; Aristophanes",
+   "cells": [
+    {
+     "motif": "separate",
+     "says": "Kronos castrates Heaven as he lies upon Earth, ending their union.",
+     "src": "Hesiod, Theogony 176-182 (Evelyn-White)",
+     "v": "V3",
+     "url": "https://www.gutenberg.org/ebooks/348"
+    },
+    {
+     "motif": "egg",
+     "says": "'black-winged Night laid a germless egg', from which Eros hatched: a parody of Orphic cosmogony.",
+     "src": "Aristophanes, Birds 693-697 (Gutenberg tr.)",
+     "v": "V3",
+     "url": "https://www.gutenberg.org/ebooks/3013"
+    }
+   ]
+  },
+  {
+   "id": "egypt",
+   "name": "Egyptian",
+   "text": "Heliopolis, Hermopolis, Memphis",
+   "cells": [
+    {
+     "motif": "waters",
+     "says": "Atum rises from Nun, the inert primeval waters, on the first mound.",
+     "src": "Pyramid Texts; Coffin Texts",
+     "v": "V1",
+     "url": null
+    },
+    {
+     "motif": "separate",
+     "says": "Shu lifts the sky goddess Nut away from the earth god Geb.",
+     "src": "Coffin Texts; later temple texts",
+     "v": "V1",
+     "url": null
+    },
+    {
+     "motif": "egg",
+     "says": "In Hermopolitan accounts the sun emerges from a cosmic egg.",
+     "src": "Hermopolitan theology (later sources)",
+     "v": "V1",
+     "url": null
+    },
+    {
+     "motif": "word",
+     "says": "Ptah creates by thinking in his heart and commanding with his tongue.",
+     "src": "Memphite Theology (Shabaka Stone)",
+     "v": "V1",
+     "url": null
+    }
+   ]
+  },
+  {
+   "id": "vedic",
+   "name": "Vedic India",
+   "text": "Rigveda",
+   "cells": [
+    {
+     "motif": "waters",
+     "says": "The hymn asks: 'Was water there, unfathomed depth of water?'; it does not answer.",
+     "src": "Rigveda 10.129.1 (Griffith)",
+     "v": "V3",
+     "url": "https://archive.org/details/india.history.resource.112166"
+    },
+    {
+     "motif": "egg",
+     "says": "'In the beginning rose Hiranyagarbha', the golden germ, who fixed earth and heaven.",
+     "src": "Rigveda 10.121.1 (Griffith)",
+     "v": "V3",
+     "url": "https://archive.org/details/india.history.resource.112166"
+    },
+    {
+     "motif": "body",
+     "says": "From the sacrificed Purusha: the Moon from his mind, the Sun from his eye, the sky from his head.",
+     "src": "Rigveda 10.90.13-14 (Griffith)",
+     "v": "V3",
+     "url": "https://archive.org/details/india.history.resource.112166"
+    }
+   ]
+  },
+  {
+   "id": "purana",
+   "name": "Epic and Puranic India",
+   "text": "Mahabharata; Bhagavata Purana",
+   "cells": [
+    {
+     "motif": "churn",
+     "says": "Gods and demons churn the milk ocean with Mount Mandara, wound with the serpent Vasuki, for the nectar of immortality.",
+     "src": "Mahabharata 1.15-17; Bhagavata Purana 8.7",
+     "v": "V1",
+     "url": null
+    },
+    {
+     "motif": "tree",
+     "says": "Mount Mandara serves as the churning pole, set on the tortoise Kurma.",
+     "src": "Bhagavata Purana 8.7",
+     "v": "V1",
+     "url": null
+    }
+   ]
+  },
+  {
+   "id": "norse",
+   "name": "Norse",
+   "text": "Prose Edda",
+   "cells": [
+    {
+     "motif": "body",
+     "says": "From Ymir's flesh the earth, from his blood the ocean, from his skull the sky.",
+     "src": "Gylfaginning ch. 8 (Faulkes numbering), read in Anderson tr., The Younger Edda",
+     "v": "V3",
+     "url": "https://www.gutenberg.org/ebooks/18947"
+    },
+    {
+     "motif": "tree",
+     "says": "'That is by the ash Ygdrasil. There the gods meet in judgment'; one of its roots is in heaven.",
+     "src": "Gylfaginning ch. 15 (Faulkes numbering), read in Anderson tr.",
+     "v": "V3",
+     "url": "https://www.gutenberg.org/ebooks/18947"
+    }
+   ]
+  },
+  {
+   "id": "china",
+   "name": "Chinese",
+   "text": "Pangu accounts",
+   "cells": [
+    {
+     "motif": "egg",
+     "says": "Heaven and earth were mixed like a hen's egg, and Pangu was born within it.",
+     "src": "Sanwu liji (3rd c. CE), quoted in Yiwen leiju",
+     "v": "V1",
+     "url": null
+    },
+    {
+     "motif": "separate",
+     "says": "As Pangu grew each day, heaven rose and earth sank apart.",
+     "src": "Sanwu liji",
+     "v": "V1",
+     "url": null
+    },
+    {
+     "motif": "body",
+     "says": "At Pangu's death his breath became wind, his eyes sun and moon, his body mountains.",
+     "src": "Wuyun linian ji",
+     "v": "V1",
+     "url": null
+    }
+   ]
+  },
+  {
+   "id": "finnish",
+   "name": "Finnish",
+   "text": "Kalevala",
+   "cells": [
+    {
+     "motif": "waters",
+     "says": "The daughter of the air floats on the open sea for ages before the world is made.",
+     "src": "Kalevala, Rune I (Crawford tr.)",
+     "v": "V3",
+     "url": "https://www.gutenberg.org/ebooks/5186"
+    },
+    {
+     "motif": "egg",
+     "says": "A duck lays golden eggs on her knee; 'all the fragments come together': the vault of heaven, sun and moon.",
+     "src": "Kalevala, Rune I (Crawford tr.)",
+     "v": "V3",
+     "url": "https://www.gutenberg.org/ebooks/5186"
+    }
+   ]
+  },
+  {
+   "id": "maya",
+   "name": "K'iche' Maya",
+   "text": "Popol Vuh",
+   "cells": [
+    {
+     "motif": "waters",
+     "says": "Only the sea lay still and the sky empty before creation.",
+     "src": "Popol Vuh, opening",
+     "v": "V1",
+     "url": null
+    },
+    {
+     "motif": "word",
+     "says": "The makers say 'Earth', and the earth arises.",
+     "src": "Popol Vuh, opening",
+     "v": "V1",
+     "url": null
+    }
+   ]
+  },
+  {
+   "id": "maori",
+   "name": "Māori",
+   "text": "Rangi and Papa",
+   "cells": [
+    {
+     "motif": "separate",
+     "says": "Tāne pushes his parents, Sky and Earth, apart so their children have light.",
+     "src": "Grey, Polynesian Mythology (1855)",
+     "v": "V1",
+     "url": null
+    }
+   ]
+  },
+  {
+   "id": "haudenosaunee",
+   "name": "Haudenosaunee",
+   "text": "Sky Woman",
+   "cells": [
+    {
+     "motif": "waters",
+     "says": "Below the sky world there is only water when Sky Woman falls.",
+     "src": "Hewitt, Iroquoian Cosmology (1903)",
+     "v": "V1",
+     "url": null
+    },
+    {
+     "motif": "diver",
+     "says": "Water animals dive; the muskrat brings up mud, spread on the turtle's back as land.",
+     "src": "Hewitt (1903)",
+     "v": "V1",
+     "url": null
+    },
+    {
+     "motif": "tree",
+     "says": "She falls through the hole left by the uprooted tree of the sky world.",
+     "src": "Hewitt (1903)",
+     "v": "V1",
+     "url": null
+    }
+   ]
+  }
+ ],
+ "explanations": [
+  {
+   "lane": "interpretation",
+   "name": "Inheritance",
+   "says": "Shared motifs descend from very old story lines carried out of Africa and across Eurasia and the Americas.",
+   "src": "Witzel 2012, The Origins of the World's Mythologies (OUP); contested",
+   "v": "V2",
+   "url": "https://doi.org/10.1093/acprof:oso/9780195367461.001.0001"
+  },
+  {
+   "lane": "interpretation",
+   "name": "Contact",
+   "says": "Motifs spread between neighbours and along trade routes, so they cluster in space.",
+   "src": "Standard diffusionist reading; mapped motif by motif in folklore indexes",
+   "v": "V1",
+   "url": null
+  },
+  {
+   "lane": "interpretation",
+   "name": "Convergence",
+   "says": "Anyone looking up and down sees sky above earth and water around land; some motifs are invented again wherever people tell how the world began.",
+   "src": "OMNIS reading; the null hypothesis",
+   "v": "V1",
+   "url": null
+  },
+  {
+   "lane": "interpretation",
+   "name": "The mind's own shapes",
+   "says": "The earth-diver has been read psychoanalytically, as a male fantasy of creation from mud.",
+   "src": "Dundes 1962, American Anthropologist",
+   "v": "V2",
+   "url": "https://doi.org/10.1525/aa.1962.64.5.02a00110"
+  }
+ ]
+}

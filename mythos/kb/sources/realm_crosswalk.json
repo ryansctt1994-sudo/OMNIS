@@ -1,0 +1,147 @@
+{
+  "meta": {
+    "name": "CARTOGRAPH domain to KB realm crosswalk",
+    "status": "proposed, unratified (W0, O0)",
+    "created": "2026-12-09",
+    "rule": "An editorial lens, not a classification. KB realms classify nodes; CARTOGRAPH domains may be tagged onto nodes later. Homonyms are namespaced (realm:, domain:, faculty:) and ARCANA is never redefined silently.",
+    "sources": [
+      "codex/GRAND_COSMIC_LOOM_MASTER_CODEX_R1_2026-12-09.md section 16 (domain scopes and open questions)",
+      "CONSOLIDATION_001.md section 4 (shared names and the ARCANA collision)",
+      "CHARTER.md (realm definitions as recorded in kb meta.realms)"
+    ]
+  },
+  "domains": [
+    {
+      "domain": "ARCHĒ",
+      "scope": "Monad, Brahman, Dao, primordial waters, Ein Sof",
+      "realms": [
+        "COSMOS",
+        "GNOSIS"
+      ],
+      "basis": "First-principle cosmology sits in cosmic mysteries and in esoteric knowledge."
+    },
+    {
+      "domain": "THEOS",
+      "scope": "Gods, divine names, Aeons, heavenly orders",
+      "realms": [
+        "MYTHOS",
+        "GNOSIS"
+      ],
+      "basis": "Divine beings are archetypal narrative figures and objects of esoteric teaching."
+    },
+    {
+      "domain": "COSMOS",
+      "scope": "Pleroma, world trees, mandalas, sacred geography",
+      "realms": [
+        "COSMOS",
+        "MORPHOS"
+      ],
+      "basis": "Sacred cosmic structure, and its geometric and natural patterns. CARTOGRAPH leans sacred-geographical; the KB realm leans astronomical (CONS-001 section 4)."
+    },
+    {
+      "domain": "SOPHIA",
+      "scope": "Wisdom, presence, divine feminine",
+      "realms": [
+        "GNOSIS",
+        "MYTHOS"
+      ],
+      "basis": "Wisdom traditions and their personified figures."
+    },
+    {
+      "domain": "PSYCHE",
+      "scope": "Soul, self, personhood, continuity",
+      "realms": [
+        "PSYCHE",
+        "LIMEN"
+      ],
+      "basis": "The self, and its continuity through thresholds."
+    },
+    {
+      "domain": "GNOSIS",
+      "scope": "Contemplation, revelation, imaginal traditions",
+      "realms": [
+        "GNOSIS",
+        "PSYCHE"
+      ],
+      "basis": "Experiential knowing; the psychological side of reported experience."
+    },
+    {
+      "domain": "LOGOS",
+      "scope": "Nous, sacred number, language, intelligibility",
+      "realms": [
+        "NUMERUS",
+        "SEMIOSIS"
+      ],
+      "basis": "Sacred number and computation, and language as meaning."
+    },
+    {
+      "domain": "CHRONOS",
+      "scope": "Cycles, time, eternity, becoming",
+      "realms": [
+        "CHRONOS",
+        "NUMERUS"
+      ],
+      "basis": "Historical and astronomical cycles, and their number."
+    },
+    {
+      "domain": "ALCHEMIA",
+      "scope": "Material, ritual and psychological transformation",
+      "realms": [
+        "ARCANA"
+      ],
+      "basis": "The KB's ARCANA holds the alchemical and Hermetic nodes today. Moving them is the open steward decision (CONS-001 section 4); until then they are namespaced here, not reassigned."
+    },
+    {
+      "domain": "MYTHOS",
+      "scope": "Creature traditions, archetypes, narrative worlds",
+      "realms": [
+        "MYTHOS",
+        "BIOS"
+      ],
+      "basis": "Archetypes and narrative; creature traditions, which the KB files under extraordinary life."
+    },
+    {
+      "domain": "ESCHATON",
+      "scope": "Judgment, rebirth, liberation, restoration",
+      "realms": [
+        "LIMEN",
+        "GNOSIS"
+      ],
+      "basis": "Death, return and restoration are the threshold realm; their doctrinal forms are esoteric."
+    },
+    {
+      "domain": "ARCANA",
+      "scope": "Fragmentary texts, technologies, anomalies",
+      "realms": [
+        "ANCIENTIS",
+        "ANOMALIS",
+        "SEMIOSIS"
+      ],
+      "basis": "Lost texts and ancient technology, anomalies, and undeciphered scripts (SEMIOSIS). The CARTOGRAPH ARCANA is not the KB ARCANA; see CONS-001 section 4."
+    }
+  ],
+  "collisions": [
+    {
+      "name": "ARCANA",
+      "kb_realm": "Alchemy and hidden traditions",
+      "cartograph_domain": "Fragmentary texts, technologies, anomalies",
+      "status": "open steward decision (CX-03 / CONS-003 section 8)"
+    },
+    {
+      "name": "COSMOS",
+      "kb_realm": "Cosmic mysteries (astronomical lean)",
+      "cartograph_domain": "Cosmology and sacred structure (sacred-geographical lean)",
+      "status": "overlap; both kept"
+    }
+  ],
+  "unmapped_realms": [
+    {
+      "realm": "NEXUS",
+      "reason": "Interdisciplinary by definition: it cuts across domains, so no single CARTOGRAPH domain stands for it."
+    },
+    {
+      "realm": "SONUS",
+      "reason": "Sound and resonance: CARTOGRAPH has no sound domain, and LOGOS (number, language) does not cover acoustics. Left open for the steward."
+    }
+  ]
+}

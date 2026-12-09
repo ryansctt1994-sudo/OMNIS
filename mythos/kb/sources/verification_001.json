@@ -1,0 +1,1414 @@
+{
+ "pass": "VP-001",
+ "date": "2026-12-09",
+ "nodes": [
+  {
+   "node": "chaoskampf",
+   "title": "Storm god against the sea serpent",
+   "house": false,
+   "level": "V1",
+   "claims": [
+    {
+     "text": "Marduk splits Tiamat to build heaven and earth in Enuma Elish.",
+     "lane": "evidence",
+     "v": "V3",
+     "verdict": null,
+     "url": "https://archive.org/details/the-seven-tablets-of-creation.-vol.-1",
+     "note": "Tablet IV 137-138 (King 1902): 'He split her up like a flat fish into two halves; one half of her he stablished as a covering for heaven.'"
+    },
+    {
+     "text": "Baal defeats Yam, and Lotan the seven-headed serpent is named, in the Ugaritic Baal Cycle.",
+     "lane": "evidence",
+     "v": "V1",
+     "verdict": null,
+     "url": null,
+     "note": "KTU 1.2 and 1.5 not opened this pass."
+    },
+    {
+     "text": "Indra slays Vritra and releases the waters.",
+     "lane": "evidence",
+     "v": "V3",
+     "verdict": null,
+     "url": "https://archive.org/details/in.ernet.dli.2015.104118",
+     "note": "Griffith RV 1.32.1-2: 'He slew the Dragon, then disclosed the waters'."
+    },
+    {
+     "text": "Gunkel named the pattern Chaoskampf in 1895.",
+     "lane": "interpretation",
+     "v": "V2",
+     "verdict": null,
+     "url": "https://doi.org/10.1515/znth-2015-0005",
+     "note": "Gunkel's Schöpfung und Chaos (1895) confirmed by Morrow 2014; the book itself not opened."
+    },
+    {
+     "text": "Watkins reconstructs an Indo-European formula, 'he slew the serpent', behind several of the versions.",
+     "lane": "interpretation",
+     "v": "V2",
+     "verdict": null,
+     "url": "https://doi.org/10.1093/oso/9780195085952.001.0001",
+     "note": "Book confirmed (OUP 1995): reconstructs Indo-European poetic formulae; the serpent formula itself not read this pass."
+    }
+   ],
+   "superseded": []
+  },
+  {
+   "node": "tiamat",
+   "title": "Tiamat",
+   "house": false,
+   "level": "V3",
+   "claims": [
+    {
+     "text": "Slain by Marduk, who splits her 'like a flat fish into two halves'; one half becomes the covering of heaven (Tablet IV). The making of earth from her body follows in Tablet V.",
+     "lane": "evidence",
+     "v": "V3",
+     "verdict": null,
+     "url": "https://archive.org/details/the-seven-tablets-of-creation.-vol.-1",
+     "note": "Tablet IV 137-138 gives the heaven half; the earth half is in Tablet V, recovered after King's edition."
+    }
+   ],
+   "superseded": [
+    "Named and slain in Enuma Elish; her body becomes sky and earth."
+   ]
+  },
+  {
+   "node": "vritra",
+   "title": "Vritra",
+   "house": false,
+   "level": "V3",
+   "claims": [
+    {
+     "text": "Rigveda 1.32 narrates Indra's killing of Vritra.",
+     "lane": "evidence",
+     "v": "V3",
+     "verdict": null,
+     "url": "https://archive.org/details/in.ernet.dli.2015.104118",
+     "note": "Griffith RV 1.32: Indra slays the Dragon (Ahi/Vritra) and frees the waters."
+    }
+   ],
+   "superseded": []
+  },
+  {
+   "node": "cosmic-hunt",
+   "title": "The Cosmic Hunt",
+   "house": false,
+   "level": "V1",
+   "claims": [
+    {
+     "text": "Berezkin's motif catalogue records the story across Eurasia and the Americas.",
+     "lane": "evidence",
+     "v": "V1",
+     "verdict": null,
+     "url": null,
+     "note": "Berezkin's catalogue not reached this pass."
+    },
+    {
+     "text": "d'Huy's phylogenetic reconstruction places the story's origin before the peopling of the Americas.",
+     "lane": "interpretation",
+     "v": "V2",
+     "verdict": null,
+     "url": "https://api.openalex.org/works?search=cosmic+hunt+berber+sky",
+     "note": "d'Huy 2013 abstract: phylogenetic trees support Palaeolithic diffusion; the 'before the Americas' dating is in the paper, not the abstract."
+    }
+   ],
+   "superseded": []
+  },
+  {
+   "node": "flood-tablets",
+   "title": "Flood narratives of Mesopotamia and Genesis",
+   "house": false,
+   "level": "V1",
+   "claims": [
+    {
+     "text": "Gilgamesh XI's flood draws on the older Atrahasis epic.",
+     "lane": "evidence",
+     "v": "V1",
+     "verdict": null,
+     "url": null,
+     "note": "Tigay 1982 not reached."
+    },
+    {
+     "text": "Genesis's account is widely read as dependent on the Mesopotamian tradition.",
+     "lane": "interpretation",
+     "v": "V1",
+     "verdict": null,
+     "url": null,
+     "note": null
+    }
+   ],
+   "superseded": []
+  },
+  {
+   "node": "weavers-of-fate",
+   "title": "Weavers of fate",
+   "house": false,
+   "level": "V0",
+   "claims": [
+    {
+     "text": "Hesiod names Clotho, Lachesis and Atropos. In Plato's Myth of Er they sing what was, is and will be, and turn the spindle of Necessity. Their names mean Spinner, Allotter and Unturnable; Atropos's shears are a later image.",
+     "lane": "tradition",
+     "v": "V3",
+     "verdict": null,
+     "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0168:book=10:section=617c",
+     "note": "Hesiod names the three (Theogony 218, 905) without roles. Plato gives them past, present and future and the spindle. 'Spinner' and 'Allotter' are their names' meanings; the shears are a later image, which Evelyn-White's note gives in Milton's words."
+    },
+    {
+     "text": "The Norns twist the threads of fate at a hero's birth.",
+     "lane": "tradition",
+     "v": "V3",
+     "verdict": null,
+     "url": "https://www.gutenberg.org/ebooks/73533",
+     "note": "Bellows: 'Mightily wove they the web of fate… And there the golden threads they wove'."
+    },
+    {
+     "text": "Spider Woman taught the Diné to weave.",
+     "lane": "tradition",
+     "v": "V0",
+     "verdict": null,
+     "url": null,
+     "note": "Not opened; needs a Diné-authorised source."
+    }
+   ],
+   "superseded": [
+    "Clotho spins, Lachesis allots, Atropos cuts."
+   ]
+  },
+  {
+   "node": "world-tree",
+   "title": "The world tree",
+   "house": false,
+   "level": "V3",
+   "claims": [
+    {
+     "text": "Yggdrasil's roots reach three wells; Ratatoskr runs its trunk carrying insults.",
+     "lane": "tradition",
+     "v": "V3",
+     "verdict": null,
+     "url": "https://www.gutenberg.org/ebooks/18947",
+     "note": "Gylfaginning 15-16: three roots with Urd's well, Mimer's well and Hvergelmer; Ratatosk 'carries words of envy between the eagle and Nidhug'."
+    },
+    {
+     "text": "An eternal aśvattha with roots above and branches below.",
+     "lane": "tradition",
+     "v": "V3",
+     "verdict": null,
+     "url": "https://www.gutenberg.org/ebooks/3283",
+     "note": "Katha VI.1: 'This ancient Aswattha tree has its root above and branches below.'"
+    }
+   ],
+   "superseded": []
+  },
+  {
+   "node": "descent-return",
+   "title": "Descent and return",
+   "house": false,
+   "level": "V3",
+   "claims": [
+    {
+     "text": "Inanna passes seven gates, is stripped at each, dies and is revived.",
+     "lane": "evidence",
+     "v": "V3",
+     "verdict": null,
+     "url": "https://etcsl.orinst.ox.ac.uk/section1/tr141.htm",
+     "note": "ETCSL 1.4.1: seven gates bolted, a garment removed at each, turned into a corpse on a hook, revived with the plant and water of life."
+    },
+    {
+     "text": "Persephone's return ties the dead to the seasons.",
+     "lane": "evidence",
+     "v": "V3",
+     "verdict": null,
+     "url": "https://www.gutenberg.org/ebooks/348",
+     "note": "Hymn to Demeter: Persephone spends a third of the year below and 'the two parts' above."
+    }
+   ],
+   "superseded": []
+  },
+  {
+   "node": "empty-throne-precedent",
+   "title": "Empty thrones in sacred art",
+   "house": false,
+   "level": "V2",
+   "claims": [
+    {
+     "text": "The hetoimasia, an empty throne awaiting Christ's return, is a standard Byzantine motif.",
+     "lane": "evidence",
+     "v": "V2",
+     "verdict": null,
+     "url": "https://doi.org/10.17751/dhr.152.203",
+     "note": "Cho 2023 studies the Byzantine hetoimasia and questions whether 'the icon depicting an empty throne' is an adequate definition."
+    },
+    {
+     "text": "Early Buddhist reliefs at Bharhut and Sanchi show an empty seat where the Buddha would be; whether this is deliberate aniconism is debated.",
+     "lane": "interpretation",
+     "v": "V3",
+     "verdict": null,
+     "url": "https://doi.org/10.1080/00043249.1990.10792724",
+     "note": "Huntington 1990 abstract: challenges the theory that early reliefs avoided Buddha images."
+    }
+   ],
+   "superseded": []
+  },
+  {
+   "node": "ouroboros",
+   "title": "Ouroboros",
+   "house": false,
+   "level": "V1",
+   "claims": [
+    {
+     "text": "Earliest known form encircles a figure in the Enigmatic Book of the Netherworld on Tutankhamun's second shrine.",
+     "lane": "evidence",
+     "v": "V1",
+     "verdict": null,
+     "url": "https://doi.org/10.1086/589262",
+     "note": "Darnell 2004 (the cryptographic netherworld books of Tutankhamun's shrine) located via a review; plates not seen."
+    },
+    {
+     "text": "Drawn with 'the all is one' in the Chrysopoeia of Cleopatra.",
+     "lane": "evidence",
+     "v": "V1",
+     "verdict": null,
+     "url": null,
+     "note": "Codex Marcianus gr. 299 not opened."
+    }
+   ],
+   "superseded": []
+  },
+  {
+   "node": "labyrinth-symbol",
+   "title": "The labyrinth",
+   "house": false,
+   "level": "V0",
+   "claims": [
+    {
+     "text": "A labyrinth is scratched on the back of a Linear B tablet from Pylos, c. 1200 BCE.",
+     "lane": "evidence",
+     "v": "V0",
+     "verdict": null,
+     "url": null,
+     "note": "Pylos Cn 1287 not located this pass."
+    }
+   ],
+   "superseded": []
+  },
+  {
+   "node": "nag-hammadi",
+   "title": "Nag Hammadi library",
+   "house": false,
+   "level": "V2",
+   "claims": [
+    {
+     "text": "Fourth-century Coptic codices including the Apocryphon of John and the Gospel of Thomas.",
+     "lane": "evidence",
+     "v": "V2",
+     "verdict": null,
+     "url": "http://www.gnosis.org/naghamm/apocjn-long.html",
+     "note": "Apocryphon of John (NHC II,1) read in translation; codex dating not checked."
+    }
+   ],
+   "superseded": []
+  },
+  {
+   "node": "sophia-gnostic",
+   "title": "Sophia in Gnostic texts",
+   "house": false,
+   "level": "V1",
+   "claims": [
+    {
+     "text": "In the Apocryphon of John, Sophia brings forth Yaldabaoth without her consort.",
+     "lane": "evidence",
+     "v": "V3",
+     "verdict": null,
+     "url": "http://www.gnosis.org/naghamm/apocjn-long.html",
+     "note": "'without her partner… She named him Yaltabaoth.'"
+    },
+    {
+     "text": "Her fall and restoration frame the drama of salvation.",
+     "lane": "tradition",
+     "v": "V1",
+     "verdict": null,
+     "url": null,
+     "note": null
+    }
+   ],
+   "superseded": []
+  },
+  {
+   "node": "hermetica",
+   "title": "Corpus Hermeticum",
+   "house": false,
+   "level": "V1",
+   "claims": [
+    {
+     "text": "Ficino translated them into Latin for Cosimo de' Medici, printed 1471.",
+     "lane": "evidence",
+     "v": "V1",
+     "verdict": null,
+     "url": null,
+     "note": null
+    },
+    {
+     "text": "Casaubon showed on linguistic grounds in 1614 that they postdate Christ.",
+     "lane": "evidence",
+     "v": "V1",
+     "verdict": null,
+     "url": null,
+     "note": "Casaubon 1614 not opened."
+    }
+   ],
+   "superseded": []
+  },
+  {
+   "node": "emerald-tablet",
+   "title": "Emerald Tablet",
+   "house": false,
+   "level": "V1",
+   "claims": [
+    {
+     "text": "Earliest known text is in the Arabic Kitāb sirr al-khalīqa attributed to Balīnūs, c. 8th-9th century.",
+     "lane": "evidence",
+     "v": "V2",
+     "verdict": null,
+     "url": "https://doi.org/10.1163/9789004441774_028",
+     "note": "Weisser's 1980 edition of the Kitab sirr al-khaliqa (Pseudo-Apollonius) confirmed."
+    },
+    {
+     "text": "Said to be found in the tomb of Hermes, inscribed on emerald.",
+     "lane": "tradition",
+     "v": "V1",
+     "verdict": null,
+     "url": null,
+     "note": null
+    }
+   ],
+   "superseded": []
+  },
+  {
+   "node": "metatron",
+   "title": "Metatron",
+   "house": false,
+   "level": "V3",
+   "claims": [
+    {
+     "text": "Appears in b. Ḥagigah 15a and as the transformed Enoch in 3 Enoch.",
+     "lane": "evidence",
+     "v": "V3",
+     "verdict": null,
+     "url": "https://www.sefaria.org/Chagigah.15a",
+     "note": "Hagigah 15a: Elisha ben Abuya sees Metatron 'granted permission to sit and write the merits of Israel'. 3 Enoch not opened."
+    }
+   ],
+   "superseded": []
+  },
+  {
+   "node": "neuropsych-rock-art",
+   "title": "Neuropsychological model of rock art",
+   "house": false,
+   "level": "V2",
+   "claims": [
+    {
+     "text": "Lewis-Williams and Dowson proposed three stages of trance imagery starting with entoptic forms.",
+     "lane": "interpretation",
+     "v": "V2",
+     "verdict": null,
+     "url": "https://doi.org/10.1086/203629",
+     "note": "'The Signs of All Times: Entoptic Phenomena in Upper Palaeolithic Art', CA 1988."
+    },
+    {
+     "text": "Critics question the stage model and its use for Upper Palaeolithic art.",
+     "lane": "interpretation",
+     "v": "V3",
+     "verdict": null,
+     "url": "https://doi.org/10.1017/s0959774303000131",
+     "note": "CAJ 2003 summary of their 2002 critique of the three-stage model, with comments."
+    }
+   ],
+   "superseded": []
+  },
+  {
+   "node": "dream-dialogue",
+   "title": "Talking with dreamers",
+   "house": false,
+   "level": "V3",
+   "claims": [
+    {
+     "text": "Two-way communication during REM sleep across four independent labs.",
+     "lane": "evidence",
+     "v": "V3",
+     "verdict": null,
+     "url": "https://doi.org/10.1016/j.cub.2021.01.026",
+     "note": "36 people tested in REM; 29 correct answers from 6 of them; 'documented by four independent laboratory groups'."
+    }
+   ],
+   "superseded": []
+  },
+  {
+   "node": "consciousness-adversarial",
+   "title": "Adversarial test of consciousness theories",
+   "house": false,
+   "level": "V3",
+   "claims": [
+    {
+     "text": "Preregistered predictions were tested in a multi-lab study; neither theory came through intact.",
+     "lane": "evidence",
+     "v": "V3",
+     "verdict": null,
+     "url": "https://doi.org/10.1038/s41586-025-08888-1",
+     "note": "Preregistered, n = 256, fMRI, MEG and iEEG; results 'substantially challenging key tenets of both theories'."
+    }
+   ],
+   "superseded": []
+  },
+  {
+   "node": "feeling-the-future",
+   "title": "Feeling the Future and the replication crisis",
+   "house": false,
+   "level": "V3",
+   "claims": [
+    {
+     "text": "Bem reported nine experiments supporting precognition.",
+     "lane": "evidence",
+     "v": "V3",
+     "verdict": null,
+     "url": "https://doi.org/10.1037/a0021524",
+     "note": null
+    },
+    {
+     "text": "Three exact replications of one experiment found nothing.",
+     "lane": "evidence",
+     "v": "V3",
+     "verdict": null,
+     "url": "https://doi.org/10.1371/journal.pone.0033423",
+     "note": "Three preregistered replications, combined n = 150, p = .83."
+    }
+   ],
+   "superseded": []
+  },
+  {
+   "node": "aware-study",
+   "title": "Awareness during cardiac arrest",
+   "house": false,
+   "level": "V2",
+   "claims": [
+    {
+     "text": "AWARE placed hidden images in resuscitation areas; no patient identified one.",
+     "lane": "evidence",
+     "v": "V2",
+     "verdict": null,
+     "url": "https://doi.org/10.1016/j.resuscitation.2014.09.004",
+     "note": "Both papers confirmed (also 10.1016/j.resuscitation.2023.109903); abstracts not available, so the image result was not read."
+    }
+   ],
+   "superseded": []
+  },
+  {
+   "node": "precession",
+   "title": "Precession of the equinoxes",
+   "house": false,
+   "level": "V1",
+   "claims": [
+    {
+     "text": "Hipparchus detected it around 130 BCE by comparing his star positions with older ones.",
+     "lane": "evidence",
+     "v": "V1",
+     "verdict": null,
+     "url": null,
+     "note": "Almagest VII not opened."
+    }
+   ],
+   "superseded": []
+  },
+  {
+   "node": "hamlets-mill",
+   "title": "Hamlet's Mill",
+   "house": false,
+   "level": "V1",
+   "claims": [
+    {
+     "text": "Myths of the cosmic mill and world axis are a technical language for precession.",
+     "lane": "speculation",
+     "v": "V1",
+     "verdict": null,
+     "url": null,
+     "note": null
+    },
+    {
+     "text": "Reviewers judged the evidence selective; no pre-Hipparchan text describes precession.",
+     "lane": "interpretation",
+     "v": "V1",
+     "verdict": null,
+     "url": null,
+     "note": "Reviews not located this pass."
+    }
+   ],
+   "superseded": []
+  },
+  {
+   "node": "nebra-disc",
+   "title": "Nebra sky disc",
+   "house": false,
+   "level": "V3",
+   "claims": [
+    {
+     "text": "Usually dated around 1600 BCE from the hoard it came with.",
+     "lane": "evidence",
+     "v": "V3",
+     "verdict": null,
+     "url": "https://doi.org/10.1553/archaeologia104s89",
+     "note": "Pernicka et al. 2020 set out why the disc is Early Bronze Age."
+    },
+    {
+     "text": "A later, Iron Age date has been argued from the find circumstances.",
+     "lane": "interpretation",
+     "v": "V3",
+     "verdict": "disputed",
+     "url": "https://doi.org/10.1553/archaeologia104s89",
+     "note": "Pernicka et al. 2020 reply that Gebhard and Krause cite early material selectively."
+    },
+    {
+     "text": "The excavators' team answered the Iron Age redating at once: the find circumstances and metal analyses still place the disc in the Early Bronze Age.",
+     "lane": "interpretation",
+     "v": "V3",
+     "verdict": null,
+     "url": "https://doi.org/10.1553/archaeologia104s89",
+     "note": null
+    }
+   ],
+   "superseded": []
+  },
+  {
+   "node": "wow-signal",
+   "title": "The Wow! signal",
+   "house": false,
+   "level": "V2",
+   "claims": [
+    {
+     "text": "Recorded by Big Ear; Jerry Ehman circled it and wrote 'Wow!'.",
+     "lane": "evidence",
+     "v": "V3",
+     "verdict": null,
+     "url": "http://www.bigear.org/wow.htm",
+     "note": "Kawa 1994 (reprinted by Big Ear): Ehman saw it on the printouts on 15 Aug 1977."
+    },
+    {
+     "text": "A 2024 proposal explains it as a sudden maser-like brightening of a cold hydrogen cloud, set off by a transient such as a magnetar flare.",
+     "lane": "interpretation",
+     "v": "V3",
+     "verdict": null,
+     "url": "https://arxiv.org/abs/2408.08513",
+     "note": "Méndez, Ortiz Ceballos, Zuluaga: cold HI clouds brightened by a transient such as a magnetar flare; a maser-like flare."
+    },
+    {
+     "text": "An earlier proposal blamed the hydrogen clouds of two passing comets.",
+     "lane": "interpretation",
+     "v": "V2",
+     "verdict": null,
+     "url": "https://arxiv.org/abs/1706.04642",
+     "note": null
+    }
+   ],
+   "superseded": [
+    "A 2024 proposal explains it as a natural brightening of a cold hydrogen cloud."
+   ]
+  },
+  {
+   "node": "boyajian-star",
+   "title": "Boyajian's star",
+   "house": false,
+   "level": "V3",
+   "claims": [
+    {
+     "text": "Dimming is deeper in blue than red light, as dust predicts and a solid structure does not.",
+     "lane": "evidence",
+     "v": "V3",
+     "verdict": null,
+     "url": "https://doi.org/10.3847/2041-8213/aaa405",
+     "note": "Dips redden ('non-gray extinction'): inconsistent with optically thick material; in line with ordinary dust much smaller than 1 µm."
+    }
+   ],
+   "superseded": []
+  },
+  {
+   "node": "oumuamua",
+   "title": "ʻOumuamua",
+   "house": false,
+   "level": "V2",
+   "claims": [
+    {
+     "text": "Release of hydrogen trapped in ice can explain the push.",
+     "lane": "interpretation",
+     "v": "V2",
+     "verdict": "disputed",
+     "url": "https://doi.org/10.1038/s41586-022-05687-w",
+     "note": "Paper confirmed; a published Matters Arising argues H2 acceleration is 'challenging', and the authors replied (10.1038/s41586-023-06698-x)."
+    }
+   ],
+   "superseded": []
+  },
+  {
+   "node": "dogon-sirius",
+   "title": "Dogon and Sirius B",
+   "house": false,
+   "level": "V2",
+   "claims": [
+    {
+     "text": "Griaule and Dieterlen recorded a companion star in Dogon teaching.",
+     "lane": "tradition",
+     "v": "V2",
+     "verdict": null,
+     "url": "https://doi.org/10.3406/jafr.1950.2611",
+     "note": "'Un système soudanais de Sirius', JSA 20 (1950) 273-294."
+    },
+    {
+     "text": "Van Beek's fieldwork found no Dogon knowledge of Sirius as a double star.",
+     "lane": "evidence",
+     "v": "V2",
+     "verdict": null,
+     "url": "https://doi.org/10.1086/203932",
+     "note": "'Dogon Restudied', CA 1991, with comments and replies (including Calame-Griaule)."
+    }
+   ],
+   "superseded": []
+  },
+  {
+   "node": "tunguska",
+   "title": "Tunguska event",
+   "house": false,
+   "level": "V1",
+   "claims": [
+    {
+     "text": "Best explained as a stony asteroid or comet exploding in the air.",
+     "lane": "evidence",
+     "v": "V1",
+     "verdict": null,
+     "url": null,
+     "note": null
+    }
+   ],
+   "superseded": []
+  },
+  {
+   "node": "ball-lightning",
+   "title": "Ball lightning",
+   "house": false,
+   "level": "V2",
+   "claims": [
+    {
+     "text": "The spectrum showed silicon, iron and calcium from the soil.",
+     "lane": "evidence",
+     "v": "V3",
+     "verdict": null,
+     "url": "https://doi.org/10.1103/physrevlett.112.035001",
+     "note": "Abstract: 'radiation from soil elements is present for the entire lifetime'; the named elements are in the paper body."
+    },
+    {
+     "text": "Mechanism still unsettled; vaporised soil is one model.",
+     "lane": "interpretation",
+     "v": "V2",
+     "verdict": null,
+     "url": "https://doi.org/10.1038/35000525",
+     "note": null
+    }
+   ],
+   "superseded": []
+  },
+  {
+   "node": "newton-alchemy",
+   "title": "Newton the alchemist",
+   "house": false,
+   "level": "V1",
+   "claims": [
+    {
+     "text": "Roughly a million words of alchemical manuscripts survive.",
+     "lane": "evidence",
+     "v": "V1",
+     "verdict": null,
+     "url": null,
+     "note": "The million-word figure was not found on the pages opened."
+    },
+    {
+     "text": "Keynes bought many of the papers after the 1936 Sotheby's sale.",
+     "lane": "evidence",
+     "v": "V3",
+     "verdict": null,
+     "url": "https://www.newtonproject.ox.ac.uk/history-of-newtons-papers/sotheby-sale",
+     "note": "Sotheby's, 13-14 July 1936; Keynes 'immediately set about buying up Newton manuscripts'."
+    }
+   ],
+   "superseded": [
+    "Keynes bought many of the papers at the 1936 Sotheby's sale."
+   ]
+  },
+  {
+   "node": "chymistry",
+   "title": "From alchemy to chemistry",
+   "house": false,
+   "level": "V2",
+   "claims": [
+    {
+     "text": "The split between alchemy and chemistry came in the 18th century, not the 17th.",
+     "lane": "interpretation",
+     "v": "V2",
+     "verdict": null,
+     "url": "https://doi.org/10.1016/j.shpsc.2013.08.001",
+     "note": "Book confirmed through Roos's 2013 review."
+    }
+   ],
+   "superseded": []
+  },
+  {
+   "node": "great-work",
+   "title": "The Great Work",
+   "house": false,
+   "level": "V1",
+   "claims": [
+    {
+     "text": "Nigredo, albedo, citrinitas, rubedo.",
+     "lane": "tradition",
+     "v": "V1",
+     "verdict": null,
+     "url": null,
+     "note": null
+    },
+    {
+     "text": "Jung treated alchemical imagery as projected psychological process.",
+     "lane": "interpretation",
+     "v": "V1",
+     "verdict": null,
+     "url": null,
+     "note": null
+    }
+   ],
+   "superseded": []
+  },
+  {
+   "node": "gobekli-tepe",
+   "title": "Göbekli Tepe",
+   "house": false,
+   "level": "V3",
+   "claims": [
+    {
+     "text": "Monumental enclosures from the Pre-Pottery Neolithic.",
+     "lane": "evidence",
+     "v": "V3",
+     "verdict": null,
+     "url": "https://doi.org/10.1371/journal.pone.0215214",
+     "note": "Early Neolithic, 10th/9th millennium BC, monumental round-oval enclosures (Dietrich et al. 2019)."
+    },
+    {
+     "text": "Pillar 43 records a comet impact.",
+     "lane": "speculation",
+     "v": "V2",
+     "verdict": null,
+     "url": "https://doi.org/10.5281/zenodo.599855",
+     "note": null
+    },
+    {
+     "text": "Specialists reject the comet reading of the animal carvings.",
+     "lane": "interpretation",
+     "v": "V3",
+     "verdict": null,
+     "url": "https://doi.org/10.5281/zenodo.599855",
+     "note": "'More Than A Vulture', the excavators' response."
+    }
+   ],
+   "superseded": []
+  },
+  {
+   "node": "golden-ratio-myths",
+   "title": "Golden ratio myths",
+   "house": false,
+   "level": "V2",
+   "claims": [
+    {
+     "text": "Common golden-ratio claims about buildings and art do not survive measurement.",
+     "lane": "evidence",
+     "v": "V2",
+     "verdict": null,
+     "url": "https://doi.org/10.1080/07468342.1992.11973428",
+     "note": "CMJ 23(1) 2-19."
+    }
+   ],
+   "superseded": []
+  },
+  {
+   "node": "girih",
+   "title": "Girih tiles and medieval quasicrystals",
+   "house": false,
+   "level": "V3",
+   "claims": [
+    {
+     "text": "The 1453 Darb-i Imam shrine in Isfahan carries a nearly perfect quasicrystalline pattern made from girih tiles.",
+     "lane": "evidence",
+     "v": "V3",
+     "verdict": "disputed",
+     "url": "https://doi.org/10.1126/science.1135491",
+     "note": "Lu and Steinhardt 2007 confirmed; Makovicky's comment argues the Darb-i Imam pattern is periodic, with quasicrystalline discs on a lattice."
+    },
+    {
+     "text": "A published comment argues the Darb-i Imam pattern is periodic, and that its quasicrystalline discs derive from the older Maragha pattern.",
+     "lane": "interpretation",
+     "v": "V3",
+     "verdict": null,
+     "url": "https://doi.org/10.1126/science.1146262",
+     "note": null
+    }
+   ],
+   "superseded": []
+  },
+  {
+   "node": "quasicrystals",
+   "title": "Quasicrystals",
+   "house": false,
+   "level": "V3",
+   "claims": [
+    {
+     "text": "Shechtman observed one in 1982 and won the 2011 Nobel Prize in Chemistry.",
+     "lane": "evidence",
+     "v": "V3",
+     "verdict": null,
+     "url": "https://doi.org/10.1103/physrevlett.53.1951",
+     "note": "Al-Mn with icosahedral symmetry; the Nobel was not checked this pass."
+    }
+   ],
+   "superseded": []
+  },
+  {
+   "node": "hat-monotile",
+   "title": "The hat: an aperiodic monotile",
+   "house": false,
+   "level": "V3",
+   "claims": [
+    {
+     "text": "Proved aperiodic; a strictly chiral variant, the Spectre, followed.",
+     "lane": "evidence",
+     "v": "V3",
+     "verdict": null,
+     "url": "https://doi.org/10.5070/c64163843",
+     "note": "Published in Combinatorial Theory 2024 (preprint 2023); the Spectre paper is 10.5070/c64264241."
+    }
+   ],
+   "superseded": [
+    "Proved aperiodic; a mirror-free variant, the spectre, followed."
+   ]
+  },
+  {
+   "node": "chladni",
+   "title": "Chladni figures",
+   "house": false,
+   "level": "V2",
+   "claims": [
+    {
+     "text": "Published by Chladni in 1787.",
+     "lane": "evidence",
+     "v": "V2",
+     "verdict": null,
+     "url": "https://archive.org/details/10908815bsb",
+     "note": "1787 Leipzig edition located (BSB scan)."
+    }
+   ],
+   "superseded": []
+  },
+  {
+   "node": "harmony-of-spheres",
+   "title": "Harmony of the spheres",
+   "house": false,
+   "level": "V2",
+   "claims": [
+    {
+     "text": "Pythagorean teaching ties planetary motion to musical ratios.",
+     "lane": "tradition",
+     "v": "V3",
+     "verdict": null,
+     "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0168:book=10:section=617c",
+     "note": "Republic X 617b-c: a Siren on each whorl sings one note, making one harmony."
+    },
+    {
+     "text": "Kepler's third law appears in Harmonices Mundi, 1619.",
+     "lane": "evidence",
+     "v": "V2",
+     "verdict": null,
+     "url": "https://archive.org/details/ioanniskepplerih00kepl",
+     "note": "1619 edition located; Book V not read."
+    }
+   ],
+   "superseded": []
+  },
+  {
+   "node": "hal-saflieni",
+   "title": "Ħal Saflieni Hypogeum acoustics",
+   "house": false,
+   "level": "V1",
+   "claims": [
+    {
+     "text": "Resonance around 110-114 Hz in the 'Oracle Room'.",
+     "lane": "interpretation",
+     "v": "V1",
+     "verdict": null,
+     "url": null,
+     "note": null
+    },
+    {
+     "text": "A peer-reviewed study argues the Hypogeum's builders shaped several chambers' walls together to produce its strongly defined frequency spectrum.",
+     "lane": "interpretation",
+     "v": "V3",
+     "verdict": null,
+     "url": "https://doi.org/10.1016/j.jasrep.2020.102623",
+     "note": null
+    }
+   ],
+   "superseded": []
+  },
+  {
+   "node": "physarum",
+   "title": "Slime mould networks",
+   "house": false,
+   "level": "V2",
+   "claims": [
+    {
+     "text": "Physarum found the shortest route through a maze.",
+     "lane": "evidence",
+     "v": "V2",
+     "verdict": null,
+     "url": "https://doi.org/10.1038/35035159",
+     "note": null
+    },
+    {
+     "text": "Grown on a map with oats at the cities, it built a network close to Tokyo's rail system.",
+     "lane": "evidence",
+     "v": "V2",
+     "verdict": null,
+     "url": "https://doi.org/10.1126/science.1177894",
+     "note": "The Tokyo comparison is in the paper; the abstract opened stops before it."
+    }
+   ],
+   "superseded": []
+  },
+  {
+   "node": "turritopsis",
+   "title": "The 'immortal' jellyfish",
+   "house": false,
+   "level": "V3",
+   "claims": [
+    {
+     "text": "Reverse development by transdifferentiation.",
+     "lane": "evidence",
+     "v": "V3",
+     "verdict": null,
+     "url": "https://doi.org/10.2307/1543022",
+     "note": "Studied as T. nutricula; medusae revert to polyps through transdifferentiation."
+    }
+   ],
+   "superseded": []
+  },
+  {
+   "node": "tardigrades",
+   "title": "Tardigrade cryptobiosis",
+   "house": false,
+   "level": "V3",
+   "claims": [
+    {
+     "text": "The Dsup protein reduces X-ray damage even in human cells.",
+     "lane": "evidence",
+     "v": "V3",
+     "verdict": null,
+     "url": "https://doi.org/10.1038/ncomms12808",
+     "note": "About 40% less X-ray DNA damage in human cultured cells."
+    }
+   ],
+   "superseded": []
+  },
+  {
+   "node": "octopus-mind",
+   "title": "The octopus's distributed mind",
+   "house": false,
+   "level": "V1",
+   "claims": [
+    {
+     "text": "Roughly 500 million neurons, most in the arms.",
+     "lane": "evidence",
+     "v": "V1",
+     "verdict": null,
+     "url": "https://doi.org/10.1016/j.cub.2012.09.001",
+     "note": "Hochner 2012 located; the neuron count was not read."
+    }
+   ],
+   "superseded": []
+  },
+  {
+   "node": "wood-wide-web",
+   "title": "The 'wood wide web'",
+   "house": false,
+   "level": "V2",
+   "claims": [
+    {
+     "text": "Carbon moved between trees in a field experiment.",
+     "lane": "evidence",
+     "v": "V2",
+     "verdict": null,
+     "url": "https://doi.org/10.1038/41557",
+     "note": null
+    },
+    {
+     "text": "A review found citation bias and overinterpreted results.",
+     "lane": "interpretation",
+     "v": "V3",
+     "verdict": null,
+     "url": "https://doi.org/10.1038/s41559-023-01986-1",
+     "note": null
+    }
+   ],
+   "superseded": []
+  },
+  {
+   "node": "maya-calendar-round",
+   "title": "Maya Calendar Round",
+   "house": false,
+   "level": "V2",
+   "claims": [
+    {
+     "text": "52 x 365 = 73 x 260 = 18,980 days.",
+     "lane": "evidence",
+     "v": "V5",
+     "verdict": null,
+     "url": null,
+     "note": "Computed: 52 x 365 = 73 x 260 = 18,980."
+    },
+    {
+     "text": "780-day tables in the Dresden Codex track Mars (3 x 260).",
+     "lane": "interpretation",
+     "v": "V2",
+     "verdict": "disputed",
+     "url": "https://doi.org/10.2307/971837",
+     "note": "Love 1995 rejects the Mars table and reads the pages as Chac rain almanacs."
+    },
+    {
+     "text": "Love argues the 'Mars table' is a variant of the Chac rain almanacs, siding with Thompson.",
+     "lane": "interpretation",
+     "v": "V3",
+     "verdict": null,
+     "url": "https://doi.org/10.2307/971837",
+     "note": null
+    }
+   ],
+   "superseded": []
+  },
+  {
+   "node": "chinese-zhang",
+   "title": "Chinese 19-year zhang cycle",
+   "house": false,
+   "level": "V1",
+   "claims": [
+    {
+     "text": "The zhang of 19 years with 7 intercalations underlies the Sifen calendar.",
+     "lane": "evidence",
+     "v": "V1",
+     "verdict": null,
+     "url": null,
+     "note": "Cullen 2017 (the Han systems) located through a review; not opened."
+    }
+   ],
+   "superseded": []
+  },
+  {
+   "node": "great-year",
+   "title": "The Great Year",
+   "house": false,
+   "level": "V1",
+   "claims": [
+    {
+     "text": "The perfect year completes when all the heavenly bodies return together.",
+     "lane": "tradition",
+     "v": "V3",
+     "verdict": null,
+     "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0180:text=Tim.:section=39d",
+     "note": "'the Complete Year, when all the eight circuits… finish together and come to a head'."
+    },
+    {
+     "text": "The identification with precession is post-Hipparchan.",
+     "lane": "interpretation",
+     "v": "V1",
+     "verdict": null,
+     "url": null,
+     "note": null
+    }
+   ],
+   "superseded": []
+  },
+  {
+   "node": "voynich",
+   "title": "Voynich manuscript",
+   "house": false,
+   "level": "V2",
+   "claims": [
+    {
+     "text": "Radiocarbon dates the vellum to 1404-1438.",
+     "lane": "evidence",
+     "v": "V2",
+     "verdict": null,
+     "url": "https://beinecke.library.yale.edu/collections/highlights/voynich-manuscript",
+     "note": "Beinecke: 'scientific testing suggests material consistency with manuscripts produced in the fifteenth century'; the 2009 Arizona release was not reachable."
+    },
+    {
+     "text": "Its word statistics resemble natural language in some ways and not others.",
+     "lane": "interpretation",
+     "v": "V3",
+     "verdict": null,
+     "url": "https://doi.org/10.1371/journal.pone.0066344",
+     "note": null
+    },
+    {
+     "text": "Its holder catalogues it as produced at the end of the 15th or during the 16th century; old vellum dates the skin, not the writing.",
+     "lane": "interpretation",
+     "v": "V3",
+     "verdict": null,
+     "url": "https://beinecke.library.yale.edu/collections/highlights/voynich-manuscript",
+     "note": null
+    }
+   ],
+   "superseded": []
+  },
+  {
+   "node": "rongorongo",
+   "title": "Rongorongo",
+   "house": false,
+   "level": "V3",
+   "claims": [
+    {
+     "text": "Whether it arose before European contact is debated.",
+     "lane": "interpretation",
+     "v": "V3",
+     "verdict": null,
+     "url": "https://doi.org/10.1038/s41598-024-53063-7",
+     "note": "Four Rome tablets dated: one securely mid-15th century, three 19th century."
+    }
+   ],
+   "superseded": []
+  },
+  {
+   "node": "linear-a",
+   "title": "Linear A",
+   "house": false,
+   "level": "V3",
+   "claims": [
+    {
+     "text": "The underlying language is unknown.",
+     "lane": "evidence",
+     "v": "V3",
+     "verdict": null,
+     "url": "https://doi.org/10.1017/9781009562331",
+     "note": "Davis 2026: one of five undeciphered Aegean scripts."
+    }
+   ],
+   "superseded": []
+  },
+  {
+   "node": "rites-of-passage",
+   "title": "Rites of passage",
+   "house": false,
+   "level": "V1",
+   "claims": [
+    {
+     "text": "Rites move people through separation, liminality and incorporation.",
+     "lane": "interpretation",
+     "v": "V1",
+     "verdict": null,
+     "url": null,
+     "note": null
+    },
+    {
+     "text": "The liminal person is neither one thing nor the other.",
+     "lane": "interpretation",
+     "v": "V1",
+     "verdict": null,
+     "url": null,
+     "note": "Only a citation was seen: Turner's essay dates from 1964 and was reprinted in The Forest of Symbols (1967)."
+    }
+   ],
+   "superseded": []
+  },
+  {
+   "node": "fate-as-textile",
+   "title": "Hypothesis: the thread came before fate",
+   "house": false,
+   "level": "V3",
+   "claims": [
+    {
+     "text": "Twisted cord is known from the Middle Palaeolithic, made by Neanderthals.",
+     "lane": "evidence",
+     "v": "V3",
+     "verdict": null,
+     "url": "https://doi.org/10.1038/s41598-020-61839-w",
+     "note": "3-ply inner-bark cord on a stone tool, in situ, Abri du Maras."
+    }
+   ],
+   "superseded": []
+  },
+  {
+   "node": "geometry-in-the-eye",
+   "title": "Hypothesis: sacred geometry partly lives in the visual cortex",
+   "house": false,
+   "level": "V3",
+   "claims": [
+    {
+     "text": "The cortical model generates the four form constants.",
+     "lane": "evidence",
+     "v": "V3",
+     "verdict": null,
+     "url": "https://doi.org/10.1098/rstb.2000.0769",
+     "note": "Klüver's four form constants derived from the retinocortical map and V1 circuitry."
+    }
+   ],
+   "superseded": []
+  },
+  {
+   "node": "pythagoras-hammers",
+   "title": "Pythagoras and the smithy hammers",
+   "house": false,
+   "level": "V1",
+   "claims": [
+    {
+     "text": "Nicomachus tells that Pythagoras heard consonances from smithy hammers whose weights stood as 12, 9, 8 and 6.",
+     "lane": "tradition",
+     "v": "V1",
+     "verdict": null,
+     "url": null,
+     "note": null
+    },
+    {
+     "text": "A hammer's pitch is not set by its weight in those ratios. Vincenzo Galilei showed that to sound the same intervals by hanging weights on strings, the weights must go as the squares of the ratios.",
+     "lane": "evidence",
+     "v": "V1",
+     "verdict": null,
+     "url": null,
+     "note": null
+    },
+    {
+     "text": "The legend carries true string-length ratios (2:1, 3:2, 4:3) on a false mechanism: a myth that kept the arithmetic and lost the physics.",
+     "lane": "interpretation",
+     "v": "V2",
+     "verdict": null,
+     "url": "https://doi.org/10.2307/1003202",
+     "note": "Palisca 1994 confirmed through a review."
+    }
+   ],
+   "superseded": []
+  },
+  {
+   "node": "watching-the-ethers",
+   "title": "Watching for the ethers (houqi)",
+   "house": false,
+   "level": "V1",
+   "claims": [
+    {
+     "text": "Han texts describe twelve pitch pipes set in the ground of a sealed triple-walled chamber, their tops filled with reed ash that flies out as the qi of each month arrives.",
+     "lane": "tradition",
+     "v": "V1",
+     "verdict": null,
+     "url": null,
+     "note": "Hou Hanshu treatise located (ctext, Wikisource) but both refused this session."
+    },
+    {
+     "text": "Bodde reads the practice as cosmic magic that bound the twelve lü to the twelve months, and traces its later critics.",
+     "lane": "interpretation",
+     "v": "V1",
+     "verdict": null,
+     "url": null,
+     "note": "Bodde 1959 not located."
+    },
+    {
+     "text": "The Hou Hanshu treats pitch pipes and the calendar in one treatise, the 'Treatise on pitch pipes and the calendar'.",
+     "lane": "evidence",
+     "v": "V1",
+     "verdict": null,
+     "url": null,
+     "note": null
+    }
+   ],
+   "superseded": []
+  },
+  {
+   "node": "lux-ordo",
+   "title": "LUX ORDO Codex",
+   "house": true,
+   "level": "V2",
+   "claims": [
+    {
+     "text": "Four sacred symbols: Infinite Table, Empty Throne, Another Chair, Empty Loom.",
+     "lane": "speculation",
+     "v": "V2",
+     "verdict": null,
+     "url": "LUX ORDO OS repository (branch claude/lux-ordo-os-v1.0.0 of this repo)",
+     "note": "Infinite Table, Empty Throne and Another Chair appear in the LUX ORDO OS corpus; 'Empty Loom' does not, and v1.7.1-P is not in that repository."
+    }
+   ],
+   "superseded": []
+  },
+  {
+   "node": "house-empty-throne",
+   "title": "The Empty Throne (house symbol)",
+   "house": true,
+   "level": "V2",
+   "claims": [
+    {
+     "text": "One of the four core sacred symbols.",
+     "lane": "speculation",
+     "v": "V2",
+     "verdict": null,
+     "url": "LUX ORDO OS repository (branch claude/lux-ordo-os-v1.0.0 of this repo)",
+     "note": "Named in the LUX ORDO OS README and HERMETIC sources."
+    }
+   ],
+   "superseded": []
+  },
+  {
+   "node": "grand-cosmic-loom",
+   "title": "Grand Cosmic Loom",
+   "house": true,
+   "level": "V0",
+   "claims": [
+    {
+     "text": "v5.1 exists only as a chat excerpt; no file in Drive or Dropbox.",
+     "lane": "speculation",
+     "v": "V0",
+     "verdict": null,
+     "url": null,
+     "note": "Chat-only, as recorded; nothing new found."
+    }
+   ],
+   "superseded": []
+  },
+  {
+   "node": "loom-and-forge",
+   "title": "Loom and Forge",
+   "house": true,
+   "level": "V1",
+   "claims": [
+    {
+     "text": "'The Loom may wander. The Forge keeps the receipts.'",
+     "lane": "speculation",
+     "v": "V1",
+     "verdict": null,
+     "url": null,
+     "note": "Registry not re-opened."
+    }
+   ],
+   "superseded": []
+  },
+  {
+   "node": "drp",
+   "title": "Divine Reacclimation Protocol",
+   "house": true,
+   "level": "V0",
+   "claims": [
+    {
+     "text": "Exists only in channel chat; not in Drive or Dropbox.",
+     "lane": "speculation",
+     "v": "V0",
+     "verdict": null,
+     "url": null,
+     "note": "Chat-only, as recorded."
+    }
+   ],
+   "superseded": []
+  }
+ ]
+}

@@ -1,0 +1,126 @@
+# OMNIS Mythos
+
+A research library, laboratory and atlas for mythology, esoteric tradition,
+consciousness, cosmic mysteries, ancient technology, natural pattern and the
+connections between them.
+
+This tree is **Mythos only**. It shares no files with `foundation/` (the OMNIS
+Engineering qualification work) and cites none of it as support.
+
+Start here:
+
+- [`CONSOLIDATION_004.md`](CONSOLIDATION_004.md): the first increment of the Architecture of
+  Return. It records what the connectors could recover, two contradiction updates (CX-15 resolved,
+  CX-17 partly crosswalked), and what remains blocked: the Infinite Cosmic Loom, the Orion-9 text and
+  the 225-record atlas.
+- [`research/recovered-2026-12-09/`](research/recovered-2026-12-09/README.md): LogOS.Primus (three
+  versions) and the Cryptid Field Codex, with hashes and provenance.
+- [`kb/sources/cryptid_crosswalk.json`](kb/sources/cryptid_crosswalk.json): the 18 Cryptid entries
+- `research/logos-primus/COMPARISON_001.md` — the three LogOS.Primus versions compared: one text in three exports; content matrix of its twelve research vectors by lane (Consolidation 004, Increment 002).
+  against the 103-record creature audit.
+- [`kb/sources/realm_crosswalk.json`](kb/sources/realm_crosswalk.json): a proposed,
+  unratified lens mapping the twelve CARTOGRAPH domains onto the KB's realms, with
+  NEXUS and SONUS recorded as unmapped and the ARCANA collision left open.
+- [`CONSOLIDATION_003.md`](CONSOLIDATION_003.md): the Grand Cosmic Loom
+  consolidation. Research recovered from the archive and reproduced (the APO
+  formal models re-run byte for byte, the Loom continuity kernel's 94 tests),
+  the Divine Feminine matrix recounted, the Master Codex's Two-Layer Chronicle
+  and Cahokia anchor merged, a contradiction register, a 66-entry source
+  register with links, and three new instruments: the Codex page, the
+  Counterexample Museum and the Laboratory's "Opportunity and acceptance" tab.
+  Master Codex R1 is archived unchanged in [`codex/`](codex/).
+- [`CONSOLIDATION_002.md`](CONSOLIDATION_002.md): the Loom gathered. A
+  sweep of Dropbox and Drive merged with Master Codex R1: R1's figures checked
+  (one repository import was wrong, and is fixed), the Hermetic Knowledge
+  Atlas, the Loom Mythos Atlas, four photo-album overviews and the Carian
+  Incursion read, one rule found stated eight ways, and a label crosswalk.
+  (Its title-only rule was lifted the same day; see its addendum.)
+- [`findings/LOOM_001.md`](findings/LOOM_001.md): LEX CREATIONIS Bench 1.
+  Gene networks swept from frozen to chaotic; coordination peaks just past
+  the edge, as predicted before the run, and exact attractor counts show what
+  sampling misses. Live in the Laboratory, tab "Edge of chaos".
+- [`CONSOLIDATION_001.md`](CONSOLIDATION_001.md): the SOPHIA–LOGOS
+  expeditions and the Grand Consolidation relay reconciled with this tree:
+  two identities, one ledger of figures, one label crosswalk, the taxonomy
+  collision, a check of the claims, and decisions for the steward. The
+  originals are archived unchanged in [`sophia_logos/`](sophia_logos/).
+- [`EXPEDITION_004.md`](EXPEDITION_004.md): sources read, the Hypogeum
+  correction (whole-tone ratios, not equal steps), the cipher laboratory, the
+  Map of Cosmologies and a fractal coastline tab.
+- [`EXPEDITION_003.md`](EXPEDITION_003.md): the Observatory of Mysteries:
+  five open disputes turned into instruments (girih, ʻOumuamua, Nebra, the
+  Voynich script, the Hypogeum), the girih correction, and two new lab tabs.
+- [`EXPEDITION_002.md`](EXPEDITION_002.md): the Living Cosmos expedition:
+  the ancient technology checkpoint and creature audit recovered, the
+  harmony finding, new instruments, and what comes next.
+- [`DISCOVERY_SWEEP_001.md`](DISCOVERY_SWEEP_001.md): what was recovered,
+  what was found, what was built, what comes next.
+- [`CHARTER.md`](CHARTER.md): the four lanes (evidence, interpretation,
+  tradition, speculation) and the rules that keep them apart.
+- [`findings/CYCLES_001.md`](findings/CYCLES_001.md): ancient calendar
+  cycles sit on the mathematical frontier.
+- [`findings/HARMONY_001.md`](findings/HARMONY_001.md): musical scales close
+  the circle of fifths the same way.
+- [`findings/VERIFICATION_001.md`](findings/VERIFICATION_001.md): the first
+  verification pass: 62 subjects taken back to their sources.
+
+## Open the Observatory
+
+Open `observatory/index.html` (the Atlas), `observatory/lab.html` (the
+Laboratory), `observatory/frontier.html` (where the knowledge base is thin)
+`observatory/mysteries.html` (five disputes as instruments),
+`observatory/cosmologies.html` (creation motifs across twelve traditions),
+`observatory/bestiary.html` (the audited creatures), `observatory/codex.html`
+(Master Codex R1 crosswalked, with the source register) or
+`observatory/museum.html` (the Counterexample Museum and the contradiction
+register) in a browser. They need no server and no build tools: the data
+is in `observatory/kb.js`.
+
+## Work on the knowledge base
+
+```sh
+# edit mythos/kb/omnis_kb.json, then:
+python3 mythos/tools/validate_kb.py          # charter rules
+python3 mythos/tools/build_observatory.py    # regenerate observatory/kb.js
+python3 -m unittest mythos/tools/test_mythos.py
+```
+
+The validator refuses, among other things: a node, claim or edge without a
+lane; an evidence claim without a source; house mythology outside the
+speculation lane; a "parallel" whose note claims descent; and a creative
+"inspires" link presented as anything but speculation.
+
+## Run the cycles engine
+
+```sh
+python3 mythos/tools/cycles.py             # table
+python3 mythos/tools/cycles.py --markdown  # findings table
+python3 mythos/tools/cycles.py --json      # everything
+```
+
+## Other tools
+
+```sh
+python3 mythos/tools/tuning.py --markdown    # HARMONY-001 table
+python3 mythos/tools/frontier.py             # unexplored realm pairs and leads
+python3 mythos/tools/import_at.py parse DIR  # re-read AT Checkpoint 002 files
+python3 mythos/tools/import_at.py merge      # merge it into the KB (idempotent)
+python3 mythos/tools/import_creatures.py DIR # re-read creature audit 002
+python3 mythos/tools/apply_verification.py   # apply verification pass VP-001 (idempotent)
+python3 mythos/tools/apply_expedition_003.py # apply Expedition 003 KB additions (idempotent)
+python3 mythos/tools/apply_expedition_004.py # apply Expedition 004 KB changes (idempotent)
+python3 mythos/tools/loom_bench.py --json mythos/kb/sources/loom_bench.json  # Bench 1 reference run
+python3 mythos/tools/apply_bench_001.py      # apply Bench 1 KB node and edges (idempotent)
+python3 mythos/tools/apply_consolidation_002.py  # apply Consolidation 002 KB merge (idempotent)
+python3 mythos/tools/apply_consolidation_003.py  # apply Consolidation 003 KB merge and link backfill (idempotent)
+python3 mythos/tools/build_source_register.py    # regenerate kb/sources/source_register.json (--check)
+python3 mythos/tools/divine_matrix.py            # recount the Divine Feminine matrix (--check)
+python3 mythos/tools/apo_lab.py                  # APO probabilities for the Lab tab (--check)
+(cd mythos/research/apo-research && python3 -I selftest.py && python3 -I run_all.py)  # re-run APO
+python3 mythos/tools/mysteries.py            # Nebra, ʻOumuamua, girih and Hypogeum numbers
+python3 mythos/tools/cipher_lab.py latin.txt italian.txt english.txt  # cipher tests
+python3 mythos/kb/sources/cosmologies.py     # regenerate cosmologies.json
+python3 mythos/tools/unknown_script.py ZL.txt a.txt b.txt  # Unknown Language Laboratory
+```
+
+Python 3.9 or later, standard library only.
