@@ -127,7 +127,24 @@ The containment code is identical at `7284727` and `05bb451`. The two heads diff
 - FAIL if any of the three is zero;
 - INCONCLUSIVE for missing, unbound or unfinished evidence.
 
-Refaults are recorded but not required, because whether a refault is counted depends on the kernel's workingset window. Portable tests: `DiagnosticControlTests` (5 tests, with subtests). Its first CI result is recorded with the commit that adds it. The proposed protocol amendment is CONTAINMENT_QUALIFICATION_PROTOCOL_001.md, Amendment A.
+Refaults are recorded but not required, because whether a refault is counted depends on the kernel's workingset window. Portable tests: `DiagnosticControlTests` (5 tests, with subtests). The proposed protocol amendment is CONTAINMENT_QUALIFICATION_PROTOCOL_001.md, Amendment A.
+
+### 6.5 `6de6aa5`: first runs of the diagnostic control; reference host PASS, default runner FAILED (INCONCLUSIVE control)
+
+| Head | Job | Suite | Aggregate group | Memory verdict | Diagnostic control |
+|---|---|---|---|---|---|
+| `6de6aa5` | regression 147939477030 | **FAILED**: 322 discovered, 311 passed, 10 skipped, **1 failed** (`Inconclusive`), 0 errors | 63 executed, 62 passed, **1 inconclusive** | **PASS**, twice | **INCONCLUSIVE**, twice: the worker was OOM-killed (`oom_kill` 1, outcome `worker_exited`). `pgscan` 2847104–3172224, `pgsteal` 256–1280, `pgmajfault` 0, refaults 0. |
+| `6de6aa5` | reference host 147939477270 | 322 discovered, 322 passed | 63/63 PASS | **PASS**, twice | **PASS**, twice. `pgscan` 1235706–1620096, `pgsteal` 84896, `pgmajfault` 2, `workingset_refault_file` 65536, no OOM kill. |
+
+Logs: `integration_001/evidence/ci-job-147939477030-regression-6de6aa5-FAILED.log`, `ci-job-147939477270-reference-host-6de6aa5.log`. Both jobs ran the same image (`ubuntu-24.04`, version 20261129.29.1) with the same workflow steps up to the suite, so the difference is between the VMs.
+
+**What this establishes (TESTED):**
+- **On the reference host, the collector sees reclaim, major faults and file refaults.** Two controlled refault passes over 128 MiB gave exactly 65536 file refaults (2 × 32768 pages). The zero diagnostics in the reference host's stimulus runs are therefore measured zeros there.
+- **On the default runner, `pgscan` is shown to read non-zero** (about 3 million). The control did not complete there, so `pgsteal`, `pgmajfault` and the refault counters are **not** validated on that runner.
+- **The stall of §6.2 happened on the default runner, with `pgscan` 0.** `pgscan` is now validated on that runner type, so this zero is a measured zero: no reclaim scanning took place in the scope during that stall. That contradicts, for that run, the §2 mechanism of reclaiming and refaulting file pages, which would require scanning. The CPU-throttled OOM retry hypothesis (§6.2) is still MODELED, not established.
+- **The default runner could not reclaim the control's file pages:** it scanned about 3 million times and stole at most 1280 pages, then OOM-killed the worker. That fits dirty pages awaiting writeback, which cannot be reclaimed until written. It is a hypothesis, not shown.
+
+**Change in response, to the control's workload only.** The control's precondition is clean, reclaimable file pages. The worker now calls `fsync` after every 4 MiB, so dirty pages stay bounded, and the test records the filesystem type of the work directory (`ext4` in this container). The verdict rules are unchanged: non-zero scan, steal and major faults, no OOM kill, an exact report and confirmed cleanup are still required, and an incomplete control stays INCONCLUSIVE. No memory-acceptance criterion, deadline, limit or quota was changed. If the control still cannot complete on the default runner, that is recorded as an environment property, not engineered away.
 
 ## 7. Open
 

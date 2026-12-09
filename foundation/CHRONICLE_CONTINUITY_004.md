@@ -26,7 +26,7 @@ These are Weaver_Os's own claims (R2[self] in its vocabulary). Their tests were 
   - `REFUSED`, with a reason: `MALFORMED` (strict shape: exact keys, `type(...) is int`, lowercase 64-hex), `GUARD_SCHEMA`, `REGRESSED` (fewer rows, or an older schema version) or `FORKED` (prefix differs, or a checkpointed table is no longer protected).
 - **Every report**, consistent or not, carries `freshness`, `rollback_resistance`, `checkpoint_custody` and `authenticity`, all `NOT_ESTABLISHED`, plus an explicit `assumptions` list. No status or field says *fresh*, *current*, *witnessed* or *authentic*, and a test checks this.
 
-**Why a chain and not the existing snapshot.** `chronicle.snapshot` is an exact digest: any append changes it, so it cannot tell an honest extension from a rewrite. `commitments.py` gives Merkle inclusion proofs over the Evidence 004 proposals journal, but no consistency proof between two checkpoints. The chain gives prefix consistency for the ledger's own tables. Its cost is that it needs the full store, and it gives no succinct proof.
+**Why a chain and not the existing snapshot.** `chronicle.snapshot` is an exact digest: any append changes it, so it cannot tell an honest extension from a rewrite. **Correction (after first publication at `05bb451`):** an earlier version of this paragraph said OMNIS had no consistency proof between checkpoints. That was wrong. `consistency.py` (Evidence 006) already gives succinct Merkle prefix-consistency proofs (RFC 9162 §2.1.4 construction) between commitments over the **Evidence proposals journal**. What did not exist was prefix consistency for the **CHRONICLE ledger tables**, which is what the chain adds. The chain's cost is that it needs the full store and gives no succinct proof.
 
 ## 3. TASK 004 items
 
@@ -37,8 +37,8 @@ These are Weaver_Os's own claims (R2[self] in its vocabulary). Their tests were 
 | Authenticated record identity | **Not implemented.** Record IDs are caller-chosen strings. Every CHRONICLE, receipt and commitment digest is integrity only, with no key, signature or MAC. Weaver_Os is at the same point (signed receipts blocked on C-RCPT-001). It needs a key-custody decision, and a non-stdlib signature dependency or an HMAC with a custody story. | BLOCKED (founder decision) |
 | Append-only history verification | CHRONICLE 001 triggers (local guard, not a boundary) plus the new chains, which detect privileged truncation, edits, reorders and back-dated inserts against a retained checkpoint (§4). | TESTED |
 | Replay reconstruction | `receipts.verify` replays an execution journal against its configuration (`test_receipts`). `LedgerV2.as_of` reconstructs a temporal view. There is no ledger-wide state digest like `wx-state-digest-1`. | TESTED (existing) / not extended |
-| Checkpoint verification | `commitments.verify_inclusion` (existing) and `chronicle_continuity.verify` (new). Neither checkpoint is signed or witnessed. | TESTED |
-| Historical prefix consistency | `chronicle_continuity.verify` (new). | TESTED |
+| Checkpoint verification | `commitments.verify_inclusion` and `consistency.verify` (existing, Evidence 005/006, for the proposals journal), and `chronicle_continuity.verify` (new, for the ledger tables). No checkpoint is signed or witnessed. | TESTED |
+| Historical prefix consistency | Proposals journal: `consistency.verify` (existing; succinct Merkle proofs). Ledger tables: `chronicle_continuity.verify` (new; full recomputation). | TESTED |
 | Explicit external freshness assumptions | They are in every report (`NOT_ESTABLISHED` fields plus the `assumptions` list). A checkpoint's age and holder are not verifiable by this code. | TESTED |
 
 ### 3.1 WX-CJSON-1 evaluation (TESTED; `integration_001/evidence/task004-wx-cjson-1-evaluation.json`)
@@ -80,11 +80,13 @@ Defined by Mandate 001, TASK 004: "a database and its corresponding anchor are r
 | Rollback, then the same records re-appended | **REFUSED / FORKED** | Time of recording is bound. |
 | Store, anchor *and* the external checkpoint all rolled back | **PREFIX_CONSISTENT** | Undetectable, pinned as a known limit. |
 
+The same limit holds for the Evidence 005/006 Merkle commitments (`C13EvidenceCommitments`, 3 tests). An honest extension verifies. A journal and manifest rolled back together verify only against themselves. A retained newer commitment cannot be shown to be a prefix of the rolled-back tree by any of the proofs tried.
+
 **Conclusion.** OMNIS has no rollback resistance. It has detection of rollback relative to a checkpoint that survives the rollback. Whether one survives depends on where it is kept, which this code cannot verify. No external anchoring, witness or transparency log exists, and none was published (mandate rule 9).
 
 ## 5. Tests and evidence
 
-- `test_chronicle_continuity.py`: 21 tests. 7 honest-history positive controls (so a reject-everything verifier fails), 6 C13 cases, and 8 tampering and malformed-input tests, with 11 malformed-checkpoint subtests. They cover: privileged truncation (REGRESSED), privileged edit with the guards reinstalled (FORKED), a back-dated insert at rowid −1 (FORKED), a reorder (FORKED), a missing guard (GUARD_SCHEMA), a schema-version regression, an unknown table, the v0→v2 migration (prefix kept; `review_events` reported not covered), VACUUM, and verifier purity (file bytes unchanged).
+- `test_chronicle_continuity.py`: 24 tests (21 for the ledger chains, 3 for C13 on the Evidence commitments). 7 honest-history positive controls (so a reject-everything verifier fails), 6 C13 cases, and 8 tampering and malformed-input tests, with 11 malformed-checkpoint subtests. They cover: privileged truncation (REGRESSED), privileged edit with the guards reinstalled (FORKED), a back-dated insert at rowid −1 (FORKED), a reorder (FORKED), a missing guard (GUARD_SCHEMA), a schema-version regression, an unknown table, the v0→v2 migration (prefix kept; `review_events` reported not covered), VACUUM, and verifier purity (file bytes unchanged).
 - Mutation check (`integration_001/task004_mutations.py`; output in `evidence/task004-mutations.txt`): **8 of 8 mutants killed**. They remove the length check, the prefix-head comparison, the predecessor link, the shape check, the schema-version check or the guard check; tolerate an unknown table; or force a consistent status.
 - Local, full suite (this container, no cgroup v2): **316 discovered, 308 passed, 8 skipped, 0 failed, 0 errors**. The 8 skips are the scope tests. CI at `05bb451`, the commit that adds this file: regression 316 discovered, 306 passed, 10 skipped; reference host 316 discovered, 316 passed. All 21 continuity tests passed on both.
 
@@ -93,5 +95,5 @@ Defined by Mandate 001, TASK 004: "a database and its corresponding anchor are r
 1. Authenticated identity and signed or witnessed checkpoints. A key-custody decision is needed (founder).
 2. An external, independently held checkpoint store. Without one, C13 detection is a procedure, not a property.
 3. WX-CJSON-1 alignment of OMNIS serializers and the strict reader (§3.1). It changes pinned digests, so it is a decision, not a fix.
-4. Merkle consistency proofs for `commitments.py` (succinct prefix proofs), if succinctness is needed.
+4. Succinct (Merkle) prefix proofs for the ledger tables, if needed. The proposals journal already has them (`consistency.py`).
 5. Ordering that does not depend on rowid (an explicit sequence column) would need a schema migration, so it is outside the freeze.

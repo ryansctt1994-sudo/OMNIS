@@ -255,6 +255,22 @@ def synthetic_contained_log():
     return shaped, receipt
 
 
+def filesystem_of(path):
+    """Filesystem type of the mount holding path, from /proc/self/mountinfo (diagnostic only)."""
+    try:
+        best, kind = '', None
+        real = os.path.realpath(path)
+        with open('/proc/self/mountinfo') as f:
+            for line in f:
+                fields = line.split()
+                mount, fstype = fields[4], fields[fields.index('-') + 1]
+                if (real == mount or real.startswith(mount.rstrip('/') + '/')) and len(mount) >= len(best):
+                    best, kind = mount, fstype
+        return kind
+    except (OSError, ValueError, IndexError):
+        return None
+
+
 @unittest.skipUnless(SCOPES, SCOPE_SKIP or '')
 class ScopeTests(unittest.TestCase):
     def setUp(self):
@@ -364,7 +380,9 @@ class ScopeTests(unittest.TestCase):
             verdict, reason, deltas = diagnostic_control(starts[0].get('baseline_usage'), ends[0].get('usage'), status,
                                                          ends[0].get('cleanup'), reported, megabytes)
         print('WEAVER_DIAGNOSTIC_CONTROL ' + json.dumps({'verdict': verdict, 'reason': reason, 'outcome': status,
-                                                          'deltas': deltas, 'reported': reported}, sort_keys=True), flush=True)
+                                                          'deltas': deltas, 'reported': reported,
+                                                          'workdir_filesystem': filesystem_of(tempfile.gettempdir())},
+                                                         sort_keys=True), flush=True)
         if verdict == 'INCONCLUSIVE':
             raise Inconclusive(reason)
         self.assertEqual(verdict, 'PASS', reason)

@@ -191,8 +191,11 @@ def page_cache_churn(megabytes):
     megabytes = min(megabytes, 256)
     chunk = b'\x02' * (1024 * 1024)
     with open('churn.bin', 'wb') as f:
-        for _ in range(megabytes):
+        for i in range(megabytes):
             f.write(chunk)
+            if i % 4 == 3:  # keep dirty pages bounded, so written pages become clean and reclaimable
+                f.flush()
+                os.fsync(f.fileno())
         f.flush()
         os.fsync(f.fileno())
     with open('churn.bin', 'rb') as f, mmap.mmap(f.fileno(), 0, access=mmap.ACCESS_READ) as m:

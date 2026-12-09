@@ -189,6 +189,38 @@ class C13CoordinatedRollback(Base):
         self.assertNoFreshnessClaim(report)
 
 
+class C13EvidenceCommitments(unittest.TestCase):
+    """C13 for the Evidence 005/006 Merkle commitments (commitments.py, consistency.py)."""
+
+    def setUp(self):
+        import consistency
+        from commitments import checkpoint
+        self.consistency = consistency
+        hashes = [hashlib.sha256(str(i).encode()).hexdigest() for i in range(9)]
+        self.m1 = checkpoint(hashes[:3])                        # manifest kept with the journal
+        self.m2, self.p12 = consistency.extend(self.m1, self.m1['commitment'], hashes)
+        self.c2 = self.m2['commitment']                        # retained outside the rollback domain
+
+    def test_honest_extension_verifies(self):
+        self.assertTrue(self.consistency.verify(self.m1['descriptor'], self.m1['commitment'],
+                                                self.m2['descriptor'], self.c2, self.p12))
+
+    def test_c13_rolled_back_manifest_agrees_with_itself(self):
+        # Journal and manifest rolled back to M1 together: the only proof available is M1 to M1,
+        # which verifies. Agreement again says nothing about rollback.
+        rolled = copy.deepcopy(self.m1)
+        self.assertTrue(self.consistency.verify(rolled['descriptor'], rolled['commitment'],
+                                                rolled['descriptor'], rolled['commitment'], []))
+
+    def test_c13_detected_against_a_retained_newer_commitment(self):
+        rolled = copy.deepcopy(self.m1)
+        # No proof can show the newer committed tree is a prefix of the rolled-back one.
+        for siblings in ([], self.p12, self.consistency.proof(
+                [bytes.fromhex('00' * 32)] * 3, 3)):
+            self.assertFalse(self.consistency.verify(self.m2['descriptor'], self.c2,
+                                                     rolled['descriptor'], rolled['commitment'], siblings))
+
+
 class Tampering(Base):
     def test_privileged_truncation_regressed(self):
         self.store.privileged("DELETE FROM records WHERE rowid = (SELECT max(rowid) FROM records)")
