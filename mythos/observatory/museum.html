@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Counterexample Museum</title>
+<meta name="claude:search" content="The OMNIS Counterexample Museum: beliefs about myth, measurement, ancient technology, theology and engineering that met a counterexample, each credited to the person or evidence that exposed it, with what remains true afterwards. Includes the APO countermodels, the 110 Hz Hypogeum, the Dendera lamp, the Divine Feminine matrix recount, the Book of Errors parables and this project's own errors. Also the contradiction register for the Grand Cosmic Loom consolidation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+main{padding:8px max(4vw,16px) 40px}
+.rule{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(22px,2.6vw,28px);line-height:1.2;max-width:46ch;margin:18px 0 6px}
+.hall{margin-top:28px}
+.hall>p{color:var(--soft);margin:4px 0 0;max-width:70ch}
+.ex{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:12px;margin-top:12px}
+.card{border:1px solid var(--rule);border-radius:14px;padding:14px 16px;background:var(--panel);display:flex;flex-direction:column;gap:8px}
+.card h3{font-size:24px}
+.card .id{color:var(--soft);font-size:13px}
+.card dl{margin:0;display:grid;gap:6px}
+.card dt{font-size:13px;color:var(--soft);font-weight:600}
+.card dd{margin:0;font-size:15px}
+.card dd.lesson{border-left:3px solid var(--brass);padding-left:10px}
+.card .links{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:14px}
+.ours{outline:1px dashed var(--brass);outline-offset:-5px}
+#count{color:var(--soft);margin:12px 0 0}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px;border-top:1px solid var(--rule);vertical-align:top}
+th{color:var(--soft);font-weight:600}
+.st{white-space:nowrap;font-weight:600}
+.st-open,.st-decision-needed{color:var(--tr)}
+.st-resolved,.st-reconciled{color:var(--in)}
+.st-kept-both{color:var(--ink)}
+@media(max-width:700px){table,tbody,tr,td{display:block;width:100%}table tr:first-child{display:none}td{border-top:0;padding:4px 0}tr{border-top:1px solid var(--rule);padding:10px 0}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>The Counterexample Museum</h1>
+    <p>Beliefs that met a case that broke them, each credited to whoever exposed it, with what stays true afterwards. Some exhibits are this project's own mistakes.</p>
+  </div>
+  <nav><a class="btn" href="index.html">Atlas</a><a class="btn" href="lab.html">Laboratory</a><a class="btn" href="mysteries.html">Mysteries</a><a class="btn" href="cosmologies.html">Cosmologies</a><a class="btn" href="frontier.html">Frontier</a><a class="btn" href="bestiary.html">Bestiary</a><a class="btn" href="codex.html">Codex</a></nav>
+</header>
+<div class="tools">
+  <input type="search" id="q" placeholder="Search the exhibits" aria-label="Search the exhibits">
+  <select id="hall" aria-label="Hall"><option value="">All halls</option></select>
+  <a class="btn" href="#contradictions">Contradiction register</a>
+</div>
+<main>
+  <p class="rule" id="rule"></p>
+  <p id="count" aria-live="polite"></p>
+  <div id="halls"></div>
+  <section class="hall" id="contradictions">
+    <h2>Contradiction register</h2>
+    <p id="cxnote"></p>
+    <div class="scroll"><table id="cx"></table></div>
+  </section>
+</main>
+<footer class="foot" id="foot"></footer>
+<script src="kb.js"></script>
+<script>
+{
+const M = window.OMNIS_MUSEUM, CX = window.OMNIS_CONTRADICTIONS, KB = window.OMNIS_KB, SRC = window.OMNIS_SOURCES;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+const title = Object.fromEntries(KB.nodes.map(n => [n.id, n.title]));
+const src = Object.fromEntries(SRC.sources.map(s => [s.id, s]));
+const srcLink = id => { const s = src[id]; if (!s) return esc(id); const u = s.url || s.alt_url; return u ? `<a href="${esc(u)}" rel="noopener" target="_blank" title="${esc(s.title)}">${esc(id)}</a>` : `<span title="${esc(s.title)}">${esc(id)}</span>`; };
+$("rule").textContent = M.meta.rule;
+$("hall").innerHTML += M.halls.map(h => `<option value="${esc(h.id)}">${esc(h.title)}</option>`).join("");
+function card(e) {
+  const nodes = e.nodes.filter(n => title[n]).map(n => `<a href="index.html#${encodeURIComponent(n)}">${esc(title[n])}</a>`);
+  const lab = e.lab ? [`<a href="lab.html#${esc(e.lab)}">Try it in the Laboratory</a>`] : [];
+  const srcs = e.sources.length ? [`Sources ${e.sources.map(srcLink).join(", ")}`] : [];
+  return `<article class="card${e.kind === "ours" ? " ours" : ""}" id="${esc(e.id)}">
+    <span class="id">${esc(e.id)} · ${esc(e.kind)}</span>
+    <h3>${esc(e.title)}</h3>
+    <dl>
+      <dt>The belief</dt><dd>${esc(e.belief)}</dd>
+      <dt>The counterexample</dt><dd>${esc(e.counterexample)}</dd>
+      <dt>Exposed by</dt><dd>${esc(e.exposed_by)}</dd>
+      <dt>What stays true</dt><dd class="lesson">${esc(e.lesson)}</dd>
+    </dl>
+    ${nodes.length || lab.length || srcs.length ? `<div class="links">${[...nodes, ...lab, ...srcs].join("<span aria-hidden=\"true\">·</span>")}</div>` : ""}
+  </article>`;
+}
+function draw() {
+  const q = $("q").value.trim().toLowerCase(), h = $("hall").value;
+  const hit = e => (!h || e.hall === h) && (!q || [e.title, e.belief, e.counterexample, e.exposed_by, e.lesson].join(" ").toLowerCase().includes(q));
+  const shown = M.exhibits.filter(hit);
+  $("count").textContent = `${shown.length} of ${M.exhibits.length} exhibits`;
+  $("halls").innerHTML = M.halls.map(hl => {
+    const ex = shown.filter(e => e.hall === hl.id);
+    return ex.length ? `<section class="hall"><h2>${esc(hl.title)}</h2><p>${esc(hl.blurb)}</p><div class="ex">${ex.map(card).join("")}</div></section>` : "";
+  }).join("");
+}
+for (const id of ["q", "hall"]) $(id).addEventListener("input", draw);
+draw();
+const counts = CX.items.reduce((a, x) => (a[x.status] = (a[x.status] || 0) + 1, a), {});
+$("cxnote").textContent = `${CX.meta.rule} ${CX.items.length} items: ` + Object.entries(counts).map(([k, v]) => `${v} ${k.replace("-", " ")}`).join(", ") + ".";
+$("cx").innerHTML = `<tr><th>ID</th><th>Question</th><th>Readings</th><th>Status</th><th>Resolution</th></tr>` + CX.items.map(x => `<tr id="${esc(x.id)}">
+  <td>${esc(x.id)}</td><td>${esc(x.topic)}</td>
+  <td>${["a", "b", "c"].filter(k => x[k]).map(k => `<div>${k.toUpperCase()}: ${esc(x[k])}</div>`).join("")}</td>
+  <td class="st st-${esc(x.status)}">${esc(x.status.replace("-", " "))}</td>
+  <td>${esc(x.resolution)}${x.nodes.filter(n => title[n]).length ? `<div>${x.nodes.filter(n => title[n]).map(n => `<a href="index.html#${encodeURIComponent(n)}">${esc(title[n])}</a>`).join(", ")}</div>` : ""}${x.sources.length ? `<div>Sources ${x.sources.map(srcLink).join(", ")}</div>` : ""}</td></tr>`).join("");
+$("foot").innerHTML = `Built ${esc(M.meta.built)}. Source IDs (S, L, X) link to the files in the source register; a link identifies a file and does not make what it says true. The Book of Errors holds no authority: its parables are exhibits because their records give the numbers.`;
+if (location.hash) { const t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }
+}
+</script>
+</body>
+</html>

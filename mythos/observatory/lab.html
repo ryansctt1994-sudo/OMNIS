@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>OMNIS Mythos Laboratory</title>
-<meta name="claude:search" content="Ten live experiments where mythology meets mathematics: a hand-cranked Antikythera mechanism with its Metonic and Saros spirals, a spiral of stacked musical fifths you can listen to, sand settling on a vibrating Chladni plate, a chart showing that ancient calendar cycles such as the Metonic and Saros sit on the frontier of best possible approximations, a generator of the geometric hallucination patterns the visual cortex produces, a sunflower seed spiral with an adjustable divergence angle, a digital-root wheel that shows why doubling skips 3, 6 and 9, two hundred oscillators falling into step under the Kuramoto model, and Turing reaction-diffusion growing spots and stripes, a fractal coastline whose dimension is measured with shrinking rulers, and random Boolean gene networks tuned from frozen to chaotic, with the reference sweep that tests whether coordination peaks at the edge of chaos. Sliders and presets drive each drawing.">
+<meta name="claude:search" content="Ten live experiments where mythology meets mathematics: a hand-cranked Antikythera mechanism with its Metonic and Saros spirals, a spiral of stacked musical fifths you can listen to, sand settling on a vibrating Chladni plate, a chart showing that ancient calendar cycles such as the Metonic and Saros sit on the frontier of best possible approximations, a generator of the geometric hallucination patterns the visual cortex produces, a sunflower seed spiral with an adjustable divergence angle, a digital-root wheel that shows why doubling skips 3, 6 and 9, two hundred oscillators falling into step under the Kuramoto model, and Turing reaction-diffusion growing spots and stripes, a fractal coastline whose dimension is measured with shrinking rulers, and random Boolean gene networks tuned from frozen to chaotic, with the reference sweep that tests whether coordination peaks at the edge of chaos, and creatures offered reconciliation at every step, showing that opportunity does not entail acceptance and that the chance of refusing forever can be exactly one half. Sliders and presets drive each drawing.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
@@ -33,6 +33,8 @@ td.n{text-align:right;white-space:nowrap}
 .tblwrap{overflow-x:auto}
 @media(min-width:861px){#lofig{position:sticky;top:0;height:min(100vh,1000px);min-height:640px;align-self:start}}
 @media(max-width:860px){#lofig{min-height:160vw}}
+@media(min-width:861px){#apfig{position:sticky;top:0;height:min(100vh,900px);min-height:600px;align-self:start}}
+@media(max-width:860px){#apfig{min-height:130vw}}
 @media(max-width:860px){.exp.on{grid-template-columns:minmax(0,1fr)}.exp .fig{border-right:0;min-height:92vw}.pair{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,2fr)}}
 </style>
 </head>
@@ -42,7 +44,7 @@ td.n{text-align:right;white-space:nowrap}
     <h1>OMNIS Mythos Laboratory</h1>
     <p>Experiments where the sky, the eye, the seed head and the number wheel are run, not just described. Every drawing is computed live in this page.</p>
   </div>
-  <nav><a class="btn" href="index.html">Atlas</a><a class="btn" href="mysteries.html">Mysteries</a><a class="btn" href="cosmologies.html">Cosmologies</a><a class="btn" href="frontier.html">Frontier</a><a class="btn" href="bestiary.html">Bestiary</a></nav>
+  <nav><a class="btn" href="index.html">Atlas</a><a class="btn" href="mysteries.html">Mysteries</a><a class="btn" href="cosmologies.html">Cosmologies</a><a class="btn" href="frontier.html">Frontier</a><a class="btn" href="bestiary.html">Bestiary</a><a class="btn" href="codex.html">Codex</a><a class="btn" href="museum.html">Museum</a></nav>
 </header>
 <nav class="tabs" aria-label="Experiments">
   <a class="btn" href="#cycles">Calendar cycles</a>
@@ -56,6 +58,7 @@ td.n{text-align:right;white-space:nowrap}
   <a class="btn" href="#turing">Turing patterns</a>
   <a class="btn" href="#fractal">Coastline</a>
   <a class="btn" href="#loom">Edge of chaos</a>
+  <a class="btn" href="#apo">Opportunity and acceptance</a>
 </nav>
 
 <section class="exp" id="x-cycles">
@@ -229,6 +232,26 @@ td.n{text-align:right;white-space:nowrap}
     <div class="tblwrap"><table id="loatt"></table></div>
     <p class="readout" id="loattread"></p>
     <p class="readout">Lanes. Evidence: the model (Kauffman 1969), the sensitivity &lambda; = 2p(1&minus;p)K (Derrida and Pomeau 1986), and everything measured here (tools/loom_bench.py, seed 369). Evidence from abstracts read: for finite networks coordination peaks near the edge, slightly on the chaotic side (Ribeiro and others 2008); attractor numbers do not grow as &radic;N (Bilke and Sjunnesson 2001; Samuelsson and Troein 2003). Interpretation: Kauffman's reading of cell types as attractors. Contested: that computation peaks at the edge of chaos (Mitchell, Hraber and Crutchfield 1993). Speculation: the Loom Principle itself (SOPHIA&ndash;LOGOS H-B). This model rhymes with it; it proves nothing about creation.</p>
+  </div>
+</section>
+<section class="exp" id="x-apo">
+  <div class="fig" id="apfig"><canvas id="apcan" role="img" aria-label="Simulated creatures offered reconciliation at every step, and the probability of never accepting as the number of offers grows"></canvas></div>
+  <div class="side">
+    <h2>Every offer, and still no</h2>
+    <p>Each row is one creature. At every step it is offered reconciliation and accepts with chance p<sub>t</sub>; red is refusal so far, pale is accepted. Below, the exact chance of never having accepted after n offers: the product of (1 &minus; p<sub>t</sub>). Opportunity at every step does not make acceptance certain. Whether the curve falls to zero depends on one thing: whether the chances add up to infinity.</p>
+    <div class="ctl"><label for="apfam">Chances at each offer</label><select id="apfam">
+      <option value="pow">p_t = c / (t+2)^s</option>
+      <option value="const">p_t = c (constant)</option>
+      <option value="geo">p_t = c &middot; 2^&minus;t</option>
+    </select></div>
+    <div class="ctl" id="apsrow"><label for="aps">Exponent s <span id="apsv"></span></label><input type="range" id="aps" min="0.5" max="3" step="0.01" value="2"></div>
+    <div class="ctl"><label for="apc">Scale c <span id="apcv"></span></label><input type="range" id="apc" min="0.01" max="1" step="0.01" value="1"></div>
+    <div class="row"><button class="btn primary" type="button" id="aphalf">Exactly one half</button><button class="btn" type="button" id="apharm">Harmonic</button><button class="btn" type="button" id="apgo">New creatures</button></div>
+    <div class="big" id="apbig"></div>
+    <p class="readout" id="apread"></p>
+    <h3>What the research package proves</h3>
+    <div class="tblwrap"><table id="aptab"></table></div>
+    <p class="readout" id="apnote"></p>
   </div>
 </section>
 <footer class="foot">OMNIS Mythos Laboratory, Discovery Sweep 001, Expeditions 002 to 004 and LEX CREATIONIS Bench 1. For order without period, see the girih test in the <a href="mysteries.html#girih">Observatory of Mysteries</a>. Lanes as in the Atlas: what is computed here is evidence; what it is said to mean is marked as interpretation or speculation.</footer>
@@ -771,8 +794,64 @@ for (const id of ["lok", "lop"]) $(id).addEventListener("input", () => loom(fals
 $("logo").addEventListener("click", () => loom(true));
 $("loedge").addEventListener("click", () => { let K = +$("lok").value; if (K < 2) { K = 2; $("lok").value = 2; } $("lop").value = ((1 - Math.sqrt(1 - 2 / K)) / 2).toFixed(3); loom(false); });
 
+/* ---------- opportunity and acceptance (APO) ---------- */
+const APO = window.OMNIS_APO;
+let apSeed = 1;
+const apP = (fam, c, s) => fam === "const" ? () => c : fam === "geo" ? t => c * Math.pow(2, -t) : t => c / Math.pow(t + 2, s);
+function apNever(p, n) { let lg = 0; for (let t = 0; t < n; t++) { const q = p(t); if (q >= 1) return 0; lg += Math.log1p(-q); } return Math.exp(lg); }
+function apo() {
+  const fam = $("apfam").value, s = +$("aps").value, c = +$("apc").value, p = apP(fam, c, s);
+  $("apsrow").hidden = fam !== "pow"; $("apsv").textContent = s.toFixed(2); $("apcv").textContent = c.toFixed(2);
+  const cv = $("apcan"), {w, h, r} = fit(cv), ctx = cv.getContext("2d");
+  ctx.fillStyle = css("--bg"); ctx.fillRect(0, 0, w, h);
+  /* creatures */
+  const NC = 48, T = 200, pad = 14 * r, top = Math.round(h * .46), capH = 20 * r;
+  let x = apSeed * 2654435761 >>> 0; const rnd = () => { x ^= x << 13; x >>>= 0; x ^= x >> 17; x ^= x << 5; x >>>= 0; return x / 4294967296; };
+  const off = document.createElement("canvas"); off.width = T; off.height = NC; const img = new ImageData(T, NC);
+  const cR = hex(css("--sp") || "#f2613f"), cA = hex(css("--soft") || "#c9d3ec");
+  let still = 0;
+  for (let k = 0; k < NC; k++) { let acc = -1; for (let t = 0; t < T; t++) { if (acc < 0 && rnd() < p(t)) acc = t; const col = acc >= 0 ? cA : cR, q = 4 * (k * T + t); img.data[q] = col[0]; img.data[q + 1] = col[1]; img.data[q + 2] = col[2]; img.data[q + 3] = 255; } if (acc < 0) still++; }
+  off.getContext("2d").putImageData(img, 0, 0);
+  ctx.imageSmoothingEnabled = false; ctx.drawImage(off, pad, pad + capH, w - 2 * pad, top - pad - capH);
+  ctx.fillStyle = css("--soft"); ctx.font = `${12 * r}px "IBM Plex Sans",sans-serif`;
+  ctx.fillText(loFit(ctx, [`${NC} creatures across ${T} offers; red = still refusing; ${still} of ${NC} never accepted here`, `${still} of ${NC} still refusing after ${T} offers`, `${still}/${NC} refusing`], w - 2 * pad), pad, pad + 12 * r);
+  /* exact curve, n from 1 to 100,000 on a log axis */
+  const x0 = 44 * r, x1 = w - 16 * r, y1 = top + 34 * r, y0 = h - 44 * r, LX = 5;
+  const X = n => x0 + (x1 - x0) * Math.log10(n) / LX, Y = v => y0 - (y0 - y1) * v;
+  ctx.strokeStyle = css("--rule"); ctx.lineWidth = r; ctx.strokeRect(x0, y1, x1 - x0, y0 - y1);
+  ctx.fillStyle = css("--soft"); ctx.textAlign = "center";
+  for (let e = 0; e <= LX; e++) ctx.fillText(e < 4 ? String(10 ** e) : "10^" + e, X(10 ** e), y0 + 15 * r);
+  ctx.fillText(loFit(ctx, ["offers made, n (log scale)", "offers n"], w - 8 * r), w / 2, y0 + 32 * r); ctx.textAlign = "start";
+  ctx.fillText("1", x0 - 14 * r, y1 + 10 * r); ctx.fillText("½", x0 - 14 * r, Y(.5) + 4 * r); ctx.fillText("0", x0 - 14 * r, y0);
+  ctx.setLineDash([4 * r, 4 * r]); ctx.beginPath(); ctx.moveTo(x0, Y(.5)); ctx.lineTo(x1, Y(.5)); ctx.stroke(); ctx.setLineDash([]);
+  ctx.fillText("P(never accepted by n)", x0 + 6 * r, y1 + 14 * r);
+  ctx.strokeStyle = css("--brass"); ctx.lineWidth = 2 * r; ctx.beginPath();
+  let lg = 0, t = 0, sum = 0; const pts = [];
+  for (let i = 0; i <= 200; i++) { const n = Math.round(10 ** (LX * i / 200)); while (t < n) { const q = p(t); sum += q; lg += q >= 1 ? -Infinity : Math.log1p(-q); t++; } pts.push([n, Math.exp(lg)]); }
+  pts.forEach(([n, v], i) => i ? ctx.lineTo(X(n), Y(v)) : ctx.moveTo(X(n), Y(v))); ctx.stroke();
+  const at200 = apNever(p, T); ctx.fillStyle = css("--sp"); ctx.beginPath(); ctx.arc(X(T), Y(at200), 4.5 * r, 0, 2 * Math.PI); ctx.fill();
+  /* readouts */
+  const last = pts[pts.length - 1][1], diverges = fam === "const" || (fam === "pow" && s <= 1);
+  $("apbig").textContent = diverges ? "Almost sure, not sure" : `Refusal forever ≈ ${last.toFixed(4)}`;
+  const exact = fam === "pow" && Math.abs(s - 2) < 1e-9 && Math.abs(c - 1) < 1e-9;
+  $("apread").textContent = `After 100,000 offers the chance of never accepting is ${last < 1e-6 ? last.toExponential(2) : last.toFixed(6)}; the chances offered so far add to ${sum.toFixed(3)}. ` +
+    (diverges ? "These chances add up to infinity, so acceptance has probability one. The history that refuses every time is still possible; it has probability zero (F01.7, F01.8)."
+              : "These chances add up to a finite total, so refusing forever keeps a positive probability however many offers are made (F01.8).") +
+    (exact ? " With p_t = 1/(t+2)² the product telescopes to (n+2)/(2(n+1)), so the limit is exactly ½ (F01.6)." : "") +
+    ` In this run ${still} of ${NC} simulated creatures were still refusing after ${T} offers; the exact chance at ${T} is ${at200.toFixed(3)}.`;
+  if (!$("aptab").rows.length) {
+    const rows = APO.package_results.filter(q => ["F01.1-an", "F01.3", "F01.4", "F01.5", "F01.6", "F01.7", "F01.8", "F04.2", "F04.5", "F08.2"].includes(q.id));
+    $("aptab").innerHTML = `<tr><th>Result</th><th>Kind</th><th>Claim</th></tr>` + rows.map(q => `<tr><td>${esc(q.id)}</td><td>${esc(q.kind)}</td><td>${esc(q.claim)} <b>${esc(q.value)}</b></td></tr>`).join("");
+    $("apnote").textContent = `Ten of the package's ${APO.package_results.length} results. Standing: ${APO.standing}. Lanes: the models, proofs and numbers here are evidence about the models (computed; the package was re-run and reproduced byte for byte). Whether any model describes persons, freedom or the eschaton is not settled by them; the theological question stays open (see the Atlas node Apokatastasis). The curve is recomputed in this page; tools/apo_lab.py checks the closed forms in exact arithmetic.`;
+  }
+}
+for (const id of ["apfam", "aps", "apc"]) $(id).addEventListener("input", apo);
+$("aphalf").addEventListener("click", () => { $("apfam").value = "pow"; $("aps").value = 2; $("apc").value = 1; apo(); });
+$("apharm").addEventListener("click", () => { $("apfam").value = "pow"; $("aps").value = 1; $("apc").value = 1; apo(); });
+$("apgo").addEventListener("click", () => { apSeed += 1; apo(); });
+
 /* ---------- routing ---------- */
-const DRAW = {cycles, form, phyllotaxis: phyllo, numbers, antikythera, fifths, chladni: () => chladni(false), sync: () => sync(false), turing: () => turing(false), fractal: () => fractal(false), loom: () => loom(false)};
+const DRAW = {cycles, form, phyllotaxis: phyllo, numbers, antikythera, fifths, chladni: () => chladni(false), sync: () => sync(false), turing: () => turing(false), fractal: () => fractal(false), loom: () => loom(false), apo};
 function route() {
   stopAnim();
   const h = (location.hash || "#cycles").slice(1), key = DRAW[h] ? h : "cycles";
@@ -785,7 +864,7 @@ function route() {
 let current = route();
 window.addEventListener("hashchange", () => { current = route(); });
 const ro = new ResizeObserver(() => { if (current !== "sync" && current !== "turing") DRAW[current](); });
-for (const id of ["cyfig", "nsvg", "pcan", "fseen", "aksvg", "ffsvg", "chcan", "frcan", "locan"]) ro.observe($(id));
+for (const id of ["cyfig", "nsvg", "pcan", "fseen", "aksvg", "ffsvg", "chcan", "frcan", "locan", "apcan"]) ro.observe($(id));
 }
 </script>
 </body>

@@ -1,0 +1,618 @@
+{
+ "meta": {
+  "built_by": "tools/build_source_register.py",
+  "r1": "codex/GRAND_COSMIC_LOOM_MASTER_CODEX_R1_2026-12-09.md",
+  "rule": "A link or path identifies a file. It does not make what the file claims true.",
+  "counts": {
+   "R1": 41,
+   "OMNIS": 25
+  }
+ },
+ "sources": [
+  {
+   "id": "S01",
+   "title": "Master Mythos / Logos Codex v1.0, Aug 4",
+   "url": "https://www.dropbox.com/scl/fi/fsbo32uegxclvf1awfzw2",
+   "use": "Constitution, mythos kernel, moral translation, Two-Layer Chronicle",
+   "registered_by": "R1",
+   "path": "/WEAVER_NEXUS/07_MYTHOS_AND_LOOM/MYTHOS_LOGOS_PRAXIS/Master_Mythos_Logos_Codex_v1.0-2.docx",
+   "file_id": "id:5p-lydBlseYAAAAAAABHww",
+   "omnis_read": "Opened in full (DOCX text, 13,082 words). Two-Layer Chronicle and Local Anchor sections merged (CONS-003)."
+  },
+  {
+   "id": "S02",
+   "title": "GOD / LOGOS Canon v1.0, Aug 30",
+   "url": "https://www.dropbox.com/scl/fi/kc69pk1x6m7a93k923c2b",
+   "use": "Six books, theological axioms, non-deification",
+   "registered_by": "R1",
+   "path": "/WEAVER_NEXUS/07_MYTHOS_AND_LOOM/GOD_LOGOS_CANON/GOD_LOGOS_CANON_v1.0_2026-08-30.md",
+   "file_id": "id:5p-lydBlseYAAAAAAABHsQ",
+   "omnis_read": "Opened; executive synthesis, twelve axioms and the M1-M4 mediation frame read and merged (CONS-003)."
+  },
+  {
+   "id": "S03",
+   "title": "Codex Sophia merged 1.1",
+   "url": "https://www.dropbox.com/scl/fi/g38inc5flxvv0sjejwvk9",
+   "use": "Forms, relationships, reconciliation and laws",
+   "registered_by": "R1",
+   "path": "/WEAVER_NEXUS/07_MYTHOS_AND_LOOM/LUX_ORDO/LUX_x5f_ORDO_x5f_CODEX_x5f_SOPHIA_x5f_1.1_x5f_MERGED.docx.txt",
+   "file_id": "id:5p-lydBlseYAAAAAAABHvw",
+   "omnis_read": "Not opened by OMNIS."
+  },
+  {
+   "id": "S04",
+   "title": "LUX ORDO Unified Handoff v1.9",
+   "url": "https://www.dropbox.com/scl/fi/lza31wx9m9r34bh3a86xo",
+   "use": "Roots, symbols, non-assimilation, reported lineage",
+   "registered_by": "R1",
+   "path": "/WEAVER_NEXUS/07_MYTHOS_AND_LOOM/LUX_ORDO/LUX_ORDO_Unified_Codex_Handoff_v1_9_OBSERVATIONAL_2026-10-12.md",
+   "file_id": "id:5p-lydBlseYAAAAAAABDrg",
+   "omnis_read": "Not opened by OMNIS."
+  },
+  {
+   "id": "S05",
+   "title": "LUX ORDO corrected v1.7.1-P",
+   "url": "https://www.dropbox.com/scl/fi/9i0fqp4jlxqvb25edmmqm",
+   "use": "Seven spheres, fifteen books, lifecycle, M39",
+   "registered_by": "R1",
+   "path": "/WEAVER_NEXUS/07_MYTHOS_AND_LOOM/LUX_ORDO/LUX_ORDO_OS_MYTHOS_LOGOS_CODEX_v1.7.1P_CORRECTED_2026-10-10.md",
+   "file_id": "id:5p-lydBlseYAAAAAAABHvQ",
+   "omnis_read": "Not opened by OMNIS."
+  },
+  {
+   "id": "S06",
+   "title": "Twelve Threads / Grand Cosmic Loom",
+   "url": "https://www.dropbox.com/scl/fi/s56djqkg8qehtnyl4t7wx",
+   "use": "Law of Cloth, reverse of cloth, snag",
+   "registered_by": "R1",
+   "path": "/WEAVER_NEXUS/07_MYTHOS_AND_LOOM/2026-12-05_Intake/Mythos_and_theology/The Mythos _ Logos Codex — The Grand Cosmic Loom.md",
+   "file_id": "id:5p-lydBlseYAAAAAAABKtQ",
+   "omnis_read": "Read in full (CONS-002). The 5 Dec intake copy is 1,605 bytes."
+  },
+  {
+   "id": "S07",
+   "title": "P4 Consciousness and Wisdom",
+   "url": "https://www.dropbox.com/scl/fi/uv9brnqxqbpey9rvqh9fb",
+   "use": "Four lenses, distinct metaphysical claims",
+   "registered_by": "R1",
+   "path": "/WEAVER_NEXUS/07_MYTHOS_AND_LOOM/loose_2026-12-04/P4_consciousness_wisdom-1.md",
+   "file_id": "id:5p-lydBlseYAAAAAAABH0A",
+   "omnis_read": "Not opened by OMNIS."
+  },
+  {
+   "id": "S08",
+   "title": "Divine Feminine Registry v0.1",
+   "url": "https://www.dropbox.com/scl/fi/r1vmsuyjcgetivasm0yh6",
+   "use": "Eight families and genealogy scale",
+   "registered_by": "R1",
+   "path": "/WEAVER_NEXUS/07_MYTHOS_AND_LOOM/DIVINE/loom-registry-divine-feminine-v0-1.md",
+   "file_id": "id:5p-lydBlseYAAAAAAABFkQ",
+   "omnis_read": "Read in full; L1 hypothesis, genealogy scale and eight families merged (CONS-003)."
+  },
+  {
+   "id": "S09",
+   "title": "Divine Feminine Function Matrix",
+   "url": "https://www.dropbox.com/scl/fi/kvma8hatnslnl6e95c1e5",
+   "use": "Occupancy and competing functions",
+   "registered_by": "R1",
+   "path": "/WEAVER_NEXUS/07_MYTHOS_AND_LOOM/DIVINE/divine-feminine-function-matrix.md",
+   "file_id": "id:5p-lydBlseYAAAAAAABFTA",
+   "omnis_read": "Read in full; the matrix was recounted (CONS-003, divine-feminine-threshold)."
+  },
+  {
+   "id": "S10",
+   "title": "CR1 family definitions draft",
+   "url": "https://www.dropbox.com/scl/fi/ow57pzipdd2c3eduz9lki",
+   "use": "Coding schema, adversarial repairs, open source gate",
+   "registered_by": "R1",
+   "path": "/WEAVER_NEXUS/07_MYTHOS_AND_LOOM/loose_2026-12-04/CR1_FAMILY_DEFINITIONS_DRAFT.md",
+   "file_id": "id:5p-lydBlseYAAAAAAABHmw",
+   "omnis_read": "Read: gate requirements, hostile tests and the open Pass 2 (CONS-003)."
+  },
+  {
+   "id": "S11",
+   "title": "APO-F01/F04/F08 findings",
+   "url": "https://www.dropbox.com/scl/fi/azmfcgrskcu84cg77thnp",
+   "use": "Formal opportunity/acceptance distinction",
+   "registered_by": "R1",
+   "path": "/WEAVER_NEXUS/07_MYTHOS_AND_LOOM/2026-12-05_Intake/Mythos_and_theology/FINDINGS (1).md",
+   "file_id": "id:5p-lydBlseYAAAAAAABKtw",
+   "omnis_read": "Read in full; the package it describes was downloaded, checksummed and re-run (X11)."
+  },
+  {
+   "id": "S12",
+   "title": "Quasicrystal Loom",
+   "url": "https://www.dropbox.com/scl/fi/sh4a0p332501s8ai56n42",
+   "use": "Creative visualization, limited extraction",
+   "registered_by": "R1",
+   "path": "/WEAVER_NEXUS/07_MYTHOS_AND_LOOM/LOOM/Quasicrystal Loom.html",
+   "file_id": "id:5p-lydBlseYAAAAAAABC3Q",
+   "omnis_read": "Downloaded (10,373 bytes); not analysed."
+  },
+  {
+   "id": "S13",
+   "title": "GCOS Esoteric Tech Framework Analysis",
+   "url": "https://drive.google.com/file/d/11M-QHT6-wGPFNHVnz-nTFYhCgbXAofy-/view",
+   "use": "Older cosmological-computational metaphor, not assurance",
+   "registered_by": "R1",
+   "omnis_read": "Not opened by OMNIS."
+  },
+  {
+   "id": "S14",
+   "title": "Ancient / Esoteric Technology Layer v0.2",
+   "url": "https://www.dropbox.com/scl/fi/zbb5et31n80gkoxqh6wdh",
+   "use": "Calibration and archaeology",
+   "registered_by": "R1",
+   "path": "/WEAVER_NEXUS/07_MYTHOS_AND_LOOM/loose_2026-12-04/ANCIENT_ESOTERIC_TECH_RESEARCH_LAYER_v0_2.md",
+   "file_id": "id:5p-lydBlseYAAAAAAABHkw",
+   "omnis_read": "Read: Track A findings and calibration lessons; Zawar correction merged (CONS-003)."
+  },
+  {
+   "id": "S15a",
+   "title": "AT CP002 Part 1",
+   "url": "https://www.dropbox.com/scl/fi/js7y02tzvpi3pu875ffaq",
+   "use": "39-record index, verification counts",
+   "registered_by": "R1",
+   "omnis_read": "Not opened by OMNIS."
+  },
+  {
+   "id": "S15b",
+   "title": "AT CP002 Part 2",
+   "url": "https://www.dropbox.com/scl/fi/gd2nfcvi6cy8oua1ptg1i",
+   "use": "AT-11–27",
+   "registered_by": "R1",
+   "omnis_read": "Not opened by OMNIS."
+  },
+  {
+   "id": "S15c",
+   "title": "AT CP002 Part 3",
+   "url": "https://www.dropbox.com/scl/fi/26smqdku2fn6duh39pq4k",
+   "use": "AT-28–39",
+   "registered_by": "R1",
+   "omnis_read": "Not opened by OMNIS."
+  },
+  {
+   "id": "S15d",
+   "title": "AT CP002 Part 4",
+   "url": "https://www.dropbox.com/scl/fi/pjp2a8hu7olonl2ex4y3t",
+   "use": "Relations, disputes, bibliography",
+   "registered_by": "R1",
+   "omnis_read": "Not opened by OMNIS."
+  },
+  {
+   "id": "S16",
+   "title": "ANIMA-CONSTRUCT Experiment 1",
+   "url": "https://www.dropbox.com/scl/fi/cvbig6mpbq8o88ks6rata",
+   "use": "Experimental design",
+   "registered_by": "R1",
+   "omnis_read": "Not opened by OMNIS."
+  },
+  {
+   "id": "S17",
+   "title": "SYZYGY World Bible",
+   "url": "https://www.dropbox.com/scl/fi/oz9cvlizqi6g182m07p8c",
+   "use": "Fictional cosmology",
+   "registered_by": "R1",
+   "path": "/WEAVER_NEXUS/07_MYTHOS_AND_LOOM/SYZYGY/SYZYGY_Expanded_World_Bible_2026-10-11.md",
+   "file_id": "id:5p-lydBlseYAAAAAAABEQQ",
+   "omnis_read": "Downloaded; section headings read. Fiction; not merged."
+  },
+  {
+   "id": "S18",
+   "title": "SYMMIND Charter, July 25 2025",
+   "url": "https://docs.google.com/document/d/1r416LZLFAZX6jS8q1Py4lZ24KxqQ5I-79k--5EvjPIQ/edit",
+   "use": "Human-conducted ensemble hypotheses",
+   "registered_by": "R1",
+   "omnis_read": "Not opened by OMNIS."
+  },
+  {
+   "id": "S19",
+   "title": "Fifth Horseman & Symmind catalogue",
+   "url": "https://docs.google.com/document/d/13Tu6awc08Ps7sulh9jPrUog1fswgvQHl/edit",
+   "use": "Threefold guardian archetype, persona separation",
+   "registered_by": "R1",
+   "omnis_read": "Not opened by OMNIS."
+  },
+  {
+   "id": "S20",
+   "title": "SYMMIND / Weaver Aug 4 handoff",
+   "url": "https://docs.google.com/document/d/1yzS05dcYbzz6NpRiPaDhVxt48aQNiKKD/edit",
+   "use": "Updated evidence and authority boundaries",
+   "registered_by": "R1",
+   "omnis_read": "Not opened by OMNIS."
+  },
+  {
+   "id": "S21",
+   "title": "OMNIS CP004",
+   "url": "https://www.dropbox.com/scl/fi/4m8n1oc4q2139aixh3poc",
+   "use": "Federated baseline and correction overlays",
+   "registered_by": "R1",
+   "omnis_read": "Not opened by OMNIS."
+  },
+  {
+   "id": "S22",
+   "title": "Creature Atlas audit 002",
+   "url": "https://www.dropbox.com/scl/fi/n015qb7r7z8o8h41aprqk",
+   "use": "Grades, correction scope, restricted traditions",
+   "registered_by": "R1",
+   "omnis_read": "Not opened by OMNIS."
+  },
+  {
+   "id": "S23",
+   "title": "OMNIS CP005 manifest",
+   "url": "https://www.dropbox.com/scl/fi/pita3h9s7ldx7uzqdsc3r",
+   "use": "Staging-only; approval pending",
+   "registered_by": "R1",
+   "omnis_read": "Not opened by OMNIS."
+  },
+  {
+   "id": "S24",
+   "title": "Atlantis Prime Covenant Archive",
+   "url": "https://www.dropbox.com/scl/fi/6expf2edf64yrfu0w90jf",
+   "use": "Narrative kernel and collapse model",
+   "registered_by": "R1",
+   "path": "/WEAVER_NEXUS/07_MYTHOS_AND_LOOM/atlantis_prime_covenant_archive.html",
+   "file_id": "id:5p-lydBlseYAAAAAAAA3hg",
+   "omnis_read": "Not opened by OMNIS."
+  },
+  {
+   "id": "S25",
+   "title": "ROFKARGRAH / FINIS REGUM",
+   "url": "https://www.dropbox.com/scl/fi/kpuyduhen9wjje9ogf6fh",
+   "use": "Ceremonial literary work",
+   "registered_by": "R1",
+   "path": "/WEAVER_NEXUS/07_MYTHOS_AND_LOOM/WRITINGS/ROFKARGRAH_FINIS_REGUM.md",
+   "file_id": "id:5p-lydBlseYAAAAAAABDLA",
+   "omnis_read": "Not opened by OMNIS."
+  },
+  {
+   "id": "S26",
+   "title": "Poems",
+   "url": "https://www.dropbox.com/scl/fi/pktyattalpjwlfgnpsjg2",
+   "use": "Quiet, ordinary-life ethical counterweight",
+   "registered_by": "R1",
+   "path": "/WEAVER_NEXUS/07_MYTHOS_AND_LOOM/WRITINGS/poems.md",
+   "file_id": "id:5p-lydBlseYAAAAAAABDRg",
+   "omnis_read": "Not opened by OMNIS."
+  },
+  {
+   "id": "S27",
+   "title": "Dionysus Singularity workspace",
+   "url": "https://www.dropbox.com/scl/fi/3g0zt79mzdtms6brcw5u0",
+   "use": "Historical creative critique, safeguards required",
+   "registered_by": "R1",
+   "path": "/WEAVER_NEXUS/07_MYTHOS_AND_LOOM/WRITINGS/dionysus-singularity-v0.1.md",
+   "file_id": "id:5p-lydBlseYAAAAAAABD1g",
+   "omnis_read": "Not opened by OMNIS."
+  },
+  {
+   "id": "S28",
+   "title": "Choir Architecture",
+   "url": "https://www.dropbox.com/scl/fi/363whiba8nxwy8d30s7fq",
+   "use": "Nine tiers, delegated responsibility",
+   "registered_by": "R1",
+   "path": "/WEAVER_NEXUS/07_MYTHOS_AND_LOOM/CHOIR/The Choir Architecture (3).pdf",
+   "file_id": "id:5p-lydBlseYAAAAAAABH4Q",
+   "note": "Four Choir Architecture files exist (PDF x3, DOCX). Which one R1 read is not recorded.",
+   "omnis_read": "Not opened by OMNIS."
+  },
+  {
+   "id": "S29",
+   "title": "Book of Errors, Oct 4 draft",
+   "url": "https://www.dropbox.com/scl/fi/azcvaexvj3y4r4ky3ivx8",
+   "use": "Failure parables, no authority",
+   "registered_by": "R1",
+   "path": "/WEAVER_NEXUS/07_MYTHOS_AND_LOOM/CHOIR/_superseded/The Book of Errors (Oct 4 draft).md",
+   "file_id": "id:5p-lydBlseYAAAAAAABDMg",
+   "note": "Dropbox now files the Oct 4 draft under _superseded; a later PDF sits beside it.",
+   "omnis_read": "Read in full; three parable records entered the Counterexample Museum (CONS-003)."
+  },
+  {
+   "id": "S30",
+   "title": "LUX ORDO v15.2-P source audit",
+   "url": "https://www.dropbox.com/scl/fi/ph99ej3m6ascq8f7daay6",
+   "use": "Proposed lifecycle and status repairs",
+   "registered_by": "R1",
+   "omnis_read": "Not opened by OMNIS."
+  },
+  {
+   "id": "S31",
+   "title": "Divine Loom v0.1",
+   "url": "https://www.dropbox.com/scl/fi/wmahggjrfz70rkrxiemfr",
+   "use": "Typed objects, explicit asymmetric bridge",
+   "registered_by": "R1",
+   "path": "/WEAVER_NEXUS/07_MYTHOS_AND_LOOM/DIVINE/divine-loom-v0.1.md",
+   "file_id": "id:5p-lydBlseYAAAAAAABD3Q",
+   "omnis_read": "Read in full (CONS-002)."
+  },
+  {
+   "id": "S32",
+   "title": "DKS v1.8.1 candidate",
+   "url": "https://www.dropbox.com/scl/fi/gr6mde8nqxcyq5o5mfeco",
+   "use": "Reconstruction trust surface and designation gap",
+   "registered_by": "R1",
+   "path": "/WEAVER_NEXUS/07_MYTHOS_AND_LOOM/DIVINE/DKS_v1.8.1_SUPERSEDING_CONTRACT_CANDIDATE.md",
+   "file_id": "id:5p-lydBlseYAAAAAAABDOw",
+   "omnis_read": "Not opened by OMNIS."
+  },
+  {
+   "id": "S33",
+   "title": "Living Cathedral acceptance report",
+   "url": "https://www.dropbox.com/scl/fi/61q703ye8l9tknasse0at",
+   "use": "Reported local software qualification",
+   "registered_by": "R1",
+   "omnis_read": "Not opened by OMNIS."
+  },
+  {
+   "id": "L01",
+   "title": "ARCHITECTURE_OF_CREATION_001.md",
+   "sha256": "a11d1c1e35894f93e1b4601dc3289ac2839f02438940cfcd79ad4593f0fc2cea",
+   "registered_by": "R1",
+   "use": "Local manuscript supplied in conversation",
+   "omnis_read": "Hash checked against the copy in this repository (CONSOLIDATION_002 section 3)."
+  },
+  {
+   "id": "L02",
+   "title": "EXPEDITION_002_MYSTERY_OF_BECOMING.md",
+   "sha256": "c2826502ed6ea0bbae88f5feefcddf4e6ea2e776ac04275bd47ced63088dece6",
+   "registered_by": "R1",
+   "use": "Local manuscript supplied in conversation",
+   "omnis_read": "Hash checked against the copy in this repository (CONSOLIDATION_002 section 3)."
+  },
+  {
+   "id": "L03",
+   "title": "EXPEDITION_003_IMAGINALIS.md",
+   "sha256": "aee2daf683c7a7bbe3687b7e55f46e70eef2a74c5e6b788ee49c68d073c26589",
+   "registered_by": "R1",
+   "use": "Local manuscript supplied in conversation",
+   "omnis_read": "Hash checked against the copy in this repository (CONSOLIDATION_002 section 3)."
+  },
+  {
+   "id": "L04",
+   "title": "OMNIS_DISCOVERY_ATLAS_2026-12-07_CYCLE_001.md",
+   "sha256": "9666ea21da9b301c2b948e06639c567622fbc42d4703bb615a3467dbb286a5ec",
+   "registered_by": "R1",
+   "use": "Local manuscript supplied in conversation",
+   "omnis_read": "Hash checked against the copy in this repository (CONSOLIDATION_002 section 3)."
+  },
+  {
+   "id": "L05",
+   "title": "OMNIS_DISCOVERY_ATLAS_CYCLE_005_CARTOGRAPH.md",
+   "sha256": "983519f5062beb32245ae32f9fd46881742a1718c3e8b992581fb3aae648ddbe",
+   "registered_by": "R1",
+   "use": "Local manuscript supplied in conversation",
+   "omnis_read": "Hash checked against the copy in this repository (CONSOLIDATION_002 section 3)."
+  },
+  {
+   "id": "X01",
+   "title": "Hermetic Knowledge Atlas v0.3 (1 Nov 2026)",
+   "url": "https://drive.google.com/file/d/1wlkWbR-L7O2f-OGEB24gWLiARHb604mV/view",
+   "use": "29 sources, 46 claims, 14 issues on the Hermetic corpus; Ficino, CH numbering, NHC VI,6-8",
+   "omnis_read": "Extracted and read (manifest, claims, issues, crosswalk). Six Hermetica claims at V1 (CONS-002).",
+   "registered_by": "OMNIS"
+  },
+  {
+   "id": "X02",
+   "title": "Loom Mythos Atlas v0.3.0",
+   "url": "https://www.dropbox.com/scl/fi/ynlxudm1du0n6qzyp3dml",
+   "path": "/WEAVER_NEXUS/07_MYTHOS_AND_LOOM/LOOM/Loom_Mythos_Atlas_v0.3.0.html",
+   "file_id": "id:5p-lydBlseYAAAAAAABDlg",
+   "use": "18 provisional records quoting the Gathering codex; Loom/Forge/Threshold/Praxis; Empty Throne trio",
+   "omnis_read": "Read in full (CONS-002).",
+   "registered_by": "OMNIS"
+  },
+  {
+   "id": "X03",
+   "title": "Loom Mythos Continuity Kernel v0.3.0 Source Atlas (zip)",
+   "path": "/WEAVER_NEXUS/07_MYTHOS_AND_LOOM/LOOM/Loom_Mythos_Continuity_Kernel_v0.3.0_Source_Atlas.zip",
+   "file_id": "id:5p-lydBlseYAAAAAAABHwQ",
+   "sha256": "see MANIFEST_SHA256.json inside the archive",
+   "use": "The code behind X02: passage-bound atlas, review CLI, mutation probes",
+   "omnis_read": "Downloaded and extracted; its 94 unit tests re-run here and pass; `atlas verify` reports 6 sources, 18 candidates (CONS-003).",
+   "registered_by": "OMNIS"
+  },
+  {
+   "id": "X04",
+   "title": "SCROLLS mythos/esoteric keep overview (184 items)",
+   "url": "https://www.dropbox.com/scl/fi/499i40grtclhs6ltpmcxb",
+   "path": "/WEAVER_NEXUS/07_MYTHOS_AND_LOOM/2026-12-05_Intake/Mythos_and_theology/scrolls-mythos-esoteric-keep-overview.pdf",
+   "file_id": "id:5p-lydBlseYAAAAAAABKuQ",
+   "use": "Photo-album overview; names 'Cosmic Loom v0.4 baseline'",
+   "omnis_read": "Read (CONS-002).",
+   "registered_by": "OMNIS"
+  },
+  {
+   "id": "X05",
+   "title": "GOD keep overview (229 items)",
+   "url": "https://www.dropbox.com/scl/fi/fq3xhots4r8z5f0fp9ziv",
+   "path": "/WEAVER_NEXUS/07_MYTHOS_AND_LOOM/2026-12-05_Intake/Mythos_and_theology/god-keep-overview.pdf",
+   "file_id": "id:5p-lydBlseYAAAAAAABKuw",
+   "use": "Photo-album overview",
+   "omnis_read": "Read (CONS-002).",
+   "registered_by": "OMNIS"
+  },
+  {
+   "id": "X06",
+   "title": "AS ABOVE, SO BELOW keep overview (81 items)",
+   "url": "https://www.dropbox.com/scl/fi/ciwx1goaifn3ylc1jjmaa",
+   "path": "/WEAVER_NEXUS/07_MYTHOS_AND_LOOM/2026-12-05_Intake/Mythos_and_theology/as-above-so-below-keep-overview.pdf",
+   "file_id": "id:5p-lydBlseYAAAAAAABKug",
+   "use": "Photo-album overview",
+   "omnis_read": "Read (CONS-002).",
+   "registered_by": "OMNIS"
+  },
+  {
+   "id": "X07",
+   "title": "MATH mythos keep overview (95 items)",
+   "url": "https://www.dropbox.com/scl/fi/qug7wfv0edcedz4ktka2t",
+   "path": "/WEAVER_NEXUS/07_MYTHOS_AND_LOOM/2026-12-05_Intake/Mythos_and_theology/math-mythos-keep-overview.pdf",
+   "file_id": "id:5p-lydBlseYAAAAAAABKuA",
+   "use": "Photo-album overview",
+   "omnis_read": "Read (CONS-002).",
+   "registered_by": "OMNIS"
+  },
+  {
+   "id": "X08",
+   "title": "Carian Incursion: Earth's Esoteric History (PDF)",
+   "url": "https://www.dropbox.com/scl/fi/xtauvsjy35uggr59oyomf",
+   "alt_url": "https://drive.google.com/file/d/1W9G3ofWLkXG-XEzW8CZHLrgfchl80IAj/view",
+   "use": "Six-epoch house chronicle; its numbers and works cited were checked",
+   "omnis_read": "Read in full; node carian-incursion (CONS-002).",
+   "registered_by": "OMNIS"
+  },
+  {
+   "id": "X09",
+   "title": "THEORY_AND_METAPHOR",
+   "url": "https://www.dropbox.com/scl/fi/jvdt7y9pgthzc8fzpurm9",
+   "path": "/WEAVER_NEXUS/07_MYTHOS_AND_LOOM/loose_2026-12-04/THEORY_AND_METAPHOR.md",
+   "file_id": "id:5p-lydBlseYAAAAAAABH2g",
+   "use": "Labyrinths Laboratory engineering philosophy",
+   "omnis_read": "Skimmed (CONS-002). Engineering lane; not merged.",
+   "registered_by": "OMNIS"
+  },
+  {
+   "id": "X10",
+   "title": "Creature audit 002 corrections_v2.csv",
+   "url": "https://www.dropbox.com/scl/fi/ujo0302g6ja0nbk1kwuxt",
+   "sha256": "e67ca276 / ecee15bd (prefixes of the two CSVs, recorded in CONSOLIDATION_002)",
+   "use": "50 corrections; two name creatures the audit did not grade",
+   "omnis_read": "Downloaded byte-exact; all 50 kept (CONS-002).",
+   "registered_by": "OMNIS"
+  },
+  {
+   "id": "X11",
+   "title": "APO-F01/F04/F08 research package (zip, 28,221 bytes)",
+   "url": "https://www.dropbox.com/scl/fi/azmfcgrskcu84cg77thnp",
+   "path": "/WEAVER_NEXUS/07_MYTHOS_AND_LOOM/2026-12-05_Intake/Mythos_and_theology/apo-research-f01-f04-f08.zip",
+   "file_id": "id:5p-lydBlseYAAAAAAABKtg",
+   "sha256": "eaee7d5d3fd8279b918f09ba760e9a96fa255653b276c6ca8f26e255bb949150",
+   "use": "Formal models: does universal opportunity entail universal acceptance?",
+   "omnis_read": "Downloaded; all 9 SHA256SUMS entries match; selftest (76,440 agreements) and run_all (24 results) re-run with Python 3.13.18; RESULTS.json byte-identical. Archived at research/apo-research/ (CONS-003).",
+   "note": "The R1 link S11 points at FINDINGS; the package itself is this zip.",
+   "registered_by": "OMNIS"
+  },
+  {
+   "id": "X12",
+   "title": "Divine Atlas (zip, Google Drive)",
+   "url": "https://drive.google.com/file/d/12OloTg7TueWCTuewHnzPfXEIhm6PeDEH/view",
+   "use": "Located by search",
+   "omnis_read": "Not opened.",
+   "registered_by": "OMNIS"
+  },
+  {
+   "id": "X13",
+   "title": "Weaver Nexus Manifesto (Google Drive)",
+   "url": "https://drive.google.com/file/d/1XeHkuLl1sMOhlWPcRIXi0rvn7LKLeG4F/view",
+   "use": "Located by search",
+   "omnis_read": "Not opened.",
+   "registered_by": "OMNIS"
+  },
+  {
+   "id": "X14",
+   "title": "Infinite cosmic loom (Google Doc)",
+   "url": "https://docs.google.com/document/d/1Ihwr9hd8LkcParGRJOAO2QE7TWZT0N4Yorm1wW1T3V8/edit",
+   "use": "Located by search; candidate for the missing v0.4 / v5.1 baseline",
+   "omnis_read": "Not opened.",
+   "registered_by": "OMNIS"
+  },
+  {
+   "id": "X15",
+   "title": "Cryptid Field Codex (Oct 2026)",
+   "path": "/WEAVER_NEXUS/07_MYTHOS_AND_LOOM/CREATURES/Cryptid Field Codex.html",
+   "file_id": "id:5p-lydBlseYAAAAAAABCxw",
+   "use": "Folklore field codex with five status labels (living tradition ... real animal behind it)",
+   "omnis_read": "Downloaded; introduction and labels read. Entries not yet crosswalked to the Bestiary.",
+   "registered_by": "OMNIS"
+  },
+  {
+   "id": "X16",
+   "title": "mythos_logos_v2.py (Cathedral-OS dual-register engine)",
+   "path": "/WEAVER_NEXUS/07_MYTHOS_AND_LOOM/update_2026-12-04/mythos_logos_v2.py",
+   "file_id": "id:5p-lydBlseYAAAAAAABI_Q",
+   "use": "House engineering code",
+   "omnis_read": "Downloaded; header read; not run. Engineering lane (foundation/), not merged into mythos.",
+   "registered_by": "OMNIS"
+  },
+  {
+   "id": "X17",
+   "title": "Choir Architecture v1.3 handoff (zip)",
+   "path": "/WEAVER_NEXUS/07_MYTHOS_AND_LOOM/CHOIR/choir-architecture-v1.3-handoff.zip",
+   "file_id": "id:5p-lydBlseYAAAAAAABIEw",
+   "use": "Source of the Book of Errors records",
+   "omnis_read": "Located; not opened.",
+   "registered_by": "OMNIS"
+  },
+  {
+   "id": "X18",
+   "title": "The Book of Errors (later PDF)",
+   "path": "/WEAVER_NEXUS/07_MYTHOS_AND_LOOM/CHOIR/_superseded/The Book of Errors (1).pdf",
+   "file_id": "id:5p-lydBlseYAAAAAAABH3Q",
+   "use": "Later edition of S29",
+   "omnis_read": "Located; not opened.",
+   "registered_by": "OMNIS"
+  },
+  {
+   "id": "X19",
+   "title": "Divine Knowledge Substrate v1.6 (zip)",
+   "path": "/WEAVER_NEXUS/07_MYTHOS_AND_LOOM/loose_2026-12-04/divine_knowledge_substrate_v1_6.zip",
+   "file_id": "id:5p-lydBlseYAAAAAAABIGQ",
+   "use": "DKS evidence plane, earlier than S32",
+   "omnis_read": "Located; not opened.",
+   "registered_by": "OMNIS"
+  },
+  {
+   "id": "X20",
+   "title": "DKS v1.8 closure contract (frozen)",
+   "path": "/WEAVER_NEXUS/07_MYTHOS_AND_LOOM/DIVINE/divine_knowledge_v1_8_closure_contract (frozen).md",
+   "file_id": "id:5p-lydBlseYAAAAAAABC3A",
+   "use": "R1 calls it the named file-level authority until supersession",
+   "omnis_read": "Located; not opened.",
+   "registered_by": "OMNIS"
+  },
+  {
+   "id": "X21",
+   "title": "LogOS.Primus Research Vectors Unveiled (PDF)",
+   "path": "/WEAVER_NEXUS/07_MYTHOS_AND_LOOM/update_2026-12-04/LogOS.Primus Research Vectors Unveiled.pdf",
+   "file_id": "id:5p-lydBlseYAAAAAAABJRw",
+   "use": "Located",
+   "omnis_read": "Not opened.",
+   "registered_by": "OMNIS"
+  },
+  {
+   "id": "X22",
+   "title": "The Orion Chronicles (master document, PDF)",
+   "path": "/WEAVER_NEXUS/07_MYTHOS_AND_LOOM/loose_2026-12-04/THE_ORION_CHRONICLES__Master_Document_.pdf",
+   "file_id": "id:5p-lydBlseYAAAAAAABH2w",
+   "use": "Located",
+   "omnis_read": "Not opened.",
+   "registered_by": "OMNIS"
+  },
+  {
+   "id": "X23",
+   "title": "The Hollow Earth Initiative (PDF)",
+   "path": "/WEAVER_NEXUS/07_MYTHOS_AND_LOOM/loose_2026-12-04/The Hollow Earth Initiative_ A Master-Salvager's Program for the.pdf",
+   "file_id": "id:5p-lydBlseYAAAAAAABH5A",
+   "use": "Located",
+   "omnis_read": "Not opened.",
+   "registered_by": "OMNIS"
+  },
+  {
+   "id": "X24",
+   "title": "Mythos-Logos-Praxis 0.1.1 integrated (HTML)",
+   "path": "/WEAVER_NEXUS/07_MYTHOS_AND_LOOM/MYTHOS_LOGOS_PRAXIS/Mythos-Logos-Praxis-0.1.1-integrated.html",
+   "file_id": "id:5p-lydBlseYAAAAAAABHxg",
+   "use": "Located",
+   "omnis_read": "Not opened.",
+   "registered_by": "OMNIS"
+  },
+  {
+   "id": "X25",
+   "title": "HERMETIC (interactive, latest)",
+   "path": "/WEAVER_NEXUS/07_MYTHOS_AND_LOOM/HERMETIC/HERMETIC.html",
+   "file_id": "id:5p-lydBlseYAAAAAAABHuQ",
+   "use": "R1 notes its text extraction was only a shell",
+   "omnis_read": "Located; not opened.",
+   "registered_by": "OMNIS"
+  }
+ ]
+}

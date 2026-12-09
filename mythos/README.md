@@ -9,12 +9,20 @@ Engineering qualification work) and cites none of it as support.
 
 Start here:
 
+- [`CONSOLIDATION_003.md`](CONSOLIDATION_003.md): the Grand Cosmic Loom
+  consolidation. Research recovered from the archive and reproduced (the APO
+  formal models re-run byte for byte, the Loom continuity kernel's 94 tests),
+  the Divine Feminine matrix recounted, the Master Codex's Two-Layer Chronicle
+  and Cahokia anchor merged, a contradiction register, a 66-entry source
+  register with links, and three new instruments: the Codex page, the
+  Counterexample Museum and the Laboratory's "Opportunity and acceptance" tab.
+  Master Codex R1 is archived unchanged in [`codex/`](codex/).
 - [`CONSOLIDATION_002.md`](CONSOLIDATION_002.md): the Loom gathered. A
   sweep of Dropbox and Drive merged with Master Codex R1: R1's figures checked
   (one repository import was wrong, and is fixed), the Hermetic Knowledge
   Atlas, the Loom Mythos Atlas, four photo-album overviews and the Carian
   Incursion read, one rule found stated eight ways, and a label crosswalk.
-  Sources are named by title only; this repository is public.
+  (Its title-only rule was lifted the same day; see its addendum.)
 - [`findings/LOOM_001.md`](findings/LOOM_001.md): LEX CREATIONIS Bench 1.
   Gene networks swept from frozen to chaotic; coordination peaks just past
   the edge, as predicted before the run, and exact attractor counts show what
@@ -49,8 +57,11 @@ Start here:
 Open `observatory/index.html` (the Atlas), `observatory/lab.html` (the
 Laboratory), `observatory/frontier.html` (where the knowledge base is thin)
 `observatory/mysteries.html` (five disputes as instruments),
-`observatory/cosmologies.html` (creation motifs across twelve traditions) or
-`observatory/bestiary.html` (the audited creatures) in a browser. They need no server and no build tools: the data
+`observatory/cosmologies.html` (creation motifs across twelve traditions),
+`observatory/bestiary.html` (the audited creatures), `observatory/codex.html`
+(Master Codex R1 crosswalked, with the source register) or
+`observatory/museum.html` (the Counterexample Museum and the contradiction
+register) in a browser. They need no server and no build tools: the data
 is in `observatory/kb.js`.
 
 ## Work on the knowledge base
@@ -89,6 +100,11 @@ python3 mythos/tools/apply_expedition_004.py # apply Expedition 004 KB changes (
 python3 mythos/tools/loom_bench.py --json mythos/kb/sources/loom_bench.json  # Bench 1 reference run
 python3 mythos/tools/apply_bench_001.py      # apply Bench 1 KB node and edges (idempotent)
 python3 mythos/tools/apply_consolidation_002.py  # apply Consolidation 002 KB merge (idempotent)
+python3 mythos/tools/apply_consolidation_003.py  # apply Consolidation 003 KB merge and link backfill (idempotent)
+python3 mythos/tools/build_source_register.py    # regenerate kb/sources/source_register.json (--check)
+python3 mythos/tools/divine_matrix.py            # recount the Divine Feminine matrix (--check)
+python3 mythos/tools/apo_lab.py                  # APO probabilities for the Lab tab (--check)
+(cd mythos/research/apo-research && python3 -I selftest.py && python3 -I run_all.py)  # re-run APO
 python3 mythos/tools/mysteries.py            # Nebra, ʻOumuamua, girih and Hypogeum numbers
 python3 mythos/tools/cipher_lab.py latin.txt italian.txt english.txt  # cipher tests
 python3 mythos/kb/sources/cosmologies.py     # regenerate cosmologies.json

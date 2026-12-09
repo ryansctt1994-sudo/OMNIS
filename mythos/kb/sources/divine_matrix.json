@@ -1,0 +1,352 @@
+{
+ "source": "research/divine-feminine/divine-feminine-function-matrix.md",
+ "rows": [
+  {
+   "figure": "Sophia",
+   "scores": {
+    "Wisdom": 3,
+    "Power": 1,
+    "Sovereignty": 1,
+    "Generation": 2,
+    "Voice": 3,
+    "Threshold": 3,
+    "Descent": 3,
+    "Pairing": 2
+   },
+   "contested": [],
+   "note": "Jewish/Christian wisdom tradition; intelligibility and revelation primary; can descend/return (Gnostic); paired with hidden God or Monad"
+  },
+  {
+   "figure": "Shakti",
+   "scores": {
+    "Wisdom": 1,
+    "Power": 3,
+    "Sovereignty": 3,
+    "Generation": 3,
+    "Voice": 1,
+    "Threshold": 3,
+    "Descent": 1,
+    "Pairing": 3
+   },
+   "contested": [
+    "Sovereignty"
+   ],
+   "note": "Hindu/Tantric power; actualization primary; Ultimate or interface depending on school; dynamic pole of Shiva/Shakti pair"
+  },
+  {
+   "figure": "Mahādevī",
+   "scores": {
+    "Wisdom": 2,
+    "Power": 3,
+    "Sovereignty": 3,
+    "Generation": 3,
+    "Voice": 1,
+    "Threshold": 2,
+    "Descent": 1,
+    "Pairing": 1
+   },
+   "contested": [],
+   "note": "Sovereignty primary; one Goddess with many forms; creative source; mother function; less mediatory than Sophia/Shakti"
+  },
+  {
+   "figure": "Vāc",
+   "scores": {
+    "Wisdom": 3,
+    "Power": 1,
+    "Sovereignty": 1,
+    "Generation": 1,
+    "Voice": 3,
+    "Threshold": 3,
+    "Descent": 1,
+    "Pairing": 1
+   },
+   "contested": [],
+   "note": "Vedic speech; intelligibility and voice primary; creative utterance; bridge between thought and form"
+  },
+  {
+   "figure": "Mary/Theotokos",
+   "scores": {
+    "Wisdom": 2,
+    "Power": 1,
+    "Sovereignty": 1,
+    "Generation": 3,
+    "Voice": 2,
+    "Threshold": 3,
+    "Descent": 1,
+    "Pairing": 2
+   },
+   "contested": [],
+   "note": "Generation primary (Bearer); threshold (transcendence↔incarnation); wisdom traditions sometimes attach; pairing with God"
+  },
+  {
+   "figure": "Kali",
+   "scores": {
+    "Wisdom": 1,
+    "Power": 3,
+    "Sovereignty": 3,
+    "Generation": 3,
+    "Voice": 1,
+    "Threshold": 2,
+    "Descent": 3,
+    "Pairing": 2
+   },
+   "contested": [],
+   "note": "Power and sovereignty equally strong; destruction and renewal (descent); fierce liberation; cosmic energy; transforms within male/female dyad"
+  },
+  {
+   "figure": "Saraswati",
+   "scores": {
+    "Wisdom": 3,
+    "Power": 2,
+    "Sovereignty": 1,
+    "Generation": 1,
+    "Voice": 3,
+    "Threshold": 2,
+    "Descent": 1,
+    "Pairing": 2
+   },
+   "contested": [],
+   "note": "Wisdom and voice equally strong; learning, arts, knowledge; secondary power function; boundary between formless and expressed"
+  },
+  {
+   "figure": "Durga",
+   "scores": {
+    "Wisdom": 2,
+    "Power": 3,
+    "Sovereignty": 3,
+    "Generation": 2,
+    "Voice": 1,
+    "Threshold": 2,
+    "Descent": 3,
+    "Pairing": 1
+   },
+   "contested": [],
+   "note": "Power and sovereignty; warrior; protection; demon-slaying (victory narrative); less explicitly wisdom or voice"
+  },
+  {
+   "figure": "Logos/Divine Word",
+   "scores": {
+    "Wisdom": 3,
+    "Power": 2,
+    "Sovereignty": 1,
+    "Generation": 2,
+    "Voice": 3,
+    "Threshold": 3,
+    "Descent": 1,
+    "Pairing": 2
+   },
+   "contested": [],
+   "note": "Wisdom and voice primary (though often grammatically masculine); intelligibility and creation through speech; boundary figure"
+  },
+  {
+   "figure": "Holy Spirit (Feminine readings)",
+   "scores": {
+    "Wisdom": 3,
+    "Power": 3,
+    "Sovereignty": 3,
+    "Generation": 2,
+    "Voice": 3,
+    "Threshold": 3,
+    "Descent": 1,
+    "Pairing": 3
+   },
+   "contested": [
+    "Sovereignty"
+   ],
+   "note": "Wisdom/power/sovereignty readings vary by tradition; voice/breath primary; threshold (revealing hidden, enabling); pairing with Father/God"
+  },
+  {
+   "figure": "Prithvi/Earth",
+   "scores": {
+    "Wisdom": 2,
+    "Power": 2,
+    "Sovereignty": 2,
+    "Generation": 3,
+    "Voice": 1,
+    "Threshold": 2,
+    "Descent": 1,
+    "Pairing": 0
+   },
+   "contested": [],
+   "note": "Generation/motherhood primary; fertility; not typically wisdom or voice-focused; boundary between transcendent and manifest"
+  },
+  {
+   "figure": "Barbelo (Gnostic)",
+   "scores": {
+    "Wisdom": 3,
+    "Power": 2,
+    "Sovereignty": 3,
+    "Generation": 2,
+    "Voice": 3,
+    "Threshold": 3,
+    "Descent": 3,
+    "Pairing": 3
+   },
+   "contested": [
+    "Sovereignty"
+   ],
+   "note": "Sophia-adjacent; hypostasis; emanatory source; wisdom, voice, descent, pairing all present; Monad's image"
+  },
+  {
+   "figure": "Hecate",
+   "scores": {
+    "Wisdom": 2,
+    "Power": 3,
+    "Sovereignty": 3,
+    "Generation": 2,
+    "Voice": 3,
+    "Threshold": 3,
+    "Descent": 3,
+    "Pairing": 2
+   },
+   "contested": [
+    "Sovereignty"
+   ],
+   "note": "Boundary-crosser par excellence (threefold); magic; sovereignty in underworld; multiple forms; voice (prophecy); contested regarding ultimate status"
+  },
+  {
+   "figure": "Pallas Athena",
+   "scores": {
+    "Wisdom": 3,
+    "Power": 3,
+    "Sovereignty": 2,
+    "Generation": 1,
+    "Voice": 2,
+    "Threshold": 2,
+    "Descent": 1,
+    "Pairing": 2
+   },
+   "contested": [],
+   "note": "Wisdom and power both strong; strategic intelligence; aegis-bearer; less generation/motherhood; voice in prophecy and counsel"
+  },
+  {
+   "figure": "Gaia",
+   "scores": {
+    "Wisdom": 2,
+    "Power": 2,
+    "Sovereignty": 3,
+    "Generation": 3,
+    "Voice": 1,
+    "Threshold": 2,
+    "Descent": 2,
+    "Pairing": 0
+   },
+   "contested": [],
+   "note": "Sovereignty (Earth Mother); generation/motherhood primary; elemental power; older stratum than later goddesses"
+  }
+ ],
+ "figures": 15,
+ "families": [
+  "Wisdom",
+  "Power",
+  "Sovereignty",
+  "Generation",
+  "Voice",
+  "Threshold",
+  "Descent",
+  "Pairing"
+ ],
+ "columns": {
+  "Wisdom": {
+   "strong": 7,
+   "moderate": 6,
+   "weak": 2,
+   "absent": 0,
+   "at_least_moderate": 13
+  },
+  "Power": {
+   "strong": 7,
+   "moderate": 5,
+   "weak": 3,
+   "absent": 0,
+   "at_least_moderate": 12
+  },
+  "Sovereignty": {
+   "strong": 8,
+   "moderate": 2,
+   "weak": 5,
+   "absent": 0,
+   "at_least_moderate": 10
+  },
+  "Generation": {
+   "strong": 6,
+   "moderate": 6,
+   "weak": 3,
+   "absent": 0,
+   "at_least_moderate": 12
+  },
+  "Voice": {
+   "strong": 7,
+   "moderate": 2,
+   "weak": 6,
+   "absent": 0,
+   "at_least_moderate": 9
+  },
+  "Threshold": {
+   "strong": 8,
+   "moderate": 7,
+   "weak": 0,
+   "absent": 0,
+   "at_least_moderate": 15
+  },
+  "Descent": {
+   "strong": 5,
+   "moderate": 1,
+   "weak": 9,
+   "absent": 0,
+   "at_least_moderate": 6
+  },
+  "Pairing": {
+   "strong": 3,
+   "moderate": 7,
+   "weak": 3,
+   "absent": 2,
+   "at_least_moderate": 10
+  }
+ },
+ "threshold_at_least_moderate": 15,
+ "strong_descent": [
+  "Sophia",
+  "Kali",
+  "Durga",
+  "Barbelo (Gnostic)",
+  "Hecate"
+ ],
+ "logos_row": {
+  "figure": "Logos/Divine Word",
+  "scores": {
+   "Wisdom": 3,
+   "Power": 2,
+   "Sovereignty": 1,
+   "Generation": 2,
+   "Voice": 3,
+   "Threshold": 3,
+   "Descent": 1,
+   "Pairing": 2
+  },
+  "contested": [],
+  "note": "Wisdom and voice primary (though often grammatically masculine); intelligibility and creation through speech; boundary figure"
+ },
+ "findings": [
+  {
+   "id": "DM-1",
+   "text": "Threshold is scored strong or moderate for 15 of 15 figures and is never weak or absent. A column with no variation in presence cannot correlate with anything inside this table. The matrix can show that these figures occupy thresholds; it cannot show that femininity predicts threshold function."
+  },
+  {
+   "id": "DM-2",
+   "text": "Every row is a figure chosen because it is a divine feminine figure. There is no comparison set of non-feminine figures scored the same way, so L1 ('the feminine preferentially appears where the hidden becomes active') has no denominator here. 'Preferentially' needs a base rate."
+  },
+  {
+   "id": "DM-3",
+   "text": "The one row the matrix itself calls grammatically masculine, 'Logos/Divine Word', scores strong on Threshold (and Wisdom and Voice). The table already holds a counterexample to reading the threshold pattern as specifically feminine."
+  },
+  {
+   "id": "DM-4",
+   "text": "The text says Descent is 'present only in Sophia, Kali, Hecate, possibly Durga'. The table scores Descent strong for 5: Sophia, Kali, Durga, Barbelo (Gnostic), Hecate. Barbelo is missing from the prose."
+  },
+  {
+   "id": "DM-5",
+   "text": "The text says Mahādevī is sovereign 'not shown in Wisdom'. The table scores Mahādevī Wisdom moderate. The prose and the table disagree; the table is the record."
+  }
+ ]
+}

@@ -309,3 +309,18 @@ place where the Loom has been tested is Bench 1, which found its pattern in a mo
 - The Dropbox counts are this session's listings and may differ from R1's by moment or by method.
 - This sweep opened 13 files, R1 and the corrections CSV among them; *Theory and Metaphor* was skimmed, not read in
   full. It is a selection, not an inventory, and the archive keeps growing.
+
+## Addendum (9 Dec 2026): decisions 1 and 2 answered
+
+The steward approved keeping the Dropbox and Google Drive source links and folder references, and asked that
+direct provenance be preserved wherever useful. Sections 0 and 8 above are kept as written; this addendum
+supersedes them:
+
+- **Decision 1:** Codex R1 is committed unchanged at `codex/GRAND_COSMIC_LOOM_MASTER_CODEX_R1_2026-12-09.md`
+  (SHA-256 `48982c63…`, links included).
+- **Decision 2:** folder names stay.
+- The link test is replaced by `test_no_single_use_download_links_are_committed`. Share links are kept. Temporary
+  download URLs never are, because anyone holding one can fetch the file once.
+- Every source and path is in `kb/sources/source_register.json`, and the CONS-002 claims now carry their `url`.
+
+See [`CONSOLIDATION_003.md`](CONSOLIDATION_003.md).

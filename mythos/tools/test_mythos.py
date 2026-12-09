@@ -21,6 +21,10 @@ import apply_expedition_003  # noqa: E402
 import apply_expedition_004  # noqa: E402
 import apply_bench_001  # noqa: E402
 import apply_consolidation_002  # noqa: E402
+import apply_consolidation_003  # noqa: E402
+import apo_lab  # noqa: E402
+import build_source_register  # noqa: E402
+import divine_matrix  # noqa: E402
 import loom_bench  # noqa: E402
 from validate_kb import validate  # noqa: E402
 
@@ -456,7 +460,7 @@ class Bench001(unittest.TestCase):
 
 
 class Consolidation002(unittest.TestCase):
-    """The Dropbox and Drive sweep of 9 Dec 2026, merged without private links."""
+    """The Dropbox and Drive sweep of 9 Dec 2026."""
 
     def setUp(self):
         self.by = {n["id"]: n for n in KB["nodes"]}
@@ -482,16 +486,128 @@ class Consolidation002(unittest.TestCase):
         self.assertEqual(len(added), 6)
         self.assertEqual({c["v"] for c in added}, {"V1"})
 
-    def test_no_private_links_in_the_public_tree(self):
-        # The repository is public. Share links into Dropbox or Drive stay out of it.
-        bad = tuple(h + "." + t for h, t in (("dropbox", "com"), ("dropboxusercontent", "com"),
-                                              ("docs.google", "com"), ("drive.google", "com")))
+    def test_no_single_use_download_links_are_committed(self):
+        # Source links and folder references are kept (approved 9 Dec 2026). Temporary download URLs are not:
+        # anyone holding one can fetch the file once, so they never belong in the tree.
+        bad = "dropbox" + "usercontent.com"
         for f in HERE.parent.rglob("*"):
             if f.is_file() and f.suffix in (".md", ".json", ".py", ".js", ".html", ".csv"):
-                text = f.read_text(encoding="utf-8", errors="replace")
-                for b in bad:
-                    self.assertNotIn(b, text, f"{f.relative_to(HERE.parent)} names {b}")
+                self.assertNotIn(bad, f.read_text(encoding="utf-8", errors="replace"), str(f.relative_to(HERE.parent)))
 
+
+class Consolidation003(unittest.TestCase):
+    """Recovered research, reproduced and merged with its provenance."""
+    ROOT = HERE.parent
+
+    def setUp(self):
+        self.by = {n["id"]: n for n in KB["nodes"]}
+
+    def load(self, name):
+        return json.loads((self.ROOT / "kb" / "sources" / name).read_text(encoding="utf-8"))
+
+    def test_apply_is_idempotent(self):
+        kb = json.loads((self.ROOT / "kb" / "omnis_kb.json").read_text(encoding="utf-8"))
+        self.assertEqual(apply_consolidation_003.apply(copy.deepcopy(kb)), kb)
+
+    def test_r1_is_archived_byte_for_byte(self):
+        import hashlib
+        data = (self.ROOT / "codex" / "GRAND_COSMIC_LOOM_MASTER_CODEX_R1_2026-12-09.md").read_bytes()
+        self.assertEqual(hashlib.sha256(data).hexdigest(), self.load("codex_r1_map.json")["meta"]["sha256"])
+
+    def test_apo_package_checksums_match(self):
+        import hashlib
+        pkg = self.ROOT / "research" / "apo-research"
+        lines = (pkg / "SHA256SUMS").read_text(encoding="utf-8").split("\n")
+        sums = [line.split("  ", 1) for line in lines if line.strip()]
+        self.assertEqual(len(sums), 9)
+        for digest, name in sums:
+            self.assertEqual(hashlib.sha256((pkg / name).read_bytes()).hexdigest(), digest, name)
+
+    def test_apo_package_reproduces_its_results(self):
+        import shutil
+        import subprocess
+        import tempfile
+        pkg = self.ROOT / "research" / "apo-research"
+        with tempfile.TemporaryDirectory() as tmp:
+            run = Path(tmp) / "apo"
+            shutil.copytree(pkg, run)
+            for script in ("selftest.py", "run_all.py"):
+                p = subprocess.run([sys.executable, "-I", script], cwd=run, capture_output=True, text=True, timeout=120)
+                self.assertEqual(p.returncode, 0, p.stderr)
+            self.assertIn("76440 evaluations agree", subprocess.run(
+                [sys.executable, "-I", "selftest.py"], cwd=run, capture_output=True, text=True, timeout=120).stdout)
+            self.assertEqual((run / "RESULTS.json").read_bytes(), (pkg / "RESULTS.json").read_bytes())
+
+    def test_exact_half_and_the_divergence_criterion(self):
+        from fractions import Fraction
+        prod = Fraction(1)
+        for t in range(1000):
+            prod *= 1 - Fraction(1, (t + 2) ** 2)
+        self.assertEqual(prod, Fraction(1002, 2 * 1001))
+        d = apo_lab.build()
+        self.assertTrue(all(d["closed_forms"].values()))
+        seq = {r["id"]: r for r in d["sequences"]}
+        self.assertAlmostEqual(seq["inverse-square"]["at_10000"], 0.5, places=4)
+        self.assertLess(seq["harmonic"]["at_10000"], 1e-3)
+        self.assertAlmostEqual(seq["geometric"]["at_10000"], 0.288788095, places=8)
+
+    def test_generated_sources_are_current(self):
+        self.assertEqual(json.dumps(apo_lab.build(), indent=1, ensure_ascii=False) + "\n",
+                         (self.ROOT / "kb" / "sources" / "apo_lab.json").read_text(encoding="utf-8"))
+        self.assertEqual(divine_matrix.render(), (self.ROOT / "kb" / "sources" / "divine_matrix.json").read_text(encoding="utf-8"))
+        self.assertEqual(build_source_register.render(), (self.ROOT / "kb" / "sources" / "source_register.json").read_text(encoding="utf-8"))
+
+    def test_divine_matrix_recount(self):
+        d = self.load("divine_matrix.json")
+        self.assertEqual(d["figures"], 15)
+        self.assertEqual(d["threshold_at_least_moderate"], 15)
+        self.assertEqual(d["logos_row"]["scores"]["Threshold"], 3)
+        self.assertIn("Barbelo (Gnostic)", d["strong_descent"])
+        claims = " ".join(c["text"] for c in self.by["divine-feminine-threshold"]["claims"])
+        self.assertIn("all 15 figures", claims)
+
+    def test_register_covers_every_cited_source_and_node(self):
+        ids = {s["id"] for s in self.load("source_register.json")["sources"]}
+        self.assertEqual(sum(s["registered_by"] == "R1" for s in self.load("source_register.json")["sources"]), 41)
+        museum, cx, codex = self.load("museum.json"), self.load("contradictions.json"), self.load("codex_r1_map.json")
+        halls = {h["id"] for h in museum["halls"]}
+        cited, nodes = [], []
+        for e in museum["exhibits"]:
+            self.assertIn(e["hall"], halls)
+            self.assertTrue(e["exposed_by"].strip(), e["id"])
+            cited += e["sources"]
+            nodes += e["nodes"]
+        for x in cx["items"]:
+            self.assertIn(x["status"], cx["meta"]["status_values"])
+            cited += x["sources"]
+            nodes += x["nodes"]
+        for v in codex["volumes"]:
+            for ch in v["chapters"]:
+                cited += ch["sources"]
+                nodes += ch["nodes"]
+        self.assertEqual(sorted(set(cited) - ids), [])
+        self.assertEqual(sorted(set(nodes) - set(self.by)), [])
+        self.assertEqual(sum(len(v["chapters"]) for v in codex["volumes"]), 25)  # prologue + 24 chapters
+
+    def test_parable_one_arithmetic(self):
+        self.assertLess(0.5 * 1 + 0.3 * 0 + 0.2 * 0, 0.6)   # pure self-origination can never halt
+        w = {"S": 1.0, "B": 0.6, "E": 0.4}
+        self.assertGreaterEqual(w["S"], 0.6)
+        self.assertGreaterEqual(w["B"], 0.6)
+        self.assertEqual(w["E"], 0.4)                      # reaches 'ground' (0.4), never 'halt'
+
+    def test_cons_002_claims_now_carry_their_links(self):
+        missing = [(n["id"], c["src"]) for n in KB["nodes"] for c in n["claims"]
+                   if c.get("pass") == "CONS-002" and "url" not in c]
+        # Only the claim sourced to R1 itself has no link: R1 is archived in this repository.
+        self.assertEqual([m[0] for m in missing], ["grand-cosmic-loom"])
+
+    def test_new_house_and_tradition_nodes_keep_their_lanes(self):
+        self.assertEqual(self.by["choir-architecture"]["lane"], "speculation")
+        self.assertEqual(self.by["apokatastasis"]["lane"], "tradition")
+        apo = self.by["apo-opportunity-acceptance"]
+        self.assertEqual({c["v"] for c in apo["claims"] if c["lane"] == "evidence"}, {"V5"})
+        self.assertIn("METAPHYSICALLY OPEN", " ".join(c.get("note", "") for c in apo["claims"]))
 
 if __name__ == "__main__":
     unittest.main()

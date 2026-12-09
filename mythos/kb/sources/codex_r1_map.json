@@ -1,0 +1,69 @@
+{
+ "meta": {
+  "title": "Master Codex R1, crosswalked",
+  "codex": "codex/GRAND_COSMIC_LOOM_MASTER_CODEX_R1_2026-12-09.md",
+  "sha256": "48982c6354e0d729a1d4428fbdb1ef72034fc9974a10a2242d756cc1ea419dc4",
+  "rule": "R1's seven volumes are navigation, not canon (R1, chapter 20). This map links each chapter to the sources R1 cites and to the KB nodes, Lab tabs and Museum exhibits that now hold its material. A link means 'read together', never 'proves'."
+ },
+ "volumes": [
+  {"id": "P", "title": "Prologue: The Law of Cloth", "chapters": [
+   {"n": "P", "title": "The Law of Cloth; three roots; four symbols", "sources": ["S06", "S04"],
+    "nodes": ["grand-cosmic-loom", "weavers-of-fate", "fate-as-textile", "house-empty-throne", "lux-ordo"],
+    "omnis": "The twelve-thread file is read (CONS-002). The Law of Cloth is the KB's lane rule in story form: threads stay distinct or you get felt."}]},
+  {"id": "I", "title": "Book I: Cosmogonia (source, distinction and the living weave)", "chapters": [
+   {"n": 1, "title": "The house cosmology", "sources": ["S03", "S05"], "nodes": ["grand-cosmic-loom", "sophia-gnostic", "chaoskampf"],
+    "omnis": "Kept as house mythology (speculation lane). Its Gnostic vocabulary has a documented source layer in sophia-gnostic and nag-hammadi."},
+   {"n": 2, "title": "The inherited Seven Spheres", "sources": ["S05"], "nodes": ["lux-ordo", "harmony-of-spheres", "hermetica"],
+    "omnis": "Reading paths, not geography. The Hermetic Axis sphere meets the KB's Hermetica node, now carrying six HKA claims."},
+   {"n": 3, "title": "From creation to becoming", "sources": ["L01", "L02", "L03"], "nodes": ["loom-and-forge", "boolean-networks", "turing-morphogenesis", "kuramoto-sync"],
+    "omnis": "The Weave threshold is the Loom Principle; Bench 1 measured it in random Boolean networks (Lab: Loom tab)."},
+   {"n": 4, "title": "M39: Divine as Creative Process", "sources": ["S05"], "nodes": ["descent-return", "great-work"],
+    "omnis": "Return as repair, liberation, contemplation or integration: the descent-return node keeps the oldest written forms."}]},
+  {"id": "II", "title": "Book II: Theologia (wisdom, presence and reconciliation)", "chapters": [
+   {"n": 5, "title": "GOD / LOGOS: six inherited books", "sources": ["S02"], "nodes": ["mediation-four-functions", "metatron"],
+    "omnis": "The canon's M1–M4 mediation frame and twelve axioms entered the KB (CONS-003)."},
+   {"n": 6, "title": "Codex Sophia: the Mother of the Loom", "sources": ["S03", "S04"], "nodes": ["sophia-gnostic", "grand-cosmic-loom", "carian-incursion", "typhon"],
+    "omnis": "The Grand Reconciliation places Typhon and the Carians in the family story; the Carian chronicle was checked (Museum M-10)."},
+   {"n": 7, "title": "Divine Feminine: from pattern to comparative research", "sources": ["S08", "S09", "S10"], "nodes": ["divine-feminine-threshold", "mediation-four-functions", "sophia-gnostic"],
+    "omnis": "Matrix recounted; L1 has no comparison set yet (Museum M-17; contradictions CX-12 to CX-14)."},
+   {"n": 8, "title": "Apokatastasis: a table that remains open", "sources": ["S11", "X11"], "nodes": ["apo-opportunity-acceptance", "apokatastasis"],
+    "omnis": "Reproduced byte for byte and given a Lab tab (Lab: APO). R1's 'not independently reproduced' is now resolved (CX-11)."}]},
+  {"id": "III", "title": "Book III: Arcana (correspondence, ancient knowledge and the limits of inference)", "chapters": [
+   {"n": 9, "title": "A controlled Hermetic axis", "sources": ["S05", "S12", "X01"], "nodes": ["hermetica", "emerald-tablet", "nag-hammadi", "girih", "quasicrystals"],
+    "omnis": "HKA claims merged at V1 (CONS-002). The girih dispute shows the axis rule at work (Museum M-13)."},
+   {"n": 10, "title": "The Two-Layer Chronicle", "sources": ["S01", "S13"], "nodes": ["tunguska", "cahokia", "fajada-sun-dagger", "piasa"],
+    "omnis": "The Master Codex's FORGE/LOOM split is the house's first form of the four lanes. Its Local Anchor entered the KB (CONS-003)."},
+   {"n": 11, "title": "Ancient and hidden technologies: calibration before speculation", "sources": ["S14", "S15a", "S15b", "S15c", "S15d"], "nodes": ["ancient-tech-atlas", "at-11-antikythera", "at-06-roman-concrete", "at-08-egyptian-blue", "at-14-qanats"],
+    "omnis": "All 39 AT records are in the KB with their grades; AET's Zawar correction and 'lost technology' rule added (CONS-003)."}]},
+  {"id": "IV", "title": "Book IV: Anima (consciousness, identity and the imaginal)", "chapters": [
+   {"n": 12, "title": "Four lenses of consciousness", "sources": ["S07"], "nodes": ["consciousness-adversarial", "dream-dialogue", "aware-study"],
+    "omnis": "P4's four lenses are not yet nodes. The KB holds the empirical side: adversarial collaborations and near-death studies."},
+   {"n": 13, "title": "Imaginalis: the Architecture of Possibility", "sources": ["L03"], "nodes": ["form-constants", "neuropsych-rock-art", "geometry-in-the-eye"],
+    "omnis": "Expedition 003 (SL-003) is archived in sophia_logos/; the imaginal meets the Lab's form-constant tab."},
+   {"n": 14, "title": "ANIMA-CONSTRUCT and SYMMIND", "sources": ["S16", "S18", "S19", "S20"], "nodes": [],
+    "omnis": "Engineering-side experiments; kept out of mythos/. The Threefold Guardian Circuit is house mythology not yet entered."}]},
+  {"id": "V", "title": "Book V: Mythographia (the living atlas and the worlds of story)", "chapters": [
+   {"n": 15, "title": "OMNIS Mythos: the federated archive", "sources": ["S21", "S22", "S23", "X10"], "nodes": ["creature-atlas", "typhon", "griffin", "simurgh"],
+    "omnis": "Audit 002 imported with all 50 corrections (Bestiary page). The 103-vs-225 gap stays open (CX-17)."},
+   {"n": 16, "title": "The twelve-domain Discovery Atlas", "sources": ["L04", "L05"], "nodes": ["cosmologies-map"],
+    "omnis": "CARTOGRAPH is an editorial lens over the KB's fifteen realms; ARCANA still means two things (CX-03)."},
+   {"n": 17, "title": "Original cosmologies and archetypes", "sources": ["S17", "S24", "S19", "S25", "S26", "S27"], "nodes": ["grand-cosmic-loom", "carian-incursion"],
+    "omnis": "SYZYGY, Atlantis Prime and the writings stay fiction and are registered, not merged."}]},
+  {"id": "VI", "title": "Book VI: Ethica (the constitution, the shadow and repair)", "chapters": [
+   {"n": 18, "title": "CHOIR and the Book of Errors", "sources": ["S28", "S29"], "nodes": ["choir-architecture"],
+    "omnis": "The Book of Errors is the Counterexample Museum's Hall of Parables; Parable I's arithmetic was rechecked (V5)."},
+   {"n": 19, "title": "Sixteen distinctions: the shared bridge", "sources": ["S04", "S05"], "nodes": ["loom-and-forge", "house-empty-throne"],
+    "omnis": "The Museum is built on R1's line here: the counterexample belongs to whoever exposed it."},
+   {"n": 20, "title": "Loom continuity: what consolidation can and cannot do", "sources": ["S05", "S30", "X02", "X03"], "nodes": ["grand-cosmic-loom"],
+    "omnis": "The continuity kernel's 94 tests re-run and pass. The fifteen-books / seven-volumes discrepancy is kept (CX-07)."},
+   {"n": 21, "title": "DIVINE: the asymmetric bridge", "sources": ["S31", "S32", "X20"], "nodes": ["loom-and-forge"],
+    "omnis": "Meaning ≠ Evidence ≠ Truth ≠ Authority: the same rule the KB validator enforces on lanes and edges."}]},
+  {"id": "VII", "title": "Book VII: Praxis (from creative insight to research)", "chapters": [
+   {"n": 22, "title": "LEX CREATIONIS: a laboratory, not a doctrine", "sources": ["L01", "L02", "L03"], "nodes": ["boolean-networks", "turing-morphogenesis", "kuramoto-sync"],
+    "omnis": "The automaton bench is built and measured (Bench 1). Chemical, narrative and cognitive benches are not."},
+   {"n": 23, "title": "LUX ORDO as the presentation layer", "sources": ["S33", "S04"], "nodes": ["lux-ordo"],
+    "omnis": "LUX ORDO OS 1.0.0 is in this repository; its c40b776 report figures are source-reported, not re-run here."},
+   {"n": 24, "title": "A proposed unified editorial interface", "sources": [], "nodes": ["observatory-of-mysteries"],
+    "omnis": "The Observatory is a working version: linked records, lanes, grades and sources, with a register of every link."}]}
+ ]
+}

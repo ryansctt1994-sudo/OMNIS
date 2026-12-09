@@ -1,8 +1,9 @@
 """Consolidation 002 additions to the KB. Applied by tools/apply_consolidation_002.py.
 
 From the Dropbox and Drive sweep of 9 Dec 2026 and the Grand Cosmic Loom Master Codex R1. Sources are
-named by title only: no private links or archive paths go into this public repository (see
-CONSOLIDATION_002.md, section 0). The Hermetica claims rest on the Hermetic Knowledge Atlas v0.3, whose
+named by title only here. (That rule was lifted the same day: the user approved keeping links and folder
+references. Consolidation 003 fills the url fields from kb/sources/consolidation_003.py BACKFILL, and
+kb/sources/source_register.json holds every link and path.) The Hermetica claims rest on the Hermetic Knowledge Atlas v0.3, whose
 own checks were at catalogue and publisher-abstract level; OMNIS did not open those works, so they enter
 at V1. Arithmetic checks are V5 (computed here).
 """
