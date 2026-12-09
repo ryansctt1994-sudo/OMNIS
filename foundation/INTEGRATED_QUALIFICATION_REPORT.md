@@ -35,9 +35,31 @@ The test population reconciles exactly. The base had 204 tests; #9 adds 27 and r
 
 #9, #11 and #12 are green on both workflows. #10 is red on the default regression job only, because of the containment liveness stall described in REPOSITORY_AUDIT_001 §5.1, which is not attributable to SENTINEL. #13 has never been run by CI.
 
-## 4. CI on the integrated head
+## 4. CI on the integrated head (TESTED)
 
-Pending: this is supplied by the draft PR for this branch, and the results are appended in a follow-up commit. It is the first CI execution of Oracle 002's code (#13) under real scopes on both runners.
+PR #14, head `c97fc3c`. Its code tree is identical to `80b453c`, and the commit adds documentation only. Both jobs passed. This is the first CI execution of Oracle 002's code (#13).
+
+| Job | Suite | Namespace isolation | Aggregate containment | Combined |
+|---|---|---|---|---|
+| regression, default runner (147925054231) | 272 run, OK, 10 skipped | 5/14 executed, INCONCLUSIVE (bwrap refused, as expected on this runner) | **34/34 PASS** | INCONCLUSIVE (needs bwrap) |
+| reference host (147925053342) | **272/272, 0 skipped** | **14/14 PASS** | **34/34 PASS** | **1/1 PASS** |
+
+The scope prerequisite diagnostic, new in Oracle 002, reported `present` (user manager reachable) on both runners.
+
+Oracle 001 memory acceptance, one evidence line per track. Each job runs the test twice, once in the suite and once in the acceptance report:
+
+| Job | Track | Acceptance | Liveness | Δ max / oom / oom_kill | Final peak (bytes) |
+|---|---|---|---|---|---|
+| regression | a, below limit | passed | finished | 0 / 0 / 0 | 21,389,312 · 21,676,032 |
+| regression | b, over limit | passed | finished | 251/10/4 · 186/7/4 | 67,108,864 (= limit) |
+| reference | a, below limit | passed | finished | 0 / 0 / 0 | 21,577,728 · 21,397,504 |
+| reference | b, over limit | passed | finished | 340/15/4 · 183/7/4 | 67,108,864 · 67,108,864 (= limit) |
+
+Raw logs: `integration_001/evidence/ci-job-147925054231-regression-c97fc3c.log` and `ci-job-147925053342-reference-host-c97fc3c.log`.
+
+Two observations. These are exploratory single runs, not campaign trials:
+- The over-limit peak equals `memory.max` exactly in all four runs. The oracle accepts `peak <= limit`, so the bound is met with no margin, as the kernel's limit implies.
+- The `max` and `oom` event deltas vary severalfold between runs, from 183 to 340 and from 7 to 15, while `oom_kill` is always 4. No liveness stall occurred in these runs, so they do not reproduce #10's red job.
 
 ## 5. Qualification status
 
@@ -46,10 +68,16 @@ Pending: this is supplied by the draft PR for this branch, and the results are a
 | Textual integration of #9–#13 | TESTED, clean |
 | Portable regression of the integrated tree | TESTED, 272/272 executed tests passed, 8 skipped |
 | Namespace isolation on this container | TESTED, 14/14 |
-| Aggregate and combined containment of the integrated tree | INCONCLUSIVE until the CI in §4 |
-| Over-limit liveness stall (#10's red job) | INCONCLUSIVE: reproduced only in CI; root cause not established (TASK 003) |
-| Oracle 002 behaviour under real scopes | BLOCKED until §4 |
+| Aggregate and combined containment of the integrated tree | TESTED in CI: PASS on both runners (combined: reference host only) |
+| Over-limit liveness stall (#10's red job) | INCONCLUSIVE: not reproduced in 4 further over-limit runs; root cause not established (TASK 003) |
+| Oracle 002 behaviour under real scopes | TESTED in CI on the integrated head; PASS |
 
 ## 6. Recommendation
 
-Hold. Don't merge any of #9–#13 on the strength of this report until §4 is filled in. If CI on the integrated head is green on both runners, the candidate qualifies for review as a set, and the order in INTEGRATION_DEPENDENCY_MAP.md applies. Merge decisions stay with the founder.
+The candidate qualifies for **review as a set**. Every gate that can run on GitHub-hosted runners passed on the integrated head. The rest are listed below. If the founder decides to merge, use the order in INTEGRATION_DEPENDENCY_MAP.md. Merging is the founder's decision.
+
+What is still not shown:
+- reliability of the containment gate across repeated runs (the proposed 20-attempt campaign, TASK 003);
+- a second, independently administered host;
+- the cause of the intermittent over-limit stall;
+- anything about workloads beyond these synthetic probes.
