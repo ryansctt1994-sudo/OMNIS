@@ -1,0 +1,90 @@
+[
+  {
+    "name": "old_root_omitted",
+    "file": "consistency.py",
+    "batch": "004",
+    "old": "a.hex() == old['root'] and b.hex()",
+    "new": "b.hex()",
+    "exit": 1,
+    "failures": 1,
+    "errors": 0,
+    "wall_seconds": 1.0648
+  },
+  {
+    "name": "new_root_omitted",
+    "file": "consistency.py",
+    "batch": "004",
+    "old": "and b.hex() == new['root'] and",
+    "new": "and",
+    "exit": 1,
+    "failures": 1,
+    "errors": 0,
+    "wall_seconds": 0.8089
+  },
+  {
+    "name": "trailing_proof_omitted",
+    "file": "consistency.py",
+    "batch": "004",
+    "old": " and next(it, sentinel) is sentinel",
+    "new": "",
+    "exit": 1,
+    "failures": 1,
+    "errors": 0,
+    "wall_seconds": 0.7634
+  },
+  {
+    "name": "inclusion_root_omitted",
+    "file": "commitments.py",
+    "batch": "004",
+    "old": "result == desc['root'] and ",
+    "new": "",
+    "exit": 1,
+    "failures": 5,
+    "errors": 0,
+    "wall_seconds": 0.6725
+  },
+  {
+    "name": "nested_order_relaxed",
+    "file": "sentinel.py",
+    "batch": "002",
+    "old": "sort_keys=True",
+    "new": "sort_keys=False",
+    "exit": 1,
+    "failures": 2,
+    "errors": 0,
+    "wall_seconds": 0.84
+  },
+  {
+    "name": "digest_algorithm_changed",
+    "file": "sentinel.py",
+    "batch": "002",
+    "old": "hashlib.sha256(raw).hexdigest()",
+    "new": "hashlib.sha3_256(raw).hexdigest()",
+    "exit": 1,
+    "failures": 1,
+    "errors": 0,
+    "wall_seconds": 0.697
+  },
+  {
+    "name": "size_plus_one",
+    "file": "sentinel.py",
+    "batch": "002",
+    "old": "len(raw) <= MAX_BYTES",
+    "new": "len(raw) <= MAX_BYTES + 1",
+    "exit": 1,
+    "failures": 1,
+    "errors": 0,
+    "wall_seconds": 0.6543
+  },
+  {
+    "name": "snapshot_guard_omitted",
+    "file": "chronicle.py",
+    "batch": "003",
+    "old": "        check(db, version)\n        digest =",
+    "new": "        digest =",
+    "exit": 1,
+    "failures": 1,
+    "errors": 0,
+    "wall_seconds": 0.7282
+  }
+]

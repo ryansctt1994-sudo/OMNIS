@@ -1,0 +1,325 @@
+{
+  "scope": "convergence-only local run, not full OMNIS",
+  "python": "Python 3.13.5",
+  "logs": {
+    "normal": {
+      "sha256": "8862369f3c07cbee237cc30b6bb4cf9f0bf6464e0939c9f3a01d600395e00a2c",
+      "exit_code": 0
+    },
+    "optimized": {
+      "sha256": "0cbca8b34c56a7e3ddca8dbf4e4b1141e1bbe6d0a82f7291b9bf2fe4b23f0867",
+      "exit_code": 0
+    }
+  },
+  "test_count": 44,
+  "tests": [
+    {
+      "test_id": "test_convergence_001.FalseGreenInheritanceTests.test_clean_positive_control",
+      "path": "foundation/test_convergence_001.py",
+      "git_blob_sha": "2129ef96b2bfea3823932fdc399fbf14e807d12d",
+      "normal": "PASS",
+      "optimized": "PASS"
+    },
+    {
+      "test_id": "test_convergence_001.FalseGreenInheritanceTests.test_duplicate_summary_field_is_unreadable",
+      "path": "foundation/test_convergence_001.py",
+      "git_blob_sha": "2129ef96b2bfea3823932fdc399fbf14e807d12d",
+      "normal": "PASS",
+      "optimized": "PASS"
+    },
+    {
+      "test_id": "test_convergence_001.FalseGreenInheritanceTests.test_honest_failed_summary",
+      "path": "foundation/test_convergence_001.py",
+      "git_blob_sha": "2129ef96b2bfea3823932fdc399fbf14e807d12d",
+      "normal": "PASS",
+      "optimized": "PASS"
+    },
+    {
+      "test_id": "test_convergence_001.FalseGreenInheritanceTests.test_numeric_type_substitutions_are_unreadable",
+      "path": "foundation/test_convergence_001.py",
+      "git_blob_sha": "2129ef96b2bfea3823932fdc399fbf14e807d12d",
+      "normal": "PASS",
+      "optimized": "PASS"
+    },
+    {
+      "test_id": "test_convergence_001.FalseGreenInheritanceTests.test_ok_cannot_report_errors",
+      "path": "foundation/test_convergence_001.py",
+      "git_blob_sha": "2129ef96b2bfea3823932fdc399fbf14e807d12d",
+      "normal": "PASS",
+      "optimized": "PASS"
+    },
+    {
+      "test_id": "test_convergence_001.FalseGreenInheritanceTests.test_ok_cannot_report_failures",
+      "path": "foundation/test_convergence_001.py",
+      "git_blob_sha": "2129ef96b2bfea3823932fdc399fbf14e807d12d",
+      "normal": "PASS",
+      "optimized": "PASS"
+    },
+    {
+      "test_id": "test_convergence_001.FalseGreenInheritanceTests.test_permitted_skip_does_not_hide_failure",
+      "path": "foundation/test_convergence_001.py",
+      "git_blob_sha": "2129ef96b2bfea3823932fdc399fbf14e807d12d",
+      "normal": "PASS",
+      "optimized": "PASS"
+    },
+    {
+      "test_id": "test_convergence_001.FalseGreenInheritanceTests.test_permitted_skip_positive_control",
+      "path": "foundation/test_convergence_001.py",
+      "git_blob_sha": "2129ef96b2bfea3823932fdc399fbf14e807d12d",
+      "normal": "PASS",
+      "optimized": "PASS"
+    },
+    {
+      "test_id": "test_convergence_002.CanonicalIntakeTests.test_escaped_alias_duplicate_refused",
+      "path": "foundation/test_convergence_002.py",
+      "git_blob_sha": "e4f3c38aa88e0f86d11c5a4e05a5c532b5023dbe",
+      "normal": "PASS",
+      "optimized": "PASS"
+    },
+    {
+      "test_id": "test_convergence_002.CanonicalIntakeTests.test_exact_size_boundary",
+      "path": "foundation/test_convergence_002.py",
+      "git_blob_sha": "e4f3c38aa88e0f86d11c5a4e05a5c532b5023dbe",
+      "normal": "PASS",
+      "optimized": "PASS"
+    },
+    {
+      "test_id": "test_convergence_002.CanonicalIntakeTests.test_invalid_byte_encoding_refused",
+      "path": "foundation/test_convergence_002.py",
+      "git_blob_sha": "e4f3c38aa88e0f86d11c5a4e05a5c532b5023dbe",
+      "normal": "PASS",
+      "optimized": "PASS"
+    },
+    {
+      "test_id": "test_convergence_002.CanonicalIntakeTests.test_legacy_profile_differences_retained",
+      "path": "foundation/test_convergence_002.py",
+      "git_blob_sha": "e4f3c38aa88e0f86d11c5a4e05a5c532b5023dbe",
+      "normal": "PASS",
+      "optimized": "PASS"
+    },
+    {
+      "test_id": "test_convergence_002.CanonicalIntakeTests.test_nested_duplicate_key_refused",
+      "path": "foundation/test_convergence_002.py",
+      "git_blob_sha": "e4f3c38aa88e0f86d11c5a4e05a5c532b5023dbe",
+      "normal": "PASS",
+      "optimized": "PASS"
+    },
+    {
+      "test_id": "test_convergence_002.CanonicalIntakeTests.test_nested_golden_bytes",
+      "path": "foundation/test_convergence_002.py",
+      "git_blob_sha": "e4f3c38aa88e0f86d11c5a4e05a5c532b5023dbe",
+      "normal": "PASS",
+      "optimized": "PASS"
+    },
+    {
+      "test_id": "test_convergence_002.CanonicalIntakeTests.test_nested_key_order_refused",
+      "path": "foundation/test_convergence_002.py",
+      "git_blob_sha": "e4f3c38aa88e0f86d11c5a4e05a5c532b5023dbe",
+      "normal": "PASS",
+      "optimized": "PASS"
+    },
+    {
+      "test_id": "test_convergence_002.CanonicalIntakeTests.test_non_bytes_refused",
+      "path": "foundation/test_convergence_002.py",
+      "git_blob_sha": "e4f3c38aa88e0f86d11c5a4e05a5c532b5023dbe",
+      "normal": "PASS",
+      "optimized": "PASS"
+    },
+    {
+      "test_id": "test_convergence_002.CanonicalIntakeTests.test_nonfinite_nested_numbers_refused",
+      "path": "foundation/test_convergence_002.py",
+      "git_blob_sha": "e4f3c38aa88e0f86d11c5a4e05a5c532b5023dbe",
+      "normal": "PASS",
+      "optimized": "PASS"
+    },
+    {
+      "test_id": "test_convergence_002.CanonicalIntakeTests.test_nul_trailing_bytes_refused",
+      "path": "foundation/test_convergence_002.py",
+      "git_blob_sha": "e4f3c38aa88e0f86d11c5a4e05a5c532b5023dbe",
+      "normal": "PASS",
+      "optimized": "PASS"
+    },
+    {
+      "test_id": "test_convergence_002.ObservationIntakeTests.test_positive_control",
+      "path": "foundation/test_convergence_002.py",
+      "git_blob_sha": "e4f3c38aa88e0f86d11c5a4e05a5c532b5023dbe",
+      "normal": "PASS",
+      "optimized": "PASS"
+    },
+    {
+      "test_id": "test_convergence_002.ObservationIntakeTests.test_rehashed_duplicate_observation_refused",
+      "path": "foundation/test_convergence_002.py",
+      "git_blob_sha": "e4f3c38aa88e0f86d11c5a4e05a5c532b5023dbe",
+      "normal": "PASS",
+      "optimized": "PASS"
+    },
+    {
+      "test_id": "test_convergence_002.ObservationIntakeTests.test_rehashed_noncanonical_observation_refused",
+      "path": "foundation/test_convergence_002.py",
+      "git_blob_sha": "e4f3c38aa88e0f86d11c5a4e05a5c532b5023dbe",
+      "normal": "PASS",
+      "optimized": "PASS"
+    },
+    {
+      "test_id": "test_convergence_002.ObservationIntakeTests.test_valid_but_unbound_observation_refused",
+      "path": "foundation/test_convergence_002.py",
+      "git_blob_sha": "e4f3c38aa88e0f86d11c5a4e05a5c532b5023dbe",
+      "normal": "PASS",
+      "optimized": "PASS"
+    },
+    {
+      "test_id": "test_convergence_003.SnapshotInheritanceTests.test_append_invalidates_old_snapshot",
+      "path": "foundation/test_convergence_003.py",
+      "git_blob_sha": "36c2aea805b23399653dbddd9e05797dff77f423",
+      "normal": "PASS",
+      "optimized": "PASS"
+    },
+    {
+      "test_id": "test_convergence_003.SnapshotInheritanceTests.test_bad_import_digest_refused",
+      "path": "foundation/test_convergence_003.py",
+      "git_blob_sha": "36c2aea805b23399653dbddd9e05797dff77f423",
+      "normal": "PASS",
+      "optimized": "PASS"
+    },
+    {
+      "test_id": "test_convergence_003.SnapshotInheritanceTests.test_blob_and_text_payload_have_distinct_snapshot_identity",
+      "path": "foundation/test_convergence_003.py",
+      "git_blob_sha": "36c2aea805b23399653dbddd9e05797dff77f423",
+      "normal": "PASS",
+      "optimized": "PASS"
+    },
+    {
+      "test_id": "test_convergence_003.SnapshotInheritanceTests.test_coordinated_rollback_remains_a_known_limit",
+      "path": "foundation/test_convergence_003.py",
+      "git_blob_sha": "36c2aea805b23399653dbddd9e05797dff77f423",
+      "normal": "PASS",
+      "optimized": "PASS"
+    },
+    {
+      "test_id": "test_convergence_003.SnapshotInheritanceTests.test_fixed_snapshot_golden",
+      "path": "foundation/test_convergence_003.py",
+      "git_blob_sha": "36c2aea805b23399653dbddd9e05797dff77f423",
+      "normal": "PASS",
+      "optimized": "PASS"
+    },
+    {
+      "test_id": "test_convergence_003.SnapshotInheritanceTests.test_independently_retained_digest_refuses_different_body",
+      "path": "foundation/test_convergence_003.py",
+      "git_blob_sha": "36c2aea805b23399653dbddd9e05797dff77f423",
+      "normal": "PASS",
+      "optimized": "PASS"
+    },
+    {
+      "test_id": "test_convergence_003.SnapshotInheritanceTests.test_logical_snapshot_independent_of_insertion_order",
+      "path": "foundation/test_convergence_003.py",
+      "git_blob_sha": "36c2aea805b23399653dbddd9e05797dff77f423",
+      "normal": "PASS",
+      "optimized": "PASS"
+    },
+    {
+      "test_id": "test_convergence_003.SnapshotInheritanceTests.test_missing_guard_refused",
+      "path": "foundation/test_convergence_003.py",
+      "git_blob_sha": "36c2aea805b23399653dbddd9e05797dff77f423",
+      "normal": "PASS",
+      "optimized": "PASS"
+    },
+    {
+      "test_id": "test_convergence_003.SnapshotInheritanceTests.test_repeated_snapshot_does_not_modify_database",
+      "path": "foundation/test_convergence_003.py",
+      "git_blob_sha": "36c2aea805b23399653dbddd9e05797dff77f423",
+      "normal": "PASS",
+      "optimized": "PASS"
+    },
+    {
+      "test_id": "test_convergence_003.SnapshotInheritanceTests.test_wrong_and_malformed_digests_refused",
+      "path": "foundation/test_convergence_003.py",
+      "git_blob_sha": "36c2aea805b23399653dbddd9e05797dff77f423",
+      "normal": "PASS",
+      "optimized": "PASS"
+    },
+    {
+      "test_id": "test_convergence_004.MerkleInheritanceTests.test_consistency_proof_shape_and_order",
+      "path": "foundation/test_convergence_004.py",
+      "git_blob_sha": "3159306f15e3753a141940209c4ee317a7b6c0d9",
+      "normal": "PASS",
+      "optimized": "PASS"
+    },
+    {
+      "test_id": "test_convergence_004.MerkleInheritanceTests.test_every_index_small_trees",
+      "path": "foundation/test_convergence_004.py",
+      "git_blob_sha": "3159306f15e3753a141940209c4ee317a7b6c0d9",
+      "normal": "PASS",
+      "optimized": "PASS"
+    },
+    {
+      "test_id": "test_convergence_004.MerkleInheritanceTests.test_fixed_consistency_vector",
+      "path": "foundation/test_convergence_004.py",
+      "git_blob_sha": "3159306f15e3753a141940209c4ee317a7b6c0d9",
+      "normal": "PASS",
+      "optimized": "PASS"
+    },
+    {
+      "test_id": "test_convergence_004.MerkleInheritanceTests.test_fixed_inclusion_vector",
+      "path": "foundation/test_convergence_004.py",
+      "git_blob_sha": "3159306f15e3753a141940209c4ee317a7b6c0d9",
+      "normal": "PASS",
+      "optimized": "PASS"
+    },
+    {
+      "test_id": "test_convergence_004.MerkleInheritanceTests.test_inclusion_proof_shape_and_order",
+      "path": "foundation/test_convergence_004.py",
+      "git_blob_sha": "3159306f15e3753a141940209c4ee317a7b6c0d9",
+      "normal": "PASS",
+      "optimized": "PASS"
+    },
+    {
+      "test_id": "test_convergence_004.MerkleInheritanceTests.test_independent_hash_domains_and_anchors",
+      "path": "foundation/test_convergence_004.py",
+      "git_blob_sha": "3159306f15e3753a141940209c4ee317a7b6c0d9",
+      "normal": "PASS",
+      "optimized": "PASS"
+    },
+    {
+      "test_id": "test_convergence_004.MerkleInheritanceTests.test_outer_commitment_binding",
+      "path": "foundation/test_convergence_004.py",
+      "git_blob_sha": "3159306f15e3753a141940209c4ee317a7b6c0d9",
+      "normal": "PASS",
+      "optimized": "PASS"
+    },
+    {
+      "test_id": "test_convergence_004.MerkleInheritanceTests.test_recomputed_new_root_must_match",
+      "path": "foundation/test_convergence_004.py",
+      "git_blob_sha": "3159306f15e3753a141940209c4ee317a7b6c0d9",
+      "normal": "PASS",
+      "optimized": "PASS"
+    },
+    {
+      "test_id": "test_convergence_004.MerkleInheritanceTests.test_recomputed_old_root_must_match",
+      "path": "foundation/test_convergence_004.py",
+      "git_blob_sha": "3159306f15e3753a141940209c4ee317a7b6c0d9",
+      "normal": "PASS",
+      "optimized": "PASS"
+    },
+    {
+      "test_id": "test_convergence_004.MerkleInheritanceTests.test_same_size_empty_and_reverse",
+      "path": "foundation/test_convergence_004.py",
+      "git_blob_sha": "3159306f15e3753a141940209c4ee317a7b6c0d9",
+      "normal": "PASS",
+      "optimized": "PASS"
+    },
+    {
+      "test_id": "test_convergence_004.MerkleInheritanceTests.test_wrong_index_and_type_refused",
+      "path": "foundation/test_convergence_004.py",
+      "git_blob_sha": "3159306f15e3753a141940209c4ee317a7b6c0d9",
+      "normal": "PASS",
+      "optimized": "PASS"
+    },
+    {
+      "test_id": "test_convergence_004.MerkleInheritanceTests.test_wrong_leaf_nonce_or_anchor_refused",
+      "path": "foundation/test_convergence_004.py",
+      "git_blob_sha": "3159306f15e3753a141940209c4ee317a7b6c0d9",
+      "normal": "PASS",
+      "optimized": "PASS"
+    }
+  ]
+}
