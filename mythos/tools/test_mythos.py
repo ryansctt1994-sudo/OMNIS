@@ -609,5 +609,44 @@ class Consolidation003(unittest.TestCase):
         self.assertEqual({c["v"] for c in apo["claims"] if c["lane"] == "evidence"}, {"V5"})
         self.assertIn("METAPHYSICALLY OPEN", " ".join(c.get("note", "") for c in apo["claims"]))
 
+class RealmCrosswalk(unittest.TestCase):
+    """The proposed CARTOGRAPH-to-realm lens (CONS-003 follow-up). A lens, not a classification."""
+
+    ROOT = Path(__file__).resolve().parent.parent
+
+    def setUp(self):
+        self.cw = json.loads((self.ROOT / "kb" / "sources" / "realm_crosswalk.json").read_text(encoding="utf-8"))
+        self.kb = json.loads((self.ROOT / "kb" / "omnis_kb.json").read_text(encoding="utf-8"))
+        self.realms = set(self.kb["meta"]["realms"])
+
+    def test_twelve_domains_with_the_relay_names(self):
+        names = [x["domain"] for x in self.cw["domains"]]
+        self.assertEqual(names, ["ARCHĒ", "THEOS", "COSMOS", "SOPHIA", "PSYCHE", "GNOSIS", "LOGOS",
+                                 "CHRONOS", "ALCHEMIA", "MYTHOS", "ESCHATON", "ARCANA"])
+
+    def test_every_named_realm_exists_and_every_domain_maps_somewhere(self):
+        for x in self.cw["domains"]:
+            self.assertTrue(x["realms"], x["domain"])
+            self.assertTrue(set(x["realms"]) <= self.realms, x["domain"])
+
+    def test_every_realm_is_mapped_or_recorded_as_unmapped_with_a_reason(self):
+        reached = {r for x in self.cw["domains"] for r in x["realms"]}
+        unmapped = {u["realm"]: u["reason"] for u in self.cw["unmapped_realms"]}
+        self.assertEqual(set(unmapped) & reached, set())
+        self.assertEqual(self.realms - reached, set(unmapped))
+        self.assertTrue(all(len(r) > 40 for r in unmapped.values()))
+
+    def test_the_arcana_collision_is_recorded_not_resolved(self):
+        names = [c["name"] for c in self.cw["collisions"]]
+        self.assertIn("ARCANA", names)
+        arcana = next(c for c in self.cw["collisions"] if c["name"] == "ARCANA")
+        self.assertIn("open steward decision", arcana["status"])
+        alch = next(x for x in self.cw["domains"] if x["domain"] == "ALCHEMIA")
+        self.assertEqual(alch["realms"], ["ARCANA"])  # namespaced, not reassigned
+
+    def test_the_lens_is_marked_proposed(self):
+        self.assertIn("proposed", self.cw["meta"]["status"])
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -9,6 +9,9 @@ Engineering qualification work) and cites none of it as support.
 
 Start here:
 
+- [`kb/sources/realm_crosswalk.json`](kb/sources/realm_crosswalk.json): a proposed,
+  unratified lens mapping the twelve CARTOGRAPH domains onto the KB's realms, with
+  NEXUS and SONUS recorded as unmapped and the ARCANA collision left open.
 - [`CONSOLIDATION_003.md`](CONSOLIDATION_003.md): the Grand Cosmic Loom
   consolidation. Research recovered from the archive and reproduced (the APO
   formal models re-run byte for byte, the Loom continuity kernel's 94 tests),
