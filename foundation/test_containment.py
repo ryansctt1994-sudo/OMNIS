@@ -310,7 +310,8 @@ class ScopeTests(unittest.TestCase):
                     started = time.monotonic()
                     status = host.run(track, [WORKERS, *argv])
                     seconds = round(time.monotonic() - started, 3)
-                    reported = [json.loads(e['request']) for e in host.report()['journal'] if e['track'] == track]
+                    reported = [json.loads(e['request']) for e in host.report()['journal']
+                                if e['track'] == track and e['kind'] == 'operation']
                 finally:
                     host.close()
                 events = verify_log(log)
