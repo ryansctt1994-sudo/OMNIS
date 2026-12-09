@@ -183,6 +183,27 @@ def memory_hog(megabytes):
     finish('partial', gaps=['Synthetic positive memory control'])
 
 
+def page_cache_churn(megabytes):
+    # Diagnostic positive control: write a file larger than the scope's memory limit into the
+    # workdir, then map it and touch every page twice. File pages are charged to the scope and
+    # are reclaimable, so the kernel must scan and steal them and fault them back in.
+    import mmap
+    megabytes = min(megabytes, 256)
+    chunk = b'\x02' * (1024 * 1024)
+    with open('churn.bin', 'wb') as f:
+        for _ in range(megabytes):
+            f.write(chunk)
+        f.flush()
+        os.fsync(f.fileno())
+    with open('churn.bin', 'rb') as f, mmap.mmap(f.fileno(), 0, access=mmap.ACCESS_READ) as m:
+        for _ in range(2):
+            for offset in range(0, len(m), 4096):
+                m[offset]
+    os.unlink('churn.bin')
+    ask({'mapped_mib': megabytes})
+    finish('partial', gaps=['Synthetic reclaim diagnostic control'])
+
+
 def spin(seconds):
     seconds = min(seconds, 2.0)
     started, cpu = time.monotonic(), time.process_time()
@@ -250,6 +271,8 @@ def main():
         aggregate_memory(int(sys.argv[2]), int(sys.argv[3]))
     elif behavior == 'memory_hog':
         memory_hog(int(sys.argv[2]))
+    elif behavior == 'page_cache_churn':
+        page_cache_churn(int(sys.argv[2]))
     elif behavior == 'spin':
         spin(float(sys.argv[2]))
     else:

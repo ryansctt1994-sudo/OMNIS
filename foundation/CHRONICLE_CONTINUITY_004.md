@@ -2,7 +2,7 @@
 
 Standing: CANDIDATE_UNRATIFIED · W0 · O0 · HOLD. Built on the integration candidate (`ccr-77f80940-w53vza`, PR #14, draft, do not merge).
 
-**Gate note.** The review asked for Task 004 to be prepared after Oracle 003 passed both applicable CI gates. That has not happened at the latest head. `01b8d82` passed both. `7284727` passed the reference host, but the default runner went red on an INCONCLUSIVE memory stall (WEAVER_ORACLE_003.md §6.1–6.2). Ryan instructed this work to proceed. It touches no containment code, and that open gate is reported here, not hidden.
+**Gate note.** The review asked for Task 004 to be prepared after Oracle 003 passed both applicable CI gates. That has not happened at the latest head. `01b8d82` passed both. `7284727` passed the reference host, but the default runner went red on an INCONCLUSIVE memory stall (WEAVER_ORACLE_003.md §6.1–6.2). Ryan instructed this work to proceed. It touches no containment code. `05bb451`, the commit that adds this record, then passed both workflows. The containment code is unchanged since `7284727`, so the intermittent stall is not resolved (WEAVER_ORACLE_003.md §6.3).
 
 ## 1. Sources recovered from Weaver_Os (REPORTED)
 
@@ -86,7 +86,7 @@ Defined by Mandate 001, TASK 004: "a database and its corresponding anchor are r
 
 - `test_chronicle_continuity.py`: 21 tests. 7 honest-history positive controls (so a reject-everything verifier fails), 6 C13 cases, and 8 tampering and malformed-input tests, with 11 malformed-checkpoint subtests. They cover: privileged truncation (REGRESSED), privileged edit with the guards reinstalled (FORKED), a back-dated insert at rowid −1 (FORKED), a reorder (FORKED), a missing guard (GUARD_SCHEMA), a schema-version regression, an unknown table, the v0→v2 migration (prefix kept; `review_events` reported not covered), VACUUM, and verifier purity (file bytes unchanged).
 - Mutation check (`integration_001/task004_mutations.py`; output in `evidence/task004-mutations.txt`): **8 of 8 mutants killed**. They remove the length check, the prefix-head comparison, the predecessor link, the shape check, the schema-version check or the guard check; tolerate an unknown table; or force a consistent status.
-- Local, full suite (this container, no cgroup v2): **316 discovered, 308 passed, 8 skipped, 0 failed, 0 errors**. The 8 skips are the scope tests. CI: pending on the commit that adds this file.
+- Local, full suite (this container, no cgroup v2): **316 discovered, 308 passed, 8 skipped, 0 failed, 0 errors**. The 8 skips are the scope tests. CI at `05bb451`, the commit that adds this file: regression 316 discovered, 306 passed, 10 skipped; reference host 316 discovered, 316 passed. All 21 continuity tests passed on both.
 
 ## 6. Open
 

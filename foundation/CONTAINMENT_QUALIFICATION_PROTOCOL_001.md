@@ -45,3 +45,12 @@ It would show that the instrumented 64 MiB bound held, with valid controls and a
 2. The founder's approval to freeze and run.
 3. A campaign runner that executes the 20 attempts and writes the receipts. Only the per-attempt test exists today.
 4. Analysis of the stall diagnostics (WEAVER_ORACLE_003 §3). If a root cause is found that changes the workload or the deadlines, that change must come before the freeze.
+
+## Amendment A (PROPOSED, not frozen): after the first stalled run with diagnostics
+
+Evidence: WEAVER_ORACLE_003.md §6.2 (job 147933757174 at `7284727`). Across 12 stimulus executions with diagnostics at `01b8d82`, `7284727` and `05bb451`, one stalled. That run had CPU at the 20% quota, `oom` 29016 with `oom_kill` 1, and zero refault, scan and major-fault deltas. These proposals change no criterion, deadline or limit of the campaign above.
+
+1. **Instrument control before the campaign.** `test_containment.ScopeTests.test_reclaim_diagnostics_positive_control` maps a file twice the memory limit inside a scope and requires non-zero `pgscan`, `pgsteal` and `pgmajfault` deltas. Until it has passed on each campaign host, a zero diagnostic means *not measured*, not *did not happen*.
+2. **A separate, labelled exploratory arm (not part of the gate).** The same stimulus with the same 64 MiB limit and an identical procedure, with the CPU quota raised (for example 100%) or removed, interleaved with the 20% arm on the same host. This addresses the CPU-throttled OOM retry hypothesis (MODELED). It is exploratory: its results cannot pass or fail the containment gate, and it may not be used to choose the gate's quota after the fact.
+3. **Record per stimulus case** as well: `cpu.stat` deltas (`usage_usec`, `nr_throttled`, `throttled_usec`) and `pids.current` at the final sample. These are already in the raw line and are now named as required fields of the receipt.
+4. **The stall's base rate is unknown.** One in twelve is not an estimate to plan on. The strict 20/20 gate stays. If the stall persists, the expected campaign outcome is "gate not passed, with observed distribution". That outcome is reportable as it stands.

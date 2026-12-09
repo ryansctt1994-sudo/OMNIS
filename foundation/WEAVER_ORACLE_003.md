@@ -111,6 +111,24 @@ In the stalled run the worker made no report (`reported: []`). `pids.current` wa
 
 No limit, deadline or quota is changed here. Changing the quota or the deadline to make the stall go away would be the suppression the review rules out.
 
+### 6.3 `05bb451`: both workflows PASS
+
+| Head | Job | Suite | Namespace | Aggregate | Combined | Memory verdict |
+|---|---|---|---|---|---|---|
+| `05bb451` | regression 147937420150 | 316 discovered, 306 passed, 10 skipped, 0 failed, 0 errors | 5 of 14 executed: INCONCLUSIVE (expected) | **57/57 PASS** | INCONCLUSIVE (needs bwrap) | **PASS**, twice |
+| `05bb451` | reference host 147937418841 | 316 discovered, 316 passed, 0 skipped | **14/14 PASS** | **57/57 PASS** | **1/1 PASS** | **PASS**, twice |
+
+The containment code is identical at `7284727` and `05bb451`. The two heads differ only in documents, CHRONICLE code and the artifact name. The red run at `7284727` and the green runs at `05bb451` are therefore samples of the same intermittent behaviour, not a fix. Stimulus runs at `05bb451`: `oom` 8–10, `oom_kill` 3–4, CPU 0.10–0.15 s, wall 1.67–1.74 s. Tally so far: **1 stall in 12 stimulus executions with diagnostics.** Both gates passing at one head does not establish that the stall is gone.
+
+### 6.4 Positive control for the diagnostics (added after §6.2)
+
+§6.2 noted that the zero refault, scan and major-fault counters had no positive control. `test_reclaim_diagnostics_positive_control` (ScopeTests; CI only) runs the new worker `page_cache_churn`, which writes a file of twice the memory limit into its workdir, then maps it and touches every page twice. File pages are reclaimable, so the kernel must scan, steal and fault them back. `containment_oracle.diagnostic_control` gives:
+- PASS only with non-zero `pgscan`, `pgsteal` and `pgmajfault` deltas in one bound scope, no OOM kill, an exact report and confirmed cleanup;
+- FAIL if any of the three is zero;
+- INCONCLUSIVE for missing, unbound or unfinished evidence.
+
+Refaults are recorded but not required, because whether a refault is counted depends on the kernel's workingset window. Portable tests: `DiagnosticControlTests` (5 tests, with subtests). Its first CI result is recorded with the commit that adds it. The proposed protocol amendment is CONTAINMENT_QUALIFICATION_PROTOCOL_001.md, Amendment A.
+
 ## 7. Open
 
 1. Root cause of the stall. A stalled run with diagnostics now exists (§6.2). It does not support the file-reclaim hypothesis, and it suggests a CPU-quota-throttled OOM retry loop (MODELED). Neither is established. A positive control for the diagnostic counters and a CPU-quota arm in the protocol are proposed.

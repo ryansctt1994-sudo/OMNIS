@@ -4,8 +4,8 @@ import unittest
 from unittest.mock import patch
 
 import containment
-from containment_oracle import (COUNTERS, IDENTITY, assess, control_observed, positive_report, qualify,
-                                worker_reports)
+from containment_oracle import (COUNTERS, DIAGNOSTICS, IDENTITY, RECLAIM_CONTROL, assess, control_observed,
+                                diagnostic_control, positive_report, qualify, worker_reports)
 
 
 class OracleTests(unittest.TestCase):
@@ -192,6 +192,75 @@ class JournalTests(unittest.TestCase):
         self.assertIsNone(problem)
         self.assertEqual(report, {'child_exit': 0})
         self.assertFalse(control_observed(QualifyTests.PASSED, report))
+
+
+class DiagnosticControlTests(unittest.TestCase):
+    """The reclaim diagnostics get their own positive control (WEAVER_ORACLE_003 §6.2)."""
+
+    KEYS = RECLAIM_CONTROL + ('memory.events.oom_kill',) + DIAGNOSTICS
+    DONE = {'scope_killed': True, 'unit_gone': True}
+    REPORT = [{'mapped_mib': 128}]
+
+    def sample(self, value, **override):
+        return {IDENTITY: 7, **{k: value for k in self.KEYS}, 'memory.events.oom_kill': 0, **override}
+
+    def judge(self, before=None, after=None, outcome='finished', cleanup=DONE, reported=REPORT):
+        before = self.sample(0) if before is None else before
+        after = self.sample(5) if after is None else after
+        return diagnostic_control(before, after, outcome, cleanup, reported, 128)
+
+    def test_pass_needs_scan_steal_and_major_faults(self):
+        verdict, reason, deltas = self.judge()
+        self.assertEqual(verdict, 'PASS', reason)
+        self.assertEqual(deltas['memory.stat.pgscan'], 5)
+
+    def test_refaults_recorded_but_not_required(self):
+        after = self.sample(5, **{'memory.stat.workingset_refault_file': 0, 'memory.stat.workingset_refault_anon': 0})
+        self.assertEqual(self.judge(after=after)[0], 'PASS')
+
+    def test_zero_reclaim_counter_is_fail(self):
+        for key in RECLAIM_CONTROL:
+            with self.subTest(key):
+                verdict, reason, _ = self.judge(after=self.sample(5, **{key: 0}))
+                self.assertEqual(verdict, 'FAIL')
+                self.assertIn(key, reason)
+
+    def test_missing_unbound_or_unfinished_is_inconclusive(self):
+        missing = self.sample(5)
+        del missing['memory.stat.pgmajfault']
+        cases = {
+            'missing counter': dict(after=missing),
+            'bool counter': dict(after=self.sample(5, **{'memory.stat.pgscan': True})),
+            'other scope': dict(after=self.sample(5, **{IDENTITY: 8})),
+            'bool identity': dict(after=self.sample(5, **{IDENTITY: True})),
+            'regression': dict(before=self.sample(9)),
+            'no sample': dict(after=[]),
+            'deadline': dict(outcome='deadline_exceeded'),
+            'no report': dict(reported=[]),
+            'wrong report': dict(reported=[{'mapped_mib': 64}]),
+            'extra report field': dict(reported=[{'mapped_mib': 128, 'ok': True}]),
+            'cleanup not confirmed': dict(cleanup={'scope_killed': True, 'unit_gone': False}),
+            'oom kill': dict(after=self.sample(5, **{'memory.events.oom_kill': 1})),
+        }
+        for name, kwargs in cases.items():
+            with self.subTest(name):
+                self.assertEqual(self.judge(**kwargs)[0], 'INCONCLUSIVE')
+
+    def test_worker_reports_exactly_in_process_mode(self):
+        # Portable: the worker writes, maps and reports without a cgroup (no reclaim expected here).
+        import tempfile as tf
+        from pathlib import Path
+        from runtime import Host, Limits
+        from test_runtime import WORKERS, fixture
+        with tf.TemporaryDirectory() as d:
+            host = Host(*fixture(), Path(d) / 'log', total_budget=8,
+                        limits=Limits(operation_seconds=20.0, track_seconds=30.0, file_bytes=8 * 1024 ** 2))
+            try:
+                self.assertEqual(host.run('a', [WORKERS, 'page_cache_churn', '4']), 'finished')
+                journal = host.report()['journal']
+            finally:
+                host.close()
+        self.assertEqual(worker_reports(journal, 'a'), ([{'mapped_mib': 4}], None))
 
 
 class CollectorTests(unittest.TestCase):

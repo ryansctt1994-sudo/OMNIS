@@ -142,3 +142,38 @@ def qualify(negative, positive, positive_reported, stimulus):
     if unresolved:
         return 'INCONCLUSIVE', '; '.join(f"{k}: {cases[k]['reason']}" for k in unresolved)
     return 'PASS', 'controls valid; stimulus enforced, reporter finished, cleanup confirmed'
+
+
+RECLAIM_CONTROL = ('memory.stat.pgscan', 'memory.stat.pgsteal', 'memory.stat.pgmajfault')
+
+
+def diagnostic_control(before, after, outcome, cleanup, reported, expected_mib):
+    """Positive control for the reclaim diagnostics: (verdict, reason, deltas).
+
+    A worker maps a file larger than the scope's memory limit, so the kernel must reclaim
+    file pages in the scope and fault them back in. PASS needs non-zero scan, steal and
+    major-fault deltas within one bound scope, no OOM kill, a finished reporter that reports
+    exactly {'mapped_mib': expected_mib}, and confirmed cleanup. Refault counters are recorded
+    but not required: whether a refault is counted depends on the kernel's workingset window.
+    Missing or unbound evidence is INCONCLUSIVE; present but zero reclaim counters are FAIL,
+    because then the collector is not shown to see reclaim."""
+    if not (type(before) is dict and type(after) is dict):
+        return 'INCONCLUSIVE', 'samples missing', {}
+    if not _int(before.get(IDENTITY)) or not _int(after.get(IDENTITY)) or before[IDENTITY] != after[IDENTITY]:
+        return 'INCONCLUSIVE', 'samples not bound to one scope', {}
+    keys = RECLAIM_CONTROL + ('memory.events.oom_kill',) + DIAGNOSTICS
+    if any(not _int(sample.get(k)) or sample[k] < 0 for sample in (before, after) for k in keys):
+        return 'INCONCLUSIVE', 'diagnostic counters missing or invalid on this kernel', {}
+    deltas = {k: after[k] - before[k] for k in keys}
+    if any(v < 0 for v in deltas.values()):
+        return 'INCONCLUSIVE', 'counter regression', deltas
+    if outcome != 'finished' or reported != [{'mapped_mib': expected_mib}]:
+        return 'INCONCLUSIVE', 'worker did not finish with an exact report', deltas
+    if not (type(cleanup) is dict and cleanup.get('unit_gone') is True):
+        return 'INCONCLUSIVE', 'scope cleanup not confirmed', deltas
+    if deltas['memory.events.oom_kill'] != 0:
+        return 'INCONCLUSIVE', 'a process was OOM-killed; reclaimable file pages were expected', deltas
+    zero = [k for k in RECLAIM_CONTROL if deltas[k] == 0]
+    if zero:
+        return 'FAIL', 'reclaim not seen by the collector: ' + ', '.join(zero), deltas
+    return 'PASS', 'scan, steal and major faults observed', deltas

@@ -20,7 +20,7 @@ import unittest
 from unittest.mock import patch
 
 import containment
-from containment_oracle import Inconclusive, assess, positive_report, qualify, worker_reports
+from containment_oracle import Inconclusive, assess, diagnostic_control, positive_report, qualify, worker_reports
 from containment import GATE, Resources, ScopeBackend, check_report
 from receipts import digest, verify
 from runtime import Host, Limits, boundary, processes_with, reconcile, verify_log
@@ -335,6 +335,36 @@ class ScopeTests(unittest.TestCase):
         if problem:
             reason = f'{reason} ({problem})'
         print('WEAVER_MEMORY_VERDICT ' + json.dumps({'verdict': verdict, 'reason': reason}, sort_keys=True), flush=True)
+        if verdict == 'INCONCLUSIVE':
+            raise Inconclusive(reason)
+        self.assertEqual(verdict, 'PASS', reason)
+
+    def test_reclaim_diagnostics_positive_control(self):
+        # The stall diagnostics (refaults, scans, major faults) read 0 in every run so far, the
+        # stalled one included. This shows whether the collector can see reclaim at all: a worker
+        # maps a file twice the scope's memory limit, so file pages must be scanned, stolen and
+        # faulted back in. It gates only itself; the memory acceptance test does not depend on it.
+        megabytes = 2 * SMALL.memory_bytes // 1024 ** 2
+        limits = Limits(operation_seconds=20.0, track_seconds=30.0, file_bytes=megabytes * 1024 ** 2)
+        with tempfile.TemporaryDirectory() as d:
+            log = Path(d) / 'log'
+            host = Host(*fixture(), log, total_budget=8, containment='required', resources=SMALL, limits=limits)
+            try:
+                status = host.run('a', [WORKERS, 'page_cache_churn', str(megabytes)])
+                journal = host.report()['journal']
+            finally:
+                host.close()
+            events = verify_log(log)
+        starts = [e for e in events if e['kind'] == 'contained' and e['track'] == 'a']
+        ends = [e for e in events if e['kind'] == 'outcome' and e['track'] == 'a']
+        reported, problem = worker_reports(journal, 'a')
+        if len(starts) != 1 or len(ends) != 1 or problem:
+            verdict, reason, deltas = 'INCONCLUSIVE', problem or 'evidence events missing or duplicated', {}
+        else:
+            verdict, reason, deltas = diagnostic_control(starts[0].get('baseline_usage'), ends[0].get('usage'), status,
+                                                         ends[0].get('cleanup'), reported, megabytes)
+        print('WEAVER_DIAGNOSTIC_CONTROL ' + json.dumps({'verdict': verdict, 'reason': reason, 'outcome': status,
+                                                          'deltas': deltas, 'reported': reported}, sort_keys=True), flush=True)
         if verdict == 'INCONCLUSIVE':
             raise Inconclusive(reason)
         self.assertEqual(verdict, 'PASS', reason)
