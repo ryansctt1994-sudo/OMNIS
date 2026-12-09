@@ -2,7 +2,7 @@
 
 Mandate 001, P1. Standing: CANDIDATE_UNRATIFIED · W0 · O0 · HOLD. Branch `ccr-77f80940-w53vza`, PR #14 (draft, DO NOT MERGE).
 
-**Status: PROPOSED design.**
+**Status: PROPOSED design; decisions D1–D8 RATIFIED by Ryan as recommended (2026-12-09, "I ratify"; see §9). Step 2 (synthetic specimen) approved and done.**
 - This document authorises nothing.
 - It adds no production code and grants no operational authority.
 - It does not start PRAXIS Phase 1 or 2.
@@ -219,3 +219,48 @@ Each fix was detected by exactly its own gap test, and by nothing else in `test_
 | D6 | Observer identity and independence | Not a component of the system under test | PE-8 |
 | D7 | Whether to file C-F1 and C-F2 as review items on the Cathedral repository | Founder's call. Nothing has been filed. | — |
 | D8 | Who authorises a crash-reconciliation entry (PE-9) | The freshness authority's burn record; a human for `DIVERGED` | PE-9 |
+
+## 9. Ratification and step 2 result
+
+**Ratification (2026-12-09).** Ryan replied "I ratify" to a request to ratify D1–D8 or B20. It is recorded as ratifying **D1–D8 as recommended in §8**. Three limits on that reading:
+- **B20 is not treated as ratified.** It changes PR #10's interface, which the mandate requires to be explicit.
+- **D7** carries no recommendation and **authorises no filing** on the Cathedral repository.
+- **D1** ratifies the *choice* of Ed25519. Installing a dependency for it is a separate approval, not given.
+
+**Step 2 (approved the same day).**
+- The specimen is a **new** module, `protected_effect_model.py`, with tests in `test_protected_effect_model.py`.
+- `resurrection_model.py` was not extended, contrary to the wording of §7. It stays unchanged as the TASK 006 baseline: its three-mode threat table and its `SpecificationGapTests` are the record the specification argues from.
+- The new specimen is standard library only, uses HMAC as the stand-in, and holds **no authority**.
+
+| Control | TASK 006 baseline | Step 2 specimen |
+|---|---|---|
+| NC-1 re-serialised proposal | not modelled (dict input) | refused: `malformed_proposal` (exact canonical bytes) |
+| NC-2 caller digest, epoch, time or flag | caller epoch accepted in `caller` mode | no such parameter; the signature is pinned by test |
+| NC-3 owner binding | **gap**: commits on both owners | `binding_mismatch`, for both the grant field and the proposal field |
+| NC-4 owner cannot mint | not demonstrable | **still not demonstrable**: HMAC (D1 dependency pending) |
+| NC-5 unknown key id | n/a | `unknown_issuer_key` |
+| NC-6 malformed or wrong types | **gap**: `bool` and `float` commit; uncontrolled exceptions | all refused with `malformed_proposal` / `malformed_grant` |
+| NC-13 forged exact retry | **gap**: `ALREADY_COMMITTED` | `grant_signature_invalid` |
+| NC-14 crash after burn | safe but permanently not live | `reconcile()` → `spent_no_effect`; grant never reused; **live again** |
+| NC-16 authority unreachable | uncontrolled `FileNotFoundError` | `authority_unreachable` |
+| NC-17 stale precondition | not modelled | `precondition_mismatch` |
+| NC-18 H6 | not modelled | `audit()` reports unrecorded and unobserved effects |
+| NC-19 lost acknowledgement | not modelled | not re-dispatched even on a non-idempotent target; the Observer detects a duplicate |
+| NC-20 C13 | resurrected, effect twice | **still not prevented** (PE-10). Absorbed by an idempotent target; on a non-idempotent target, detected only by the Observer (`DIVERGED`) |
+| NC-21 authority deleted, then genesis | **gap**: effect twice | `authority_unreachable`, then `authority_mismatch` after re-genesis |
+| Restore + reconcile | n/a | `DIVERGED`: reconciliation does not legitimise a restore after a real effect |
+
+**Tests and mutation.** 27 tests. 20 mutants, each removing one protection: **18 of 20 killed at first**. The two survivors exposed missing tests:
+- **M3:** the owner binding via the grant field;
+- **M9:** the local consumed mirror when the authority's burns are lost.
+
+Both were added; **20 of 20 killed** (`integration_001/task012_mutations.py`, `evidence/task012-mutations.txt`).
+
+**Defect found in my own first draft and fixed before any test ran.** `reconcile()` re-dispatched pending outbox rows without asking the Observer, which PE-9 forbids. A crash between the effect and the outbox update would then have doubled the effect on a non-idempotent target. The M16 mutant reinstates that code and is killed.
+
+**What remains unestablished.**
+- NC-4 (HMAC, D1).
+- Any custody property of the Authority or the Observer (B6, D2, D6).
+- C13 prevention.
+- Refinement against a formal model (B23, in progress).
+

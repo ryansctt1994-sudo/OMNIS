@@ -414,9 +414,10 @@
       "omnis_applicability": "Any protected-effect design with an independent freshness store (TASK 012 PE-5)",
       "evidence": [
         "foundation/test_resurrection.py SpecificationGapTests.test_missing_authority_recreated_as_genesis_gap",
-        "foundation/PROTECTED_EFFECT_SPEC_012.md PE-5, NC-21"
+        "foundation/PROTECTED_EFFECT_SPEC_012.md PE-5, NC-21",
+        "foundation/test_protected_effect_model.py FreshnessAndSingleUse.test_nc21_deleted_authority_is_not_recreated_as_genesis"
       ],
-      "resolution": "OPEN: specified (explicit genesis); not implemented; the model is a test specimen",
+      "resolution": "OPEN for resurrection_model (baseline, unchanged by design). ADDRESSED in the step 2 specimen protected_effect_model: explicit genesis plus owner-authority pairing (test_protected_effect_model NC-21; mutant M17 killed). Synthetic only; no production code.",
       "note": "Cheaper than C13: needs deletion, not a consistent old state."
     }
   ]
