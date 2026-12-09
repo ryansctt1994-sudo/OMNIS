@@ -435,6 +435,22 @@
       ],
       "resolution": "OPEN: PE-F1 fixed in PR #15 (unmerged); PE-F2 to PE-F4 pinned there; fix reported as local Batch 006 (not in repository)",
       "note": "Missed by the step 2 mutation set (20/20 killed), which had no mutants on these paths."
+    },
+    {
+      "id": "CX-EARLY-EXIT",
+      "title": "Over-limit memory stimulus: worker exits early without its report",
+      "original_project": "OMNIS WEAVER",
+      "source_version": "61e321b (default runner, suite step)",
+      "expected_behavior": "Reporter finishes",
+      "actual_behavior": "worker_exited after 0.51 s; oom 56, oom_kill 4, CPU 0.087 s, reclaim 0, cleanup confirmed; INCONCLUSIVE (reporter did not finish)",
+      "reproduction_status": "OBSERVED_ONCE",
+      "omnis_applicability": "WEAVER containment acceptance",
+      "evidence": [
+        "foundation/WEAVER_ORACLE_003.md §6.9",
+        "foundation/integration_001/evidence/ci-job-148064531341-regression-61e321b-FAILED.log"
+      ],
+      "resolution": "OPEN (B1); cause not established; distinct from CX-STALL",
+      "note": "Hypothesis only: the OOM killer selected the reporting process. Not counted as a stall."
     }
   ]
 }

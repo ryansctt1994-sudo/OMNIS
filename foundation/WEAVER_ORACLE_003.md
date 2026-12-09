@@ -239,3 +239,26 @@ B1 stays open. Its scope is widened from "default runner" to "both runners".
 
 **Addendum: later heads `c492950`, `77e8722`, `448aff8`** (logs retained and read). All six jobs pass, and all 12 memory executions PASS. **Running tally: 60 executions, 57 PASS, 3 INCONCLUSIVE** (default runner 28/30, reference host 29/30). Passing heads do not resolve an intermittent stall. `5ca711e`: 4 more PASS, giving **64 executions: 61 PASS, 3 INCONCLUSIVE**.
 
+### 6.9 A fourth INCONCLUSIVE, of a different kind, at `61e321b` (TESTED from the retained log)
+
+- **Job:** regression 148064531341 (default runner), **red**. Reference host 148064531409 is green: 438/438, census PASS, memory PASS twice.
+- **Where:** the suite step. The report step's execution in the same job passed. The census FAIL in that job only reports the suite's FAILED result.
+- **Verdict:** `stimulus: reporter did not finish; enforcement evidence retained`.
+
+**This is not a stall.** It must not be counted with stalls 1–3:
+
+| | Stalls 1–3 | `61e321b` |
+|---|---|---|
+| Outcome | `deadline_exceeded` after 20.8–29.9 s | **`worker_exited` after 0.51 s** |
+| `oom` / `oom_kill` | 18,260–42,682 / 1 | 56 / **4** |
+| CPU used; throttled periods | 4.1–6.1 s; 200 | 0.087 s; 5 |
+| Full memory pressure | 1.15–1.74 s | 2.2 ms |
+| Reclaim counters | 0 | 0 |
+| Cleanup | confirmed in 1 of 3 | confirmed |
+
+The worker exited, without its final report, half a second into a run that normally takes about 1.7 s, after four OOM kills. One possible reading is that the OOM killer selected the reporting process along with the over-limit children. That is a **hypothesis, not established**; the retained counters cannot tell which process was killed. The closest earlier event is the `6de6aa5` diagnostic-control INCONCLUSIVE (`worker_exited` after an OOM kill), but that was a different test.
+
+The oracle classified it correctly: missing evidence is INCONCLUSIVE, never PASS. No criterion, deadline or quota was changed.
+
+**Running tally, `01b8d82` through `61e321b`: 76 executions, 72 PASS, 4 INCONCLUSIVE.** That is three deadline stalls and one early exit. Default runner 31/34, reference host 33/34. Exploratory observations, not a reliability estimate.
+

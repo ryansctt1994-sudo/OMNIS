@@ -8,7 +8,7 @@ Standing: **CANDIDATE_UNRATIFIED · W0 · O0 · HOLD.** Nothing here is ratified
 |---|---|---|---|
 | 001 Repository audit | Done, with blockers B7, B8, B15 and B16 | REPOSITORY_AUDIT_001.md | `c97fc3c` |
 | 002 Integration | Integrated head of #9–#13 built; CI green on it (`c97fc3c`) | INTEGRATION_DEPENDENCY_MAP.md, INTEGRATED_QUALIFICATION_REPORT.md | `b94be10`…`80b453c`, `c97fc3c`, `c4bb7b1` |
-| 003 WEAVER Oracle 003 | Instrument built and corrected. **Gate not consistently met:** an intermittent stall: **3 INCONCLUSIVE in 64** memory executions (`01b8d82`…`5ca711e`), two on the default runner and one on the reference host. One was in the suite step (job red); one was in the report step under a **green** job at `4eab47f`, a gate defect now corrected. No criterion was weakened. | WEAVER_ORACLE_003.md, CONTAINMENT_QUALIFICATION_PROTOCOL_001.md (PROPOSED + Amendment A), PROCESS_MODE_POLICY_001.md (PROPOSED) | `dce37ab`, `01b8d82`, `7284727`, `6de6aa5`, `7c53745` |
+| 003 WEAVER Oracle 003 | Instrument built and corrected. **Gate not consistently met:** an intermittent stall: **4 INCONCLUSIVE in 76** memory executions (`01b8d82`…`61e321b`: three deadline stalls and one 0.5 s early exit at `61e321b`, a different mode; WEAVER_ORACLE_003 §6.9), two on the default runner and one on the reference host. One was in the suite step (job red); one was in the report step under a **green** job at `4eab47f`, a gate defect now corrected. No criterion was weakened. | WEAVER_ORACLE_003.md, CONTAINMENT_QUALIFICATION_PROTOCOL_001.md (PROPOSED + Amendment A), PROCESS_MODE_POLICY_001.md (PROPOSED) | `dce37ab`, `01b8d82`, `7284727`, `6de6aa5`, `7c53745` |
 | 004 CHRONICLE continuity | Prefix-consistency verifier plus the **C13 mandatory regression** (ledger chains and Evidence commitments). No rollback resistance is claimed. Authenticated identity is BLOCKED (B5). | CHRONICLE_CONTINUITY_004.md | `05bb451`, `7c53745` |
 | 005 GUARDIAN authority | Evaluated. OMNIS has no authenticated effects. Cathedral ADR-0001 inspected; findings C-F1 and C-F2. Rust runtime, GIE and Choir not located (B7). | GUARDIAN_AUTHORITY_005_006.md §2–3 | `7c53745` |
 | 006 Authority resurrection | 13 synthetic regressions × 3 freshness sources; the table of which threats need independent freshness | GUARDIAN_AUTHORITY_005_006.md §4 | `7c53745` |
@@ -17,7 +17,7 @@ Standing: **CANDIDATE_UNRATIFIED · W0 · O0 · HOLD.** Nothing here is ratified
 
 | Task | Status | Record |
 |---|---|---|
-| 009 Counterexample register | 30 records; nothing marked resolved without evidence; Lumen's ten and the Choir case NOT_LOCATED | COUNTEREXAMPLE_REGISTER.json |
+| 009 Counterexample register | 31 records; nothing marked resolved without evidence; Lumen's ten and the Choir case NOT_LOCATED | COUNTEREXAMPLE_REGISTER.json |
 | 007 SENTINEL evidence custody | Mutation score raised from 12/19 to 19/19 with 7 gap tests; 20,000-case fuzz raised nothing. Fabrication, selective reporting, replay and run independence pinned as limits. New finding S-F1: a non-discriminating control conforms (B20). OMNIS's own evidence: `TEST_EVIDENCE_MANIFEST.json`; all 20 retained CI logs byte-identical to GitHub's copies. | SENTINEL_CUSTODY_007.md, TEST_EVIDENCE_MANIFEST.json |
 | 007A SENTINEL control proposal | `inconclusive_control` and a declared-negative-control label specified with 11 test vectors (v1 column verified against the code). **Not implemented**: awaits B20. | SENTINEL_CONTROL_PROPOSAL_007A.md |
 | 008 LOGOS contracts | LOGOS is unimplemented; the contracts of the existing verifiers (strict JSON, receipts, Evidence gate, PRAXIS arm D) are stated and tested (20 tests). Findings: L-F1 self-declared V5 provenance (B21), L-F2 locator aliases, L-F3 late surrogate error. The ten Lumen counterexamples are still not located (Drive and Dropbox searched). WX-CJSON-1 profile-registry migration proposed (B10). | LOGOS_CONTRACTS_008.md |
@@ -49,6 +49,9 @@ Standing: **CANDIDATE_UNRATIFIED · W0 · O0 · HOLD.** Nothing here is ratified
 | `77e8722` | same | same |
 | `448aff8` | same | same |
 | `5ca711e` | 409 discovered, 399 passed, 10 skipped; census PASS; memory PASS twice | 409/409; census PASS; memory PASS twice |
+| `6537422` | 436 discovered, 426 passed, 10 skipped; census PASS; memory PASS twice | 436/436; census PASS; memory PASS twice |
+| `c6b9c6a` | 438 discovered, 428 passed, 10 skipped; census PASS; memory PASS twice | 438/438; census PASS; memory PASS twice |
+| `61e321b` | **FAILED**: the suite step's memory execution was **INCONCLUSIVE** (an early exit after 0.51 s with four OOM kills; not a stall; §6.9). The report step passed. | 438/438; census PASS; memory PASS twice |
 
 All job logs are kept in `integration_001/evidence/`.
 

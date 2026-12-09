@@ -106,3 +106,5 @@ What is still not shown:
 - a second, independently administered host;
 - the cause of the intermittent over-limit stall;
 - anything about workloads beyond these synthetic probes.
+
+Later heads: `5ca711e`, `6537422` and `c6b9c6a` pass on both runners. At `61e321b` the regression job failed with an INCONCLUSIVE suite-step memory execution: an **early exit**, not a stall (WEAVER_ORACLE_003.md §6.9). The reference host passed. **Running tally: 76 executions, 72 PASS, 4 INCONCLUSIVE.**
