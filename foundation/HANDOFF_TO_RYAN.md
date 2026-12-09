@@ -33,6 +33,7 @@ Standing: **CANDIDATE_UNRATIFIED · W0 · O0 · HOLD.** Nothing here is ratified
 | `7c53745` | 338 discovered, 328 passed, 10 skipped (diagnostic control PASS) | 338/338 |
 | `4eab47f` | pass (docs only) | pass |
 | `49389a7` | 338 discovered, 328 passed, 10 skipped | 338/338 |
+| `7b32dda` | 347 discovered, 337 passed, 10 skipped; suite census PASS | 347/347; census PASS with no skips |
 
 All job logs are kept in `integration_001/evidence/`.
 

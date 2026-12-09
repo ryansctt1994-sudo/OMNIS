@@ -61,6 +61,24 @@ Two observations. These are exploratory single runs, not campaign trials:
 - The over-limit peak equals `memory.max` exactly in all four runs. The oracle accepts `peak <= limit`, so the bound is met with no margin, as the kernel's limit implies.
 - The `max` and `oom` event deltas vary severalfold between runs, from 183 to 340 and from 7 to 15, while `oom_kill` is always 4. No liveness stall occurred in these runs, so they do not reproduce #10's red job.
 
+### 4.1 Later heads of PR #14 (TESTED)
+
+Each later head's full record is in WEAVER_ORACLE_003.md §6 and HANDOFF_TO_RYAN.md. This table covers only the two most recent heads, which this section had not yet recorded.
+
+| Head | Regression (default runner) | Reference host | Suite census (new at `7b32dda`) | Oracle 003 memory verdict |
+|---|---|---|---|---|
+| `49389a7` (147945307991 / 147945308251) | 338 discovered, 328 passed, 10 skipped | 338/338 | not yet present | PASS on both |
+| `7b32dda` (147951336776 / 147951336719) | 347 discovered, 337 passed, 10 skipped | 347/347 | **PASS** on both: 10 policy skips (bubblewrap unavailable) on the default runner; 0 skips with `--no-skips` on the reference host | PASS on both |
+
+Acceptance on the default runner at `7b32dda`:
+- **Aggregate containment:** 63/63 PASS.
+- **Namespace isolation:** 5/14 executed, INCONCLUSIVE, because bubblewrap is unavailable on this runner, as at every earlier head.
+- **Combined containment:** INCONCLUSIVE, for the same reason.
+
+The reference host passes all three groups.
+
+Raw logs: `integration_001/evidence/ci-job-1479453079*-49389a7.log`, `ci-job-14795133671*-7b32dda.log`, `ci-job-14795133677*-7b32dda.log`.
+
 ## 5. Qualification status
 
 | Property | Status |
