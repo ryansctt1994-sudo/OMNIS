@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>OMNIS Mythos Laboratory</title>
-<meta name="claude:search" content="Nine live experiments where mythology meets mathematics: a hand-cranked Antikythera mechanism with its Metonic and Saros spirals, a spiral of stacked musical fifths you can listen to, sand settling on a vibrating Chladni plate, a chart showing that ancient calendar cycles such as the Metonic and Saros sit on the frontier of best possible approximations, a generator of the geometric hallucination patterns the visual cortex produces, a sunflower seed spiral with an adjustable divergence angle, a digital-root wheel that shows why doubling skips 3, 6 and 9, two hundred oscillators falling into step under the Kuramoto model, and Turing reaction-diffusion growing spots and stripes. Sliders and presets drive each drawing.">
+<meta name="claude:search" content="Ten live experiments where mythology meets mathematics: a hand-cranked Antikythera mechanism with its Metonic and Saros spirals, a spiral of stacked musical fifths you can listen to, sand settling on a vibrating Chladni plate, a chart showing that ancient calendar cycles such as the Metonic and Saros sit on the frontier of best possible approximations, a generator of the geometric hallucination patterns the visual cortex produces, a sunflower seed spiral with an adjustable divergence angle, a digital-root wheel that shows why doubling skips 3, 6 and 9, two hundred oscillators falling into step under the Kuramoto model, and Turing reaction-diffusion growing spots and stripes, and a fractal coastline whose dimension is measured with shrinking rulers. Sliders and presets drive each drawing.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
@@ -39,7 +39,7 @@ td.n{text-align:right;white-space:nowrap}
     <h1>OMNIS Mythos Laboratory</h1>
     <p>Experiments where the sky, the eye, the seed head and the number wheel are run, not just described. Every drawing is computed live in this page.</p>
   </div>
-  <nav><a class="btn" href="index.html">Atlas</a><a class="btn" href="mysteries.html">Mysteries</a><a class="btn" href="frontier.html">Frontier</a><a class="btn" href="bestiary.html">Bestiary</a></nav>
+  <nav><a class="btn" href="index.html">Atlas</a><a class="btn" href="mysteries.html">Mysteries</a><a class="btn" href="cosmologies.html">Cosmologies</a><a class="btn" href="frontier.html">Frontier</a><a class="btn" href="bestiary.html">Bestiary</a></nav>
 </header>
 <nav class="tabs" aria-label="Experiments">
   <a class="btn" href="#cycles">Calendar cycles</a>
@@ -51,6 +51,7 @@ td.n{text-align:right;white-space:nowrap}
   <a class="btn" href="#chladni">Chladni plate</a>
   <a class="btn" href="#sync">Falling into step</a>
   <a class="btn" href="#turing">Turing patterns</a>
+  <a class="btn" href="#fractal">Coastline</a>
 </nav>
 
 <section class="exp" id="x-cycles">
@@ -193,6 +194,19 @@ td.n{text-align:right;white-space:nowrap}
     <div class="big" id="tubig"></div>
     <p class="readout" id="turead"></p>
     <p class="readout">Lanes. Evidence: the mathematics (Turing 1952; Pearson 1993), and reaction-diffusion patterns made in real chemical gels. Interpretation: that particular animal markings, such as zebrafish stripes and digit spacing, arise this way, which is supported for some cases and argued for others. Speculation: that the same rule draws sacred ornament.</p>
+  </div>
+</section>
+<section class="exp" id="x-fractal">
+  <div class="fig" id="frfig"><canvas id="frcan" role="img" aria-label="A fractal coastline, and a log-log plot of its measured length against the ruler size"></canvas></div>
+  <div class="side">
+    <h2>How long is a coastline?</h2>
+    <p>Measure a coast with a shorter ruler and it gets longer, because the ruler now follows smaller bays. Richardson found the length grows as a power of the ruler; Mandelbrot read the power as a dimension between 1 (a smooth line) and 2 (a line so wrinkled it fills the page). Here the ruler is walked along the line live, and the dimension is read from the slope.</p>
+    <div class="ctl"><label for="frk">Line</label><select id="frk"><option value="koch">Koch curve (exact dimension known: calibration)</option><option value="coast">Random coastline</option></select></div>
+    <div class="ctl" id="frhc"><label for="frh">Wrinkle: the dimension the coast is built to have <span id="frhv"></span></label><input type="range" id="frh" min="1.05" max="1.6" step="0.01" value="1.25"></div>
+    <div class="row"><button class="btn primary" type="button" id="frgo">New coastline</button></div>
+    <div class="big" id="frbig"></div>
+    <p class="readout" id="frread"></p>
+    <p class="readout">Lanes. Evidence: the ruler method and the dimension (Richardson 1961; Mandelbrot 1967, Science); the Koch curve's dimension log 4 / log 3 is exact. Interpretation: that natural coasts, rivers, lungs and ferns are fractal over a limited range of scales, which holds approximately and only between a smallest and largest size. Interpretation: that some African village layouts and textiles were designed with self-similar scaling (Eglash 1999, African Fractals; argued from fieldwork and still debated). Speculation: that fractal self-similarity is the "as above, so below" of the hermetic tradition.</p>
   </div>
 </section>
 <footer class="foot">OMNIS Mythos Laboratory, Discovery Sweep 001 and Expeditions 002 and 003. For order without period, see the girih test in the <a href="mysteries.html#girih">Observatory of Mysteries</a>. Lanes as in the Atlas: what is computed here is evidence; what it is said to mean is marked as interpretation or speculation.</footer>
@@ -590,8 +604,60 @@ $("tucan").addEventListener("click", e => {
   if (x >= 0 && y >= 0 && x < TN && y < TN) { tuSeed(x, y, 4); if (!anim) turing(false); }
 });
 
+/* ---------- fractal coastline ---------- */
+let frPts = null, frSeed = 3;
+function kochPts(n) { let p = [[0, 0], [1, 0]]; for (let k = 0; k < n; k++) { const q = []; for (let i = 0; i < p.length - 1; i++) { const [ax, ay] = p[i], [bx, by] = p[i + 1], dx = (bx - ax) / 3, dy = (by - ay) / 3, c = Math.cos(Math.PI / 3), s = Math.sin(Math.PI / 3); q.push([ax, ay], [ax + dx, ay + dy], [ax + dx + dx * c + dy * s, ay + dy + dy * c - dx * s], [ax + 2 * dx, ay + 2 * dy]); } q.push(p[p.length - 1]); p = q; } return p; }
+function coastPts(D, levels, seed) {
+  // each midpoint pushed out by a fixed fraction a of its segment, to a random side:
+  // two pieces of length sqrt(1/4 + a^2) replace one, so the dimension is exactly ln 2 / -ln sqrt(1/4 + a^2)
+  let s = seed; const side = () => ((s = (s * 16807) % 2147483647) / 2147483647 < .5 ? -1 : 1);
+  const a = Math.sqrt(Math.pow(2, -2 / D) - .25);
+  let p = [[0, 0], [1, 0]];
+  for (let k = 0; k < levels; k++) { const q = []; for (let i = 0; i < p.length - 1; i++) { const [ax, ay] = p[i], [bx, by] = p[i + 1], d = side() * a; q.push(p[i], [(ax + bx) / 2 - (by - ay) * d, (ay + by) / 2 + (bx - ax) * d]); } q.push(p[p.length - 1]); p = q; }
+  return p;
+}
+function walk(p, eps) {
+  let n = 0, cx = p[0][0], cy = p[0][1], i = 1;
+  while (i < p.length) {
+    const [x, y] = p[i];
+    if (Math.hypot(x - cx, y - cy) < eps) { i++; continue; }
+    const [ax, ay] = p[i - 1], dx = x - ax, dy = y - ay, fx = ax - cx, fy = ay - cy, A = dx * dx + dy * dy, B = 2 * (fx * dx + fy * dy), Cc = fx * fx + fy * fy - eps * eps, t = (-B + Math.sqrt(Math.max(0, B * B - 4 * A * Cc))) / (2 * A);
+    cx = ax + t * dx; cy = ay + t * dy; n++;
+  }
+  return n * eps + Math.hypot(p[p.length - 1][0] - cx, p[p.length - 1][1] - cy);
+}
+function fractal(fresh) {
+  const kind = $("frk").value, H = +$("frh").value; $("frhv").textContent = H.toFixed(2); $("frhc").hidden = kind === "koch";
+  if (fresh === true) frSeed += 1;
+  frPts = kind === "koch" ? kochPts(7) : coastPts(H, 13, frSeed * 7919);
+  const cv = $("frcan"), {w, h, r} = fit(cv), ctx = cv.getContext("2d");
+  ctx.fillStyle = css("--bg"); ctx.fillRect(0, 0, w, h);
+  const top = h * .55, xs = frPts.map(p => p[0]), ys = frPts.map(p => p[1]), mnx = Math.min(...xs), mxx = Math.max(...xs), mny = Math.min(...ys), mxy = Math.max(...ys);
+  const sc = Math.min((w - 40 * r) / (mxx - mnx), (top - 30 * r) / ((mxy - mny) || 1)), ox = (w - sc * (mxx - mnx)) / 2, oy = 15 * r + ((top - 30 * r) - sc * (mxy - mny)) / 2;
+  ctx.strokeStyle = css("--brass"); ctx.lineWidth = 1.2 * r; ctx.beginPath();
+  frPts.forEach(([x, y], i) => { const X = ox + (x - mnx) * sc, Y = oy + (mxy - y) * sc; i ? ctx.lineTo(X, Y) : ctx.moveTo(X, Y); }); ctx.stroke();
+  const eps = [], L = []; for (let k = 0; k < 9; k++) { const e = Math.pow(3, -1.5 - k * .5); eps.push(e); L.push(walk(frPts, e)); }
+  const lx = eps.map(Math.log), ly = L.map(Math.log), mx = lx.reduce((a, b) => a + b) / lx.length, my = ly.reduce((a, b) => a + b) / ly.length;
+  const slope = lx.reduce((a, x, i) => a + (x - mx) * (ly[i] - my), 0) / lx.reduce((a, x) => a + (x - mx) ** 2, 0), D = 1 - slope;
+  const px0 = 60 * r, px1 = w - 20 * r, py0 = h - 30 * r, py1 = top + 25 * r, minx = Math.min(...lx), maxx = Math.max(...lx), miny = Math.min(...ly) - .1, maxy = Math.max(...ly) + .1;
+  const PX = x => px1 - (x - minx) / (maxx - minx) * (px1 - px0), PY = y => py0 - (y - miny) / (maxy - miny) * (py0 - py1);
+  ctx.strokeStyle = css("--rule"); ctx.lineWidth = r; ctx.strokeRect(px0, py1, px1 - px0, py0 - py1);
+  ctx.strokeStyle = css("--in"); ctx.beginPath(); ctx.moveTo(PX(minx), PY(my + slope * (minx - mx))); ctx.lineTo(PX(maxx), PY(my + slope * (maxx - mx))); ctx.stroke();
+  ctx.fillStyle = css("--ink"); lx.forEach((x, i) => { ctx.beginPath(); ctx.arc(PX(x), PY(ly[i]), 3.5 * r, 0, 2 * Math.PI); ctx.fill(); });
+  ctx.fillStyle = css("--soft"); ctx.font = `${12 * r}px "IBM Plex Sans",sans-serif`;
+  ctx.fillText("measured length (log) as the ruler shrinks to the right", px0, py1 - 6 * r);
+  const theory = kind === "koch" ? Math.log(4) / Math.log(3) : H;
+  $("frbig").textContent = `Dimension ${D.toFixed(3)}`;
+  $("frread").textContent = kind === "koch"
+    ? `Exact value log 4 / log 3 = ${theory.toFixed(4)}. The ruler method recovers it to ${Math.abs(D - theory).toFixed(3)}, which is the method's own error. Each ruler a third shorter makes the curve ${Math.pow(4 / 3, 1).toFixed(3)} times longer.`
+    : `Built to have dimension ${theory.toFixed(2)}; the rulers measure ${D.toFixed(3)}. Mandelbrot read Richardson\'s data for the west coast of Britain as about 1.25, and a smooth coast such as South Africa\'s as about 1.02. Every new coastline differs in shape but shares the dimension.`;
+}
+$("frk").addEventListener("input", () => fractal(false));
+$("frh").addEventListener("input", () => fractal(false));
+$("frgo").addEventListener("click", () => fractal(true));
+
 /* ---------- routing ---------- */
-const DRAW = {cycles, form, phyllotaxis: phyllo, numbers, antikythera, fifths, chladni: () => chladni(false), sync: () => sync(false), turing: () => turing(false)};
+const DRAW = {cycles, form, phyllotaxis: phyllo, numbers, antikythera, fifths, chladni: () => chladni(false), sync: () => sync(false), turing: () => turing(false), fractal: () => fractal(false)};
 function route() {
   stopAnim();
   const h = (location.hash || "#cycles").slice(1), key = DRAW[h] ? h : "cycles";
@@ -604,7 +670,7 @@ function route() {
 let current = route();
 window.addEventListener("hashchange", () => { current = route(); });
 const ro = new ResizeObserver(() => { if (current !== "sync" && current !== "turing") DRAW[current](); });
-for (const id of ["cyfig", "nsvg", "pcan", "fseen", "aksvg", "ffsvg", "chcan"]) ro.observe($(id));
+for (const id of ["cyfig", "nsvg", "pcan", "fseen", "aksvg", "ffsvg", "chcan", "frcan"]) ro.observe($(id));
 }
 </script>
 </body>

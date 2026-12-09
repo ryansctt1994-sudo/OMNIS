@@ -43,6 +43,7 @@ textarea{font:inherit;font-size:15px;color:var(--ink);background:var(--deep);bor
 .cap{position:absolute;left:12px;top:10px;font-size:14px;color:var(--soft);background:color-mix(in srgb,var(--bg) 75%,transparent);padding:2px 8px;border-radius:6px;pointer-events:none}
 @media(max-width:860px){.exp.on{grid-template-columns:minmax(0,1fr)}.exp .fig{border-right:0;min-height:92vw}.fig.flow{min-height:0}.fig.square{position:relative;max-height:none;width:100%}}
 @media(max-width:520px){.two{grid-template-columns:1fr}}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -51,7 +52,7 @@ textarea{font:inherit;font-size:15px;color:var(--ink);background:var(--deep);bor
     <h1>Observatory of Mysteries</h1>
     <p>Five questions the verification pass left open, each made into an instrument. Change the variables, see what each explanation needs to be true, and see why scholars disagree. The seat of the verdict stays empty until the evidence fills it.</p>
   </div>
-  <nav><a class="btn" href="index.html">Atlas</a><a class="btn" href="lab.html">Laboratory</a><a class="btn" href="frontier.html">Frontier</a><a class="btn" href="bestiary.html">Bestiary</a></nav>
+  <nav><a class="btn" href="index.html">Atlas</a><a class="btn" href="lab.html">Laboratory</a><a class="btn" href="cosmologies.html">Cosmologies</a><a class="btn" href="frontier.html">Frontier</a><a class="btn" href="bestiary.html">Bestiary</a></nav>
 </header>
 <nav class="tabs" aria-label="Investigations">
   <a class="btn" href="#girih">The geometry mystery</a>
@@ -152,6 +153,10 @@ textarea{font:inherit;font-size:15px;color:var(--ink);background:var(--deep);bor
     <div class="ctl"><label for="vtext">Test your own text: paste a few thousand words in any language written in Latin letters</label><textarea id="vtext" placeholder="Paste text here"></textarea></div>
     <div class="row"><button class="btn primary" type="button" id="vgo">Measure it</button><span class="readout" id="vmsg" aria-live="polite"></span></div>
     <p class="readout">The manuscript's first lines, in the EVA transliteration (ZL file, voynich.nu): <span class="vx" id="vex"></span></p>
+    <h3>Cipher test: can a known procedure make text like this?</h3>
+    <p class="readout">Caesar's Latin, turned into cipher text seven ways by <code>tools/cipher_lab.py</code>, each with 20 random keys, and measured the same way. Ranges run over the keys. Gold marks a measure that lands near the Voynich value.</p>
+    <div class="scroll"><table><thead><tr><th>Procedure</th><th class="n">Next letter</th><th class="n">Word</th><th class="n">Rigidity</th><th class="n">Repeats ‰</th><th class="n">Used once</th></tr></thead><tbody id="ctab"></tbody></table></div>
+    <p class="readout" id="cread"></p>
   </div>
   <div class="side">
     <h2>What kind of text is the Voynich manuscript?</h2>
@@ -161,8 +166,8 @@ textarea{font:inherit;font-size:15px;color:var(--ink);background:var(--deep);bor
     <h3>The possibilities</h3>
     <ul class="poss">
       <li><span class="dot l-interpretation"></span><span><b>A natural language in an unknown script.</b> Its word frequencies follow Zipf's law like a language, and its keywords cluster by section. <span class="s">Montemurro and Zanette 2013, PLoS ONE</span></span></li>
-      <li><span class="dot l-speculation"></span><span><b>A verbose cipher.</b> Each plain letter written as several glyphs. That would make the next glyph predictable and fix glyphs to word positions, which is just what the table shows. <span class="s">OMNIS reading of the numbers; to be tested</span></span></li>
-      <li><span class="dot l-speculation"></span><span><b>Meaningless text made by a procedure.</b> A grille or table could make word-like strings with strict positions. <span class="s">A hoax hypothesis; sources not opened this pass</span></span></li>
+      <li><span class="dot l-speculation"></span><span><b>A verbose cipher.</b> Each plain letter written as several glyphs. Tested below: it makes the next glyph as predictable as the Voynich's and fixes glyphs to positions, but it doubles the word length, and it never makes doubled words. <span class="s">tools/cipher_lab.py (computed)</span></span></li>
+      <li><span class="dot l-speculation"></span><span><b>Meaningless text made by a procedure.</b> A grille or table makes word-like strings of the right length, but from a small stock of words, used over and over: almost no word appears once, against 72% in the Voynich. <span class="s">tools/cipher_lab.py (computed); Rugg 2004 proposed the method; source not opened</span></span></li>
     </ul>
     <p class="readout"><b>What would decide it:</b> a reading that holds across sections, or a generating procedure that reproduces all these statistics at once, including the doubled words.</p>
     <div class="seat" data-seat></div>
@@ -172,13 +177,13 @@ textarea{font:inherit;font-size:15px;color:var(--ink);background:var(--deep);bor
 
 <!-- 5. ACOUSTIC TEMPLE -->
 <section class="exp" id="x-temple">
-  <div class="fig flow"><svg id="tsvg" viewBox="0 0 640 360" role="img" aria-label="Resonant frequencies of the chamber, with the voice range marked"></svg></div>
+  <div class="fig flow"><svg id="tsvg" viewBox="0 0 640 360" role="img" aria-label="Resonant frequencies of the chamber, with the measured Hypogeum peaks for comparison"></svg></div>
   <div class="side">
     <h2>Was the Hypogeum tuned?</h2>
-    <p>Visitors to Malta's Ħal Saflieni Hypogeum, a Neolithic underground burial complex, report a deep resonance near 110 Hz in the "Oracle Room", inside the range of a low male voice. Wolfe, Swanson and Till (2020) argue that its peaks are evenly spaced and that several chambers were shaped together to make them. What shape gives evenly spaced peaks?</p>
+    <p>Malta's Ħal Saflieni Hypogeum is a Neolithic underground burial complex. Popular accounts speak of a resonance near 110 Hz in the "Oracle Room". The measurements in print find something else: earlier studies report resonances at 70 and 82 Hz, and Wolfe, Swanson and Till (2020) measure nine prominent peaks from 37 to 93 Hz. Each step between their peaks is close to a musical whole tone (a ratio of 9:8 or 10:9). They argue that the builders shaped several chambers together to make this. Can an ordinary shape do it, and how likely is it by chance?</p>
     <div class="ctl"><label for="tshape">Shape of the space</label><select id="tshape">
-      <option value="box">Chamber: a box of three dimensions</option><option value="tube">Passage: one long dimension, closed at both ends</option><option value="helm">Niche and chamber: a Helmholtz resonator</option></select></div>
-    <div class="two" id="tbox">
+      <option value="meas">Measured: the nine peaks of Wolfe, Swanson and Till 2020</option><option value="box">Chamber: a box of three dimensions</option><option value="tube">Passage: one long dimension, closed at both ends</option><option value="helm">Niche and chamber: a Helmholtz resonator</option></select></div>
+    <div class="two" id="tbox" hidden>
       <div class="ctl"><label for="tl">Length <span id="tlv"></span></label><input type="range" id="tl" min="1" max="12" step="0.05" value="4.6"></div>
       <div class="ctl"><label for="tw">Width <span id="twv"></span></label><input type="range" id="tw" min="1" max="12" step="0.05" value="3.1"></div>
       <div class="ctl"><label for="th">Height <span id="thv"></span></label><input type="range" id="th" min="1" max="6" step="0.05" value="2.4"></div>
@@ -188,16 +193,24 @@ textarea{font:inherit;font-size:15px;color:var(--ink);background:var(--deep);bor
       <div class="ctl"><label for="ta">Opening area <span id="tav"></span></label><input type="range" id="ta" min="0.05" max="2" step="0.01" value="0.5"></div>
       <div class="ctl"><label for="tn">Opening depth <span id="tnv"></span></label><input type="range" id="tn" min="0.1" max="2" step="0.05" value="0.6"></div>
     </div>
-    <div class="row"><button class="btn primary" type="button" id="tplay">Sound the mode nearest 110 Hz</button></div>
+    <div class="row"><button class="btn primary" type="button" id="tplay">Play the first nine pitches</button></div>
+    <p class="readout" id="taudio">Played two octaves up so small speakers can sound them; the ratios between them are unchanged.</p>
     <div class="big" id="tbig"></div>
     <p class="readout" id="tread"></p>
+    <h3>Chance test</h3>
+    <p class="readout">Scatter some number of random peaks between 37.2 and 92.5 Hz, then pick the seven that sit nearest to an even whole-tone ladder between those two ends, as an analyst choosing "prominent" peaks could. How often is the picked set as even as the measured one?</p>
+    <div class="ctl"><label for="tk">Candidate peaks in the band <span id="tkv"></span></label><input type="range" id="tk" min="9" max="50" step="1" value="20"></div>
+    <div class="big" id="tchance"></div>
+    <p class="readout" id="tchread"></p>
     <h3>The possibilities</h3>
     <ul class="poss">
-      <li><span class="dot l-interpretation"></span><span><b>Shaped on purpose.</b> The builders tuned several walls and chambers together. <span class="s">Wolfe, Swanson, Till 2020, JAS Reports</span></span></li>
-      <li><span class="dot l-interpretation"></span><span><b>A by-product of carving.</b> Any chamber of that size rings low; the builders cut it for burial and ritual, and the sound came with the shape. <span class="s">OMNIS reading; the null hypothesis the study tests against</span></span></li>
-      <li><span class="dot l-speculation"></span><span><b>Made for altered states.</b> Sound near 110 Hz changes how the brain processes language. <span class="s">Debertolis et al.; not peer reviewed in a major journal</span></span></li>
+      <li><span class="dot l-interpretation"></span><span><b>Shaped on purpose.</b> The builders tuned several walls and chambers together, and the whole-tone spacing may have mattered to them. <span class="s">Wolfe, Swanson, Till 2020, JAS Reports (read: arXiv 2010.13697)</span></span></li>
+      <li><span class="dot l-interpretation"></span><span><b>Chosen by the eye.</b> A cave has many weak peaks; picking the "prominent" ones can find an even scale in a crowded spectrum. <span class="s">The chance test on this page; the selection question the study must answer</span></span></li>
+      <li><span class="dot l-interpretation"></span><span><b>A by-product of carving.</b> Chambers of similar size ring at similar low pitches; the builders cut them for burial and ritual, and the sound came with the shape. <span class="s">OMNIS reading; the null hypothesis</span></span></li>
+      <li><span class="dot l-speculation"></span><span><b>Made for altered states at 110 Hz.</b> <span class="s">Popular accounts; the earlier measurements Wolfe et al. cite report 70 and 82 Hz, not 110</span></span></li>
     </ul>
-    <p class="readout"><b>What the instrument shows:</b> a box rings at a crowded, uneven set of pitches. One long dimension rings in an even ladder, the harmonic series. Evenly spaced peaks therefore point to one dominant long path through the space, or a deliberate match between dimensions.</p>
+    <p class="readout"><b>What the instrument shows:</b> no single simple shape gives the measured pattern. A box rings at crowded, uneven pitches. A long passage gives the harmonic series, whose steps are equal in Hz, so its ratios shrink (2:1, 3:2, 4:3…); it is whole-tone-like only around its 8th to 10th harmonics. The measured peaks are equal in ratio instead: an equal-ratio ladder fits them four times better than an equal-step one. Whether that is design or selection turns on how many peaks the full spectrum holds, which is what would decide it.</p>
+    <p class="readout"><b>Corrected in Expedition 004.</b> Expedition 003 read "evenly spaced" as equal steps in Hz and pointed to one long dimension. Reading the paper showed the spacing is equal in ratio. The earlier text is kept in the Atlas.</p>
     <div class="seat" data-seat></div>
     <p class="readout">Atlas: <a href="index.html#hal-saflieni">Ħal Saflieni</a> · <a href="index.html#chladni">Chladni figures</a> · <a href="index.html#convergent-scales">Convergent scales</a></p>
   </div>
@@ -395,7 +408,18 @@ document.querySelectorAll("[data-ny]").forEach(b => b.addEventListener("click", 
 $("nfit").addEventListener("click", () => { $("nlat").value = latFor(82, astro(+$("nyear").value), +$("nalt").value).toFixed(2); nebra(); });
 
 /* ---------- 4. voynich ---------- */
-const VOY = window.OMNIS_VOYNICH;
+const VOY = window.OMNIS_VOYNICH, CIPH = window.OMNIS_CIPHERS;
+const CNAME = {plain: "Plain Latin (no cipher)", substitution: "Letter for letter", verbose: "Verbose: each letter as 1-3 glyphs", "verbose-pos": "Verbose, by position in the word", lossy: "Verbose, after merging letters", abjad: "Latin without vowels", table: "Table and grille (meaningless)", "table-sticky": "Table, with deliberate doubling"};
+const CNEAR = {h2: .15, mean_word: 1, rigidity: .04, repeats: 3, hapax: .08};
+function ciphers() {
+  if (!CIPH) return;
+  const T = CIPH.target, cell = (r, k, d) => { const [a, b] = r[k], near = Math.abs(a - T[k]) <= CNEAR[k] || Math.abs(b - T[k]) <= CNEAR[k] || (a <= T[k] && T[k] <= b);
+    return `<td class="n${near ? " att" : ""}">${a.toFixed(d)}${b !== a ? "–" + b.toFixed(d) : ""}</td>`; };
+  $("ctab").innerHTML = `<tr><td class="att">Voynich (target)</td><td class="n att">${T.h2}</td><td class="n att">${T.mean_word}</td><td class="n att">${T.rigidity}</td><td class="n att">${T.repeats}</td><td class="n att">${T.hapax}</td></tr>` +
+    CIPH.rows.map(r => `<tr><td>${esc(CNAME[r.scheme] || r.scheme)}</td>${cell(r, "h2", 2)}${cell(r, "mean_word", 1)}${cell(r, "rigidity", 2)}${cell(r, "repeats", 1)}${cell(r, "hapax", 2)}</tr>`).join("");
+  const t = CIPH.tradeoff, hits = t.texts.reduce((a, x) => a + x.hits.length, 0), tried = t.texts.reduce((a, x) => a + x.tried, 0);
+  $("cread").textContent = `No procedure matches all five. Shorter verbose ciphers, with some letters as one glyph and some as two, were tried ${tried} times on Latin, Italian and English: ${hits} reached the Voynich's predictability (${t.h2_max} bits or less) while keeping words to ${t.len_max} glyphs or fewer, and ${hits === 1 ? "that one misses" : "those miss"} the rigidity and the doubled words. The doubled words and the rich vocabulary together are the hardest pair to reproduce: a cipher of real text keeps its vocabulary but never doubles, and a table doubles only if told to, with a tiny vocabulary.`;
+}
 let vrows = VOY.rows.filter(r => r.key !== "voynich-a" && r.key !== "voynich-b").slice();
 function measure(words) {
   words = words.slice(0, 30000);
@@ -416,6 +440,7 @@ function measure(words) {
   return {words: words.length, h2: H(pair) - H(single), mean_word: words.reduce((a, w) => a + w.length, 0) / words.length, zipf: num / den, rigidity: rig / total, repeats: rep / words.length * 1000};
 }
 function voynich() {
+  ciphers();
   const vy = VOY.rows.find(r => r.key === "voynich-eva"), langs = VOY.rows.filter(r => !r.key.startsWith("voynich"));
   const svg = $("vsvg"), x0 = 220, x1 = 620, max = 3.6, X = v => x0 + v / max * (x1 - x0);
   let o = `<text x="${x0}" y="20" font-size="14">How unpredictable the next letter is (bits); lower is more predictable</text>`;
@@ -442,43 +467,71 @@ $("vgo").addEventListener("click", () => {
 });
 
 /* ---------- 5. acoustic temple ---------- */
-const C = 343;
+const C = 343, WOLFE = [37.2, 41.0, 46.1, 50.4, 57.1, 64.3, 72.7, 81.8, 92.5];
 let tmodes = [];
+const cvOf = xs => { const m = xs.reduce((a, b) => a + b, 0) / xs.length; return Math.sqrt(xs.reduce((a, x) => a + (x - m) ** 2, 0) / xs.length) / m; };
+const spacing = fs => ({hz: cvOf(fs.slice(1).map((f, i) => f - fs[i])), ratio: cvOf(fs.slice(1).map((f, i) => Math.log(f / fs[i])))});
+const TOBS = spacing(WOLFE);
+function chance(K, trials = 3000) {
+  const lo = Math.log(37.2), hi = Math.log(92.5), s = (hi - lo) / 8; let seed = 99, hit = 0, n = 0;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  for (let t = 0; t < trials; t++) {
+    const c = Array.from({length: K}, () => lo + rnd() * (hi - lo));
+    const p = [lo]; for (let k = 1; k < 8; k++) p.push(c.reduce((a, v) => Math.abs(v - (lo + k * s)) < Math.abs(a - (lo + k * s)) ? v : a, Infinity)); p.push(hi);
+    n++; if (p.slice(1).every((v, i) => v > p[i]) && cvOf(p.slice(1).map((v, i) => v - p[i])) <= TOBS.ratio) hit++;
+  }
+  return hit / n;
+}
 function temple() {
   const shape = $("tshape").value;
-  $("tbox").hidden = shape === "helm"; $("thelm").hidden = shape !== "helm";
+  $("tbox").hidden = shape === "helm" || shape === "meas"; $("thelm").hidden = shape !== "helm";
   $("tw").closest(".ctl").hidden = $("th").closest(".ctl").hidden = shape === "tube";
   const L = +$("tl").value, Wd = +$("tw").value, Hh = +$("th").value, V = +$("tv").value, A = +$("ta").value, N = +$("tn").value;
   $("tlv").textContent = L.toFixed(2) + " m"; $("twv").textContent = Wd.toFixed(2) + " m"; $("thv").textContent = Hh.toFixed(2) + " m";
   $("tvv").textContent = V + " m³"; $("tav").textContent = A.toFixed(2) + " m²"; $("tnv").textContent = N.toFixed(2) + " m";
-  const fmax = 500; let modes = [];
-  if (shape === "box") { for (let a = 0; a < 20; a++) for (let b = 0; b < 20; b++) for (let c = 0; c < 12; c++) { if (!a && !b && !c) continue; const f = C / 2 * Math.hypot(a / L, b / Wd, c / Hh); if (f <= fmax) modes.push(f); } }
+  const fmax = 200; let modes = [];
+  if (shape === "meas") modes = WOLFE.slice();
+  else if (shape === "box") { for (let a = 0; a < 20; a++) for (let b = 0; b < 20; b++) for (let c = 0; c < 12; c++) { if (!a && !b && !c) continue; const f = C / 2 * Math.hypot(a / L, b / Wd, c / Hh); if (f <= fmax) modes.push(f); } }
   else if (shape === "tube") { for (let n = 1; C * n / (2 * L) <= fmax; n++) modes.push(C * n / (2 * L)); }
   else { const r = Math.sqrt(A / Math.PI), Le = N + 1.7 * r; modes.push(C / (2 * Math.PI) * Math.sqrt(A / (V * Le))); }
   modes.sort((a, b) => a - b); tmodes = modes;
-  const distinct = modes.filter((f, i) => !i || f - modes[i - 1] > 0.5).slice(0, 8), gaps = distinct.slice(1).map((f, i) => f - distinct[i]);
-  const gm = gaps.reduce((a, b) => a + b, 0) / (gaps.length || 1), cv = gaps.length > 1 ? Math.sqrt(gaps.reduce((a, g) => a + (g - gm) ** 2, 0) / gaps.length) / gm : 0;
+  const distinct = modes.filter((f, i) => !i || f - modes[i - 1] > 3).slice(0, 9);
   const svg = $("tsvg"), x0 = 40, x1 = 620, X = f => x0 + f / fmax * (x1 - x0);
-  let o = `<rect x="${X(85)}" y="30" width="${X(180) - X(85)}" height="270" fill="var(--in)" opacity=".12"/><text x="${X(132)}" y="48" text-anchor="middle" font-size="12">low male voice</text>`;
-  o += `<rect x="${X(110)}" y="30" width="${X(114) - X(110)}" height="270" fill="var(--brass)" opacity=".5"/><text x="${X(112)}" y="318" text-anchor="middle" font-size="12" style="fill:var(--brass)">110–114 Hz</text>`;
-  for (let f = 0; f <= fmax; f += 50) o += `<text x="${X(f)}" y="345" text-anchor="middle" font-size="12">${f}</text>`;
-  const near = modes.reduce((a, f) => Math.abs(f - 110) < Math.abs(a - 110) ? f : a, Infinity);
-  for (const f of modes) o += `<line x1="${X(f)}" y1="${f === near ? 60 : 110}" x2="${X(f)}" y2="300" stroke="${f === near ? "var(--brass)" : "var(--ink)"}" stroke-width="${f === near ? 3 : 1.4}" opacity="${f === near ? 1 : .7}"/>`;
-  o += `<line x1="${x0}" y1="300" x2="${x1}" y2="300" stroke="var(--rule)"/><text x="${x0}" y="20" font-size="14">Resonant frequencies up to 500 Hz (each line is one mode)</text>`;
+  let o = `<rect x="${X(85)}" y="30" width="${X(180) - X(85)}" height="270" fill="var(--in)" opacity=".10"/><text x="${X(132)}" y="48" text-anchor="middle" font-size="12">low male voice</text>`;
+  o += `<rect x="${X(110)}" y="30" width="${X(114) - X(110)}" height="270" fill="var(--sp)" opacity=".35"/><text x="${X(112)}" y="66" text-anchor="middle" font-size="11" style="fill:var(--sp)">110–114 Hz (popular claim)</text>`;
+  for (let f = 0; f <= fmax; f += 25) o += `<text x="${X(f)}" y="345" text-anchor="middle" font-size="12">${f}</text>`;
+  for (const f of WOLFE) o += `<line x1="${X(f)}" y1="250" x2="${X(f)}" y2="300" stroke="var(--brass)" stroke-width="3"/>`;
+  o += `<text x="${X(37.2)}" y="242" font-size="11" style="fill:var(--brass)">measured (Wolfe et al. 2020)</text>`;
+  if (shape !== "meas") for (const f of modes) o += `<line x1="${X(f)}" y1="90" x2="${X(f)}" y2="230" stroke="var(--ink)" stroke-width="1.4" opacity=".75"/>`;
+  o += `<line x1="${x0}" y1="300" x2="${x1}" y2="300" stroke="var(--rule)"/><text x="${x0}" y="20" font-size="14">Resonant frequencies up to 200 Hz${shape === "meas" ? "" : ": model above, measured below"}</text>`;
   svg.innerHTML = o;
-  $("tbig").textContent = isFinite(near) ? `Nearest mode to 110 Hz: ${near.toFixed(1)} Hz` : "No mode below 500 Hz";
-  $("tread").textContent = shape === "helm"
-    ? `A Helmholtz resonator has one strong low pitch, set by the chamber's volume and the opening. To ring at 110 Hz with this opening it needs about ${(A / ((2 * Math.PI * 110 / C) ** 2 * (N + 1.7 * Math.sqrt(A / Math.PI)))).toFixed(1)} m³.`
-    : `${modes.length} modes below 500 Hz. The spacing of the first ${distinct.length} varies by ${(cv * 100).toFixed(0)}% (0% is a perfectly even ladder). ${shape === "tube" ? "One long dimension gives the harmonic series: perfectly even." : cv < 0.25 ? "Fairly even: one dimension dominates." : "Uneven: three dimensions compete."}`;
+  if (shape === "helm") {
+    $("tbig").textContent = `One pitch: ${modes[0].toFixed(1)} Hz`;
+    $("tread").textContent = `A Helmholtz resonator has one strong low pitch, set by the chamber's volume and the opening. It cannot make a scale on its own; nine such niches of graded sizes could.`;
+  } else {
+    const sp = distinct.length > 2 ? spacing(distinct) : {hz: 0, ratio: 0};
+    $("tbig").textContent = `Uneven by ${(sp.hz * 100).toFixed(0)}% in Hz, ${(sp.ratio * 100).toFixed(0)}% in ratio`;
+    const lead = shape === "meas" ? "The measured peaks: their steps grow from 3.8 to 10.7 Hz, but every step is a ratio between 1.09 and 1.13, close to a whole tone (1.12)."
+      : shape === "tube" ? "The harmonic series: perfectly even in Hz, so the ratio between neighbours shrinks as the pitch rises."
+      : "A box: three dimensions compete, and the pitches crowd together unevenly in both senses.";
+    $("tread").textContent = `${lead} First ${distinct.length} distinct pitches (closer than 3 Hz counts as one, about the smallest difference a listener notices). 0% would be a perfectly even ladder. The measured set: ${(TOBS.hz * 100).toFixed(0)}% in Hz, ${(TOBS.ratio * 100).toFixed(0)}% in ratio.`;
+  }
+  const K = +$("tk").value; $("tkv").textContent = K;
+  const p = chance(K);
+  $("tchance").textContent = p < 0.001 ? "Under 1 in 1000" : `${(p * 100).toFixed(1)}% of random spectra`;
+  $("tchread").textContent = `With ${K} candidate peaks between 37 and 93 Hz, an analyst could pick a set as even as the measured one ${p < 0.001 ? "almost never" : `in about ${(p * 100).toFixed(1)}% of random spectra`}. With 20 or fewer the even scale is hard to get by chance; with 40 or more it becomes common. Counting every local peak in the published spectrum would decide which world we are in.`;
 }
-for (const id of ["tshape", "tl", "tw", "th", "tv", "ta", "tn"]) $(id).addEventListener("input", temple);
+for (const id of ["tshape", "tl", "tw", "th", "tv", "ta", "tn", "tk"]) $(id).addEventListener("input", temple);
 let actx = null;
 $("tplay").addEventListener("click", () => {
-  const f = tmodes.reduce((a, g) => Math.abs(g - 110) < Math.abs(a - 110) ? g : a, Infinity); if (!isFinite(f)) return;
-  actx = actx || new (window.AudioContext || window.webkitAudioContext)();
-  const o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime;
-  o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.18, t + .3); g.gain.linearRampToValueAtTime(0, t + 2.6);
-  o.connect(g).connect(actx.destination); o.start(t); o.stop(t + 2.7);
+  try {
+    const fs = tmodes.filter((f, i) => !i || f - tmodes[i - 1] > 3).slice(0, 9); if (!fs.length) return;
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    fs.forEach((f, i) => { const o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime + i * .45;
+      o.frequency.value = f * 4; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.12, t + .05); g.gain.linearRampToValueAtTime(0, t + .42);
+      o.connect(g).connect(actx.destination); o.start(t); o.stop(t + .44); });
+    $("taudio").textContent = `Played ${fs.length} pitches two octaves up, from ${(fs[0] * 4).toFixed(0)} to ${(fs[fs.length - 1] * 4).toFixed(0)} Hz; the ratios between them are unchanged.`;
+  } catch (_) { $("taudio").textContent = "Sound is not available in this browser frame."; }
 });
 
 /* ---------- routing ---------- */

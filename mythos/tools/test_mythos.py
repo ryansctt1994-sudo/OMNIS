@@ -18,6 +18,7 @@ import import_at  # noqa: E402
 import tuning  # noqa: E402
 import mysteries  # noqa: E402
 import apply_expedition_003  # noqa: E402
+import apply_expedition_004  # noqa: E402
 from validate_kb import validate  # noqa: E402
 
 KB = json.loads((HERE.parent / "kb" / "omnis_kb.json").read_text(encoding="utf-8"))
@@ -304,6 +305,56 @@ class Expedition003(unittest.TestCase):
     def test_apply_is_idempotent(self):
         kb = json.loads((HERE.parent / "kb" / "omnis_kb.json").read_text(encoding="utf-8"))
         self.assertEqual(apply_expedition_003.apply(copy.deepcopy(kb)), kb)
+
+
+class Expedition004(unittest.TestCase):
+    SRC = HERE.parent / "kb" / "sources"
+
+    def test_hypogeum_peaks_are_equal_in_ratio_not_in_hz(self):
+        sp = mysteries.spacing(mysteries.WOLFE_PEAKS)
+        self.assertLess(sp["ratio"], 0.12)
+        self.assertGreater(sp["hz"], 0.3)
+        fit = mysteries.ladder_fit(mysteries.WOLFE_PEAKS)
+        self.assertLess(fit["equal_ratio"] * 4, fit["equal_step"])
+
+    def test_tube_harmonics_are_equal_in_hz_not_in_ratio(self):
+        sp = mysteries.spacing([37.3 * n for n in range(1, 10)])
+        self.assertLess(sp["hz"], 1e-9)
+        self.assertGreater(sp["ratio"], 0.4)
+
+    def test_chance_of_an_even_pick_grows_with_candidate_peaks(self):
+        a, b = mysteries.pick_chance(15, 2000), mysteries.pick_chance(40, 2000)
+        self.assertLess(a, 0.01)
+        self.assertGreater(b, 0.1)
+
+    def test_no_cipher_procedure_matches_length_predictability_and_doubling(self):
+        d = json.loads((self.SRC / "cipher_lab.json").read_text(encoding="utf-8"))
+        rows = {r["scheme"]: r for r in d["rows"]}
+        self.assertLess(rows["verbose"]["h2"][0], 2.4)          # predictability reachable...
+        self.assertGreater(rows["verbose"]["mean_word"][0], 9)  # ...only with long words
+        self.assertLess(rows["verbose"]["repeats"][1], 1)       # and no doubling
+        self.assertLess(rows["table"]["hapax"][1], 0.01)        # tables: tiny vocabulary
+        hits = [h for t in d["tradeoff"]["texts"] for h in t["hits"]]
+        self.assertTrue(all(h["rigidity"] < 0.75 and h["repeats"] < 3 for h in hits))
+
+    def test_cosmologies_cells_are_sourced(self):
+        d = json.loads((self.SRC / "cosmologies.json").read_text(encoding="utf-8"))
+        motifs = {m["id"] for m in d["motifs"]}
+        for cu in d["cultures"]:
+            for c in cu["cells"]:
+                self.assertIn(c["motif"], motifs)
+                self.assertTrue(c["src"])
+                if c["v"] == "V3":
+                    self.assertTrue(c["url"], (cu["id"], c["motif"]))
+
+    def test_chamber_modes_correction_keeps_the_old_reading(self):
+        n = next(x for x in KB["nodes"] if x["id"] == "chamber-modes")
+        self.assertIn("one long dimension", n["superseded_title"][0]["text"])
+        self.assertIn("ratio", n["summary"])
+
+    def test_apply_is_idempotent(self):
+        kb = json.loads((HERE.parent / "kb" / "omnis_kb.json").read_text(encoding="utf-8"))
+        self.assertEqual(apply_expedition_004.apply(copy.deepcopy(kb)), kb)
 
 
 if __name__ == "__main__":

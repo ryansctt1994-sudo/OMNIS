@@ -9,6 +9,9 @@ Engineering qualification work) and cites none of it as support.
 
 Start here:
 
+- [`EXPEDITION_004.md`](EXPEDITION_004.md): sources read, the Hypogeum
+  correction (whole-tone ratios, not equal steps), the cipher laboratory, the
+  Map of Cosmologies and a fractal coastline tab.
 - [`EXPEDITION_003.md`](EXPEDITION_003.md): the Observatory of Mysteries:
   five open disputes turned into instruments (girih, ʻOumuamua, Nebra, the
   Voynich script, the Hypogeum), the girih correction, and two new lab tabs.
@@ -30,7 +33,8 @@ Start here:
 
 Open `observatory/index.html` (the Atlas), `observatory/lab.html` (the
 Laboratory), `observatory/frontier.html` (where the knowledge base is thin)
-`observatory/mysteries.html` (five disputes as instruments) or
+`observatory/mysteries.html` (five disputes as instruments),
+`observatory/cosmologies.html` (creation motifs across twelve traditions) or
 `observatory/bestiary.html` (the audited creatures) in a browser. They need no server and no build tools: the data
 is in `observatory/kb.js`.
 
@@ -66,7 +70,10 @@ python3 mythos/tools/import_at.py merge      # merge it into the KB (idempotent)
 python3 mythos/tools/import_creatures.py DIR # re-read creature audit 002
 python3 mythos/tools/apply_verification.py   # apply verification pass VP-001 (idempotent)
 python3 mythos/tools/apply_expedition_003.py # apply Expedition 003 KB additions (idempotent)
-python3 mythos/tools/mysteries.py            # Nebra, ʻOumuamua and girih numbers
+python3 mythos/tools/apply_expedition_004.py # apply Expedition 004 KB changes (idempotent)
+python3 mythos/tools/mysteries.py            # Nebra, ʻOumuamua, girih and Hypogeum numbers
+python3 mythos/tools/cipher_lab.py latin.txt italian.txt english.txt  # cipher tests
+python3 mythos/kb/sources/cosmologies.py     # regenerate cosmologies.json
 python3 mythos/tools/unknown_script.py ZL.txt a.txt b.txt  # Unknown Language Laboratory
 ```
 

@@ -162,6 +162,52 @@ def best_translation(pts, min_len=1.5, max_len=8.0, region=6.0):
     return best
 
 
+# ---------- Hypogeum: equal steps or equal ratios? ----------
+# Nine prominent peaks of the Hypogeum middle level (Wolfe, Swanson, Till 2020,
+# JAS Reports 34, 102623; read in arXiv:2010.13697, section 3).
+WOLFE_PEAKS = (37.2, 41.0, 46.1, 50.4, 57.1, 64.3, 72.7, 81.8, 92.5)
+
+
+def _cv(xs):
+    m = sum(xs) / len(xs)
+    return (sum((x - m) ** 2 for x in xs) / len(xs)) ** 0.5 / m
+
+
+def spacing(freqs):
+    """Unevenness (coefficient of variation) of the steps, in Hz and in log-ratio."""
+    f = sorted(freqs)
+    return {"hz": _cv([b - a for a, b in zip(f, f[1:])]),
+            "ratio": _cv([math.log(b / a) for a, b in zip(f, f[1:])])}
+
+
+def ladder_fit(freqs):
+    """RMS error (Hz) of the best equal-step and equal-ratio ladders."""
+    f = list(freqs)
+    n = list(range(len(f)))
+
+    def lin(y):
+        mx, my = sum(n) / len(n), sum(y) / len(y)
+        b = sum((i - mx) * (v - my) for i, v in zip(n, y)) / sum((i - mx) ** 2 for i in n)
+        return [my + b * (i - mx) for i in n]
+    rms = lambda p: (sum((a - b) ** 2 for a, b in zip(p, f)) / len(f)) ** 0.5  # noqa: E731
+    return {"equal_step": rms(lin(f)), "equal_ratio": rms([math.exp(v) for v in lin([math.log(x) for x in f])])}
+
+
+def pick_chance(k, trials=4000, seed=99):
+    """Chance that, among k random peaks between the measured ends, the seven
+    nearest to an even ratio ladder are as even (in ratio) as the measured set."""
+    import random
+    rng = random.Random(seed)
+    lo, hi = math.log(WOLFE_PEAKS[0]), math.log(WOLFE_PEAKS[-1])
+    s, obs, hit = (hi - lo) / 8, spacing(WOLFE_PEAKS)["ratio"], 0
+    for _ in range(trials):
+        c = [rng.uniform(lo, hi) for _ in range(k)]
+        p = [lo] + [min(c, key=lambda v: abs(v - (lo + j * s))) for j in range(1, 8)] + [hi]
+        if all(b > a for a, b in zip(p, p[1:])) and _cv([b - a for a, b in zip(p, p[1:])]) <= obs:
+            hit += 1
+    return hit / trials
+
+
 def summary():
     s16, s06 = solstice_span(51.28, -1599), solstice_span(51.28, -599)
     return {
@@ -178,6 +224,9 @@ def summary():
                      "sail_area_to_mass": round(sail_area_to_mass(), 3)},
         "girih": {"penrose_best": round(best_translation(penrose_vertices(7))[0], 3),
                   "periodic_best": round(best_translation(periodic_discs())[0], 3)},
+        "hypogeum": {"peaks": WOLFE_PEAKS, **{k: round(v, 3) for k, v in spacing(WOLFE_PEAKS).items()},
+                     **{k: round(v, 2) for k, v in ladder_fit(WOLFE_PEAKS).items()},
+                     "pick_chance": {k: round(pick_chance(k), 3) for k in (15, 20, 30, 40)}},
     }
 
 
