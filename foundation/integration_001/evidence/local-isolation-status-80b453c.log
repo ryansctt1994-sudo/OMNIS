@@ -1,0 +1,12 @@
+### WEAVER isolation and containment acceptance
+
+Scope prerequisite diagnostic: {"reason": "cgroup_v2_unavailable", "state": "absent"}
+
+**Namespace isolation (bubblewrap)**: 14 tests; executed 14; passed 14; failed 0; skipped 0. Acceptance: **PASS**. Validated on this host: **yes**
+**Aggregate resource containment (systemd scope)**: 34 tests; executed 27; passed 27; failed 0; skipped 7. Acceptance: **INCONCLUSIVE**. Validated on this host: **NO**
+  - 7 skipped: containment unavailable: cgroup v2 unified hierarchy not mounted; refusing to run
+**Combined containment (bubblewrap + scope, one host)**: 1 tests; executed 0; passed 0; failed 0; skipped 1. Acceptance: **INCONCLUSIVE**. Validated on this host: **NO**
+  - 1 skipped: containment unavailable: cgroup v2 unified hierarchy not mounted; refusing to run
+
+Skipped acceptance tests are not verified security properties.
+exit 0
