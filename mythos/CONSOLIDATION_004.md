@@ -69,12 +69,13 @@ These mandate items were not reached in this increment. They are not claimed her
   *Orion-9 Codex* they describe was not found.
 - **Comparison of recovered manuscripts with the Codex and KB**: not started. The LogOS.Primus
   and Orion-9 claims have not been checked against the Codex or the KB.
+  *(Update, Increment 002: LogOS.Primus is now compared; see §8. Orion-9 is still not.)*
 - **Divine Feminine CR1 Pass 2 and the L1 preregistration**: not started. The primary-source
   anchors, balanced comparison population and coding-reliability work are still needed.
 - **Architecture of return (mandate item 3)**: not written. The APO, apokatastasis and
   Right of Departure links are not yet extended beyond CONS-003.
 - **Observatory integration (mandate item 6)**: the recovered material has not been added
-  to the Atlas, Codex or Museum. The Codex crosswalk is available in the JSON only.
+  to the Atlas, Codex or Museum. *(Update, Increment 002: three Museum exhibits added, M-29 to M-31; see §8.)* The Codex crosswalk is available in the JSON only.
 
 ## 6. Validation
 
@@ -96,3 +97,31 @@ These mandate items were not reached in this increment. They are not claimed her
 5. Confirm the reference label for the Book of Errors (CX-15). The variants are now identified:
    the Markdown (I–III) and the PDF (I only), with IV and V unwritten in both.
 6. Decide whether the ARCANA namespaces should replace the bare name in the KB's node tags.
+
+## 8. Increment 002 (same day)
+
+Following the steward's Increment 002 mandate ("From Recovery to Discovery"), track A and
+two corrections.
+
+**Corrections first.**
+- The Book of Errors PDF statement in §1 and §2 was wrong as first pushed (`e968c99`), and
+  was corrected in `9e0b316`: the located PDF is an earlier variant holding Parable I only.
+  Register entry X18 still says "Later edition of S29"; an appended `update_2026_12_09`
+  supersedes it, without editing the original line. Museum M-29 records the error.
+
+**Track A: LogOS.Primus** (`research/logos-primus/COMPARISON_001.md`).
+- The three versions are one text in three exports. Two bodies are byte-identical; the third
+  differs by stripped footnote numbers and one equation it alone preserves. All three cite
+  the same 108 sources. The size differences are bibliography formatting.
+- So the versions cannot show conceptual evolution, and "the longest is the latest" was
+  never the right question. Museum M-30.
+- The document is an AI-assisted outside assessment of twelve LogOS.Primus "research
+  vectors", not a statement of the system. Its most valuable passages are where it declines
+  the system's strong claims: E8-as-blueprint (Museum M-31) and epigenetic "species amnesia"
+  (held as a candidate).
+- New register entry X26 for the three Drive versions; X21 (the Dropbox PDF) is still unread.
+
+**Tracks still open:** B (Orion-9), C (Architecture of Return), D (Divine Feminine CR1 Pass 2
+and L1 preregistration), E beyond the crosswalk. The newest uploads in the conversation (the
+two zips, the Discovery Pass PDF, the cross-model handoff and the spot-check PDF) have not
+been opened; whether the 225-record Creature Atlas is among them is unknown.

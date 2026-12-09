@@ -5,7 +5,7 @@
   "rule": "A link or path identifies a file. It does not make what the file claims true.",
   "counts": {
    "R1": 41,
-   "OMNIS": 25
+   "OMNIS": 26
   }
  },
  "sources": [
@@ -549,6 +549,7 @@
    "file_id": "id:5p-lydBlseYAAAAAAABH3Q",
    "use": "Later edition of S29",
    "omnis_read": "Located; not opened.",
+   "update_2026_12_09": "Opened and archived byte-exact (research/recovered-2026-12-09/book-of-errors/, sha256 4f58eca2...). It holds Parable I and the chronicle table only, so it is an EARLIER variant of S29, not a later edition; the 'use' above is superseded. See CX-15 and Museum M-29.",
    "registered_by": "OMNIS"
   },
   {
@@ -576,6 +577,7 @@
    "file_id": "id:5p-lydBlseYAAAAAAABJRw",
    "use": "Located",
    "omnis_read": "Not opened.",
+   "update_2026_12_09": "Not opened; its three Google Doc versions were read instead (X26).",
    "registered_by": "OMNIS"
   },
   {
@@ -612,6 +614,18 @@
    "file_id": "id:5p-lydBlseYAAAAAAABHuQ",
    "use": "R1 notes its text extraction was only a shell",
    "omnis_read": "Located; not opened.",
+   "registered_by": "OMNIS"
+  },
+  {
+   "id": "X26",
+   "title": "LogOS.Primus Research Vectors Unveiled (three Google Doc versions)",
+   "url": "https://docs.google.com/document/d/1642xcEgVqGzy0MBFirq6Gcphs1iC1cBUnZIFFvrfLZA/edit",
+   "also": [
+    "https://docs.google.com/document/d/1x3IJJ0S4ayaFFFHbgNhZS-q6o4N4sdOinz5gBkP5HRw/edit",
+    "https://docs.google.com/document/d/1j7rdWGrDSX4kTj2S6o7SrRNHLuo_NarYMeh4WuBM1hA/edit"
+   ],
+   "use": "An AI-assisted assessment of the LogOS.Primus system's twelve research vectors",
+   "omnis_read": "Read in full (connector text exports, archived in research/recovered-2026-12-09/logos-primus/). One body text in three exports; see research/logos-primus/COMPARISON_001.md.",
    "registered_by": "OMNIS"
   }
  ]

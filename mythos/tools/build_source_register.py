@@ -129,14 +129,18 @@ ADDITIONS = [
     dict(id="X17", title="Choir Architecture v1.3 handoff (zip)", path=DBX + "CHOIR/choir-architecture-v1.3-handoff.zip",
          file_id="id:5p-lydBlseYAAAAAAABIEw", use="Source of the Book of Errors records", omnis_read="Located; not opened."),
     dict(id="X18", title="The Book of Errors (later PDF)", path=DBX + "CHOIR/_superseded/The Book of Errors (1).pdf",
-         file_id="id:5p-lydBlseYAAAAAAABH3Q", use="Later edition of S29", omnis_read="Located; not opened."),
+         file_id="id:5p-lydBlseYAAAAAAABH3Q", use="Later edition of S29", omnis_read="Located; not opened.",
+         update_2026_12_09=("Opened and archived byte-exact (research/recovered-2026-12-09/book-of-errors/, sha256 4f58eca2...). "
+                            "It holds Parable I and the chronicle table only, so it is an EARLIER variant of S29, not a later "
+                            "edition; the 'use' above is superseded. See CX-15 and Museum M-29.")),
     dict(id="X19", title="Divine Knowledge Substrate v1.6 (zip)", path=DBX + "loose_2026-12-04/divine_knowledge_substrate_v1_6.zip",
          file_id="id:5p-lydBlseYAAAAAAABIGQ", use="DKS evidence plane, earlier than S32", omnis_read="Located; not opened."),
     dict(id="X20", title="DKS v1.8 closure contract (frozen)", path=DBX + "DIVINE/divine_knowledge_v1_8_closure_contract (frozen).md",
          file_id="id:5p-lydBlseYAAAAAAABC3A", use="R1 calls it the named file-level authority until supersession",
          omnis_read="Located; not opened."),
     dict(id="X21", title="LogOS.Primus Research Vectors Unveiled (PDF)", path=DBX + "update_2026-12-04/LogOS.Primus Research Vectors Unveiled.pdf",
-         file_id="id:5p-lydBlseYAAAAAAABJRw", use="Located", omnis_read="Not opened."),
+         file_id="id:5p-lydBlseYAAAAAAABJRw", use="Located", omnis_read="Not opened.",
+         update_2026_12_09="Not opened; its three Google Doc versions were read instead (X26)."),
     dict(id="X22", title="The Orion Chronicles (master document, PDF)", path=DBX + "loose_2026-12-04/THE_ORION_CHRONICLES__Master_Document_.pdf",
          file_id="id:5p-lydBlseYAAAAAAABH2w", use="Located", omnis_read="Not opened."),
     dict(id="X23", title="The Hollow Earth Initiative (PDF)", path=DBX + "loose_2026-12-04/The Hollow Earth Initiative_ A Master-Salvager's Program for the.pdf",
@@ -145,6 +149,13 @@ ADDITIONS = [
          file_id="id:5p-lydBlseYAAAAAAABHxg", use="Located", omnis_read="Not opened."),
     dict(id="X25", title="HERMETIC (interactive, latest)", path=DBX + "HERMETIC/HERMETIC.html", file_id="id:5p-lydBlseYAAAAAAABHuQ",
          use="R1 notes its text extraction was only a shell", omnis_read="Located; not opened."),
+    dict(id="X26", title="LogOS.Primus Research Vectors Unveiled (three Google Doc versions)",
+         url="https://docs.google.com/document/d/1642xcEgVqGzy0MBFirq6Gcphs1iC1cBUnZIFFvrfLZA/edit",
+         also=["https://docs.google.com/document/d/1x3IJJ0S4ayaFFFHbgNhZS-q6o4N4sdOinz5gBkP5HRw/edit",
+               "https://docs.google.com/document/d/1j7rdWGrDSX4kTj2S6o7SrRNHLuo_NarYMeh4WuBM1hA/edit"],
+         use="An AI-assisted assessment of the LogOS.Primus system's twelve research vectors",
+         omnis_read=("Read in full (connector text exports, archived in research/recovered-2026-12-09/logos-primus/). "
+                     "One body text in three exports; see research/logos-primus/COMPARISON_001.md.")),
 ]
 
 ROW = re.compile(r"^\| (S\d\d[a-d]?) \| \[(.+?)\]\((\S+?)\) \| (.+?) \|$")

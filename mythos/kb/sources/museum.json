@@ -192,6 +192,24 @@
    "counterexample": "All six were registered, as S06, S11, S12, S13, S14 and S31.",
    "exposed_by": "Reading R1's Appendix B line by line (Consolidation 002, section 2).",
    "lesson": "Search the register before declaring it incomplete.",
-   "nodes": [], "sources": []}
+   "nodes": [], "sources": []},
+  {"id": "M-29", "hall": "ours", "kind": "ours", "title": "The later edition that was earlier",
+   "belief": "The superseded Book of Errors PDF is a later edition, and (once located) carries the same Parables I to III as the Oct 4 draft.",
+   "counterexample": "pdftotext on the archived PDF shows Parable I in full and the chronicle table, and no Parables II or III. It is an earlier variant. The Drive copy matched it in size and connector text, which is not byte identity.",
+   "exposed_by": "Extracting the PDF's text (Consolidation 004, Increment 002); the point that equal sizes are not equal bytes came from the steward's cross-model review.",
+   "lesson": "Read the file before describing it, and hash it before calling two copies identical. Not finding a later edition does not prove there never was one.",
+   "nodes": [], "sources": ["X18", "S29"]},
+  {"id": "M-30", "hall": "record", "kind": "record", "title": "Three versions, one text",
+   "belief": "Three LogOS.Primus documents with different sizes and dates record the system's conceptual evolution, the longest being the most developed.",
+   "counterexample": "The bodies of two are byte-identical and the third differs by about 1.3%: stripped footnote numbers and one recovered equation. The size gap is bibliography formatting.",
+   "exposed_by": "Heading-by-heading and body diff of the three exports (research/logos-primus/COMPARISON_001.md).",
+   "lesson": "Length and date are properties of a file, not of an idea. Diff before you narrate a development.",
+   "nodes": [], "sources": ["X26"]},
+  {"id": "M-31", "hall": "formal", "kind": "model", "title": "The shadow of E8",
+   "belief": "Physical reality is a projection of a perfect mathematical object (the E8 lattice), so physics should search for its shadows.",
+   "counterexample": "Lisi's E8 embedding cannot produce the observed chirality of the fermion generations; elegance did not carry over to the world. The LogOS.Primus report itself concludes the operative idea is symmetry breaking, not projection.",
+   "exposed_by": "The physics literature on the E8 proposal (Distler and Garibaldi's 2010 no-go result), as cited in the LogOS.Primus report, section 1.2.",
+   "lesson": "A perfect form can be the wrong form. Ask what breaks the symmetry, not only what the symmetry is.",
+   "nodes": [], "sources": ["X26"]}
  ]
 }

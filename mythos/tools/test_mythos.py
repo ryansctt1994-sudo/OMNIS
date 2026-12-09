@@ -701,6 +701,27 @@ class Consolidation004(unittest.TestCase):
         readme = (self.ROOT / "research/recovered-2026-12-09/README.md").read_text(encoding="utf-8")
         self.assertIn("4f58eca246b5f6bc7e7e364f6ff4fcd5a341df73725ce0b0b1c38a20a82fd513", readme)
 
+    def test_logos_primus_comparison_and_register(self):
+        doc = (self.ROOT / "research/logos-primus/COMPARISON_001.md").read_text(encoding="utf-8")
+        self.assertIn("one text", doc.lower())
+        self.assertIn("byte-identical", doc)
+        reg = {s["id"]: s for s in self._load("kb/sources/source_register.json")["sources"]}
+        self.assertEqual(reg["X18"]["use"], "Later edition of S29")   # original kept
+        self.assertIn("EARLIER variant", reg["X18"]["update_2026_12_09"])
+        self.assertIn("1642xcEgVqGzy0MBFirq6Gcphs1iC1cBUnZIFFvrfLZA", reg["X26"]["url"])
+        museum = {e["id"]: e for e in self._load("kb/sources/museum.json")["exhibits"]}
+        self.assertEqual([museum[m]["hall"] for m in ("M-29", "M-30", "M-31")], ["ours", "record", "formal"])
+
+    def test_logos_primus_bodies_a_and_b_are_identical(self):
+        base = self.ROOT / "research/recovered-2026-12-09/logos-primus"
+        body = lambda f: (base / f).read_text(encoding="utf-8").split("Works cited")[0]
+        a = body("LOGOS_PRIMUS_drive-1642x_modified-2026-03-28.md")
+        b = body("LOGOS_PRIMUS_drive-1x3IJ_2025-09-30.md")
+        c = body("LOGOS_PRIMUS_drive-1j7rd_2025-10-01.md")
+        self.assertGreater(len(a), 50000)
+        self.assertEqual(a.split("\n#", 1)[1], b.split("\n#", 1)[1])
+        self.assertNotEqual(a, c)
+
     def test_cx15_is_resolved_and_keeps_its_original_resolution(self):
         items = {i["id"]: i for i in self._load("kb/sources/contradictions.json")["items"]}
         cx15 = items["CX-15"]

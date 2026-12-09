@@ -16,6 +16,7 @@ Start here:
 - [`research/recovered-2026-12-09/`](research/recovered-2026-12-09/README.md): LogOS.Primus (three
   versions) and the Cryptid Field Codex, with hashes and provenance.
 - [`kb/sources/cryptid_crosswalk.json`](kb/sources/cryptid_crosswalk.json): the 18 Cryptid entries
+- `research/logos-primus/COMPARISON_001.md` — the three LogOS.Primus versions compared: one text in three exports; content matrix of its twelve research vectors by lane (Consolidation 004, Increment 002).
   against the 103-record creature audit.
 - [`kb/sources/realm_crosswalk.json`](kb/sources/realm_crosswalk.json): a proposed,
   unratified lens mapping the twelve CARTOGRAPH domains onto the KB's realms, with
