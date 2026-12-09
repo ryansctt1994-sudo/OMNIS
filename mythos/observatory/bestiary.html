@@ -46,6 +46,7 @@ details li{font-size:14px;color:var(--soft);margin:6px 0}
   <p class="readout" style="color:var(--soft);font-size:14px;max-width:80ch">V0 discovery lead · V1 source located · V2 name attested · V3 descriptively supported · V4 every substantive claim cited · V5 cross-validated by independent sources. Dashed red cards are reports of living creatures (cryptids): physical existence unsupported, reports only.</p>
   <p id="count" aria-live="polite"></p>
   <div class="cards" id="cards"></div>
+  <details id="loose" hidden style="margin-top:24px"><summary></summary><ul></ul></details>
 </main>
 <footer class="foot" id="foot"></footer>
 <script src="kb.js"></script>
@@ -60,6 +61,12 @@ $("levels").innerHTML = LV.map(k => `<div class="lv"><b>${count(k)}</b><span>${k
 $("lv").innerHTML += LV.map(k => `<option>${k}</option>`).join("");
 $("gr").innerHTML += [...new Set(recs.map(r => r.grade))].sort().map(g => `<option>${esc(g)}</option>`).join("");
 $("foot").textContent = `${B.source.title}, read from Dropbox ${B.source.dropbox_folder}. ${B.source.note}`;
+const loose = B.unattached_corrections || [];
+if (loose.length) {
+  $("loose").hidden = false;
+  $("loose").querySelector("summary").textContent = `${loose.length} more proposed correction${loose.length === 1 ? "" : "s"}, for creatures outside the 103 graded here`;
+  $("loose").querySelector("ul").innerHTML = loose.map(c => `<li><b>${esc(c.correction_id)}</b> ${esc(c.omn_id)}: ${esc(c.problem)} → ${esc(c.proposed_fix)} <i>(${esc(c.repair_status || "open")})</i></li>`).join("");
+}
 function draw() {
   const q = $("q").value.trim().toLowerCase(), lv = $("lv").value, gr = $("gr").value, fx = $("fix").checked;
   const show = recs.filter(r => (!q || r.name.toLowerCase().includes(q) || r.omn_id.toLowerCase().includes(q)) && (!lv || r.v_level === lv) && (!gr || r.grade === gr) && (!fx || r.corrections.length));

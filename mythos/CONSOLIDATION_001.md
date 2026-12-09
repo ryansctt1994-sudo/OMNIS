@@ -243,3 +243,7 @@ Decision 5 was taken: the steward asked for Bench 1. It is now in the Laboratory
 - **Result:** the peak is at λ 1.4, with every point within one standard error of it between 1.2 and 1.4. The prediction held, on the chaotic side of the edge.
 - **Correction to SL-002 §4:** exact attractor counts add to the §6 notes. Kauffman's √N scaling did not survive exact enumeration (Bilke and Sjunnesson 2001; Samuelsson and Troein 2003; abstracts read).
 - **What did not change:** H-B enters the KB only as a speculation-lane claim on the node `boolean-networks`. Decision 1 on the lane crosswalk is still yours.
+
+## Addendum: the correction count reconciled
+
+§2 left the source-correction count to reconcile: 50 in the audit, 48 in the import. [`CONSOLIDATION_002.md`](CONSOLIDATION_002.md) §3 settles it. The audit's CSV holds all 50. The import dropped CA002-049 and CA002-050 because they name creatures outside the 103 graded records. Both are now kept.

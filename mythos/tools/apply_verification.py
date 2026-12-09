@@ -29,11 +29,15 @@ def load_pass(path=SRC):
     return mod
 
 
-def node_level(node):
-    """Lowest level among the claims a reader would lean on (speculation excluded)."""
-    vs = [c.get("v") for c in node["claims"] if c["lane"] != "speculation" and c.get("v") in LEVELS]
+def node_level(node, tag=None):
+    """Lowest level among the claims a reader would lean on (speculation excluded).
+
+    With a tag, only that pass's claims count, so a later pass that adds a weaker claim to the
+    node does not rewrite the level this pass recorded."""
+    claims = [c for c in node["claims"] if tag is None or c.get("pass") == tag] or node["claims"]
+    vs = [c.get("v") for c in claims if c["lane"] != "speculation" and c.get("v") in LEVELS]
     if not vs:
-        vs = [c.get("v") for c in node["claims"] if c.get("v") in LEVELS]
+        vs = [c.get("v") for c in claims if c.get("v") in LEVELS]
     return min(vs, key=LEVELS.index) if vs else "V0"
 
 
@@ -74,7 +78,7 @@ def apply(kb, vp):
             if add["text"] not in texts:
                 node["claims"].append(dict(add, **{"pass": tag}))
                 stats["added"] += 1
-        lvl = node_level(node)
+        lvl = node_level(node, tag)
         node["checked"] = f"{tag} {vp.DATE} {'house record ' if entry.get('house') else ''}{lvl}"
     return stats
 
@@ -85,7 +89,7 @@ def records(kb, vp):
     out = []
     for nid, entry in vp.V.items():
         n = by_id[nid]
-        out.append({"node": nid, "title": n["title"], "house": bool(entry.get("house")), "level": node_level(n),
+        out.append({"node": nid, "title": n["title"], "house": bool(entry.get("house")), "level": node_level(n, vp.PASS),
                     "claims": [{"text": c["text"], "lane": c["lane"], "v": c.get("v"), "verdict": c.get("verdict"),
                                 "url": c.get("url"), "note": c.get("note")}
                                for c in n["claims"] if c.get("pass") == vp.PASS],

@@ -7,7 +7,7 @@ DIR must hold grades.csv and corrections_v2.csv, from Dropbox
 /agentic/OMNIS/Creature_Audit_002/. The originals are only read.
 
 The register keeps each record's audit grade and V-level, and the corrections proposed for
-it. It deliberately does not add culture, region or description: the audit files do not carry
+it. Corrections that name a creature outside the graded set are kept apart, not dropped. It deliberately does not add culture, region or description: the audit files do not carry
 them (they live in the Creature Atlas records themselves), and this tool does not invent them.
 Records already in the knowledge base are linked to their node.
 """
@@ -44,11 +44,15 @@ def main(argv):
         rec["kb_node"] = node_of.get(g["omn_id"])
         rec["corrections"] = []
         by[g["omn_id"]] = rec
+    keep = ("correction_id", "type", "field", "problem", "proposed_fix", "repair_status")
+    unattached = []
     for c in corr:
         r = by.get(c["omn_id"])
         if r is not None:
-            r["corrections"].append({k: c[k] for k in ("correction_id", "type", "field", "problem",
-                                                       "proposed_fix", "repair_status")})
+            r["corrections"].append({k: c[k] for k in keep})
+        else:
+            # A correction can name a creature the audit did not grade. Keep it rather than drop it.
+            unattached.append({"omn_id": c["omn_id"], **{k: c[k] for k in keep}})
     out = {
         "source": {
             "title": "OMNIS Creature Atlas audit 002",
@@ -58,11 +62,13 @@ def main(argv):
                     "records, which this register does not reproduce.",
         },
         "records": sorted(by.values(), key=lambda r: r["omn_id"]),
+        "unattached_corrections": unattached,
     }
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     linked = sum(1 for r in by.values() if r["kb_node"])
-    print(f"wrote {OUT.relative_to(ROOT.parent)}: {len(by)} records, {len(corr)} corrections, "
+    print(f"wrote {OUT.relative_to(ROOT.parent)}: {len(by)} records, {len(corr)} corrections "
+          f"({len(unattached)} name creatures outside the graded set), "
           f"{linked} linked to knowledge-base nodes")
     return 0
 

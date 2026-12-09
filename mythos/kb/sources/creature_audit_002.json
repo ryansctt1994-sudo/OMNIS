@@ -2092,5 +2092,25 @@
    "kb_node": null,
    "corrections": []
   }
+ ],
+ "unattached_corrections": [
+  {
+   "omn_id": "OMN-00136",
+   "correction_id": "CA002-049",
+   "type": "dead_link",
+   "field": "sources",
+   "problem": "C17 Smithsonian collections record failed on 7 Dec",
+   "proposed_fix": "Re-check in a browser before accepting the enrichment",
+   "repair_status": "needs source"
+  },
+  {
+   "omn_id": "OMN-00169",
+   "correction_id": "CA002-050",
+   "type": "citation_mismatch",
+   "field": "sources",
+   "problem": "C18 landing page shows no Menehune subject entry",
+   "proposed_fix": "Cite the specific subject-search result, not the landing page",
+   "repair_status": "needs source"
+  }
  ]
 }

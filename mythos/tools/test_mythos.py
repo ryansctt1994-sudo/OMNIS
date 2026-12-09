@@ -20,6 +20,7 @@ import mysteries  # noqa: E402
 import apply_expedition_003  # noqa: E402
 import apply_expedition_004  # noqa: E402
 import apply_bench_001  # noqa: E402
+import apply_consolidation_002  # noqa: E402
 import loom_bench  # noqa: E402
 from validate_kb import validate  # noqa: E402
 
@@ -213,6 +214,17 @@ class RecoveredArchives(unittest.TestCase):
         for r in self.ca["records"]:
             if r["kb_node"]:
                 self.assertIn(r["kb_node"], ids)
+
+    def test_no_correction_is_dropped(self):
+        # corrections_v2.csv holds CA002-001 to 050. Two name creatures the audit did not grade;
+        # the first import dropped them silently (found in Consolidation 002).
+        attached = [c["correction_id"] for r in self.ca["records"] for c in r["corrections"]]
+        loose = [c["correction_id"] for c in self.ca["unattached_corrections"]]
+        everything = sorted(attached + loose)
+        self.assertEqual(everything, [f"CA002-{i:03d}" for i in range(1, 51)])
+        graded = {r["omn_id"] for r in self.ca["records"]}
+        for c in self.ca["unattached_corrections"]:
+            self.assertNotIn(c["omn_id"], graded)
 
 
 class VerificationPass(unittest.TestCase):
@@ -441,6 +453,44 @@ class Bench001(unittest.TestCase):
     def test_apply_is_idempotent(self):
         kb = json.loads((HERE.parent / "kb" / "omnis_kb.json").read_text(encoding="utf-8"))
         self.assertEqual(apply_bench_001.apply(copy.deepcopy(kb)), kb)
+
+
+class Consolidation002(unittest.TestCase):
+    """The Dropbox and Drive sweep of 9 Dec 2026, merged without private links."""
+
+    def setUp(self):
+        self.by = {n["id"]: n for n in KB["nodes"]}
+
+    def test_apply_is_idempotent(self):
+        kb = json.loads((HERE.parent / "kb" / "omnis_kb.json").read_text(encoding="utf-8"))
+        self.assertEqual(apply_consolidation_002.apply(copy.deepcopy(kb)), kb)
+
+    def test_replaced_summary_is_kept(self):
+        old = self.by["grand-cosmic-loom"]["superseded_summary"]
+        self.assertTrue(any(o["superseded_by"] == "CONS-002" for o in old))
+
+    def test_carian_numbers(self):
+        claims = " ".join(c["text"] for c in self.by["carian-incursion"]["claims"])
+        digest = "9c4f1e8a2b3d6c7f5a0e1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2"  # as printed in the PDF
+        self.assertIn(f"has {len(digest)} hexadecimal digits", claims)
+        self.assertNotEqual(len(digest), 64)
+        self.assertIn(f"{100e6 / 90000:,.1f} Hz", claims)
+
+    def test_hermetica_claims_rest_on_the_atlas_at_v1(self):
+        added = [c for n in KB["nodes"] for c in n["claims"]
+                 if c.get("pass") == "CONS-002" and "Hermetic Knowledge Atlas" in c["src"]]
+        self.assertEqual(len(added), 6)
+        self.assertEqual({c["v"] for c in added}, {"V1"})
+
+    def test_no_private_links_in_the_public_tree(self):
+        # The repository is public. Share links into Dropbox or Drive stay out of it.
+        bad = tuple(h + "." + t for h, t in (("dropbox", "com"), ("dropboxusercontent", "com"),
+                                              ("docs.google", "com"), ("drive.google", "com")))
+        for f in HERE.parent.rglob("*"):
+            if f.is_file() and f.suffix in (".md", ".json", ".py", ".js", ".html", ".csv"):
+                text = f.read_text(encoding="utf-8", errors="replace")
+                for b in bad:
+                    self.assertNotIn(b, text, f"{f.relative_to(HERE.parent)} names {b}")
 
 
 if __name__ == "__main__":

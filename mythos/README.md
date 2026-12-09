@@ -9,6 +9,12 @@ Engineering qualification work) and cites none of it as support.
 
 Start here:
 
+- [`CONSOLIDATION_002.md`](CONSOLIDATION_002.md): the Loom gathered. A
+  sweep of Dropbox and Drive merged with Master Codex R1: R1's figures checked
+  (one repository import was wrong, and is fixed), the Hermetic Knowledge
+  Atlas, the Loom Mythos Atlas, four photo-album overviews and the Carian
+  Incursion read, one rule found stated eight ways, and a label crosswalk.
+  Sources are named by title only; this repository is public.
 - [`findings/LOOM_001.md`](findings/LOOM_001.md): LEX CREATIONIS Bench 1.
   Gene networks swept from frozen to chaotic; coordination peaks just past
   the edge, as predicted before the run, and exact attractor counts show what
@@ -82,6 +88,7 @@ python3 mythos/tools/apply_expedition_003.py # apply Expedition 003 KB additions
 python3 mythos/tools/apply_expedition_004.py # apply Expedition 004 KB changes (idempotent)
 python3 mythos/tools/loom_bench.py --json mythos/kb/sources/loom_bench.json  # Bench 1 reference run
 python3 mythos/tools/apply_bench_001.py      # apply Bench 1 KB node and edges (idempotent)
+python3 mythos/tools/apply_consolidation_002.py  # apply Consolidation 002 KB merge (idempotent)
 python3 mythos/tools/mysteries.py            # Nebra, ʻOumuamua, girih and Hypogeum numbers
 python3 mythos/tools/cipher_lab.py latin.txt italian.txt english.txt  # cipher tests
 python3 mythos/kb/sources/cosmologies.py     # regenerate cosmologies.json
