@@ -419,6 +419,22 @@
       ],
       "resolution": "OPEN for resurrection_model (baseline, unchanged by design). ADDRESSED in the step 2 specimen protected_effect_model: explicit genesis plus owner-authority pairing (test_protected_effect_model NC-21; mutant M17 killed). Synthetic only; no production code.",
       "note": "Cheaper than C13: needs deletion, not a consistent old state."
+    },
+    {
+      "id": "CX-RECONCILE-FAIL-OPEN",
+      "title": "Step 2 specimen: retry binding, reconciliation ordering and multiplicity, effect identity",
+      "original_project": "OMNIS (synthetic specimen protected_effect_model)",
+      "source_version": "6537422",
+      "expected_behavior": "An exact retry needs a grant bound to this proposal; DIVERGED changes nothing; duplicates and substituted effects are DIVERGED",
+      "actual_behavior": "PE-F1 retry answered to a signed grant for another proposal with the same grant_id; PE-F2 reconcile dispatches before finding divergence; PE-F3 duplicate effects reconciled; PE-F4 identity by operation_id only",
+      "reproduction_status": "REPORTED by PR #15 (pinned tests at f48c434); CONFIRMED by code inspection here; not executed here",
+      "omnis_applicability": "TASK 012 PE-8, PE-9, D3",
+      "evidence": [
+        "foundation/PROTECTED_EFFECT_SPEC_012.md §9.1",
+        "PR #15 foundation/test_convergence_005.py (branch research/praxis-convergence-001, f48c434)"
+      ],
+      "resolution": "OPEN: PE-F1 fixed in PR #15 (unmerged); PE-F2 to PE-F4 pinned there; fix reported as local Batch 006 (not in repository)",
+      "note": "Missed by the step 2 mutation set (20/20 killed), which had no mutants on these paths."
     }
   ]
 }

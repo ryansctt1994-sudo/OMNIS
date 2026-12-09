@@ -264,3 +264,18 @@ Both were added; **20 of 20 killed** (`integration_001/task012_mutations.py`, `e
 - C13 prevention.
 - Refinement against a formal model (B23, in progress).
 
+### 9.1 Defects in the step 2 specimen found by independent review (PR #15)
+
+PR #15 (`research/praxis-convergence-001` at `f48c434`, based on `6537422`) was **inspected, not executed** here. It reports four defects in `protected_effect_model.py`. Each was checked against the code at `6537422` by reading it, and **each is genuine**:
+
+| # | Defect | Contradicts |
+|---|---|---|
+| PE-F1 | An exact retry verifies the MAC and matches the stored `(digest, grant_id)`, but never checks that the grant **binds this proposal**. A validly signed grant for another proposal with the same `grant_id` gets the stored receipt. No effect repeats. | D3 |
+| PE-F2 | `reconcile()` dispatches pending outbox rows **before** examining burns, so it releases an effect in the same call that then reports `DIVERGED` | PE-9 ("DIVERGED changes nothing") |
+| PE-F3 | A pending row the Observer sees **twice** is marked dispatched, and the result is `RECONCILED` | PE-8 and PE-9 |
+| PE-F4 | The Observer and `audit()` key on `operation_id` only. A target entry with a different grant or amount counts as `CONFIRMED`, and the audit is clean. | PE-8, H6 |
+
+The step 2 summary above ("every pinned gap in the baseline is closed in the specimen except NC-4") was **overstated**. It held for the gaps then pinned, but the specimen had these four further defects. My 20 mutants did not target retry-time binding, reconciliation ordering, multiplicity or effect identity, so 20/20 killed said nothing about them. This is the "passing tests ≠ comprehensive assurance" limit, shown on my own work.
+
+PR #15 fixes PE-F1 in its branch (binding checked on retry) and pins PE-F2 to PE-F4 as gaps. A correction for PE-F2 to PE-F4 is reported as local "Batch 006" work, which is **not in the repository** and not counted here. No fix was made on this branch, to avoid diverging from PR #15, which edits the same file. Merging PR #15 is Ryan's decision (B24).
+
