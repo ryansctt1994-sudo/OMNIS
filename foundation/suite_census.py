@@ -107,7 +107,7 @@ def census(log, no_skips=False, root=ROOT, allow=CATEGORIES):
             findings.append(f'skipped where no skip is allowed: {test}: {reason}')
         elif not (test.startswith(ACCEPTANCE) and category and category.group(1) in allowed):
             findings.append(f'skip not allowed by policy: {test}: {reason}')
-    for key in ('unexpected successes', 'expected failures'):   # neither is a pass
+    for key in ('failures', 'errors', 'unexpected successes', 'expected failures'):   # none is a pass
         if counts.get(key):
             findings.append(f'{key}: {counts[key]}')
     return ('FAIL' if findings else 'PASS'), findings, skips
