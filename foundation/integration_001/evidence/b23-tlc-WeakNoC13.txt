@@ -1,0 +1,49 @@
+TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
+Running breadth-first search Model-Checking with fp 46 and seed -5390275059360481827 with 2 workers on 4 cores with 3040MB heap and 64MB offheap memory [pid: 8966] (Linux 6.18.44-fc-v1401 amd64, Ubuntu 21.0.13.1 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file /home/user/OMNIS/foundation/formal/tla/ChronicleContinuity.tla
+Parsing file /tmp/Naturals.tla
+Parsing file /tmp/Sequences.tla
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module ChronicleContinuity
+Starting... (2026-12-09 01:51:50)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-09 01:51:50.
+Error: Invariant NoUndetectedRollback is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ store = <<>>
+/\ backupStore = <<>>
+/\ next = 1
+/\ lastCk = <<>>
+/\ anchor = <<>>
+/\ backupAnchor = <<>>
+
+State 2: <Write line 54, col 5 to line 56, col 62 of module ChronicleContinuity>
+/\ store = <<1>>
+/\ backupStore = <<>>
+/\ next = 2
+/\ lastCk = <<>>
+/\ anchor = <<>>
+/\ backupAnchor = <<>>
+
+State 3: <Checkpoint line 59, col 5 to line 60, col 59 of module ChronicleContinuity>
+/\ store = <<1>>
+/\ backupStore = <<>>
+/\ next = 2
+/\ lastCk = <<1>>
+/\ anchor = <<1>>
+/\ backupAnchor = <<>>
+
+State 4: <RestoreStore line 68, col 5 to line 69, col 68 of module ChronicleContinuity>
+/\ store = <<>>
+/\ backupStore = <<>>
+/\ next = 2
+/\ lastCk = <<1>>
+/\ anchor = <<1>>
+/\ backupAnchor = <<>>
+
+33 states generated, 27 distinct states found, 19 states left on queue.
+The depth of the complete state graph search is 5.
+The average outdegree of the complete state graph is 5 (minimum is 1, the maximum 7 and the 95th percentile is 7).
+Finished in 00s at (2026-12-09 01:51:50)

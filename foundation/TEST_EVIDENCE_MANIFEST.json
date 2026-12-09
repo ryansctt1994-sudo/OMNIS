@@ -4,6 +4,27 @@
   "custody": "Same repository and same author as the files: detects accidental change only. CI logs have a second source (GitHub) while retained; see evidence_manifest.py.",
   "files": [
     {
+      "file": "integration_001/evidence/b23-tlc-C13.txt",
+      "sha256": "4bc28cf171bcf5bca0d25d28a3fd662fb993a279dc128fce107a4a93b79b322c",
+      "bytes": 1817,
+      "second_source": null,
+      "reproduce_with": null
+    },
+    {
+      "file": "integration_001/evidence/b23-tlc-NoC13.txt",
+      "sha256": "7abf52eb626658cb9dfc33003ca3e48910afbe6a375b1c4b81a3a5e8d1d1790a",
+      "bytes": 1278,
+      "second_source": null,
+      "reproduce_with": null
+    },
+    {
+      "file": "integration_001/evidence/b23-tlc-WeakNoC13.txt",
+      "sha256": "4eab35af2622160077c4f33217553aa35253667ea3739582232aec857094bc99",
+      "bytes": 1811,
+      "second_source": null,
+      "reproduce_with": null
+    },
+    {
       "file": "integration_001/evidence/ci-job-147837038237-sentinel-regression-excerpt.log",
       "sha256": "13d3455e21f9f2edb32e4c8e93ebb5324e10d58cf9fdca1e594e03f9dcd52b82",
       "bytes": 3762,

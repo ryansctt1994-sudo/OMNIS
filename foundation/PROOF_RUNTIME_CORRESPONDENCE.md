@@ -65,6 +65,20 @@ This adopts the ordering in Lumen's targets document, which is sound, for the on
 4. **Bind model to code by refinement tests.** Generate traces from the model and replay them against `chronicle_continuity.verify`, and the reverse. Until that exists the status is "MODELED, not bound".
 5. **Independent reproduction** by a non-originating operator before any promotion past MODEL_CHECKED.
 
+### 4.1 Progress on R10 (B23 approved 2026-12-09)
+
+| Step | Status |
+|---|---|
+| 1 Freeze schema | format `omnis-chronicle-continuity-v1` is the target; it was not formally frozen by a separate decision |
+| 2 Model with C13 expressible | **done**: `formal/tla/ChronicleContinuity.tla` |
+| 3 Model-check with pinned tool | **done**: TLC 2.19 (rev `5a47802`), jar SHA-256 recorded (trust on first use). No C13: no error, 27,297 distinct states. C13: violated, as expected. Negative-control verifier: violated. |
+| 4 Bind by replay | **partly done**: `test_chronicle_model_replay.py` replays seeded random walks of the model on real stores. The verdicts agree at every step, and the C13 counterexample reproduces on real code. Two verifier mutants were caught. Not done: exhaustive trace replay, the reverse direction, and mechanical `.tla`-to-Python correspondence. |
+| 5 Independent reproduction | **not done**. Promotion past MODEL_CHECKED needs a non-originating operator. |
+
+R10's status is now **MODEL_CHECKED (bounded) and replay-bound (sampled)**. It is not refined and not reproduced. R11 is not modelled.
+
+The first statement in §1, "no formal specification of any property", is superseded for R10 only.
+
 ## 5. Blockers
 
 - **B23** (new, Ryan): whether to start formal modelling of R10 and R11 per §4. That needs a TLA+ toolchain download and its execution in this container.
