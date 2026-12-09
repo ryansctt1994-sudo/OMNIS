@@ -178,66 +178,76 @@ def read_effective(cgroup):
     return effective
 
 
+def _read_text(dfd, name):
+    """Read one control file relative to an open cgroup directory descriptor."""
+    fd = os.open(name, os.O_RDONLY, dir_fd=dfd)
+    with os.fdopen(fd) as f:
+        return f.read()
+
+
 def read_usage(cgroup):
-    """CPU accounting and peaks, read before the scope is killed. Missing files are omitted."""
+    """CPU accounting, peaks and memory events, read before the scope is killed.
+
+    Every file is read relative to one open descriptor of the cgroup directory, and the scope
+    identity (scope.inode) is that descriptor's inode. All values in a sample therefore come from
+    the one directory object that was opened: if the path is replaced meanwhile, reads stay bound to
+    the original (and fail once it is removed), and the identity differs from a sample of the
+    replacement. Missing or unreadable files are omitted, never defaulted."""
     directory = os.path.join(CGROUP_ROOT, cgroup.lstrip('/'))
+    try:
+        dfd = os.open(directory, os.O_RDONLY | os.O_DIRECTORY)
+    except OSError:
+        return {}
     usage = {}
     try:
-        with open(os.path.join(directory, 'cpu.stat')) as f:
-            for line in f:
+        try:
+            for line in _read_text(dfd, 'cpu.stat').splitlines():
                 key, _, value = line.partition(' ')
                 if key in ('usage_usec', 'nr_throttled', 'throttled_usec') and value.strip().isdigit():
                     usage[key] = int(value)
-    except OSError:
-        pass
-    for name in ('memory.peak', 'pids.peak', 'memory.current', 'pids.current'):
-        try:
-            with open(os.path.join(directory, name)) as f:
-                value = f.read().strip()
-            if value.isdigit():
-                usage[name] = int(value)
         except OSError:
             pass
-    events = os.path.join(directory, 'memory.events')
-    try:
-        with open(events) as f:
-            for line in f:
+        for name in ('memory.peak', 'pids.peak', 'memory.current', 'pids.current'):
+            try:
+                value = _read_text(dfd, name).strip()
+            except OSError:
+                continue
+            if value.isdigit():
+                usage[name] = int(value)
+        try:
+            for line in _read_text(dfd, 'memory.events').splitlines():
                 key, _, value = line.partition(' ')
                 if key in ('oom', 'oom_kill', 'max') and value.strip().isdigit():
                     usage['memory.events.' + key] = int(value)
-    except OSError:
-        pass
-    usage.update(read_diagnostics(directory))
-    try:
-        # Scope identity: the cgroup directory's inode. A cgroup removed and recreated under the same
-        # path gets a new inode, so a before/after pair with equal inodes was read from one scope.
-        usage['scope.inode'] = os.stat(directory).st_ino
-    except OSError:
-        pass
+        except OSError:
+            pass
+        usage.update(read_diagnostics(dfd))
+        usage['scope.inode'] = os.fstat(dfd).st_ino
+    finally:
+        os.close(dfd)
     return usage
 
 
 DIAGNOSTIC_STAT = ('workingset_refault_file', 'workingset_refault_anon', 'pgmajfault', 'pgscan', 'pgsteal')
 
 
-def read_diagnostics(directory):
-    """Cumulative reclaim and pressure counters, for diagnosing stalls. Never used as acceptance evidence."""
+def read_diagnostics(dfd):
+    """Cumulative reclaim and pressure counters, for diagnosing stalls. Observational only: never
+    acceptance evidence, and a correlation with a stall would not by itself establish its cause."""
     out = {}
     try:
-        with open(os.path.join(directory, 'memory.stat')) as f:
-            for line in f:
-                key, _, value = line.partition(' ')
-                if key in DIAGNOSTIC_STAT and value.strip().isdigit():
-                    out['memory.stat.' + key] = int(value)
+        for line in _read_text(dfd, 'memory.stat').splitlines():
+            key, _, value = line.partition(' ')
+            if key in DIAGNOSTIC_STAT and value.strip().isdigit():
+                out['memory.stat.' + key] = int(value)
     except OSError:
         pass
     try:
-        with open(os.path.join(directory, 'memory.pressure')) as f:
-            for line in f:
-                kind, _, rest = line.partition(' ')
-                fields = dict(item.partition('=')[::2] for item in rest.split())
-                if kind in ('some', 'full') and fields.get('total', '').isdigit():
-                    out[f'memory.pressure.{kind}_total_usec'] = int(fields['total'])
+        for line in _read_text(dfd, 'memory.pressure').splitlines():
+            kind, _, rest = line.partition(' ')
+            fields = dict(item.partition('=')[::2] for item in rest.split())
+            if kind in ('some', 'full') and fields.get('total', '').isdigit():
+                out[f'memory.pressure.{kind}_total_usec'] = int(fields['total'])
     except OSError:
         pass
     return out

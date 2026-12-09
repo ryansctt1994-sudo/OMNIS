@@ -53,13 +53,14 @@ Every CI result below comes from check runs fetched for the exact head SHA named
 
 ## 5. Defects and anomalies
 
-### 5.1 SENTINEL CI failure (#10) is a containment-test liveness flake, not a SENTINEL defect: INCONCLUSIVE on the property, TESTED on the attribution
+### 5.1 SENTINEL CI failure (#10) shows a containment-test liveness stall: INCONCLUSIVE on root cause and on independence
 
 - In job 147837038237, `test_containment.ScopeTests.test_aggregate_memory_enforced_across_descendants` **passed at 21:40:19 during `unittest discover` and failed at 21:41:32 when `isolation_status.py` ran it again**, in the same job on the same commit. The failure was `'deadline_exceeded' != 'finished'` on the over-limit case (4 × 48 MiB against a 64 MiB aggregate). An excerpt is in `integration_001/evidence/`.
 - SENTINEL (`ff0914b`) touches only `SENTINEL_001.md`, `sentinel.py` and `test_sentinel.py`, none of which is containment code.
 - The test's own comment on the base records this failure mode: near the limit, without swap, reclaiming file pages can stall the worker tree for seconds. On the base, the test therefore conflates enforcement with liveness and turns a stall into a FAIL.
 - Oracle 001 (#12) addresses the classification. It separates liveness from enforcement, so a deadline becomes `inconclusive` rather than a vacuous pass. It also adds a below-limit control. Its acceptance assertion still requires `passed`, so a stall would still turn the job red, now labelled inconclusive.
 - Root cause of the stall itself: **not established** (INCONCLUSIVE). This belongs to TASK 003.
+- **Correction (Oracle 003 review).** The evidence above shows that the failing test is containment code, that SENTINEL changes no containment code, and that the same test passed earlier in the same job. It does **not** prove complete causal independence from SENTINEL's other changes, for example through load or timing in the same job. The attribution is therefore stated as *likely*, not established.
 
 ### 5.2 Oracle 002 (#13) has no CI runs: BLOCKED
 

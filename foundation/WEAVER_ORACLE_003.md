@@ -4,11 +4,12 @@ Built on the integration candidate (`ccr-77f80940-w53vza`), so it contains Oracl
 
 ## 1. Oracle 002 verification: TESTED
 
-Oracle 002 had never been run by CI on its own PR (#13). It was run for the first time on the integrated head, PR #14 at `c97fc3c`. The reference host passed 272/272 with 0 skipped, and namespace 14/14, aggregate 34/34 and combined 1/1. The default runner passed aggregate 34/34. Details are in INTEGRATED_QUALIFICATION_REPORT.md §4.
+Oracle 002 had never been run by CI on its own PR (#13). It was run for the first time on the integrated head, PR #14 at `c97fc3c`. The reference host ran 272 discovered, 272 passed, 0 skipped, and namespace 14/14, aggregate 34/34 and combined 1/1. The default runner passed aggregate 34/34. Details are in INTEGRATED_QUALIFICATION_REPORT.md §4.
 
-## 2. SENTINEL (#10) default-runner failure: attributed TESTED, root cause INCONCLUSIVE
+## 2. SENTINEL (#10) default-runner failure: root cause INCONCLUSIVE, independence not proven
 
 - **Observed.** In job 147837038237, at commit `ff0914b`, the over-limit memory test passed during `unittest discover` and then failed about 70 s later, when `isolation_status.py` ran it again in the same job, with `deadline_exceeded` instead of `finished`. The test on that base, from before Oracle 001, treated any deadline as FAIL.
+- **Attribution.** The failing test is containment code, SENTINEL touches none, and the same test passed earlier in the same job. This makes a SENTINEL defect unlikely. It does not prove complete causal independence from SENTINEL's other changes (for example through load or timing in the same job), so that question stays INCONCLUSIVE.
 - **Not reproduced since.** In the four further over-limit runs on PR #14, the reporter always finished and `oom_kill` was always 4.
 - **Mechanism, stated as a hypothesis (MODELED, not shown).** Four children of 48 MiB fill a 64 MiB no-swap scope. Before OOM-killing, the kernel reclaims file-backed pages in the scope, including the interpreter text of the worker and its children. Those pages are refaulted at once, which can stall every process in the scope, the reporter included, for longer than the 20 s operation deadline. The severalfold variation in `memory.events.max` (183–340) and in `oom` (7–15) between runs that end in the same four kills fits variable reclaim work, but does not show it.
 - **What would test it.** The reclaim and pressure counters are now recorded (§3). A stalled run with large `memory.pressure.full_total_usec` and file refault deltas would support the hypothesis. A stalled run without them would refute it.
@@ -26,6 +27,25 @@ Oracle 002 had never been run by CI on its own PR (#13). It was run for the firs
 | Escaped children and incomplete cleanup | See §4. | TESTED (local, non-scope modes) |
 | 20-attempt protocol | CONTAINMENT_QUALIFICATION_PROTOCOL_001.md. | PROPOSED; not executed |
 
+## 3a. Corrective changes after the review of `dce37ab`
+
+CI failed at `dce37ab` on both workflows with `KeyError: 'request'`. Both logs are kept: `integration_001/evidence/ci-job-147929105976-regression-dce37ab-FAILED.log` and `ci-job-147929105797-reference-host-dce37ab-FAILED.log`. The acceptance test read `entry['request']` from every journal entry, but the journal also holds `close` entries, which have no request (schema: `execution.py`, `{'kind': 'operation', 'track', 'request', 'response', ...}` and `{'kind': 'close', 'track', 'status', ...}`). `01b8d82` filtered on `kind == 'operation'`, and both workflows then passed (§6). The changes below generalise and harden that fix. No acceptance criterion, deadline or limit was changed.
+
+| Review item | Change | Label |
+|---|---|---|
+| 2–4. Journal schema; extract only request events; reject missing, malformed or duplicate reports | `containment_oracle.worker_reports(journal, track)` reads only `kind == 'operation'` entries for the track. A missing or non-string request, invalid JSON or a duplicate JSON key returns a problem, not a guess. `positive_report` requires **exactly one** report, equal to exactly `{'child_exit': <int or 'timeout'>}`. Anything else (none, two, extra keys, float, bool, list, string) is INCONCLUSIVE. | TESTED portable |
+| 5. Portable regression with mixed event types | `JournalTests`: synthetic journals that mix `operation` and `close` entries, every malformed case above, and a real process-mode `Host` journal (kinds `close` and `operation`) run without cgroups. | TESTED portable |
+| 6. Race between counters and scope identity | `read_usage` opens the scope directory once (`O_DIRECTORY`) and reads every counter with `dir_fd` from that descriptor. The identity is `fstat` of the same descriptor, so counters and identity come from one inode even if the path is replaced in between. Replacement control: a test swaps the path for a different directory after the open. The values and identity still come from the opened directory. Two mutants (identity by `os.stat(path)`; counters read by path) each fail this test. **Limitation:** `read_effective` (the effective limits) still reads by path. | TESTED portable (mutation-checked) |
+| 7. Strict typing of identity and exit fields | `_int` is `type(v) is int`, so `True`, `-9.0` and `'-9'` are rejected. Identity must be a plain int on both samples. `control_observed` requires the report's only key to be `child_exit`, with value exactly the int −9. | TESTED portable (subtests) |
+| 8. Separate verdicts | `assess` returns `enforcement`, `liveness` and `cleanup` (`confirmed` / `not_confirmed`) separately, alongside `acceptance`. The acceptance order is unchanged. | TESTED portable |
+| 9. Evidence when the suite fails | Both workflows pipe the suite through `tee suite.log` under `set -o pipefail`, so the step still fails with the suite. The acceptance step runs `if: !cancelled()` and writes `acceptance.log`. Both logs (and `capability.json` on the reference host) are uploaded as an artifact even on failure. The job's conclusion is unchanged: a failed suite still fails the job. | TESTED (local pipefail check); CI pending |
+| 11. Test accounting | Counts are now given as discovered / passed / skipped / failed / errors (below and §6). | Corrected |
+| 12. Process-mode policy | PROCESS_MODE_POLICY_001.md. | PROPOSED |
+
+**Trust domains.** The positive control uses two observation channels: the cgroup counters and the worker's own report. They are not two independent trust domains. The worker runs inside the measured scope and the report passes through the host. The pair guards against instrument mistakes (a wrong scope, an unread counter, a misparsed exit), not against a hostile worker.
+
+**Stall hypothesis.** Still MODELED, not established. The `01b8d82` runs did not stall, so they neither support nor refute it. In those runs, `pgscan`, `pgsteal`, `pgmajfault` and anon refaults were 0, and pressure totals were small (§6).
+
 ## 4. Escaped processes and cleanup
 
 - **Process mode** (no bubblewrap, no scope): a worker descendant that calls `setsid()` leaves the process group and survives the group kill. This is a **documented exposure**, kept as the tripwire test `test_known_exposure_new_session_escapes_group_kill`, which kills the survivor itself. It is not fixed here. Containing it needs bubblewrap (a PID namespace with die-with-parent) or a scope, and both have tests that the escaped descendant is removed (`test_isolation`, `test_descendants_including_setsid_are_removed_with_the_scope`).
@@ -36,15 +56,29 @@ Oracle 002 had never been run by CI on its own PR (#13). It was run for the firs
 - `test_containment_oracle.py`: 9 tests became 21. New: identity binding (4 cases), diagnostics never gate, `qualify` (6 tests), and the collector against a synthetic cgroup directory (4 tests: parsing, omission, a vanished scope, a recreated scope getting a new identity).
 - `test_acceptance_gate.py`: 6 tests became 10. New: the `AcceptanceResult` exception-type classification, with subtests and a spoofed message.
 - `test_containment.ScopeTests.test_aggregate_memory_enforced_across_descendants`: rewritten as negative control, then positive control, then stimulus, each in a fresh scope and host, with a `WEAVER_MEMORY_VERDICT` line. **It can't be run in this container** (no cgroup v2); its first execution is CI on PR #14.
-- Local, full suite: see the commit message; CI results are recorded in §6.
+- `test_containment_oracle.py` after the corrective review: 21 became 28 (JournalTests, strict typing subtests, separate verdicts, the replacement control).
+- Local, full suite (this container, no cgroup v2): **295 discovered, 287 passed, 8 skipped, 0 failed, 0 errors**. The 8 skips are the scope tests ("cgroup v2 unified hierarchy not mounted").
 
 ## 6. CI results
 
-Pending at the time of writing. They will be appended after CI on PR #14.
+| Head | Job | Suite | Namespace | Aggregate | Combined | Memory verdict |
+|---|---|---|---|---|---|---|
+| `dce37ab` | regression 147929105976 | **FAILED**: `KeyError: 'request'` | not reached | not reached | not reached | none |
+| `dce37ab` | reference host 147929105797 | **FAILED**: `KeyError: 'request'` | not reached | not reached | not reached | none |
+| `01b8d82` | regression 147930073294 | 288 discovered, 278 passed, 10 skipped, 0 failed, 0 errors | 5 of 14 executed: INCONCLUSIVE (bwrap refused, as expected on this runner) | **50/50 PASS** | INCONCLUSIVE (needs bwrap) | **PASS**, twice (suite and status) |
+| `01b8d82` | reference host 147930073341 | 288 discovered, 288 passed, 0 skipped | **14/14 PASS** | **50/50 PASS** | **1/1 PASS** | **PASS**, twice |
+
+Logs for `01b8d82`: `integration_001/evidence/ci-job-147930073294-regression-01b8d82.log` and `ci-job-147930073341-reference-host-01b8d82.log`.
+
+The memory evidence at `01b8d82` covers four executions (two per job). In each one, the negative control had zero events, and the positive control had `oom_kill` 1 with `memory.peak` 62136320–62148608 (below the 67108864 limit). The worker reported `child_exit` −9. The stimulus had `oom_kill` 2–3 and `memory.peak` ≤ 62398464, and the reporter finished. In one stimulus run `memory.events.max` was 35378 and the full-pressure total 82859 µs, against 165–242 and ≤ 578 µs in the other three. That variation is recorded, not explained.
+
+The corrective commit that follows `01b8d82` must pass both workflows before Oracle 003 is considered to pass its CI gates. Its results are recorded in the PR and the next revision of this section.
 
 ## 7. Open
 
 1. Root cause of the stall. This needs a stalled run that has the diagnostics (§2).
 2. An event-driven workload, replacing the fixed `sleep(1.5)` in `aggregate_memory`. It is proposed but not changed here, so that the existing stimulus stays comparable.
 3. A second, independent host, and the protocol's freeze and run (founder).
-4. The process-mode `setsid` exposure (§4), which is deliberate and documented. A decision is needed on whether process mode should be refused for untrusted workers.
+4. The process-mode `setsid` exposure (§4), which is deliberate and documented. Policy: PROCESS_MODE_POLICY_001.md (PROPOSED; founder decision).
+5. `read_effective` is still path-based (§3a).
+6. The 20-attempt protocol is not executed, and will not be until it is frozen and separately authorized.

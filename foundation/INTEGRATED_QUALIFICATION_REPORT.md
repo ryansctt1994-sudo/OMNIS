@@ -22,7 +22,7 @@ Environment: this cloud container, Python 3.13.18, pydantic 2.13.5 installed. bu
 
 | Command | Result |
 |---|---|
-| `python3 -m unittest discover -s foundation -v` | **272 run, OK, 8 skipped**, exit 0. All 8 skips have one reason: "containment unavailable: cgroup v2 unified hierarchy not mounted; refusing to run". |
+| `python3 -m unittest discover -s foundation -v` | **272 discovered, 264 passed, 8 skipped, 0 failed, 0 errors**, exit 0. All 8 skips have one reason: "containment unavailable: cgroup v2 unified hierarchy not mounted; refusing to run". |
 | `python3 foundation/isolation_status.py` | Namespace isolation 14/14 **PASS**. Aggregate containment: 27 of 34 executed and passed, 7 skipped, **INCONCLUSIVE**. Combined: 0 of 1 executed, **INCONCLUSIVE**. Exit 0 (non-strict mode). |
 
 Raw logs: `integration_001/evidence/local-unittest-80b453c.log` and `local-isolation-status-80b453c.log`.
@@ -33,7 +33,7 @@ The test population reconciles exactly. The base had 204 tests; #9 adds 27 and r
 
 ## 3. Per-PR CI already on record (TESTED, exact SHAs)
 
-#9, #11 and #12 are green on both workflows. #10 is red on the default regression job only, because of the containment liveness stall described in REPOSITORY_AUDIT_001 §5.1, which is not attributable to SENTINEL. #13 has never been run by CI.
+#9, #11 and #12 are green on both workflows. #10 is red on the default regression job only, because of the containment liveness stall described in REPOSITORY_AUDIT_001 §5.1, which is likely, but not proven, to be independent of SENTINEL. #13 has never been run by CI on its own PR.
 
 ## 4. CI on the integrated head (TESTED)
 
@@ -41,8 +41,8 @@ PR #14, head `c97fc3c`. Its code tree is identical to `80b453c`, and the commit 
 
 | Job | Suite | Namespace isolation | Aggregate containment | Combined |
 |---|---|---|---|---|
-| regression, default runner (147925054231) | 272 run, OK, 10 skipped | 5/14 executed, INCONCLUSIVE (bwrap refused, as expected on this runner) | **34/34 PASS** | INCONCLUSIVE (needs bwrap) |
-| reference host (147925053342) | **272/272, 0 skipped** | **14/14 PASS** | **34/34 PASS** | **1/1 PASS** |
+| regression, default runner (147925054231) | 272 discovered, 262 passed, 10 skipped, 0 failed, 0 errors | 5/14 executed, INCONCLUSIVE (bwrap refused, as expected on this runner) | **34/34 PASS** | INCONCLUSIVE (needs bwrap) |
+| reference host (147925053342) | **272 discovered, 272 passed, 0 skipped** | **14/14 PASS** | **34/34 PASS** | **1/1 PASS** |
 
 The scope prerequisite diagnostic, new in Oracle 002, reported `present` (user manager reachable) on both runners.
 
@@ -66,7 +66,7 @@ Two observations. These are exploratory single runs, not campaign trials:
 | Property | Status |
 |---|---|
 | Textual integration of #9–#13 | TESTED, clean |
-| Portable regression of the integrated tree | TESTED, 272/272 executed tests passed, 8 skipped |
+| Portable regression of the integrated tree | TESTED, 272 discovered, 264 passed, 8 skipped, 0 failed, 0 errors (locally; no cgroup v2) |
 | Namespace isolation on this container | TESTED, 14/14 |
 | Aggregate and combined containment of the integrated tree | TESTED in CI: PASS on both runners (combined: reference host only) |
 | Over-limit liveness stall (#10's red job) | INCONCLUSIVE: not reproduced in 4 further over-limit runs; root cause not established (TASK 003) |

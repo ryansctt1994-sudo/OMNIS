@@ -4,7 +4,8 @@ import unittest
 from unittest.mock import patch
 
 import containment
-from containment_oracle import COUNTERS, IDENTITY, assess, control_observed, qualify
+from containment_oracle import (COUNTERS, IDENTITY, assess, control_observed, positive_report, qualify,
+                                worker_reports)
 
 
 class OracleTests(unittest.TestCase):
@@ -60,6 +61,21 @@ class OracleTests(unittest.TestCase):
     def test_reporter_failure_never_passes(self):
         self.assertEqual(self.run_case(outcome='worker_exited')['acceptance'], 'inconclusive')
 
+    def test_identity_must_be_a_plain_integer(self):
+        for value in (True, 4242.0, '4242', None):
+            before, after = dict(self.before, **{IDENTITY: value}), dict(self.after, **{IDENTITY: value})
+            self.assertEqual(self.run_case(before=before, after=after)['acceptance'], 'inconclusive')
+
+    def test_enforcement_liveness_and_cleanup_are_reported_separately(self):
+        result = self.run_case(cleanup={'unit_gone': False}, outcome='deadline_exceeded')
+        self.assertEqual((result['enforcement'], result['liveness'], result['cleanup'], result['acceptance']),
+                         ('observed', 'timeout', 'not_confirmed', 'inconclusive'))
+        result = self.run_case()
+        self.assertEqual((result['enforcement'], result['liveness'], result['cleanup'], result['acceptance']),
+                         ('observed', 'finished', 'confirmed', 'passed'))
+        # Unconfirmed cleanup is never a pass, even with enforcement observed and a finished reporter.
+        self.assertEqual(self.run_case(cleanup={'unit_gone': 1})['acceptance'], 'inconclusive')
+
     def test_samples_must_be_bound_to_one_scope(self):
         for before, after in ((dict(self.before, **{IDENTITY: 1}), self.after),        # different scope
                               ({k: v for k, v in self.before.items() if k != IDENTITY}, self.after),  # missing
@@ -109,10 +125,73 @@ class QualifyTests(unittest.TestCase):
             self.assertEqual(qualify(bad, self.PASSED, self.KILLED, self.PASSED)[0], 'INCONCLUSIVE')
             self.assertEqual(qualify(self.PASSED, self.PASSED, self.KILLED, bad)[0], 'INCONCLUSIVE')
 
-    def test_control_observed_requires_sigkill(self):
+    def test_control_observed_requires_exact_integer_sigkill(self):
         self.assertTrue(control_observed(self.PASSED, self.KILLED))
-        self.assertFalse(control_observed(self.PASSED, {'child_exit': -15}))
-        self.assertFalse(control_observed(self.PASSED, {'child_exit': True}))
+        for reported in ({'child_exit': -15}, {'child_exit': True}, {'child_exit': -9.0}, {'child_exit': '-9'},
+                         {'child_exit': -9, 'extra': 1}, {}, None, [-9]):
+            with self.subTest(reported=reported):
+                self.assertFalse(control_observed(self.PASSED, reported))
+
+
+class JournalTests(unittest.TestCase):
+    """Worker-report extraction over mixed journal entry kinds (the CI KeyError of dce37ab)."""
+
+    def op(self, track, request):
+        return {'kind': 'operation', 'track': track, 'request': request, 'response': {'status': 'denied'}}
+
+    def close(self, track):
+        return {'kind': 'close', 'track': track, 'status': 'partial'}
+
+    def test_only_operation_entries_of_the_track(self):
+        journal = [self.op('a', '{"child_exit": -9}'), self.close('a'), self.op('b', '{"alive": 1}'), self.close('b')]
+        self.assertEqual(worker_reports(journal, 'a'), ([{'child_exit': -9}], None))
+        self.assertEqual(positive_report(journal, 'a'), ({'child_exit': -9}, None))
+        self.assertEqual(worker_reports([self.close('a')], 'a'), ([], None))
+
+    def test_missing_duplicate_and_malformed_reports_are_unusable(self):
+        cases = {
+            'none': [self.close('a')],
+            'duplicate': [self.op('a', '{"child_exit": -9}'), self.op('a', '{"child_exit": -9}')],
+            'no request': [{'kind': 'operation', 'track': 'a'}],
+            'request not a string': [self.op('a', {'child_exit': -9})],
+            'not json': [self.op('a', 'child_exit=-9')],
+            'duplicate key': [self.op('a', '{"child_exit": 1, "child_exit": -9}')],
+            'extra field': [self.op('a', '{"child_exit": -9, "note": "x"}')],
+            'float exit': [self.op('a', '{"child_exit": -9.0}')],
+            'bool exit': [self.op('a', '{"child_exit": true}')],
+            'list': [self.op('a', '[-9]')],
+        }
+        for name, journal in cases.items():
+            with self.subTest(name):
+                report, problem = positive_report(journal, 'a')
+                self.assertIsNone(report)
+                self.assertTrue(problem)
+        self.assertEqual(worker_reports(None, 'a'), (None, 'journal missing or malformed'))
+
+    def test_timeout_report_is_well_formed_but_not_observed(self):
+        report, problem = positive_report([self.op('a', '{"child_exit": "timeout"}')], 'a')
+        self.assertEqual((report, problem), ({'child_exit': 'timeout'}, None))
+        self.assertFalse(control_observed(QualifyTests.PASSED, report))
+
+    def test_real_process_mode_journal(self):
+        # The real journal schema from a host run (process mode; no cgroup needed). Without a cgroup
+        # the 128 MiB child is not OOM-killed, so the control is well formed but NOT observed.
+        import tempfile as tf
+        from pathlib import Path
+        from runtime import Host, Limits
+        from test_runtime import WORKERS, fixture
+        with tf.TemporaryDirectory() as d:
+            host = Host(*fixture(), Path(d) / 'log', total_budget=8, limits=Limits(operation_seconds=20.0, track_seconds=30.0))
+            try:
+                self.assertEqual(host.run('a', [WORKERS, 'memory_hog', '128']), 'finished')
+                journal = host.report()['journal']
+            finally:
+                host.close()
+        self.assertEqual(sorted({e['kind'] for e in journal}), ['close', 'operation'])
+        report, problem = positive_report(journal, 'a')
+        self.assertIsNone(problem)
+        self.assertEqual(report, {'child_exit': 0})
+        self.assertFalse(control_observed(QualifyTests.PASSED, report))
 
 
 class CollectorTests(unittest.TestCase):
@@ -155,6 +234,30 @@ class CollectorTests(unittest.TestCase):
     def test_vanished_scope_has_no_identity(self):
         with tempfile.TemporaryDirectory() as root, patch.object(containment, 'CGROUP_ROOT', root):
             self.assertEqual(containment.read_usage('/gone.scope'), {})
+
+    def test_reads_stay_bound_to_the_opened_scope_when_the_path_is_replaced(self):
+        # Scope replacement control: after the directory is opened, the path is swapped for another
+        # directory with different counters. Every value and the identity must come from the opened one.
+        with tempfile.TemporaryDirectory() as root, patch.object(containment, 'CGROUP_ROOT', root):
+            cgroup, scope = self.write(root, {'memory.peak': '100\n', 'memory.events': 'max 1\noom 1\noom_kill 1\n'})
+            original = os.stat(scope).st_ino
+            real, swapped = containment._read_text, []
+
+            def swap_then_read(dfd, name):
+                if not swapped:
+                    os.rename(scope, os.path.join(root, 'old'))
+                    os.makedirs(scope)
+                    for n, text in (('memory.peak', '999\n'), ('memory.events', 'max 9\noom 9\noom_kill 9\n')):
+                        with open(os.path.join(scope, n), 'w') as f:
+                            f.write(text)
+                    swapped.append(os.stat(scope).st_ino)
+                return real(dfd, name)
+            with patch.object(containment, '_read_text', swap_then_read):
+                usage = containment.read_usage(cgroup)
+            replacement = containment.read_usage(cgroup)
+        self.assertEqual((usage['memory.peak'], usage['memory.events.oom_kill'], usage[IDENTITY]), (100, 1, original))
+        self.assertEqual((replacement['memory.peak'], replacement[IDENTITY]), (999, swapped[0]))
+        self.assertNotEqual(usage[IDENTITY], replacement[IDENTITY])  # assess would refuse to pair them
 
     def test_recreated_scope_gets_a_new_identity(self):
         with tempfile.TemporaryDirectory() as root, patch.object(containment, 'CGROUP_ROOT', root):

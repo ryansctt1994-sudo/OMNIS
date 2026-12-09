@@ -20,7 +20,7 @@ import unittest
 from unittest.mock import patch
 
 import containment
-from containment_oracle import Inconclusive, assess, qualify
+from containment_oracle import Inconclusive, assess, positive_report, qualify, worker_reports
 from containment import GATE, Resources, ScopeBackend, check_report
 from receipts import digest, verify
 from runtime import Host, Limits, boundary, processes_with, reconcile, verify_log
@@ -310,8 +310,7 @@ class ScopeTests(unittest.TestCase):
                     started = time.monotonic()
                     status = host.run(track, [WORKERS, *argv])
                     seconds = round(time.monotonic() - started, 3)
-                    reported = [json.loads(e['request']) for e in host.report()['journal']
-                                if e['track'] == track and e['kind'] == 'operation']
+                    journal = host.report()['journal']
                 finally:
                     host.close()
                 events = verify_log(log)
@@ -325,13 +324,16 @@ class ScopeTests(unittest.TestCase):
                 start, end = {}, {}
                 result = {'acceptance': 'inconclusive', 'reason': 'evidence events missing or duplicated'}
             evidence[name] = dict(case=name, track=track, over_limit=over_limit, assessment=result,
-                                  outcome=status, wall_seconds=seconds, reported=reported[-1:] or None,
+                                  outcome=status, wall_seconds=seconds, reported=worker_reports(journal, track),
                                   baseline=start.get('baseline_usage'), final=end.get('usage'),
                                   cgroup=start.get('cgroup'), unit=start.get('unit'), cleanup=end.get('cleanup'))
             print('WEAVER_MEMORY_ACCEPTANCE ' + json.dumps(evidence[name], sort_keys=True), flush=True)
-        positive_report = (evidence['positive_control']['reported'] or [None])[0]
+            if name == 'positive_control':
+                control, problem = positive_report(journal, track)
         verdict, reason = qualify(evidence['negative_control']['assessment'], evidence['positive_control']['assessment'],
-                                  positive_report, evidence['stimulus']['assessment'])
+                                  control, evidence['stimulus']['assessment'])
+        if problem:
+            reason = f'{reason} ({problem})'
         print('WEAVER_MEMORY_VERDICT ' + json.dumps({'verdict': verdict, 'reason': reason}, sort_keys=True), flush=True)
         if verdict == 'INCONCLUSIVE':
             raise Inconclusive(reason)
