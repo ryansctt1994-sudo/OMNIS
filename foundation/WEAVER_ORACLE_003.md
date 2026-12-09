@@ -196,5 +196,41 @@ An independent review of the CI logs found what this record had missed. `4eab47f
 - **Corrected in the next commit:** `exit_status` now returns 1 for any executed-inconclusive case, with or without `--require`. Skip-only INCONCLUSIVE groups still need `--require` to fail.
 - No acceptance criterion, deadline or quota changed. The report can no longer be greener than the suite.
 
-**Addendum, `fa0b581` (jobs 147963583443 and 147963583713; logs retained and read).** Both jobs pass. Each records two memory executions, all four PASS. The running tally is **44 executions: 42 PASS, 2 INCONCLUSIVE**. Default runner 20 of 22, reference host 22 of 22. This head carries the gate fix, but no stall occurred, so the fix's behaviour on a real stall is shown only by its unit tests (`test_isolation_status.ExitStatusTests`), not by CI. These are still exploratory observations, not a reliability estimate.
+**Addendum, `fa0b581` (jobs 147963583443 and 147963583713; logs retained and read).** Both jobs pass. Each records two memory executions, all four PASS. The running tally is **44 executions: 42 PASS, 2 INCONCLUSIVE**. Default runner 20 of 22, reference host 22 of 22. This head carries the gate fix, but no stall occurred, so the fix's behaviour on a real stall is shown only by its unit tests (`test_isolation_status.ExitStatusTests`), not by CI. These are still exploratory observations, not a reliability estimate. *(Superseded at the next head: §6.8 records a reference-host stall, which also exercised the fix in CI.)*
+
+### 6.8 A third stall, on the reference host, at `8c046e2` (TESTED from the retained log)
+
+- **Job:** reference-host 147965811503 (run 48204787723), **red**. Regression 147965811516 is green, with memory PASS twice. Both logs are retained: `integration_001/evidence/ci-job-147965811503-reference-host-8c046e2-FAILED.log` and `ci-job-147965811516-regression-8c046e2.log`.
+- **Step:** the acceptance report (`isolation_status.py --require`). The suite step in the same job ran 399/399 with the identity census PASS and memory PASS.
+- **Verdict:** `stimulus: scope cleanup not confirmed`, INCONCLUSIVE. `deadline_exceeded` after 25.069 s; `scope_killed` true, `unit_gone` false.
+- **This is the first stall on the reference host.** The earlier statement "reference host 20 of 20" (later 22 of 22) was true of the runs then observed. It does not hold as a property of that host.
+- **The gate fix behaved as intended on a real stall.** The report step exited 1, so the job is red. Before `fa0b581` the same event under the default runner left the job green (§6.7).
+
+| Stall | Head, job | Runner | Step | Wall | `oom` | `oom_kill` | `memory.peak` | Reclaim counters | Full pressure | Cleanup |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 3 | `8c046e2`, 147965811503 | **reference host** | acceptance report | 25.069 s | 42,682 | 1 | 62,136,320 | all 0 | 1.74 s | not confirmed |
+
+**Running tally, `01b8d82` through `8c046e2`: 48 executions, 45 PASS, 3 INCONCLUSIVE.** Default runner 22 of 24, reference host 23 of 24. These are exploratory observations across changing revisions, not a reliability estimate. No criterion, deadline or quota was changed.
+
+**Retrospective CPU accounting across all three stalls** (`cpu.stat` deltas already in the retained records; nothing was re-run):
+
+| Stall | Outcome | Wall (s) | CPU used (s) | Throttled time (s) | Throttled periods |
+|---|---|---|---|---|---|
+| 1 `7284727` | deadline_exceeded | 29.86 | 5.97 | 19.39 | 200 |
+| 2 `4eab47f` | deadline_exceeded | 20.82 | 4.14 | 21.48 | 200 |
+| 3 `8c046e2` | deadline_exceeded | 25.07 | 6.14 | 10.98 | 200 |
+| passing stimulus runs, same jobs | finished | 1.72–1.96 | 0.10–0.39 | 0.95–3.10 | 5–20 |
+
+The quota is 50% of one CPU (`containment.Resources.cpu_percent`).
+
+*What this shows:*
+- In every stall the scope kept burning CPU, about 15–60 times as much as a passing run.
+- It ran into its CPU quota repeatedly.
+- Over the same interval the reclaim counters stayed at zero.
+
+That is **consistent with** the CPU-throttled OOM-retry hypothesis. It is not a confirmation: no discriminating experiment was run (B2), and these are three observations.
+
+*What it does not explain:* the throttled-period count is **exactly 200** in all three stalls, although their walls differ by 9 s and their throttled times by a factor of two. That could be a ceiling in the kernel's or systemd's accounting, a property of the stimulus, or a coincidence. It is **unexplained** and is not used as evidence for any hypothesis.
+
+B1 stays open. Its scope is widened from "default runner" to "both runners".
 

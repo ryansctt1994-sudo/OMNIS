@@ -229,18 +229,19 @@
       "id": "CX-STALL",
       "title": "Over-limit memory stimulus stalls (deadline, cleanup not confirmed)",
       "original_project": "OMNIS WEAVER",
-      "source_version": "ff0914b (first), 7284727 (suite step), 4eab47f (report step)",
+      "source_version": "ff0914b (first), 7284727 (default, suite step), 4eab47f (default, report step), 8c046e2 (reference host, report step)",
       "expected_behavior": "Reporter finishes",
-      "actual_behavior": "2 INCONCLUSIVE of 40 instrumented memory executions (01b8d82..3d73a23), both on the default runner; deadline_exceeded, oom 18,260-29,016, oom_kill 1, reclaim counters 0",
+      "actual_behavior": "3 INCONCLUSIVE of 48 instrumented memory executions (01b8d82..8c046e2): two on the default runner, one on the reference host. deadline_exceeded, oom 18,260-42,682, oom_kill 1, reclaim counters 0, CPU used 4.1-6.1 s under a 50% quota (passing runs 0.10-0.39 s), 200 throttled periods in each (unexplained)",
       "reproduction_status": "OBSERVED_INTERMITTENT",
       "omnis_applicability": "WEAVER containment acceptance",
       "evidence": [
-        "foundation/WEAVER_ORACLE_003.md §6.2, §6.7",
+        "foundation/WEAVER_ORACLE_003.md §6.2, §6.7, §6.8",
         "foundation/integration_001/evidence/ci-job-147933757174-regression-7284727-FAILED.log",
-        "foundation/integration_001/evidence/ci-job-147943668785-regression-4eab47f-INCONCLUSIVE.log"
+        "foundation/integration_001/evidence/ci-job-147943668785-regression-4eab47f-INCONCLUSIVE.log",
+        "foundation/integration_001/evidence/ci-job-147965811503-reference-host-8c046e2-FAILED.log"
       ],
       "resolution": "OPEN (B1); cause not established",
-      "note": "First recorded as 1 of 20, then 1 of 28; corrected after independent review found the 4eab47f stall."
+      "note": "First recorded as 1 of 20, then 1 of 28; corrected to 2 of 40 after independent review found the 4eab47f stall; 3 of 48 after the reference-host stall at 8c046e2."
     },
     {
       "id": "CX-CATHEDRAL-F1",

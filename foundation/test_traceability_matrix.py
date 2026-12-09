@@ -7,9 +7,13 @@ import csv
 import importlib
 from pathlib import Path
 import re
+import sys
 import unittest
 
-MATRIX = Path(__file__).resolve().parent / 'REQUIREMENTS_TRACEABILITY_MATRIX.csv'
+HERE = Path(__file__).resolve().parent
+if str(HERE) not in sys.path:  # resolve foundation modules however the test is invoked
+    sys.path.insert(0, str(HERE))
+MATRIX = HERE / 'REQUIREMENTS_TRACEABILITY_MATRIX.csv'
 COLUMNS = ['id', 'property', 'claim_status', 'formal_specification', 'assumptions', 'implementation',
            'runtime_enforcement_point', 'positive_controls', 'negative_controls', 'counterexamples',
            'evidence', 'correspondence_gaps']

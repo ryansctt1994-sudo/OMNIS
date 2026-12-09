@@ -46,7 +46,7 @@ These are statements about the model as written. None is a claim that its TLC re
 
 | Class | Rows | Formal spec | Runtime enforcement | Main gap |
 |---|---|---|---|---|
-| Kernel-enforced resource bounds | R01–R04 | none | **kernel** cgroup controllers. OMNIS checks the effective limits and observes outcomes. | The bound is the kernel's. OMNIS's claim is only that it configured and observed it, on two runner types (exploratory), with 2 INCONCLUSIVE of 44. |
+| Kernel-enforced resource bounds | R01–R04 | none | **kernel** cgroup controllers. OMNIS checks the effective limits and observes outcomes. | The bound is the kernel's. OMNIS's claim is only that it configured and observed it, on two runner types (exploratory), with 3 INCONCLUSIVE of 48 (one on the reference host). |
 | Isolation and fail-closed | R05–R06 | none | bubblewrap namespaces; OMNIS refusal before launch | Preflight checks a fixed list of exposures. Reference host only. |
 | Governed access | R07 | none (CCS PO-008 analogue, MODELED) | `governor.Broker` | No authenticated grant holder (B5) |
 | Evidence binding and history | R08–R13 | none (WitnessBoundary and CCS PO-005 analogues, not bound) | OMNIS verifiers, **not** writers | Freshness, custody and authenticity are not established (B5, B6). C13 is undetectable locally. |
