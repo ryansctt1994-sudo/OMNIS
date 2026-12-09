@@ -1,4 +1,4 @@
-# Handoff to Ryan: Mandate 001, P0 (Tasks 001–006)
+# Handoff to Ryan: Mandate 001, P0 (Tasks 001–006) and P1 progress
 
 Standing: **CANDIDATE_UNRATIFIED · W0 · O0 · HOLD.** Nothing here is ratified, merged, published or promoted. PR #14 (`ccr-77f80940-w53vza` → `foundation/build-001`) is a **draft integration candidate: do not merge**. The constituent PRs #9–#13 stay the units of review, and their original branches are untouched.
 
@@ -13,6 +13,13 @@ Standing: **CANDIDATE_UNRATIFIED · W0 · O0 · HOLD.** Nothing here is ratified
 | 005 GUARDIAN authority | Evaluated. OMNIS has no authenticated effects. Cathedral ADR-0001 inspected; findings C-F1 and C-F2. Rust runtime, GIE and Choir not located (B7). | GUARDIAN_AUTHORITY_005_006.md §2–3 | `7c53745` |
 | 006 Authority resurrection | 13 synthetic regressions × 3 freshness sources; the table of which threats need independent freshness | GUARDIAN_AUTHORITY_005_006.md §4 | `7c53745` |
 
+## P1 progress
+
+| Task | Status | Record |
+|---|---|---|
+| 009 Counterexample register | 22 records; nothing marked resolved without evidence; Lumen's ten and the Choir case NOT_LOCATED | COUNTEREXAMPLE_REGISTER.json |
+| 010 Verification of verification | Discovery, import origins, exit codes, `-O`/`-OO` and missing-dependency behaviour checked. Two defects found and corrected: an all-skipped run passes (now refused by `suite_census.py` in both workflows), and the mutation scripts' guards were `-O`-strippable asserts (fixed; results unchanged). | VERIFICATION_OF_VERIFICATION_010.md |
+
 ## CI at each exact head (both workflows)
 
 | Head | Regression (default runner) | Reference host |
@@ -24,6 +31,8 @@ Standing: **CANDIDATE_UNRATIFIED · W0 · O0 · HOLD.** Nothing here is ratified
 | `05bb451` | 316 discovered, 306 passed, 10 skipped | 316/316 |
 | `6de6aa5` | **FAILED**: diagnostic control INCONCLUSIVE (worker OOM-killed) | 322/322 |
 | `7c53745` | 338 discovered, 328 passed, 10 skipped (diagnostic control PASS) | 338/338 |
+| `4eab47f` | pass (docs only) | pass |
+| `49389a7` | 338 discovered, 328 passed, 10 skipped | 338/338 |
 
 All job logs are kept in `integration_001/evidence/`.
 
@@ -58,6 +67,7 @@ See OPEN_BLOCKERS.md. The ones that unblock the most:
 - SENTINEL attribution was restated: independence is *not proven*.
 - CHRONICLE_CONTINUITY_004 first said OMNIS had no consistency proofs between checkpoints. `consistency.py` already had them, and the record was corrected.
 - Two mutation survivors in TASK 006 exposed missing tests, which were added.
+- TASK 010 found that the mutation scripts' pattern guards were bare asserts, which `python -O` removes. Fixed. Both campaigns re-ran with byte-identical results.
 - A test helper was briefly inserted between a skip decorator and its class. That was caught before commit (the suite would otherwise have run scope tests unguarded locally) and fixed.
 
 ## Next steps once you've decided

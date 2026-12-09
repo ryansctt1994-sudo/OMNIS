@@ -1,0 +1,137 @@
+{
+  "A_discovery": {
+    "defined_but_not_loaded": [],
+    "defined_methods": 347,
+    "inherited_or_generated": 0,
+    "loaded_tests": 347,
+    "loader_errors": [],
+    "shadowed_duplicates": [],
+    "test_named_files_outside_pattern": [],
+    "testcase_outside_pattern": []
+  },
+  "B_import_origins": {
+    "foundation_modules": 53,
+    "imported_by_suite": 50,
+    "names_also_resolvable_elsewhere": {},
+    "not_from_foundation": {},
+    "not_imported_by_suite": [
+      "isolation_eval",
+      "isolation_status",
+      "synthetic_workers"
+    ]
+  },
+  "C_exit_codes": {
+    "all_skipped": {
+      "exit": 0,
+      "ran": 1,
+      "result": "OK (skipped=1)"
+    },
+    "empty": {
+      "exit": 5,
+      "ran": 0,
+      "result": "NO TESTS RAN"
+    },
+    "error": {
+      "exit": 1,
+      "ran": 1,
+      "result": "FAILED (errors=1)"
+    },
+    "fail": {
+      "exit": 1,
+      "ran": 1,
+      "result": "FAILED (failures=1)"
+    },
+    "import_error": {
+      "exit": 1,
+      "ran": 1,
+      "result": "FAILED (errors=1)"
+    },
+    "inconclusive": {
+      "exit": 1,
+      "ran": 1,
+      "result": "FAILED (failures=1)"
+    },
+    "pass": {
+      "exit": 0,
+      "ran": 1,
+      "result": "OK"
+    },
+    "tee_pipeline_failing_suite": {
+      "with_pipefail": 1,
+      "without_pipefail": 0
+    }
+  },
+  "D_bare_asserts": [],
+  "D_suite_O": {
+    "exit": 0,
+    "failing_or_erroring": [],
+    "ran": 347,
+    "result": "OK (skipped=9)"
+  },
+  "D_suite_OO": {
+    "exit": 0,
+    "failing_or_erroring": [],
+    "ran": 347,
+    "result": "OK (skipped=9)"
+  },
+  "D_suite_normal": {
+    "exit": 0,
+    "failing_or_erroring": [],
+    "ran": 347,
+    "result": "OK (skipped=9)"
+  },
+  "E_suite_without_pydantic": {
+    "exit": 1,
+    "failing_or_erroring": [
+      "unittest.loader._FailedTest.test_evidence",
+      "unittest.loader._FailedTest.test_foundation_integrity",
+      "unittest.loader._FailedTest.test_hardening"
+    ],
+    "ran": 326,
+    "result": "FAILED (errors=3, skipped=9)"
+  },
+  "F_skips": {
+    "exit": 0,
+    "ran": 347,
+    "result": "OK (skipped=9)",
+    "skipped": [
+      {
+        "reason": "containment unavailable: cgroup v2 unified hierarchy not mounted; refusing to run",
+        "test": "test_containment.CombinedTests.test_combined_containment_on_one_host"
+      },
+      {
+        "reason": "containment unavailable: cgroup v2 unified hierarchy not mounted; refusing to run",
+        "test": "test_containment.ScopeTests.test_aggregate_memory_enforced_across_descendants"
+      },
+      {
+        "reason": "containment unavailable: cgroup v2 unified hierarchy not mounted; refusing to run",
+        "test": "test_containment.ScopeTests.test_cpu_quota_enforced"
+      },
+      {
+        "reason": "containment unavailable: cgroup v2 unified hierarchy not mounted; refusing to run",
+        "test": "test_containment.ScopeTests.test_descendants_including_setsid_are_removed_with_the_scope"
+      },
+      {
+        "reason": "containment unavailable: cgroup v2 unified hierarchy not mounted; refusing to run",
+        "test": "test_containment.ScopeTests.test_governance_receipts_and_provenance_preserved"
+      },
+      {
+        "reason": "containment unavailable: cgroup v2 unified hierarchy not mounted; refusing to run",
+        "test": "test_containment.ScopeTests.test_incorrect_effective_limits_refuse_the_worker"
+      },
+      {
+        "reason": "containment unavailable: cgroup v2 unified hierarchy not mounted; refusing to run",
+        "test": "test_containment.ScopeTests.test_preflight_measured_enforcement_and_recorded_it"
+      },
+      {
+        "reason": "containment unavailable: cgroup v2 unified hierarchy not mounted; refusing to run",
+        "test": "test_containment.ScopeTests.test_process_count_enforced_on_worker_tree"
+      },
+      {
+        "reason": "containment unavailable: cgroup v2 unified hierarchy not mounted; refusing to run",
+        "test": "test_containment.ScopeTests.test_reclaim_diagnostics_positive_control"
+      }
+    ]
+  },
+  "python": "3.13.18"
+}

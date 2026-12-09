@@ -18,7 +18,8 @@ for name, (a, b) in MUTANTS.items():
         shutil.copytree(src, dst, ignore=shutil.ignore_patterns('__pycache__', 'integration_001'))
         p = dst / 'chronicle_continuity.py'
         s = p.read_text()
-        assert s.count(a) == 1, name
+        if s.count(a) != 1:   # not an assert: python -O would strip it and mutate silently
+            raise SystemExit(f'mutant {name}: pattern occurs {s.count(a)} times, expected 1')
         p.write_text(s.replace(a, b))
         r = subprocess.run([sys.executable, '-m', 'unittest', 'test_chronicle_continuity'], cwd=dst, capture_output=True, text=True)
         last = [l for l in r.stderr.splitlines() if l.startswith(('OK', 'FAILED'))]

@@ -266,6 +266,51 @@
         "foundation/test_resurrection.py"
       ],
       "resolution": "OPEN (B6, B11)"
+    },
+    {
+      "id": "CX-ALLSKIP-OK",
+      "title": "An all-skipped unittest run exits 0 and reports OK",
+      "original_project": "OMNIS (CPython unittest behaviour)",
+      "source_version": "OMNIS@ccr-77f80940-w53vza; Python 3.13.18",
+      "expected_behavior": "A run that executed nothing does not pass",
+      "actual_behavior": "exit 0, 'OK (skipped=1)' (TESTED on generated fixture)",
+      "reproduction_status": "TESTED",
+      "omnis_applicability": "Default-runner regression job decided by unittest exit status alone",
+      "evidence": [
+        "foundation/integration_001/evidence/task010-verification-audit.json",
+        "foundation/test_suite_census.py"
+      ],
+      "resolution": "MITIGATED: suite_census.py step in both workflows (CI evidence pending on this head)"
+    },
+    {
+      "id": "CX-OPT-ASSERT",
+      "title": "Mutation-script guards were bare asserts stripped by python -O",
+      "original_project": "OMNIS",
+      "source_version": "OMNIS@49389a7 integration_001/task004_mutations.py:21, task006_mutations.py:23",
+      "expected_behavior": "A mutant whose pattern is absent or repeated is refused",
+      "actual_behavior": "Under -O the guard is removed: an absent pattern yields a false SURVIVED, a repeated one a different mutant (INSPECTED; asserts found by AST search)",
+      "reproduction_status": "TESTED (AST search); campaigns re-run after fix, output identical",
+      "omnis_applicability": "Mutation evidence for Tasks 004 and 006",
+      "evidence": [
+        "foundation/integration_001/evidence/task010-verification-audit.json",
+        "foundation/integration_001/evidence/task004-mutations.txt",
+        "foundation/integration_001/evidence/task006-mutations.txt"
+      ],
+      "resolution": "FIXED (explicit SystemExit); recorded results unchanged"
+    },
+    {
+      "id": "CX-TEE-MASK",
+      "title": "'| tee' without pipefail masks a failing exit status",
+      "original_project": "OMNIS CI",
+      "source_version": "OMNIS@dce37ab workflows; reference-host 'Capability report' step until this commit",
+      "expected_behavior": "A failing command fails its CI step",
+      "actual_behavior": "exit 0 without pipefail, 1 with it (TESTED on generated fixture)",
+      "reproduction_status": "TESTED",
+      "omnis_applicability": "Every tee'd CI step",
+      "evidence": [
+        "foundation/integration_001/evidence/task010-verification-audit.json"
+      ],
+      "resolution": "FIXED: pipefail on suite/acceptance since 7284727; shell: bash on the capability step in this commit"
     }
   ]
 }
