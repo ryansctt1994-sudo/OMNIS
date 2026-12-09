@@ -1,0 +1,10 @@
+suite census: PASS; 9 skipped (not counted as passed)
+  skipped: test_containment.CombinedTests.test_combined_containment_on_one_host: containment unavailable: cgroup v2 unified hierarchy not mounted; refusing to run
+  skipped: test_containment.ScopeTests.test_aggregate_memory_enforced_across_descendants: containment unavailable: cgroup v2 unified hierarchy not mounted; refusing to run
+  skipped: test_containment.ScopeTests.test_cpu_quota_enforced: containment unavailable: cgroup v2 unified hierarchy not mounted; refusing to run
+  skipped: test_containment.ScopeTests.test_descendants_including_setsid_are_removed_with_the_scope: containment unavailable: cgroup v2 unified hierarchy not mounted; refusing to run
+  skipped: test_containment.ScopeTests.test_governance_receipts_and_provenance_preserved: containment unavailable: cgroup v2 unified hierarchy not mounted; refusing to run
+  skipped: test_containment.ScopeTests.test_incorrect_effective_limits_refuse_the_worker: containment unavailable: cgroup v2 unified hierarchy not mounted; refusing to run
+  skipped: test_containment.ScopeTests.test_preflight_measured_enforcement_and_recorded_it: containment unavailable: cgroup v2 unified hierarchy not mounted; refusing to run
+  skipped: test_containment.ScopeTests.test_process_count_enforced_on_worker_tree: containment unavailable: cgroup v2 unified hierarchy not mounted; refusing to run
+  skipped: test_containment.ScopeTests.test_reclaim_diagnostics_positive_control: containment unavailable: cgroup v2 unified hierarchy not mounted; refusing to run

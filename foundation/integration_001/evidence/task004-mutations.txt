@@ -1,0 +1,8 @@
+KILLED    no length check (REGRESSED): FAILED (failures=2)
+KILLED    no prefix head comparison (FORKED): FAILED (errors=5)
+KILLED    chain without predecessor: FAILED (errors=1)
+KILLED    accept any checkpoint shape: FAILED (failures=5, errors=6)
+KILLED    ignore schema version regression: FAILED (errors=1)
+KILLED    guard failure tolerated: FAILED (errors=1)
+KILLED    unknown checkpoint table tolerated: FAILED (errors=1)
+KILLED    status always consistent: FAILED (failures=1)

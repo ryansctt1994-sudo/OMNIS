@@ -25,6 +25,32 @@ jobs:
       - name: Report measured worker isolation and cgroup capability (informational)
         run: python foundation/isolation_eval.py
       - name: Run public synthetic regression suite
-        run: python -m unittest discover -s foundation -v
+        shell: bash
+        run: |
+          set -o pipefail   # the suite's exit status, not tee's, decides this step
+          python -m unittest discover -s foundation -v 2>&1 | tee suite.log
+      - name: Suite census (every defined test ran once; skips only where bubblewrap is unavailable)
+        # unittest reports OK even when every test is skipped; this refuses that.
+        if: ${{ !cancelled() }}
+        shell: bash
+        run: |
+          set -o pipefail
+          python foundation/suite_census.py suite.log --allow isolation 2>&1 | tee census.log   # this runner has systemd scopes: they must run
       - name: Report isolation and containment acceptance (executed / passed / skipped)
-        run: python foundation/isolation_status.py
+        # Runs even if the suite failed, to keep diagnostic evidence; the job still fails.
+        if: ${{ !cancelled() }}
+        shell: bash
+        run: |
+          set -o pipefail
+          python foundation/isolation_status.py 2>&1 | tee acceptance.log
+      - name: Keep evidence
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: regression-evidence-${{ github.event.pull_request.head.sha || github.sha }}
+          path: |
+            suite.log
+            census.log
+            acceptance.log
+          if-no-files-found: warn
+          retention-days: 90

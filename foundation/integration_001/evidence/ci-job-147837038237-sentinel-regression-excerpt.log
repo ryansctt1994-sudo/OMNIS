@@ -1,0 +1,44 @@
+2026-12-08T21:40:42.8855241Z test_wrong_scope (test_sentinel.SentinelReviewTests.test_wrong_scope) ... ok
+2026-12-08T21:40:42.8855745Z 
+2026-12-08T21:40:42.8855982Z ----------------------------------------------------------------------
+2026-12-08T21:40:42.8856510Z Ran 222 tests in 28.679s
+2026-12-08T21:40:42.8856742Z 
+2026-12-08T21:40:42.8856872Z OK (skipped=10)
+2026-12-08T21:40:42.9218866Z ##[group]Run python foundation/isolation_status.py
+2026-12-08T21:40:42.9219284Z [36;1mpython foundation/isolation_status.py[0m
+2026-12-08T21:40:42.9265058Z shell: /usr/bin/bash -e {0}
+2026-12-08T21:40:42.9265311Z env:
+2026-12-08T21:40:42.9265593Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-08T21:40:42.9266043Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+2026-12-08T21:40:42.9266473Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-08T21:40:42.9266856Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-08T21:40:42.9267250Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-08T21:40:42.9267640Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+2026-12-08T21:40:42.9268208Z ##[endgroup]
+2026-12-08T21:41:32.5466758Z 
+2026-12-08T21:41:32.5467572Z FAILED test_containment.ScopeTests.test_aggregate_memory_enforced_across_descendants
+2026-12-08T21:41:32.5468367Z Traceback (most recent call last):
+2026-12-08T21:41:32.5475500Z   File "/home/runner/work/OMNIS/OMNIS/foundation/test_containment.py", line 295, in test_aggregate_memory_enforced_across_descendants
+2026-12-08T21:41:32.5476330Z     self.assertEqual(host.run('a', [WORKERS, 'aggregate_memory', '4', '48']), 'finished')
+2026-12-08T21:41:32.5476836Z     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-08T21:41:32.5477239Z AssertionError: 'deadline_exceeded' != 'finished'
+2026-12-08T21:41:32.5477568Z - deadline_exceeded
+2026-12-08T21:41:32.5477806Z + finished
+2026-12-08T21:41:32.5477929Z 
+2026-12-08T21:41:32.5477934Z 
+2026-12-08T21:41:32.5478126Z ### WEAVER isolation and containment acceptance
+2026-12-08T21:41:32.5478352Z 
+2026-12-08T21:41:32.5478754Z **Namespace isolation (bubblewrap)**: 14 tests; executed 5; passed 5; failed 0; skipped 9. Validated on this host: **NO**
+2026-12-08T21:41:32.5479445Z   - 9 skipped: isolation unavailable: bubblewrap failed to start; refusing to run
+2026-12-08T21:41:32.5480170Z **Aggregate resource containment (systemd scope)**: 19 tests; executed 19; passed 18; failed 1; skipped 0. Validated on this host: **NO**
+2026-12-08T21:41:32.5481020Z **Combined containment (bubblewrap + scope, one host)**: 1 tests; executed 0; passed 0; failed 0; skipped 1. Validated on this host: **NO**
+2026-12-08T21:41:32.5482006Z   - 1 skipped: isolation unavailable: bubblewrap failed to start; refusing to run
+2026-12-08T21:41:32.5482332Z 
+2026-12-08T21:41:32.5482519Z Skipped acceptance tests are not verified security properties.
+2026-12-08T21:41:32.5500449Z ##[warning]10 acceptance tests skipped on this host; the regression result does not demonstrate the skipped properties.
+2026-12-08T21:41:32.5656952Z ##[error]Process completed with exit code 1.
+2026-12-08T21:41:32.5808081Z Post job cleanup.
+2026-12-08T21:41:32.6722936Z [command]/usr/bin/git version
+446:2026-12-08T21:40:19.3282343Z test_aggregate_memory_enforced_across_descendants (test_containment.ScopeTests.test_aggregate_memory_enforced_across_descendants) ... ok
+658:2026-12-08T21:41:32.5467572Z FAILED test_containment.ScopeTests.test_aggregate_memory_enforced_across_descendants
+660:2026-12-08T21:41:32.5475500Z   File "/home/runner/work/OMNIS/OMNIS/foundation/test_containment.py", line 295, in test_aggregate_memory_enforced_across_descendants

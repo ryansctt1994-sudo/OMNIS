@@ -1,0 +1,19 @@
+SURVIVED  no size bound: OK
+KILLED    no packet shape: FAILED (failures=1)
+KILLED    no scope binding: FAILED (failures=2)
+SURVIVED  no evidence count: OK
+SURVIVED  no entry shape: OK
+SURVIVED  no repeated role: OK
+SURVIVED  no repeated artifact: OK
+KILLED    no digest check: FAILED (failures=1)
+SURVIVED  no observation shape: OK
+KILLED    no observation scope: FAILED (failures=1)
+SURVIVED  no observation role: OK
+KILLED    no repeated run: FAILED (failures=1)
+KILLED    missing is not incomplete: FAILED (errors=1)
+KILLED    unknown is not incomplete: FAILED (failures=1)
+KILLED    no baseline control: FAILED (failures=1)
+KILLED    no repeat agreement: FAILED (failures=1)
+KILLED    deviation reported as conforms: FAILED (failures=1)
+KILLED    unknown accepted as expectation: FAILED (failures=1)
+KILLED    missing hides invalid record: FAILED (failures=1)

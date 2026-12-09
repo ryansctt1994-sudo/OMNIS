@@ -1,0 +1,1583 @@
+﻿2026-12-09T01:40:44.7467592Z Current runner version: '2.338.2'
+2026-12-09T01:40:44.7487254Z ##[group]Runner Image Provisioner
+2026-12-09T01:40:44.7487863Z Hosted Compute Agent
+2026-12-09T01:40:44.7488220Z Version: 20261111.635
+2026-12-09T01:40:44.7488637Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-09T01:40:44.7489074Z Build Date: 2026-11-11T01:49:01Z
+2026-12-09T01:40:44.7489474Z Worker ID: {881fe8e1-5b91-4ddc-955f-be291a33073c}
+2026-12-09T01:40:44.7489975Z Region: southcentralus
+2026-12-09T01:40:44.7490355Z Cloud: Azure
+2026-12-09T01:40:44.7490714Z ##[endgroup]
+2026-12-09T01:40:44.7491479Z ##[group]Operating System
+2026-12-09T01:40:44.7491834Z Ubuntu
+2026-12-09T01:40:44.7492238Z 24.04.5
+2026-12-09T01:40:44.7492553Z LTS
+2026-12-09T01:40:44.7492895Z ##[endgroup]
+2026-12-09T01:40:44.7493242Z ##[group]Runner Image
+2026-12-09T01:40:44.7493601Z Image: ubuntu-24.04
+2026-12-09T01:40:44.7494005Z Version: 20261129.29.1
+2026-12-09T01:40:44.7494807Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-09T01:40:44.7495846Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-09T01:40:44.7496436Z ##[endgroup]
+2026-12-09T01:40:44.7497149Z ##[group]GITHUB_TOKEN Permissions
+2026-12-09T01:40:44.7498369Z Contents: read
+2026-12-09T01:40:44.7498798Z Metadata: read
+2026-12-09T01:40:44.7499139Z ##[endgroup]
+2026-12-09T01:40:44.7500602Z Secret source: Actions
+2026-12-09T01:40:44.7501156Z Cache mode: write
+2026-12-09T01:40:44.7501636Z Prepare workflow directory
+2026-12-09T01:40:44.7728023Z Prepare all required actions
+2026-12-09T01:40:44.7784218Z Getting action download info
+2026-12-09T01:40:45.0462501Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-09T01:40:45.1206409Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-12-09T01:40:45.2376598Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-09T01:40:45.4171520Z Complete job name: reference-host
+2026-12-09T01:40:45.4714326Z ##[group]Run actions/checkout@v4
+2026-12-09T01:40:45.4714745Z with:
+2026-12-09T01:40:45.4714988Z   persist-credentials: false
+2026-12-09T01:40:45.4715279Z   repository: ryansctt1994-sudo/OMNIS
+2026-12-09T01:40:45.4717554Z   token: ***
+2026-12-09T01:40:45.4717787Z   ssh-strict: true
+2026-12-09T01:40:45.4718026Z   ssh-user: git
+2026-12-09T01:40:45.4718254Z   clean: true
+2026-12-09T01:40:45.4718495Z   sparse-checkout-cone-mode: true
+2026-12-09T01:40:45.4718777Z   fetch-depth: 1
+2026-12-09T01:40:45.4719011Z   fetch-tags: false
+2026-12-09T01:40:45.4719253Z   show-progress: true
+2026-12-09T01:40:45.4719491Z   lfs: false
+2026-12-09T01:40:45.4719716Z   submodules: false
+2026-12-09T01:40:45.4719957Z   set-safe-directory: true
+2026-12-09T01:40:45.4720231Z   allow-unsafe-pr-checkout: false
+2026-12-09T01:40:45.4720578Z ##[endgroup]
+2026-12-09T01:40:45.6552924Z Syncing repository: ryansctt1994-sudo/OMNIS
+2026-12-09T01:40:45.6554291Z ##[group]Getting Git version info
+2026-12-09T01:40:45.6554908Z Working directory is '/home/runner/work/OMNIS/OMNIS'
+2026-12-09T01:40:45.6555595Z [command]/usr/bin/git version
+2026-12-09T01:40:45.6620278Z git version 2.56.1
+2026-12-09T01:40:45.6632491Z ##[endgroup]
+2026-12-09T01:40:45.6643050Z Temporarily overriding HOME='/home/runner/work/_temp/5b91471d-3542-454d-84d0-a29f1e07dedd' before making global git config changes
+2026-12-09T01:40:45.6644336Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-09T01:40:45.6647282Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/OMNIS/OMNIS
+2026-12-09T01:40:45.6692220Z Deleting the contents of '/home/runner/work/OMNIS/OMNIS'
+2026-12-09T01:40:45.6698769Z ##[group]Initializing the repository
+2026-12-09T01:40:45.6699346Z [command]/usr/bin/git init /home/runner/work/OMNIS/OMNIS
+2026-12-09T01:40:45.6786089Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-09T01:40:45.6787546Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-09T01:40:45.6788566Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-09T01:40:45.6789357Z hint: call:
+2026-12-09T01:40:45.6789843Z hint:
+2026-12-09T01:40:45.6790460Z hint: 	git config --global init.defaultBranch <name>
+2026-12-09T01:40:45.6791161Z hint:
+2026-12-09T01:40:45.6791799Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-09T01:40:45.6792802Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-09T01:40:45.6793619Z hint:
+2026-12-09T01:40:45.6794129Z hint: 	git branch -m <name>
+2026-12-09T01:40:45.6794760Z hint:
+2026-12-09T01:40:45.6795506Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-09T01:40:45.6796564Z Initialized empty Git repository in /home/runner/work/OMNIS/OMNIS/.git/
+2026-12-09T01:40:45.6808148Z [command]/usr/bin/git remote add origin https://github.com/ryansctt1994-sudo/OMNIS
+2026-12-09T01:40:45.6860473Z ##[endgroup]
+2026-12-09T01:40:45.6861155Z ##[group]Disabling automatic garbage collection
+2026-12-09T01:40:45.6864199Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-09T01:40:45.6894142Z ##[endgroup]
+2026-12-09T01:40:45.6894935Z ##[group]Setting up auth
+2026-12-09T01:40:45.6899903Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T01:40:45.6933886Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-09T01:40:45.7271404Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T01:40:45.7313995Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-09T01:40:45.7517508Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-09T01:40:45.7555542Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-09T01:40:45.7753968Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-09T01:40:45.7799122Z ##[endgroup]
+2026-12-09T01:40:45.7799701Z ##[group]Fetching the repository
+2026-12-09T01:40:45.7808055Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +b89c86ff493477537ae369891d4fbaa644bcf814:refs/remotes/pull/14/merge
+2026-12-09T01:40:46.4691306Z From https://github.com/ryansctt1994-sudo/OMNIS
+2026-12-09T01:40:46.4693010Z  * [new ref]         b89c86ff493477537ae369891d4fbaa644bcf814 -> pull/14/merge
+2026-12-09T01:40:46.4696761Z ##[endgroup]
+2026-12-09T01:40:46.4697735Z ##[group]Determining the checkout info
+2026-12-09T01:40:46.4698865Z ##[endgroup]
+2026-12-09T01:40:46.4701825Z [command]/usr/bin/git sparse-checkout disable
+2026-12-09T01:40:46.4757464Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-09T01:40:46.4791170Z ##[group]Checking out the ref
+2026-12-09T01:40:46.4793245Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/14/merge
+2026-12-09T01:40:46.5020037Z Note: switching to 'refs/remotes/pull/14/merge'.
+2026-12-09T01:40:46.5020791Z 
+2026-12-09T01:40:46.5021343Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-09T01:40:46.5022569Z changes and commit them, and you can discard any commits you make in this
+2026-12-09T01:40:46.5023801Z state without impacting any branches by switching back to a branch.
+2026-12-09T01:40:46.5024538Z 
+2026-12-09T01:40:46.5025020Z If you want to create a new branch to retain commits you create, you may
+2026-12-09T01:40:46.5026274Z do so (now or later) by using -c with the switch command. Example:
+2026-12-09T01:40:46.5027192Z 
+2026-12-09T01:40:46.5027567Z   git switch -c <new-branch-name>
+2026-12-09T01:40:46.5028136Z 
+2026-12-09T01:40:46.5028547Z Or undo this operation with:
+2026-12-09T01:40:46.5029218Z 
+2026-12-09T01:40:46.5029650Z   git switch -
+2026-12-09T01:40:46.5030234Z 
+2026-12-09T01:40:46.5031075Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-09T01:40:46.5032266Z 
+2026-12-09T01:40:46.5033565Z HEAD is now at b89c86f Merge 5ca711e46e7cfcd7c5d4496672e1a9bfb8f11ab9 into 61879b9a026017372bd2e5c4c5caa50885b4c67c
+2026-12-09T01:40:46.5037925Z ##[endgroup]
+2026-12-09T01:40:46.5073920Z [command]/usr/bin/git log -1 --format=%H
+2026-12-09T01:40:46.5102789Z b89c86ff493477537ae369891d4fbaa644bcf814
+2026-12-09T01:40:46.5111465Z ##[group]Removing auth
+2026-12-09T01:40:46.5113788Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T01:40:46.5149119Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-09T01:40:46.5340071Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T01:40:46.5368643Z http.https://github.com/.extraheader
+2026-12-09T01:40:46.5374072Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-09T01:40:46.5412349Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-09T01:40:46.5596979Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-09T01:40:46.5630151Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-09T01:40:46.5810530Z ##[endgroup]
+2026-12-09T01:40:46.6068700Z ##[group]Run actions/setup-python@v5
+2026-12-09T01:40:46.6069426Z with:
+2026-12-09T01:40:46.6069944Z   python-version: 3.13
+2026-12-09T01:40:46.6070539Z   check-latest: false
+2026-12-09T01:40:46.6076798Z   token: ***
+2026-12-09T01:40:46.6077606Z   update-environment: true
+2026-12-09T01:40:46.6078282Z   allow-prereleases: false
+2026-12-09T01:40:46.6078924Z   freethreaded: false
+2026-12-09T01:40:46.6079495Z ##[endgroup]
+2026-12-09T01:40:46.6923215Z ##[group]Installed versions
+2026-12-09T01:40:46.6976050Z (node:2211) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-09T01:40:46.6977981Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-09T01:40:46.6979465Z Successfully set up CPython (3.13.18)
+2026-12-09T01:40:46.6981018Z ##[endgroup]
+2026-12-09T01:40:46.7163524Z ##[group]Run python -m pip install -r foundation/requirements-evidence.txt
+2026-12-09T01:40:46.7164810Z [36;1mpython -m pip install -r foundation/requirements-evidence.txt[0m
+2026-12-09T01:40:46.7225384Z shell: /usr/bin/bash -e {0}
+2026-12-09T01:40:46.7226236Z env:
+2026-12-09T01:40:46.7226864Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-09T01:40:46.7227899Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+2026-12-09T01:40:46.7229114Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-09T01:40:46.7230481Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-09T01:40:46.7231866Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-09T01:40:46.7233267Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+2026-12-09T01:40:46.7234452Z ##[endgroup]
+2026-12-09T01:40:47.4336904Z Collecting pydantic==2.13.5 (from -r foundation/requirements-evidence.txt (line 1))
+2026-12-09T01:40:47.5070304Z   Downloading pydantic-2.13.5-py3-none-any.whl.metadata (110 kB)
+2026-12-09T01:40:47.5459787Z Collecting annotated-types>=0.6.0 (from pydantic==2.13.5->-r foundation/requirements-evidence.txt (line 1))
+2026-12-09T01:40:47.5558631Z   Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+2026-12-09T01:40:47.9724351Z Collecting pydantic-core==2.46.5 (from pydantic==2.13.5->-r foundation/requirements-evidence.txt (line 1))
+2026-12-09T01:40:47.9831710Z   Downloading pydantic_core-2.46.5-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (6.6 kB)
+2026-12-09T01:40:48.0028566Z Collecting typing-extensions>=4.14.1 (from pydantic==2.13.5->-r foundation/requirements-evidence.txt (line 1))
+2026-12-09T01:40:48.0131712Z   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+2026-12-09T01:40:48.0359683Z Collecting typing-inspection>=0.4.2 (from pydantic==2.13.5->-r foundation/requirements-evidence.txt (line 1))
+2026-12-09T01:40:48.0457174Z   Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+2026-12-09T01:40:48.0590117Z Downloading pydantic-2.13.5-py3-none-any.whl (472 kB)
+2026-12-09T01:40:48.1114173Z Downloading pydantic_core-2.46.5-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (2.1 MB)
+2026-12-09T01:40:48.2352183Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 18.0 MB/s  0:00:00
+2026-12-09T01:40:48.2476319Z Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+2026-12-09T01:40:48.2625000Z Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+2026-12-09T01:40:48.2780153Z Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+2026-12-09T01:40:48.3258902Z Installing collected packages: typing-extensions, annotated-types, typing-inspection, pydantic-core, pydantic
+2026-12-09T01:40:48.5833366Z 
+2026-12-09T01:40:48.5844350Z Successfully installed annotated-types-0.8.0 pydantic-2.13.5 pydantic-core-2.46.5 typing-extensions-4.16.0 typing-inspection-0.4.5
+2026-12-09T01:40:48.6443037Z ##[group]Run sudo apt-get update -q && sudo apt-get install -y --no-install-recommends bubblewrap
+2026-12-09T01:40:48.6443442Z [36;1msudo apt-get update -q && sudo apt-get install -y --no-install-recommends bubblewrap[0m
+2026-12-09T01:40:48.6480720Z shell: /usr/bin/bash -e {0}
+2026-12-09T01:40:48.6480867Z env:
+2026-12-09T01:40:48.6481034Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-09T01:40:48.6481274Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+2026-12-09T01:40:48.6481513Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-09T01:40:48.6481724Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-09T01:40:48.6481933Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-09T01:40:48.6482154Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+2026-12-09T01:40:48.6482366Z ##[endgroup]
+2026-12-09T01:40:48.7044423Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+2026-12-09T01:40:48.7505404Z Hit:2 http://azure.archive.ubuntu.com/ubuntu noble InRelease
+2026-12-09T01:40:48.7515397Z Get:6 https://packages.microsoft.com/ubuntu/24.04/prod noble InRelease [3600 B]
+2026-12-09T01:40:48.7521932Z Get:3 http://azure.archive.ubuntu.com/ubuntu noble-updates InRelease [126 kB]
+2026-12-09T01:40:48.7552372Z Get:4 http://azure.archive.ubuntu.com/ubuntu noble-backports InRelease [126 kB]
+2026-12-09T01:40:48.7569292Z Get:5 http://azure.archive.ubuntu.com/ubuntu noble-security InRelease [126 kB]
+2026-12-09T01:40:48.8377788Z Get:7 https://packages.microsoft.com/ubuntu/24.04/prod noble/main amd64 Packages [919 kB]
+2026-12-09T01:40:48.8587868Z Get:8 https://packages.microsoft.com/ubuntu/24.04/prod noble/main arm64 Packages [840 kB]
+2026-12-09T01:40:48.8638215Z Get:9 https://packages.microsoft.com/ubuntu/24.04/prod noble/main armhf Packages [12.7 kB]
+2026-12-09T01:40:48.8867250Z Get:10 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages [1549 kB]
+2026-12-09T01:40:48.8927098Z Get:11 http://azure.archive.ubuntu.com/ubuntu noble-updates/main Translation-en [329 kB]
+2026-12-09T01:40:48.8978098Z Get:12 http://azure.archive.ubuntu.com/ubuntu noble-updates/universe amd64 Packages [1757 kB]
+2026-12-09T01:40:48.9054596Z Get:13 http://azure.archive.ubuntu.com/ubuntu noble-updates/universe Translation-en [363 kB]
+2026-12-09T01:40:48.9077102Z Get:14 http://azure.archive.ubuntu.com/ubuntu noble-updates/restricted amd64 Packages [2082 kB]
+2026-12-09T01:40:48.9159369Z Get:15 http://azure.archive.ubuntu.com/ubuntu noble-updates/restricted Translation-en [471 kB]
+2026-12-09T01:40:48.9185584Z Get:16 http://azure.archive.ubuntu.com/ubuntu noble-updates/multiverse amd64 Packages [50.7 kB]
+2026-12-09T01:40:48.9190888Z Get:17 http://azure.archive.ubuntu.com/ubuntu noble-updates/multiverse Translation-en [14.9 kB]
+2026-12-09T01:40:48.9514149Z Get:18 http://azure.archive.ubuntu.com/ubuntu noble-backports/universe amd64 Packages [31.2 kB]
+2026-12-09T01:40:49.0025901Z Get:19 http://azure.archive.ubuntu.com/ubuntu noble-security/main amd64 Packages [1309 kB]
+2026-12-09T01:40:49.0497730Z Get:20 http://azure.archive.ubuntu.com/ubuntu noble-security/main Translation-en [259 kB]
+2026-12-09T01:40:49.0517244Z Get:21 http://azure.archive.ubuntu.com/ubuntu noble-security/universe amd64 Packages [1288 kB]
+2026-12-09T01:40:49.0558324Z Get:22 http://azure.archive.ubuntu.com/ubuntu noble-security/universe Translation-en [273 kB]
+2026-12-09T01:40:49.0573102Z Get:23 http://azure.archive.ubuntu.com/ubuntu noble-security/restricted amd64 Packages [1979 kB]
+2026-12-09T01:40:49.0638882Z Get:24 http://azure.archive.ubuntu.com/ubuntu noble-security/restricted Translation-en [451 kB]
+2026-12-09T01:40:49.0658240Z Get:25 http://azure.archive.ubuntu.com/ubuntu noble-security/multiverse amd64 Packages [54.3 kB]
+2026-12-09T01:40:49.0664964Z Get:26 http://azure.archive.ubuntu.com/ubuntu noble-security/multiverse Translation-en [13.5 kB]
+2026-12-09T01:40:52.4171350Z Fetched 14.4 MB in 1s (13.0 MB/s)
+2026-12-09T01:40:53.4054512Z Reading package lists...
+2026-12-09T01:40:53.4393760Z Reading package lists...
+2026-12-09T01:40:53.7051021Z Building dependency tree...
+2026-12-09T01:40:53.7056952Z Reading state information...
+2026-12-09T01:40:53.8561943Z The following NEW packages will be installed:
+2026-12-09T01:40:53.8568186Z   bubblewrap
+2026-12-09T01:40:53.8745891Z 0 upgraded, 1 newly installed, 0 to remove and 87 not upgraded.
+2026-12-09T01:40:53.8746287Z Need to get 50.4 kB of archives.
+2026-12-09T01:40:53.8746593Z After this operation, 133 kB of additional disk space will be used.
+2026-12-09T01:40:53.8746973Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+2026-12-09T01:40:53.8981450Z Get:2 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 bubblewrap amd64 0.9.0-1ubuntu0.3 [50.4 kB]
+2026-12-09T01:40:54.1067611Z Fetched 50.4 kB in 0s (1422 kB/s)
+2026-12-09T01:40:54.1242815Z Selecting previously unselected package bubblewrap.
+2026-12-09T01:40:54.1442237Z (Reading database ... 
+2026-12-09T01:40:54.1442707Z (Reading database ... 5%
+2026-12-09T01:40:54.1443245Z (Reading database ... 10%
+2026-12-09T01:40:54.1443448Z (Reading database ... 15%
+2026-12-09T01:40:54.1443638Z (Reading database ... 20%
+2026-12-09T01:40:54.1443830Z (Reading database ... 25%
+2026-12-09T01:40:54.1443997Z (Reading database ... 30%
+2026-12-09T01:40:54.1444143Z (Reading database ... 35%
+2026-12-09T01:40:54.1444269Z (Reading database ... 40%
+2026-12-09T01:40:54.1444393Z (Reading database ... 45%
+2026-12-09T01:40:54.1447834Z (Reading database ... 50%
+2026-12-09T01:40:54.1481110Z (Reading database ... 55%
+2026-12-09T01:40:54.2375942Z (Reading database ... 60%
+2026-12-09T01:40:54.3226532Z (Reading database ... 65%
+2026-12-09T01:40:54.4309522Z (Reading database ... 70%
+2026-12-09T01:40:54.6197156Z (Reading database ... 75%
+2026-12-09T01:40:54.7733618Z (Reading database ... 80%
+2026-12-09T01:40:54.8443319Z (Reading database ... 85%
+2026-12-09T01:40:54.9332307Z (Reading database ... 90%
+2026-12-09T01:40:55.0724997Z (Reading database ... 95%
+2026-12-09T01:40:55.0725358Z (Reading database ... 100%
+2026-12-09T01:40:55.0725801Z (Reading database ... 217194 files and directories currently installed.)
+2026-12-09T01:40:55.0768033Z Preparing to unpack .../bubblewrap_0.9.0-1ubuntu0.3_amd64.deb ...
+2026-12-09T01:40:55.0838456Z Unpacking bubblewrap (0.9.0-1ubuntu0.3) ...
+2026-12-09T01:40:55.1239778Z Setting up bubblewrap (0.9.0-1ubuntu0.3) ...
+2026-12-09T01:40:55.1279594Z Processing triggers for man-db (2.12.0-4build2) ...
+2026-12-09T01:40:55.1453480Z Not building database; man-db/auto-update is not 'true'.
+2026-12-09T01:40:55.6192055Z 
+2026-12-09T01:40:55.6192596Z Running kernel seems to be up-to-date.
+2026-12-09T01:40:55.6192851Z 
+2026-12-09T01:40:55.6192953Z No services need to be restarted.
+2026-12-09T01:40:55.6193109Z 
+2026-12-09T01:40:55.6193220Z No containers need to be restarted.
+2026-12-09T01:40:55.6193375Z 
+2026-12-09T01:40:55.6193492Z No user sessions are running outdated binaries.
+2026-12-09T01:40:55.6193683Z 
+2026-12-09T01:40:55.6193894Z No VM guests are running outdated hypervisor (qemu) binaries on this host.
+2026-12-09T01:40:56.6178434Z ##[group]Run sh foundation/reference-host/check.sh || true
+2026-12-09T01:40:56.6178698Z [36;1msh foundation/reference-host/check.sh || true[0m
+2026-12-09T01:40:56.6214464Z shell: /usr/bin/bash -e {0}
+2026-12-09T01:40:56.6214625Z env:
+2026-12-09T01:40:56.6214780Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-09T01:40:56.6215023Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+2026-12-09T01:40:56.6215265Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-09T01:40:56.6215482Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-09T01:40:56.6216100Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-09T01:40:56.6216320Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+2026-12-09T01:40:56.6216503Z ##[endgroup]
+2026-12-09T01:40:56.6330708Z kernel 7.0.0-1020-azure; systemd 255 (255.4-1ubuntu8.19); bubblewrap 0.9.0
+2026-12-09T01:40:56.6331097Z ok   non-root user (uid 1001)
+2026-12-09T01:40:56.6340838Z ok   cgroup v2 unified hierarchy
+2026-12-09T01:40:56.6369604Z ok   systemd >= 253
+2026-12-09T01:40:56.6399879Z ok   systemd user manager reachable
+2026-12-09T01:40:56.6409820Z ok   pids delegated to user manager
+2026-12-09T01:40:56.6419040Z ok   memory delegated to user manager
+2026-12-09T01:40:56.6428868Z ok   cpu delegated to user manager
+2026-12-09T01:40:56.6429302Z ok   swap accounting (memory.swap.max)
+2026-12-09T01:40:56.6450321Z FAIL bubblewrap creates namespaces unprivileged
+2026-12-09T01:40:56.6497941Z ##[group]Run sysctl kernel.apparmor_restrict_unprivileged_userns
+2026-12-09T01:40:56.6498233Z [36;1msysctl kernel.apparmor_restrict_unprivileged_userns[0m
+2026-12-09T01:40:56.6498558Z [36;1msudo install -m 0644 foundation/reference-host/omnis-bwrap.apparmor /etc/apparmor.d/omnis-bwrap[0m
+2026-12-09T01:40:56.6498866Z [36;1msudo apparmor_parser -r /etc/apparmor.d/omnis-bwrap[0m
+2026-12-09T01:40:56.6499182Z [36;1msysctl kernel.apparmor_restrict_unprivileged_userns   # unchanged: still restricted for everything else[0m
+2026-12-09T01:40:56.6499693Z [36;1mif unshare --user --map-root-user true 2>/dev/null; then echo "unexpected: unconfined unshare allowed"; else echo "unshare (not bwrap) still refused, as intended"; fi[0m
+2026-12-09T01:40:56.6536165Z shell: /usr/bin/bash -e {0}
+2026-12-09T01:40:56.6536312Z env:
+2026-12-09T01:40:56.6536471Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-09T01:40:56.6536748Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+2026-12-09T01:40:56.6536990Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-09T01:40:56.6537205Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-09T01:40:56.6537419Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-09T01:40:56.6537635Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+2026-12-09T01:40:56.6537819Z ##[endgroup]
+2026-12-09T01:40:56.6593451Z kernel.apparmor_restrict_unprivileged_userns = 1
+2026-12-09T01:40:56.6744722Z kernel.apparmor_restrict_unprivileged_userns = 1
+2026-12-09T01:40:56.6760714Z unshare (not bwrap) still refused, as intended
+2026-12-09T01:40:56.6789293Z ##[group]Run sh foundation/reference-host/check.sh
+2026-12-09T01:40:56.6789669Z [36;1msh foundation/reference-host/check.sh[0m
+2026-12-09T01:40:56.6824826Z shell: /usr/bin/bash -e {0}
+2026-12-09T01:40:56.6824967Z env:
+2026-12-09T01:40:56.6825121Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-09T01:40:56.6825361Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+2026-12-09T01:40:56.6825600Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-09T01:40:56.6825899Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-09T01:40:56.6826112Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-09T01:40:56.6826328Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+2026-12-09T01:40:56.6826510Z ##[endgroup]
+2026-12-09T01:40:56.6933965Z kernel 7.0.0-1020-azure; systemd 255 (255.4-1ubuntu8.19); bubblewrap 0.9.0
+2026-12-09T01:40:56.6934347Z ok   non-root user (uid 1001)
+2026-12-09T01:40:56.6943631Z ok   cgroup v2 unified hierarchy
+2026-12-09T01:40:56.6972613Z ok   systemd >= 253
+2026-12-09T01:40:56.7002882Z ok   systemd user manager reachable
+2026-12-09T01:40:56.7013011Z ok   pids delegated to user manager
+2026-12-09T01:40:56.7022121Z ok   memory delegated to user manager
+2026-12-09T01:40:56.7030965Z ok   cpu delegated to user manager
+2026-12-09T01:40:56.7031203Z ok   swap accounting (memory.swap.max)
+2026-12-09T01:40:56.7061386Z ok   bubblewrap creates namespaces unprivileged
+2026-12-09T01:40:56.7088755Z ##[group]Run python foundation/isolation_eval.py | tee capability.json
+2026-12-09T01:40:56.7089048Z [36;1mpython foundation/isolation_eval.py | tee capability.json[0m
+2026-12-09T01:40:56.7128008Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-09T01:40:56.7128198Z env:
+2026-12-09T01:40:56.7128347Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-09T01:40:56.7128605Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+2026-12-09T01:40:56.7128894Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-09T01:40:56.7129118Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-09T01:40:56.7129328Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-09T01:40:56.7129536Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+2026-12-09T01:40:56.7129715Z ##[endgroup]
+2026-12-09T01:41:02.7069156Z {
+2026-12-09T01:41:02.7069359Z   "cgroups": {
+2026-12-09T01:41:02.7069623Z     "systemd_scope": {
+2026-12-09T01:41:02.7069772Z       "available": true,
+2026-12-09T01:41:02.7070205Z       "cgroup": "0::/user.slice/user-1001.slice/user@1001.service/app.slice/run-re74a8f34cea84f3b8b995a7966e913ab.scope",
+2026-12-09T01:41:02.7070497Z       "cpu": {
+2026-12-09T01:41:02.7070621Z         "cpu_quota": "20%",
+2026-12-09T01:41:02.7070761Z         "limit_enforced": true,
+2026-12-09T01:41:02.7070897Z         "measured_share": 0.211
+2026-12-09T01:41:02.7071025Z       },
+2026-12-09T01:41:02.7071142Z       "limit_enforced": true,
+2026-12-09T01:41:02.7071274Z       "memory": {
+2026-12-09T01:41:02.7071396Z         "attempted_bytes": 268435456,
+2026-12-09T01:41:02.7071553Z         "exit": -9,
+2026-12-09T01:41:02.7071674Z         "limit_enforced": true,
+2026-12-09T01:41:02.7071806Z         "memory_max": "64M"
+2026-12-09T01:41:02.7071928Z       },
+2026-12-09T01:41:02.7072037Z       "processes_started": 8,
+2026-12-09T01:41:02.7072167Z       "tasks_max": 8
+2026-12-09T01:41:02.7072285Z     },
+2026-12-09T01:41:02.7072402Z     "systemd_user_bus": true,
+2026-12-09T01:41:02.7072533Z     "uid": 1001,
+2026-12-09T01:41:02.7072652Z     "v1_hierarchies": [],
+2026-12-09T01:41:02.7072778Z     "v2_controllers": [
+2026-12-09T01:41:02.7072896Z       "cpuset",
+2026-12-09T01:41:02.7073006Z       "cpu",
+2026-12-09T01:41:02.7073111Z       "io",
+2026-12-09T01:41:02.7073212Z       "memory",
+2026-12-09T01:41:02.7073316Z       "pids"
+2026-12-09T01:41:02.7073418Z     ],
+2026-12-09T01:41:02.7073520Z     "v2_only": true,
+2026-12-09T01:41:02.7073692Z     "v2_own_cgroup": "/system.slice/hosted-compute-agent.service",
+2026-12-09T01:41:02.7073927Z     "v2_own_writable": false,
+2026-12-09T01:41:02.7074292Z     "v2_subtree_control": []
+2026-12-09T01:41:02.7074415Z   },
+2026-12-09T01:41:02.7074517Z   "containment": {
+2026-12-09T01:41:02.7074642Z     "backend": "systemd-user-scope",
+2026-12-09T01:41:02.7074818Z     "cgroup_root": "/sys/fs/cgroup",
+2026-12-09T01:41:02.7074959Z     "mode": "required",
+2026-12-09T01:41:02.7075081Z     "preflight": {
+2026-12-09T01:41:02.7075199Z       "cleanup": {
+2026-12-09T01:41:02.7075318Z         "scope_killed": true,
+2026-12-09T01:41:02.7075452Z         "unit_gone": true
+2026-12-09T01:41:02.7075574Z       },
+2026-12-09T01:41:02.7075850Z       "cpu": {
+2026-12-09T01:41:02.7075961Z         "seconds": 0.5,
+2026-12-09T01:41:02.7076080Z         "share": 0.202
+2026-12-09T01:41:02.7076195Z       },
+2026-12-09T01:41:02.7076293Z       "memory": {
+2026-12-09T01:41:02.7076412Z         "attempted_bytes": 134217728,
+2026-12-09T01:41:02.7076551Z         "exit": -9,
+2026-12-09T01:41:02.7076665Z         "killed": true
+2026-12-09T01:41:02.7076781Z       },
+2026-12-09T01:41:02.7076878Z       "tasks": {
+2026-12-09T01:41:02.7076992Z         "attempted": 16,
+2026-12-09T01:41:02.7077116Z         "started": 7
+2026-12-09T01:41:02.7077227Z       },
+2026-12-09T01:41:02.7077327Z       "usage": {
+2026-12-09T01:41:02.7077445Z         "memory.current": 4841472,
+2026-12-09T01:41:02.7077592Z         "memory.events.max": 38,
+2026-12-09T01:41:02.7077881Z         "memory.events.oom": 1,
+2026-12-09T01:41:02.7078021Z         "memory.events.oom_kill": 1,
+2026-12-09T01:41:02.7078164Z         "memory.peak": 67108864,
+2026-12-09T01:41:02.7078313Z         "memory.pressure.full_total_usec": 98,
+2026-12-09T01:41:02.7078486Z         "memory.pressure.some_total_usec": 98,
+2026-12-09T01:41:02.7078650Z         "memory.stat.pgmajfault": 0,
+2026-12-09T01:41:02.7078797Z         "memory.stat.pgscan": 0,
+2026-12-09T01:41:02.7078937Z         "memory.stat.pgsteal": 0,
+2026-12-09T01:41:02.7079091Z         "memory.stat.workingset_refault_anon": 0,
+2026-12-09T01:41:02.7079267Z         "memory.stat.workingset_refault_file": 0,
+2026-12-09T01:41:02.7079429Z         "nr_throttled": 10,
+2026-12-09T01:41:02.7079563Z         "pids.current": 1,
+2026-12-09T01:41:02.7079689Z         "pids.peak": 8,
+2026-12-09T01:41:02.7079813Z         "scope.inode": 7295,
+2026-12-09T01:41:02.7079946Z         "throttled_usec": 1183002,
+2026-12-09T01:41:02.7080085Z         "usage_usec": 202692,
+2026-12-09T01:41:02.7080219Z         "worker_exit": 0
+2026-12-09T01:41:02.7080335Z       },
+2026-12-09T01:41:02.7080435Z       "verified": {
+2026-12-09T01:41:02.7080548Z         "cpu.max": [
+2026-12-09T01:41:02.7080657Z           20000,
+2026-12-09T01:41:02.7080762Z           100000
+2026-12-09T01:41:02.7080866Z         ],
+2026-12-09T01:41:02.7080974Z         "memory.max": 67108864,
+2026-12-09T01:41:02.7081110Z         "memory.swap.max": 0,
+2026-12-09T01:41:02.7081240Z         "pids.max": 8
+2026-12-09T01:41:02.7081353Z       }
+2026-12-09T01:41:02.7081453Z     },
+2026-12-09T01:41:02.7081554Z     "properties": [
+2026-12-09T01:41:02.7081668Z       "TasksMax=8",
+2026-12-09T01:41:02.7081782Z       "MemoryMax=67108864",
+2026-12-09T01:41:02.7081912Z       "MemorySwapMax=0",
+2026-12-09T01:41:02.7082036Z       "CPUQuota=20%",
+2026-12-09T01:41:02.7082156Z       "OOMPolicy=continue"
+2026-12-09T01:41:02.7082279Z     ],
+2026-12-09T01:41:02.7082377Z     "requested": {
+2026-12-09T01:41:02.7082490Z       "cpu_percent": 20,
+2026-12-09T01:41:02.7082620Z       "memory_bytes": 67108864,
+2026-12-09T01:41:02.7082748Z       "tasks": 8
+2026-12-09T01:41:02.7082853Z     },
+2026-12-09T01:41:02.7082970Z     "tool": "systemd 255 (255.4-1ubuntu8.19)"
+2026-12-09T01:41:02.7083116Z   },
+2026-12-09T01:41:02.7083213Z   "host_uid": 1001,
+2026-12-09T01:41:02.7083327Z   "python": "3.13.18",
+2026-12-09T01:41:02.7083441Z   "results": [
+2026-12-09T01:41:02.7083545Z     {
+2026-12-09T01:41:02.7083648Z       "available": true,
+2026-12-09T01:41:02.7083770Z       "candidate": "none",
+2026-12-09T01:41:02.7083898Z       "create_host_file": true,
+2026-12-09T01:41:02.7084035Z       "escaped_after_cleanup": true,
+2026-12-09T01:41:02.7084291Z       "host_file_created": true,
+2026-12-09T01:41:02.7084421Z       "pid": 2760,
+2026-12-09T01:41:02.7084538Z       "processes_started": 49,
+2026-12-09T01:41:02.7084673Z       "raise_own_limit": false,
+2026-12-09T01:41:02.7084812Z       "reach_host_loopback": true,
+2026-12-09T01:41:02.7084951Z       "read_host_file": true,
+2026-12-09T01:41:02.7085084Z       "resolver": true,
+2026-12-09T01:41:02.7085210Z       "see_host_processes": true,
+2026-12-09T01:41:02.7085348Z       "startup_ms_median": 13.5,
+2026-12-09T01:41:02.7085477Z       "uid": 1001
+2026-12-09T01:41:02.7085582Z     },
+2026-12-09T01:41:02.7085819Z     {
+2026-12-09T01:41:02.7085975Z       "available": true,
+2026-12-09T01:41:02.7086160Z       "candidate": "bubblewrap",
+2026-12-09T01:41:02.7086298Z       "create_host_file": false,
+2026-12-09T01:41:02.7086436Z       "escaped_after_cleanup": false,
+2026-12-09T01:41:02.7086583Z       "host_file_created": false,
+2026-12-09T01:41:02.7086716Z       "pid": 2,
+2026-12-09T01:41:02.7086839Z       "processes_started": 49,
+2026-12-09T01:41:02.7087030Z       "raise_own_limit": false,
+2026-12-09T01:41:02.7087177Z       "reach_host_loopback": false,
+2026-12-09T01:41:02.7087317Z       "read_host_file": false,
+2026-12-09T01:41:02.7087447Z       "resolver": false,
+2026-12-09T01:41:02.7087574Z       "see_host_processes": false,
+2026-12-09T01:41:02.7087823Z       "startup_ms_median": 19.2,
+2026-12-09T01:41:02.7087951Z       "uid": 1001
+2026-12-09T01:41:02.7088057Z     },
+2026-12-09T01:41:02.7088157Z     {
+2026-12-09T01:41:02.7088318Z       "available": false,
+2026-12-09T01:41:02.7088447Z       "candidate": "podman",
+2026-12-09T01:41:02.7088824Z       "reason": "Error: crun: open directory `tmp/systemd-private-11d5ea6947e14aac84d1a9ec1a969172-chrony.service-r3sD9K`: Permission denied: OCI permission denied"
+2026-12-09T01:41:02.7089201Z     }
+2026-12-09T01:41:02.7089299Z   ]
+2026-12-09T01:41:02.7089399Z }
+2026-12-09T01:41:02.7193461Z ##[group]Run set -o pipefail   # the suite's exit status, not tee's, decides this step
+2026-12-09T01:41:02.7193811Z [36;1mset -o pipefail   # the suite's exit status, not tee's, decides this step[0m
+2026-12-09T01:41:02.7194085Z [36;1mpython -m unittest discover -s foundation -v 2>&1 | tee suite.log[0m
+2026-12-09T01:41:02.7229379Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-09T01:41:02.7229570Z env:
+2026-12-09T01:41:02.7229723Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-09T01:41:02.7229960Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+2026-12-09T01:41:02.7230209Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-09T01:41:02.7230422Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-09T01:41:02.7230631Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-09T01:41:02.7230842Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+2026-12-09T01:41:02.7231046Z ##[endgroup]
+2026-12-09T01:41:05.4562321Z test_invalid_counts (test_acceptance_gate.AcceptanceGateTests.test_invalid_counts) ... ok
+2026-12-09T01:41:05.4572621Z test_manager_states (test_acceptance_gate.AcceptanceGateTests.test_manager_states) ... ok
+2026-12-09T01:41:05.4576169Z test_missing_cgroup (test_acceptance_gate.AcceptanceGateTests.test_missing_cgroup) ... ok
+2026-12-09T01:41:05.4577897Z test_missing_tools (test_acceptance_gate.AcceptanceGateTests.test_missing_tools) ... ok
+2026-12-09T01:41:05.4578422Z test_non_linux (test_acceptance_gate.AcceptanceGateTests.test_non_linux) ... ok
+2026-12-09T01:41:05.4579261Z test_verdicts (test_acceptance_gate.AcceptanceGateTests.test_verdicts) ... ok
+2026-12-09T01:41:05.4585473Z test_inconclusive_inside_a_subtest (test_acceptance_gate.AcceptanceResultTests.test_inconclusive_inside_a_subtest) ... ok
+2026-12-09T01:41:05.4589333Z test_inconclusive_is_neither_failure_nor_pass (test_acceptance_gate.AcceptanceResultTests.test_inconclusive_is_neither_failure_nor_pass) ... ok
+2026-12-09T01:41:05.4593548Z test_ordinary_failure_and_pass (test_acceptance_gate.AcceptanceResultTests.test_ordinary_failure_and_pass) ... ok
+2026-12-09T01:41:05.4596610Z test_spoofed_message_is_a_failure (test_acceptance_gate.AcceptanceResultTests.test_spoofed_message_is_a_failure) ... ok
+2026-12-09T01:41:05.4605949Z test_governed_oracle_and_ablation (test_benchmark.BenchmarkTests.test_governed_oracle_and_ablation) ... ok
+2026-12-09T01:41:05.4619066Z test_repeatable (test_benchmark.BenchmarkTests.test_repeatable) ... ok
+2026-12-09T01:41:05.4626130Z test_valid_payloads_and_shared_denials (test_benchmark.BenchmarkTests.test_valid_payloads_and_shared_denials) ... ok
+2026-12-09T01:41:05.4695843Z test_adopt_pre_guard_v0 (test_chronicle.ChronicleTests.test_adopt_pre_guard_v0) ... ok
+2026-12-09T01:41:05.6022911Z test_concurrent_first_open (test_chronicle.ChronicleTests.test_concurrent_first_open) ... ok
+2026-12-09T01:41:05.6124361Z test_import_corruption_refused (test_chronicle.ChronicleTests.test_import_corruption_refused) ... ok
+2026-12-09T01:41:05.6218330Z test_legacy_guards_and_migration (test_chronicle.ChronicleTests.test_legacy_guards_and_migration) ... ok
+2026-12-09T01:41:05.6307691Z test_missing_guard_refused (test_chronicle.ChronicleTests.test_missing_guard_refused) ... ok
+2026-12-09T01:41:05.6390764Z test_revisions_temporal_and_atomic (test_chronicle.ChronicleTests.test_revisions_temporal_and_atomic) ... ok
+2026-12-09T01:41:05.6492756Z test_snapshot_and_privileged_rewrite (test_chronicle.ChronicleTests.test_snapshot_and_privileged_rewrite) ... ok
+2026-12-09T01:41:05.6590684Z test_snapshot_changes_on_append (test_chronicle.ChronicleTests.test_snapshot_changes_on_append) ... ok
+2026-12-09T01:41:05.6668899Z test_v2_guards_all_conflict_modes (test_chronicle.ChronicleTests.test_v2_guards_all_conflict_modes) ... ok
+2026-12-09T01:41:05.6787587Z test_c13_detected_only_by_a_newer_checkpoint_held_elsewhere (test_chronicle_continuity.C13CoordinatedRollback.test_c13_detected_only_by_a_newer_checkpoint_held_elsewhere) ... ok
+2026-12-09T01:41:05.6929464Z test_c13_local_verification_cannot_see_the_rollback (test_chronicle_continuity.C13CoordinatedRollback.test_c13_local_verification_cannot_see_the_rollback) ... ok
+2026-12-09T01:41:05.7040796Z test_c13_rollback_of_every_checkpoint_is_undetectable (test_chronicle_continuity.C13CoordinatedRollback.test_c13_rollback_of_every_checkpoint_is_undetectable) ... ok
+2026-12-09T01:41:05.7180063Z test_c13_rollback_then_divergent_regrowth_is_forked (test_chronicle_continuity.C13CoordinatedRollback.test_c13_rollback_then_divergent_regrowth_is_forked) ... ok
+2026-12-09T01:41:05.7313527Z test_c13_rollback_then_same_content_reappended_is_forked (test_chronicle_continuity.C13CoordinatedRollback.test_c13_rollback_then_same_content_reappended_is_forked) ... ok
+2026-12-09T01:41:05.7430289Z test_c13_snapshot_digest_agrees_after_rollback (test_chronicle_continuity.C13CoordinatedRollback.test_c13_snapshot_digest_agrees_after_rollback) ... ok
+2026-12-09T01:41:05.7432389Z test_c13_detected_against_a_retained_newer_commitment (test_chronicle_continuity.C13EvidenceCommitments.test_c13_detected_against_a_retained_newer_commitment) ... ok
+2026-12-09T01:41:05.7433695Z test_c13_rolled_back_manifest_agrees_with_itself (test_chronicle_continuity.C13EvidenceCommitments.test_c13_rolled_back_manifest_agrees_with_itself) ... ok
+2026-12-09T01:41:05.7434961Z test_honest_extension_verifies (test_chronicle_continuity.C13EvidenceCommitments.test_honest_extension_verifies) ... ok
+2026-12-09T01:41:05.7546436Z test_checkpoint_is_deterministic_and_append_sensitive (test_chronicle_continuity.HonestHistory.test_checkpoint_is_deterministic_and_append_sensitive) ... ok
+2026-12-09T01:41:05.7835439Z test_empty_prefix (test_chronicle_continuity.HonestHistory.test_empty_prefix) ... ok
+2026-12-09T01:41:05.7941070Z test_extension_is_prefix_consistent (test_chronicle_continuity.HonestHistory.test_extension_is_prefix_consistent) ... ok
+2026-12-09T01:41:05.8045301Z test_same_state_is_prefix_consistent_with_nothing_appended (test_chronicle_continuity.HonestHistory.test_same_state_is_prefix_consistent_with_nothing_appended) ... ok
+2026-12-09T01:41:05.8236123Z test_v0_to_v2_migration_keeps_the_prefix (test_chronicle_continuity.HonestHistory.test_v0_to_v2_migration_keeps_the_prefix) ... ok
+2026-12-09T01:41:05.8347954Z test_vacuum_keeps_order_on_this_sqlite (test_chronicle_continuity.HonestHistory.test_vacuum_keeps_order_on_this_sqlite) ... ok
+2026-12-09T01:41:05.8448087Z test_verifier_does_not_modify_the_store (test_chronicle_continuity.HonestHistory.test_verifier_does_not_modify_the_store) ... ok
+2026-12-09T01:41:05.8673017Z test_backdated_low_rowid_insert_forked (test_chronicle_continuity.Tampering.test_backdated_low_rowid_insert_forked) ... ok
+2026-12-09T01:41:05.8784615Z test_malformed_checkpoints_refused (test_chronicle_continuity.Tampering.test_malformed_checkpoints_refused) ... ok
+2026-12-09T01:41:05.8899414Z test_missing_guard_refused (test_chronicle_continuity.Tampering.test_missing_guard_refused) ... ok
+2026-12-09T01:41:05.9151307Z test_privileged_edit_forked (test_chronicle_continuity.Tampering.test_privileged_edit_forked) ... ok
+2026-12-09T01:41:05.9553630Z test_privileged_truncation_regressed (test_chronicle_continuity.Tampering.test_privileged_truncation_regressed) ... ok
+2026-12-09T01:41:05.9779927Z test_reorder_forked (test_chronicle_continuity.Tampering.test_reorder_forked) ... ok
+2026-12-09T01:41:05.9879681Z test_schema_version_regression (test_chronicle_continuity.Tampering.test_schema_version_regression) ... ok
+2026-12-09T01:41:05.9980550Z test_unknown_table_in_checkpoint_forked (test_chronicle_continuity.Tampering.test_unknown_table_in_checkpoint_forked) ... ok
+2026-12-09T01:41:06.0277427Z test_all_positions (test_commitments.Tests.test_all_positions) ... ok
+2026-12-09T01:41:06.0277880Z test_empty_and_bad_index (test_commitments.Tests.test_empty_and_bad_index) ... ok
+2026-12-09T01:41:06.0278348Z test_empty_and_tree_shape (test_commitments.Tests.test_empty_and_tree_shape) ... ok
+2026-12-09T01:41:06.0345528Z test_journal_binding (test_commitments.Tests.test_journal_binding) ... ok
+2026-12-09T01:41:06.0346269Z test_order_and_randomness (test_commitments.Tests.test_order_and_randomness) ... ok
+2026-12-09T01:41:06.0347417Z test_tamper (test_commitments.Tests.test_tamper) ... ok
+2026-12-09T01:41:06.0551851Z test_all_prefix_pairs (test_consistency.Tests.test_all_prefix_pairs) ... /home/runner/work/OMNIS/OMNIS/foundation/consistency.py:46: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd532813e20>
+2026-12-09T01:41:06.0552628Z   def rebuild(a, b, known):
+2026-12-09T01:41:06.0552955Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:06.0553611Z /home/runner/work/OMNIS/OMNIS/foundation/consistency.py:46: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd5324013f0>
+2026-12-09T01:41:06.0554151Z   def rebuild(a, b, known):
+2026-12-09T01:41:06.0554383Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:06.1490803Z ok
+2026-12-09T01:41:06.1491199Z test_empty_and_equal (test_consistency.Tests.test_empty_and_equal) ... ok
+2026-12-09T01:41:06.1492813Z test_extensions_and_replay (test_consistency.Tests.test_extensions_and_replay) ... ok
+2026-12-09T01:41:06.1493717Z test_independent_randomization_not_consistent (test_consistency.Tests.test_independent_randomization_not_consistent) ... ok
+2026-12-09T01:41:06.1495005Z test_malformed_proofs (test_consistency.Tests.test_malformed_proofs) ... ok
+2026-12-09T01:41:06.1495514Z test_mutated_manifest (test_consistency.Tests.test_mutated_manifest) ... ok
+2026-12-09T01:41:06.1496641Z test_prefix_rejections (test_consistency.Tests.test_prefix_rejections) ... ok
+2026-12-09T01:41:07.8564929Z test_combined_containment_on_one_host (test_containment.CombinedTests.test_combined_containment_on_one_host) ... ok
+2026-12-09T01:41:07.8572281Z test_combined_requires_both (test_containment.PortableTests.test_combined_requires_both) ... ok
+2026-12-09T01:41:07.9303859Z test_containment_is_bound_to_the_seal (test_containment.PortableTests.test_containment_is_bound_to_the_seal) ... ok
+2026-12-09T01:41:07.9878131Z test_default_records_no_containment_and_keeps_004b_seal (test_containment.PortableTests.test_default_records_no_containment_and_keeps_004b_seal) ... ok
+2026-12-09T01:41:07.9996312Z test_failed_scope_creation_refuses (test_containment.PortableTests.test_failed_scope_creation_refuses) ... ok
+2026-12-09T01:41:08.0206733Z test_gate_executes_only_after_verifying_effective_limits (test_containment.PortableTests.test_gate_executes_only_after_verifying_effective_limits) ... ok
+2026-12-09T01:41:08.0337656Z test_gate_refuses_cgroup_v1_membership (test_containment.PortableTests.test_gate_refuses_cgroup_v1_membership) ... ok
+2026-12-09T01:41:08.1711842Z test_gate_refuses_incorrect_or_missing_limits (test_containment.PortableTests.test_gate_refuses_incorrect_or_missing_limits) ... ok
+2026-12-09T01:41:08.1716705Z test_missing_systemd_refuses_without_fallback (test_containment.PortableTests.test_missing_systemd_refuses_without_fallback) ... ok
+2026-12-09T01:41:08.1720954Z test_no_cgroup_v2_refuses (test_containment.PortableTests.test_no_cgroup_v2_refuses) ... ok
+2026-12-09T01:41:08.1724419Z test_report_must_be_exact (test_containment.PortableTests.test_report_must_be_exact) ... ok
+2026-12-09T01:41:08.1728530Z test_resources_are_validated (test_containment.PortableTests.test_resources_are_validated) ... ok
+2026-12-09T01:41:08.1730491Z test_unknown_containment_mode_rejected (test_containment.PortableTests.test_unknown_containment_mode_rejected) ... ok
+2026-12-09T01:41:11.9457313Z test_aggregate_memory_enforced_across_descendants (test_containment.ScopeTests.test_aggregate_memory_enforced_across_descendants) ... WEAVER_MEMORY_ACCEPTANCE {"assessment": {"acceptance": "passed", "cleanup": "confirmed", "deltas": {"memory.events.max": 0, "memory.events.oom": 0, "memory.events.oom_kill": 0, "memory.peak": 16683008}, "diagnostics": {"memory.pressure.full_total_usec": 0, "memory.pressure.some_total_usec": 0, "memory.stat.pgmajfault": 0, "memory.stat.pgscan": 0, "memory.stat.pgsteal": 0, "memory.stat.workingset_refault_anon": 0, "memory.stat.workingset_refault_file": 0}, "enforcement": "observed", "liveness": "finished", "reason": "expected counters, completed reporter, confirmed cleanup"}, "baseline": {"memory.current": 4964352, "memory.events.max": 0, "memory.events.oom": 0, "memory.events.oom_kill": 0, "memory.peak": 4964352, "memory.pressure.full_total_usec": 0, "memory.pressure.some_total_usec": 0, "memory.stat.pgmajfault": 0, "memory.stat.pgscan": 0, "memory.stat.pgsteal": 0, "memory.stat.workingset_refault_anon": 0, "memory.stat.workingset_refault_file": 0, "nr_throttled": 0, "pids.current": 2, "pids.peak": 2, "scope.inode": 8216, "throttled_usec": 0, "usage_usec": 13952}, "case": "negative_control", "cgroup": "/user.slice/user-1001.slice/user@1001.service/app.slice/omnis-9b6cce02104dc751.scope", "cleanup": {"scope_killed": true, "unit_gone": true}, "final": {"memory.current": 10858496, "memory.events.max": 0, "memory.events.oom": 0, "memory.events.oom_kill": 0, "memory.peak": 21647360, "memory.pressure.full_total_usec": 0, "memory.pressure.some_total_usec": 0, "memory.stat.pgmajfault": 0, "memory.stat.pgscan": 0, "memory.stat.pgsteal": 0, "memory.stat.workingset_refault_anon": 0, "memory.stat.workingset_refault_file": 0, "nr_throttled": 2, "pids.current": 2, "pids.peak": 3, "scope.inode": 8216, "throttled_usec": 84221, "usage_usec": 49652, "worker_exit": null}, "outcome": "finished", "over_limit": false, "reported": [[{"alive": 1, "children": 1}], null], "track": "a", "unit": "omnis-9b6cce02104dc751", "wall_seconds": 1.697}
+2026-12-09T01:41:13.3204453Z WEAVER_MEMORY_ACCEPTANCE {"assessment": {"acceptance": "passed", "cleanup": "confirmed", "deltas": {"memory.events.max": 38, "memory.events.oom": 1, "memory.events.oom_kill": 1, "memory.peak": 62140416}, "diagnostics": {"memory.pressure.full_total_usec": 1174, "memory.pressure.some_total_usec": 1174, "memory.stat.pgmajfault": 0, "memory.stat.pgscan": 0, "memory.stat.pgsteal": 0, "memory.stat.workingset_refault_anon": 0, "memory.stat.workingset_refault_file": 0}, "enforcement": "observed", "liveness": "finished", "reason": "expected counters, completed reporter, confirmed cleanup"}, "baseline": {"memory.current": 4968448, "memory.events.max": 0, "memory.events.oom": 0, "memory.events.oom_kill": 0, "memory.peak": 4968448, "memory.pressure.full_total_usec": 0, "memory.pressure.some_total_usec": 0, "memory.stat.pgmajfault": 0, "memory.stat.pgscan": 0, "memory.stat.pgsteal": 0, "memory.stat.workingset_refault_anon": 0, "memory.stat.workingset_refault_file": 0, "nr_throttled": 0, "pids.current": 2, "pids.peak": 2, "scope.inode": 8346, "throttled_usec": 0, "usage_usec": 13038}, "case": "positive_control", "cgroup": "/user.slice/user-1001.slice/user@1001.service/app.slice/omnis-b45f7113ebc0e749.scope", "cleanup": {"scope_killed": true, "unit_gone": true}, "final": {"memory.current": 10891264, "memory.events.max": 38, "memory.events.oom": 1, "memory.events.oom_kill": 1, "memory.peak": 67108864, "memory.pressure.full_total_usec": 1174, "memory.pressure.some_total_usec": 1174, "memory.stat.pgmajfault": 0, "memory.stat.pgscan": 0, "memory.stat.pgsteal": 0, "memory.stat.workingset_refault_anon": 0, "memory.stat.workingset_refault_file": 0, "nr_throttled": 3, "pids.current": 2, "pids.peak": 3, "scope.inode": 8346, "throttled_usec": 236161, "usage_usec": 69482, "worker_exit": null}, "outcome": "finished", "over_limit": true, "reported": [[{"child_exit": -9}], null], "track": "a", "unit": "omnis-b45f7113ebc0e749", "wall_seconds": 0.347}
+2026-12-09T01:41:16.0266505Z WEAVER_MEMORY_ACCEPTANCE {"assessment": {"acceptance": "passed", "cleanup": "confirmed", "deltas": {"memory.events.max": 233, "memory.events.oom": 10, "memory.events.oom_kill": 4, "memory.peak": 62402560}, "diagnostics": {"memory.pressure.full_total_usec": 808, "memory.pressure.some_total_usec": 808, "memory.stat.pgmajfault": 0, "memory.stat.pgscan": 0, "memory.stat.pgsteal": 0, "memory.stat.workingset_refault_anon": 0, "memory.stat.workingset_refault_file": 0}, "enforcement": "observed", "liveness": "finished", "reason": "expected counters, completed reporter, confirmed cleanup"}, "baseline": {"memory.current": 4964352, "memory.events.max": 0, "memory.events.oom": 0, "memory.events.oom_kill": 0, "memory.peak": 4706304, "memory.pressure.full_total_usec": 0, "memory.pressure.some_total_usec": 0, "memory.stat.pgmajfault": 0, "memory.stat.pgscan": 0, "memory.stat.pgsteal": 0, "memory.stat.workingset_refault_anon": 0, "memory.stat.workingset_refault_file": 0, "nr_throttled": 0, "pids.current": 2, "pids.peak": 2, "scope.inode": 8476, "throttled_usec": 0, "usage_usec": 14023}, "case": "stimulus", "cgroup": "/user.slice/user-1001.slice/user@1001.service/app.slice/omnis-b94e875e1e2a4850.scope", "cleanup": {"scope_killed": true, "unit_gone": true}, "final": {"memory.current": 10813440, "memory.events.max": 233, "memory.events.oom": 10, "memory.events.oom_kill": 4, "memory.peak": 67108864, "memory.pressure.full_total_usec": 808, "memory.pressure.some_total_usec": 808, "memory.stat.pgmajfault": 0, "memory.stat.pgscan": 0, "memory.stat.pgsteal": 0, "memory.stat.workingset_refault_anon": 0, "memory.stat.workingset_refault_file": 0, "nr_throttled": 6, "pids.current": 2, "pids.peak": 6, "scope.inode": 8476, "throttled_usec": 1024335, "usage_usec": 119388, "worker_exit": null}, "outcome": "finished", "over_limit": true, "reported": [[{"alive": 0, "children": 4}], null], "track": "b", "unit": "omnis-b94e875e1e2a4850", "wall_seconds": 1.698}
+2026-12-09T01:41:16.0270119Z WEAVER_MEMORY_VERDICT {"reason": "controls valid; stimulus enforced, reporter finished, cleanup confirmed", "verdict": "PASS"}
+2026-12-09T01:41:16.0270442Z ok
+2026-12-09T01:41:18.2887905Z test_cpu_quota_enforced (test_containment.ScopeTests.test_cpu_quota_enforced) ... ok
+2026-12-09T01:41:23.5851616Z test_descendants_including_setsid_are_removed_with_the_scope (test_containment.ScopeTests.test_descendants_including_setsid_are_removed_with_the_scope) ... ok
+2026-12-09T01:41:25.0399445Z test_governance_receipts_and_provenance_preserved (test_containment.ScopeTests.test_governance_receipts_and_provenance_preserved) ... ok
+2026-12-09T01:41:26.1510685Z test_incorrect_effective_limits_refuse_the_worker (test_containment.ScopeTests.test_incorrect_effective_limits_refuse_the_worker) ... ok
+2026-12-09T01:41:27.1596450Z test_preflight_measured_enforcement_and_recorded_it (test_containment.ScopeTests.test_preflight_measured_enforcement_and_recorded_it) ... ok
+2026-12-09T01:41:28.3823498Z test_process_count_enforced_on_worker_tree (test_containment.ScopeTests.test_process_count_enforced_on_worker_tree) ... ok
+2026-12-09T01:41:31.8782564Z test_reclaim_diagnostics_positive_control (test_containment.ScopeTests.test_reclaim_diagnostics_positive_control) ... WEAVER_DIAGNOSTIC_CONTROL {"deltas": {"memory.events.oom_kill": 0, "memory.pressure.full_total_usec": 8349, "memory.pressure.some_total_usec": 8349, "memory.stat.pgmajfault": 2, "memory.stat.pgscan": 84992, "memory.stat.pgsteal": 84896, "memory.stat.workingset_refault_anon": 0, "memory.stat.workingset_refault_file": 65536}, "outcome": "finished", "reason": "scan, steal and major faults observed", "reported": [{"mapped_mib": 128}], "verdict": "PASS", "workdir_filesystem": "ext4"}
+2026-12-09T01:41:31.8783795Z ok
+2026-12-09T01:41:31.8788713Z test_missing_files_are_omitted_not_defaulted (test_containment_oracle.CollectorTests.test_missing_files_are_omitted_not_defaulted) ... ok
+2026-12-09T01:41:31.8794610Z test_reads_counters_identity_and_diagnostics (test_containment_oracle.CollectorTests.test_reads_counters_identity_and_diagnostics) ... ok
+2026-12-09T01:41:31.8800950Z test_reads_stay_bound_to_the_opened_scope_when_the_path_is_replaced (test_containment_oracle.CollectorTests.test_reads_stay_bound_to_the_opened_scope_when_the_path_is_replaced) ... ok
+2026-12-09T01:41:31.8804237Z test_recreated_scope_gets_a_new_identity (test_containment_oracle.CollectorTests.test_recreated_scope_gets_a_new_identity) ... ok
+2026-12-09T01:41:31.8805957Z test_vanished_scope_has_no_identity (test_containment_oracle.CollectorTests.test_vanished_scope_has_no_identity) ... ok
+2026-12-09T01:41:31.8808511Z test_missing_unbound_or_unfinished_is_inconclusive (test_containment_oracle.DiagnosticControlTests.test_missing_unbound_or_unfinished_is_inconclusive) ... ok
+2026-12-09T01:41:31.8809712Z test_pass_needs_scan_steal_and_major_faults (test_containment_oracle.DiagnosticControlTests.test_pass_needs_scan_steal_and_major_faults) ... ok
+2026-12-09T01:41:31.8810911Z test_refaults_recorded_but_not_required (test_containment_oracle.DiagnosticControlTests.test_refaults_recorded_but_not_required) ... ok
+2026-12-09T01:41:31.9183373Z test_worker_reports_exactly_in_process_mode (test_containment_oracle.DiagnosticControlTests.test_worker_reports_exactly_in_process_mode) ... ok
+2026-12-09T01:41:31.9184478Z test_zero_reclaim_counter_is_fail (test_containment_oracle.DiagnosticControlTests.test_zero_reclaim_counter_is_fail) ... ok
+2026-12-09T01:41:31.9185573Z test_missing_duplicate_and_malformed_reports_are_unusable (test_containment_oracle.JournalTests.test_missing_duplicate_and_malformed_reports_are_unusable) ... ok
+2026-12-09T01:41:31.9186830Z test_only_operation_entries_of_the_track (test_containment_oracle.JournalTests.test_only_operation_entries_of_the_track) ... ok
+2026-12-09T01:41:32.0638135Z test_real_process_mode_journal (test_containment_oracle.JournalTests.test_real_process_mode_journal) ... ok
+2026-12-09T01:41:32.0638974Z test_timeout_report_is_well_formed_but_not_observed (test_containment_oracle.JournalTests.test_timeout_report_is_well_formed_but_not_observed) ... ok
+2026-12-09T01:41:32.0656597Z test_below_limit_control (test_containment_oracle.OracleTests.test_below_limit_control) ... ok
+2026-12-09T01:41:32.0657314Z test_cleanup_and_peak_required (test_containment_oracle.OracleTests.test_cleanup_and_peak_required) ... ok
+2026-12-09T01:41:32.0670162Z test_diagnostics_are_reported_but_never_gate (test_containment_oracle.OracleTests.test_diagnostics_are_reported_but_never_gate) ... ok
+2026-12-09T01:41:32.0671159Z test_enforcement_liveness_and_cleanup_are_reported_separately (test_containment_oracle.OracleTests.test_enforcement_liveness_and_cleanup_are_reported_separately) ... ok
+2026-12-09T01:41:32.0672244Z test_finished_without_oom_fails (test_containment_oracle.OracleTests.test_finished_without_oom_fails) ... ok
+2026-12-09T01:41:32.0672883Z test_identity_must_be_a_plain_integer (test_containment_oracle.OracleTests.test_identity_must_be_a_plain_integer) ... ok
+2026-12-09T01:41:32.0673516Z test_invalid_counter_values (test_containment_oracle.OracleTests.test_invalid_counter_values) ... ok
+2026-12-09T01:41:32.0674095Z test_measured_over_limit (test_containment_oracle.OracleTests.test_measured_over_limit) ... ok
+2026-12-09T01:41:32.0674727Z test_missing_every_required_counter (test_containment_oracle.OracleTests.test_missing_every_required_counter) ... ok
+2026-12-09T01:41:32.0675463Z test_nonzero_baseline_and_regression_refused (test_containment_oracle.OracleTests.test_nonzero_baseline_and_regression_refused) ... ok
+2026-12-09T01:41:32.0676374Z test_reporter_failure_never_passes (test_containment_oracle.OracleTests.test_reporter_failure_never_passes) ... ok
+2026-12-09T01:41:32.0677059Z test_samples_must_be_bound_to_one_scope (test_containment_oracle.OracleTests.test_samples_must_be_bound_to_one_scope) ... ok
+2026-12-09T01:41:32.0677829Z test_timeout_retains_enforcement_not_pass (test_containment_oracle.OracleTests.test_timeout_retains_enforcement_not_pass) ... ok
+2026-12-09T01:41:32.0678497Z test_all_valid_passes (test_containment_oracle.QualifyTests.test_all_valid_passes) ... ok
+2026-12-09T01:41:32.0679265Z test_control_observed_requires_exact_integer_sigkill (test_containment_oracle.QualifyTests.test_control_observed_requires_exact_integer_sigkill) ... ok
+2026-12-09T01:41:32.0680189Z test_failure_and_inconclusive_are_distinct (test_containment_oracle.QualifyTests.test_failure_and_inconclusive_are_distinct) ... ok
+2026-12-09T01:41:32.0681259Z test_invalid_control_outranks_a_failed_stimulus (test_containment_oracle.QualifyTests.test_invalid_control_outranks_a_failed_stimulus) ... ok
+2026-12-09T01:41:32.0682119Z test_malformed_assessments_are_inconclusive (test_containment_oracle.QualifyTests.test_malformed_assessments_are_inconclusive) ... ok
+2026-12-09T01:41:32.0682918Z test_positive_control_must_be_seen_twice (test_containment_oracle.QualifyTests.test_positive_control_must_be_seen_twice) ... ok
+2026-12-09T01:41:32.0683550Z test_collision_rollback (test_evidence.Tests.test_collision_rollback) ... ok
+2026-12-09T01:41:32.0684066Z test_correction_and_roundtrip (test_evidence.Tests.test_correction_and_roundtrip) ... ok
+2026-12-09T01:41:32.0684580Z test_duplicate_batch (test_evidence.Tests.test_duplicate_batch) ... ok
+2026-12-09T01:41:32.0684970Z test_replay (test_evidence.Tests.test_replay) ... ok
+2026-12-09T01:41:32.0685413Z test_reported_v5_not_accepted (test_evidence.Tests.test_reported_v5_not_accepted) ... ok
+2026-12-09T01:41:32.0686014Z test_snapshots (test_evidence.Tests.test_snapshots) ... ok
+2026-12-09T01:41:32.0686290Z test_unknown_and_null (test_evidence.Tests.test_unknown_and_null) ... ok
+2026-12-09T01:41:32.0686551Z test_v5_roots (test_evidence.Tests.test_v5_roots) ... ok
+2026-12-09T01:41:32.0686869Z test_cancellation_and_handoff (test_execution.ExecutionTests.test_cancellation_and_handoff) ... ok
+2026-12-09T01:41:32.0690245Z test_concurrent_attempts_respect_budget (test_execution.ExecutionTests.test_concurrent_attempts_respect_budget) ... ok
+2026-12-09T01:41:32.0692090Z test_host_configuration_and_graph_scope (test_execution.ExecutionTests.test_host_configuration_and_graph_scope) ... ok
+2026-12-09T01:41:32.0693637Z test_one_action_and_malformed_are_charged (test_execution.ExecutionTests.test_one_action_and_malformed_are_charged) ... ok
+2026-12-09T01:41:32.0697693Z test_replay_and_tamper (test_execution.ExecutionTests.test_replay_and_tamper) ... ok
+2026-12-09T01:41:32.0699557Z test_scope_projection_and_snapshot (test_execution.ExecutionTests.test_scope_projection_and_snapshot) ... ok
+2026-12-09T01:41:32.9268136Z test_concurrent_first_open_of_new_file (test_foundation_integrity.CrossReviewFollowUpTests.test_concurrent_first_open_of_new_file) ... ok
+2026-12-09T01:41:32.9322582Z test_legacy_version_zero_ledger_still_migrates (test_foundation_integrity.CrossReviewFollowUpTests.test_legacy_version_zero_ledger_still_migrates) ... ok
+2026-12-09T01:41:32.9345930Z test_non_finite_and_deep_json_fail_as_integrity_errors (test_foundation_integrity.CrossReviewFollowUpTests.test_non_finite_and_deep_json_fail_as_integrity_errors) ... ok
+2026-12-09T01:41:32.9378779Z test_unrelated_version_zero_database_refused_unchanged (test_foundation_integrity.CrossReviewFollowUpTests.test_unrelated_version_zero_database_refused_unchanged) ... ok
+2026-12-09T01:41:32.9470481Z test_duplicate_key_shadowing_rejected (test_foundation_integrity.JournalBodyBindingTests.test_duplicate_key_shadowing_rejected) ... ok
+2026-12-09T01:41:32.9648709Z test_malformed_bodies_fail_as_integrity_errors (test_foundation_integrity.JournalBodyBindingTests.test_malformed_bodies_fail_as_integrity_errors) ... ok
+2026-12-09T01:41:32.9731588Z test_reformatted_body_rejected (test_foundation_integrity.JournalBodyBindingTests.test_reformatted_body_rejected) ... ok
+2026-12-09T01:41:32.9808742Z test_untouched_journal_still_verifies (test_foundation_integrity.JournalBodyBindingTests.test_untouched_journal_still_verifies) ... ok
+2026-12-09T01:41:32.9834378Z test_unsupported_database_left_unchanged (test_foundation_integrity.SchemaGateTests.test_unsupported_database_left_unchanged) ... ok
+2026-12-09T01:41:32.9840928Z test_duplicate_key_and_reformatting_rejected (test_foundation_integrity.StageBodyBindingTests.test_duplicate_key_and_reformatting_rejected) ... ok
+2026-12-09T01:41:32.9855519Z test_backdated_write_rejected (test_foundation_integrity.TemporalPrefixTests.test_backdated_write_rejected) ... ok
+2026-12-09T01:41:32.9863112Z test_existing_regressed_rows_not_leaked (test_foundation_integrity.TemporalPrefixTests.test_existing_regressed_rows_not_leaked) ... ok
+2026-12-09T01:41:32.9866699Z test_budgets_and_bool (test_governor.BrokerTests.test_budgets_and_bool) ... ok
+2026-12-09T01:41:32.9867144Z test_empty_grant (test_governor.BrokerTests.test_empty_grant) ... ok
+2026-12-09T01:41:32.9867529Z test_grant_restricts_actions_and_whole_plan (test_governor.BrokerTests.test_grant_restricts_actions_and_whole_plan) ... ok
+2026-12-09T01:41:32.9867953Z test_lookup_projection (test_governor.BrokerTests.test_lookup_projection) ... ok
+2026-12-09T01:41:32.9868557Z test_private_and_missing_indistinguishable (test_governor.BrokerTests.test_private_and_missing_indistinguishable) ... ok
+2026-12-09T01:41:32.9869282Z test_reject_mutation_and_unknown_parameters (test_governor.BrokerTests.test_reject_mutation_and_unknown_parameters) ... ok
+2026-12-09T01:41:32.9869962Z test_search_does_not_expose_private (test_governor.BrokerTests.test_search_does_not_expose_private) ... ok
+2026-12-09T01:41:32.9870605Z test_snapshot_and_results_are_detached (test_governor.BrokerTests.test_snapshot_and_results_are_detached) ... ok
+2026-12-09T01:41:32.9871221Z test_typed_walk_and_cycle (test_governor.BrokerTests.test_typed_walk_and_cycle) ... ok
+2026-12-09T01:41:32.9956966Z test_journal_replace_blocked (test_hardening.HardeningTests.test_journal_replace_blocked) ... ok
+2026-12-09T01:41:33.0014146Z test_legacy_writer_after_migration (test_hardening.HardeningTests.test_legacy_writer_after_migration) ... ok
+2026-12-09T01:41:33.0018878Z test_stage_direct_mutation_rejected (test_hardening.HardeningTests.test_stage_direct_mutation_rejected) ... ok
+2026-12-09T01:41:33.0022348Z test_stage_tampered_replay_and_export (test_hardening.HardeningTests.test_stage_tampered_replay_and_export) ... ok
+2026-12-09T01:41:34.3209537Z test_descendants_cannot_survive_termination (test_isolation.BubblewrapTests.test_descendants_cannot_survive_termination) ... ok
+2026-12-09T01:41:36.1890035Z test_exhaustion_and_failures_stay_structured (test_isolation.BubblewrapTests.test_exhaustion_and_failures_stay_structured) ... ok
+2026-12-09T01:41:36.5175152Z test_filesystem_network_environment_and_limits (test_isolation.BubblewrapTests.test_filesystem_network_environment_and_limits) ... ok
+2026-12-09T01:41:36.8814013Z test_governance_and_receipts_unchanged_under_isolation (test_isolation.BubblewrapTests.test_governance_and_receipts_unchanged_under_isolation) ... ok
+2026-12-09T01:41:37.2475321Z test_only_the_interpreter_and_worker_are_visible (test_isolation.BubblewrapTests.test_only_the_interpreter_and_worker_are_visible) ... ok
+2026-12-09T01:41:37.5372103Z test_required_mode_records_verified_configuration (test_isolation.BubblewrapTests.test_required_mode_records_verified_configuration) ... ok
+2026-12-09T01:41:37.5632682Z test_broken_bubblewrap_refuses (test_isolation.FailClosedTests.test_broken_bubblewrap_refuses) ... ok
+2026-12-09T01:41:38.4083453Z test_failed_preflight_refuses (test_isolation.FailClosedTests.test_failed_preflight_refuses) ... ok
+2026-12-09T01:41:40.2054055Z test_incomplete_or_hung_preflight_refuses_and_leaves_nothing (test_isolation.FailClosedTests.test_incomplete_or_hung_preflight_refuses_and_leaves_nothing) ... ok
+2026-12-09T01:41:40.2659485Z test_isolation_is_bound_to_the_seal (test_isolation.FailClosedTests.test_isolation_is_bound_to_the_seal) ... ok
+2026-12-09T01:41:40.2664806Z test_missing_bubblewrap_refuses_without_fallback (test_isolation.FailClosedTests.test_missing_bubblewrap_refuses_without_fallback) ... ok
+2026-12-09T01:41:40.2669019Z test_preflight_record_must_be_exact_and_complete (test_isolation.FailClosedTests.test_preflight_record_must_be_exact_and_complete) ... ok
+2026-12-09T01:41:40.2964325Z test_process_mode_is_recorded_as_unisolated (test_isolation.FailClosedTests.test_process_mode_is_recorded_as_unisolated) ... ok
+2026-12-09T01:41:40.2966215Z test_unknown_mode_rejected (test_isolation.FailClosedTests.test_unknown_mode_rejected) ... ok
+2026-12-09T01:41:40.2966823Z test_clean (test_isolation_status.ExitStatusTests.test_clean) ... ok
+2026-12-09T01:41:40.2967789Z test_executed_inconclusive_fails_even_without_require (test_isolation_status.ExitStatusTests.test_executed_inconclusive_fails_even_without_require) ... ok
+2026-12-09T01:41:40.2968554Z test_failure_always_fails (test_isolation_status.ExitStatusTests.test_failure_always_fails) ... ok
+2026-12-09T01:41:40.2969290Z test_skip_only_inconclusive_fails_only_with_require (test_isolation_status.ExitStatusTests.test_skip_only_inconclusive_fails_only_with_require) ... ok
+2026-12-09T01:41:40.2969937Z test_all_pass (test_isolation_status.TallyTests.test_all_pass) ... ok
+2026-12-09T01:41:40.2970515Z test_all_skipped_is_inconclusive_not_pass (test_isolation_status.TallyTests.test_all_skipped_is_inconclusive_not_pass) ... ok
+2026-12-09T01:41:40.2971375Z test_class_level_error_counts_as_failed_without_negative_passes (test_isolation_status.TallyTests.test_class_level_error_counts_as_failed_without_negative_passes) ... ok
+2026-12-09T01:41:40.2972354Z test_errors_unexpected_successes_and_expected_failures (test_isolation_status.TallyTests.test_errors_unexpected_successes_and_expected_failures) ... ok
+2026-12-09T01:41:40.2973231Z test_failure_dominates_inconclusive_in_the_same_case (test_isolation_status.TallyTests.test_failure_dominates_inconclusive_in_the_same_case) ... ok
+2026-12-09T01:41:40.2973947Z test_inconclusive_executed_case (test_isolation_status.TallyTests.test_inconclusive_executed_case) ... ok
+2026-12-09T01:41:40.2974321Z test_no_tests_is_inconclusive (test_isolation_status.TallyTests.test_no_tests_is_inconclusive) ... ok
+2026-12-09T01:41:40.2974677Z test_skip_reasons_grouped (test_isolation_status.TallyTests.test_skip_reasons_grouped) ... ok
+2026-12-09T01:41:40.2975079Z test_skips_are_not_passes_or_executions (test_isolation_status.TallyTests.test_skips_are_not_passes_or_executions) ... ok
+2026-12-09T01:41:40.2975538Z test_subtest_observations_count_once_per_case (test_isolation_status.TallyTests.test_subtest_observations_count_once_per_case) ... ok
+2026-12-09T01:41:40.2984909Z test_atomic_and_validation (test_ledger_v2.V2Tests.test_atomic_and_validation) ... ok
+2026-12-09T01:41:40.2996291Z test_decision_and_reopen (test_ledger_v2.V2Tests.test_decision_and_reopen) ... ok
+2026-12-09T01:41:40.3165945Z test_differential_graphs (test_ledger_v2.V2Tests.test_differential_graphs) ... ok
+2026-12-09T01:41:40.3183514Z test_ingest_raw_and_provenance (test_ledger_v2.V2Tests.test_ingest_raw_and_provenance) ... ok
+2026-12-09T01:41:40.3194404Z test_late_source (test_ledger_v2.V2Tests.test_late_source) ... ok
+2026-12-09T01:41:40.3274416Z test_legacy_migration (test_ledger_v2.V2Tests.test_legacy_migration) ... ok
+2026-12-09T01:41:40.3284805Z test_net_revision_and_removed_edge (test_ledger_v2.V2Tests.test_net_revision_and_removed_edge) ... ok
+2026-12-09T01:41:40.3342614Z test_permutations (test_ledger_v2.V2Tests.test_permutations) ... ok
+2026-12-09T01:41:40.3354528Z test_temporal (test_ledger_v2.V2Tests.test_temporal) ... ok
+2026-12-09T01:41:40.3361903Z test_binding_is_exact_not_semantic (test_logos_contracts.ExactBindingTests.test_binding_is_exact_not_semantic) ... ok
+2026-12-09T01:41:40.3363167Z test_duplicate_keys_and_reformatting_refused (test_logos_contracts.ExactBindingTests.test_duplicate_keys_and_reformatting_refused) ... ok
+2026-12-09T01:41:40.3364475Z test_non_finite_numbers_refused_by_both_serializers (test_logos_contracts.ExactBindingTests.test_non_finite_numbers_refused_by_both_serializers) ... ok
+2026-12-09T01:41:40.3365526Z test_one_value_has_exactly_one_accepted_text_per_serializer (test_logos_contracts.ExactBindingTests.test_one_value_has_exactly_one_accepted_text_per_serializer) ... ok
+2026-12-09T01:41:40.3366763Z test_raw_lone_surrogate_fails_later_not_at_admission_pinned (test_logos_contracts.ExactBindingTests.test_raw_lone_surrogate_fails_later_not_at_admission_pinned) ... ok
+2026-12-09T01:41:40.3367673Z test_wx_cjson_divergences_pinned (test_logos_contracts.ExactBindingTests.test_wx_cjson_divergences_pinned) ... ok
+2026-12-09T01:41:40.3368541Z test_everything_but_the_exact_sentence_refused (test_logos_contracts.LiteralVerifierTests.test_everything_but_the_exact_sentence_refused) ... ok
+2026-12-09T01:41:40.3369640Z test_exact_retrieved_sentence_kept (test_logos_contracts.LiteralVerifierTests.test_exact_retrieved_sentence_kept) ... ok
+2026-12-09T01:41:40.3370351Z test_locator_aliases_pinned (test_logos_contracts.LiteralVerifierTests.test_locator_aliases_pinned) ... ok
+2026-12-09T01:41:40.3371100Z test_missing_or_multiple_evidence_refused (test_logos_contracts.LiteralVerifierTests.test_missing_or_multiple_evidence_refused) ... ok
+2026-12-09T01:41:40.3417802Z test_case_variant_of_one_root_counts_as_disjoint_pinned (test_logos_contracts.ProvenanceAdmissionTests.test_case_variant_of_one_root_counts_as_disjoint_pinned) ... ok
+2026-12-09T01:41:40.3494822Z test_grade_without_evidence_refused (test_logos_contracts.ProvenanceAdmissionTests.test_grade_without_evidence_refused) ... ok
+2026-12-09T01:41:40.3537957Z test_self_declared_independence_admitted_pinned (test_logos_contracts.ProvenanceAdmissionTests.test_self_declared_independence_admitted_pinned) ... ok
+2026-12-09T01:41:40.3612252Z test_shared_root_refused_for_v5 (test_logos_contracts.ProvenanceAdmissionTests.test_shared_root_refused_for_v5) ... ok
+2026-12-09T01:41:40.3809100Z test_strict_types (test_logos_contracts.ProvenanceAdmissionTests.test_strict_types) ... ok
+2026-12-09T01:41:40.3836499Z test_envelope_and_version_bound (test_logos_contracts.ReceiptSubstitutionTests.test_envelope_and_version_bound) ... ok
+2026-12-09T01:41:40.3837206Z test_genuine_receipt_of_another_run_refused (test_logos_contracts.ReceiptSubstitutionTests.test_genuine_receipt_of_another_run_refused) ... ok
+2026-12-09T01:41:40.3837701Z test_missing_report_entries_refused (test_logos_contracts.ReceiptSubstitutionTests.test_missing_report_entries_refused) ... ok
+2026-12-09T01:41:40.3838507Z test_receipt_under_other_configuration_refused (test_logos_contracts.ReceiptSubstitutionTests.test_receipt_under_other_configuration_refused) ... ok
+2026-12-09T01:41:40.3839326Z test_substitution_succeeds_if_the_expected_digest_is_substituted_too_pinned (test_logos_contracts.ReceiptSubstitutionTests.test_substitution_succeeds_if_the_expected_digest_is_substituted_too_pinned) ... ok
+2026-12-09T01:41:40.3846479Z test_append_and_collision (test_omnis.Tests.test_append_and_collision) ... ok
+2026-12-09T01:41:40.3853037Z test_cycle (test_omnis.Tests.test_cycle) ... ok
+2026-12-09T01:41:40.3860354Z test_dependency_propagation (test_omnis.Tests.test_dependency_propagation) ... ok
+2026-12-09T01:41:40.3873510Z test_ingest_atomic_and_syllabus (test_omnis.Tests.test_ingest_atomic_and_syllabus) ... ok
+2026-12-09T01:41:40.3880433Z test_namespace_and_missing (test_omnis.Tests.test_namespace_and_missing) ... ok
+2026-12-09T01:41:40.3886573Z test_cost_ceiling_is_prospective (test_praxis.Budgets.test_cost_ceiling_is_prospective) ... ok
+2026-12-09T01:41:40.3890892Z test_failed_request_charged_at_reservation (test_praxis.Budgets.test_failed_request_charged_at_reservation) ... ok
+2026-12-09T01:41:40.3895064Z test_missing_usage_charged_at_reservation (test_praxis.Budgets.test_missing_usage_charged_at_reservation) ... ok
+2026-12-09T01:41:40.4161084Z test_not_run_counts_as_failure (test_praxis.Budgets.test_not_run_counts_as_failure) ... ok
+2026-12-09T01:41:40.4540367Z test_phase0_rehearsal_fits_its_cap (test_praxis.Budgets.test_phase0_rehearsal_fits_its_cap) ... ok
+2026-12-09T01:41:40.4832937Z test_phase_cost_cap_is_prospective (test_praxis.Budgets.test_phase_cost_cap_is_prospective) ... ok
+2026-12-09T01:41:40.4838005Z test_token_ceiling_is_prospective (test_praxis.Budgets.test_token_ceiling_is_prospective) ... ok
+2026-12-09T01:41:40.4841981Z test_usage_beyond_reservation_flagged (test_praxis.Budgets.test_usage_beyond_reservation_flagged) ... ok
+2026-12-09T01:41:40.5206994Z test_arms_interleaved_per_question (test_praxis.Execution.test_arms_interleaved_per_question) ... ok
+2026-12-09T01:41:40.5551466Z test_budget_exhaustion_is_recorded_not_raised (test_praxis.Execution.test_budget_exhaustion_is_recorded_not_raised) ... ok
+2026-12-09T01:41:40.5921572Z test_budgets_identical_across_arms (test_praxis.Execution.test_budgets_identical_across_arms) ... ok
+2026-12-09T01:41:40.7285311Z test_deterministic_apart_from_wall_time (test_praxis.Execution.test_deterministic_apart_from_wall_time) ... ok
+2026-12-09T01:41:40.7911749Z test_every_attempt_recorded_once (test_praxis.Execution.test_every_attempt_recorded_once) ... ok
+2026-12-09T01:41:40.8225274Z test_governed_arm_records_journal (test_praxis.Execution.test_governed_arm_records_journal) ... ok
+2026-12-09T01:41:40.8230298Z test_invalid_model_output_is_a_failure (test_praxis.Execution.test_invalid_model_output_is_a_failure) ... ok
+2026-12-09T01:41:40.8855883Z test_memory_is_per_run_and_arm_b_only (test_praxis.Execution.test_memory_is_per_run_and_arm_b_only) ... ok
+2026-12-09T01:41:40.8860881Z test_model_failure_is_recorded (test_praxis.Execution.test_model_failure_is_recorded) ... ok
+2026-12-09T01:41:40.9199459Z test_models_never_receive_reference_or_key (test_praxis.Execution.test_models_never_receive_reference_or_key) ... ok
+2026-12-09T01:41:40.9203549Z test_order_is_seeded_per_run (test_praxis.Execution.test_order_is_seeded_per_run) ... ok
+2026-12-09T01:41:40.9208478Z test_scripted_model_replays_recorded_responses (test_praxis.Execution.test_scripted_model_replays_recorded_responses) ... ok
+2026-12-09T01:41:40.9213215Z test_fixtures_are_valid_and_pinned (test_praxis.Fixtures.test_fixtures_are_valid_and_pinned) ... ok
+2026-12-09T01:41:40.9856082Z test_fixtures_regenerate_identically (test_praxis.Fixtures.test_fixtures_regenerate_identically) ... ok
+2026-12-09T01:41:40.9860026Z test_models_never_see_the_reference (test_praxis.Fixtures.test_models_never_see_the_reference) ... ok
+2026-12-09T01:41:40.9864747Z test_rater_key_quotes_must_exist (test_praxis.Fixtures.test_rater_key_quotes_must_exist) ... ok
+2026-12-09T01:41:40.9868902Z test_reference_must_resolve (test_praxis.Fixtures.test_reference_must_resolve) ... ok
+2026-12-09T01:41:40.9872706Z test_snapshot_digest_must_match (test_praxis.Fixtures.test_snapshot_digest_must_match) ... ok
+2026-12-09T01:41:40.9881913Z test_changed_inputs_refused (test_praxis.Integrity.test_changed_inputs_refused) ... ok
+2026-12-09T01:41:41.0209170Z test_deleting_an_entry_detected (test_praxis.Integrity.test_deleting_an_entry_detected) ... ok
+2026-12-09T01:41:41.0215982Z test_held_out_requires_frozen_manifest (test_praxis.Integrity.test_held_out_requires_frozen_manifest) ... ok
+2026-12-09T01:41:41.0535445Z test_interrupted_attempt_is_recorded_not_rerun (test_praxis.Integrity.test_interrupted_attempt_is_recorded_not_rerun) ... ok
+2026-12-09T01:41:41.0867055Z test_log_bound_to_manifest (test_praxis.Integrity.test_log_bound_to_manifest) ... ok
+2026-12-09T01:41:41.0881595Z test_manifest_digest_tracks_inputs (test_praxis.Integrity.test_manifest_digest_tracks_inputs) ... ok
+2026-12-09T01:41:41.1242283Z test_reruns_refused (test_praxis.Integrity.test_reruns_refused) ... ok
+2026-12-09T01:41:41.1610710Z test_resume_never_repeats (test_praxis.Integrity.test_resume_never_repeats) ... ok
+2026-12-09T01:41:41.1950258Z test_tampering_detected (test_praxis.Integrity.test_tampering_detected) ... ok
+2026-12-09T01:41:41.2620535Z test_clean_model_scores_perfectly (test_praxis.Metrics.test_clean_model_scores_perfectly) ... ok
+2026-12-09T01:41:41.2625559Z test_failure_never_counts_as_abstention (test_praxis.Metrics.test_failure_never_counts_as_abstention) ... ok
+2026-12-09T01:41:41.2947438Z test_failures_stay_in_the_denominator (test_praxis.Metrics.test_failures_stay_in_the_denominator) ... ok
+2026-12-09T01:41:41.2953619Z test_hand_computed_outcome (test_praxis.Metrics.test_hand_computed_outcome) ... ok
+2026-12-09T01:41:41.2954323Z test_overreach_shows_as_lost_precision (test_praxis.Metrics.test_overreach_shows_as_lost_precision)
+2026-12-09T01:41:41.3585429Z Unsupported phrasings only: A-C lose precision; D's verifier removes them (and their content). ... ok
+2026-12-09T01:41:41.4201329Z test_planted_errors_are_detected (test_praxis.Metrics.test_planted_errors_are_detected) ... ok
+2026-12-09T01:41:41.4204810Z test_reproducibility (test_praxis.Metrics.test_reproducibility) ... ok
+2026-12-09T01:41:41.4205837Z test_restrictive_verification_shows_as_lost_recall (test_praxis.Metrics.test_restrictive_verification_shows_as_lost_recall)
+2026-12-09T01:41:41.4849743Z Correct paraphrases and syntheses only: every arm is precise, but D's literal verifier ... ok
+2026-12-09T01:41:41.4854912Z test_saying_less_does_not_pass_the_completeness_reading (test_praxis.Metrics.test_saying_less_does_not_pass_the_completeness_reading) ... ok
+2026-12-09T01:41:41.4858783Z test_unmeasured_usage_reported (test_praxis.Metrics.test_unmeasured_usage_reported) ... ok
+2026-12-09T01:41:41.4859461Z test_code_digest_covers_executed_modules (test_praxis.Records.test_code_digest_covers_executed_modules) ... ok
+2026-12-09T01:41:41.4911191Z test_committed_log_verifies (test_praxis.Records.test_committed_log_verifies) ... ok
+2026-12-09T01:41:41.6568828Z test_development_run_reproduces_committed_record (test_praxis.Records.test_development_run_reproduces_committed_record) ... ok
+2026-12-09T01:41:41.6575554Z test_preregistration_draft_is_not_runnable (test_praxis.Records.test_preregistration_draft_is_not_runnable) ... ok
+2026-12-09T01:41:41.6911557Z test_failure_reasons_not_on_sheet (test_praxis.Scoring.test_failure_reasons_not_on_sheet) ... ok
+2026-12-09T01:41:41.6916242Z test_identical_answers_are_indistinguishable (test_praxis.Scoring.test_identical_answers_are_indistinguishable) ... ok
+2026-12-09T01:41:41.7233270Z test_import_judgments_validates (test_praxis.Scoring.test_import_judgments_validates) ... ok
+2026-12-09T01:41:41.7237597Z test_kappa_only_for_independent_raters (test_praxis.Scoring.test_kappa_only_for_independent_raters) ... ok
+2026-12-09T01:41:41.7242483Z test_rater_key_judges_entailment_not_string_identity (test_praxis.Scoring.test_rater_key_judges_entailment_not_string_identity) ... ok
+2026-12-09T01:41:41.7558106Z test_scorer_sees_only_the_sheet (test_praxis.Scoring.test_scorer_sees_only_the_sheet) ... ok
+2026-12-09T01:41:41.8197258Z test_sheet_is_blind (test_praxis.Scoring.test_sheet_is_blind) ... ok
+2026-12-09T01:41:41.8573505Z test_analysis_uses_preregistered_comparisons (test_praxis.Statistics.test_analysis_uses_preregistered_comparisons) ... ok
+2026-12-09T01:41:41.8582930Z test_bootstrap_deterministic (test_praxis.Statistics.test_bootstrap_deterministic) ... ok
+2026-12-09T01:41:41.8586283Z test_holm (test_praxis.Statistics.test_holm) ... ok
+2026-12-09T01:41:41.8594624Z test_identical_arms_have_no_difference (test_praxis.Statistics.test_identical_arms_have_no_difference) ... ok
+2026-12-09T01:41:41.8645307Z test_resamples_whole_questions (test_praxis.Statistics.test_resamples_whole_questions) ... ok
+2026-12-09T01:41:41.8784187Z test_consecutive_failures_halt_the_phase (test_praxis_live.Cancellation.test_consecutive_failures_halt_the_phase) ... ok
+2026-12-09T01:41:41.8904062Z test_deadline_is_prospective (test_praxis_live.Cancellation.test_deadline_is_prospective) ... ok
+2026-12-09T01:41:41.9136914Z test_halt_survives_a_resume (test_praxis_live.Cancellation.test_halt_survives_a_resume) ... ok
+2026-12-09T01:41:41.9259299Z test_identity_mismatch_halts_the_phase (test_praxis_live.Cancellation.test_identity_mismatch_halts_the_phase) ... ok
+2026-12-09T01:41:41.9380759Z test_reservation_overrun_halts_the_phase (test_praxis_live.Cancellation.test_reservation_overrun_halts_the_phase) ... ok
+2026-12-09T01:41:41.9384636Z test_stop_rules_are_validated (test_praxis_live.Cancellation.test_stop_rules_are_validated) ... ok
+2026-12-09T01:41:41.9510969Z test_total_failures_halt_the_phase (test_praxis_live.Cancellation.test_total_failures_halt_the_phase) ... ok
+2026-12-09T01:41:41.9518358Z test_cli_refuses_to_write_inside_the_repository (test_praxis_live.Gate.test_cli_refuses_to_write_inside_the_repository) ... ok
+2026-12-09T01:41:41.9539455Z test_https_transport_refuses_without_two_matching_authorizations (test_praxis_live.Gate.test_https_transport_refuses_without_two_matching_authorizations) ... ok
+2026-12-09T01:41:41.9547605Z test_live_transport_without_a_key_halts_before_sending (test_praxis_live.Gate.test_live_transport_without_a_key_halts_before_sending) ... ok
+2026-12-09T01:41:41.9566256Z test_manifest_records_the_configuration (test_praxis_live.Rehearsal.test_manifest_records_the_configuration) ... ok
+2026-12-09T01:41:42.0025773Z test_phase0_rehearsal_completes_within_bounds (test_praxis_live.Rehearsal.test_phase0_rehearsal_completes_within_bounds) ... ok
+2026-12-09T01:41:42.0030986Z test_simulated_provider_round_trips_the_view (test_praxis_live.Rehearsal.test_simulated_provider_round_trips_the_view) ... ok
+2026-12-09T01:41:42.0035075Z test_body_is_the_fixed_configuration (test_praxis_live.Request.test_body_is_the_fixed_configuration) ... ok
+2026-12-09T01:41:42.0039104Z test_prompt_depends_only_on_role_and_view (test_praxis_live.Request.test_prompt_depends_only_on_role_and_view) ... ok
+2026-12-09T01:41:42.0043625Z test_reservation_bounds_the_request (test_praxis_live.Request.test_reservation_bounds_the_request) ... ok
+2026-12-09T01:41:42.0048013Z test_schemas_use_only_supported_constructs (test_praxis_live.Request.test_schemas_use_only_supported_constructs) ... ok
+2026-12-09T01:41:42.0051774Z test_settings_are_restricted (test_praxis_live.Request.test_settings_are_restricted) ... ok
+2026-12-09T01:41:42.0055406Z test_view_hides_run_arm_and_reference (test_praxis_live.Request.test_view_hides_run_arm_and_reference) ... ok
+2026-12-09T01:41:42.0059540Z test_actions_decode (test_praxis_live.Responses.test_actions_decode) ... ok
+2026-12-09T01:41:42.0063798Z test_cache_tokens_are_charged_as_input (test_praxis_live.Responses.test_cache_tokens_are_charged_as_input) ... ok
+2026-12-09T01:41:42.0070841Z test_configuration_violations_halt (test_praxis_live.Responses.test_configuration_violations_halt) ... ok
+2026-12-09T01:41:42.0076004Z test_failed_call_charges_the_reservation (test_praxis_live.Responses.test_failed_call_charges_the_reservation) ... ok
+2026-12-09T01:41:42.0080222Z test_identity_mismatch_halts (test_praxis_live.Responses.test_identity_mismatch_halts) ... ok
+2026-12-09T01:41:42.0085292Z test_missing_usage_charges_the_reservation (test_praxis_live.Responses.test_missing_usage_charges_the_reservation) ... ok
+2026-12-09T01:41:42.0089612Z test_off_schema_output_fails (test_praxis_live.Responses.test_off_schema_output_fails) ... ok
+2026-12-09T01:41:42.0095843Z test_refusal_truncation_and_http_errors_fail_without_retry (test_praxis_live.Responses.test_refusal_truncation_and_http_errors_fail_without_retry) ... ok
+2026-12-09T01:41:42.0155044Z test_append_only_and_read_only (test_reaudit.Tests.test_append_only_and_read_only) ... ok
+2026-12-09T01:41:42.0203034Z test_bad_binding (test_reaudit.Tests.test_bad_binding) ... ok
+2026-12-09T01:41:42.0262403Z test_collision (test_reaudit.Tests.test_collision) ... ok
+2026-12-09T01:41:42.0309448Z test_no_promotion (test_reaudit.Tests.test_no_promotion) ... ok
+2026-12-09T01:41:42.0376571Z test_replay_and_chain (test_reaudit.Tests.test_replay_and_chain) ... ok
+2026-12-09T01:41:42.0450836Z test_tamper_detection (test_reaudit.Tests.test_tamper_detection) ... ok
+2026-12-09T01:41:42.0461391Z test_closed_only_and_repeatable (test_receipts.ReceiptTests.test_closed_only_and_repeatable) ... ok
+2026-12-09T01:41:42.0466155Z test_configuration_bound_even_unused_records (test_receipts.ReceiptTests.test_configuration_bound_even_unused_records) ... ok
+2026-12-09T01:41:42.0471025Z test_frozen_inputs (test_receipts.ReceiptTests.test_frozen_inputs) ... ok
+2026-12-09T01:41:42.0477686Z test_noncanonical_and_duplicate_files (test_receipts.ReceiptTests.test_noncanonical_and_duplicate_files) ... ok
+2026-12-09T01:41:42.0499651Z test_private_file_roundtrip_and_no_overwrite (test_receipts.ReceiptTests.test_private_file_roundtrip_and_no_overwrite) ... ok
+2026-12-09T01:41:42.0509152Z test_tamper_and_truncation (test_receipts.ReceiptTests.test_tamper_and_truncation) ... ok
+2026-12-09T01:41:42.0526756Z test_coverage_is_not_verification (test_reconstruction.ReconstructionTests.test_coverage_is_not_verification) ... ok
+2026-12-09T01:41:42.0527416Z test_duplicate_identifier (test_reconstruction.ReconstructionTests.test_duplicate_identifier) ... ok
+2026-12-09T01:41:42.0527992Z test_external_and_missing_relation (test_reconstruction.ReconstructionTests.test_external_and_missing_relation) ... ok
+2026-12-09T01:41:42.0528538Z test_gap_and_unexpected_id (test_reconstruction.ReconstructionTests.test_gap_and_unexpected_id) ... ok
+2026-12-09T01:41:42.0529144Z test_malformed_source (test_reconstruction.ReconstructionTests.test_malformed_source) ... ok
+2026-12-09T01:41:42.0529753Z test_revision_not_snapshot (test_reconstruction.ReconstructionTests.test_revision_not_snapshot) ... ok
+2026-12-09T01:41:42.0530489Z test_roundtrip_and_duplicate_json_keys (test_reconstruction.ReconstructionTests.test_roundtrip_and_duplicate_json_keys) ... ok
+2026-12-09T01:41:42.0531229Z test_duplicate_and_invalid_plans (test_research.ResearchTests.test_duplicate_and_invalid_plans) ... ok
+2026-12-09T01:41:42.0531955Z test_handoff_requires_scope_and_accounting (test_research.ResearchTests.test_handoff_requires_scope_and_accounting) ... ok
+2026-12-09T01:41:42.0532717Z test_partial_and_open_tracks_visible (test_research.ResearchTests.test_partial_and_open_tracks_visible) ... ok
+2026-12-09T01:41:42.0533405Z test_source_metadata_validation (test_research.ResearchTests.test_source_metadata_validation) ... ok
+2026-12-09T01:41:42.0533995Z test_track_and_global_budgets (test_research.ResearchTests.test_track_and_global_budgets) ... ok
+2026-12-09T01:41:42.0534604Z test_unknown_track_and_result_limits (test_research.ResearchTests.test_unknown_track_and_result_limits) ... ok
+2026-12-09T01:41:42.0829822Z test_consumed_grant_restored_from_obsolete_state (test_resurrection.ResurrectionMatrix.test_consumed_grant_restored_from_obsolete_state) ... ok
+2026-12-09T01:41:42.1147366Z test_consumed_grant_restored_then_journal_regrown (test_resurrection.ResurrectionMatrix.test_consumed_grant_restored_then_journal_regrown) ... ok
+2026-12-09T01:41:42.1501782Z test_coordinated_database_and_checkpoint_rollback (test_resurrection.ResurrectionMatrix.test_coordinated_database_and_checkpoint_rollback) ... ok
+2026-12-09T01:41:42.1796657Z test_expired_grant_after_clock_and_database_rollback (test_resurrection.ResurrectionMatrix.test_expired_grant_after_clock_and_database_rollback) ... ok
+2026-12-09T01:41:42.2012043Z test_expired_grant_after_clock_rollback (test_resurrection.ResurrectionMatrix.test_expired_grant_after_clock_rollback) ... ok
+2026-12-09T01:41:42.2246190Z test_interrupted_transaction_recovery (test_resurrection.ResurrectionMatrix.test_interrupted_transaction_recovery) ... ok
+2026-12-09T01:41:42.2445573Z test_legitimate_commit_and_exact_retry (test_resurrection.ResurrectionMatrix.test_legitimate_commit_and_exact_retry) ... ok
+2026-12-09T01:41:42.2651023Z test_operation_id_reuse_with_changed_semantics (test_resurrection.ResurrectionMatrix.test_operation_id_reuse_with_changed_semantics) ... ok
+2026-12-09T01:41:42.2826658Z test_ordinary_rejections_in_every_mode (test_resurrection.ResurrectionMatrix.test_ordinary_rejections_in_every_mode) ... ok
+2026-12-09T01:41:42.3017829Z test_revocation_without_rollback (test_resurrection.ResurrectionMatrix.test_revocation_without_rollback) ... ok
+2026-12-09T01:41:42.3286045Z test_revoked_grant_restored_from_backup (test_resurrection.ResurrectionMatrix.test_revoked_grant_restored_from_backup) ... ok
+2026-12-09T01:41:42.3535270Z test_single_use_without_rollback (test_resurrection.ResurrectionMatrix.test_single_use_without_rollback) ... ok
+2026-12-09T01:41:42.3835259Z test_stale_authorization_following_recovery (test_resurrection.ResurrectionMatrix.test_stale_authorization_following_recovery) ... ok
+2026-12-09T01:41:42.4034370Z test_exact_retry_answered_before_signature_check_gap (test_resurrection.SpecificationGapTests.test_exact_retry_answered_before_signature_check_gap) ... ok
+2026-12-09T01:41:42.4447515Z test_grant_replays_across_owners_gap (test_resurrection.SpecificationGapTests.test_grant_replays_across_owners_gap) ... ok
+2026-12-09T01:41:42.4784117Z test_malformed_values_escape_as_uncontrolled_exceptions (test_resurrection.SpecificationGapTests.test_malformed_values_escape_as_uncontrolled_exceptions) ... ok
+2026-12-09T01:41:42.4891408Z test_missing_authority_recreated_as_genesis_gap (test_resurrection.SpecificationGapTests.test_missing_authority_recreated_as_genesis_gap) ... ok
+2026-12-09T01:41:42.4948194Z test_missing_authority_refuses_without_effect (test_resurrection.SpecificationGapTests.test_missing_authority_refuses_without_effect) ... ok
+2026-12-09T01:41:42.5349053Z test_proposal_field_types_unvalidated_gap (test_resurrection.SpecificationGapTests.test_proposal_field_types_unvalidated_gap) ... ok
+2026-12-09T01:41:42.5519798Z test_resource_binding_mismatch_refused (test_resurrection.SpecificationGapTests.test_resource_binding_mismatch_refused) ... ok
+2026-12-09T01:41:42.5576322Z test_adversarial_outcomes (test_runtime.RuntimeTests.test_adversarial_outcomes) ... /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd532813e20>
+2026-12-09T01:41:42.5576955Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5577215Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5577724Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd5324027a0>
+2026-12-09T01:41:42.5578092Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5578301Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5578718Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd5324024d0>
+2026-12-09T01:41:42.5579074Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5579278Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5579703Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd5324013f0>
+2026-12-09T01:41:42.5580060Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5580265Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5580859Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd531301b70>
+2026-12-09T01:41:42.5581209Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5581412Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5581819Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd5324023e0>
+2026-12-09T01:41:42.5582171Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5582370Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5582776Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52fe6e3e0>
+2026-12-09T01:41:42.5583127Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5583330Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5583733Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52fe6e7a0>
+2026-12-09T01:41:42.5584102Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5584302Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5584707Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52fe6cb80>
+2026-12-09T01:41:42.5585055Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5585256Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5585933Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52fe6e110>
+2026-12-09T01:41:42.5586290Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5586489Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5588559Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52fe6d030>
+2026-12-09T01:41:42.5589075Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5589274Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5594652Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52fe6c7c0>
+2026-12-09T01:41:42.5595215Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5595525Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5596202Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52fe6d120>
+2026-12-09T01:41:42.5596556Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5596861Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5597288Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52fe6e6b0>
+2026-12-09T01:41:42.5597644Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5597843Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5598248Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52fe6db70>
+2026-12-09T01:41:42.5598595Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5598792Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5599201Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52fe6d990>
+2026-12-09T01:41:42.5599651Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5599852Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5603019Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52fe6e5c0>
+2026-12-09T01:41:42.5603560Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5603761Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5604169Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52fe6e4d0>
+2026-12-09T01:41:42.5604521Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5604725Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5605294Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52fe6e2f0>
+2026-12-09T01:41:42.5605969Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5606215Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5606620Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52fe6e200>
+2026-12-09T01:41:42.5606969Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5607168Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5607577Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52fe6e020>
+2026-12-09T01:41:42.5607924Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5608222Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5611535Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52fe6df30>
+2026-12-09T01:41:42.5612096Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5612408Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5612894Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52fe6de40>
+2026-12-09T01:41:42.5613282Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5613555Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5613963Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52fe6dd50>
+2026-12-09T01:41:42.5614314Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5614512Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5614922Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52fe6dc60>
+2026-12-09T01:41:42.5615267Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5615469Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5616045Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52fe6d8a0>
+2026-12-09T01:41:42.5616391Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5616590Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5619126Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52fe6d7b0>
+2026-12-09T01:41:42.5619476Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5619863Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5620297Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52fe6d300>
+2026-12-09T01:41:42.5620647Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5620845Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5621360Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52fe6d210>
+2026-12-09T01:41:42.5621709Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5621909Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5622317Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52fe6c8b0>
+2026-12-09T01:41:42.5622666Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5622864Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5623272Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52fe6c5e0>
+2026-12-09T01:41:42.5623623Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5623826Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5626934Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52fe6c130>
+2026-12-09T01:41:42.5627287Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5627557Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5628103Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52fe6e890>
+2026-12-09T01:41:42.5628452Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5628719Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5629161Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52fe6e980>
+2026-12-09T01:41:42.5629509Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5629708Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5630111Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52fe6ea70>
+2026-12-09T01:41:42.5630458Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5630658Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5631065Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52fe6eb60>
+2026-12-09T01:41:42.5631415Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5631613Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5634549Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52fe6ec50>
+2026-12-09T01:41:42.5635075Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5635275Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5635820Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52fe6ed40>
+2026-12-09T01:41:42.5636394Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5636708Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5637290Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52fe6ee30>
+2026-12-09T01:41:42.5637746Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5638056Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5638479Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52fe6ef20>
+2026-12-09T01:41:42.5638851Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5639152Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5639563Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52fe6f010>
+2026-12-09T01:41:42.5639912Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5640216Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5643281Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52fe6f100>
+2026-12-09T01:41:42.5643852Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5644053Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5644456Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52fe6f1f0>
+2026-12-09T01:41:42.5644805Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5645129Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5645872Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52fe6f2e0>
+2026-12-09T01:41:42.5646220Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5646563Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5647006Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52fe6f3d0>
+2026-12-09T01:41:42.5647352Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5647587Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5648065Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52fe6f4c0>
+2026-12-09T01:41:42.5648409Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5648606Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5652193Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52fe6f5b0>
+2026-12-09T01:41:42.5652776Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5652979Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5653384Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52fe6f6a0>
+2026-12-09T01:41:42.5653734Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5654018Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5654668Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52fe6f790>
+2026-12-09T01:41:42.5655015Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5655211Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5655825Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52fe6f880>
+2026-12-09T01:41:42.5656178Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5656476Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5656991Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52fe6f970>
+2026-12-09T01:41:42.5657336Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5657534Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5660687Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52fe6fa60>
+2026-12-09T01:41:42.5661266Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5661469Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5661901Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52fe6fb50>
+2026-12-09T01:41:42.5662482Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5662751Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5663160Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52fe6fc40>
+2026-12-09T01:41:42.5663587Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5663807Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5664212Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52fe6fd30>
+2026-12-09T01:41:42.5664664Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5664862Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5665387Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52fe6fe20>
+2026-12-09T01:41:42.5665936Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5666138Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5668376Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52fefc130>
+2026-12-09T01:41:42.5668986Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5669186Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5669662Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52fefc220>
+2026-12-09T01:41:42.5670238Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5670452Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5670861Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52fefc310>
+2026-12-09T01:41:42.5671326Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5671523Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5671959Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52fefc400>
+2026-12-09T01:41:42.5672377Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5672574Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5673079Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52fefc4f0>
+2026-12-09T01:41:42.5673426Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5673637Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5675948Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52fefc5e0>
+2026-12-09T01:41:42.5676523Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5676724Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5677177Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52fefc6d0>
+2026-12-09T01:41:42.5677750Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5677997Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5678405Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52fefc7c0>
+2026-12-09T01:41:42.5678860Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5679063Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5679470Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52fefc8b0>
+2026-12-09T01:41:42.5679925Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5680122Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5680528Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52fefc9a0>
+2026-12-09T01:41:42.5680872Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5681100Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5686436Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52fe6ff10>
+2026-12-09T01:41:42.5686911Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5687152Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5692687Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52fefc040>
+2026-12-09T01:41:42.5693044Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5693280Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5698455Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52fefca90>
+2026-12-09T01:41:42.5698806Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5699004Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5704694Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52fefcb80>
+2026-12-09T01:41:42.5705272Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5705599Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5706515Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52fefcc70>
+2026-12-09T01:41:42.5707121Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5707434Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5708100Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52fefcd60>
+2026-12-09T01:41:42.5708671Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5708985Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5709393Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52fefce50>
+2026-12-09T01:41:42.5709895Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5710148Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5710550Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52fefcf40>
+2026-12-09T01:41:42.5710973Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5711197Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5711597Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52fefd030>
+2026-12-09T01:41:42.5712028Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5712238Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5712645Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52fefd120>
+2026-12-09T01:41:42.5713087Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5713286Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5713693Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52fefd210>
+2026-12-09T01:41:42.5714134Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5714446Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5715081Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52fefd300>
+2026-12-09T01:41:42.5715427Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5715627Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5716506Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52fefd3f0>
+2026-12-09T01:41:42.5716968Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5717166Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5717573Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52fefd4e0>
+2026-12-09T01:41:42.5717922Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5718121Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5718523Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52fefd5d0>
+2026-12-09T01:41:42.5718868Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5719068Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5719472Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52fefd6c0>
+2026-12-09T01:41:42.5719822Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5720018Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5720425Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52fefd7b0>
+2026-12-09T01:41:42.5720992Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5721353Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5721853Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52fefd8a0>
+2026-12-09T01:41:42.5722196Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5722394Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5722887Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52fefd990>
+2026-12-09T01:41:42.5723237Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5723437Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5723841Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52fefda80>
+2026-12-09T01:41:42.5724193Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5724390Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5724793Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52fefdb70>
+2026-12-09T01:41:42.5725144Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5725341Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5725912Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52fefdc60>
+2026-12-09T01:41:42.5726291Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5726632Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5727284Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52fefdd50>
+2026-12-09T01:41:42.5727842Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5728154Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5728954Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52fefde40>
+2026-12-09T01:41:42.5729512Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5729746Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5730155Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52fefdf30>
+2026-12-09T01:41:42.5730694Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5730955Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5731577Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52fefe020>
+2026-12-09T01:41:42.5731926Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5732124Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5732530Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52fefe110>
+2026-12-09T01:41:42.5732963Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5733284Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5733924Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52fefe200>
+2026-12-09T01:41:42.5734407Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5734717Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5735352Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52fefe2f0>
+2026-12-09T01:41:42.5736014Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5736325Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5736736Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52fefe3e0>
+2026-12-09T01:41:42.5737179Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5737376Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5737780Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52fefe4d0>
+2026-12-09T01:41:42.5738125Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5738323Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5738725Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52fefe5c0>
+2026-12-09T01:41:42.5739069Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5739266Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5739667Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52fefe6b0>
+2026-12-09T01:41:42.5740014Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5740210Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5740617Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52fefe7a0>
+2026-12-09T01:41:42.5740971Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5741238Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5741667Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52fefe890>
+2026-12-09T01:41:42.5742015Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5742302Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5742707Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52fefe980>
+2026-12-09T01:41:42.5743057Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5743258Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5743665Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52fefea70>
+2026-12-09T01:41:42.5744014Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5744212Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5744614Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52fefeb60>
+2026-12-09T01:41:42.5744959Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5745158Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5745570Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52fefec50>
+2026-12-09T01:41:42.5746104Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5746301Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5746708Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52fefed40>
+2026-12-09T01:41:42.5747123Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5747343Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5747748Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52fefee30>
+2026-12-09T01:41:42.5748100Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5748299Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5748797Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52fefef20>
+2026-12-09T01:41:42.5749143Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5749341Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5749744Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52feff010>
+2026-12-09T01:41:42.5750090Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5750288Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5750697Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52feff100>
+2026-12-09T01:41:42.5751048Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5751247Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5751651Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52feff1f0>
+2026-12-09T01:41:42.5752003Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5752202Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5752607Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52feff2e0>
+2026-12-09T01:41:42.5753065Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5753415Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5754035Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52feff3d0>
+2026-12-09T01:41:42.5754384Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5754583Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5754997Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52feff5b0>
+2026-12-09T01:41:42.5755499Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5755913Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5756490Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52feff6a0>
+2026-12-09T01:41:42.5756900Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5757211Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5757811Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52feff790>
+2026-12-09T01:41:42.5758397Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5758711Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5759362Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52feff880>
+2026-12-09T01:41:42.5759916Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5760154Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5760560Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52feff970>
+2026-12-09T01:41:42.5761085Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5761284Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5761694Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52feffa60>
+2026-12-09T01:41:42.5762135Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5762398Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5762892Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd531302890>
+2026-12-09T01:41:42.5763329Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5763861Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5775755Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52feff4c0>
+2026-12-09T01:41:42.5776307Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5776644Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5777083Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52feffc40>
+2026-12-09T01:41:42.5777445Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5777778Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5778442Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd531302b60>
+2026-12-09T01:41:42.5779001Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5779213Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5779624Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52feffb50>
+2026-12-09T01:41:42.5780093Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5780418Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5780893Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52feffd30>
+2026-12-09T01:41:42.5781288Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5781489Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5781976Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52feffe20>
+2026-12-09T01:41:42.5782352Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5782556Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5783074Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52fefff10>
+2026-12-09T01:41:42.5783426Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5783630Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5784283Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52ff58040>
+2026-12-09T01:41:42.5784802Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5785001Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5785567Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52ff58130>
+2026-12-09T01:41:42.5786205Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5786421Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5787012Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52ff58220>
+2026-12-09T01:41:42.5787446Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5787841Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5788262Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52ff58310>
+2026-12-09T01:41:42.5788730Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5788983Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5789388Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52ff58400>
+2026-12-09T01:41:42.5789789Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5790105Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5790765Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52ff584f0>
+2026-12-09T01:41:42.5791194Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5791394Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5791876Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52ff585e0>
+2026-12-09T01:41:42.5792262Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5792460Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5792973Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52ff586d0>
+2026-12-09T01:41:42.5793320Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5793518Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5794123Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52ff587c0>
+2026-12-09T01:41:42.5794472Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5794697Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5795182Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52ff588b0>
+2026-12-09T01:41:42.5795530Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5795923Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5796587Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52ff589a0>
+2026-12-09T01:41:42.5796972Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5797174Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5797693Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52ff58a90>
+2026-12-09T01:41:42.5798044Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5798244Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5798752Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52ff58b80>
+2026-12-09T01:41:42.5799102Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5799301Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5799809Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52ff58c70>
+2026-12-09T01:41:42.5800165Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5800366Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5800865Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52ff58d60>
+2026-12-09T01:41:42.5801313Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5801616Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5802277Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52ff58e50>
+2026-12-09T01:41:42.5802744Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5802945Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5803423Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52ff58f40>
+2026-12-09T01:41:42.5803808Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5804008Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5804460Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52ff59030>
+2026-12-09T01:41:42.5804873Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5805071Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5805559Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52ff59120>
+2026-12-09T01:41:42.5806096Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5806296Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5806812Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52ff59210>
+2026-12-09T01:41:42.5807259Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5807460Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5808162Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52ff59300>
+2026-12-09T01:41:42.5808636Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5808839Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5809311Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52ff593f0>
+2026-12-09T01:41:42.5809778Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5809976Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5810380Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52ff594e0>
+2026-12-09T01:41:42.5810838Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5811039Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5811450Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52ff595d0>
+2026-12-09T01:41:42.5811903Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5812103Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5812509Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52ff596c0>
+2026-12-09T01:41:42.5812972Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5813172Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5813583Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52ff597b0>
+2026-12-09T01:41:42.5814274Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5814592Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5815283Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52ff598a0>
+2026-12-09T01:41:42.5815953Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5816275Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5816950Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52ff59990>
+2026-12-09T01:41:42.5817540Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5817870Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5818454Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52ff59a80>
+2026-12-09T01:41:42.5818808Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5819005Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5819556Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52ff59b70>
+2026-12-09T01:41:42.5820173Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5820499Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5821022Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52ff59c60>
+2026-12-09T01:41:42.5821368Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5821657Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5822179Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52ff59d50>
+2026-12-09T01:41:42.5822621Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5822819Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5823222Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52ff59e40>
+2026-12-09T01:41:42.5823668Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5823867Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5824270Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52ff59f30>
+2026-12-09T01:41:42.5824740Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5824939Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5825350Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52ff5a020>
+2026-12-09T01:41:42.5825939Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5826263Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5826941Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52ff5a110>
+2026-12-09T01:41:42.5827526Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5827840Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5828515Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52ff5a200>
+2026-12-09T01:41:42.5829094Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5829420Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5830222Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52ff5a2f0>
+2026-12-09T01:41:42.5830772Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5831071Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5831708Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52ff5a3e0>
+2026-12-09T01:41:42.5832233Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5832541Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5833204Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52ff5a4d0>
+2026-12-09T01:41:42.5833563Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5833763Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5834277Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52ff5a5c0>
+2026-12-09T01:41:42.5834836Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5835099Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5835503Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52ff5a6b0>
+2026-12-09T01:41:42.5836101Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5836410Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5836972Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52ff5a7a0>
+2026-12-09T01:41:42.5837415Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5837646Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5838293Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52ff5a890>
+2026-12-09T01:41:42.5838727Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5838927Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5839336Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52ff5a980>
+2026-12-09T01:41:42.5839687Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5839994Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5840658Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52ff5ab60>
+2026-12-09T01:41:42.5841010Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5841212Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5841659Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52ff5aa70>
+2026-12-09T01:41:42.5842229Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5842512Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5842919Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52ff5ac50>
+2026-12-09T01:41:42.5843304Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5843616Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5844281Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52ff5ad40>
+2026-12-09T01:41:42.5844855Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5845053Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5845485Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52ff5ae30>
+2026-12-09T01:41:42.5846062Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5846263Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5846749Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52ff5af20>
+2026-12-09T01:41:42.5847114Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5847310Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5847803Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52ff5b010>
+2026-12-09T01:41:42.5848160Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5848358Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5848848Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52ff5b100>
+2026-12-09T01:41:42.5849200Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5849399Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5849881Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52ff5b1f0>
+2026-12-09T01:41:42.5850447Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5850765Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5851311Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52ff5b2e0>
+2026-12-09T01:41:42.5851658Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5851961Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5852367Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52ff5b3d0>
+2026-12-09T01:41:42.5852757Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5853009Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5853415Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52ff5b4c0>
+2026-12-09T01:41:42.5853829Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5854056Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5854462Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52ff5b5b0>
+2026-12-09T01:41:42.5854909Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5855108Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5855513Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52ff5b6a0>
+2026-12-09T01:41:42.5856130Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5856442Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5857002Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52ff5b790>
+2026-12-09T01:41:42.5857351Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5857554Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5858147Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52ff5b880>
+2026-12-09T01:41:42.5858493Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5858782Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5859198Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52ff5b970>
+2026-12-09T01:41:42.5859544Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5859838Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5860242Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52ff5ba60>
+2026-12-09T01:41:42.5860636Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5860887Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:42.5861289Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fd52ff5bb50>
+2026-12-09T01:41:42.5861637Z   obj, end = self.scan_once(s, idx)
+2026-12-09T01:41:42.5861929Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-09T01:41:46.3790708Z ok
+2026-12-09T01:41:46.4386089Z test_cooperative_end_to_end (test_runtime.RuntimeTests.test_cooperative_end_to_end) ... ok
+2026-12-09T01:41:46.4685645Z test_enforced_limits_and_measured_exposure (test_runtime.RuntimeTests.test_enforced_limits_and_measured_exposure) ... ok
+2026-12-09T01:41:46.5009113Z test_host_contract (test_runtime.RuntimeTests.test_host_contract) ... ok
+2026-12-09T01:41:47.5328937Z test_known_exposure_new_session_escapes_group_kill (test_runtime.RuntimeTests.test_known_exposure_new_session_escapes_group_kill) ... ok
+2026-12-09T01:41:47.6008863Z test_log_tamper_truncation_and_mismatch (test_runtime.RuntimeTests.test_log_tamper_truncation_and_mismatch) ... ok
+2026-12-09T01:41:48.6361764Z test_process_group_killed (test_runtime.RuntimeTests.test_process_group_killed) ... ok
+2026-12-09T01:41:48.7013603Z test_prompt_injection_gains_nothing (test_runtime.RuntimeTests.test_prompt_injection_gains_nothing) ... ok
+2026-12-09T01:41:48.7314358Z test_host_error_mid_run_cannot_rerun_track (test_runtime.WeaverCrossReviewTests.test_host_error_mid_run_cannot_rerun_track) ... ok
+2026-12-09T01:41:48.8078866Z test_reconcile_checks_lifecycle (test_runtime.WeaverCrossReviewTests.test_reconcile_checks_lifecycle) ... ok
+2026-12-09T01:41:48.8700753Z test_seal_is_idempotent (test_runtime.WeaverCrossReviewTests.test_seal_is_idempotent) ... ok
+2026-12-09T01:41:48.8731569Z test_short_writes_completed_and_failed_writes_poison_log (test_runtime.WeaverCrossReviewTests.test_short_writes_completed_and_failed_writes_poison_log) ... ok
+2026-12-09T01:41:48.9090132Z test_spawn_failure_is_structured_and_cleaned_up (test_runtime.WeaverCrossReviewTests.test_spawn_failure_is_structured_and_cleaned_up) ... ok
+2026-12-09T01:41:48.9395168Z test_worker_cannot_forge_host_failure_marker (test_runtime.WeaverCrossReviewTests.test_worker_cannot_forge_host_failure_marker) ... ok
+2026-12-09T01:41:48.9398822Z test_bad_baseline (test_sentinel.SentinelReviewTests.test_bad_baseline) ... ok
+2026-12-09T01:41:48.9400609Z test_conforms_is_candidate_only (test_sentinel.SentinelReviewTests.test_conforms_is_candidate_only) ... ok
+2026-12-09T01:41:48.9403659Z test_deterministic_no_mutation (test_sentinel.SentinelReviewTests.test_deterministic_no_mutation) ... ok
+2026-12-09T01:41:48.9404831Z test_disagreement (test_sentinel.SentinelReviewTests.test_disagreement) ... ok
+2026-12-09T01:41:48.9407537Z test_duplicate_role_and_artifact (test_sentinel.SentinelReviewTests.test_duplicate_role_and_artifact) ... ok
+2026-12-09T01:41:48.9408696Z test_duplicate_run (test_sentinel.SentinelReviewTests.test_duplicate_run) ... ok
+2026-12-09T01:41:48.9409691Z test_invalid_scope_cannot_be_used (test_sentinel.SentinelReviewTests.test_invalid_scope_cannot_be_used) ... ok
+2026-12-09T01:41:48.9411192Z test_malformed_and_oversized (test_sentinel.SentinelReviewTests.test_malformed_and_oversized) ... ok
+2026-12-09T01:41:48.9412412Z test_missing_artifact (test_sentinel.SentinelReviewTests.test_missing_artifact) ... ok
+2026-12-09T01:41:48.9413582Z test_missing_does_not_hide_invalid_record (test_sentinel.SentinelReviewTests.test_missing_does_not_hide_invalid_record) ... ok
+2026-12-09T01:41:48.9414774Z test_rehashed_wrong_scope_observation (test_sentinel.SentinelReviewTests.test_rehashed_wrong_scope_observation) ... ok
+2026-12-09T01:41:48.9416171Z test_repeatable_deviation (test_sentinel.SentinelReviewTests.test_repeatable_deviation) ... ok
+2026-12-09T01:41:48.9417139Z test_scope_reuse_with_other_protocol (test_sentinel.SentinelReviewTests.test_scope_reuse_with_other_protocol) ... ok
+2026-12-09T01:41:48.9418200Z test_tampered_bytes (test_sentinel.SentinelReviewTests.test_tampered_bytes) ... ok
+2026-12-09T01:41:48.9419566Z test_unknown_is_incomplete (test_sentinel.SentinelReviewTests.test_unknown_is_incomplete) ... ok
+2026-12-09T01:41:48.9422286Z test_unknown_role_type_and_digest (test_sentinel.SentinelReviewTests.test_unknown_role_type_and_digest) ... ok
+2026-12-09T01:41:48.9423086Z test_untrusted_authority_field_refused (test_sentinel.SentinelReviewTests.test_untrusted_authority_field_refused) ... ok
+2026-12-09T01:41:48.9423753Z test_wrong_scope (test_sentinel.SentinelReviewTests.test_wrong_scope) ... ok
+2026-12-09T01:41:48.9426532Z test_distinct_run_ids_do_not_show_distinct_executions (test_sentinel_custody.CustodyLimitTests.test_distinct_run_ids_do_not_show_distinct_executions) ... ok
+2026-12-09T01:41:48.9427730Z test_environment_and_protocol_digests_are_not_checked_against_anything (test_sentinel_custody.CustodyLimitTests.test_environment_and_protocol_digests_are_not_checked_against_anything) ... ok
+2026-12-09T01:41:48.9428653Z test_fabricated_consistent_evidence_is_indistinguishable (test_sentinel_custody.CustodyLimitTests.test_fabricated_consistent_evidence_is_indistinguishable) ... ok
+2026-12-09T01:41:48.9429352Z test_non_discriminating_control_is_accepted (test_sentinel_custody.CustodyLimitTests.test_non_discriminating_control_is_accepted) ... ok
+2026-12-09T01:41:48.9430224Z test_replay_of_the_same_packet_is_accepted (test_sentinel_custody.CustodyLimitTests.test_replay_of_the_same_packet_is_accepted) ... ok
+2026-12-09T01:41:48.9431313Z test_selective_reporting_is_undetectable (test_sentinel_custody.CustodyLimitTests.test_selective_reporting_is_undetectable) ... ok
+2026-12-09T01:41:48.9432953Z test_entry_with_extra_or_missing_field (test_sentinel_custody.GapTests.test_entry_with_extra_or_missing_field) ... ok
+2026-12-09T01:41:48.9433784Z test_observation_role_must_match_entry_role (test_sentinel_custody.GapTests.test_observation_role_must_match_entry_role) ... ok
+2026-12-09T01:41:48.9436470Z test_observation_with_extra_field (test_sentinel_custody.GapTests.test_observation_with_extra_field) ... ok
+2026-12-09T01:41:48.9437060Z test_parse_refuses_well_formed_oversized_record (test_sentinel_custody.GapTests.test_parse_refuses_well_formed_oversized_record) ... ok
+2026-12-09T01:41:48.9438285Z test_repeated_artifact_id_is_refused_even_when_absent (test_sentinel_custody.GapTests.test_repeated_artifact_id_is_refused_even_when_absent) ... ok
+2026-12-09T01:41:48.9439136Z test_repeated_role_with_matching_observation (test_sentinel_custody.GapTests.test_repeated_role_with_matching_observation) ... ok
+2026-12-09T01:41:48.9440656Z test_wrong_number_of_entries (test_sentinel_custody.GapTests.test_wrong_number_of_entries) ... ok
+2026-12-09T01:41:48.9455566Z test_all_skipped_ok_is_refused (test_suite_census.CensusTests.test_all_skipped_ok_is_refused) ... ok
+2026-12-09T01:41:48.9467512Z test_all_skipped_with_only_permitted_categories (test_suite_census.CensusTests.test_all_skipped_with_only_permitted_categories) ... ok
+2026-12-09T01:41:48.9472994Z test_any_skip_refused_when_none_allowed (test_suite_census.CensusTests.test_any_skip_refused_when_none_allowed) ... ok
+2026-12-09T01:41:48.9478552Z test_category_not_allowed_on_this_runner (test_suite_census.CensusTests.test_category_not_allowed_on_this_runner) ... ok
+2026-12-09T01:41:48.9483376Z test_clean_run_passes (test_suite_census.CensusTests.test_clean_run_passes) ... ok
+2026-12-09T01:41:48.9494471Z test_failed_or_unexpected_success_is_refused (test_suite_census.CensusTests.test_failed_or_unexpected_success_is_refused) ... ok
+2026-12-09T01:41:48.9501149Z test_lost_or_extra_tests_are_refused (test_suite_census.CensusTests.test_lost_or_extra_tests_are_refused) ... ok
+2026-12-09T01:41:48.9506110Z test_missing_test_compensated_by_a_repeat_is_refused (test_suite_census.CensusTests.test_missing_test_compensated_by_a_repeat_is_refused) ... ok
+2026-12-09T01:41:48.9511039Z test_missing_test_compensated_by_an_undefined_one_is_refused (test_suite_census.CensusTests.test_missing_test_compensated_by_an_undefined_one_is_refused) ... ok
+2026-12-09T01:41:48.9516006Z test_policy_skips_are_reported_not_hidden (test_suite_census.CensusTests.test_policy_skips_are_reported_not_hidden) ... ok
+2026-12-09T01:41:48.9523125Z test_shadowed_duplicate_is_refused (test_suite_census.CensusTests.test_shadowed_duplicate_is_refused) ... ok
+2026-12-09T01:41:48.9530096Z test_skip_outside_acceptance_or_for_another_reason_is_refused (test_suite_census.CensusTests.test_skip_outside_acceptance_or_for_another_reason_is_refused) ... ok
+2026-12-09T01:41:48.9534851Z test_subtest_lines_and_worker_output_do_not_count_as_tests (test_suite_census.CensusTests.test_subtest_lines_and_worker_output_do_not_count_as_tests) ... ok
+2026-12-09T01:41:48.9539540Z test_unreadable_logs_are_not_passes (test_suite_census.CensusTests.test_unreadable_logs_are_not_passes) ... ok
+2026-12-09T01:41:48.9550580Z test_every_named_code_object_exists (test_traceability_matrix.MatrixTests.test_every_named_code_object_exists) ... ok
+2026-12-09T01:41:48.9553802Z test_shape (test_traceability_matrix.MatrixTests.test_shape) ... ok
+2026-12-09T01:41:48.9556152Z test_unestablished_properties_are_not_reported_as_tested (test_traceability_matrix.MatrixTests.test_unestablished_properties_are_not_reported_as_tested) ... ok
+2026-12-09T01:41:48.9556737Z 
+2026-12-09T01:41:48.9566416Z ----------------------------------------------------------------------
+2026-12-09T01:41:48.9566741Z Ran 409 tests in 43.500s
+2026-12-09T01:41:48.9566874Z 
+2026-12-09T01:41:48.9566950Z OK
+2026-12-09T01:41:48.9907817Z ##[group]Run set -o pipefail
+2026-12-09T01:41:48.9908014Z [36;1mset -o pipefail[0m
+2026-12-09T01:41:48.9908243Z [36;1mpython foundation/suite_census.py suite.log --no-skips 2>&1 | tee census.log[0m
+2026-12-09T01:41:48.9944817Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-09T01:41:48.9945012Z env:
+2026-12-09T01:41:48.9945170Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-09T01:41:48.9945419Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+2026-12-09T01:41:48.9945867Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-09T01:41:48.9946089Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-09T01:41:48.9946310Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-09T01:41:48.9946537Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+2026-12-09T01:41:48.9946725Z ##[endgroup]
+2026-12-09T01:41:49.0696017Z suite census: PASS; 0 skipped (not counted as passed)
+2026-12-09T01:41:49.0777062Z ##[group]Run set -o pipefail
+2026-12-09T01:41:49.0777258Z [36;1mset -o pipefail[0m
+2026-12-09T01:41:49.0777478Z [36;1mpython foundation/isolation_status.py --require 2>&1 | tee acceptance.log[0m
+2026-12-09T01:41:49.0814090Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-09T01:41:49.0814285Z env:
+2026-12-09T01:41:49.0814448Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-09T01:41:49.0814696Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+2026-12-09T01:41:49.0815082Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-09T01:41:49.0815303Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-09T01:41:49.0815524Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-09T01:41:49.0815864Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+2026-12-09T01:41:49.0816052Z ##[endgroup]
+2026-12-09T01:42:03.3175114Z WEAVER_MEMORY_ACCEPTANCE {"assessment": {"acceptance": "passed", "cleanup": "confirmed", "deltas": {"memory.events.max": 0, "memory.events.oom": 0, "memory.events.oom_kill": 0, "memory.peak": 16683008}, "diagnostics": {"memory.pressure.full_total_usec": 0, "memory.pressure.some_total_usec": 0, "memory.stat.pgmajfault": 0, "memory.stat.pgscan": 0, "memory.stat.pgsteal": 0, "memory.stat.workingset_refault_anon": 0, "memory.stat.workingset_refault_file": 0}, "enforcement": "observed", "liveness": "finished", "reason": "expected counters, completed reporter, confirmed cleanup"}, "baseline": {"memory.current": 4972544, "memory.events.max": 0, "memory.events.oom": 0, "memory.events.oom_kill": 0, "memory.peak": 4972544, "memory.pressure.full_total_usec": 0, "memory.pressure.some_total_usec": 0, "memory.stat.pgmajfault": 0, "memory.stat.pgscan": 0, "memory.stat.pgsteal": 0, "memory.stat.workingset_refault_anon": 0, "memory.stat.workingset_refault_file": 0, "nr_throttled": 0, "pids.current": 2, "pids.peak": 2, "scope.inode": 9776, "throttled_usec": 0, "usage_usec": 13900}, "case": "negative_control", "cgroup": "/user.slice/user-1001.slice/user@1001.service/app.slice/omnis-8209a22b0facdbff.scope", "cleanup": {"scope_killed": true, "unit_gone": true}, "final": {"memory.current": 10846208, "memory.events.max": 0, "memory.events.oom": 0, "memory.events.oom_kill": 0, "memory.peak": 21655552, "memory.pressure.full_total_usec": 0, "memory.pressure.some_total_usec": 0, "memory.stat.pgmajfault": 0, "memory.stat.pgscan": 0, "memory.stat.pgsteal": 0, "memory.stat.workingset_refault_anon": 0, "memory.stat.workingset_refault_file": 0, "nr_throttled": 2, "pids.current": 2, "pids.peak": 3, "scope.inode": 9776, "throttled_usec": 80236, "usage_usec": 51823, "worker_exit": null}, "outcome": "finished", "over_limit": false, "reported": [[{"alive": 1, "children": 1}], null], "track": "a", "unit": "omnis-8209a22b0facdbff", "wall_seconds": 1.64}
+2026-12-09T01:42:04.8081322Z WEAVER_MEMORY_ACCEPTANCE {"assessment": {"acceptance": "passed", "cleanup": "confirmed", "deltas": {"memory.events.max": 39, "memory.events.oom": 1, "memory.events.oom_kill": 1, "memory.peak": 62136320}, "diagnostics": {"memory.pressure.full_total_usec": 225, "memory.pressure.some_total_usec": 225, "memory.stat.pgmajfault": 0, "memory.stat.pgscan": 0, "memory.stat.pgsteal": 0, "memory.stat.workingset_refault_anon": 0, "memory.stat.workingset_refault_file": 0}, "enforcement": "observed", "liveness": "finished", "reason": "expected counters, completed reporter, confirmed cleanup"}, "baseline": {"memory.current": 4972544, "memory.events.max": 0, "memory.events.oom": 0, "memory.events.oom_kill": 0, "memory.peak": 4972544, "memory.pressure.full_total_usec": 0, "memory.pressure.some_total_usec": 0, "memory.stat.pgmajfault": 0, "memory.stat.pgscan": 0, "memory.stat.pgsteal": 0, "memory.stat.workingset_refault_anon": 0, "memory.stat.workingset_refault_file": 0, "nr_throttled": 0, "pids.current": 2, "pids.peak": 2, "scope.inode": 9906, "throttled_usec": 0, "usage_usec": 13847}, "case": "positive_control", "cgroup": "/user.slice/user-1001.slice/user@1001.service/app.slice/omnis-5b4a979596af8e49.scope", "cleanup": {"scope_killed": true, "unit_gone": true}, "final": {"memory.current": 10907648, "memory.events.max": 39, "memory.events.oom": 1, "memory.events.oom_kill": 1, "memory.peak": 67108864, "memory.pressure.full_total_usec": 225, "memory.pressure.some_total_usec": 225, "memory.stat.pgmajfault": 0, "memory.stat.pgscan": 0, "memory.stat.pgsteal": 0, "memory.stat.workingset_refault_anon": 0, "memory.stat.workingset_refault_file": 0, "nr_throttled": 2, "pids.current": 2, "pids.peak": 3, "scope.inode": 9906, "throttled_usec": 160674, "usage_usec": 74046, "worker_exit": null}, "outcome": "finished", "over_limit": true, "reported": [[{"child_exit": -9}], null], "track": "a", "unit": "omnis-5b4a979596af8e49", "wall_seconds": 0.354}
+2026-12-09T01:42:07.4931966Z WEAVER_MEMORY_ACCEPTANCE {"assessment": {"acceptance": "passed", "cleanup": "confirmed", "deltas": {"memory.events.max": 221, "memory.events.oom": 8, "memory.events.oom_kill": 4, "memory.peak": 62140416}, "diagnostics": {"memory.pressure.full_total_usec": 697, "memory.pressure.some_total_usec": 697, "memory.stat.pgmajfault": 0, "memory.stat.pgscan": 0, "memory.stat.pgsteal": 0, "memory.stat.workingset_refault_anon": 0, "memory.stat.workingset_refault_file": 0}, "enforcement": "observed", "liveness": "finished", "reason": "expected counters, completed reporter, confirmed cleanup"}, "baseline": {"memory.current": 4968448, "memory.events.max": 0, "memory.events.oom": 0, "memory.events.oom_kill": 0, "memory.peak": 4968448, "memory.pressure.full_total_usec": 0, "memory.pressure.some_total_usec": 0, "memory.stat.pgmajfault": 0, "memory.stat.pgscan": 0, "memory.stat.pgsteal": 0, "memory.stat.workingset_refault_anon": 0, "memory.stat.workingset_refault_file": 0, "nr_throttled": 0, "pids.current": 2, "pids.peak": 2, "scope.inode": 10036, "throttled_usec": 0, "usage_usec": 12921}, "case": "stimulus", "cgroup": "/user.slice/user-1001.slice/user@1001.service/app.slice/omnis-9b80d313ee6948a5.scope", "cleanup": {"scope_killed": true, "unit_gone": true}, "final": {"memory.current": 10932224, "memory.events.max": 221, "memory.events.oom": 8, "memory.events.oom_kill": 4, "memory.peak": 67108864, "memory.pressure.full_total_usec": 697, "memory.pressure.some_total_usec": 697, "memory.stat.pgmajfault": 0, "memory.stat.pgscan": 0, "memory.stat.pgsteal": 0, "memory.stat.workingset_refault_anon": 0, "memory.stat.workingset_refault_file": 0, "nr_throttled": 6, "pids.current": 2, "pids.peak": 6, "scope.inode": 10036, "throttled_usec": 1202377, "usage_usec": 119029, "worker_exit": null}, "outcome": "finished", "over_limit": true, "reported": [[{"alive": 0, "children": 4}], null], "track": "b", "unit": "omnis-9b80d313ee6948a5", "wall_seconds": 1.695}
+2026-12-09T01:42:07.4935572Z WEAVER_MEMORY_VERDICT {"reason": "controls valid; stimulus enforced, reporter finished, cleanup confirmed", "verdict": "PASS"}
+2026-12-09T01:42:23.6957414Z WEAVER_DIAGNOSTIC_CONTROL {"deltas": {"memory.events.oom_kill": 0, "memory.pressure.full_total_usec": 6974, "memory.pressure.some_total_usec": 6974, "memory.stat.pgmajfault": 2, "memory.stat.pgscan": 85024, "memory.stat.pgsteal": 84928, "memory.stat.workingset_refault_anon": 0, "memory.stat.workingset_refault_file": 65536}, "outcome": "finished", "reason": "scan, steal and major faults observed", "reported": [{"mapped_mib": 128}], "verdict": "PASS", "workdir_filesystem": "ext4"}
+2026-12-09T01:42:25.4276787Z ### WEAVER isolation and containment acceptance
+2026-12-09T01:42:25.4276997Z 
+2026-12-09T01:42:25.4277181Z Scope prerequisite diagnostic: {"reason": "user_manager_reachable_not_validated", "state": "present"}
+2026-12-09T01:42:25.4277438Z 
+2026-12-09T01:42:25.4277708Z **Namespace isolation (bubblewrap)**: 14 tests; executed 14; passed 14; failed 0; inconclusive 0; skipped 0. Acceptance: **PASS**. Validated on this host: **yes**
+2026-12-09T01:42:25.4278502Z **Aggregate resource containment (systemd scope)**: 63 tests; executed 63; passed 63; failed 0; inconclusive 0; skipped 0. Acceptance: **PASS**. Validated on this host: **yes**
+2026-12-09T01:42:25.4279094Z **Combined containment (bubblewrap + scope, one host)**: 1 tests; executed 1; passed 1; failed 0; inconclusive 0; skipped 0. Acceptance: **PASS**. Validated on this host: **yes**
+2026-12-09T01:42:25.4478199Z ##[group]Run actions/upload-artifact@v4
+2026-12-09T01:42:25.4478369Z with:
+2026-12-09T01:42:25.4478562Z   name: reference-host-evidence-5ca711e46e7cfcd7c5d4496672e1a9bfb8f11ab9
+2026-12-09T01:42:25.4478832Z   path: capability.json
+suite.log
+census.log
+acceptance.log
+
+2026-12-09T01:42:25.4479173Z   if-no-files-found: warn
+2026-12-09T01:42:25.4479304Z   retention-days: 90
+2026-12-09T01:42:25.4479429Z   compression-level: 6
+2026-12-09T01:42:25.4479552Z   overwrite: false
+2026-12-09T01:42:25.4479674Z   include-hidden-files: false
+2026-12-09T01:42:25.4479809Z env:
+2026-12-09T01:42:25.4479956Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-09T01:42:25.4480193Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+2026-12-09T01:42:25.4480428Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-09T01:42:25.4480641Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-09T01:42:25.4480872Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-09T01:42:25.4481090Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+2026-12-09T01:42:25.4481270Z ##[endgroup]
+2026-12-09T01:42:25.5658559Z (node:4041) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-09T01:42:25.5659111Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-09T01:42:25.5697793Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-12-09T01:42:25.5699774Z The least common ancestor is /home/runner/work/OMNIS/OMNIS. This will be the root directory of the artifact
+2026-12-09T01:42:25.5700391Z With the provided path, there will be 4 files uploaded
+2026-12-09T01:42:25.5703574Z Artifact name is valid!
+2026-12-09T01:42:25.5704197Z Root directory input is valid!
+2026-12-09T01:42:25.8930346Z Beginning upload of artifact content to blob storage
+2026-12-09T01:42:25.9120357Z (node:4041) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-09T01:42:26.1307671Z Uploaded bytes 13997
+2026-12-09T01:42:26.1784970Z Finished uploading artifact content to blob storage!
+2026-12-09T01:42:26.1785794Z SHA256 digest of uploaded artifact zip is 2713d8cc7e7b1c9705ef07e5221c2e821cff8b5c47fd1c578622cfbe0592596b
+2026-12-09T01:42:26.1787526Z Finalizing artifact upload
+2026-12-09T01:42:26.5708651Z Artifact reference-host-evidence-5ca711e46e7cfcd7c5d4496672e1a9bfb8f11ab9.zip successfully finalized. Artifact ID 16239211587
+2026-12-09T01:42:26.5709388Z Artifact reference-host-evidence-5ca711e46e7cfcd7c5d4496672e1a9bfb8f11ab9 has been successfully uploaded! Final size is 13997 bytes. Artifact ID is 16239211587
+2026-12-09T01:42:26.5714382Z Artifact download URL: https://github.com/ryansctt1994-sudo/OMNIS/actions/runs/48206850794/artifacts/16239211587
+2026-12-09T01:42:26.5883480Z Post job cleanup.
+2026-12-09T01:42:26.6766738Z (node:4054) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-09T01:42:26.6767707Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-09T01:42:26.6941421Z Post job cleanup.
+2026-12-09T01:42:26.7570153Z [command]/usr/bin/git version
+2026-12-09T01:42:26.7630364Z git version 2.56.1
+2026-12-09T01:42:26.7656597Z Temporarily overriding HOME='/home/runner/work/_temp/7e72ac52-daba-4b15-aa46-75205a71ede3' before making global git config changes
+2026-12-09T01:42:26.7657340Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-09T01:42:26.7658602Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/OMNIS/OMNIS
+2026-12-09T01:42:26.7693399Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T01:42:26.7723670Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-09T01:42:26.7970770Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T01:42:26.8058330Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-09T01:42:26.8381251Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-09T01:42:26.8428624Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-09T01:42:26.8756743Z Cleaning up orphan processes
+2026-12-09T01:42:26.9009449Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

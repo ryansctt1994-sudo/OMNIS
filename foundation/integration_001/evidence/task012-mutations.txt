@@ -1,0 +1,21 @@
+KILLED   M1 no MAC check
+KILLED   M2 no digest check
+KILLED   M3 no owner binding
+KILLED   M4 no authority pairing
+KILLED   M5 no high-water check
+KILLED   M6 no epoch check
+KILLED   M7 no time floor
+KILLED   M8 no authority burn check
+KILLED   M9 no local consumed check
+KILLED   M10 no precondition
+KILLED   M11 retry before verify (C-F3)
+KILLED   M12 no canonical check
+KILLED   M13 bool accepted as int
+KILLED   M14 burn after commit
+KILLED   M15 reconcile ignores observer
+KILLED   M16 redispatch without observer
+KILLED   M17 missing authority is genesis
+KILLED   M18 audit misses unrecorded
+KILLED   M19 observer counts at most one
+KILLED   M20 max_uses unchecked
+20/20 killed

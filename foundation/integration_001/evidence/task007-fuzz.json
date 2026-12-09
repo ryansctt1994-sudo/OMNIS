@@ -1,0 +1,38 @@
+{
+  "seed": 7007,
+  "cases": 20000,
+  "labels": {
+    "candidate_conforms": 1587,
+    "incomplete": 14,
+    "inconclusive_baseline": 3,
+    "inconclusive_repeat": 11,
+    "rejected_record": 17679,
+    "rejected_scope": 706
+  },
+  "raised": 0,
+  "first_raised": [],
+  "conforms_with_changed_input": 62,
+  "changed_field_kinds": {
+    "run_id": 62
+  },
+  "first_changed": [
+    {
+      "case": 217,
+      "changed_fields": [
+        "artifact-2.run_id"
+      ]
+    },
+    {
+      "case": 963,
+      "changed_fields": [
+        "artifact-0.run_id"
+      ]
+    },
+    {
+      "case": 1364,
+      "changed_fields": [
+        "artifact-1.run_id"
+      ]
+    }
+  ]
+}

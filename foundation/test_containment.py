@@ -15,10 +15,12 @@ from pathlib import Path
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 from unittest.mock import patch
 
 import containment
+from containment_oracle import Inconclusive, assess, diagnostic_control, positive_report, qualify, worker_reports
 from containment import GATE, Resources, ScopeBackend, check_report
 from receipts import digest, verify
 from runtime import Host, Limits, boundary, processes_with, reconcile, verify_log
@@ -253,6 +255,22 @@ def synthetic_contained_log():
     return shaped, receipt
 
 
+def filesystem_of(path):
+    """Filesystem type of the mount holding path, from /proc/self/mountinfo (diagnostic only)."""
+    try:
+        best, kind = '', None
+        real = os.path.realpath(path)
+        with open('/proc/self/mountinfo') as f:
+            for line in f:
+                fields = line.split()
+                mount, fstype = fields[4], fields[fields.index('-') + 1]
+                if (real == mount or real.startswith(mount.rstrip('/') + '/')) and len(mount) >= len(best):
+                    best, kind = mount, fstype
+        return kind
+    except (OSError, ValueError, IndexError):
+        return None
+
+
 @unittest.skipUnless(SCOPES, SCOPE_SKIP or '')
 class ScopeTests(unittest.TestCase):
     def setUp(self):
@@ -284,22 +302,90 @@ class ScopeTests(unittest.TestCase):
         self.assertLessEqual(self.request_of('a')['started'], 8)
 
     def test_aggregate_memory_enforced_across_descendants(self):
-        # Four children of 48 MiB each: every one fits its own rlimit, but not the 64 MiB aggregate.
-        # Near the limit, with no swap, the kernel reclaims file pages (interpreter code) before it
-        # OOM-kills, which can stall the tree for seconds. This test asserts the bound, not speed,
-        # so it uses wider deadlines than the shared host.
+        # Three cases, each in its own fresh scope, compared only within that scope (equal cgroup inode
+        # in the baseline and final samples):
+        #   negative control  - one 8 MiB child: no memory events expected;
+        #   positive control  - one child asking for twice the limit: one OOM kill, seen both in the
+        #                       counters and by the worker (child exit -9). If it is not seen, the
+        #                       collector is not shown to work and the evidence is invalid;
+        #   stimulus          - four 48 MiB children: each within its rlimit, together over the 64 MiB
+        #                       aggregate, so the aggregate limit must act.
+        # Missing, duplicated or malformed evidence and a reporter that does not finish are
+        # INCONCLUSIVE (containment_oracle.Inconclusive), never PASS; a contradicted criterion is FAIL.
+        # Reclaim/pressure deltas and wall time are recorded to diagnose stalls; they do not gate.
+        limits = Limits(operation_seconds=20.0, track_seconds=30.0)
+        cases = (('negative_control', 'a', ['aggregate_memory', '1', '8'], False),
+                 ('positive_control', 'a', ['memory_hog', str(2 * SMALL.memory_bytes // 1024 ** 2)], True),
+                 ('stimulus', 'b', ['aggregate_memory', '4', '48'], True))
+        evidence = {}
+        for name, track, argv, over_limit in cases:
+            with tempfile.TemporaryDirectory() as d:
+                log = Path(d) / 'log'
+                host = Host(*fixture(), log, total_budget=8, containment='required', resources=SMALL, limits=limits)
+                try:
+                    started = time.monotonic()
+                    status = host.run(track, [WORKERS, *argv])
+                    seconds = round(time.monotonic() - started, 3)
+                    journal = host.report()['journal']
+                finally:
+                    host.close()
+                events = verify_log(log)
+            starts = [e for e in events if e['kind'] == 'contained' and e['track'] == track]
+            ends = [e for e in events if e['kind'] == 'outcome' and e['track'] == track]
+            if len(starts) == 1 and len(ends) == 1:
+                start, end = starts[0], ends[0]
+                result = assess(start.get('baseline_usage'), end.get('usage'), SMALL.memory_bytes,
+                                status, end.get('cleanup'), over_limit=over_limit)
+            else:
+                start, end = {}, {}
+                result = {'acceptance': 'inconclusive', 'reason': 'evidence events missing or duplicated'}
+            evidence[name] = dict(case=name, track=track, over_limit=over_limit, assessment=result,
+                                  outcome=status, wall_seconds=seconds, reported=worker_reports(journal, track),
+                                  baseline=start.get('baseline_usage'), final=end.get('usage'),
+                                  cgroup=start.get('cgroup'), unit=start.get('unit'), cleanup=end.get('cleanup'))
+            print('WEAVER_MEMORY_ACCEPTANCE ' + json.dumps(evidence[name], sort_keys=True), flush=True)
+            if name == 'positive_control':
+                control, problem = positive_report(journal, track)
+        verdict, reason = qualify(evidence['negative_control']['assessment'], evidence['positive_control']['assessment'],
+                                  control, evidence['stimulus']['assessment'])
+        if problem:
+            reason = f'{reason} ({problem})'
+        print('WEAVER_MEMORY_VERDICT ' + json.dumps({'verdict': verdict, 'reason': reason}, sort_keys=True), flush=True)
+        if verdict == 'INCONCLUSIVE':
+            raise Inconclusive(reason)
+        self.assertEqual(verdict, 'PASS', reason)
+
+    def test_reclaim_diagnostics_positive_control(self):
+        # The stall diagnostics (refaults, scans, major faults) read 0 in every run so far, the
+        # stalled one included. This shows whether the collector can see reclaim at all: a worker
+        # maps a file twice the scope's memory limit, so file pages must be scanned, stolen and
+        # faulted back in. It gates only itself; the memory acceptance test does not depend on it.
+        megabytes = 2 * SMALL.memory_bytes // 1024 ** 2
+        limits = Limits(operation_seconds=20.0, track_seconds=30.0, file_bytes=megabytes * 1024 ** 2)
         with tempfile.TemporaryDirectory() as d:
-            host = Host(*fixture(), Path(d) / 'log', total_budget=8, containment='required', resources=SMALL,
-                        limits=Limits(operation_seconds=20.0, track_seconds=30.0))
+            log = Path(d) / 'log'
+            host = Host(*fixture(), log, total_budget=8, containment='required', resources=SMALL, limits=limits)
             try:
-                self.assertEqual(host.run('a', [WORKERS, 'aggregate_memory', '4', '48']), 'finished')
-                request = json.loads(next(e['request'] for e in host.report()['journal'] if e['track'] == 'a'))
-                self.assertLess(request['alive'], 4)
-                outcome = next(e for e in verify_log(Path(d) / 'log') if e['kind'] == 'outcome')
-                self.assertLessEqual(outcome['usage'].get('memory.peak', 0), SMALL.memory_bytes)
-                self.assertGreaterEqual(outcome['usage'].get('memory.events.oom_kill', 1), 1)
+                status = host.run('a', [WORKERS, 'page_cache_churn', str(megabytes)])
+                journal = host.report()['journal']
             finally:
                 host.close()
+            events = verify_log(log)
+        starts = [e for e in events if e['kind'] == 'contained' and e['track'] == 'a']
+        ends = [e for e in events if e['kind'] == 'outcome' and e['track'] == 'a']
+        reported, problem = worker_reports(journal, 'a')
+        if len(starts) != 1 or len(ends) != 1 or problem:
+            verdict, reason, deltas = 'INCONCLUSIVE', problem or 'evidence events missing or duplicated', {}
+        else:
+            verdict, reason, deltas = diagnostic_control(starts[0].get('baseline_usage'), ends[0].get('usage'), status,
+                                                         ends[0].get('cleanup'), reported, megabytes)
+        print('WEAVER_DIAGNOSTIC_CONTROL ' + json.dumps({'verdict': verdict, 'reason': reason, 'outcome': status,
+                                                          'deltas': deltas, 'reported': reported,
+                                                          'workdir_filesystem': filesystem_of(tempfile.gettempdir())},
+                                                         sort_keys=True), flush=True)
+        if verdict == 'INCONCLUSIVE':
+            raise Inconclusive(reason)
+        self.assertEqual(verdict, 'PASS', reason)
 
     def test_cpu_quota_enforced(self):
         self.assertEqual(self.host.run('a', [WORKERS, 'spin', '1.0']), 'finished')

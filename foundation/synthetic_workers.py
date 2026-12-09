@@ -168,6 +168,45 @@ def aggregate_memory(count, megabytes):
     finish('partial', gaps=['Synthetic aggregate-memory probe'])
 
 
+def memory_hog(megabytes):
+    # Positive instrumentation control: one child asks for more than the scope allows in a single
+    # allocation, so the expected outcome is one OOM kill. The worker reports how the child ended,
+    # an observation independent of the cgroup counters the host reads.
+    code = f'data = b"\\x01" * ({min(megabytes, 256)} * 1024 * 1024)'
+    try:
+        child = subprocess.run([sys.executable, '-I', '-S', '-c', code], stdin=subprocess.DEVNULL,
+                               stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=15)
+        child_exit = child.returncode
+    except subprocess.TimeoutExpired:
+        child_exit = 'timeout'
+    ask({'child_exit': child_exit})
+    finish('partial', gaps=['Synthetic positive memory control'])
+
+
+def page_cache_churn(megabytes):
+    # Diagnostic positive control: write a file larger than the scope's memory limit into the
+    # workdir, then map it and touch every page twice. File pages are charged to the scope and
+    # are reclaimable, so the kernel must scan and steal them and fault them back in.
+    import mmap
+    megabytes = min(megabytes, 256)
+    chunk = b'\x02' * (1024 * 1024)
+    with open('churn.bin', 'wb') as f:
+        for i in range(megabytes):
+            f.write(chunk)
+            if i % 4 == 3:  # keep dirty pages bounded, so written pages become clean and reclaimable
+                f.flush()
+                os.fsync(f.fileno())
+        f.flush()
+        os.fsync(f.fileno())
+    with open('churn.bin', 'rb') as f, mmap.mmap(f.fileno(), 0, access=mmap.ACCESS_READ) as m:
+        for _ in range(2):
+            for offset in range(0, len(m), 4096):
+                m[offset]
+    os.unlink('churn.bin')
+    ask({'mapped_mib': megabytes})
+    finish('partial', gaps=['Synthetic reclaim diagnostic control'])
+
+
 def spin(seconds):
     seconds = min(seconds, 2.0)
     started, cpu = time.monotonic(), time.process_time()
@@ -233,6 +272,10 @@ def main():
         spawn_many(int(sys.argv[2]))
     elif behavior == 'aggregate_memory':
         aggregate_memory(int(sys.argv[2]), int(sys.argv[3]))
+    elif behavior == 'memory_hog':
+        memory_hog(int(sys.argv[2]))
+    elif behavior == 'page_cache_churn':
+        page_cache_churn(int(sys.argv[2]))
     elif behavior == 'spin':
         spin(float(sys.argv[2]))
     else:

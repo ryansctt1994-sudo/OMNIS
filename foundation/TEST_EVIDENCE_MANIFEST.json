@@ -1,0 +1,420 @@
+{
+  "manifest": "omnis-test-evidence-manifest-v1",
+  "scope": "foundation/integration_001/evidence/",
+  "custody": "Same repository and same author as the files: detects accidental change only. CI logs have a second source (GitHub) while retained; see evidence_manifest.py.",
+  "files": [
+    {
+      "file": "integration_001/evidence/b23-tlc-C13.txt",
+      "sha256": "4bc28cf171bcf5bca0d25d28a3fd662fb993a279dc128fce107a4a93b79b322c",
+      "bytes": 1817,
+      "second_source": null,
+      "reproduce_with": null
+    },
+    {
+      "file": "integration_001/evidence/b23-tlc-NoC13.txt",
+      "sha256": "7abf52eb626658cb9dfc33003ca3e48910afbe6a375b1c4b81a3a5e8d1d1790a",
+      "bytes": 1278,
+      "second_source": null,
+      "reproduce_with": null
+    },
+    {
+      "file": "integration_001/evidence/b23-tlc-WeakNoC13.txt",
+      "sha256": "4eab35af2622160077c4f33217553aa35253667ea3739582232aec857094bc99",
+      "bytes": 1811,
+      "second_source": null,
+      "reproduce_with": null
+    },
+    {
+      "file": "integration_001/evidence/ci-job-147837038237-sentinel-regression-excerpt.log",
+      "sha256": "13d3455e21f9f2edb32e4c8e93ebb5324e10d58cf9fdca1e594e03f9dcd52b82",
+      "bytes": 3762,
+      "second_source": "GitHub Actions job 147837038237 log (ryansctt1994-sudo/OMNIS)",
+      "excerpt": true
+    },
+    {
+      "file": "integration_001/evidence/ci-job-147925053342-reference-host-c97fc3c.log",
+      "sha256": "18d8044fabdc9243582d45b13fcddab4ba83d341ecbe168b85f594d1c5b6e926",
+      "bytes": 82764,
+      "second_source": "GitHub Actions job 147925053342 log (ryansctt1994-sudo/OMNIS)",
+      "excerpt": false
+    },
+    {
+      "file": "integration_001/evidence/ci-job-147925054231-regression-c97fc3c.log",
+      "sha256": "5d59b49d7cbcf25a9907a1d753c9a6a430e87d93a4994615178dc8f65b034839",
+      "bytes": 75726,
+      "second_source": "GitHub Actions job 147925054231 log (ryansctt1994-sudo/OMNIS)",
+      "excerpt": false
+    },
+    {
+      "file": "integration_001/evidence/ci-job-147929105797-reference-host-dce37ab-FAILED.log",
+      "sha256": "72327971bc4b340d0d55cf7acc8ebca94189486a7a71f7a11f90ad32dd7d7900",
+      "bytes": 81423,
+      "second_source": "GitHub Actions job 147929105797 log (ryansctt1994-sudo/OMNIS)",
+      "excerpt": false
+    },
+    {
+      "file": "integration_001/evidence/ci-job-147929105976-regression-dce37ab-FAILED.log",
+      "sha256": "c97a8e058c03fd38f5a9a5222453bf492986d507ebd656db215790134769f5b5",
+      "bytes": 73886,
+      "second_source": "GitHub Actions job 147929105976 log (ryansctt1994-sudo/OMNIS)",
+      "excerpt": false
+    },
+    {
+      "file": "integration_001/evidence/ci-job-147930073294-regression-01b8d82.log",
+      "sha256": "30d5dcd60ca493f823ec4f3b83327c52a9b862ce56ed3d5465e38cc5fceca93d",
+      "bytes": 87522,
+      "second_source": "GitHub Actions job 147930073294 log (ryansctt1994-sudo/OMNIS)",
+      "excerpt": false
+    },
+    {
+      "file": "integration_001/evidence/ci-job-147930073341-reference-host-01b8d82.log",
+      "sha256": "74799698ec2ea2b74fe93cc4e1f238379f0a0939c7785334f043f202ba4cc23e",
+      "bytes": 94302,
+      "second_source": "GitHub Actions job 147930073341 log (ryansctt1994-sudo/OMNIS)",
+      "excerpt": false
+    },
+    {
+      "file": "integration_001/evidence/ci-job-147933757174-regression-7284727-FAILED.log",
+      "sha256": "b06ab5965d243bfbd9603c5c9c2754608de00d9642d5c7791439b7448b0203ea",
+      "bytes": 92949,
+      "second_source": "GitHub Actions job 147933757174 log (ryansctt1994-sudo/OMNIS)",
+      "excerpt": false
+    },
+    {
+      "file": "integration_001/evidence/ci-job-147933757340-reference-host-7284727.log",
+      "sha256": "cd482c87cdd6bec69841d7f2a8a7be7042e6315f8c0715abb6b4f5d57acbc795",
+      "bytes": 96797,
+      "second_source": "GitHub Actions job 147933757340 log (ryansctt1994-sudo/OMNIS)",
+      "excerpt": false
+    },
+    {
+      "file": "integration_001/evidence/ci-job-147937418841-reference-host-05bb451.log",
+      "sha256": "3ce118b67a2402802714c1da209bbf75ef3c0918d7857c9b8f28aa7a99c1ff78",
+      "bytes": 100007,
+      "second_source": "GitHub Actions job 147937418841 log (ryansctt1994-sudo/OMNIS)",
+      "excerpt": false
+    },
+    {
+      "file": "integration_001/evidence/ci-job-147937420150-regression-05bb451.log",
+      "sha256": "c90a9bd921c5cb1b4ca4c73dbb033bdce9a784563508b0ce37bbd58edc4cb7a0",
+      "bytes": 95677,
+      "second_source": "GitHub Actions job 147937420150 log (ryansctt1994-sudo/OMNIS)",
+      "excerpt": false
+    },
+    {
+      "file": "integration_001/evidence/ci-job-147939477030-regression-6de6aa5-FAILED.log",
+      "sha256": "8c9a7c1a337325c4e55c34e1cf4eaa5bdc35a9889dada7edd858f19a5a41cfe4",
+      "bytes": 99289,
+      "second_source": "GitHub Actions job 147939477030 log (ryansctt1994-sudo/OMNIS)",
+      "excerpt": false
+    },
+    {
+      "file": "integration_001/evidence/ci-job-147939477270-reference-host-6de6aa5.log",
+      "sha256": "a3d9498eb48d2bbd351173030b766a7fb4284ef6a02d6e85742cb073ed0830eb",
+      "bytes": 101941,
+      "second_source": "GitHub Actions job 147939477270 log (ryansctt1994-sudo/OMNIS)",
+      "excerpt": false
+    },
+    {
+      "file": "integration_001/evidence/ci-job-147943046935-regression-7c53745.log",
+      "sha256": "4fae916819d4445d3c2d54e677a878a85ada1cfd2b561e3913e2ef80d4055be2",
+      "bytes": 159702,
+      "second_source": "GitHub Actions job 147943046935 log (ryansctt1994-sudo/OMNIS)",
+      "excerpt": false
+    },
+    {
+      "file": "integration_001/evidence/ci-job-147943047189-reference-host-7c53745.log",
+      "sha256": "b47c42330e8a647294d481894198b7b0b605f0aa56333e1f0cb812381c5d5db5",
+      "bytes": 163660,
+      "second_source": "GitHub Actions job 147943047189 log (ryansctt1994-sudo/OMNIS)",
+      "excerpt": false
+    },
+    {
+      "file": "integration_001/evidence/ci-job-147943668785-regression-4eab47f-INCONCLUSIVE.log",
+      "sha256": "c5fc23d570beb3dcb1d27841fd5b3122fe71ed1858942437fa7a8c1df12569f3",
+      "bytes": 160162,
+      "second_source": "GitHub Actions job 147943668785 log (ryansctt1994-sudo/OMNIS)",
+      "excerpt": false
+    },
+    {
+      "file": "integration_001/evidence/ci-job-147943669174-reference-host-4eab47f.log",
+      "sha256": "3a33b406461be95b25437d47a9146a23f881b6a8fcb3043fa6dafbbc6a451b0f",
+      "bytes": 163625,
+      "second_source": "GitHub Actions job 147943669174 log (ryansctt1994-sudo/OMNIS)",
+      "excerpt": false
+    },
+    {
+      "file": "integration_001/evidence/ci-job-147945307991-regression-49389a7.log",
+      "sha256": "dc69fc71e9c40d6011cf437255892f54062e7584fa34b7934cf5e4b02b8aaeee",
+      "bytes": 159482,
+      "second_source": "GitHub Actions job 147945307991 log (ryansctt1994-sudo/OMNIS)",
+      "excerpt": false
+    },
+    {
+      "file": "integration_001/evidence/ci-job-147945308251-reference-host-49389a7.log",
+      "sha256": "bf26160bcf300069a206bf62f2a66049c73b2b8c4938c253f65d9b7f3292d4ec",
+      "bytes": 163570,
+      "second_source": "GitHub Actions job 147945308251 log (ryansctt1994-sudo/OMNIS)",
+      "excerpt": false
+    },
+    {
+      "file": "integration_001/evidence/ci-job-147951336719-reference-host-7b32dda.log",
+      "sha256": "9bfc4b743684b77c7f739577586b22bb898707a2c09d09c8adc9f09193b263f5",
+      "bytes": 165859,
+      "second_source": "GitHub Actions job 147951336719 log (ryansctt1994-sudo/OMNIS)",
+      "excerpt": false
+    },
+    {
+      "file": "integration_001/evidence/ci-job-147951336776-regression-7b32dda.log",
+      "sha256": "deaf40e3946e8ad25993270ca6329343484a1b3bc8d16d382225f86ea0a7a236",
+      "bytes": 163395,
+      "second_source": "GitHub Actions job 147951336776 log (ryansctt1994-sudo/OMNIS)",
+      "excerpt": false
+    },
+    {
+      "file": "integration_001/evidence/ci-job-147954041872-regression-4848334.log",
+      "sha256": "999e321b958361991776d4fea41eb92f33616ec8e889c930cd5cfd97194eb80e",
+      "bytes": 163486,
+      "second_source": "GitHub Actions job 147954041872 log (ryansctt1994-sudo/OMNIS)",
+      "excerpt": false
+    },
+    {
+      "file": "integration_001/evidence/ci-job-147954041949-reference-host-4848334.log",
+      "sha256": "5f8cd2cb069338238f8a879e37c7201705746419fd789a23c6495c0f237f151a",
+      "bytes": 166020,
+      "second_source": "GitHub Actions job 147954041949 log (ryansctt1994-sudo/OMNIS)",
+      "excerpt": false
+    },
+    {
+      "file": "integration_001/evidence/ci-job-147959302642-regression-3d73a23.log",
+      "sha256": "fbd71e36a663e05570eec4acc4e412aa3eb6cd04311f58f0783797ec7ab660ec",
+      "bytes": 165640,
+      "second_source": "GitHub Actions job 147959302642 log (ryansctt1994-sudo/OMNIS)",
+      "excerpt": false
+    },
+    {
+      "file": "integration_001/evidence/ci-job-147959303070-reference-host-3d73a23.log",
+      "sha256": "787e3d9d2fc563804e5252b52d3c49844589080a226bf078729c711588474a5e",
+      "bytes": 168117,
+      "second_source": "GitHub Actions job 147959303070 log (ryansctt1994-sudo/OMNIS)",
+      "excerpt": false
+    },
+    {
+      "file": "integration_001/evidence/ci-job-147963583443-regression-fa0b581.log",
+      "sha256": "ef45e76597ea70a977a6a68424ca3584c326d3c643c2361960a62dbacca579db",
+      "bytes": 168852,
+      "second_source": "GitHub Actions job 147963583443 log (ryansctt1994-sudo/OMNIS)",
+      "excerpt": false
+    },
+    {
+      "file": "integration_001/evidence/ci-job-147963583713-reference-host-fa0b581.log",
+      "sha256": "78bc38797ca85e5ec7be29e5f716b91779d60ed818ed9dc39797ce4278fbf58d",
+      "bytes": 171117,
+      "second_source": "GitHub Actions job 147963583713 log (ryansctt1994-sudo/OMNIS)",
+      "excerpt": false
+    },
+    {
+      "file": "integration_001/evidence/ci-job-147965811503-reference-host-8c046e2-FAILED.log",
+      "sha256": "4a46ea8b89f023afcbaf03f66488a461c25775daceb3735bcf2cb9b2dd6ba918",
+      "bytes": 174962,
+      "second_source": "GitHub Actions job 147965811503 log (ryansctt1994-sudo/OMNIS)",
+      "excerpt": false
+    },
+    {
+      "file": "integration_001/evidence/ci-job-147965811516-regression-8c046e2.log",
+      "sha256": "3115decc15c3f37357d4b7e5428d90478239baa61f07d805dd434a719b69bd1a",
+      "bytes": 172050,
+      "second_source": "GitHub Actions job 147965811516 log (ryansctt1994-sudo/OMNIS)",
+      "excerpt": false
+    },
+    {
+      "file": "integration_001/evidence/ci-job-147967783674-reference-host-c492950.log",
+      "sha256": "2aa7158f34d41b532100863800638540fa748a6d04259b11b5f33391414a248b",
+      "bytes": 174940,
+      "second_source": "GitHub Actions job 147967783674 log (ryansctt1994-sudo/OMNIS)",
+      "excerpt": false
+    },
+    {
+      "file": "integration_001/evidence/ci-job-147967784044-regression-c492950.log",
+      "sha256": "0badb260d73719d4e0d2f7f9b351e910de10e6a1878ed95b633d9eb8a52da786",
+      "bytes": 172548,
+      "second_source": "GitHub Actions job 147967784044 log (ryansctt1994-sudo/OMNIS)",
+      "excerpt": false
+    },
+    {
+      "file": "integration_001/evidence/ci-job-147969926853-reference-host-77e8722.log",
+      "sha256": "89e184efe84c44ab9ac8c041b00adc233343fea192e2f858dba8df93b1064162",
+      "bytes": 174760,
+      "second_source": "GitHub Actions job 147969926853 log (ryansctt1994-sudo/OMNIS)",
+      "excerpt": false
+    },
+    {
+      "file": "integration_001/evidence/ci-job-147969927163-regression-77e8722.log",
+      "sha256": "5e35326d72edf4cd522afe919f03e960100ea964086ba75d2d3d1ad0cbfd3172",
+      "bytes": 172626,
+      "second_source": "GitHub Actions job 147969927163 log (ryansctt1994-sudo/OMNIS)",
+      "excerpt": false
+    },
+    {
+      "file": "integration_001/evidence/ci-job-147970449382-regression-448aff8.log",
+      "sha256": "24a0b8c2f976d1aa063f7ec15a741120ca175c934d574f99e62fb9bc646ff693",
+      "bytes": 172452,
+      "second_source": "GitHub Actions job 147970449382 log (ryansctt1994-sudo/OMNIS)",
+      "excerpt": false
+    },
+    {
+      "file": "integration_001/evidence/ci-job-147970449643-reference-host-448aff8.log",
+      "sha256": "a85857f0b0d21ea4439a4b800b7e3d5a8f1054a1fa1de66bf7fda9c246a435fb",
+      "bytes": 174657,
+      "second_source": "GitHub Actions job 147970449643 log (ryansctt1994-sudo/OMNIS)",
+      "excerpt": false
+    },
+    {
+      "file": "integration_001/evidence/ci-job-147972784824-regression-5ca711e.log",
+      "sha256": "cd33838f431c689711abf837dde95bee6a7b09cfec0004e8b54bce126e90bf49",
+      "bytes": 183384,
+      "second_source": "GitHub Actions job 147972784824 log (ryansctt1994-sudo/OMNIS)",
+      "excerpt": false
+    },
+    {
+      "file": "integration_001/evidence/ci-job-147972785815-reference-host-5ca711e.log",
+      "sha256": "6b8a91cd0300384e82e0bea24800a5a9d7ebd9aa10a766247db42cddf64c0a73",
+      "bytes": 185267,
+      "second_source": "GitHub Actions job 147972785815 log (ryansctt1994-sudo/OMNIS)",
+      "excerpt": false
+    },
+    {
+      "file": "integration_001/evidence/ci-job-147977074716-regression-6537422.log",
+      "sha256": "903a7f5068eff9f336b21ec4110bf36180c9d66ab20a655fac0d4ae1276f19e4",
+      "bytes": 192813,
+      "second_source": "GitHub Actions job 147977074716 log (ryansctt1994-sudo/OMNIS)",
+      "excerpt": false
+    },
+    {
+      "file": "integration_001/evidence/ci-job-147977074875-reference-host-6537422.log",
+      "sha256": "d88804deb0b3a40dae50ba6b9344b5873431cf6e2961c85e619a32080359b0db",
+      "bytes": 195099,
+      "second_source": "GitHub Actions job 147977074875 log (ryansctt1994-sudo/OMNIS)",
+      "excerpt": false
+    },
+    {
+      "file": "integration_001/evidence/ci-job-148063566888-reference-host-c6b9c6a.log",
+      "sha256": "fedf69cac0e1c69b1fedfda648bf8f12b6d3383510b3027b844da8d3e87f25ef",
+      "bytes": 195532,
+      "second_source": "GitHub Actions job 148063566888 log (ryansctt1994-sudo/OMNIS)",
+      "excerpt": false
+    },
+    {
+      "file": "integration_001/evidence/ci-job-148063566969-regression-c6b9c6a.log",
+      "sha256": "3a4ce2c4be5b9ae255a07c6b384484459683010120615d1e3b4b8777a6c05bd5",
+      "bytes": 193221,
+      "second_source": "GitHub Actions job 148063566969 log (ryansctt1994-sudo/OMNIS)",
+      "excerpt": false
+    },
+    {
+      "file": "integration_001/evidence/ci-job-148064531341-regression-61e321b-FAILED.log",
+      "sha256": "8ecc0f91de6c0d43016648c1faa50fc15d0331a6132491edfd3d437918a08b81",
+      "bytes": 193965,
+      "second_source": "GitHub Actions job 148064531341 log (ryansctt1994-sudo/OMNIS)",
+      "excerpt": false
+    },
+    {
+      "file": "integration_001/evidence/ci-job-148064531409-reference-host-61e321b.log",
+      "sha256": "8a5eab5ea6fa235a5b0006f818c2225f36a1edd8a243127597fdaab2b6ebd128",
+      "bytes": 195289,
+      "second_source": "GitHub Actions job 148064531409 log (ryansctt1994-sudo/OMNIS)",
+      "excerpt": false
+    },
+    {
+      "file": "integration_001/evidence/local-isolation-status-80b453c.log",
+      "sha256": "daa940848ac04505d71e58b4186252aa5b203eb34b2c7ac487f44d5753220560",
+      "bytes": 886,
+      "second_source": null,
+      "reproduce_with": null
+    },
+    {
+      "file": "integration_001/evidence/local-unittest-80b453c.log",
+      "sha256": "c23221ff3d70637bb6a951fa976af893c346fd75d147868f4766e986b80ffbce",
+      "bytes": 30000,
+      "second_source": null,
+      "reproduce_with": null
+    },
+    {
+      "file": "integration_001/evidence/task004-continuity-tests.log",
+      "sha256": "182ec2e39bd187d36c117241763b1a0b1945e4bd7aaafd4fcc266e4df9e85db6",
+      "bytes": 2882,
+      "second_source": null,
+      "reproduce_with": "integration_001/task004_mutations.py or wx_cjson_conformance.py"
+    },
+    {
+      "file": "integration_001/evidence/task004-mutations.txt",
+      "sha256": "239cb67749aa335a01cbb694abcdfcb99259c099e11ed38d4e05bb04331f1ff4",
+      "bytes": 482,
+      "second_source": null,
+      "reproduce_with": "integration_001/task004_mutations.py or wx_cjson_conformance.py"
+    },
+    {
+      "file": "integration_001/evidence/task004-wx-cjson-1-evaluation.json",
+      "sha256": "c9ca29192d72f8031c83dc10f4c74367bafd0e0ba155a1256f49df5fbbdf0788",
+      "bytes": 2481,
+      "second_source": null,
+      "reproduce_with": "integration_001/task004_mutations.py or wx_cjson_conformance.py"
+    },
+    {
+      "file": "integration_001/evidence/task006-mutations.txt",
+      "sha256": "e94a6db57bffb017820d6b7f8c3bb1d1a7aa77893e9bd972f7a93bafd2855d9a",
+      "bytes": 502,
+      "second_source": null,
+      "reproduce_with": "integration_001/task006_mutations.py"
+    },
+    {
+      "file": "integration_001/evidence/task007-fuzz.json",
+      "sha256": "f2bf9a79836e56400e3f669453302ae827a8524747ad58ec0e9cec879e5a1af6",
+      "bytes": 660,
+      "second_source": null,
+      "reproduce_with": "integration_001/task007_fuzz.py"
+    },
+    {
+      "file": "integration_001/evidence/task007-mutations-before-custody-tests.txt",
+      "sha256": "93deec9144cc3c2e4404b55a6a065727bdeb75be3be10f58531615784477379f",
+      "bytes": 864,
+      "second_source": null,
+      "reproduce_with": "integration_001/task007_mutations.py"
+    },
+    {
+      "file": "integration_001/evidence/task007-mutations.txt",
+      "sha256": "30ebdce1653ac1b9a04d47ffeb8510f7d4c3f1739e10eda3eaa3bca317bf42fe",
+      "bytes": 989,
+      "second_source": null,
+      "reproduce_with": "integration_001/task007_mutations.py"
+    },
+    {
+      "file": "integration_001/evidence/task007-refetch-2026-12-09.txt",
+      "sha256": "39dd392f77a6dc1d4cfd8f35d00498cd720fe10543805bb2ebb8a3532f9dee68",
+      "bytes": 1786,
+      "second_source": null,
+      "reproduce_with": null
+    },
+    {
+      "file": "integration_001/evidence/task010-local-census.txt",
+      "sha256": "150f1561bcf0df185ac9b8fed1c9407368f8edc015b7913987f5f612e3cde9c4",
+      "bytes": 1565,
+      "second_source": null,
+      "reproduce_with": "integration_001/task010_verification_audit.py"
+    },
+    {
+      "file": "integration_001/evidence/task010-verification-audit.json",
+      "sha256": "0afb9eebcc60feb50825508c39893147e9e9239deecd6720beba2db86e7bd592",
+      "bytes": 4038,
+      "second_source": null,
+      "reproduce_with": "integration_001/task010_verification_audit.py"
+    },
+    {
+      "file": "integration_001/evidence/task012-mutations.txt",
+      "sha256": "a421497ac2520a83a6f59d66eeead35f36996b100f0b36419e93024c581a2a69",
+      "bytes": 684,
+      "second_source": null,
+      "reproduce_with": null
+    }
+  ]
+}

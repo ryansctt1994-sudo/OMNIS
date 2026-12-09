@@ -1,7 +1,7 @@
 """PRAXIS 002: evaluation harness for matched research architectures.
 
-Synthetic and prerecorded models only. No network, no live model, and no execution of
-model output: the harness interprets structured actions from a fixed vocabulary
+This module opens no network connection. The live-model adapter is in praxis_live.py and is
+gated there. No model output is ever executed: the harness interprets structured actions from a fixed vocabulary
 (search, lookup, delegate, answer) and nothing else.
 
 Pipeline:
@@ -232,6 +232,11 @@ class ModelError(Exception):
     pass
 
 
+class StopRun(ModelError):
+    """A fault that makes every later attempt untrustworthy (wrong model served, configuration not
+    honoured, credentials refused). The current attempt is recorded as failed and the run halts."""
+
+
 def estimate_tokens(value):
     return max(1, len(canonical(value)) // 4)
 
@@ -357,14 +362,6 @@ class ScriptedModel(Adapter):
             raise ModelError('no prerecorded response for ' + key)
         entry = self.responses[key]
         return entry['output'], entry.get('usage')
-
-
-class LiveModel(Adapter):
-    """Placeholder for a provider adapter. Refuses until the founder approves the live-model proposal."""
-    kind = 'live'
-
-    def __init__(self, *args, **kwargs):
-        raise RuntimeError('live model inference is not authorized (see PRAXIS_002_LIVE_PROPOSAL.md)')
 
 
 # ---- arms -------------------------------------------------------------------
@@ -522,6 +519,8 @@ def attempt(arm, question, run, model, snapshot_records, budget, notes=None):
         record.update(status=answer['status'], answer=answer)
     except BudgetExhausted as exc:
         record.update(status='budget_exhausted', answer=None, detail=str(exc))
+    except StopRun as exc:
+        record.update(status='failed', answer=None, detail=f'StopRun: {exc}'[:300], halt=str(exc)[:300])
     except (ModelError, KeyError, TypeError, ValueError) as exc:
         record.update(status='failed', answer=None, detail=f'{type(exc).__name__}: {exc}'[:300])
     record['usage'] = meter.usage()
@@ -559,7 +558,7 @@ def check_answer(answer):
 
 # ---- manifest and results ---------------------------------------------------
 
-CODE_FILES = ('praxis.py', 'execution.py', 'governor.py', 'research.py')  # everything the harness executes
+CODE_FILES = ('praxis.py', 'praxis_live.py', 'execution.py', 'governor.py', 'research.py')  # everything the harness executes
 
 
 def code_digest():
@@ -568,15 +567,19 @@ def code_digest():
 
 
 def manifest(questions, snapshot, model, budget, runs, seed, scorer, held_out_sha256=None, bootstrap=2000,
-             cost_cap_usd=None):
+             cost_cap_usd=None, stops=None):
     if type(runs) is not int or not 1 <= runs <= 20:
         raise ValueError('invalid run count')
     if cost_cap_usd is not None and not 0 <= cost_cap_usd <= 10000:
         raise ValueError('invalid cost cap')
+    if stops is not None and (type(stops) is not dict or set(stops) != set(STOP_RULES)
+                              or any(type(stops[k]) is not t or stops[k] < 0 for k, t in STOP_RULES.items() if k != 'halt_on_overrun')
+                              or type(stops['halt_on_overrun']) is not bool):
+        raise ValueError('invalid stop rules')
     return {'schema': SCHEMA, 'split': questions['split'], 'questions_sha256': digest(questions),
             'held_out_sha256': held_out_sha256, 'snapshot_sha256': digest(snapshot), 'arms': ARMS,
             'model': model.describe(), 'budget': asdict(budget), 'runs': runs, 'seed': seed,
-            'cost_cap_usd': cost_cap_usd,
+            'cost_cap_usd': cost_cap_usd, 'stops': stops,
             'order': 'per-run seeded permutation of questions; arms interleaved per question in a seeded order; '
                      'memory (arm B) empty at the start of each run',
             'scorer': scorer, 'analysis': {'primary': 'fully_supported', 'comparisons': [list(c) for c in COMPARISONS],
@@ -664,8 +667,21 @@ class ResultsLog:
         self.keys.add(key)
 
 
+# Run-level stop rules. 0 disables a limit. Attempts after a stop are recorded as not_run, never dropped.
+STOP_RULES = {'deadline_seconds': float, 'max_failures': int, 'max_consecutive_failures': int, 'halt_on_overrun': bool}
+
+
+def _not_run(base, detail):
+    return dict(base, status='not_run', detail=detail, usage={'tokens': 0, 'tool_calls': 0, 'model_calls': 0,
+                                                              'cost_usd': 0.0, 'seconds': 0.0, 'measured': True})
+
+
 def run_experiment(frozen_manifest, manifest_sha256, questions, snapshot, model, log_path):
-    """Run every (arm, question, run) once, in recorded order, appending each attempt."""
+    """Run every (arm, question, run) once, in recorded order, appending each attempt.
+
+    Stop rules (manifest 'stops'): a StopRun from the adapter, a usage overrun, too many failures or
+    the phase deadline halts the run; every attempt not yet made is then recorded as not_run. An
+    attempt starts only if its full time ceiling fits before the deadline."""
     if digest(frozen_manifest) != manifest_sha256:
         raise ValueError('manifest digest mismatch')
     if questions['split'] == 'held_out' and not frozen_manifest['frozen']:
@@ -677,8 +693,35 @@ def run_experiment(frozen_manifest, manifest_sha256, questions, snapshot, model,
     budget = Budget(**frozen_manifest['budget'])
     cap = frozen_manifest['cost_cap_usd']
     log = ResultsLog(log_path, manifest_sha256)
-    spent = sum(e['attempt']['usage']['cost_usd'] for e in ResultsLog.results(log_path, manifest_sha256)) \
-        if Path(log_path).exists() else 0.0
+    previous = [e['attempt'] for e in ResultsLog.results(log_path, manifest_sha256)] if Path(log_path).exists() else []
+    spent = sum(a['usage']['cost_usd'] for a in previous)
+    stops = frozen_manifest.get('stops') or {k: (False if t is bool else t(0)) for k, t in STOP_RULES.items()}
+    started_at = time.monotonic()
+    failures = consecutive = 0
+    halted = None
+    for a in previous:  # a resumed run inherits earlier failures and halts
+        if a['status'] == 'not_run':
+            if a['detail'].startswith('run halted: '):
+                halted = halted or a['detail'][len('run halted: '):]
+            continue
+        consecutive = consecutive + 1 if a['status'] == 'failed' else 0
+        failures += a['status'] == 'failed'
+        halted = halted or a.get('halt')
+
+    def check(record):
+        nonlocal failures, consecutive, halted
+        consecutive = consecutive + 1 if record['status'] == 'failed' else 0
+        failures += record['status'] == 'failed'
+        if halted:
+            return
+        if record.get('halt'):
+            halted = record['halt']
+        elif stops['halt_on_overrun'] and record['usage'].get('overruns'):
+            halted = 'usage exceeded a reservation'
+        elif stops['max_failures'] and failures >= stops['max_failures']:
+            halted = f'{failures} failed attempts'
+        elif stops['max_consecutive_failures'] and consecutive >= stops['max_consecutive_failures']:
+            halted = f'{consecutive} consecutive failed attempts'
     snapshot_records = records(snapshot)
     by_id = {q['id']: q for q in questions['questions']}
     for run in range(frozen_manifest['runs']):
@@ -690,17 +733,23 @@ def run_experiment(frozen_manifest, manifest_sha256, questions, snapshot, model,
                 if key in log.keys:
                     continue  # already recorded; never repeated
                 base = {'arm': arm, 'question': qid, 'run': run, 'answer': None}
+                if halted:
+                    log.append(_not_run(base, 'run halted: ' + halted))
+                    continue
                 if key in log.started:
                     # Started before an interruption and never finished: recorded, not re-run, charged at the ceiling.
-                    log.append(dict(base, status='failed', detail='interrupted after start; not re-run',
-                                    usage=budget.worst_case()))
+                    record = dict(base, status='failed', detail='interrupted after start; not re-run',
+                                  usage=budget.worst_case())
+                    log.append(record)
                     spent += budget.cost_usd
+                    check(record)
                     continue
                 if cap is not None and spent + budget.cost_usd > cap + 1e-12:
                     # Prospective phase cap: an attempt starts only if its full ceiling still fits.
-                    log.append(dict(base, status='not_run', detail='phase cost cap reached',
-                                    usage={'tokens': 0, 'tool_calls': 0, 'model_calls': 0, 'cost_usd': 0.0,
-                                           'seconds': 0.0, 'measured': True}))
+                    log.append(_not_run(base, 'phase cost cap reached'))
+                    continue
+                if stops['deadline_seconds'] and time.monotonic() - started_at + budget.seconds > stops['deadline_seconds']:
+                    log.append(_not_run(base, 'phase deadline reached'))
                     continue
                 log.start(key)
                 record, note = attempt(arm, by_id[qid], run, model, snapshot_records, budget, notes)
@@ -708,6 +757,7 @@ def run_experiment(frozen_manifest, manifest_sha256, questions, snapshot, model,
                     notes[by_id[qid]['query']] = [i for i in note if type(i) is str][:5]
                 log.append(record)
                 spent += record['usage']['cost_usd']
+                check(record)
     return ResultsLog.results(log_path, manifest_sha256)
 
 
@@ -960,8 +1010,11 @@ def preregistration_draft(questions, snapshot, model, budget, runs, seed):
     return m
 
 
-# Proposed Phase 0 settings (PRAXIS_002_LIVE_PROPOSAL.md). Not authorized; used only for dry rehearsal.
-PHASE0 = {'runs': 1, 'cost_cap_usd': 2.0, 'budget': Budget(tokens=20000, tool_calls=12, seconds=120.0, cost_usd=0.045)}
+# Phase 0 settings (PRAXIS_002_LIVE_PROPOSAL.md), approved as boundaries. Live execution is not
+# authorized until the final configuration and data-handling terms are approved.
+PHASE0 = {'runs': 1, 'cost_cap_usd': 2.0, 'budget': Budget(tokens=20000, tool_calls=12, seconds=120.0, cost_usd=0.045),
+          'stops': {'deadline_seconds': 3600.0, 'max_failures': 6, 'max_consecutive_failures': 3,
+                    'halt_on_overrun': True}}
 
 
 def development_inputs():

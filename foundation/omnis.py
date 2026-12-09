@@ -6,12 +6,14 @@ import re
 import sqlite3
 from datetime import datetime, timezone
 from pathlib import Path
+import chronicle
 
 ID = re.compile(r"(?:[A-Za-z][A-Za-z0-9_-]*:)?[A-Za-z]+[0-9]+")
 DEPENDENCIES = {"depends_on", "derived_from"}
 LEGACY_TABLES = {"records": ["id", "revision", "body", "recorded_at"],
                  "reviews": ["cause", "cause_revision", "affected", "affected_revision"],
-                 "imports": ["sha256", "name", "payload"]}
+                 "imports": ["sha256", "name", "payload"],
+                 "chronicle_guard": ["id", "format"]}
 
 def encode(value):
     return json.dumps(value, ensure_ascii=False, sort_keys=True, allow_nan=False)
@@ -41,14 +43,12 @@ class Ledger:
         self.db = sqlite3.connect(path)
         self.db.row_factory = sqlite3.Row
         try:
-            # Refuse an unsupported database before creating any table in it. One read
-            # transaction keeps the version and table checks on a single snapshot.
-            self.db.execute("BEGIN")
-            try:
+            # Serialize schema checks, table creation and guard adoption.
+            with self.db:
+                self.db.execute("BEGIN IMMEDIATE")
                 self._check_schema_version()
-            finally:
-                self.db.rollback()
-            self._create_tables()
+                self._create_tables()
+                chronicle.adopt(self.db, self.db.execute("PRAGMA user_version").fetchone()[0])
         except BaseException:
             self.db.close()
             raise
@@ -65,7 +65,7 @@ class Ledger:
                 raise ValueError("unrecognized database: not an OMNIS ledger")
 
     def _create_tables(self):
-        self.db.executescript("""
+        schema = """
         CREATE TABLE IF NOT EXISTS records(
           id TEXT, revision INTEGER, body TEXT NOT NULL, recorded_at TEXT NOT NULL,
           PRIMARY KEY(id, revision));
@@ -74,7 +74,10 @@ class Ledger:
           PRIMARY KEY(cause,cause_revision,affected,affected_revision));
         CREATE TABLE IF NOT EXISTS imports(
           sha256 TEXT PRIMARY KEY, name TEXT NOT NULL, payload TEXT NOT NULL);
-        """)
+        """
+        for statement in schema.split(";"):
+            if statement.strip():
+                self.db.execute(statement)
     def _require_legacy_schema(self):
         if self.db.execute("PRAGMA user_version").fetchone()[0] != 0:
             raise ValueError("legacy writer cannot open or write a migrated ledger")

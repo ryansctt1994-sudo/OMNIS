@@ -37,15 +37,35 @@ jobs:
       - name: Reference-host capability checks (must all pass)
         run: sh foundation/reference-host/check.sh
       - name: Capability report
+        shell: bash   # implies -eo pipefail: a crash must not be masked by tee
         run: python foundation/isolation_eval.py | tee capability.json
       - name: Full regression suite
-        run: python -m unittest discover -s foundation -v
+        shell: bash
+        run: |
+          set -o pipefail   # the suite's exit status, not tee's, decides this step
+          python -m unittest discover -s foundation -v 2>&1 | tee suite.log
+      - name: Suite census (every defined test ran; no skips at all on the reference host)
+        if: ${{ !cancelled() }}
+        shell: bash
+        run: |
+          set -o pipefail
+          python foundation/suite_census.py suite.log --no-skips 2>&1 | tee census.log
       - name: Require every isolation and containment acceptance test to run and pass
-        run: python foundation/isolation_status.py --require
+        # Runs even if the suite failed, to keep diagnostic evidence; the job still fails.
+        if: ${{ !cancelled() }}
+        shell: bash
+        run: |
+          set -o pipefail
+          python foundation/isolation_status.py --require 2>&1 | tee acceptance.log
       - name: Keep evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: reference-host-evidence-${{ github.sha }}
-          path: capability.json
+          name: reference-host-evidence-${{ github.event.pull_request.head.sha || github.sha }}
+          path: |
+            capability.json
+            suite.log
+            census.log
+            acceptance.log
+          if-no-files-found: warn
           retention-days: 90
