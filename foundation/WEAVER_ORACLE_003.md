@@ -221,16 +221,19 @@ An independent review of the CI logs found what this record had missed. `4eab47f
 | 3 `8c046e2` | deadline_exceeded | 25.07 | 6.14 | 10.98 | 200 |
 | passing stimulus runs, same jobs | finished | 1.72–1.96 | 0.10–0.39 | 0.95–3.10 | 5–20 |
 
-The quota is 50% of one CPU (`containment.Resources.cpu_percent`).
+The stimulus runs under `test_containment.SMALL`: **20% of one CPU**, a 100 ms period, and `operation_seconds=20.0`.
+
+*Correction to the first version of this section (commit `78e1211`):* it gave the quota as 50%, which is the `containment.Resources` default, not the value the test uses. That error is corrected here. The commit message of `78e1211` repeats it and is left unchanged (no history rewrite).
 
 *What this shows:*
 - In every stall the scope kept burning CPU, about 15–60 times as much as a passing run.
-- It ran into its CPU quota repeatedly.
+- In stalls 1 and 2 it ran **at its quota for the whole wall time**: 0.20 × 29.86 = 5.97 s (observed 5.97), and 0.20 × 20.82 = 4.16 s (observed 4.14).
+- Stall 3 is different: 6.14 s over 25.07 s is about 24%, above the nominal quota. The reason, such as burst or accounting across the period boundary, is not established.
 - Over the same interval the reclaim counters stayed at zero.
 
 That is **consistent with** the CPU-throttled OOM-retry hypothesis. It is not a confirmation: no discriminating experiment was run (B2), and these are three observations.
 
-*What it does not explain:* the throttled-period count is **exactly 200** in all three stalls, although their walls differ by 9 s and their throttled times by a factor of two. That could be a ceiling in the kernel's or systemd's accounting, a property of the stimulus, or a coincidence. It is **unexplained** and is not used as evidence for any hypothesis.
+*The identical count:* the throttled-period count is **exactly 200** in all three stalls, although their walls differ by 9 s. 200 periods × 100 ms = 20 s, the `operation_seconds` deadline. A candidate explanation is that the scope was throttled in every period of the operation window, with the remaining wall time spent in teardown. That is **MODELED, not verified**: why throttled *time* varies by a factor of two over the same count is not explained. The count is not used as evidence for any hypothesis.
 
 B1 stays open. Its scope is widened from "default runner" to "both runners".
 
