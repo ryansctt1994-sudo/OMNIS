@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OMNIS Mythos Atlas</title>
+<meta name="claude:search" content="An interactive atlas of mythology, esoteric tradition, ancient technology, cosmic mysteries and natural pattern, drawn as a circular loom of fifteen realms with each idea placed on the rim and each connection a coloured thread. Click a subject to read its graded claims, open questions and links, filter threads by evidence lane, or let it wander the web at random. Like a star chart or astrolabe crossed with a knowledge graph.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>OMNIS Mythos Atlas</h1>
+    <p id="tagline">Every idea is placed in its realm. Every thread between ideas says which lane it travels in: evidence, interpretation, tradition or speculation.</p>
+  </div>
+  <nav>
+    <button class="btn primary" id="wander" type="button" aria-pressed="false">Wander</button>
+    <button class="btn" id="mystery" type="button">Open a mystery</button>
+    <a class="btn" href="lab.html">Laboratory</a>
+  </nav>
+</header>
+<div class="tools">
+  <input type="search" id="q" list="names" placeholder="Find a subject" aria-label="Find a subject">
+  <datalist id="names"></datalist>
+  <select id="realm" aria-label="Realm"><option value="">All realms</option></select>
+  <span id="lanes" class="legend" role="group" aria-label="Show threads by lane"></span>
+</div>
+<main class="grid">
+  <div class="fig wheel" id="fig"><svg id="svg" role="img" aria-label="Wheel of realms with subjects and connecting threads"></svg></div>
+  <article class="panel" id="panel" aria-live="polite"></article>
+</main>
+<footer class="foot">
+  <span id="stats"></span>
+  Lanes follow the OMNIS Mythos Charter: a thread is never stronger than its weakest reason, and a parallel is resemblance, not descent. Nodes marked "unchecked" were written in Discovery Sweep 001 and await a pass that opens their sources.
+</footer>
+<script src="kb.js"></script>
+<script>
+{
+const KB = window.OMNIS_KB;
+const LANES = ["evidence", "interpretation", "tradition", "speculation"];
+const LANE_NAME = {evidence: "Evidence", interpretation: "Interpretation", tradition: "Tradition", speculation: "Speculation"};
+const KIND_NAME = {lineage: "lineage", parallel: "parallel", explains: "explains", contests: "contests", instance: "instance", inspires: "inspires"};
+const REALMS = Object.keys(KB.meta.realms);
+const byId = new Map(KB.nodes.map(n => [n.id, n]));
+const adj = new Map(KB.nodes.map(n => [n.id, []]));
+for (const e of KB.edges) { adj.get(e.a).push({e, other: e.b}); adj.get(e.b).push({e, other: e.a}); }
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+const state = {sel: null, realm: "", lanes: new Set(LANES), wander: null};
+try { const saved = JSON.parse(localStorage.getItem("omnis-lanes") || "null"); if (Array.isArray(saved) && saved.length) state.lanes = new Set(saved.filter(l => LANES.includes(l))); } catch (_) {}
+
+const svg = document.getElementById("svg");
+const fig = document.getElementById("fig");
+const panel = document.getElementById("panel");
+const pos = new Map();
+
+document.getElementById("stats").textContent = `${KB.nodes.length} subjects, ${KB.edges.length} threads, ${REALMS.length} realms. Knowledge base v${KB.meta.version}. `;
+document.getElementById("names").innerHTML = KB.nodes.map(n => `<option value="${esc(n.title)}">`).join("");
+const realmSel = document.getElementById("realm");
+realmSel.innerHTML += REALMS.map(r => `<option value="${esc(r)}">${esc(r)}: ${esc(KB.meta.realms[r])}</option>`).join("");
+const lanesEl = document.getElementById("lanes");
+lanesEl.innerHTML = LANES.map(l => `<button class="btn" type="button" data-lane="${l}" aria-pressed="${state.lanes.has(l)}"><span class="dot l-${l}"></span>${LANE_NAME[l]}</button>`).join("");
+
+function layout(W, H) {
+  const S = Math.min(W, H), cx = W / 2, cy = H / 2, R = S / 2 - (W < 520 ? 38 : 84);
+  const groups = new Map(REALMS.map(r => [r, []]));
+  for (const n of KB.nodes) groups.get(n.realms[0]).push(n);
+  const step = 2 * Math.PI / REALMS.length;
+  REALMS.forEach((r, i) => {
+    const list = groups.get(r), a0 = -Math.PI / 2 + i * step, k = list.length;
+    const rings = k > 7 ? 3 : k > 3 ? 2 : 1, per = Math.ceil(k / rings);
+    list.forEach((n, j) => {
+      const ring = j % rings, slot = Math.floor(j / rings);
+      const frac = per === 1 ? .5 : (slot + .5) / per;
+      const a = a0 + step * (.12 + .76 * frac);
+      const rad = R * (.9 - ring * .16);
+      pos.set(n.id, {x: cx + rad * Math.cos(a), y: cy + rad * Math.sin(a), a});
+    });
+  });
+  return {cx, cy, R, step};
+}
+
+function visible(n) { return !state.realm || n.realms.includes(state.realm); }
+
+function draw() {
+  const W = fig.clientWidth, H = fig.clientHeight;
+  if (!W || !H) return;
+  const {cx, cy, R, step} = layout(W, H);
+  const small = W < 520;
+  const sel = state.sel, near = new Set(sel ? adj.get(sel).map(x => x.other) : []);
+  let out = `<circle cx="${cx}" cy="${cy}" r="${R + 10}" fill="none" stroke="var(--brass)" stroke-width="1.5" opacity=".75"/>`;
+  out += `<circle cx="${cx}" cy="${cy}" r="${R * .48}" fill="var(--deep)" opacity=".55"/>`;
+  REALMS.forEach((r, i) => {
+    const a = -Math.PI / 2 + i * step;
+    const x1 = cx + (R * .5) * Math.cos(a), y1 = cy + (R * .5) * Math.sin(a), x2 = cx + (R + 10) * Math.cos(a), y2 = cy + (R + 10) * Math.sin(a);
+    out += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--rule)" stroke-width="1"/>`;
+    const am = a + step / 2, lx = cx + (R + (small ? 18 : 24)) * Math.cos(am), ly = cy + (R + (small ? 18 : 24)) * Math.sin(am);
+    const anchor = Math.abs(Math.cos(am)) < .25 ? "middle" : Math.cos(am) > 0 ? "start" : "end";
+    const on = state.realm === r;
+    out += `<text x="${lx}" y="${ly}" dy=".35em" text-anchor="${anchor}" font-size="${small ? 11 : 13}" style="cursor:pointer;${on ? "fill:var(--brass);font-weight:600" : ""}" data-realm="${r}">${esc(small ? r.slice(0, 3) : r)}</text>`;
+  });
+  for (const e of KB.edges) {
+    if (!state.lanes.has(e.lane)) continue;
+    const A = byId.get(e.a), B = byId.get(e.b);
+    if (!visible(A) && !visible(B)) continue;
+    const p = pos.get(e.a), q = pos.get(e.b);
+    const mx = (p.x + q.x) / 2, my = (p.y + q.y) / 2, k = .62;
+    const qx = mx + (cx - mx) * k, qy = my + (cy - my) * k;
+    const lit = sel && (e.a === sel || e.b === sel);
+    const op = sel ? (lit ? .95 : .06) : .34;
+    out += `<path d="M${p.x} ${p.y}Q${qx} ${qy} ${q.x} ${q.y}" fill="none" stroke="var(--${e.lane.slice(0, 2)})" stroke-width="${lit ? 2.2 : 1.2}" opacity="${op}"${e.kind === "parallel" ? ' stroke-dasharray="4 4"' : ""}/>`;
+  }
+  for (const n of KB.nodes) {
+    const p = pos.get(n.id), isSel = n.id === sel, isNear = near.has(n.id);
+    const dim = !visible(n) || (sel && !isSel && !isNear);
+    const r = isSel ? 8 : n.kind === "house" || n.kind === "hypothesis" ? 5.5 : 4.5;
+    const ring = n.kind === "hypothesis" ? ` stroke="var(--brass)" stroke-width="2"` : n.kind === "house" ? ` stroke="var(--ink)" stroke-width="1.5"` : "";
+    out += `<g data-id="${esc(n.id)}" style="cursor:pointer" opacity="${dim ? .22 : 1}"><title>${esc(n.title)}</title><circle cx="${p.x}" cy="${p.y}" r="13" fill="transparent"/><circle cx="${p.x}" cy="${p.y}" r="${r}" fill="var(--${n.lane.slice(0, 2)})"${ring}/></g>`;
+  }
+  if (sel) {
+    const p = pos.get(sel), n = byId.get(sel);
+    const left = p.x > cx, label = n.title.length > 30 && small ? n.title.slice(0, 28) + "…" : n.title;
+    out += `<text x="${p.x + (left ? -14 : 14)}" y="${p.y}" dy=".35em" text-anchor="${left ? "end" : "start"}" font-size="${small ? 13 : 15}" style="fill:var(--ink);font-weight:600">${esc(label)}</text>`;
+  }
+  svg.innerHTML = out;
+}
+const ro = new ResizeObserver(draw);
+ro.observe(fig);
+
+function renderPanel() {
+  const n = byId.get(state.sel);
+  if (!n) {
+    const hyp = KB.nodes.filter(x => x.kind === "hypothesis");
+    panel.innerHTML = `<h2>Choose a thread to follow</h2>
+      <p class="summary">Click any point on the wheel, search for a subject, or press Wander and let the atlas walk its own threads. Solid threads are lineage, explanation or instance; dashed threads are parallels, resemblance only.</p>
+      <div class="legend">${LANES.map(l => `<span><span class="dot l-${l}"></span>${LANE_NAME[l]}</span>`).join("")}<span><span class="dot" style="border:2px solid var(--brass)"></span>Hypothesis</span><span><span class="dot" style="border:1.5px solid var(--ink)"></span>House mythology</span></div>
+      <h3 class="sec">Hypotheses from Discovery Sweep 001</h3>
+      <ul class="links">${hyp.map(h => linkRow(h, null)).join("")}</ul>`;
+    return;
+  }
+  const links = adj.get(n.id).slice().sort((x, y) => LANES.indexOf(x.e.lane) - LANES.indexOf(y.e.lane));
+  panel.innerHTML = `
+    <h2>${esc(n.title)}</h2>
+    <div class="meta">
+      <span class="tag"><span class="dot l-${n.lane}"></span>${LANE_NAME[n.lane]}</span>
+      <span class="tag">${esc(n.class)}</span>
+      ${n.realms.map(r => `<span class="tag">${esc(r)}</span>`).join("")}
+      <span class="tag">${esc(n.origin)}</span>
+      <span class="tag">${n.checked === "unchecked" ? "Unchecked: sources not yet opened" : "Checked: " + esc(n.checked)}</span>
+    </div>
+    <p class="summary">${esc(n.summary)}</p>
+    <h3 class="sec">Claims, each in its lane</h3>
+    <ul class="claims">${n.claims.map(c => `<li><span class="dot l-${c.lane}" title="${LANE_NAME[c.lane]}"></span><span>${esc(c.text)}<span class="src">${LANE_NAME[c.lane]}${c.src ? " · " + esc(c.src) : ""}</span></span></li>`).join("")}</ul>
+    ${n.questions.length ? `<h3 class="sec">Open questions</h3>${n.questions.map(q => `<p class="q">${esc(q)}</p>`).join("")}` : ""}
+    <h3 class="sec">${links.length} thread${links.length === 1 ? "" : "s"}</h3>
+    <ul class="links">${links.map(x => linkRow(byId.get(x.other), x.e)).join("")}</ul>`;
+}
+function linkRow(m, e) {
+  const lane = e ? e.lane : m.lane;
+  const k = e ? `${KIND_NAME[e.kind]}, ${LANE_NAME[e.lane].toLowerCase()} · ${esc(e.note)}` : esc(m.summary.split(". ")[0] + ".");
+  return `<li><button type="button" data-go="${esc(m.id)}"><span class="dot l-${lane}"></span><span><span class="t">${esc(m.title)}</span><span class="k" style="display:block">${k}</span></span></button></li>`;
+}
+
+function select(id, fromHash) {
+  state.sel = byId.has(id) ? id : null;
+  if (!fromHash) {
+    const h = state.sel ? "#" + state.sel : " ";
+    if (location.hash !== h) history.replaceState(null, "", state.sel ? "#" + state.sel : location.pathname + location.search);
+  }
+  draw();
+  renderPanel();
+}
+
+svg.addEventListener("click", ev => {
+  const g = ev.target.closest("[data-id]");
+  if (g) { stopWander(); select(g.dataset.id); return; }
+  const t = ev.target.closest("[data-realm]");
+  if (t) { state.realm = state.realm === t.dataset.realm ? "" : t.dataset.realm; realmSel.value = state.realm; draw(); return; }
+  select(null);
+});
+panel.addEventListener("click", ev => { const b = ev.target.closest("[data-go]"); if (b) { stopWander(); select(b.dataset.go); fig.scrollIntoView({block: "nearest"}); } });
+realmSel.addEventListener("change", () => { state.realm = realmSel.value; draw(); });
+lanesEl.addEventListener("click", ev => {
+  const b = ev.target.closest("[data-lane]"); if (!b) return;
+  const l = b.dataset.lane;
+  if (state.lanes.has(l)) state.lanes.delete(l); else state.lanes.add(l);
+  b.setAttribute("aria-pressed", state.lanes.has(l));
+  try { localStorage.setItem("omnis-lanes", JSON.stringify([...state.lanes])); } catch (_) {}
+  draw();
+});
+document.getElementById("q").addEventListener("change", ev => {
+  const v = ev.target.value.trim().toLowerCase();
+  const hit = KB.nodes.find(n => n.title.toLowerCase() === v) || KB.nodes.find(n => n.title.toLowerCase().includes(v) || n.summary.toLowerCase().includes(v));
+  if (hit) { stopWander(); select(hit.id); }
+});
+
+const wanderBtn = document.getElementById("wander");
+function stopWander() { if (state.wander) { clearInterval(state.wander); state.wander = null; wanderBtn.setAttribute("aria-pressed", "false"); wanderBtn.textContent = "Wander"; } }
+function stepWander() {
+  const cur = state.sel || KB.nodes[Math.floor(Math.random() * KB.nodes.length)].id;
+  const opts = adj.get(cur).filter(x => state.lanes.has(x.e.lane));
+  select(opts.length && state.sel ? opts[Math.floor(Math.random() * opts.length)].other : cur);
+}
+wanderBtn.addEventListener("click", () => {
+  if (state.wander) { stopWander(); return; }
+  stepWander();
+  state.wander = setInterval(stepWander, 2600);
+  wanderBtn.setAttribute("aria-pressed", "true");
+  wanderBtn.textContent = "Stop wandering";
+});
+document.getElementById("mystery").addEventListener("click", () => {
+  stopWander();
+  const pool = KB.nodes.filter(n => n.questions.length && n.id !== state.sel);
+  select(pool[Math.floor(Math.random() * pool.length)].id);
+});
+window.addEventListener("hashchange", () => select(decodeURIComponent(location.hash.slice(1)), true));
+select(decodeURIComponent(location.hash.slice(1)) || "convergent-calendars", true);
+}
+</script>
+</body>
+</html>

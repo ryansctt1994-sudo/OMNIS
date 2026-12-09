@@ -1,0 +1,62 @@
+/* VOICE   a scholar's instrument with atmosphere: careful labels, nothing gaudy
+   IDEA    an astrolabe that is also a loom: realms on the rim, ideas as threads
+   PICTURE the wheel of realms, threads drawn across it in the four lane colours
+   COLOUR  Egyptian blue ground (AT-08), chalk ink; lanes chalk, Maya blue (AT-09), ochre, cinnabar
+   TYPE    Cormorant Garamond for names, IBM Plex Sans for reading
+   LAYOUT  laptop: wheel left, reading panel right; 720px and phones: title, wheel, panel */
+:root{color-scheme:dark;--bg:#163e98;--deep:#0f2f78;--panel:#12347f;--ink:#f4efe2;--soft:#c9d3ec;--rule:#3c62b8;--brass:#d8b45a;
+--ev:#f4efe2;--in:#7ccbf0;--tr:#e6b64a;--sp:#f2613f}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--in)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;letter-spacing:-.01em;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,4.4vw,48px)}
+h2{font-size:clamp(26px,3vw,34px)}
+h3{font-size:22px}
+.top{display:flex;flex-wrap:wrap;align-items:end;gap:12px 28px;padding:20px max(4vw,16px) 14px;background:var(--deep);border-bottom:1px solid var(--rule)}
+.top p{margin:4px 0 0;color:var(--soft);max-width:62ch}
+.top nav{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.btn{appearance:none;font:inherit;font-size:15px;color:var(--ink);background:transparent;border:1px solid var(--rule);border-radius:999px;min-height:44px;padding:8px 16px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn:hover{border-color:var(--brass)}
+.btn[aria-pressed=true]{background:var(--ink);color:var(--deep);border-color:var(--ink)}
+.btn.primary{background:var(--brass);color:#1a1606;border-color:var(--brass)}
+.dot{width:10px;height:10px;border-radius:50%;flex:none;display:inline-block;box-shadow:0 0 0 1px var(--deep)}
+.l-evidence{background:var(--ev)}.l-interpretation{background:var(--in)}.l-tradition{background:var(--tr)}.l-speculation{background:var(--sp)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px max(4vw,16px);border-bottom:1px solid var(--rule)}
+.tools label{color:var(--soft);font-size:14px}
+input[type=search],select,input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--rule);border-radius:10px;min-height:44px;padding:8px 12px}
+input[type=search]{width:min(320px,100%)}
+.tools select{width:min(300px,100%)}
+input[type=range]{accent-color:var(--brass);width:100%;min-height:44px}
+.grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:0;align-items:start}
+@media(min-width:861px){.grid .wheel{position:sticky;top:0}.panel{min-height:max(440px,calc(100svh - 270px))}}
+.fig{position:relative;min-height:340px}
+.fig>svg,.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+.wheel{aspect-ratio:1/1;max-height:max(440px,calc(100svh - 270px));width:100%;margin:0}
+.panel{padding:24px max(3vw,16px) 40px;border-left:1px solid var(--rule);background:var(--panel)}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 12px}
+.tag{font-size:13px;border:1px solid var(--rule);border-radius:999px;padding:2px 10px;color:var(--soft);display:inline-flex;gap:6px;align-items:center}
+.summary{font-size:17px;margin:0 0 16px}
+.claims,.links{list-style:none;padding:0;margin:0 0 18px}
+.claims li{display:grid;grid-template-columns:14px minmax(0,1fr);gap:10px;padding:8px 0;border-top:1px solid var(--rule)}
+.claims .dot{margin-top:7px}
+.src{display:block;color:var(--soft);font-size:13px}
+.links li{border-top:1px solid var(--rule)}
+.links button{all:unset;cursor:pointer;display:grid;grid-template-columns:14px minmax(0,1fr);gap:10px;padding:10px 0;width:100%;min-height:44px}
+.links button:hover .t{text-decoration:underline}
+.links button:focus-visible{outline:2px solid var(--brass)}
+.links .dot{margin-top:7px}
+.links .k{color:var(--soft);font-size:13px}
+.q{border-left:3px solid var(--brass);padding:4px 0 4px 12px;margin:0 0 10px;color:var(--ink)}
+.sec{font-family:"IBM Plex Sans",sans-serif;font-size:15px;font-weight:600;color:var(--soft);margin:18px 0 6px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--soft)}
+.legend span{display:inline-flex;gap:6px;align-items:center}
+.foot{padding:18px max(4vw,16px) 28px;color:var(--soft);font-size:14px;border-top:1px solid var(--rule);background:var(--deep)}
+svg text{font-family:"IBM Plex Sans",sans-serif;fill:var(--soft);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.scroll{overflow-x:auto}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.panel{border-left:0;border-top:1px solid var(--rule)}.wheel{max-height:none}}
+@media(max-width:600px){.top nav{margin-left:0}h1{font-size:32px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}

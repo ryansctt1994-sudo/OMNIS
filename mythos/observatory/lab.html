@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OMNIS Mythos Laboratory</title>
+<meta name="claude:search" content="Four live experiments where mythology meets mathematics: a chart showing that ancient calendar cycles such as the Metonic and Saros sit on the frontier of best possible approximations, a generator of the geometric hallucination patterns the visual cortex produces, a sunflower seed spiral with an adjustable divergence angle, and a digital-root wheel that shows why doubling skips 3, 6 and 9. Sliders and presets drive each drawing.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.tabs{display:flex;gap:8px;flex-wrap:wrap;padding:12px max(4vw,16px);border-bottom:1px solid var(--rule)}
+.exp{display:none}
+.exp.on{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
+.exp .fig{min-height:min(620px,80vw);border-right:1px solid var(--rule)}
+.side{padding:22px max(3vw,16px) 32px;background:var(--panel);display:flex;flex-direction:column;gap:12px}
+.side p{margin:0}
+.ctl{display:grid;gap:4px}
+.ctl label{font-size:14px;color:var(--soft)}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.big{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(30px,4vw,44px);line-height:1.05}
+.readout{font-variant-numeric:tabular-nums;color:var(--soft);font-size:15px}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0;position:absolute;inset:0}
+.pair>div{position:relative}
+.pair canvas{position:absolute;inset:0;width:100%;height:100%}
+.cap{position:absolute;left:12px;top:10px;font-size:14px;color:var(--soft);background:color-mix(in srgb,var(--bg) 75%,transparent);padding:2px 8px;border-radius:6px}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:6px 8px;border-top:1px solid var(--rule)}
+th{color:var(--soft);font-weight:600}
+td.n{text-align:right;white-space:nowrap}
+.att{color:var(--brass);font-weight:600}
+@media(max-width:860px){.exp.on{grid-template-columns:minmax(0,1fr)}.exp .fig{border-right:0;min-height:92vw}.pair{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,2fr)}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>OMNIS Mythos Laboratory</h1>
+    <p>Experiments where the sky, the eye, the seed head and the number wheel are run, not just described. Every drawing is computed live in this page.</p>
+  </div>
+  <nav><a class="btn" href="index.html">Atlas</a></nav>
+</header>
+<nav class="tabs" aria-label="Experiments">
+  <a class="btn" href="#cycles">Calendar cycles</a>
+  <a class="btn" href="#form">Form constants</a>
+  <a class="btn" href="#phyllotaxis">Golden angle</a>
+  <a class="btn" href="#numbers">Number wheel</a>
+</nav>
+
+<section class="exp" id="x-cycles">
+  <div class="fig" id="cyfig"><svg id="cysvg" role="img" aria-label="Accuracy of every possible cycle against its length"></svg></div>
+  <div class="side">
+    <h2>Ancient cycles sit on the frontier</h2>
+    <p>Each dot is the best whole-number cycle of a given length. Higher is more accurate. The stepped edge is the frontier: the continued-fraction convergents. Gold marks cycles that real calendars used.</p>
+    <div class="ctl"><label for="cyratio">Ratio of periods</label><select id="cyratio"></select></div>
+    <div class="row">
+      <div class="ctl" style="flex:1"><label for="cynum">Longer period, days</label><input type="number" id="cynum" step="any"></div>
+      <div class="ctl" style="flex:1"><label for="cyden">Shorter period, days</label><input type="number" id="cyden" step="any"></div>
+    </div>
+    <div class="big" id="cybig"></div>
+    <p class="readout" id="cycf"></p>
+    <div class="scroll"><table><thead><tr><th>Cycle</th><th>Meaning</th><th class="n">Drift, days</th></tr></thead><tbody id="cytab"></tbody></table></div>
+    <p class="readout">Periods are mean modern values from tools/cycles.py. Across all 11 distinct attested cycles, every one is the most accurate available at its length.</p>
+  </div>
+</section>
+
+<section class="exp" id="x-form">
+  <div class="fig"><div class="pair">
+    <div><canvas id="fcortex"></canvas><span class="cap">Activity in V1</span></div>
+    <div><canvas id="fseen"></canvas><span class="cap">What is seen</span></div>
+  </div></div>
+  <div class="side">
+    <h2>The eye's own geometry</h2>
+    <p>Klüver's four form constants (tunnels, spirals, lattices, cobwebs) appear when the visual cortex makes its own patterns. The retina maps onto V1 by a near-logarithmic warp, so plain stripes of cortical activity are seen as rings, rays and spirals (Bressloff et al. 2001).</p>
+    <div class="ctl"><label for="fpat">Cortical pattern</label><select id="fpat">
+      <option value="rings">Vertical stripes: tunnel of rings</option>
+      <option value="rays">Horizontal stripes: funnel of rays</option>
+      <option value="spiral" selected>Oblique stripes: spiral</option>
+      <option value="hex">Hexagonal lattice: honeycomb tunnel</option>
+      <option value="check">Square lattice: checkerboard funnel</option>
+    </select></div>
+    <div class="ctl"><label for="fk">Stripe frequency <span id="fkv"></span></label><input type="range" id="fk" min="4" max="24" step="1" value="12"></div>
+    <div class="ctl"><label for="fn">Arms or sectors <span id="fnv"></span></label><input type="range" id="fn" min="3" max="24" step="1" value="8"></div>
+    <p class="readout">Lane: the mapping is evidence (cortical anatomy); that it explains drug and migraine imagery is interpretation; that it explains sacred geometry is OMNIS speculation, hypothesis geometry-in-the-eye.</p>
+  </div>
+</section>
+
+<section class="exp" id="x-phyllotaxis">
+  <div class="fig"><canvas id="pcan" role="img" aria-label="Seed head"></canvas></div>
+  <div class="side">
+    <h2>One angle packs a seed head</h2>
+    <p>Each new seed turns by a fixed angle and sits a little further out (Vogel 1979). Only the golden angle, about 137.51°, never lines seeds up into spokes, because its ratio to a full turn is the hardest number to approximate by fractions.</p>
+    <div class="ctl"><label for="pang">Divergence angle, degrees</label><input type="range" id="pang" min="130" max="145" step="0.01" value="137.51"></div>
+    <div class="row" id="ppre"></div>
+    <div class="ctl"><label for="pn">Seeds <span id="pnv"></span></label><input type="range" id="pn" min="100" max="1500" step="50" value="700"></div>
+    <div class="big" id="pbig"></div>
+    <p class="readout" id="pread"></p>
+  </div>
+</section>
+
+<section class="exp" id="x-numbers">
+  <div class="fig"><svg id="nsvg" role="img" aria-label="Digital root wheel"></svg></div>
+  <div class="side">
+    <h2>Why doubling skips 3, 6 and 9</h2>
+    <p>Digital roots in base b work modulo b − 1. Multiplying by m can only reach roots that share no factor with b − 1 that m lacks. In base 10, 9 = 3 × 3 and 2 has no factor 3, so 3, 6 and 9 are never reached.</p>
+    <div class="ctl"><label for="nb">Base <span id="nbv"></span></label><input type="range" id="nb" min="4" max="17" step="1" value="10"></div>
+    <div class="ctl"><label for="nm">Multiplier <span id="nmv"></span></label><input type="range" id="nm" min="2" max="9" step="1" value="2"></div>
+    <div class="big" id="nbig"></div>
+    <p class="readout" id="nread"></p>
+    <p class="readout">The famous Tesla line about 3, 6 and 9 has no located primary source. The arithmetic needs no borrowed authority.</p>
+  </div>
+</section>
+<footer class="foot">OMNIS Mythos Laboratory, Discovery Sweep 001. Lanes as in the Atlas: what is computed here is evidence; what it is said to mean is marked as interpretation or speculation.</footer>
+
+<script src="kb.js"></script>
+<script>
+{
+const C = window.OMNIS_CYCLES;
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+const $ = id => document.getElementById(id);
+const fit = cv => { const r = Math.min(devicePixelRatio || 1, 1.5), w = cv.clientWidth, h = cv.clientHeight; cv.width = Math.max(1, Math.round(w * r)); cv.height = Math.max(1, Math.round(h * r)); return {w: cv.width, h: cv.height, r}; };
+
+/* ---------- calendar cycles ---------- */
+const LABEL = {tropical_year: "year", sidereal_year: "year", synodic_month: "synodic month", draconic_month: "draconic month", anomalistic_month: "anomalistic month", mercury_synodic: "Mercury cycle", venus_synodic: "Venus cycle", mars_synodic: "Mars cycle", jupiter_synodic: "Jupiter cycle", saturn_synodic: "Saturn cycle"};
+const PRESETS = [];
+for (const a of C.attested) { const k = a.num + "/" + a.den; if (!PRESETS.some(p => p.k === k)) PRESETS.push({k, num: a.num, den: a.den}); }
+$("cyratio").innerHTML = PRESETS.map((p, i) => `<option value="${i}">${esc(LABEL[p.num])} against ${esc(LABEL[p.den])}</option>`).join("") + `<option value="custom">Custom periods</option>`;
+function setPreset(i) { const p = PRESETS[i]; $("cynum").value = C.periods[p.num]; $("cyden").value = C.periods[p.den]; }
+function cf(x, n) { const a = []; for (let i = 0; i < n; i++) { const t = Math.floor(x); a.push(t); const f = x - t; if (f < 1e-12) break; x = 1 / f; } return a; }
+function convs(a) { let h0 = 0, h1 = 1, k0 = 1, k1 = 0; const o = []; for (const t of a) { [h0, h1] = [h1, t * h1 + h0]; [k0, k1] = [k1, t * k1 + k0]; o.push([h1, k1]); } return o; }
+const gcd = (a, b) => b ? gcd(b, a % b) : a;
+function cycles() {
+  const num = +$("cynum").value, den = +$("cyden").value;
+  const sel = $("cyratio").value, preset = sel === "custom" ? null : PRESETS[+sel];
+  const svg = $("cysvg"), W = svg.clientWidth, H = svg.clientHeight;
+  if (!(num > 0 && den > 0) || !W) return;
+  const x = num / den, small = W < 520;
+  const att = preset ? C.attested.filter(a => a.num === preset.num && a.den === preset.den) : [];
+  const Q = Math.max(60, ...att.map(a => a.q * 1.6));
+  const pts = [];
+  let best = Infinity;
+  for (let d = 1; d <= Q; d++) { const n = Math.max(1, Math.round(x * d)); const err = Math.abs(x - n / d); const acc = -Math.log10(Math.max(err, 1e-9)); const fr = err < best; if (fr) best = err; pts.push({d, n, acc, fr}); }
+  const cs = convs(cf(x, 12)).filter(([p, q]) => q >= 1 && q <= Q);
+  const m = {l: small ? 40 : 56, r: 20, t: 24, b: 44};
+  const maxA = Math.ceil(Math.max(...pts.map(p => p.acc)) + .3);
+  const X = d => m.l + Math.log(d) / Math.log(Q) * (W - m.l - m.r);
+  const Y = a => H - m.b - a / maxA * (H - m.t - m.b);
+  let o = "";
+  for (let a = 0; a <= maxA; a++) o += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(a)}" y2="${Y(a)}" stroke="var(--rule)"/><text x="${m.l - 8}" y="${Y(a)}" dy=".35em" text-anchor="end" font-size="12">${a === 0 ? "1" : "1e-" + a}</text>`;
+  for (const t of [1, 2, 5, 10, 20, 50, 100, 200, 500].filter(t => t <= Q)) o += `<text x="${X(t)}" y="${H - m.b + 18}" text-anchor="middle" font-size="12">${t}</text>`;
+  o += `<text x="${(W + m.l) / 2}" y="${H - 6}" text-anchor="middle" font-size="12">cycle length, in ${esc(preset ? LABEL[preset.num] + "s" : "longer periods")} (log scale)</text>`;
+  o += `<text x="${m.l}" y="${m.t - 8}" font-size="12">error of the cycle, as a fraction</text>`;
+  for (const p of pts) o += `<circle cx="${X(p.d)}" cy="${Y(p.acc)}" r="${p.fr ? 3.5 : 2}" fill="${p.fr ? "var(--ink)" : "var(--soft)"}" opacity="${p.fr ? 1 : .35}"/>`;
+  const fr = pts.filter(p => p.fr);
+  o += `<path d="${fr.map((p, i) => (i ? "L" : "M") + X(p.d) + " " + Y(p.acc)).join("")}" fill="none" stroke="var(--in)" stroke-width="1.5"/>`;
+  const used = new Set();
+  att.forEach((a, i) => {
+    const g = gcd(a.p, a.q), qq = a.q / g, pp = a.p / g; if (used.has(qq)) return; used.add(qq);
+    const acc = -Math.log10(Math.max(Math.abs(x - pp / qq), 1e-9)), cx = X(a.q), cy = Y(acc);
+    o += `<circle cx="${cx}" cy="${cy}" r="7" fill="none" stroke="var(--brass)" stroke-width="2.5"/>`;
+    const lab = small ? `${a.p}/${a.q}` : `${a.name.replace(/ \(.*\)/, "")} ${a.p}/${a.q}`;
+    o += `<text x="${cx + (cx > W * .7 ? -11 : 11)}" y="${cy - 12 - (i % 2) * 14}" text-anchor="${cx > W * .7 ? "end" : "start"}" font-size="13" style="fill:var(--brass);font-weight:600">${esc(lab)}</text>`;
+  });
+  svg.innerHTML = o;
+  const head = att.length ? att.reduce((b, a) => Math.abs(x - a.p / a.q) < Math.abs(x - b.p / b.q) ? a : b) : null;
+  $("cybig").textContent = head ? `${head.p}/${head.q}: drift ${Math.abs(head.q * num - head.p * den).toFixed(2)} days per cycle` : `x = ${x.toFixed(6)}`;
+  $("cycf").textContent = `Ratio ${x.toFixed(6)} = [${cf(x, 9).join(", ")}] as a continued fraction. Convergents: ${cs.slice(0, 7).map(([p, q]) => p + "/" + q).join(", ")}.`;
+  $("cytab").innerHTML = cs.slice(0, 7).map(([p, q]) => {
+    const a = att.find(t => t.p * q === t.q * p);
+    const mean = preset ? `${q} ${LABEL[preset.num]}${q > 1 ? "s" : ""} ≈ ${p} ${LABEL[preset.den]}${p > 1 ? "s" : ""}` : `${q} : ${p}`;
+    return `<tr><td class="${a ? "att" : ""}">${p}/${q}${a ? " · " + esc(a.name) : ""}</td><td>${esc(mean)}</td><td class="n">${(q * num - p * den).toFixed(2)}</td></tr>`;
+  }).join("");
+}
+$("cyratio").addEventListener("change", e => { if (e.target.value !== "custom") setPreset(+e.target.value); cycles(); });
+for (const id of ["cynum", "cyden"]) $(id).addEventListener("input", () => { $("cyratio").value = "custom"; cycles(); });
+setPreset(0);
+
+/* ---------- form constants ---------- */
+function formField(kind, k, n) {
+  const s3 = Math.sqrt(3) / 2;
+  return (u, v) => {
+    switch (kind) {
+      case "rings": return Math.cos(k * u);
+      case "rays": return Math.cos(n * v);
+      case "spiral": return Math.cos(k * u + n * v);
+      case "hex": return (Math.cos(k * u) + Math.cos(-k / 2 * u + n * v) + Math.cos(-k / 2 * u - n * v)) / 1.5;
+      default: return Math.cos(k * u) * Math.cos(n * v) * 1.6;
+    }
+  };
+}
+function paint(cv, f, mapper) {
+  const {w, h} = fit(cv), ctx = cv.getContext("2d"), img = ctx.createImageData(w, h), D = img.data;
+  const lo = [15, 47, 120], hi = [244, 239, 226], ac = [216, 180, 90];
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const uv = mapper(x, y, w, h), i = (y * w + x) * 4;
+    if (!uv) { D[i] = lo[0]; D[i + 1] = lo[1]; D[i + 2] = lo[2]; D[i + 3] = 255; continue; }
+    const v = f(uv[0], uv[1]), t = Math.min(1, Math.max(0, (v + .15) * 2.2)), c = v > .85 ? ac : hi;
+    D[i] = lo[0] + (c[0] - lo[0]) * t; D[i + 1] = lo[1] + (c[1] - lo[1]) * t; D[i + 2] = lo[2] + (c[2] - lo[2]) * t; D[i + 3] = 255;
+  }
+  ctx.putImageData(img, 0, 0);
+}
+function form() {
+  const k = +$("fk").value, n = +$("fn").value;
+  $("fkv").textContent = k; $("fnv").textContent = n;
+  const f = formField($("fpat").value, k, n);
+  paint($("fcortex"), f, (x, y, w, h) => [x / w * Math.PI, (y / h - .5) * 2 * Math.PI]);
+  paint($("fseen"), f, (x, y, w, h) => {
+    const cx = w / 2, cy = h / 2, R = Math.min(w, h) / 2, dx = x - cx, dy = y - cy, r = Math.hypot(dx, dy) / R;
+    if (r < .02) return null;
+    return [Math.log(r / .02) / Math.log(1 / .02) * Math.PI, Math.atan2(dy, dx)];
+  });
+}
+for (const id of ["fpat", "fk", "fn"]) $(id).addEventListener("input", form);
+
+/* ---------- phyllotaxis ---------- */
+const GOLD = 180 * (3 - Math.sqrt(5));
+const PP = [["Golden", GOLD], ["137.0°", 137.0], ["137.3°", 137.3], ["137.6°", 137.6], ["8/21 turn", 360 * 8 / 21], ["5/13 turn", 360 * 5 / 13]];
+$("ppre").innerHTML = PP.map(([l, a], i) => `<button class="btn" type="button" data-i="${i}">${l}</button>`).join("");
+$("ppre").addEventListener("click", e => { const b = e.target.closest("[data-i]"); if (!b) return; $("pang").value = PP[+b.dataset.i][1].toFixed(4); phyllo(); });
+function phyllo() {
+  const ang = +$("pang").value, N = +$("pn").value, cv = $("pcan"), {w, h, r} = fit(cv), ctx = cv.getContext("2d");
+  $("pnv").textContent = N;
+  ctx.fillStyle = css("--bg"); ctx.fillRect(0, 0, w, h);
+  const R = Math.min(w, h) / 2 - 12 * r, c = R / Math.sqrt(N), th = ang * Math.PI / 180, P = [];
+  for (let i = 0; i < N; i++) { const rr = c * Math.sqrt(i + .5), a = i * th; P.push([w / 2 + rr * Math.cos(a), h / 2 + rr * Math.sin(a)]); }
+  const near = P.map((p, i) => { let m = Infinity; for (let j = 0; j < N; j++) if (j !== i) { const d = (p[0] - P[j][0]) ** 2 + (p[1] - P[j][1]) ** 2; if (d < m) m = d; } return Math.sqrt(m); });
+  const inner = near.slice(Math.floor(N * .2)), mean = inner.reduce((s, v) => s + v, 0) / inner.length, sd = Math.sqrt(inner.reduce((s, v) => s + (v - mean) ** 2, 0) / inner.length);
+  const ink = css("--ink"), gold = css("--brass");
+  P.forEach((p, i) => { ctx.beginPath(); ctx.arc(p[0], p[1], Math.max(1.5, c * .42), 0, 2 * Math.PI); ctx.fillStyle = i % 21 === 0 ? gold : ink; ctx.fill(); });
+  const off = ang - GOLD;
+  $("pbig").textContent = Math.abs(off) < .005 ? "Golden angle: no spokes" : `${off > 0 ? "+" : "−"}${Math.abs(off).toFixed(2)}° from golden`;
+  $("pread").textContent = `${ang.toFixed(3)}°. Evenness of spacing (outer 80%): nearest-neighbour spread ${(sd / mean * 100).toFixed(1)}% of the mean gap. Lower is more even. Every 21st seed is gold so parastichies show.`;
+}
+for (const id of ["pang", "pn"]) $(id).addEventListener("input", phyllo);
+
+/* ---------- number wheel ---------- */
+function numbers() {
+  const b = +$("nb").value, mlt = +$("nm").value, M = b - 1, svg = $("nsvg"), W = svg.clientWidth, H = svg.clientHeight;
+  $("nbv").textContent = b; $("nmv").textContent = mlt;
+  if (!W) return;
+  const orbit = []; let x = 1 % M;
+  while (!orbit.includes(x)) { orbit.push(x); x = (x * mlt) % M; }
+  const root = v => v === 0 ? M : v, seen = new Set(orbit.map(root));
+  const cx = W / 2, cy = H / 2, R = Math.min(W, H) / 2 - 40, P = k => { const a = -Math.PI / 2 + (k % M) / M * 2 * Math.PI; return [cx + R * Math.cos(a), cy + R * Math.sin(a)]; };
+  let o = `<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="var(--rule)"/>`;
+  const back = x, path = orbit.concat([back]).map((v, i) => (i ? "L" : "M") + P(v).join(" ")).join("");
+  o += `<path d="${path}" fill="none" stroke="var(--in)" stroke-width="2.2" stroke-linejoin="round"/>`;
+  const fixed = [...Array(M).keys()].map(i => i + 1).filter(r => !seen.has(r));
+  if (fixed.length > 2) o += `<path d="${fixed.concat([fixed[0]]).map((r, i) => (i ? "L" : "M") + P(r).join(" ")).join("")}" fill="none" stroke="var(--sp)" stroke-width="1.5" stroke-dasharray="5 5"/>`;
+  for (let r = 1; r <= M; r++) {
+    const [px, py] = P(r), on = seen.has(r), [lx, ly] = [cx + (R + 22) * (px - cx) / R, cy + (R + 22) * (py - cy) / R];
+    o += `<circle cx="${px}" cy="${py}" r="9" fill="${on ? "var(--in)" : "var(--sp)"}"/><text x="${lx}" y="${ly}" dy=".35em" text-anchor="middle" font-size="15" style="fill:var(--ink);font-weight:600">${r.toString(b).toUpperCase()}</text>`;
+  }
+  svg.innerHTML = o;
+  const g = gcd(mlt, M);
+  $("nbig").textContent = fixed.length ? `Never reached: ${fixed.map(r => r.toString(b).toUpperCase()).join(", ")}` : "Every root is reached";
+  $("nread").textContent = `Base ${b}, roots modulo ${M}. Orbit from 1: ${orbit.map(v => root(v).toString(b).toUpperCase()).join(" → ")} → back to ${root(back).toString(b).toUpperCase()}. Starting from 1, the orbit is the powers of ${mlt}${g > 1 ? `, and ${mlt} shares the factor ${g} with ${M}, so the orbit falls into a short loop` : `. Powers of ${mlt} share no factor with ${M}, so every root that does (and ${M} itself) stays out of reach`}.`;
+}
+for (const id of ["nb", "nm"]) $(id).addEventListener("input", numbers);
+
+/* ---------- routing ---------- */
+const DRAW = {cycles, form, phyllotaxis: phyllo, numbers};
+function route() {
+  const h = (location.hash || "#cycles").slice(1), key = DRAW[h] ? h : "cycles";
+  for (const k of Object.keys(DRAW)) $("x-" + k).classList.toggle("on", k === key);
+  document.querySelectorAll(".tabs a").forEach(a => a.setAttribute("aria-current", a.getAttribute("href") === "#" + key ? "page" : "false"));
+  document.querySelectorAll(".tabs a").forEach(a => a.classList.toggle("primary", a.getAttribute("href") === "#" + key));
+  requestAnimationFrame(DRAW[key]);
+  return key;
+}
+let current = route();
+window.addEventListener("hashchange", () => { current = route(); });
+const ro = new ResizeObserver(() => DRAW[current]());
+for (const id of ["cyfig", "nsvg", "pcan", "fseen"]) ro.observe($(id));
+}
+</script>
+</body>
+</html>

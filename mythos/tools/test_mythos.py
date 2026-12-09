@@ -1,0 +1,142 @@
+#!/usr/bin/env python3
+"""Tests for the OMNIS Mythos instruments. Run: python3 -m unittest mythos/tools/test_mythos.py"""
+import copy
+import json
+import math
+import sys
+import unittest
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+
+import build_observatory  # noqa: E402
+import cycles  # noqa: E402
+from validate_kb import validate  # noqa: E402
+
+KB = json.loads((HERE.parent / "kb" / "omnis_kb.json").read_text(encoding="utf-8"))
+
+
+class KnowledgeBase(unittest.TestCase):
+    def test_kb_is_valid(self):
+        self.assertEqual(validate(KB), [])
+
+    def test_observatory_data_is_in_sync(self):
+        self.assertEqual(build_observatory.main(["x", "--check"]), 0)
+
+    def _broken(self, mutate):
+        kb = copy.deepcopy(KB)
+        mutate(kb)
+        return validate(kb)
+
+    def test_house_mythology_cannot_claim_evidence(self):
+        def m(kb):
+            next(n for n in kb["nodes"] if n["kind"] == "house")["lane"] = "evidence"
+        self.assertTrue(any("house mythology" in e for e in self._broken(m)))
+
+    def test_edge_to_missing_node_is_caught(self):
+        self.assertTrue(self._broken(
+            lambda kb: kb["edges"].append({"a": "typhon", "b": "nowhere", "kind": "parallel",
+                                           "lane": "speculation", "note": "x"})))
+
+    def test_evidence_claim_needs_source(self):
+        def m(kb):
+            kb["nodes"][0]["claims"].append({"lane": "evidence", "text": "unsourced"})
+        self.assertTrue(any("need a source" in e for e in self._broken(m)))
+
+    def test_inspires_edges_are_speculation(self):
+        def m(kb):
+            next(e for e in kb["edges"] if e["kind"] == "inspires")["lane"] = "evidence"
+        self.assertTrue(any("inspires" in e for e in self._broken(m)))
+
+    def test_parallel_cannot_claim_descent(self):
+        def m(kb):
+            e = next(e for e in kb["edges"] if e["kind"] == "parallel" and e["lane"] == "evidence")
+            e["note"] = "One is derived from the other."
+        self.assertTrue(any("claims descent" in e for e in self._broken(m)))
+
+    def test_every_realm_is_used_or_proposed(self):
+        used = {r for n in KB["nodes"] for r in n["realms"]}
+        self.assertEqual(used, set(KB["meta"]["realms"]))
+
+
+class ContinuedFractions(unittest.TestCase):
+    def test_pi(self):
+        cf = cycles.continued_fraction(math.pi, 5)
+        self.assertEqual(cf, [3, 7, 15, 1, 292])
+        self.assertIn((355, 113), cycles.convergents(cf))
+
+    def test_golden_ratio_gives_fibonacci(self):
+        phi = (1 + 5 ** 0.5) / 2
+        conv = cycles.convergents(cycles.continued_fraction(phi, 10))
+        self.assertEqual(conv[:6], [(1, 1), (2, 1), (3, 2), (5, 3), (8, 5), (13, 8)])
+
+    def test_semiconvergents_exclude_convergents(self):
+        cf = [1, 13, 1, 16]
+        self.assertIn((239, 223), cycles.semiconvergents(cf))
+        self.assertNotIn((254, 237), cycles.semiconvergents(cf))
+
+
+class AncientCycles(unittest.TestCase):
+    rows = {r["name"]: r for r in cycles.analyse()}
+
+    def test_metonic_and_octaeteris_are_convergents(self):
+        self.assertEqual(self.rows["Metonic cycle"]["kind"], "convergent")
+        self.assertEqual(self.rows["Octaeteris"]["kind"], "convergent")
+
+    def test_saros_draconic_convergent_anomalistic_not(self):
+        self.assertEqual(self.rows["Saros (draconic)"]["kind"], "convergent")
+        self.assertEqual(self.rows["Saros (anomalistic)"]["kind"], "semiconvergent")
+
+    def test_jupiter_71_is_the_odd_one_out(self):
+        self.assertEqual(self.rows["Jupiter goal-year (71)"]["kind"], "semiconvergent")
+        self.assertEqual(self.rows["Jupiter goal-year (83)"]["kind"], "convergent")
+
+    def test_every_attested_cycle_is_best_for_its_length(self):
+        for name, r in self.rows.items():
+            self.assertTrue(r["best_for_size"], name)
+
+    def test_a_poor_cycle_is_not_best(self):
+        x = cycles.PERIODS["tropical_year"] / cycles.PERIODS["synodic_month"]
+        # 7 years = 87 months is beaten by 3 years = 37 months.
+        self.assertFalse(cycles.best_for_size(x, 87, 7))
+        self.assertEqual(cycles.classify(x, 87, 7), "neither")
+
+    def test_legendre_implies_convergent(self):
+        for r in self.rows.values():
+            if r["legendre"]:
+                self.assertEqual(r["kind"], "convergent", r["name"])
+
+    def test_summary_counts_distinct_fractions(self):
+        s = cycles.summary(cycles.analyse())
+        self.assertEqual(s["distinct_cycles"], 11)
+        self.assertEqual(s["convergents"] + s["semiconvergents"] + s["neither"], 11)
+        self.assertEqual(s["neither"], 0)
+
+
+class NumberWheel(unittest.TestCase):
+    """The 3-6-9 claim in the knowledge base, checked."""
+
+    @staticmethod
+    def orbit(base, mult=2, start=1):
+        m = base - 1
+        seen, x = [], start % m
+        while x not in seen:
+            seen.append(x)
+            x = (x * mult) % m
+        return [s or m for s in seen]
+
+    def test_base_ten_doubling_skips_three_six_nine(self):
+        self.assertEqual(self.orbit(10), [1, 2, 4, 8, 7, 5])
+
+    def test_base_twelve_doubling_misses_only_the_top_root(self):
+        # Roots work modulo 11 and 2 is a primitive root mod 11.
+        self.assertEqual(sorted(self.orbit(12)), list(range(1, 11)))
+
+    def test_base_thirteen_doubling_is_trapped(self):
+        # Roots work modulo 12, which shares the factor 2 with the multiplier.
+        self.assertEqual(self.orbit(13), [1, 2, 4, 8])
+
+
+if __name__ == "__main__":
+    unittest.main()
