@@ -1,12 +1,12 @@
 # The Consolidated Edition
 
-**OMNIS Mythos, as it stands on 10 December 2026 (third printing, late evening).** Status: proposed, unratified (W0, O0). This is an editorial consolidation, not canon: nothing here is canonical until the steward ratifies it.
+**OMNIS Mythos, as it stands on 10 December 2026 (fourth printing, night).** Status: proposed, unratified (W0, O0). This is an editorial consolidation, not canon: nothing here is canonical until the steward ratifies it.
 
 It brings together the reports in this library: the Discovery Sweep, five expeditions, five consolidations, four findings, the three SOPHIA–LOGOS expeditions, Master Codex R1, the recovered research, the three studies of 10 December (the L1 preregistration, the Architecture of Return and Orion 001), and the codex family: the master compendia from spring to November 2026 (Codex Family 001). Where a later report corrected an earlier one, the later reading is given here and the correction is named. Every original stays unchanged in the library, because the charter says corrections are appended, never overwritten.
 
 This edition is the record: what was found, checked and corrected. The philosophical synthesis that the record supports has its own document, [The Living Atlas of Existence](SYNTHESIS.md). It covers the five architectures of existence, the comparative traditions, the recurring archetypes, the twelve mysteries and the Great Work.
 
-The first and second printings of this edition, made earlier the same day, are on the Archive shelf unchanged. What changed in each is listed at the end.
+The first three printings of this edition, made earlier the same day, are on the Archive shelf unchanged. What changed in each is listed at the end.
 
 ## In one page
 
@@ -22,8 +22,8 @@ The first and second printings of this edition, made earlier the same day, are o
   - A knowledge base of 140 subjects, 223 lane-tagged threads and 355 claims across 15 realms.
   - Nine instruments.
   - A Counterexample Museum of 34 exhibits in six halls, one of them for the project's own errors.
-  - A 76-entry source register, and a 19-item contradiction register.
-  - 121 automated tests, all passing.
+  - A 78-entry source register, and a 20-item contradiction register.
+  - 124 automated tests, all passing.
 - **What was reproduced, not just cited.**
   - The APO formal models: 76,440 self-test agreements, all 24 results passing, output byte-identical.
   - The Loom continuity kernel's 94 tests.
@@ -268,6 +268,7 @@ Simulated power at this size is 0.58 for a moderate effect and 0.87 for a large 
 - **Six label schemes, one rule.** Every text separates meaning from evidence, each with its own labels. A crosswalk maps them to the four lanes; one letter, C, means opposite things in two of them (CX-19).
 - **"Empty Loom" traced.** The 19 November Grand Codex quotes the four sacred symbols from LUX v1.7.1-P, Empty Loom included, and defines it as the right of the mythology and its keeper to cease. That draft also ends its story cycle there, "deliberately anti-final": the third horn of the trilemma of return, *hope left open*, chosen before the model checker existed.
 - **Mēnē-9**, where the relay broke off, is the Spiral Tutor: "teaching which removes choice produces compliance rather than comprehension".
+- **The Grand Divine & Mythos Codex** (19 Nov), the Divine Atlas side of the same work, arrived last. Its five tags are the family's closest match to the four lanes. It gives each Loom version a role: v0.4 the approved narrative baseline, a "Grand Unified Loom v0.5.1" the editorial integration baseline (a lead for CX-01). It also warns, of its own goddess matrix, that "sampling choices may partly produce the similarities", which is the problem L1 is built to test.
 - **The Choir v1.4**, nested in the October control plane, was rerun here: 160 of 160 tests, 8 of 8 property tests, and 27 states in the Fall/Return model check with every safety property holding and restoration always reachable.
 
 
@@ -292,7 +293,7 @@ A contradiction is resolved only by evidence or by an explicit decision. Both re
 
 | ID | Question | Now |
 |---|---|---|
-| CX-01 | Which Loom baseline, v5.1 or v0.4? | **Kept both.** v5.1 survives only as an excerpt in chat, v0.4 only in overview text. The last candidate file, the "Infinite Cosmic Loom" document, is a single image. The knowledge base names both and asserts neither. |
+| CX-01 | Which Loom baseline, v5.1 or v0.4? | **Kept both.** v5.1 survives only as an excerpt in chat, v0.4 only in overview text. The last candidate file, the "Infinite Cosmic Loom" document, is a single image. The knowledge base names both and asserts neither. *Lead:* the 19 Nov Grand Divine Codex calls v0.4 the approved narrative baseline and a v0.5.1 the editorial integration baseline; if "v5.1" is v0.5.1, they were never rivals. Unverified. |
 | CX-02 | Three evidence ladders with the same labels | Reconciled: namespaced |
 | CX-03 | ARCANA means two things | **Waiting on the steward** |
 | CX-04 | Folder entry counts | Resolved: counted mid-reorganisation |
@@ -309,12 +310,13 @@ A contradiction is resolved only by evidence or by an explicit decision. Both re
 | CX-15 | Which Book of Errors? | Resolved as a variant question. The Markdown holds Parables I–III, the PDF Parable I only, and no located copy writes IV or V. The steward still confirms the reference label. |
 | CX-16 | 27 or 39 ancient-technology records? | Resolved: all 39 imported |
 | CX-17 | 103 audited creatures, or a 225-record atlas? | **Reconciled.** One atlas at two depths: all 103 are in checkpoint 004 with 0 mismatches; 122 OMN records await audit. |
-| CX-18 | How many movements in the house story? | **Kept both.** 15 steps (Gathering), 11 movements (Grand Codex), 9 (6 Dec Codex), 7 (Divine Codex), and the separate 10-stage Lux Ordo sequence. No supersession links them. |
+| CX-18 | How many movements in the house story? | **Kept both.** 15 steps (Gathering), 11 movements (Grand Codex), two different sets of 9 (6 Dec Codex; Grand Divine Codex), 7 (Divine Codex), and the separate 10-stage Lux Ordo sequence. No supersession links them. |
+| CX-20 | How many forms has Sophia, and how many sacred symbols? | **Kept both.** Forms: 5, 4, or a different 5, by edition. Symbols: 4, 5 or 7. The steward chooses. |
 | CX-19 | The letter C in two label schemes | Reconciled: namespaced (Ω:C is a fact about a file, G:C is invented story) |
 
 *Note on CX-15:* the register's own resolution text still says the PDF "should be checked for Parables IV and V". Consolidation 004 checked it: it holds neither. The register text is the stale one; this table gives the current state.
 
-**In sum:** 10 resolved, 4 reconciled, 3 kept both, 1 open (CX-13), 1 waiting on the steward (CX-03). CX-07 also gained three more counts from the codex family.
+**In sum:** 10 resolved, 4 reconciled, 4 kept both, 1 open (CX-13), 1 waiting on the steward (CX-03). CX-07 also gained three more counts from the codex family.
 
 ## 9. The recovered sources
 
@@ -332,6 +334,7 @@ A contradiction is resolved only by evidence or by an explicit decision. Both re
 | Orion-9 briefing and "The Final Word on Orion-9" | Archived byte-exact from Drive (`research/recovered-2026-12-10/`) and read (ORION_001). |
 | The Orion Chronicles | Archived from Dropbox. A game design document, distinct from Orion-9. |
 | "Infinite Cosmic Loom" document | Archived as exported: one image, no text. |
+| Grand Divine & Mythos Codex (X36), and custody copies of S06, X04, X07, CARTOGRAPH Expedition 004 (X37) and the first-uploaded site | Archived byte-exact in `research/uploads-2026-12-10c/`. Expedition 004's hash equals Consolidation 005's custody record. |
 | The codex family (X28–X35) | Nine files archived byte-exact in `research/uploads-2026-12-10/`: Compendium v3 FINAL, Codex Mythos and Codex Mythos Ω, the Gathering v0.1, the Master Mythos/Logos Codex v1.0 (S01, same size as the Dropbox copy), the control plane v2.4 (manifest 46 of 46), the Grand Codex draft of 19 Nov, and two short PDFs. Engineering, personal and frequency material stays in the originals, not the knowledge base. |
 | SOPHIA–LOGOS SL-001 to SL-003 | Archived byte-identical to their uploads |
 | Grand Consolidation relay | Archived as received. It arrived truncated at "MĒNĒ-9". |
@@ -362,9 +365,10 @@ These are gathered from all consolidations, with answered ones removed.
 11. **Non-implication lists:** put them on every thread, as Divine Loom does, not only on `parallel`?
 12. **The relay:** if anything followed "MĒNĒ-9", send it.
 13. **CARTOGRAPH import:** approve the pending gates before anything is merged.
-14. **The story cycle (CX-18):** keep all five tellings, or name one as the house line of record?
+14. **The story cycle (CX-18):** keep all six tellings, or name one as the house line of record?
 15. **CODEX MYTHOLOGIA Ω+:** is there a copy anywhere? It is the best lead for the Orion-9 Codex.
 16. **The Grand Codex's own docket (D1–D8):** canon, the Fourth, whether the Demiurge can be seated, the family register, the August 6 chronology, the Weaver's Son variant, dissent at the Table, and the v1.7 clauses. Carried forward unchanged.
+17. **Sophia's forms and the sacred symbols (CX-20):** choose one list of each, or keep them all by edition?
 
 ## 11. What comes next
 
@@ -403,3 +407,11 @@ This edition and the library around it were made by combining and pruning, witho
 - §9 adds the codex family and lists two more texts not recovered.
 - §10 adds three decisions.
 - Counts: Museum 34 exhibits, register 76 sources, 19 contradictions, 121 tests.
+
+### Changes in the fourth printing
+
+- §6 adds the Grand Divine & Mythos Codex to the codex family.
+- §8 adds a lead to CX-01, a sixth telling to CX-18, and CX-20 (kept both).
+- §9 adds the third set of uploads, mostly custody copies of files already known.
+- §10 adds one decision.
+- Counts: register 78 sources, 20 contradictions, 124 tests.

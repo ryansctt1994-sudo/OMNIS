@@ -278,3 +278,14 @@ and read in `research/codex-family/CODEX_FAMILY_001.md`.
 - **Not imported:** Engineering material, v1.0's sections on cognition and persecution
   narratives, personae and biography, and the frequency registries. All remain in the archived
   originals.
+
+## 14. The third set of uploads (10 December, night)
+
+Six files: five custody copies of material already registered or consolidated (S06, X04, X07,
+CARTOGRAPH Expedition 004, the site as first uploaded), now held byte-exact in
+`research/uploads-2026-12-10c/`, and one new text, **The Grand Divine & Mythos Codex** of
+19 November (X36). It gives CX-01 a lead: v0.4 is called the approved narrative baseline, and a
+"Grand Unified Loom v0.5.1" the editorial integration baseline. CX-01 stays kept both, because
+"v5.1 = v0.5.1" is unverified. It adds a sixth telling to CX-18, and opens CX-20 (Sophia's forms
+and the sacred symbols, kept both). Details: `research/codex-family/CODEX_FAMILY_001.md` §9.
+Register 78 sources; contradictions 20.

@@ -5,7 +5,7 @@
   "rule": "A link or path identifies a file. It does not make what the file claims true.",
   "counts": {
    "R1": 41,
-   "OMNIS": 35
+   "OMNIS": 37
   }
  },
  "sources": [
@@ -419,6 +419,7 @@
    "file_id": "id:5p-lydBlseYAAAAAAABKuQ",
    "use": "Photo-album overview; names 'Cosmic Loom v0.4 baseline'",
    "omnis_read": "Read (CONS-002).",
+   "update_2026_12_10": "Uploaded by the steward; same size as the Dropbox file (1,106,078 bytes); archived byte-exact in research/uploads-2026-12-10c/.",
    "registered_by": "OMNIS"
   },
   {
@@ -449,6 +450,7 @@
    "file_id": "id:5p-lydBlseYAAAAAAABKuA",
    "use": "Photo-album overview",
    "omnis_read": "Read (CONS-002).",
+   "update_2026_12_10": "Uploaded by the steward; same size as the Dropbox file (846,453 bytes); archived byte-exact in research/uploads-2026-12-10c/.",
    "registered_by": "OMNIS"
   },
   {
@@ -703,6 +705,22 @@
    "path": "research/uploads-2026-12-10/Deep_Dive-_The_Mythos_and_Esoterica.pdf",
    "use": "Two-page summary: archetypes, Becoming vs Stasis frequency cosmology, protocols",
    "omnis_read": "Read in full. Frequencies remain symbolic (speculation lane). See research/codex-family/CODEX_FAMILY_001.md.",
+   "registered_by": "OMNIS"
+  },
+  {
+   "id": "X36",
+   "title": "The Grand Divine & Mythos Codex (19 Nov 2026)",
+   "path": "research/uploads-2026-12-10c/The_Grand_Divine__Mythos_Codex.md",
+   "use": "Divine Atlas track: five-tag register, divine family, Codex Sophia forms and laws, nine movements, standing table, Divine Atlas v0.3 reconciliation notes",
+   "omnis_read": "Read in full. Names Cosmic Loom consolidated v0.4 the approved narrative baseline and Grand Unified Loom v0.5.1 the editorial integration baseline (CX-01). See research/codex-family/CODEX_FAMILY_001.md section 9.",
+   "registered_by": "OMNIS"
+  },
+  {
+   "id": "X37",
+   "title": "CARTOGRAPH Expedition 004: The Primordial Architecture of Existence (zip, 9 Dec 2026)",
+   "path": "research/uploads-2026-12-10c/OMNIS_MYTHOS_EXPEDITION_004_PRIMORDIAL_ARCHITECTURE.zip",
+   "use": "57 discoveries, 90 sources, 18 contradictions in its own EXP4- namespace",
+   "omnis_read": "SHA-256 matches the custody record in Consolidation 005 (57a5cb1b...). Archived; its EXP4-C16 (Loom baseline) and EXP4-C17 (Sophia forms, sacred symbols) align with CX-01 and CX-20. Not re-imported. See research/codex-family/CODEX_FAMILY_001.md section 9.",
    "registered_by": "OMNIS"
   }
  ]

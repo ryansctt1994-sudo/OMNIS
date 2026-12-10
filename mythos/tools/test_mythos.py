@@ -937,7 +937,7 @@ class CodexFamily20261210(unittest.TestCase):
 
     def test_registers(self):
         reg = {s["id"]: s for s in self._load("kb/sources/source_register.json")["sources"]}
-        self.assertEqual(len(reg), 76)
+        self.assertEqual(len(reg), 78)
         for i in range(28, 36):
             self.assertIn("CODEX_FAMILY_001", reg[f"X{i}"]["omnis_read"])
         cx = {x["id"]: x for x in self._load("kb/sources/contradictions.json")["items"]}
@@ -956,6 +956,32 @@ class CodexFamily20261210(unittest.TestCase):
         self.assertAlmostEqual(670 / 65, 10.3, places=1)
         self.assertEqual(19 / 4, 4.75)
         self.assertEqual(len(range(0, 6)), 6)
+
+
+class Uploads20261210c(unittest.TestCase):
+    ROOT = Path(__file__).resolve().parents[1]
+
+    def test_hashes_match_the_readme(self):
+        import hashlib
+        base = self.ROOT / "research/uploads-2026-12-10c"
+        readme = (base / "README.md").read_text(encoding="utf-8")
+        files = [p for p in base.iterdir() if p.is_file() and p.name != "README.md"]
+        self.assertEqual(len(files), 6)
+        for p in files:
+            self.assertIn(hashlib.sha256(p.read_bytes()).hexdigest(), readme, p.name)
+
+    def test_expedition_004_matches_consolidation_005_custody(self):
+        import hashlib
+        z = self.ROOT / "research/uploads-2026-12-10c/OMNIS_MYTHOS_EXPEDITION_004_PRIMORDIAL_ARCHITECTURE.zip"
+        lib = (self.ROOT / "edition/OMNIS_Mythos/library.json").read_text(encoding="utf-8")
+        self.assertIn(hashlib.sha256(z.read_bytes()).hexdigest(), lib)
+
+    def test_contradictions(self):
+        cx = {x["id"]: x for x in json.loads((self.ROOT / "kb/sources/contradictions.json").read_text(encoding="utf-8"))["items"]}
+        self.assertEqual(cx["CX-01"]["status"], "kept-both")
+        self.assertIn("v0.5.1", cx["CX-01"]["update_2026_12_10d"])
+        self.assertEqual(cx["CX-20"]["status"], "kept-both")
+        self.assertIn("Open Horizon", cx["CX-18"]["update_2026_12_10"])
 
 
 if __name__ == "__main__":

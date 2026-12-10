@@ -86,7 +86,8 @@ ADDITIONS = [
          omnis_read="Downloaded and extracted; its 94 unit tests re-run here and pass; `atlas verify` reports 6 sources, 18 candidates (CONS-003)."),
     dict(id="X04", title="SCROLLS mythos/esoteric keep overview (184 items)", url="https://www.dropbox.com/scl/fi/499i40grtclhs6ltpmcxb",
          path=DBX + "2026-12-05_Intake/Mythos_and_theology/scrolls-mythos-esoteric-keep-overview.pdf", file_id="id:5p-lydBlseYAAAAAAABKuQ",
-         use="Photo-album overview; names 'Cosmic Loom v0.4 baseline'", omnis_read="Read (CONS-002)."),
+         use="Photo-album overview; names 'Cosmic Loom v0.4 baseline'", omnis_read="Read (CONS-002).",
+         update_2026_12_10="Uploaded by the steward; same size as the Dropbox file (1,106,078 bytes); archived byte-exact in research/uploads-2026-12-10c/."),
     dict(id="X05", title="GOD keep overview (229 items)", url="https://www.dropbox.com/scl/fi/fq3xhots4r8z5f0fp9ziv",
          path=DBX + "2026-12-05_Intake/Mythos_and_theology/god-keep-overview.pdf", file_id="id:5p-lydBlseYAAAAAAABKuw",
          use="Photo-album overview", omnis_read="Read (CONS-002)."),
@@ -95,7 +96,8 @@ ADDITIONS = [
          use="Photo-album overview", omnis_read="Read (CONS-002)."),
     dict(id="X07", title="MATH mythos keep overview (95 items)", url="https://www.dropbox.com/scl/fi/qug7wfv0edcedz4ktka2t",
          path=DBX + "2026-12-05_Intake/Mythos_and_theology/math-mythos-keep-overview.pdf", file_id="id:5p-lydBlseYAAAAAAABKuA",
-         use="Photo-album overview", omnis_read="Read (CONS-002)."),
+         use="Photo-album overview", omnis_read="Read (CONS-002).",
+         update_2026_12_10="Uploaded by the steward; same size as the Dropbox file (846,453 bytes); archived byte-exact in research/uploads-2026-12-10c/."),
     dict(id="X08", title="Carian Incursion: Earth's Esoteric History (PDF)", url="https://www.dropbox.com/scl/fi/xtauvsjy35uggr59oyomf",
          alt_url="https://drive.google.com/file/d/1W9G3ofWLkXG-XEzW8CZHLrgfchl80IAj/view",
          use="Six-epoch house chronicle; its numbers and works cited were checked",
@@ -193,6 +195,12 @@ ADDITIONS = [
     dict(id="X35", title='Deep Dive: The Mythos and Esoterica (PDF)', path='research/uploads-2026-12-10/Deep_Dive-_The_Mythos_and_Esoterica.pdf',
          use='Two-page summary: archetypes, Becoming vs Stasis frequency cosmology, protocols',
          omnis_read='Read in full. Frequencies remain symbolic (speculation lane). See research/codex-family/CODEX_FAMILY_001.md.'),
+    dict(id="X36", title="The Grand Divine & Mythos Codex (19 Nov 2026)", path='research/uploads-2026-12-10c/The_Grand_Divine__Mythos_Codex.md',
+         use="Divine Atlas track: five-tag register, divine family, Codex Sophia forms and laws, nine movements, standing table, Divine Atlas v0.3 reconciliation notes",
+         omnis_read="Read in full. Names Cosmic Loom consolidated v0.4 the approved narrative baseline and Grand Unified Loom v0.5.1 the editorial integration baseline (CX-01). See research/codex-family/CODEX_FAMILY_001.md section 9."),
+    dict(id="X37", title="CARTOGRAPH Expedition 004: The Primordial Architecture of Existence (zip, 9 Dec 2026)", path='research/uploads-2026-12-10c/OMNIS_MYTHOS_EXPEDITION_004_PRIMORDIAL_ARCHITECTURE.zip',
+         use="57 discoveries, 90 sources, 18 contradictions in its own EXP4- namespace",
+         omnis_read="SHA-256 matches the custody record in Consolidation 005 (57a5cb1b...). Archived; its EXP4-C16 (Loom baseline) and EXP4-C17 (Sophia forms, sacred symbols) align with CX-01 and CX-20. Not re-imported. See research/codex-family/CODEX_FAMILY_001.md section 9."),
 ]
 
 ROW = re.compile(r"^\| (S\d\d[a-d]?) \| \[(.+?)\]\((\S+?)\) \| (.+?) \|$")

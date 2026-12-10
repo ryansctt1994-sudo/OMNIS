@@ -192,3 +192,54 @@ invented story in the other. Resolution: namespace the letter wherever the two s
    register (Monad / Logos / Sophia as Grandpa / Dad / Mom); the August 6 chronology; the
    Weaver's Son variant; dissent and exile at the Table; and which v1.7 clauses to ratify. These
    are carried forward unchanged, as story decisions only the steward can make.
+
+## 9. Addendum: the third set of uploads (10 December, night)
+
+Six more files arrived. Five were already known:
+
+- Twelve Threads (S06);
+- the SCROLLS and MATH keep overviews (X04, X07);
+- CARTOGRAPH Expedition 004 (now X37), whose hash equals Consolidation 005's custody record;
+- the standalone site as first uploaded.
+
+They are now archived byte-exact in `research/uploads-2026-12-10c/`. One is new: **The Grand
+Divine & Mythos Codex** (X36), dated 19 November 2026, the same day as the Grand Codex draft.
+It is the Divine Atlas side of the same work.
+
+- **A fifth label scheme for the crosswalk (§3).** It has five tags: ORIGINAL CANON → speculation;
+  ANCIENT TESTIMONY → tradition, but only with passage, edition and locator; SCHOLARLY
+  INTERPRETATION → interpretation; COMPARATIVE HYPOTHESIS → speculation; PROPOSED DOCTRINE →
+  outside the KB. It is the closest of all the family's schemes to the four lanes, and the only
+  one with a lane for scholarship.
+- **CX-01, a role for each version.** Its standing table calls "Cosmic Loom consolidated v0.4"
+  the *approved narrative consolidation baseline* and "Grand Unified Loom v0.5.1" the
+  *editorial integration baseline*. If the 6 Dec Codex's "Grand Cosmic Loom v5.1" is that
+  v0.5.1 line, the two readings were never rivals for one role. That would be a tidy answer, but
+  the titles differ and a "0." is missing, so it stays a lead: **CX-01 stays kept both**, with
+  the lead recorded. CARTOGRAPH logged the same question as EXP4-C16.
+- **CX-18, a sixth telling.** Nine movements again, but not the 6 Dec nine: First Silence,
+  First Emanation, Living Loom, Great Fracture, Living Spark, Great Work, Grand Reconciliation,
+  Empty Throne, Open Horizon.
+- **CX-20, new: Sophia's forms and the sacred symbols.**
+  - Forms: five in the Grand Codex draft; four in this codex, which drops the Humanoid Avatar
+    and merges the Gentle Mother with the Shekhinah; and a different five in the Master Codex
+    v0.1 as CARTOGRAPH reports it.
+  - Symbols: four (LUX), five here (First Silence, Living Spark, Golden Thread, Infinite Table,
+    Empty Throne), and seven (Master Codex v0.1).
+  - All are kept; the choice is the steward's, as the KB already notes. CARTOGRAPH logged the
+    same question as EXP4-C17.
+- **The Divine Feminine matrix (CX-13).** The codex cautions about its own eight-function
+  matrix: "Sampling choices may partly produce the similarities." That is the denominator
+  problem the L1 preregistration is built to address, stated by the house text itself.
+- **Source leads, not yet claims.** Its reconciliation notes against Divine Atlas v0.3 give
+  locators: Irenaeus *Against Heresies* I.1.1, I.2.3, I.24 and I.30.5–6; Apocryphon of John
+  (Wisse, NHC II,1 26.20–22, 27.31–33, 29.23–25); Hypostasis of the Archons 95.13–96.3. They
+  also warn that Irenaeus is a hostile report, not Valentinian self-description. **[T]** These
+  are good targets for the next verification pass. None was opened here.
+- **Laws and roles.** The Ten Laws of the Loom are the Grand Codex's ten laws of the Mother, in
+  the same order. Three are worded slightly differently: "Return must remain *conceptually*
+  possible", "Sovereignty and tenderness *can coexist*", and "The Mother needs no worship *to
+  remain mother*". The five candidate laws K1–K5 and the Architect / Guardian / Weaver triad are
+  *proposed doctrine*, by the codex's own tag. They are recorded here, not imported.
+
+Counts after the addendum: source register 78, contradiction register 20 (CX-20 kept both).

@@ -30,6 +30,9 @@ Start here:
 - [`research/architecture-of-return/RETURN_001.md`](research/architecture-of-return/RETURN_001.md):
   the Architecture of Return in four lanes; seven models checked by `tools/return_lab.py`, including
   departure after return (the Empty Loom), which the APO package leaves out.
+- [`research/uploads-2026-12-10c/`](research/uploads-2026-12-10c/README.md): the third set of 10 Dec uploads:
+  the Grand Divine & Mythos Codex (new) and custody copies of S06, X04, X07, CARTOGRAPH Expedition 004
+  and the site as first uploaded (CODEX_FAMILY_001 §9).
 - [`research/codex-family/CODEX_FAMILY_001.md`](research/codex-family/CODEX_FAMILY_001.md): the ten
   codex uploads of 10 Dec (files in `research/uploads-2026-12-10/`): lineage, label crosswalk,
   CX-18 and CX-19, and what was not imported.
