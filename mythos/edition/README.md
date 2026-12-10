@@ -3,7 +3,8 @@
 - `OMNIS_Mythos/`: the standalone site. Open `index.html` through any static file server (the library is fetched from `library.json`).
 - `OMNIS_Mythos.zip`: the same folder, zipped.
 - `OMNIS_Mythos.md`: the front page and the Consolidated Edition as one Markdown file.
-- `CONSOLIDATED_EDITION.md`: the edition, second printing (10 Dec 2026, evening).
+- `CONSOLIDATED_EDITION.md`: the edition, third printing (10 Dec 2026, late evening).
+- `CONSOLIDATED_EDITION_second_printing.md`: the evening printing, unchanged.
 - `CONSOLIDATED_EDITION_first_printing.md`: the morning printing, unchanged.
 
 Built from the steward's uploaded site of 10 Dec. Changes: `kb.js` from `observatory/` (rebuild it with

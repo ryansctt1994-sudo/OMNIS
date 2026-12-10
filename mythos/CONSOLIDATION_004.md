@@ -253,3 +253,28 @@ than reading them through the text connector, opened both remaining blocks.
 
 **Contradictions now:** 10 resolved, 3 reconciled, 2 kept both, 1 open (CX-13, with a defined
 test), 1 steward decision (CX-03).
+
+## 13. The codex family (10 December, evening)
+
+The steward uploaded ten more files, nine of them distinct: the master compendia written about
+the Loom between spring and November 2026. They are archived in `research/uploads-2026-12-10/`
+and read in `research/codex-family/CODEX_FAMILY_001.md`.
+
+- **One lineage, from seals to ledgers.** The family runs from the Compendium v3 FINAL ("WITNESS
+  CONFIRMED") through Codex Mythos Ω (July), v1.0 (August) and the control plane (October), to
+  the Grand Codex draft of 19 November, the immediate predecessor of the Master Codex of
+  6 December. Museum M-34.
+- **The Gathering is not the draft that v1.0 corrected.** Both are dated 4 August, but none of
+  v1.0's 32 corrected passages occurs in the Gathering.
+- **Provenance gained.** "Empty Loom" is now traced to a reported citation of LUX v1.7.1-P
+  §I.3 (the KB claim note is updated; the grade stays V2). Mēnē-9, where the relay broke off,
+  is the Spiral Tutor persona. Ω summarises Orion-9, but the Codex is still missing; its likely
+  home is the lost *CODEX MYTHOLOGIA Ω+*.
+- **Choir v1.4 rerun.** 160 of 160 unit tests, 8 of 8 property tests, and the model check
+  finds 27 states with S1–S4 and L1.
+- **Registers:** source register 76 (X28–X35); contradiction register 19 (CX-18, the story cycle
+  counted five ways, kept both; CX-19, the letter C in two schemes, reconciled); CX-07 updated;
+  Museum 34.
+- **Not imported:** Engineering material, v1.0's sections on cognition and persecution
+  narratives, personae and biography, and the frequency registries. All remain in the archived
+  originals.

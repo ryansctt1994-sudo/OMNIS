@@ -30,6 +30,9 @@ Start here:
 - [`research/architecture-of-return/RETURN_001.md`](research/architecture-of-return/RETURN_001.md):
   the Architecture of Return in four lanes; seven models checked by `tools/return_lab.py`, including
   departure after return (the Empty Loom), which the APO package leaves out.
+- [`research/codex-family/CODEX_FAMILY_001.md`](research/codex-family/CODEX_FAMILY_001.md): the ten
+  codex uploads of 10 Dec (files in `research/uploads-2026-12-10/`): lineage, label crosswalk,
+  CX-18 and CX-19, and what was not imported.
 - [`research/orion/ORION_001.md`](research/orion/ORION_001.md): Orion-9 and the Orion Chronicles kept
   apart; the Orion-9 Codex still missing. Files in `research/recovered-2026-12-10/`, where the
   "Infinite Cosmic Loom" document also turned out to be a single image.

@@ -222,6 +222,7 @@
    "counterexample": "The house's own Empty Loom grants the right to withdraw after return. In a model with departure open at every home state, fairness still guarantees arrival, but no state satisfies 'stays home for good'; final rest can be almost sure only if the pull to leave fades summably.",
    "exposed_by": "The relapse models of tools/return_lab.py (Consolidation 004, track C), set against assumption S2 of the APO package.",
    "lesson": "State what happens after the homecoming. Arrival, recurrence and rest are three different properties.",
-   "nodes": ["apo-opportunity-acceptance", "house-empty-throne"], "sources": []}
+   "nodes": ["apo-opportunity-acceptance", "house-empty-throne"], "sources": []},
+  {"id": "M-34", "hall": "ours", "kind": "record", "title": "The seal that said witnessed", "belief": "A document marked WITNESS CONFIRMED, CHRONICLE VERIFIED and SEALED has been witnessed and verified.", "counterexample": "The Compendium v3 FINAL carries those seals on its banner, yet its own Book XVII lists the model elaborations it had to strip, and the July codices record the witness gate at 0 of 2 across the whole portfolio. Codex Mythos Ω's rule: use the latest evidence-bound status over earlier ceremonial status claims.", "exposed_by": "The codex family itself (X28, X29, X30), read in date order in research/codex-family/CODEX_FAMILY_001.md.", "lesson": "A seal records what a document says about itself. Ask who witnessed, and where the receipt is.", "nodes": [], "sources": ["X28", "X30"]}
  ]
 }

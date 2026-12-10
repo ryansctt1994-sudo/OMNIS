@@ -1,12 +1,12 @@
 # The Consolidated Edition
 
-**OMNIS Mythos, as it stands on 10 December 2026 (second printing, evening).** Status: proposed, unratified (W0, O0). This is an editorial consolidation, not canon: nothing here is canonical until the steward ratifies it.
+**OMNIS Mythos, as it stands on 10 December 2026 (third printing, late evening).** Status: proposed, unratified (W0, O0). This is an editorial consolidation, not canon: nothing here is canonical until the steward ratifies it.
 
-It brings together the reports in this library: the Discovery Sweep, five expeditions, five consolidations, four findings, the three SOPHIA–LOGOS expeditions, Master Codex R1, the recovered research, and the three studies of 10 December (the L1 preregistration, the Architecture of Return and Orion 001). Where a later report corrected an earlier one, the later reading is given here and the correction is named. Every original stays unchanged in the library, because the charter says corrections are appended, never overwritten.
+It brings together the reports in this library: the Discovery Sweep, five expeditions, five consolidations, four findings, the three SOPHIA–LOGOS expeditions, Master Codex R1, the recovered research, the three studies of 10 December (the L1 preregistration, the Architecture of Return and Orion 001), and the codex family: the master compendia from spring to November 2026 (Codex Family 001). Where a later report corrected an earlier one, the later reading is given here and the correction is named. Every original stays unchanged in the library, because the charter says corrections are appended, never overwritten.
 
 This edition is the record: what was found, checked and corrected. The philosophical synthesis that the record supports has its own document, [The Living Atlas of Existence](SYNTHESIS.md). It covers the five architectures of existence, the comparative traditions, the recurring archetypes, the twelve mysteries and the Great Work.
 
-The first printing of this edition, made the same morning, is on the Archive shelf unchanged. What changed since it is listed at the end, under *Changes in the second printing*.
+The first and second printings of this edition, made earlier the same day, are on the Archive shelf unchanged. What changed in each is listed at the end.
 
 ## In one page
 
@@ -21,9 +21,9 @@ The first printing of this edition, made the same morning, is on the Archive she
 - **What is built.**
   - A knowledge base of 140 subjects, 223 lane-tagged threads and 355 claims across 15 realms.
   - Nine instruments.
-  - A Counterexample Museum of 33 exhibits in six halls, one of them for the project's own errors.
-  - A 68-entry source register, and a 17-item contradiction register.
-  - 116 automated tests, all passing.
+  - A Counterexample Museum of 34 exhibits in six halls, one of them for the project's own errors.
+  - A 76-entry source register, and a 19-item contradiction register.
+  - 121 automated tests, all passing.
 - **What was reproduced, not just cited.**
   - The APO formal models: 76,440 self-test agreements, all 24 results passing, output byte-identical.
   - The Loom continuity kernel's 94 tests.
@@ -262,6 +262,15 @@ Simulated power at this size is 0.58 for a moderate effect and 0.87 for a large 
 - *The Orion Chronicles* is a 16-page design document for an online game, built on the TGS:ATE philosophy.
 - Its no-death design is the house's open table, AG EF home, in game form.
 
+**The codex family (CODEX_FAMILY_001).** Nine more house texts arrived: the master compendia from spring to November 2026, the predecessors of the 6 December Master Codex and R1. They add provenance, not evidence:
+
+- **One lineage, from seals to ledgers.** The spring Compendium is stamped "WITNESS CONFIRMED"; by July the same corpus records its witness gate at 0 of 2, with a rule to prefer the latest evidence-bound status (Museum M-34).
+- **Six label schemes, one rule.** Every text separates meaning from evidence, each with its own labels. A crosswalk maps them to the four lanes; one letter, C, means opposite things in two of them (CX-19).
+- **"Empty Loom" traced.** The 19 November Grand Codex quotes the four sacred symbols from LUX v1.7.1-P, Empty Loom included, and defines it as the right of the mythology and its keeper to cease. That draft also ends its story cycle there, "deliberately anti-final": the third horn of the trilemma of return, *hope left open*, chosen before the model checker existed.
+- **Mēnē-9**, where the relay broke off, is the Spiral Tutor: "teaching which removes choice produces compliance rather than comprehension".
+- **The Choir v1.4**, nested in the October control plane, was rerun here: 160 of 160 tests, 8 of 8 property tests, and 27 states in the Fall/Return model check with every safety property holding and restoration always reachable.
+
+
 ## 7. Corrections the project made to itself
 
 These are kept because they are the evidence that the discipline works.
@@ -275,6 +284,7 @@ These are kept because they are the evidence that the discipline works.
 7. **Four V5 grades** (Consolidation 004). Grok's staged audit challenged the only four V5 grades in the ancient-technology branch. On the records each fails on independence, not on truth: one dataset read twice, one author in two papers, a trade source counted again, two claims graded as one. As owner, this branch withdrew all four and proposed V4 or a split, each with a route back. Final grades wait for an independent auditor (Museum M-32).
 8. **The "Infinite Cosmic Loom" document** (Consolidation 004). It was long listed as the best candidate for the lost Loom baseline. Downloaded at last, it holds a single AI-generated image and no text. The connector's empty reads were accurate.
 9. **Track C's communal table.** A draft of RETURN_001 conflated "one stay is final" with "eventual final rest". Corrected before commit: each creature comes to rest almost surely; the shrinking product applies only to everyone resting at once.
+10. **The Gathering is not the draft v1.0 corrected** (Codex Family 001). Same day, same kind of title, and the first guess was that it was the v0.1 the Master Codex v1.0 supersedes. A check found none of v1.0's 32 corrected passages in it. The corrected draft is still not in hand.
 
 ## 8. Contradictions: where each stands
 
@@ -299,10 +309,12 @@ A contradiction is resolved only by evidence or by an explicit decision. Both re
 | CX-15 | Which Book of Errors? | Resolved as a variant question. The Markdown holds Parables I–III, the PDF Parable I only, and no located copy writes IV or V. The steward still confirms the reference label. |
 | CX-16 | 27 or 39 ancient-technology records? | Resolved: all 39 imported |
 | CX-17 | 103 audited creatures, or a 225-record atlas? | **Reconciled.** One atlas at two depths: all 103 are in checkpoint 004 with 0 mismatches; 122 OMN records await audit. |
+| CX-18 | How many movements in the house story? | **Kept both.** 15 steps (Gathering), 11 movements (Grand Codex), 9 (6 Dec Codex), 7 (Divine Codex), and the separate 10-stage Lux Ordo sequence. No supersession links them. |
+| CX-19 | The letter C in two label schemes | Reconciled: namespaced (Ω:C is a fact about a file, G:C is invented story) |
 
 *Note on CX-15:* the register's own resolution text still says the PDF "should be checked for Parables IV and V". Consolidation 004 checked it: it holds neither. The register text is the stale one; this table gives the current state.
 
-**In sum:** 10 resolved, 3 reconciled, 2 kept both, 1 open (CX-13), 1 waiting on the steward (CX-03).
+**In sum:** 10 resolved, 4 reconciled, 3 kept both, 1 open (CX-13), 1 waiting on the steward (CX-03). CX-07 also gained three more counts from the codex family.
 
 ## 9. The recovered sources
 
@@ -320,11 +332,16 @@ A contradiction is resolved only by evidence or by an explicit decision. Both re
 | Orion-9 briefing and "The Final Word on Orion-9" | Archived byte-exact from Drive (`research/recovered-2026-12-10/`) and read (ORION_001). |
 | The Orion Chronicles | Archived from Dropbox. A game design document, distinct from Orion-9. |
 | "Infinite Cosmic Loom" document | Archived as exported: one image, no text. |
+| The codex family (X28–X35) | Nine files archived byte-exact in `research/uploads-2026-12-10/`: Compendium v3 FINAL, Codex Mythos and Codex Mythos Ω, the Gathering v0.1, the Master Mythos/Logos Codex v1.0 (S01, same size as the Dropbox copy), the control plane v2.4 (manifest 46 of 46), the Grand Codex draft of 19 Nov, and two short PDFs. Engineering, personal and frequency material stays in the originals, not the knowledge base. |
 | SOPHIA–LOGOS SL-001 to SL-003 | Archived byte-identical to their uploads |
 | Grand Consolidation relay | Archived as received. It arrived truncated at "MĒNĒ-9". |
 | CARTOGRAPH Convergence 001 and Expeditions 004 and 005 | Custody checked by SHA-256, member for member. These are custody checks, not truth checks. |
 
-**Not recovered:** the Orion-9 Codex. It is on neither Drive nor Dropbox, under any of the names searched, and most likely lived only in the Gemini conversation.
+**Not recovered:**
+
+- the Orion-9 Codex. It is on neither Drive nor Dropbox. Codex Mythos Ω summarises it, and the Gathering places Orion-9 inside *CODEX MYTHOLOGIA Ω+*, so that lost compendium, or the Gemini conversation, is its most likely home;
+- *CODEX MYTHOLOGIA Ω+* itself, described as Books I–XXIV;
+- the August draft that the Master Mythos/Logos Codex v1.0 corrected.
 
 ## 10. Decisions waiting for the steward
 
@@ -345,6 +362,9 @@ These are gathered from all consolidations, with answered ones removed.
 11. **Non-implication lists:** put them on every thread, as Divine Loom does, not only on `parallel`?
 12. **The relay:** if anything followed "MĒNĒ-9", send it.
 13. **CARTOGRAPH import:** approve the pending gates before anything is merged.
+14. **The story cycle (CX-18):** keep all five tellings, or name one as the house line of record?
+15. **CODEX MYTHOLOGIA Ω+:** is there a copy anywhere? It is the best lead for the Orion-9 Codex.
+16. **The Grand Codex's own docket (D1–D8):** canon, the Fourth, whether the Demiurge can be seated, the family register, the August 6 chronology, the Weaver's Son variant, dissent at the Table, and the v1.7 clauses. Carried forward unchanged.
 
 ## 11. What comes next
 
@@ -375,3 +395,11 @@ This edition and the library around it were made by combining and pruning, witho
 - §10 is rebuilt: six questions answered, six added.
 - Counts: Museum 33 exhibits, register 68 sources, 116 tests.
 
+### Changes in the third printing
+
+- §6 adds the codex family: nine house texts from spring to November 2026, read in date order.
+- §7 adds one correction: the Gathering is not the draft v1.0 corrected.
+- §8 adds CX-18 (kept both) and CX-19 (reconciled), and updates CX-07.
+- §9 adds the codex family and lists two more texts not recovered.
+- §10 adds three decisions.
+- Counts: Museum 34 exhibits, register 76 sources, 19 contradictions, 121 tests.

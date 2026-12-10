@@ -905,5 +905,58 @@ class Recovered20261210(unittest.TestCase):
         self.assertIn("The Orion-9 Codex is still missing", doc)
 
 
+class CodexFamily20261210(unittest.TestCase):
+    ROOT = Path(__file__).resolve().parents[1]
+
+    def _load(self, rel):
+        return json.loads((self.ROOT / rel).read_text(encoding="utf-8"))
+
+    def test_hashes_match_the_readme(self):
+        import hashlib
+        base = self.ROOT / "research/uploads-2026-12-10"
+        readme = (base / "README.md").read_text(encoding="utf-8")
+        files = [p for p in base.iterdir() if p.is_file() and p.name != "README.md"]
+        self.assertEqual(len(files), 9)
+        for p in files:
+            self.assertIn(hashlib.sha256(p.read_bytes()).hexdigest(), readme, p.name)
+
+    def test_control_plane_manifest_verifies(self):
+        import hashlib, io, zipfile
+        z = zipfile.ZipFile(self.ROOT / "research/uploads-2026-12-10/MYTHOS_LOGOS_PRAXIS_CONTROL_PLANE_v2.4_CHOIR_INTEGRATED.zip")
+        pre = "MYTHOS_LOGOS_PRAXIS_CONTROL_PLANE_v2.4/"
+        lines = z.read(pre + "MANIFEST.sha256").decode().split("\n")
+        rows = [l.split(None, 1) for l in lines if l.strip()]
+        self.assertEqual(len(rows), 46)
+        for h, name in rows:
+            self.assertEqual(hashlib.sha256(z.read(pre + name.strip())).hexdigest(), h, name)
+
+    def test_gathering_is_not_the_draft_v1_corrected(self):
+        g = (self.ROOT / "research/uploads-2026-12-10/GRAND_MASTER_MYTHOS_CODEX_GATHERING_v0.1_2026-08-04.md").read_text(encoding="utf-8")
+        for w in ("Maat", "Philadelphia", "Highjump", "Pauli", "Cahokia"):
+            self.assertNotIn(w, g)
+
+    def test_registers(self):
+        reg = {s["id"]: s for s in self._load("kb/sources/source_register.json")["sources"]}
+        self.assertEqual(len(reg), 76)
+        for i in range(28, 36):
+            self.assertIn("CODEX_FAMILY_001", reg[f"X{i}"]["omnis_read"])
+        cx = {x["id"]: x for x in self._load("kb/sources/contradictions.json")["items"]}
+        self.assertEqual((cx["CX-18"]["status"], cx["CX-19"]["status"]), ("kept-both", "reconciled"))
+        self.assertIn("eighteen", cx["CX-07"]["update_2026_12_10c"])
+        museum = {e["id"]: e for e in self._load("kb/sources/museum.json")["exhibits"]}
+        self.assertEqual(museum["M-34"]["hall"], "ours")
+        kb = self._load("kb/omnis_kb.json")
+        lux = [n for n in kb["nodes"] if n["id"] == "lux-ordo"][0]
+        c = [c for c in lux["claims"] if "Empty Loom" in c["text"]][0]
+        self.assertEqual(c["v"], "V2")                      # unchanged grade
+        self.assertIn("X33", c["update_2026_12_10"])
+
+    def test_arithmetic_of_v1_corrections(self):
+        self.assertAlmostEqual(670 / 265, 2.53, places=2)
+        self.assertAlmostEqual(670 / 65, 10.3, places=1)
+        self.assertEqual(19 / 4, 4.75)
+        self.assertEqual(len(range(0, 6)), 6)
+
+
 if __name__ == "__main__":
     unittest.main()
