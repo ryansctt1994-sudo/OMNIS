@@ -39,6 +39,9 @@ Start here:
 - [`canon/THE_NINE_MOVEMENTS.md`](canon/THE_NINE_MOVEMENTS.md): the house story told in full along the line of
   record, nine movements from the First Silence to the Open Horizon (about 20,000 words). House mythology,
   speculation lane, unratified; an afterword separates borrowings, house elements and what is new.
+- [`canon/CANON_REGISTRY_CROSSWALK_001.md`](canon/CANON_REGISTRY_CROSSWALK_001.md): the steward's canon registry
+  (10 Dec) mapped onto this library. Its labels and the four lanes are separate axes; the Seven Symbols (canon) and
+  the v5.1 baseline (steward-approved) replace two Line of Record choices. Applied by `tools/apply_canon_registry_001.py`.
 - [`research/uploads-2026-12-10c/`](research/uploads-2026-12-10c/README.md): the third set of 10 Dec uploads:
   the Grand Divine & Mythos Codex (new) and custody copies of S06, X04, X07, CARTOGRAPH Expedition 004
   and the site as first uploaded (CODEX_FAMILY_001 §9).

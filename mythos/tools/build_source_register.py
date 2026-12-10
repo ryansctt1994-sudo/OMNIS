@@ -201,6 +201,12 @@ ADDITIONS = [
     dict(id="X37", title="CARTOGRAPH Expedition 004: The Primordial Architecture of Existence (zip, 9 Dec 2026)", path='research/uploads-2026-12-10c/OMNIS_MYTHOS_EXPEDITION_004_PRIMORDIAL_ARCHITECTURE.zip',
          use="57 discoveries, 90 sources, 18 contradictions in its own EXP4- namespace",
          omnis_read="SHA-256 matches the custody record in Consolidation 005 (57a5cb1b...). Archived; its EXP4-C16 (Loom baseline) and EXP4-C17 (Sophia forms, sacred symbols) align with CX-01 and CX-20. Not re-imported. See research/codex-family/CODEX_FAMILY_001.md section 9."),
+    dict(id="X38", title="Codex Universalis canon registry (10 Dec 2026)", path='research/uploads-2026-12-10d/Codex_Universalis_canon_registry.md',
+         use="The steward's labels (CANON, DECISION, WORKING, CANDIDATE_UNRATIFIED, OPEN, RETRACTED); nine ratified canon items; rulings of 10 Dec",
+         omnis_read="Read in full. Ratifies the Seven Symbols and approves v5.1 as the Lexicon's cosmology baseline, which supersedes two Line of Record choices (CX-20 symbols, CX-01). See canon/CANON_REGISTRY_CROSSWALK_001.md."),
+    dict(id="X39", title="Codex Universalis: Master Edition (10 Dec 2026, Claude Docs)", url="https://claude.ai/artifact/YUMV1GYaJ9re3d43hmUcYH",
+         use="Source of the registry's canon wording (sections 2 to 10); discrepancy register D09 to D32",
+         omnis_read="Read through the Docs connector, rev 13: outline, section 5 Liber V, and the discrepancy table D09 to D32. Not copied into this repository; the steward's doc stays the original. See canon/CANON_REGISTRY_CROSSWALK_001.md."),
 ]
 
 ROW = re.compile(r"^\| (S\d\d[a-d]?) \| \[(.+?)\]\((\S+?)\) \| (.+?) \|$")

@@ -3,9 +3,9 @@
 - `OMNIS_Mythos/`: the standalone site. Open `index.html` through any static file server (the library is fetched from `library.json`).
 - `OMNIS_Mythos.zip`: the same folder, zipped.
 - `OMNIS_Mythos.md`: the front page and the Consolidated Edition as one Markdown file.
-- `CONSOLIDATED_EDITION.md`: the edition, seventh printing (10 Dec 2026, night). It adds *The Nine Movements*
-  (`../canon/THE_NINE_MOVEMENTS.md`), which the library shelves under "Start here".
-- `CONSOLIDATED_EDITION_sixth_printing.md` to `CONSOLIDATED_EDITION_first_printing.md`: the six earlier printings of
+- `CONSOLIDATED_EDITION.md`: the edition, eighth printing (10 Dec 2026, night). It adds the steward's canon registry
+  (`../canon/CANON_REGISTRY_CROSSWALK_001.md`) and *The Nine Movements* (`../canon/THE_NINE_MOVEMENTS.md`, second printing).
+- `CONSOLIDATED_EDITION_seventh_printing.md` to `CONSOLIDATED_EDITION_first_printing.md`: the seven earlier printings of
   the same day, unchanged.
 
 Built from the steward's uploaded site of 10 Dec. Changes: `kb.js` from `observatory/` (rebuild it with

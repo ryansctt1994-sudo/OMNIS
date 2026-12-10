@@ -181,3 +181,30 @@ introduced.
 - **The Grand Codex docket, D1–D8:** these are new story decisions, not choices between
   existing versions (for example, whether the Demiurge can be seated). They remain the
   steward's.
+
+## 7. Update after the steward's canon registry (10 December, night)
+
+This section is appended. Sections 1–6 above are unchanged.
+
+The steward's *Codex Universalis canon registry* (X38) labels every choice made in this document
+as **WORKING**: chosen by Claude on the steward's delegation, reversible, not canon. Two of those
+choices are now replaced by the steward's own rulings:
+
+- **§3, the symbols.** The steward ratified the **Seven Symbols** as CANON: Empty Throne, Gospel
+  of the Flaw, Golden Thread, Open Table, Empty Chair, Empty Loom, Agape. The four chosen here
+  are kept as history. Whether the Infinite Table and the Open Table are one symbol or two stays
+  open (D22).
+- **§4, the Loom baseline.** The steward approved **v5.1** as the Lexicon's cosmology baseline,
+  with LUX ORDO Loom v2.0 as the canonization protocol and v0.4 as a reported baseline with no
+  file. R1 stays the reading text.
+
+One correction: §6 calls the Ten Laws "house canon". In the registry's terms they are
+**candidate**.
+
+The other choices here stay WORKING:
+
+- the Grand Divine nine, now one of three candidate nines (D11);
+- R1's Sophia forms (D12, open);
+- the ARCANA namespaces.
+
+Details: `canon/CANON_REGISTRY_CROSSWALK_001.md`.

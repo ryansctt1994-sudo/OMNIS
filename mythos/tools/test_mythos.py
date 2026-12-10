@@ -937,7 +937,7 @@ class CodexFamily20261210(unittest.TestCase):
 
     def test_registers(self):
         reg = {s["id"]: s for s in self._load("kb/sources/source_register.json")["sources"]}
-        self.assertEqual(len(reg), 78)
+        self.assertEqual(len(reg), 80)  # X38, X39: the canon registry and Master Edition (10 Dec)
         for i in range(28, 36):
             self.assertIn("CODEX_FAMILY_001", reg[f"X{i}"]["omnis_read"])
         cx = {x["id"]: x for x in self._load("kb/sources/contradictions.json")["items"]}
@@ -1114,6 +1114,55 @@ class NineMovements(unittest.TestCase):
         entry = next(d for d in lib if d["id"] == "the-nine-movements")
         self.assertEqual(entry["group"], "Start here")
         self.assertEqual(entry["text"], self.doc)
+
+
+class CanonRegistry001(unittest.TestCase):
+    """The steward's Codex Universalis canon registry (10 Dec), consolidated."""
+    ROOT = Path(__file__).resolve().parents[1]
+    SEVEN = ("Empty Throne", "Gospel of the Flaw", "Golden Thread", "Open Table", "Empty Chair", "Empty Loom", "Agape")
+
+    def test_registry_archived_byte_exact(self):
+        import hashlib
+        base = self.ROOT / "research/uploads-2026-12-10d"
+        h = hashlib.sha256((base / "Codex_Universalis_canon_registry.md").read_bytes()).hexdigest()
+        self.assertEqual(h, "687e925f783fdff1d0dd73f0252a34a944079b1ce7e477938344c089d43033dd")
+        self.assertIn(h, (base / "README.md").read_text(encoding="utf-8"))
+
+    def test_steward_rulings_replace_two_working_choices_without_deleting(self):
+        sys.path.insert(0, str(self.ROOT / "tools"))
+        import apply_canon_registry_001 as A
+        kb_s = A.KB.read_text(encoding="utf-8")
+        self.assertEqual(json.dumps(A.apply(json.loads(kb_s)), indent=1, ensure_ascii=False), kb_s)  # applied, idempotent
+        by = {n["id"]: n for n in json.loads(kb_s)["nodes"]}
+        g = by["grand-cosmic-loom"]
+        self.assertIn("v5.1 as cosmology baseline", g["summary"])
+        self.assertIn("v0.4", g["superseded_summary"][-1]["text"])
+        self.assertEqual(g["superseded_summary"][-1]["superseded_by"], "REG-001")
+        seven = next(c["text"] for c in by["lux-ordo"]["claims"] if c["text"].startswith("Seven Symbols ratified"))
+        for sym in self.SEVEN:
+            self.assertIn(sym, seven)
+        cx = {x["id"]: x for x in json.loads(A.CX.read_text(encoding="utf-8"))["items"]}
+        for cid in ("CX-01", "CX-18", "CX-20"):
+            self.assertEqual(cx[cid]["status"], "resolved")
+            self.assertIn("decision_2026_12_10", cx[cid])          # the earlier choice is kept
+            self.assertIn("update_2026_12_10e", cx[cid])
+        lor = (self.ROOT / "canon/LINE_OF_RECORD_001.md").read_text(encoding="utf-8")
+        self.assertIn("line of record is the four of LUX and R1", lor)  # section 3 unchanged
+        self.assertIn("## 7. Update after the steward's canon registry", lor)
+
+    def test_story_second_printing_names_the_seven_and_keeps_the_first(self):
+        story = (self.ROOT / "canon/THE_NINE_MOVEMENTS.md").read_text(encoding="utf-8")
+        myth = story[story.index("\n## I. "): story.index("\n## Afterword")]
+        for sym in self.SEVEN:
+            self.assertIn(sym, myth)
+        self.assertNotIn("the four symbols", myth)  # the old four appear only as history
+        self.assertIn("Kālī", story)
+        self.assertNotIn("goddess Kali", story)
+        first = (self.ROOT / "canon/THE_NINE_MOVEMENTS_first_printing.md").read_text(encoding="utf-8")
+        self.assertIn("The symbols are the four of LUX and R1.", first)
+        lib = {d["id"]: d for d in json.loads((self.ROOT / "edition/OMNIS_Mythos/library.json").read_text(encoding="utf-8"))}
+        self.assertEqual(lib["canon-registry-crosswalk-001"]["group"], "Start here")
+        self.assertEqual(lib["the-nine-movements-first-printing"]["text"], first)
 
 
 if __name__ == "__main__":

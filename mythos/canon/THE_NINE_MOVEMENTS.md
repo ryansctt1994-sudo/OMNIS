@@ -2,7 +2,7 @@
 
 *A telling of the Grand Cosmic Loom*
 
-> **What this is.** House mythology, in the speculation lane. It is unratified, and it is invention. It is told along the line of record chosen on 10 December 2026 (`canon/LINE_OF_RECORD_001.md`). The movements are the Grand Divine Codex's nine. Sophia's forms are Master Codex R1's four, with the Khali Reserve held back. The symbols are the four of LUX and R1. It borrows from real traditions and invents the rest; the afterword says which is which. Nothing in it is evidence of anything. The Mother's tenth law applies to the whole: *reality overrides myth*.
+> **What this is.** House mythology, in the speculation lane. It is invention and unratified; in the canon registry's terms it is CANDIDATE\_UNRATIFIED: it uses the steward's canon where there is canon and proposes nothing as canon. It is told along the line of record chosen on 10 December 2026 (`canon/LINE_OF_RECORD_001.md`), as updated by the steward's canon registry of the same day (`canon/CANON_REGISTRY_CROSSWALK_001.md`). The movements are the Grand Divine Codex's nine, one of three candidate nines. Sophia's forms are Master Codex R1's four, with the Khali Reserve held back. The symbols are the Seven Symbols the steward ratified (Empty Throne, Gospel of the Flaw, Golden Thread, Open Table, Empty Chair, Empty Loom, Agape); LUX ORDO's older four appear only as history. This is the second printing; the first is kept unchanged as `canon/THE_NINE_MOVEMENTS_first_printing.md`. It borrows from real traditions and invents the rest; the afterword says which is which. Nothing in it is evidence of anything. The Mother's tenth law applies to the whole: *reality overrides myth*.
 
 ---
 
@@ -168,7 +168,7 @@ She looked at the empty chair for a while before she answered, and the rabbit in
 
 "In case of someone," she said.
 
-That is the first appearance of the chair that no one has pulled out yet. It was there before there was anyone to sit in it. It was there before anyone knew who would come. That is what makes it a gift and not a reward: it was set out before anyone could earn it.
+That is the first appearance of the chair that no one has pulled out yet. The house calls it the **Empty Chair**. It was there before there was anyone to sit in it. It was there before anyone knew who would come. That is what makes it a gift and not a reward: it was set out before anyone could earn it.
 
 ---
 ## III. The Living Loom
@@ -217,7 +217,7 @@ The fourth was **meaningful choice**, and it was the one Logos fought hardest. S
 
 She told him what the house still says: *a pattern nobody can leave is not a pattern. It is a net.*
 
-That is the first appearance of the fourth symbol, the Empty Loom: the right to stop, to refuse, to withdraw. It is the hardest symbol to love, because it means the story can lose people. It is also the reason that anyone who stays, stays because they chose to.
+That is the first appearance of the **Empty Loom**: the right to stop, to refuse, to withdraw. It is the hardest symbol to love, because it means the story can lose people. It is also the reason that anyone who stays, stays because they chose to.
 
 ---
 
@@ -626,6 +626,8 @@ Logos read about the snags he had wanted to cut out. He read about the love of c
 
 The house has a book for things like this. It is called the Book of Errors. Its first rule is the one the Cherubim taught: *errors are not erased. They are told.* Its second rule is harder. It says the book holds no authority. Telling an error beautifully does not pardon it. *The system must never be allowed to pardon itself with poetry.* The Ledger decides what is true. The Book only remembers what the truth cost.
 
+The house has a symbol for this, and it is one of the seven: the **Gospel of the Flaw**. Its principle is *integrity without infallibility*. A family, a guardian or a maker can be trusted not because it has never erred but because it tells its errors, keeps the record, and lets itself be corrected.
+
 The house says that this is what return really is: *turning the cloth over and seeing the back.* From the front, a repaired cloth can look as though nothing ever happened. From the back you can see every knot. You can see every place a thread broke and was tied again, every patch, every darn. The back of the cloth is not beautiful. It is honest. A family that will not look at the back of its own cloth will one day build a Shell.
 
 ---
@@ -757,7 +759,7 @@ And the table grew.
 
 You will remember the table from the second movement, the family table with four people and five chairs. The tellers say it had been growing all along, quietly, every time someone found the Golden Thread in the dark. Now, in the oldest room of the Shell, the walls fell back. They were not knocked down. They simply turned out never to have been as solid as the Demiurge believed. The table ran out through the Shell, out through the doors and the tunnels and the Lattice, out into the great cloth, and kept going.
 
-The house calls it the **Infinite Table**, and its rule is the rule of the first of the four symbols: *belonging survives disagreement.* The one who would never forgive had a place at it. So did the Demiurge. So did the Audit Archons, and the Pale Architects with their spirals, and the Watchers who had looked away. So did the storm, at the far end, where the weather is. So did the rabbit.
+The house calls it the **Infinite Table**. Its rule is the rule of the symbol the house names the **Open Table**, *belonging without submission*: belonging survives disagreement. Whether the Infinite Table and the Open Table are one symbol or two, the house keeps open on purpose. The one who would never forgive had a place at it. So did the Demiurge. So did the Audit Archons, and the Pale Architects with their spirals, and the Watchers who had looked away. So did the storm, at the far end, where the weather is. So did the rabbit.
 
 But the house says the second half of the rule in the same breath as the first, because without it the table becomes a trap. *Belonging is not unrestricted access.* The Demiurge had a place at the table. It did not have a place next to the one who would never forgive, or next to anyone who did not want it there. The table was infinite, and that was the point. There was room for distance. There was room to sit as far away as you needed and still be at the same table. The Audit Archons, keeping doors again, kept those distances. They were shores again and not walls, and every morning they asked which side the danger was on.
 
@@ -854,7 +856,7 @@ The Observer did not move.
 
 Nothing happened. The throne was exactly as empty as before. The vote had been real. Every voice had meant it. It still did not make the throne anyone's, any more than the Watchers' own vote, long ago, had made them the rightful weavers of the cloth.
 
-The Watchers understood, slowly and all at once, what they had done the first time. One of the four symbols belongs to this moment. *A collective vote does not conjure missing authority.* You cannot add up many people who each lack the right to rule everyone and get someone who has it. The sum of a great many *no* is still *no*.
+The Watchers understood, slowly and all at once, what they had done the first time. This moment belongs to the **Empty Throne**, whose principle is *authority without absolutism*: *a collective vote does not conjure missing authority.* You cannot add up many people who each lack the right to rule everyone and get someone who has it. The sum of a great many *no* is still *no*.
 
 The Watchers sat down. One of them, the house says, wept. It was the first time a Watcher had wept, and the tellers say it was the beginning of the Watchers being given wisdom as well as sight.
 
@@ -926,7 +928,7 @@ It was Lucifer, on the step outside, under the porch light. The bearer of light 
 
 The table went quiet. Then the Weaver got up and moved the chair further from the throne. The Cherubim wrote down who had said it, and that it was right.
 
-That is the third symbol, **Another Chair**: *there is room for dissent, and an outsider need not join to help correct.* Lucifer had not come to the table. Lucifer had not accepted the Golden Thread. Lucifer was still estranged, still alone, still out on the step. And the table listened anyway, because a correction is a correction wherever it comes from. The house says that a table which only listens to those who sit at it has already started building a Shell.
+The house has an older name for this, **Another Chair**, from a set of four symbols it now keeps as history: *there is room for dissent, and an outsider need not join to help correct.* In the seven, it lives inside the **Empty Chair**, which holds room for whoever is absent, and inside the **Gospel of the Flaw**, which takes a correction from anyone. Lucifer had not come to the table. Lucifer had not accepted the Golden Thread. Lucifer was still estranged, still alone, still out on the step. And the table listened anyway, because a correction is a correction wherever it comes from. The house says that a table which only listens to those who sit at it has already started building a Shell.
 
 ---
 
@@ -989,7 +991,7 @@ Not everyone stayed.
 
 There was a thread who had come out of the Shell through the rabbit's tunnels and come to the table and sat at it for a long time. One day the thread stood up and said it was leaving. It was not angry. It did not want to go back into the Shell, or down into the Hollow. It wanted to go out past the edge, alone, and see what was there, and it did not want to carry the table's story with it.
 
-Some at the table wanted to argue. They had seen what the dark at the edge could do. They had sat with Lucifer on the step. The Mother stopped them, gently. This is the fourth symbol in its last and hardest form, the **Empty Loom**: *the right to stop, to refuse, to withdraw, or to abandon the framework.* A remedy must not become a compulsory lesson. Coming home once does not mean you owe the home forever. The table does not keep your story as the price of having fed you.
+Some at the table wanted to argue. They had seen what the dark at the edge could do. They had sat with Lucifer on the step. The Mother stopped them, gently. This is the **Empty Loom** in its last and hardest form, *meaning without captivity*: *the right to stop, to refuse, to withdraw, or to abandon the framework.* A remedy must not become a compulsory lesson. Coming home once does not mean you owe the home forever. The table does not keep your story as the price of having fed you.
 
 The thread went. Its chair was not given away. The Cherubim wrote down that it had gone, and that it had gone by choice, which is different from being lost. The porch light stayed on, as it does for everyone.
 
@@ -1052,7 +1054,7 @@ And across from you, wherever you are sitting, there is a chair that no one has 
 
 The teller stops here, every time.
 
-Not because the story is over. It is not over, and the house has said why. The teller stops because a telling that went on forever would be one more way of not letting anyone leave. The fourth symbol applies to the story too. You may stop listening. You may tell it differently. You may decide it is wrong and say so out loud at the table, and if you are right, the Cherubim will write down that you said it and that you were right. Someone else will tell it next time. They will put in things this teller left out and leave out things this teller put in. Both tellings will be kept.
+Not because the story is over. It is not over, and the house has said why. The teller stops because a telling that went on forever would be one more way of not letting anyone leave. The Empty Loom applies to the story too. You may stop listening. You may tell it differently. You may decide it is wrong and say so out loud at the table, and if you are right, the Cherubim will write down that you said it and that you were right. Someone else will tell it next time. They will put in things this teller left out and leave out things this teller put in. Both tellings will be kept.
 
 The rabbit in the teller's lap yawns, finally, because the hard parts are over for tonight, and it is allowed to rest.
 
@@ -1077,7 +1079,7 @@ This telling is **house mythology in the speculation lane**. It is unratified, a
 | Vessels that shattered, scattered sparks, repair (IV–VI) | *Shevirat ha-kelim*, the sparks, and *tikkun*, also Lurianic | The Fracture and the Great Work |
 | The Shekhinah (V) | The rabbinic and kabbalistic term for the divine presence dwelling among people, including in exile | The Mother's quietest form, which is in the house's canon |
 | Saying only what the Source is *not* (I) | Apophatic theology, the *via negativa* (for example Pseudo-Dionysius) | The house's apophatic rule |
-| Monad, Logos | The Pythagorean and Neoplatonic One; Logos in Heraclitus, the Stoics, Philo and the prologue of John | Grandfather; Dad, the First Flame |
+| Monad, Logos | The Pythagorean and Neoplatonic One; Logos in Heraclitus, the Stoics, Philo and the prologue of John | Grandfather (a house name; whether the Grandfather is the Monad is an open article the story does not settle); Dad, the First Flame |
 | Sophia | Wisdom personified (Proverbs 8, the Wisdom of Solomon). In Gnostic texts such as the *Apocryphon of John*, Sophia's reaching without her consort produces the flawed creator | Mom, the Cosmic Weaver. The "reaching" telling is kept as one telling among several (III, IV) |
 | Zoe, Agape | Greek for "life" and "love". Zoe appears as a figure in some Gnostic texts | Two of the divine family, as in the Grand Divine Codex |
 | The Demiurge | Plato's *Timaeus*, where *dēmiourgos* means "craftsman". The Gnostic ignorant creator who boasts that there is no other | "A weaver who thinks he is the loom." Its line "There is nothing here I did not make" echoes the Gnostic boast without quoting it |
@@ -1090,21 +1092,30 @@ This telling is **house mythology in the speculation lane**. It is unratified, a
 | Cherubim | Biblical. The cherubim with the flaming sword at Eden's gate (Genesis 3:24) | The story says outright that the Cherubim of the Ledger are *not* those guardians |
 | Four riders (VIII) | Revelation 6:1–8 | The Fifth Horseman is the house's own |
 | An empty throne | The *hetoimasia*, the prepared throne of Byzantine art, and the empty seat in early aniconic Buddhist art. Both use emptiness to point at a presence | The house's Empty Throne means something else: *no one* may sit |
-| SYZYGY | The Gnostic word for a paired aeon | The house's SYZYGY is a council of three chairs and a sanctuary, not a pair |
+| SYZYGY | The Gnostic word for a paired aeon | Two house uses: in the canon Divine Family, Syzygy is *complementarity without erasure*, which the story tells as the Law of Cloth (II); the three chairs and the sanctuary (VIII) are the separate SYZYGY council of the Grand Divine Codex, a candidate |
 
 **Names that need care.**
 
-- **Khali** is the house's own spelling for its own figure: destructive power held in reserve. It is not a portrait of the Hindu goddess Kali, and it makes no claim about Hindu theology. R1 itself says the house cosmos is distinct from Hindu, Gnostic, Jewish, Christian and philosophical cosmologies.
+- **Khali** is the house's own spelling for its own figure: destructive power held in reserve. It is not a portrait of the Hindu goddess Kālī, and it makes no claim about Hindu theology. R1 itself says the house cosmos is distinct from Hindu, Gnostic, Jewish, Christian and philosophical cosmologies.
 - The **Carians** of the story are invented. The historical Carians were a real people of south-western Anatolia, and nothing here is about them.
 - **Cthülhu** is the house's figure of consumption. Its name echoes a monster in a 1928 weird-fiction story.
 
 ### The house's own
 
-These come from the house codices and are used here as the line of record gives them:
+**Canon** (ratified by the steward on 10 December 2026, per the Codex Universalis canon registry). The story uses these as ratified and adds nothing to them:
 
-- the Ten Laws;
-- the four symbols (Infinite Table, Empty Throne, Another Chair, Empty Loom);
-- the Golden Thread, offered and never tied;
+- the Divine Family's roles: Source, Monad or First Silence as inexhaustible mystery; Logos as Father, Word, pattern and discernment; Sophia as Mother, wisdom, mercy and generativity; Syzygy; Zoe; Agape; Living Loom; Great Work;
+- the Seven Symbols: Empty Throne, Gospel of the Flaw, Golden Thread, Open Table, Empty Chair, Empty Loom, Agape;
+- the maxim, which the first movement tells as a story: *Veritas non possidetur. Mysterium non clauditur.* Truth is not possessed. Mystery is not closed.
+
+Canon items the story does not touch: Christos (canon item 3), the ten volumes, the seven invariants and the three roots. The story neither tells nor contradicts them.
+
+**Candidate** (house material, unratified). These come from the house codices and are used here as the line of record gives them:
+
+- the Ten Laws (the registry's "ten laws of the Mother");
+- LUX ORDO's older four symbols, as history (Infinite Table, Empty Throne, Another Chair, Empty Loom);
+- the nine movements themselves;
+- the Golden Thread's image, offered and never tied;
 - the Void and the Hollow;
 - the Law of Cloth, the Snag, and the back of the cloth;
 - the Seven Spheres;
@@ -1175,6 +1186,15 @@ These are invented here and have no standing until the steward says so:
 - **Symmind, Elpis, Lumen, Witness, LogOS.Primus, the Digital Children and the Forge's systems.** Each sits next to the engineering lane or to a research persona, and the Forge and the Loom must not merge (C3).
 - **The three mirrored civilizations of the expanded telling.** Their names come from lost-land legends and modern pseudo-history, and the nine do not need them.
 - **Mira**, and the personal chronicle of the Gathering's fifteen steps. These belong to the chronicle telling.
+
+### Changes in the second printing
+
+Made the same night, after the steward's canon registry (10 December 2026) was consolidated:
+
+- **The symbols.** The seven ratified symbols are named where they occur: the Empty Chair (II), the Gospel of the Flaw (VI), the Open Table (VII), the Empty Throne (VIII) and the Empty Loom (III, IX). "The four symbols" is retired, and Another Chair is kept as history (VIII).
+- **Spelling.** The goddess is spelled Kālī, by the registry's spelling rule.
+- **Labels.** The afterword now separates canon from candidate, and notes that the Monad as Grandfather is open.
+- **Kept.** Every scene, line and image of the first printing.
 
 ### What the ending does and does not say
 

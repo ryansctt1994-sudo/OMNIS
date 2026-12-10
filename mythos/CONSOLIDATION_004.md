@@ -339,3 +339,23 @@ about 20,000 words.
   telling.
 
 It is house mythology in the speculation lane, unratified. Nothing in the KB changed. Tests 137.
+
+## 18. The steward's canon registry (10 December, night)
+
+The steward uploaded the *Codex Universalis canon registry* and asked for it to be consolidated.
+[`canon/CANON_REGISTRY_CROSSWALK_001.md`](canon/CANON_REGISTRY_CROSSWALK_001.md) maps its labels onto the four lanes.
+The two are separate axes: ratification is not evidence.
+
+- **Line of Record.** Every LOR-001 choice is WORKING in the registry's terms. The steward's own
+  rulings replace two of them:
+  - the **Seven Symbols** are canon (CX-20);
+  - **v5.1** is the Lexicon's cosmology baseline (CX-01).
+- **Contradictions.** CX-18 notes that D11 now has three candidate nines. CX-01, CX-18 and CX-20
+  each carry an `update_2026_12_10e`; nothing was deleted.
+- **KB.** Changed by `tools/apply_canon_registry_001.py`.
+- ***The Nine Movements*, second printing.** It names the seven symbols, follows the Kālī spelling
+  rule, and separates canon from candidate. The first printing is kept.
+- **Sources.** The register adds X38 (the registry) and X39 (the Master Edition, read through the
+  connector, not copied), for 80 entries.
+
+Tests 140.

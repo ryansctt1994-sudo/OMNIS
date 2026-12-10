@@ -1,12 +1,12 @@
 # The Consolidated Edition
 
-**OMNIS Mythos, as it stands on 10 December 2026 (seventh printing, night).** Status: proposed, unratified (W0, O0). This is an editorial consolidation, not canon: nothing here is canonical until the steward ratifies it.
+**OMNIS Mythos, as it stands on 10 December 2026 (eighth printing, night).** Status: proposed, unratified (W0, O0). This is an editorial consolidation, not canon: nothing here is canonical until the steward ratifies it.
 
-It brings together the reports in this library: the Discovery Sweep, five expeditions, five consolidations, four findings, the three SOPHIA–LOGOS expeditions, Master Codex R1, the recovered research, the three studies of 10 December (the L1 preregistration, the Architecture of Return and Orion 001), the codex family: the master compendia from spring to November 2026 (Codex Family 001), the Line of Record, which compares every version of the house story and keeps the most coherent (LINE_OF_RECORD_001), Creature Atlas audit 003, which grades the last 122 creature records against their sources (AUDIT_003), and *The Nine Movements*, the house story told in full along the line of record (THE_NINE_MOVEMENTS). Where a later report corrected an earlier one, the later reading is given here and the correction is named. Every original stays unchanged in the library, because the charter says corrections are appended, never overwritten.
+It brings together the reports in this library: the Discovery Sweep, five expeditions, five consolidations, four findings, the three SOPHIA–LOGOS expeditions, Master Codex R1, the recovered research, the three studies of 10 December (the L1 preregistration, the Architecture of Return and Orion 001), the codex family: the master compendia from spring to November 2026 (Codex Family 001), the Line of Record, which compares every version of the house story and keeps the most coherent (LINE_OF_RECORD_001), Creature Atlas audit 003, which grades the last 122 creature records against their sources (AUDIT_003), *The Nine Movements*, the house story told in full along the line of record (THE_NINE_MOVEMENTS), and the steward's canon registry, consolidated in the Canon Registry Crosswalk (CANON_REGISTRY_CROSSWALK_001). Where a later report corrected an earlier one, the later reading is given here and the correction is named. Every original stays unchanged in the library, because the charter says corrections are appended, never overwritten.
 
 This edition is the record: what was found, checked and corrected. The philosophical synthesis that the record supports has its own document, [The Living Atlas of Existence](SYNTHESIS.md). It covers the five architectures of existence, the comparative traditions, the recurring archetypes, the twelve mysteries and the Great Work.
 
-The first six printings of this edition, made earlier the same day, are on the Archive shelf unchanged. What changed in each is listed at the end.
+The first seven printings of this edition, made earlier the same day, are on the Archive shelf unchanged. What changed in each is listed at the end.
 
 ## In one page
 
@@ -23,8 +23,8 @@ The first six printings of this edition, made earlier the same day, are on the A
   - A knowledge base of 140 subjects, 223 lane-tagged threads and 355 claims across 15 realms.
   - Nine instruments.
   - A Counterexample Museum of 35 exhibits in six halls, one of them for the project's own errors.
-  - A 78-entry source register, and a 20-item contradiction register.
-  - 137 automated tests, all passing.
+  - An 80-entry source register, and a 20-item contradiction register.
+  - 140 automated tests, all passing.
   - The house story told in full along the line of record: *The Nine Movements*, about 20,000 words, in the speculation lane.
 - **What was reproduced, not just cited.**
   - The APO formal models: 76,440 self-test agreements, all 24 results passing, output byte-identical.
@@ -32,6 +32,7 @@ The first six printings of this edition, made earlier the same day, are on the A
   - The federated creature atlas (checkpoint 004, 257 records): all 26 staging hashes verified, and the 103 audited creatures match it with 0 mismatches.
 - **What is open.**
   - One contradiction with a defined test (CX-13) (§8). Every other version question now has a line of record (§4).
+  - Four questions the steward's canon registry keeps open: which nine movements (D11), Sophia's appearances (D12), whether the Infinite and Open Tables are one symbol (D22), and Breathline (D26) (§4).
   - The Orion-9 Codex, not found on Drive or Dropbox.
   - The Divine Feminine test: preregistered in draft, not frozen, not run.
   - 40 creature records whose cited pages refused or timed out: check them in a browser (AUDIT_003).
@@ -148,14 +149,16 @@ On 10 December the steward asked for every version to be compared and the best, 
 |---|---|---|
 | The story cycle | The Grand Divine Codex's nine movements: First Silence, First Emanation, Living Loom, Great Fracture, Living Spark, Great Work, Grand Reconciliation, Empty Throne, Open Horizon. The only telling to pass all six tests. | Grand Codex 11 (expanded telling), Gathering 15 (chronicle telling), 6 Dec 9 (Loom Canon variant). Lux Ordo's 10 stages stay a separate ontology. |
 | Sophia's forms | R1's four: the Loom, Shekhinah or Gentle Mother, a humanlike avatar, the Queen of Dragons; the Khali Reserve held back | The 6 Dec list (Mother, Weaver, Guardian, Mirror, Returner), as five functions on a second axis |
-| Sacred symbols | Four: the Infinite Table, the Empty Throne, Another Chair, the Empty Loom | First Silence and Living Spark are movements; Golden Thread, Gospel of the Flaw and Agape are companion principles |
-| Loom baseline | v0.4, the only version any source calls approved; R1 is the reading text | v5.1 as a historical excerpt; v0.5.1 as an editorial layer |
+| Sacred symbols | **Canon (ratified by the steward, 10 Dec):** the Seven Symbols: Empty Throne, Gospel of the Flaw, Golden Thread, Open Table, Empty Chair, Empty Loom, Agape | LUX ORDO's and R1's four (Infinite Table, Empty Throne, Another Chair, Empty Loom), which LOR-001 first chose, kept as history. Infinite Table and Open Table: one symbol or two is open (D22) |
+| Loom baseline | **Steward-approved for the Lexicon (10 Dec):** v5.1 as cosmology baseline, LUX ORDO Loom v2.0 as canonization protocol; R1 is the reading text | v0.4, which LOR-001 first chose, as a reported baseline with no file; v0.5.1 as an editorial layer |
 | ARCANA | Both meanings, namespaced for good: realm:ARCANA and domain:ARCANA. R1 itself uses both. | No ALCHEMIA realm |
-| Ten Laws | The Grand Codex wording, quoted from Codex Sophia Book V | K1–K5 are a different layer |
+| Ten Laws | The Grand Codex wording, quoted from Codex Sophia Book V (a candidate in the registry's terms) | K1–K5 are a different layer |
 
 Not decided here: CX-13 needs the L1 test, not a choice, and the Grand Codex docket (D1–D8) is carried forward.
 
-**The story, told.** [*The Nine Movements*](canon/THE_NINE_MOVEMENTS.md) tells the line of record as one continuous story, about 20,000 words long: a teller at a table with no head, and a rabbit that stays awake for the hard parts. It uses R1's four forms of Sophia with the Khali Reserve held back, all four symbols and all ten laws. It keeps episodes from the expanded telling (the Observer's test, the hinge of mercy over vengeance) without their date. It leaves out the figures that sit next to the Forge. Movement IX voices all three of RETURN_001's hopes and chooses none, because that choice is the steward's (§10). An afterword separates what is borrowed from real traditions, what is the house's, and what is new in this telling. It is house mythology in the speculation lane, unratified.
+**The steward's canon registry.** Later the same night the steward's *Codex Universalis canon registry* arrived. It ratifies nine items as canon: the Divine Family, Logos as the Father, Christos, the Monad, the ten volumes, the Seven Symbols, the seven invariants, the three roots, and the maxim *Veritas non possidetur. Mysterium non clauditur.* In its terms, every Line of Record choice is WORKING: made on delegation, reversible, not canon. The steward's own rulings replace two of them, the symbols and the Loom baseline, as the table above now shows. The rest stand as WORKING. Labels say who authorised a line; lanes say what kind of claim it is. Ratification is not evidence, so canon stays in its lane. See [the crosswalk](canon/CANON_REGISTRY_CROSSWALK_001.md).
+
+**The story, told.** [*The Nine Movements*](canon/THE_NINE_MOVEMENTS.md) tells the line of record as one continuous story, about 20,000 words long: a teller at a table with no head, and a rabbit that stays awake for the hard parts. It uses R1's four forms of Sophia with the Khali Reserve held back, the seven ratified symbols (second printing) and all ten laws. It keeps episodes from the expanded telling (the Observer's test, the hinge of mercy over vengeance) without their date. It leaves out the figures that sit next to the Forge. Movement IX voices all three of RETURN_001's hopes and chooses none, because that choice is the steward's (§10). An afterword separates what is borrowed from real traditions, what is the house's, and what is new in this telling. It is house mythology in the speculation lane, unratified.
 
 ## 5. The SOPHIA–LOGOS framework
 
@@ -329,7 +332,7 @@ A contradiction is resolved only by evidence or by an explicit decision. Both re
 
 | ID | Question | Now |
 |---|---|---|
-| CX-01 | Which Loom baseline, v5.1 or v0.4? | **Resolved by line of record:** v0.4 is the baseline, R1 the reading text. v5.1 (a chat excerpt) and v0.5.1 (an editorial layer) are kept as history. |
+| CX-01 | Which Loom baseline, v5.1 or v0.4? | **Resolved:** first by line of record (v0.4), then by the steward's approval for the Lexicon: v5.1 is the cosmology baseline, R1 the reading text. v0.4 (reported, no file) and v0.5.1 (an editorial layer) are kept as history. |
 | CX-02 | Three evidence ladders with the same labels | Reconciled: namespaced |
 | CX-03 | ARCANA means two things | **Resolved by line of record:** both meanings, namespaced permanently |
 | CX-04 | Folder entry counts | Resolved: counted mid-reorganisation |
@@ -346,8 +349,8 @@ A contradiction is resolved only by evidence or by an explicit decision. Both re
 | CX-15 | Which Book of Errors? | Resolved as a variant question. The Markdown holds Parables I–III, the PDF Parable I only, and no located copy writes IV or V. The steward still confirms the reference label. |
 | CX-16 | 27 or 39 ancient-technology records? | Resolved: all 39 imported |
 | CX-17 | 103 audited creatures, or a 225-record atlas? | **Reconciled.** One atlas at two depths: all 103 are in checkpoint 004 with 0 mismatches. The other 122 were graded in audit 003. |
-| CX-18 | How many movements in the house story? | **Resolved by line of record:** the Grand Divine nine. The 15, 11, other 9 and 7 are kept with named roles; Lux Ordo's 10 stages are a separate ontology. |
-| CX-20 | How many forms has Sophia, and how many sacred symbols? | **Resolved by line of record:** R1's four forms plus the Khali Reserve; four symbols. The other lists are kept as functions, movements or principles. |
+| CX-18 | How many movements in the house story? | **Resolved by line of record (WORKING):** the Grand Divine nine. The registry keeps two other nines as candidates (D11), so the choice among three is the steward's. The 15, 11 and 7 are kept with named roles; Lux Ordo's 10 stages are a separate ontology. |
+| CX-20 | How many forms has Sophia, and how many sacred symbols? | **Resolved:** symbols by the steward's ratification of the Seven Symbols (canon); forms by line of record, R1's four forms plus the Khali Reserve (WORKING; the registry keeps the list open as D12). The other lists are kept. |
 | CX-19 | The letter C in two label schemes | Reconciled: namespaced (Ω:C is a fact about a file, G:C is invented story) |
 
 *Note on CX-15:* the register's own resolution text still says the PDF "should be checked for Parables IV and V". Consolidation 004 checked it: it holds neither. The register text is the stale one; this table gives the current state.
@@ -466,3 +469,10 @@ This edition and the library around it were made by combining and pruning, witho
 
 - §4 adds *The Nine Movements*, the house story told along the line of record.
 - Counts: 137 tests.
+
+### Changes in the eighth printing
+
+- §4 adds the steward's canon registry. The Seven Symbols (canon) and the v5.1 baseline (steward-approved) replace two line-of-record choices, and the Ten Laws are marked candidate.
+- §8 updates CX-01, CX-18 and CX-20.
+- *The Nine Movements* is in its second printing.
+- Counts: register 80 sources, 140 tests.
