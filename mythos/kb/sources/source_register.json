@@ -5,7 +5,7 @@
   "rule": "A link or path identifies a file. It does not make what the file claims true.",
   "counts": {
    "R1": 41,
-   "OMNIS": 26
+   "OMNIS": 27
   }
  },
  "sources": [
@@ -513,6 +513,7 @@
    "url": "https://docs.google.com/document/d/1Ihwr9hd8LkcParGRJOAO2QE7TWZT0N4Yorm1wW1T3V8/edit",
    "use": "Located by search; candidate for the missing v0.4 / v5.1 baseline",
    "omnis_read": "Not opened.",
+   "update_2026_12_10": "Opened by .docx export: the document holds no text, only one 512x512 AI-generated image (Gemini mark) of a figure above concentric rings and glowing threads, made 18 Oct 2025. Its title is the image prompt. It is not a Loom baseline; archived in research/recovered-2026-12-10/infinite-cosmic-loom/. See CX-01.",
    "registered_by": "OMNIS"
   },
   {
@@ -587,6 +588,7 @@
    "file_id": "id:5p-lydBlseYAAAAAAABH2w",
    "use": "Located",
    "omnis_read": "Not opened.",
+   "update_2026_12_10": "Read in full and archived byte-exact (research/recovered-2026-12-10/orion-chronicles/). A 16-page game design document for an MMORPG built on the TGS:ATE philosophy; distinct from Orion-9 (X27). Speculation lane. See research/orion/ORION_001.md.",
    "registered_by": "OMNIS"
   },
   {
@@ -626,6 +628,17 @@
    ],
    "use": "An AI-assisted assessment of the LogOS.Primus system's twelve research vectors",
    "omnis_read": "Read in full (connector text exports, archived in research/recovered-2026-12-09/logos-primus/). One body text in three exports; see research/logos-primus/COMPARISON_001.md.",
+   "registered_by": "OMNIS"
+  },
+  {
+   "id": "X27",
+   "title": "The Orion-9 Saga: briefing for analysis, and The Final Word (two PDFs, 27 Sep 2025)",
+   "url": "https://drive.google.com/file/d/1bzzoSSsygjP9OrcRrxhxo_lw33izjYzK/view",
+   "also": [
+    "https://drive.google.com/file/d/1JNxXUllaxK8PZiG87aGEwHWgpcDHNs2L/view"
+   ],
+   "use": "A thought experiment on artificial consciousness co-created with Gemini; summarises the Orion-9 Codex",
+   "omnis_read": "Read in full and archived byte-exact (research/recovered-2026-12-10/orion-9/). The Orion-9 Codex they describe was not found as a file on Drive or Dropbox. See research/orion/ORION_001.md.",
    "registered_by": "OMNIS"
   }
  ]

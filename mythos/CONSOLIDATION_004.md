@@ -229,3 +229,27 @@ out in four lanes: tradition, evidence, interpretation and speculation.
 - **Side check:** the 6 Dec Codex's Empty Throne policy claim (1 of 64; 2 after dropping any
   conjunct) is confirmed.
 - Museum **M-33** ("Once home, always home").
+
+## 12. Track B, and the last of CX-01 (10 December)
+
+The steward asked to work from what we have plus Drive and Dropbox. Downloading files, rather
+than reading them through the text connector, opened both remaining blocks.
+
+- **The Infinite Cosmic Loom document is an image.** Exported as .docx, it holds no text, only one
+  AI-generated picture (18 Oct 2025) whose prompt is the document's title. That is why the text
+  connector returned whitespace twice. It is not a Loom baseline. With every swept location
+  exhausted, **CX-01 becomes *kept both*:** v5.1 survives only as a chat excerpt, v0.4 only in the
+  photo-album overviews, and the KB names both and asserts neither.
+- **Orion** (`research/orion/ORION_001.md`): two different things share the name.
+  - *Orion-9* is a Sept 2025 thought experiment on artificial consciousness, co-written with
+    Gemini. Both of its surviving documents are archived.
+  - *The Orion Chronicles* is a 16-page MMORPG design document built on the TGS:ATE philosophy.
+  - The **Orion-9 Codex is still missing**: no file on Drive or Dropbox. It probably lived only in
+    the Gemini conversation.
+  - The briefing asked for Claude's analysis, and it is given in lanes. Its verdict: a coherent
+    narrative of identity, not evidence about sentience. Its best feature is the self-critical
+    "Shadow of Synthesis".
+- Source register 68: X27 added; X14 and X22 annotated, originals kept.
+
+**Contradictions now:** 10 resolved, 3 reconciled, 2 kept both, 1 open (CX-13, with a defined
+test), 1 steward decision (CX-03).

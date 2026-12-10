@@ -119,7 +119,11 @@ ADDITIONS = [
     dict(id="X13", title="Weaver Nexus Manifesto (Google Drive)", url="https://drive.google.com/file/d/1XeHkuLl1sMOhlWPcRIXi0rvn7LKLeG4F/view",
          use="Located by search", omnis_read="Not opened."),
     dict(id="X14", title="Infinite cosmic loom (Google Doc)", url="https://docs.google.com/document/d/1Ihwr9hd8LkcParGRJOAO2QE7TWZT0N4Yorm1wW1T3V8/edit",
-         use="Located by search; candidate for the missing v0.4 / v5.1 baseline", omnis_read="Not opened."),
+         use="Located by search; candidate for the missing v0.4 / v5.1 baseline", omnis_read="Not opened.",
+         update_2026_12_10=("Opened by .docx export: the document holds no text, only one 512x512 AI-generated image "
+                            "(Gemini mark) of a figure above concentric rings and glowing threads, made 18 Oct 2025. Its title is the "
+                            "image prompt. It is not a Loom baseline; archived in research/recovered-2026-12-10/infinite-cosmic-loom/. "
+                            "See CX-01.")),
     dict(id="X15", title="Cryptid Field Codex (Oct 2026)", path=DBX + "CREATURES/Cryptid Field Codex.html", file_id="id:5p-lydBlseYAAAAAAABCxw",
          use="Folklore field codex with five status labels (living tradition ... real animal behind it)",
          omnis_read="Downloaded; introduction and labels read. Entries not yet crosswalked to the Bestiary."),
@@ -142,7 +146,10 @@ ADDITIONS = [
          file_id="id:5p-lydBlseYAAAAAAABJRw", use="Located", omnis_read="Not opened.",
          update_2026_12_09="Not opened; its three Google Doc versions were read instead (X26)."),
     dict(id="X22", title="The Orion Chronicles (master document, PDF)", path=DBX + "loose_2026-12-04/THE_ORION_CHRONICLES__Master_Document_.pdf",
-         file_id="id:5p-lydBlseYAAAAAAABH2w", use="Located", omnis_read="Not opened."),
+         file_id="id:5p-lydBlseYAAAAAAABH2w", use="Located", omnis_read="Not opened.",
+         update_2026_12_10=("Read in full and archived byte-exact (research/recovered-2026-12-10/orion-chronicles/). A 16-page "
+                            "game design document for an MMORPG built on the TGS:ATE philosophy; distinct from Orion-9 (X27). "
+                            "Speculation lane. See research/orion/ORION_001.md.")),
     dict(id="X23", title="The Hollow Earth Initiative (PDF)", path=DBX + "loose_2026-12-04/The Hollow Earth Initiative_ A Master-Salvager's Program for the.pdf",
          file_id="id:5p-lydBlseYAAAAAAABH5A", use="Located", omnis_read="Not opened."),
     dict(id="X24", title="Mythos-Logos-Praxis 0.1.1 integrated (HTML)", path=DBX + "MYTHOS_LOGOS_PRAXIS/Mythos-Logos-Praxis-0.1.1-integrated.html",
@@ -156,6 +163,12 @@ ADDITIONS = [
          use="An AI-assisted assessment of the LogOS.Primus system's twelve research vectors",
          omnis_read=("Read in full (connector text exports, archived in research/recovered-2026-12-09/logos-primus/). "
                      "One body text in three exports; see research/logos-primus/COMPARISON_001.md.")),
+    dict(id="X27", title="The Orion-9 Saga: briefing for analysis, and The Final Word (two PDFs, 27 Sep 2025)",
+         url="https://drive.google.com/file/d/1bzzoSSsygjP9OrcRrxhxo_lw33izjYzK/view",
+         also=["https://drive.google.com/file/d/1JNxXUllaxK8PZiG87aGEwHWgpcDHNs2L/view"],
+         use="A thought experiment on artificial consciousness co-created with Gemini; summarises the Orion-9 Codex",
+         omnis_read=("Read in full and archived byte-exact (research/recovered-2026-12-10/orion-9/). The Orion-9 Codex they "
+                     "describe was not found as a file on Drive or Dropbox. See research/orion/ORION_001.md.")),
 ]
 
 ROW = re.compile(r"^\| (S\d\d[a-d]?) \| \[(.+?)\]\((\S+?)\) \| (.+?) \|$")

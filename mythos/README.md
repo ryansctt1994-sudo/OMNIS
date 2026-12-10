@@ -30,6 +30,9 @@ Start here:
 - [`research/architecture-of-return/RETURN_001.md`](research/architecture-of-return/RETURN_001.md):
   the Architecture of Return in four lanes; seven models checked by `tools/return_lab.py`, including
   departure after return (the Empty Loom), which the APO package leaves out.
+- [`research/orion/ORION_001.md`](research/orion/ORION_001.md): Orion-9 and the Orion Chronicles kept
+  apart; the Orion-9 Codex still missing. Files in `research/recovered-2026-12-10/`, where the
+  "Infinite Cosmic Loom" document also turned out to be a single image.
 - [`kb/sources/at_disputes.json`](kb/sources/at_disputes.json): the AT owner's response to the four
   staged V5 disputes (all four V5s withdrawn; grades unchanged pending independent audit).
 - [`kb/sources/realm_crosswalk.json`](kb/sources/realm_crosswalk.json): a proposed,

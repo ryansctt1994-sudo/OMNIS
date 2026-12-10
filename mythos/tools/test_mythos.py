@@ -735,7 +735,8 @@ class Consolidation004(unittest.TestCase):
         self.assertEqual(items["CX-17"]["status"], "reconciled")  # was open until the 225 atlas arrived
         self.assertIn("cryptid_crosswalk.json", items["CX-17"]["update_2026_12_09"])
         self.assertIn("0 mismatches", items["CX-17"]["update_2026_12_10"])
-        self.assertEqual(items["CX-01"]["status"], "open")
+        self.assertEqual(items["CX-01"]["status"], "kept-both")  # was open until X14 proved to be an image
+        self.assertIn("image", items["CX-01"]["update_2026_12_10b"])
 
 
 class Uploads20261209(unittest.TestCase):
@@ -874,6 +875,34 @@ class ReturnLab(unittest.TestCase):
     def test_empty_throne_policy_claim(self):
         self.assertEqual(self.d["empty_throne_policy"], {"permitting_combinations": 1, "of": 64,
                                                          "after_dropping_each_conjunct": [2] * 6})
+
+
+class Recovered20261210(unittest.TestCase):
+    ROOT = Path(__file__).resolve().parents[1]
+
+    def test_hashes_match_the_readme(self):
+        import hashlib
+        base = self.ROOT / "research/recovered-2026-12-10"
+        readme = (base / "README.md").read_text(encoding="utf-8")
+        files = [p for p in base.rglob("*") if p.is_file() and p.name != "README.md"]
+        self.assertEqual(len(files), 5)
+        for p in files:
+            self.assertIn(hashlib.sha256(p.read_bytes()).hexdigest(), readme, p.name)
+
+    def test_infinite_cosmic_loom_is_an_image_not_a_text(self):
+        import zipfile
+        z = zipfile.ZipFile(self.ROOT / "research/recovered-2026-12-10/infinite-cosmic-loom/Infinite_cosmic_loom_drive-1Ihwr_export.docx")
+        body = re.sub(r"<[^>]+>", "", z.read("word/document.xml").decode("utf-8"))
+        self.assertEqual(body.strip(), "")
+        self.assertEqual([n for n in z.namelist() if n.startswith("word/media/")], ["word/media/image1.png"])
+
+    def test_orion_register_and_codex_still_missing(self):
+        reg = {s["id"]: s for s in json.loads((self.ROOT / "kb/sources/source_register.json").read_text(encoding="utf-8"))["sources"]}
+        self.assertIn("not found", reg["X27"]["omnis_read"])
+        self.assertEqual(reg["X22"]["omnis_read"], "Not opened.")            # original kept
+        self.assertIn("game design document", reg["X22"]["update_2026_12_10"])
+        doc = (self.ROOT / "research/orion/ORION_001.md").read_text(encoding="utf-8")
+        self.assertIn("The Orion-9 Codex is still missing", doc)
 
 
 if __name__ == "__main__":
