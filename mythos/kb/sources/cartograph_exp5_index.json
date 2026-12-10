@@ -1,0 +1,131 @@
+{
+  "status": "proposed index only; original registers not published; no verification promotion",
+  "records": [
+    {
+      "id": "cartograph:EXP5-D001",
+      "title": "Jain plurality",
+      "lane": "tradition",
+      "sources": [
+        "cartograph:EXP5-S001"
+      ],
+      "canonical": false
+    },
+    {
+      "id": "cartograph:EXP5-D002",
+      "title": "Conditional arising",
+      "lane": "tradition",
+      "sources": [
+        "cartograph:EXP5-S002"
+      ],
+      "canonical": false
+    },
+    {
+      "id": "cartograph:EXP5-D003",
+      "title": "Dao prior to numerical unity",
+      "lane": "tradition",
+      "sources": [
+        "cartograph:EXP5-S003"
+      ],
+      "canonical": false
+    },
+    {
+      "id": "cartograph:EXP5-D004",
+      "title": "Eternal motion with first principle",
+      "lane": "tradition",
+      "sources": [
+        "cartograph:EXP5-S004"
+      ],
+      "canonical": false
+    },
+    {
+      "id": "cartograph:EXP5-D005",
+      "title": "Source beyond being",
+      "lane": "tradition",
+      "sources": [
+        "cartograph:EXP5-S005"
+      ],
+      "canonical": false
+    },
+    {
+      "id": "cartograph:EXP5-D006",
+      "title": "Eternal cosmos in emanation",
+      "lane": "tradition",
+      "sources": [
+        "cartograph:EXP5-S006"
+      ],
+      "canonical": false
+    },
+    {
+      "id": "cartograph:EXP5-D007",
+      "title": "Creative novelty",
+      "lane": "tradition",
+      "sources": [
+        "cartograph:EXP5-S007"
+      ],
+      "canonical": false
+    },
+    {
+      "id": "cartograph:EXP5-D008",
+      "title": "Priority versus existence monism",
+      "lane": "interpretation",
+      "sources": [
+        "cartograph:EXP5-S008"
+      ],
+      "canonical": false
+    },
+    {
+      "id": "cartograph:EXP5-D009",
+      "title": "Grounding versus causation",
+      "lane": "interpretation",
+      "sources": [
+        "cartograph:EXP5-S009"
+      ],
+      "canonical": false
+    },
+    {
+      "id": "cartograph:EXP5-D010",
+      "title": "Process as ontological priority",
+      "lane": "interpretation",
+      "sources": [
+        "cartograph:EXP5-S010"
+      ],
+      "canonical": false
+    }
+  ],
+  "sources": [
+    "cartograph:EXP5-S001",
+    "cartograph:EXP5-S002",
+    "cartograph:EXP5-S003",
+    "cartograph:EXP5-S004",
+    "cartograph:EXP5-S005",
+    "cartograph:EXP5-S006",
+    "cartograph:EXP5-S007",
+    "cartograph:EXP5-S008",
+    "cartograph:EXP5-S009",
+    "cartograph:EXP5-S010"
+  ],
+  "edges": [
+    {
+      "a": "cartograph:EXP5-D004",
+      "b": "cartograph:EXP5-D006",
+      "kind": "structural_resemblance",
+      "lane": "interpretation",
+      "note": "Both historical systems allow eternal duration alongside explanatory priority; no transmission asserted.",
+      "sources": [
+        "cartograph:EXP5-S004",
+        "cartograph:EXP5-S006"
+      ]
+    },
+    {
+      "a": "cartograph:EXP5-D004",
+      "b": "cartograph:EXP5-D009",
+      "kind": "philosophical_compatibility",
+      "lane": "interpretation",
+      "note": "Explanatory priority need not be temporal priority; compatibility is provisional.",
+      "sources": [
+        "cartograph:EXP5-S004",
+        "cartograph:EXP5-S009"
+      ]
+    }
+  ]
+}
