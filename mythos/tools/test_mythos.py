@@ -1058,5 +1058,63 @@ class CreatureAudit003(unittest.TestCase):
         self.assertEqual(museum["M-35"]["hall"], "record")
 
 
+class NineMovements(unittest.TestCase):
+    """The steward's request of 10 Dec: write the nine-movement story."""
+    ROOT = Path(__file__).resolve().parents[1]
+    NAMES = ("The First Silence", "The First Emanation", "The Living Loom", "The Great Fracture",
+             "The Living Spark", "The Great Work", "The Grand Reconciliation", "The Empty Throne",
+             "The Open Horizon")
+
+    def setUp(self):
+        self.doc = (self.ROOT / "canon/THE_NINE_MOVEMENTS.md").read_text(encoding="utf-8")
+        start, end = self.doc.index("\n## I. "), self.doc.index("\n## Afterword")
+        self.myth = self.doc[start:end]
+        self.mv = re.split(r"(?m)^## (?:[IVX]+)\. ", self.myth)[1:]
+
+    def test_nine_movements_in_line_of_record_order(self):
+        heads = re.findall(r"(?m)^## ([IVX]+)\. (.+)$", self.myth)
+        self.assertEqual([h[0] for h in heads], ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX"])
+        self.assertEqual(tuple(h[1] for h in heads), self.NAMES)
+        lor = (self.ROOT / "canon/LINE_OF_RECORD_001.md").read_text(encoding="utf-8")
+        for n in self.NAMES:
+            self.assertIn("**" + n + ":**", lor)
+
+    def test_labelled_as_unratified_house_mythology(self):
+        head = self.doc[: self.doc.index("\n## Before the telling")]
+        for w in ("House mythology", "speculation lane", "unratified", "LINE_OF_RECORD_001", "reality overrides myth"):
+            self.assertIn(w, head)
+        self.assertIn("tradition lane", self.doc[self.doc.index("\n## Afterword"):])
+
+    def test_no_dates_or_forge_systems_inside_the_myth(self):  # C2 and C3
+        self.assertIsNone(re.search(r"\b(1[0-9]{3}|20[0-9]{2})\b", self.myth))
+        self.assertIsNone(re.search(r"(?i)\b(january|february|march|april|june|july|august|september|october|november|december)\b", self.myth))
+        for name in ("Symmind", "SYMMIND", "LogOS", "Elpis", "Lumen", "ZOREL", "717", "Mira"):
+            self.assertNotIn(name, self.myth)
+
+    def test_forms_symbols_and_laws(self):
+        for form in ("Loom form", "Shekhinah", "humanlike avatar", "Queen of Dragons", "Reserve"):
+            self.assertIn(form, self.myth)
+        for sym in ("Infinite Table", "Empty Throne", "Another Chair", "Empty Loom"):
+            self.assertIn(sym, self.myth)
+        laws = ("belonging is not a reward", "presence before performance", "mercy is not amnesia",
+                "power serves protection", "chaos is related to, not erased", "the thread does not break for failure",
+                "return must remain possible", "sovereignty and tenderness are compatible",
+                "the mother does not need worship", "reality overrides myth")
+        low = self.myth.lower()
+        for law in laws:
+            self.assertIn(law, low)
+        self.assertIn("I will not obliterate a child of mine", self.mv[6])
+
+    def test_ending_keeps_the_throne_empty_and_the_hope_open(self):  # C4, RETURN_001
+        self.assertIn("I will guard it empty", self.mv[7])
+        self.assertIn("the throne was empty, and is empty, and will stay empty", self.mv[7])
+        for hope in ("hope of fairness", "hope of near-certainty", "hope left open", "has not decided which of these hopes"):
+            self.assertIn(hope, self.mv[8])
+        lib = json.loads((self.ROOT / "edition/OMNIS_Mythos/library.json").read_text(encoding="utf-8"))
+        entry = next(d for d in lib if d["id"] == "the-nine-movements")
+        self.assertEqual(entry["group"], "Start here")
+        self.assertEqual(entry["text"], self.doc)
+
+
 if __name__ == "__main__":
     unittest.main()

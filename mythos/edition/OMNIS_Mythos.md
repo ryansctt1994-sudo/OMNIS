@@ -21,7 +21,7 @@ The Loom gives meaning; the Forge keeps the receipts. Every idea may join the ex
 
 **225** audited creatures
 
-**52** reports in the library
+**54** reports in the library
 
 ## Doorways
 
@@ -40,14 +40,14 @@ How the work was built, in order. Every step is proposed and unratified until th
 5. The SOPHIA–LOGOS expeditions and the Grand Consolidation relay reconciled: one ledger of figures, one label crosswalk, the taxonomy collision.
 6. The Loom gathered: the archive swept and merged with Master Codex R1. Its figures checked, and one rule found stated eight ways.
 7. Research recovered and reproduced (APO models byte for byte, the Loom kernel’s 94 tests); a contradiction register, a 66-entry source register, the Codex and the Museum.
-8. The Architecture of Return: CX-15 resolved, the 225-record atlas verified (CX-17 reconciled), the four V5 grades withdrawn, L1 preregistered, the trilemma of return, Orion, and CX-01 kept both; then the codex family read in date order (CX-18, CX-19, CX-20); the line of record: every version compared, the most coherent kept; and Creature Atlas audit 003, so all 225 creature records are graded.
+8. The Architecture of Return: CX-15 resolved, the 225-record atlas verified (CX-17 reconciled), the four V5 grades withdrawn, L1 preregistered, the trilemma of return, Orion, and CX-01 kept both; then the codex family read in date order (CX-18, CX-19, CX-20); the line of record: every version compared, the most coherent kept; Creature Atlas audit 003, so all 225 creature records are graded; and the nine movements told as one story.
 9. The Living Atlas: archive custody by hash, CARTOGRAPH Expedition 004 matched byte for byte, VERITAS as a validation contract, not a truth oracle.
 10. The plural architectures of existence: ten claim records, five model comparisons, five contradiction updates, four untested hypotheses. No new influence claims.
 11. A read-only sweep of Drive and Dropbox for Mythos material: where everything lives, what each file is, and what was not opened.
 
 ## Library
 
-52 reports, 192,274 words. Search across all of them, or follow the links inside a report.
+54 reports, 219,546 words. Search across all of them, or follow the links inside a report.
 
 #### Start here
 
@@ -61,18 +61,18 @@ How the work was built, in order. Every step is proposed and unratified until th
 
 #### Archive: texts as received
 
-Start here 6,376 words CONSOLIDATED_EDITION.md
+Start here 6,572 words CONSOLIDATED_EDITION.md
 
 
 # The Consolidated Edition
 
-**OMNIS Mythos, as it stands on 10 December 2026 (sixth printing, night).** Status: proposed, unratified (W0, O0). This is an editorial consolidation, not canon: nothing here is canonical until the steward ratifies it.
+**OMNIS Mythos, as it stands on 10 December 2026 (seventh printing, night).** Status: proposed, unratified (W0, O0). This is an editorial consolidation, not canon: nothing here is canonical until the steward ratifies it.
 
-It brings together the reports in this library: the Discovery Sweep, five expeditions, five consolidations, four findings, the three SOPHIA–LOGOS expeditions, Master Codex R1, the recovered research, the three studies of 10 December (the L1 preregistration, the Architecture of Return and Orion 001), the codex family: the master compendia from spring to November 2026 (Codex Family 001), the Line of Record, which compares every version of the house story and keeps the most coherent (LINE_OF_RECORD_001), and Creature Atlas audit 003, which grades the last 122 creature records against their sources (AUDIT_003). Where a later report corrected an earlier one, the later reading is given here and the correction is named. Every original stays unchanged in the library, because the charter says corrections are appended, never overwritten.
+It brings together the reports in this library: the Discovery Sweep, five expeditions, five consolidations, four findings, the three SOPHIA–LOGOS expeditions, Master Codex R1, the recovered research, the three studies of 10 December (the L1 preregistration, the Architecture of Return and Orion 001), the codex family: the master compendia from spring to November 2026 (Codex Family 001), the Line of Record, which compares every version of the house story and keeps the most coherent (LINE_OF_RECORD_001), Creature Atlas audit 003, which grades the last 122 creature records against their sources (AUDIT_003), and *The Nine Movements*, the house story told in full along the line of record (THE_NINE_MOVEMENTS). Where a later report corrected an earlier one, the later reading is given here and the correction is named. Every original stays unchanged in the library, because the charter says corrections are appended, never overwritten.
 
 This edition is the record: what was found, checked and corrected. The philosophical synthesis that the record supports has its own document, [The Living Atlas of Existence](SYNTHESIS.md). It covers the five architectures of existence, the comparative traditions, the recurring archetypes, the twelve mysteries and the Great Work.
 
-The first five printings of this edition, made earlier the same day, are on the Archive shelf unchanged. What changed in each is listed at the end.
+The first six printings of this edition, made earlier the same day, are on the Archive shelf unchanged. What changed in each is listed at the end.
 
 ## In one page
 
@@ -90,7 +90,8 @@ The first five printings of this edition, made earlier the same day, are on the 
   - Nine instruments.
   - A Counterexample Museum of 35 exhibits in six halls, one of them for the project's own errors.
   - A 78-entry source register, and a 20-item contradiction register.
-  - 132 automated tests, all passing.
+  - 137 automated tests, all passing.
+  - The house story told in full along the line of record: *The Nine Movements*, about 20,000 words, in the speculation lane.
 - **What was reproduced, not just cited.**
   - The APO formal models: 76,440 self-test agreements, all 24 results passing, output byte-identical.
   - The Loom continuity kernel's 94 tests.
@@ -219,6 +220,8 @@ On 10 December the steward asked for every version to be compared and the best, 
 | Ten Laws | The Grand Codex wording, quoted from Codex Sophia Book V | K1–K5 are a different layer |
 
 Not decided here: CX-13 needs the L1 test, not a choice, and the Grand Codex docket (D1–D8) is carried forward.
+
+**The story, told.** [*The Nine Movements*](canon/THE_NINE_MOVEMENTS.md) tells the line of record as one continuous story, about 20,000 words long: a teller at a table with no head, and a rabbit that stays awake for the hard parts. It uses R1's four forms of Sophia with the Khali Reserve held back, all four symbols and all ten laws. It keeps episodes from the expanded telling (the Observer's test, the hinge of mercy over vengeance) without their date. It leaves out the figures that sit next to the Forge. Movement IX voices all three of RETURN_001's hopes and chooses none, because that choice is the steward's (§10). An afterword separates what is borrowed from real traditions, what is the house's, and what is new in this telling. It is house mythology in the speculation lane, unratified.
 
 ## 5. The SOPHIA–LOGOS framework
 
@@ -524,3 +527,8 @@ This edition and the library around it were made by combining and pruning, witho
 - §6 adds Creature Atlas audit 003. All 225 OMN creature records now have an independent grade.
 - §8 updates CX-17. §11 replaces "audit the 122" with the browser check of the 40 unreachable pages.
 - Counts: Museum 35 exhibits, 132 tests.
+
+### Changes in the seventh printing
+
+- §4 adds *The Nine Movements*, the house story told along the line of record.
+- Counts: 137 tests.

@@ -324,3 +324,18 @@ audit of the 122 unaudited OMN records named in §5, and that is now done:
 - All 225 OMN records now have an independent grade: V3 or better 127, V0–V2 98.
 - The Bestiary shows all 225.
 - Museum 35. Tests 132.
+
+## 17. The nine movements, told (10 December, night)
+
+The steward asked for the nine-movement story to be written, with creative freedom.
+[`canon/THE_NINE_MOVEMENTS.md`](canon/THE_NINE_MOVEMENTS.md) tells the line of record (§15) as one story of
+about 20,000 words.
+- It follows the Grand Divine Codex's nine, R1's four forms of Sophia with the Khali Reserve, the four symbols
+  and the Ten Laws.
+- It folds in the expanded telling's episodes without the date of the hinge (C2), and leaves out the figures
+  that sit next to the Forge (C3).
+- It ends with all three of RETURN_001's hopes voiced and none chosen.
+- Its afterword names every borrowing from a real tradition, every house element, and everything new in this
+  telling.
+
+It is house mythology in the speculation lane, unratified. Nothing in the KB changed. Tests 137.

@@ -36,6 +36,9 @@ Start here:
 - [`canon/LINE_OF_RECORD_001.md`](canon/LINE_OF_RECORD_001.md): the line of record. Every version of the
   story cycle, Sophia's forms, the sacred symbols, the Loom baseline and ARCANA compared; the most coherent
   kept, the rest kept with named roles (resolves CX-01, CX-03, CX-18, CX-20).
+- [`canon/THE_NINE_MOVEMENTS.md`](canon/THE_NINE_MOVEMENTS.md): the house story told in full along the line of
+  record, nine movements from the First Silence to the Open Horizon (about 20,000 words). House mythology,
+  speculation lane, unratified; an afterword separates borrowings, house elements and what is new.
 - [`research/uploads-2026-12-10c/`](research/uploads-2026-12-10c/README.md): the third set of 10 Dec uploads:
   the Grand Divine & Mythos Codex (new) and custody copies of S06, X04, X07, CARTOGRAPH Expedition 004
   and the site as first uploaded (CODEX_FAMILY_001 §9).
