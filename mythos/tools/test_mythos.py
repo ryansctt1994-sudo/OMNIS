@@ -537,7 +537,16 @@ class Consolidation003(unittest.TestCase):
                 self.assertEqual(p.returncode, 0, p.stderr)
             self.assertIn("76440 evaluations agree", subprocess.run(
                 [sys.executable, "-I", "selftest.py"], cwd=run, capture_output=True, text=True, timeout=120).stdout)
-            self.assertEqual((run / "RESULTS.json").read_bytes(), (pkg / "RESULTS.json").read_bytes())
+            actual = json.loads((run / "RESULTS.json").read_text(encoding="utf-8"))
+            expected = json.loads((pkg / "RESULTS.json").read_text(encoding="utf-8"))
+            # Runtime provenance is checked separately from scientific output.
+            self.assertEqual(actual.pop("python"), sys.version.split()[0])
+            recorded_python = expected.pop("python")
+            self.assertRegex(recorded_python, r"^\d+\.\d+\.\d+$")
+            self.assertEqual(actual, expected)
+            # Preserve byte-exact reproduction when the recorded runtime matches.
+            if recorded_python == sys.version.split()[0]:
+                self.assertEqual((run / "RESULTS.json").read_bytes(), (pkg / "RESULTS.json").read_bytes())
 
     def test_exact_half_and_the_divergence_criterion(self):
         from fractions import Fraction
