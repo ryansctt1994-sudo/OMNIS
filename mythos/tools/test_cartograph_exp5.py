@@ -82,6 +82,25 @@ class ObservatoryPayloadTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "native checksum mismatch"):
                 payload(root)
 
+    def test_rewritten_manifest_rejected(self):
+        import hashlib
+        import shutil
+        import tempfile
+        from build_cartograph import payload
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            native = root / "research/cartograph/expedition-005"
+            shutil.copytree(self.root / "research/cartograph/expedition-005", native)
+            shutil.copytree(self.root / "kb/sources", root / "kb/sources")
+            report = native / "MASTER_REPORT.md"
+            report.write_bytes(report.read_bytes() + b"tampered")
+            manifest = native / "MANIFEST.json"
+            data = json.loads(manifest.read_text(encoding="utf-8"))
+            data["files"][report.name] = hashlib.sha256(report.read_bytes()).hexdigest()
+            manifest.write_text(json.dumps(data), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "native manifest checksum mismatch"):
+                payload(root)
+
     def test_unresolved_relationship_rejected(self):
         import shutil
         import tempfile
