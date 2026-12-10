@@ -98,5 +98,49 @@ class ObservatoryPayloadTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "invalid edge endpoints"):
                 payload(root)
 
+class SourceDependencyTests(unittest.TestCase):
+    root = Path(__file__).resolve().parents[1]
+
+    def test_dependency_report_current(self):
+        from source_dependencies import render
+        self.assertEqual((self.root / "kb/sources/cartograph_exp5_dependencies.json").read_bytes(),
+                         render(self.root).encode("utf-8"))
+
+    def test_shared_work_not_independent(self):
+        from build_cartograph import payload
+        from source_dependencies import audit, WORKS
+        report = audit(payload(self.root))
+        self.assertEqual(report["citation_count"], 10)
+        self.assertEqual(report["recorded_work_count"], 9)
+        self.assertEqual(report["work_groups"][WORKS["EXP5-S005"]], ["EXP5-S005", "EXP5-S006"])
+        self.assertEqual(set(report["source_review"].values()), {"unassessed"})
+        self.assertTrue(all(e["independence_status"] == "unassessed" for e in report["relationships"]))
+
+    def test_distinct_hosts_not_corroboration(self):
+        from build_cartograph import payload
+        from source_dependencies import audit
+        data = payload(self.root)
+        data["edges"][0]["sources"] = ["cartograph:EXP5-S005", "cartograph:EXP5-S006"]
+        report = audit(data)
+        self.assertTrue(report["relationships"][0]["shares_recorded_work"])
+        self.assertFalse(report["relationships"][1]["shares_recorded_work"])
+        self.assertEqual(report["relationships"][1]["independence_status"], "unassessed")
+
+    def test_unknown_work_mapping_rejected(self):
+        from build_cartograph import payload
+        from source_dependencies import audit
+        data = payload(self.root)
+        data["sources"][0]["id"] = "EXP5-S999"
+        with self.assertRaisesRegex(ValueError, "updated work mapping"):
+            audit(data)
+
+    def test_bad_relationship_reference_rejected(self):
+        from build_cartograph import payload
+        from source_dependencies import audit
+        data = payload(self.root)
+        data["edges"][0]["sources"] = ["other:EXP5-S005"]
+        with self.assertRaisesRegex(ValueError, "unresolved source dependency"):
+            audit(data)
+
 if __name__ == "__main__":
     unittest.main()
