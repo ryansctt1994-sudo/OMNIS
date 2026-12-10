@@ -85,16 +85,26 @@ def apply(kb):
     return kb
 
 
+# CRC-003 (Decision Dossier 001): say how each editorially settled item was settled.
+RESOLUTION_KIND = {
+    "CX-01": "steward ruling (WORKING baseline approved for the Lexicon, 10 Dec), after an editorial line-of-record choice; not evidential",
+    "CX-03": "editorial (line of record, WORKING); not evidential",
+    "CX-18": "editorial (line of record, WORKING); not evidential. Three candidate nines remain (D11)",
+    "CX-20": "steward ratification for the symbols (CANON); editorial line of record for Sophia's forms (WORKING, D12 open); not evidential",
+}
+
+
 def apply_cx(text):
-    """Append the update fields as text, keeping the register's hand formatting."""
-    items = {x["id"]: x for x in json.loads(text)["items"]}
-    for cid, upd in CX_UPDATES.items():
-        if FIELD in items[cid]:
-            continue
-        start = text.index('{"id": "%s"' % cid)
-        m = re.compile(r'\n\s*(\{"id": |\])').search(text, start + 1)  # next item, or the end of the list
-        end = text.rindex("}", start, m.start())
-        text = text[:end] + ", %s: %s" % (json.dumps(FIELD), json.dumps(upd)) + text[end:]
+    """Append fields as text, keeping the register's hand formatting."""
+    for field, values in ((FIELD, CX_UPDATES), ("resolution_kind", RESOLUTION_KIND)):
+        items = {x["id"]: x for x in json.loads(text)["items"]}
+        for cid, val in values.items():
+            if field in items[cid]:
+                continue
+            start = text.index('{"id": "%s"' % cid)
+            m = re.compile(r'\n\s*(\{"id": |\])').search(text, start + 1)  # next item, or the end of the list
+            end = text.rindex("}", start, m.start())
+            text = text[:end] + ", %s: %s" % (json.dumps(field), json.dumps(val)) + text[end:]
     return text
 
 

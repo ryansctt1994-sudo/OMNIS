@@ -359,3 +359,22 @@ The two are separate axes: ratification is not evidence.
   connector, not copied), for 80 entries.
 
 Tests 140.
+
+## 19. The decision dossier (10 December, night)
+
+The steward passed on an outside review of the crosswalk and left the choice of next step to Claude.
+[`canon/DECISION_DOSSIER_001.md`](canon/DECISION_DOSSIER_001.md) answers what it asked for: a decision
+dossier, a discrepancy register, a source manifest and a verification report.
+
+- **D11.** It sets out the three candidate nines in full. Claude's recommendation differs from the
+  review's: recover the overview, and treat its Latin nine as the leading candidate. It is the only
+  one that gives canon item 3 (Christos) a movement, and the only one that ends at a canon symbol
+  without carrying Breathline's unverified lineage.
+- **D22 and D12.** It sets out the source glosses side by side.
+- **RETURN_001.** It maps the review's five positions onto the three formal hopes.
+- **The review's eight corrections.** CRC-001 is reconciled from the registry's own words
+  (8 + the maxim). CRC-003 adds a `resolution_kind` to CX-01, CX-03, CX-18 and CX-20: editorial or
+  steward ruling, not evidential. CRC-002's claim-type tag is proposed, not made. CRC-008 stays blocked.
+
+Nothing was ratified. Tests 143.
+

@@ -1165,5 +1165,50 @@ class CanonRegistry001(unittest.TestCase):
         self.assertEqual(lib["the-nine-movements-first-printing"]["text"], first)
 
 
+class DecisionDossier001(unittest.TestCase):
+    """The decision dossier asked for by the review of Crosswalk 001 (10 Dec). Nothing ratified."""
+    ROOT = Path(__file__).resolve().parents[1]
+    ARCHIVED = {
+        "research/uploads-2026-12-10d/Codex_Universalis_canon_registry.md": "687e925f783fdff1d0dd73f0252a34a944079b1ce7e477938344c089d43033dd",
+        "codex/GRAND_COSMIC_LOOM_MASTER_CODEX_2026-12-06.md": "6acccdb3843ed6dc82b923e3f99bd885b8fdfec0a408fda3f28c78b761a9a991",
+        "codex/GRAND_COSMIC_LOOM_MASTER_CODEX_R1_2026-12-09.md": "48982c6354e0d729a1d4428fbdb1ef72034fc9974a10a2242d756cc1ea419dc4",
+        "research/uploads-2026-12-10c/The_Grand_Divine__Mythos_Codex.md": "aefecf7fc46da6101ecce15449a1fa8034f4027151c0261a29afc85976a69ca7",
+        "research/uploads-2026-12-10/Mythos_Loom_Grand_Codex_v0.1_DRAFT_2026-11-19.md": "b696419b36039ef13e38290a66a904755ae6d59ca2d421a58bf562168e85ab95",
+    }
+
+    def setUp(self):
+        self.doc = (self.ROOT / "canon/DECISION_DOSSIER_001.md").read_text(encoding="utf-8")
+
+    def test_manifest_matches_the_archived_sources(self):
+        import hashlib
+        for path, h in self.ARCHIVED.items():
+            self.assertEqual(hashlib.sha256((self.ROOT / path).read_bytes()).hexdigest(), h, path)
+            self.assertIn(h[:8], self.doc)
+
+    def test_quoted_sources_say_what_the_dossier_says(self):
+        mc = (self.ROOT / "codex/GRAND_COSMIC_LOOM_MASTER_CODEX_2026-12-06.md").read_text(encoding="utf-8")
+        for line in ("7. Breathline — mercy at the edge of rupture, with accountability.",
+                     "9. Open Table — voluntary homecoming rather than conquest.",
+                     "| Open Table | Belonging without submission | Governed restoration |",
+                     "The Throne remains empty even for Sophia."):
+            self.assertIn(line, mc)
+        reg = (self.ROOT / "research/uploads-2026-12-10d/Codex_Universalis_canon_registry.md").read_text(encoding="utf-8")
+        self.assertIn('Ryan ratified items 1 to 8 on December 10, 2026 ("Ratify all eight") and item 9 later that day', reg)  # CRC-001
+        lib_text = "".join(d["text"] for d in json.loads((self.ROOT / "edition/OMNIS_Mythos/library.json").read_text(encoding="utf-8"))
+                           if "uploads-2026-12-10d" not in d["path"])
+        self.assertNotIn("Mysterium Sacrificii", lib_text.replace(self.doc, "").replace(
+            (self.ROOT / "canon/CANON_REGISTRY_CROSSWALK_001.md").read_text(encoding="utf-8"), ""))  # CRC-005
+
+    def test_register_updated_and_nothing_ratified(self):
+        for i in range(1, 9):
+            self.assertIn("| CRC-00%d |" % i, self.doc)
+        cx = {x["id"]: x for x in json.loads((self.ROOT / "kb/sources/contradictions.json").read_text(encoding="utf-8"))["items"]}
+        for cid in ("CX-01", "CX-03", "CX-18", "CX-20"):
+            self.assertIn("not evidential", cx[cid]["resolution_kind"])
+        self.assertIn("Nothing is ratified", self.doc)
+        lib = {d["id"]: d for d in json.loads((self.ROOT / "edition/OMNIS_Mythos/library.json").read_text(encoding="utf-8"))}
+        self.assertEqual(lib["decision-dossier-001"]["text"], self.doc)
+
+
 if __name__ == "__main__":
     unittest.main()
