@@ -289,3 +289,15 @@ CARTOGRAPH Expedition 004, the site as first uploaded), now held byte-exact in
 "v5.1 = v0.5.1" is unverified. It adds a sixth telling to CX-18, and opens CX-20 (Sophia's forms
 and the sacred symbols, kept both). Details: `research/codex-family/CODEX_FAMILY_001.md` §9.
 Register 78 sources; contradictions 20.
+
+## 15. The line of record (10 December, night)
+
+The steward asked for all versions to be compared and the best, most coherent kept.
+`canon/LINE_OF_RECORD_001.md` scores every telling against six coherence tests and names a line of
+record: the Grand Divine Codex's nine movements for the story cycle (CX-18); R1's four Sophia
+forms with the Khali Reserve, and its four sacred symbols (CX-20); v0.4 as the Loom baseline with
+R1 as reading text (CX-01); and ARCANA namespaced for good (CX-03). All four are resolved by that
+decision; each item keeps its earlier status in `status_before_2026_12_10_decision`, and every
+other version keeps a named role. The Loom summary it replaces is kept in `superseded_summary`.
+CX-13 (needs the L1 test) and the Grand Codex docket D1–D8 are not decided here.
+Contradictions: 14 resolved, 4 reconciled, 1 kept both, 1 open. Tests 127.

@@ -17,7 +17,8 @@ def apply(kb):
     for nid, ch in X.CHANGES.items():
         n = by[nid]
         for field in ("title", "summary"):
-            if field in ch and n[field] != ch[field]:
+            done = any(o.get("superseded_by") == X.TAG for o in n.get("superseded_" + field, []))
+            if field in ch and n[field] != ch[field] and not done:  # a later pass may supersede this one
                 n.setdefault("superseded_" + field, []).append(
                     {"text": n[field], "superseded_by": X.TAG, "note": ch.get("why", "")})
                 n[field] = ch[field]

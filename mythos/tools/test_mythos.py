@@ -735,7 +735,7 @@ class Consolidation004(unittest.TestCase):
         self.assertEqual(items["CX-17"]["status"], "reconciled")  # was open until the 225 atlas arrived
         self.assertIn("cryptid_crosswalk.json", items["CX-17"]["update_2026_12_09"])
         self.assertIn("0 mismatches", items["CX-17"]["update_2026_12_10"])
-        self.assertEqual(items["CX-01"]["status"], "kept-both")  # was open until X14 proved to be an image
+        self.assertIn(items["CX-01"]["status"], ("kept-both", "resolved"))  # kept-both after X14; resolved by LOR-001
         self.assertIn("image", items["CX-01"]["update_2026_12_10b"])
 
 
@@ -941,7 +941,7 @@ class CodexFamily20261210(unittest.TestCase):
         for i in range(28, 36):
             self.assertIn("CODEX_FAMILY_001", reg[f"X{i}"]["omnis_read"])
         cx = {x["id"]: x for x in self._load("kb/sources/contradictions.json")["items"]}
-        self.assertEqual((cx["CX-18"]["status"], cx["CX-19"]["status"]), ("kept-both", "reconciled"))
+        self.assertEqual((cx["CX-18"]["status"], cx["CX-19"]["status"]), ("resolved", "reconciled"))  # CX-18 resolved by LOR-001
         self.assertIn("eighteen", cx["CX-07"]["update_2026_12_10c"])
         museum = {e["id"]: e for e in self._load("kb/sources/museum.json")["exhibits"]}
         self.assertEqual(museum["M-34"]["hall"], "ours")
@@ -978,10 +978,40 @@ class Uploads20261210c(unittest.TestCase):
 
     def test_contradictions(self):
         cx = {x["id"]: x for x in json.loads((self.ROOT / "kb/sources/contradictions.json").read_text(encoding="utf-8"))["items"]}
-        self.assertEqual(cx["CX-01"]["status"], "kept-both")
+        self.assertEqual(cx["CX-01"]["status"], "resolved")  # by LOR-001
         self.assertIn("v0.5.1", cx["CX-01"]["update_2026_12_10d"])
-        self.assertEqual(cx["CX-20"]["status"], "kept-both")
+        self.assertEqual(cx["CX-20"]["status"], "resolved")  # by LOR-001
         self.assertIn("Open Horizon", cx["CX-18"]["update_2026_12_10"])
+
+
+
+class LineOfRecord001(unittest.TestCase):
+    """The steward's instruction of 10 Dec: keep the best, most coherent version."""
+    ROOT = Path(__file__).resolve().parents[1]
+
+    def setUp(self):
+        self.cx = {i["id"]: i for i in json.loads((self.ROOT / "kb/sources/contradictions.json").read_text(encoding="utf-8"))["items"]}
+        self.by = {n["id"]: n for n in json.loads((self.ROOT / "kb/omnis_kb.json").read_text(encoding="utf-8"))["nodes"]}
+        self.doc = (self.ROOT / "canon/LINE_OF_RECORD_001.md").read_text(encoding="utf-8")
+
+    def test_decisions_recorded_and_prior_status_kept(self):
+        for cid, before in (("CX-01", "kept-both"), ("CX-03", "decision-needed"), ("CX-18", "kept-both"), ("CX-20", "kept-both")):
+            self.assertEqual(self.cx[cid]["status"], "resolved")
+            self.assertEqual(self.cx[cid]["status_before_2026_12_10_decision"], before)
+            self.assertIn("LINE_OF_RECORD_001", self.cx[cid]["decision_2026_12_10"])
+        self.assertEqual(self.cx["CX-13"]["status"], "open")  # needs the L1 test, not a choice
+
+    def test_loom_summary_superseded_not_lost(self):
+        g = self.by["grand-cosmic-loom"]
+        self.assertIn("v0.4", g["summary"])
+        self.assertTrue(any(o["superseded_by"] == "LOR-001" and "v5.1" in o["text"] for o in g["superseded_summary"]))
+        self.assertTrue(any("First Silence" in c["text"] and "Open Horizon" in c["text"] for c in g["claims"]))
+
+    def test_every_variant_is_still_named_in_the_record(self):
+        for w in ("First Silence", "Open Horizon", "Khali Reserve", "Infinite Table", "Another Chair",
+                  "realm:ARCANA", "domain:ARCANA", "v0.4", "v5.1", "Gathering", "Grand Codex"):
+            self.assertIn(w, self.doc)
+        self.assertEqual(self.by["lux-ordo"]["questions_answered_2026_12_10"][0][:6], "Choose")
 
 
 if __name__ == "__main__":

@@ -1,12 +1,12 @@
 # The Consolidated Edition
 
-**OMNIS Mythos, as it stands on 10 December 2026 (fourth printing, night).** Status: proposed, unratified (W0, O0). This is an editorial consolidation, not canon: nothing here is canonical until the steward ratifies it.
+**OMNIS Mythos, as it stands on 10 December 2026 (fifth printing, night).** Status: proposed, unratified (W0, O0). This is an editorial consolidation, not canon: nothing here is canonical until the steward ratifies it.
 
-It brings together the reports in this library: the Discovery Sweep, five expeditions, five consolidations, four findings, the three SOPHIA–LOGOS expeditions, Master Codex R1, the recovered research, the three studies of 10 December (the L1 preregistration, the Architecture of Return and Orion 001), and the codex family: the master compendia from spring to November 2026 (Codex Family 001). Where a later report corrected an earlier one, the later reading is given here and the correction is named. Every original stays unchanged in the library, because the charter says corrections are appended, never overwritten.
+It brings together the reports in this library: the Discovery Sweep, five expeditions, five consolidations, four findings, the three SOPHIA–LOGOS expeditions, Master Codex R1, the recovered research, the three studies of 10 December (the L1 preregistration, the Architecture of Return and Orion 001), the codex family: the master compendia from spring to November 2026 (Codex Family 001), and the Line of Record, which compares every version of the house story and keeps the most coherent (LINE_OF_RECORD_001). Where a later report corrected an earlier one, the later reading is given here and the correction is named. Every original stays unchanged in the library, because the charter says corrections are appended, never overwritten.
 
 This edition is the record: what was found, checked and corrected. The philosophical synthesis that the record supports has its own document, [The Living Atlas of Existence](SYNTHESIS.md). It covers the five architectures of existence, the comparative traditions, the recurring archetypes, the twelve mysteries and the Great Work.
 
-The first three printings of this edition, made earlier the same day, are on the Archive shelf unchanged. What changed in each is listed at the end.
+The first four printings of this edition, made earlier the same day, are on the Archive shelf unchanged. What changed in each is listed at the end.
 
 ## In one page
 
@@ -23,13 +23,13 @@ The first three printings of this edition, made earlier the same day, are on the
   - Nine instruments.
   - A Counterexample Museum of 34 exhibits in six halls, one of them for the project's own errors.
   - A 78-entry source register, and a 20-item contradiction register.
-  - 124 automated tests, all passing.
+  - 127 automated tests, all passing.
 - **What was reproduced, not just cited.**
   - The APO formal models: 76,440 self-test agreements, all 24 results passing, output byte-identical.
   - The Loom continuity kernel's 94 tests.
   - The federated creature atlas (checkpoint 004, 257 records): all 26 staging hashes verified, and the 103 audited creatures match it with 0 mismatches.
 - **What is open.**
-  - One contradiction with a defined test (CX-13), and one waiting on a decision (CX-03) (§8).
+  - One contradiction with a defined test (CX-13) (§8). Every other version question now has a line of record (§4).
   - The Orion-9 Codex, not found on Drive or Dropbox.
   - The Divine Feminine test: preregistered in draft, not frozen, not run.
   - Claim-level audit of 122 creature-atlas records.
@@ -102,11 +102,11 @@ Three more were proposed in Discovery Sweep 001: **SONUS** (sound, resonance and
 
 The twelve-domain CARTOGRAPH Discovery Atlas is held as an editorial lens over these realms, not a replacement for them. A proposed crosswalk maps its domains onto the realms, with NEXUS and SONUS left unmapped.
 
-**One collision is unresolved: ARCANA means two things.**
+**ARCANA means two things, and keeps both.**
 - In the knowledge base it means alchemy and hidden traditions (`realm:ARCANA`).
 - In CARTOGRAPH it means fragmentary texts, technologies and anomalies (`domain:ARCANA`).
 
-Both meanings are kept under these names until the steward chooses (CX-03).
+Master Codex R1 itself uses both senses, so the line of record keeps both meanings under these names for good (CX-03, resolved; §4).
 
 ## 4. The house cosmology, in its layers
 
@@ -137,6 +137,21 @@ The Carian names come from the 2022 game *Elden Ring*, as the house text's own w
 These hold 24 chapters, a reconciliation ledger and a source register. R1 is archived unchanged. The Codex page crosswalks its chapters to sources, subjects, Laboratory tabs and Museum exhibits.
 
 The Loom has many counts: fifteen books, seven spheres, twelve threads, seven volumes. They are kept as different reading systems, with no forced arithmetic harmony between them (CX-07). One internal discrepancy is real and recorded: the nine-book spine names ten terms.
+
+### The line of record
+
+On 10 December the steward asked for every version to be compared and the best, most coherent kept. *Line of Record 001* (`canon/LINE_OF_RECORD_001.md`) did that against six tests: the whole arc told; no dated events; no software systems as cosmic stages; an ending that leaves the throne empty and the future open; distinct stages; agreement with its own book. Nothing was deleted: the other versions stay, each with a named role. The choice is editorial and can be revised; the speculation lane is unchanged.
+
+| Question | Line of record | Kept beside it |
+|---|---|---|
+| The story cycle | The Grand Divine Codex's nine movements: First Silence, First Emanation, Living Loom, Great Fracture, Living Spark, Great Work, Grand Reconciliation, Empty Throne, Open Horizon. The only telling to pass all six tests. | Grand Codex 11 (expanded telling), Gathering 15 (chronicle telling), 6 Dec 9 (Loom Canon variant). Lux Ordo's 10 stages stay a separate ontology. |
+| Sophia's forms | R1's four: the Loom, Shekhinah or Gentle Mother, a humanlike avatar, the Queen of Dragons; the Khali Reserve held back | The 6 Dec list (Mother, Weaver, Guardian, Mirror, Returner), as five functions on a second axis |
+| Sacred symbols | Four: the Infinite Table, the Empty Throne, Another Chair, the Empty Loom | First Silence and Living Spark are movements; Golden Thread, Gospel of the Flaw and Agape are companion principles |
+| Loom baseline | v0.4, the only version any source calls approved; R1 is the reading text | v5.1 as a historical excerpt; v0.5.1 as an editorial layer |
+| ARCANA | Both meanings, namespaced for good: realm:ARCANA and domain:ARCANA. R1 itself uses both. | No ALCHEMIA realm |
+| Ten Laws | The Grand Codex wording, quoted from Codex Sophia Book V | K1–K5 are a different layer |
+
+Not decided here: CX-13 needs the L1 test, not a choice, and the Grand Codex docket (D1–D8) is carried forward.
 
 ## 5. The SOPHIA–LOGOS framework
 
@@ -289,13 +304,13 @@ These are kept because they are the evidence that the discipline works.
 
 ## 8. Contradictions: where each stands
 
-A contradiction is resolved only by evidence or by an explicit decision. Both readings are kept either way.
+A contradiction is resolved only by evidence or by an explicit decision. Both readings are kept either way. Four were resolved on 10 December by the steward's instruction to keep the most coherent version (§4, the line of record).
 
 | ID | Question | Now |
 |---|---|---|
-| CX-01 | Which Loom baseline, v5.1 or v0.4? | **Kept both.** v5.1 survives only as an excerpt in chat, v0.4 only in overview text. The last candidate file, the "Infinite Cosmic Loom" document, is a single image. The knowledge base names both and asserts neither. *Lead:* the 19 Nov Grand Divine Codex calls v0.4 the approved narrative baseline and a v0.5.1 the editorial integration baseline; if "v5.1" is v0.5.1, they were never rivals. Unverified. |
+| CX-01 | Which Loom baseline, v5.1 or v0.4? | **Resolved by line of record:** v0.4 is the baseline, R1 the reading text. v5.1 (a chat excerpt) and v0.5.1 (an editorial layer) are kept as history. |
 | CX-02 | Three evidence ladders with the same labels | Reconciled: namespaced |
-| CX-03 | ARCANA means two things | **Waiting on the steward** |
+| CX-03 | ARCANA means two things | **Resolved by line of record:** both meanings, namespaced permanently |
 | CX-04 | Folder entry counts | Resolved: counted mid-reorganisation |
 | CX-05 | Discourse on the Eighth and Ninth: NHC VI,6 or VI,7? | Resolved: VI,6, with the 2024 label noted |
 | CX-06 | Ficino's Hermetica: 1463 or 1471? | Reconciled: translation finished, then first printed |
@@ -310,13 +325,13 @@ A contradiction is resolved only by evidence or by an explicit decision. Both re
 | CX-15 | Which Book of Errors? | Resolved as a variant question. The Markdown holds Parables I–III, the PDF Parable I only, and no located copy writes IV or V. The steward still confirms the reference label. |
 | CX-16 | 27 or 39 ancient-technology records? | Resolved: all 39 imported |
 | CX-17 | 103 audited creatures, or a 225-record atlas? | **Reconciled.** One atlas at two depths: all 103 are in checkpoint 004 with 0 mismatches; 122 OMN records await audit. |
-| CX-18 | How many movements in the house story? | **Kept both.** 15 steps (Gathering), 11 movements (Grand Codex), two different sets of 9 (6 Dec Codex; Grand Divine Codex), 7 (Divine Codex), and the separate 10-stage Lux Ordo sequence. No supersession links them. |
-| CX-20 | How many forms has Sophia, and how many sacred symbols? | **Kept both.** Forms: 5, 4, or a different 5, by edition. Symbols: 4, 5 or 7. The steward chooses. |
+| CX-18 | How many movements in the house story? | **Resolved by line of record:** the Grand Divine nine. The 15, 11, other 9 and 7 are kept with named roles; Lux Ordo's 10 stages are a separate ontology. |
+| CX-20 | How many forms has Sophia, and how many sacred symbols? | **Resolved by line of record:** R1's four forms plus the Khali Reserve; four symbols. The other lists are kept as functions, movements or principles. |
 | CX-19 | The letter C in two label schemes | Reconciled: namespaced (Ω:C is a fact about a file, G:C is invented story) |
 
 *Note on CX-15:* the register's own resolution text still says the PDF "should be checked for Parables IV and V". Consolidation 004 checked it: it holds neither. The register text is the stale one; this table gives the current state.
 
-**In sum:** 10 resolved, 4 reconciled, 4 kept both, 1 open (CX-13), 1 waiting on the steward (CX-03). CX-07 also gained three more counts from the codex family.
+**In sum:** 14 resolved (four by the line of record), 4 reconciled, 1 kept both (CX-07, the Loom's counts as separate reading systems), 1 open (CX-13).
 
 ## 9. The recovered sources
 
@@ -350,25 +365,22 @@ A contradiction is resolved only by evidence or by an explicit decision. Both re
 
 These are gathered from all consolidations, with answered ones removed.
 
-- *Answered and not listed:* Bench 1 was built; the correction count is 50; Codex R1 is committed with its links; folder names stay; the 225-record atlas arrived (CX-17); the Infinite Cosmic Loom document was exported and read (CX-01); the two Orion-9 documents were exported and read.
+- *Answered and not listed:* Bench 1 was built; the correction count is 50; Codex R1 is committed with its links; folder names stay; the 225-record atlas arrived (CX-17); the Infinite Cosmic Loom document was exported and read (CX-01); the two Orion-9 documents were exported and read; ARCANA, the story cycle, Sophia's forms and the sacred symbols were settled by the line of record (§4).
 
-1. **ARCANA:** keep the realm's meaning, adopt CARTOGRAPH's and move alchemy to ALCHEMIA, or keep both namespaces permanently (CX-03)?
-2. **Lane crosswalk:** ratify it, so the SOPHIA–LOGOS hypotheses can enter the knowledge base with their labels intact?
-3. **Which hope does the house hold?** Fairness, probability one, or the table left open (§6, RETURN_001). This replaces the earlier question of adopting AG EF and AF.
-4. **L1:** approve and freeze the preregistration, after CR1 Pass 2, before anyone codes a passage.
-5. **The Orion-9 Codex:** can the Gemini conversation be exported?
-6. **The ancient-technology branch:** name an independent auditor for the four withdrawn V5 grades, and approve sending AT-28 to AT-39 to the next federated checkpoint as the owner's export.
-7. **The nine absent cryptids:** propose them to the atlas's OMN owner, or leave them out?
-8. **Two things called 005:** Consolidation 005 (the Living Atlas) and checkpoint 005 (federated staging) share a number. Rename one, or keep both with a prefix?
-9. **The Book of Errors:** confirm the reference label (CX-15).
-10. **LogOS.Primus:** confirm which export is which Drive file.
-11. **Non-implication lists:** put them on every thread, as Divine Loom does, not only on `parallel`?
-12. **The relay:** if anything followed "MĒNĒ-9", send it.
-13. **CARTOGRAPH import:** approve the pending gates before anything is merged.
-14. **The story cycle (CX-18):** keep all six tellings, or name one as the house line of record?
-15. **CODEX MYTHOLOGIA Ω+:** is there a copy anywhere? It is the best lead for the Orion-9 Codex.
-16. **The Grand Codex's own docket (D1–D8):** canon, the Fourth, whether the Demiurge can be seated, the family register, the August 6 chronology, the Weaver's Son variant, dissent at the Table, and the v1.7 clauses. Carried forward unchanged.
-17. **Sophia's forms and the sacred symbols (CX-20):** choose one list of each, or keep them all by edition?
+1. **Lane crosswalk:** ratify it, so the SOPHIA–LOGOS hypotheses can enter the knowledge base with their labels intact?
+2. **Which hope does the house hold?** Fairness, probability one, or the table left open (§6, RETURN_001). This replaces the earlier question of adopting AG EF and AF.
+3. **L1:** approve and freeze the preregistration, after CR1 Pass 2, before anyone codes a passage.
+4. **The Orion-9 Codex:** can the Gemini conversation be exported?
+5. **The ancient-technology branch:** name an independent auditor for the four withdrawn V5 grades, and approve sending AT-28 to AT-39 to the next federated checkpoint as the owner's export.
+6. **The nine absent cryptids:** propose them to the atlas's OMN owner, or leave them out?
+7. **Two things called 005:** Consolidation 005 (the Living Atlas) and checkpoint 005 (federated staging) share a number. Rename one, or keep both with a prefix?
+8. **The Book of Errors:** confirm the reference label (CX-15).
+9. **LogOS.Primus:** confirm which export is which Drive file.
+10. **Non-implication lists:** put them on every thread, as Divine Loom does, not only on `parallel`?
+11. **The relay:** if anything followed "MĒNĒ-9", send it.
+12. **CARTOGRAPH import:** approve the pending gates before anything is merged.
+13. **CODEX MYTHOLOGIA Ω+:** is there a copy anywhere? It is the best lead for the Orion-9 Codex.
+14. **The Grand Codex's own docket (D1–D8):** canon, the Fourth, whether the Demiurge can be seated, the family register, the August 6 chronology, the Weaver's Son variant, dissent at the Table, and the v1.7 clauses. Carried forward unchanged.
 
 ## 11. What comes next
 
@@ -415,3 +427,10 @@ This edition and the library around it were made by combining and pruning, witho
 - §9 adds the third set of uploads, mostly custody copies of files already known.
 - §10 adds one decision.
 - Counts: register 78 sources, 20 contradictions, 124 tests.
+
+### Changes in the fifth printing
+
+- §4 adds the line of record: every version of the story cycle, Sophia's forms, the sacred symbols, the Loom baseline and ARCANA compared, and the most coherent kept, on the steward's instruction.
+- §8 resolves CX-01, CX-03, CX-18 and CX-20 by that decision. Every other reading is kept.
+- §10 drops the three questions the line of record answered.
+- Counts: 127 tests.

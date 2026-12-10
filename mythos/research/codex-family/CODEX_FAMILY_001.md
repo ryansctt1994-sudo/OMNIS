@@ -243,3 +243,5 @@ It is the Divine Atlas side of the same work.
   *proposed doctrine*, by the codex's own tag. They are recorded here, not imported.
 
 Counts after the addendum: source register 78, contradiction register 20 (CX-20 kept both).
+
+*Update, 10 Dec (night):* the choices this report left to the steward for CX-18 and CX-20 were made in `canon/LINE_OF_RECORD_001.md`. Nothing above is changed.
