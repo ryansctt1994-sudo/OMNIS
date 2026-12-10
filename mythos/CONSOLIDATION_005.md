@@ -12,3 +12,11 @@ All eleven Expedition 004 members match Convergence's original_expedition_004 co
 
 ## Gates
 Retain existing charter, graph, Museum, contradiction register and Observatory. Preserve CX-01, CX-03, CX-13, CX-17 and prior resolutions. Do not ratify taxonomy changes. Archive publication review, member manifest checks, import crosswalk, typed relationship projection, Museum integration, and full regression remain pending. VERITAS is an additive research validation contract, not a truth oracle. No automatic merge.
+
+## Grand Integrity Audit 001 — current checkpoint
+
+This checkpoint supersedes the initial status above without erasing its historical record. On the local fixture, archive verifier returned [10, 21, 6]; all 29 unique native textual members were compared directly against the Convergence and Expedition 005 ZIPs. Nine of those documents are committed remotely (all seven Expedition 005 documents and Convergence README and protocol); their Git blob hashes were checked against the local archive members. The remaining 20 native documents and three ZIPs are prepared in a separately supplied binary Git patch, not yet pushed. Do not count local fixture files as published research.
+
+Local Python 3.13.5 unittest discovery in mythos/tools on the reconstructed research fixture returned 22 tests, OK. Hardened veritas.py blob c4098fb756b70ad05fc91bbd312df95e839fb1f5 and test_veritas.py blob 9c748e427ea2023d9547fd137943a07ea11d0ffe were re-fetched after commits and match tested files. All 17 VERITAS and five Expedition 005 tests passed. New checks enforce one colon per staging ID, no whitespace in ID components, no duplicate source IDs or citations, source requirements for evidence edges, and symmetric edge uniqueness except directional documented influence. The latter remains a proposed relationship requiring substantive source review; citation presence does not establish independent corroboration.
+
+The last observed GitHub run 48441086489 ended in startup_failure. The last executed full legacy suite passed 97/98; the runtime-portability test correction has not yet been exercised in the full suite. Full legacy regression, remote archive import, relationship projection into the existing graph, Museum/Observatory integration and independent review remain open. No merge, no canonization and no Engineering changes.
