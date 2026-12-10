@@ -60,5 +60,43 @@ class NativeCorpusTests(unittest.TestCase):
         self.assertEqual({e["id"]: e["original"] for e in exhibits}, expected)
         self.assertTrue(all(e["lane"] == "interpretation" and e["canonical"] is False for e in exhibits))
 
+class ObservatoryPayloadTests(unittest.TestCase):
+    root = Path(__file__).resolve().parents[1]
+
+    def test_generated_payload_current(self):
+        from build_cartograph import render
+        self.assertEqual((self.root / "observatory/cartograph.js").read_bytes(),
+                         render(self.root).encode("utf-8"))
+
+    def test_native_tampering_rejected(self):
+        import shutil
+        import tempfile
+        from build_cartograph import payload
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            shutil.copytree(self.root / "research/cartograph/expedition-005",
+                            root / "research/cartograph/expedition-005")
+            shutil.copytree(self.root / "kb/sources", root / "kb/sources")
+            native = root / "research/cartograph/expedition-005/MASTER_REPORT.md"
+            native.write_bytes(native.read_bytes() + b"tampered")
+            with self.assertRaisesRegex(ValueError, "native checksum mismatch"):
+                payload(root)
+
+    def test_unresolved_relationship_rejected(self):
+        import shutil
+        import tempfile
+        from build_cartograph import payload
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            shutil.copytree(self.root / "research/cartograph/expedition-005",
+                            root / "research/cartograph/expedition-005")
+            shutil.copytree(self.root / "kb/sources", root / "kb/sources")
+            index = root / "kb/sources/cartograph_exp5_index.json"
+            data = json.loads(index.read_text(encoding="utf-8"))
+            data["edges"][0]["b"] = "cartograph:missing"
+            index.write_text(json.dumps(data), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "invalid edge endpoints"):
+                payload(root)
+
 if __name__ == "__main__":
     unittest.main()
