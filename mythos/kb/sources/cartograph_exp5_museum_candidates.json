@@ -1,0 +1,42 @@
+{
+  "status": "proposed; linked research view, not incorporated into legacy Museum",
+  "source": "mythos/research/cartograph/expedition-005/CONTRADICTION_UPDATES.md",
+  "rule": "All original EXP4 contradictions remain unresolved unless explicitly reviewed",
+  "exhibits": [
+    {
+      "id": "cartograph:EXP5-C001",
+      "kind": "formal",
+      "original": "EXP4-H06 exclusive temporal-origin dilemma versus Aristotle XII and Plotinus II.1/V.2. A first explanatory principle and eternal motion coexist in these historical systems. This defeats the exclusive classification, not every regress argument.",
+      "lane": "interpretation",
+      "canonical": false
+    },
+    {
+      "id": "cartograph:EXP5-C002",
+      "kind": "contrast",
+      "original": "Jain enduring selves versus Buddhist conditional consciousness/nonself (AUD4-001). Do not equate liberation doctrines.",
+      "lane": "interpretation",
+      "canonical": false
+    },
+    {
+      "id": "cartograph:EXP5-C003",
+      "kind": "contrast",
+      "original": "Plotinian source beyond intellect versus source identified with divine intelligence. Distinguish levels of explanation.",
+      "lane": "interpretation",
+      "canonical": false
+    },
+    {
+      "id": "cartograph:EXP5-C004",
+      "kind": "contrast",
+      "original": "Whiteheadian novelty versus mandatory restoration. A structural contrast, not a demonstrated logical incompatibility with all forms of return.",
+      "lane": "interpretation",
+      "canonical": false
+    },
+    {
+      "id": "cartograph:EXP5-C005",
+      "kind": "contrast",
+      "original": "Dao generating unity versus unity as ultimate. Translation and interpretation remain open.",
+      "lane": "interpretation",
+      "canonical": false
+    }
+  ]
+}

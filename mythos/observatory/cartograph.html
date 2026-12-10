@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CARTOGRAPH — Living Atlas Research</title>
+<link rel="stylesheet" href="style.css">
+<style>
+main.research {max-width: 74rem; margin: 1.5rem auto; padding: 0 1rem;}
+.research section {margin: 1.5rem 0 2.5rem;}
+.research article {border: 1px solid currentColor; border-radius: .5rem; padding: 1rem; margin: 1rem 0; overflow-wrap: anywhere;}
+.research h2, .research h3 {margin: 0 0 .7rem;}
+.research p {margin: .6rem 0;}
+.research label {display: inline-block; margin: .5rem .5rem .5rem 0;}
+.research input, .research select {max-width: 100%;}
+.research .status {border-left: 4px solid currentColor; padding: .6rem 1rem;}
+</style>
+</head>
+<body>
+<header class="top"><div><h1>CARTOGRAPH — Living Atlas</h1><p>Expedition 005 · Comparative research</p></div>
+<nav><a class="btn" href="index.html">Atlas</a><a class="btn" href="museum.html">Museum</a><a class="btn" href="cosmologies.html">Cosmologies</a></nav></header>
+<main class="research">
+<p class="status"><strong>Proposed, noncanonical research.</strong> This separate research view preserves native claims and limitations. Source references are not independent corroboration; similarities are not historical transmission. Existing Atlas and Museum records are unchanged.</p>
+<p id="summary" role="status">Loading verified research payload…</p>
+<section aria-labelledby="discoveries"><h2 id="discoveries">Discoveries</h2>
+<label for="q">Search</label><input id="q" type="search" placeholder="Title, identifier or claim">
+<label for="lane">Epistemic lane</label><select id="lane"><option value="">All lanes</option><option value="tradition">Tradition</option><option value="interpretation">Interpretation</option><option value="evidence">Evidence</option><option value="speculation">Speculation</option></select>
+<p id="count" aria-live="polite"></p><div id="records"></div></section>
+<section aria-labelledby="relationships"><h2 id="relationships">Proposed typed relationships</h2><p>These are provisional comparisons, not established lineage.</p><div id="edges"></div></section>
+<section aria-labelledby="counterexamples"><h2 id="counterexamples">Counterexample Museum candidates</h2><p>Native contradiction updates remain intact; these candidates have not been incorporated into the legacy Museum.</p><div id="exhibits"></div></section>
+<noscript>This research view requires JavaScript to display the local payload.</noscript>
+</main>
+<script src="cartograph.js"></script>
+<script>
+(() => {
+  "use strict";
+  const data = window.OMNIS_CARTOGRAPH;
+  const $ = id => document.getElementById(id);
+  const add = (parent, tag, text) => {
+    const node = document.createElement(tag);
+    node.textContent = text;
+    parent.appendChild(node);
+    return node;
+  };
+  const detail = (parent, label, value) => add(parent, "p", label + ": " + value);
+  if (!data || data.status !== "proposed research; not canonical") {
+    $("summary").textContent = "Research payload unavailable. Rebuild cartograph.js.";
+    return;
+  }
+  const sources = new Map(data.sources.map(s => [s.id, s]));
+  const titles = new Map(data.records.map(r => ["cartograph:" + r.id, r.title]));
+  $("summary").textContent = `${data.records.length} discoveries · ${data.sources.length} source records · ${data.edges.length} relationships · ${data.exhibits.length} Museum candidates`;
+  function render() {
+    const q = $("q").value.toLowerCase().trim();
+    const lane = $("lane").value;
+    const filtered = data.records.filter(r => (!lane || r.lane.toLowerCase() === lane) && (!q || JSON.stringify(r).toLowerCase().includes(q)));
+    $("records").replaceChildren();
+    $("count").textContent = `${filtered.length} of ${data.records.length} discoveries`;
+    for (const r of filtered) {
+      const a = document.createElement("article");
+      add(a, "h3", `${r.id} — ${r.title}`);
+      detail(a, "Lane", r.lane);
+      detail(a, "Terminology", r.term);
+      detail(a, "Claim", r.claim);
+      detail(a, "Alternative or limit", r.alternative_or_limit);
+      detail(a, "Passage / edition", r.passage_edition);
+      detail(a, "Attribution confidence", r.confidence_in_textual_attribution);
+      detail(a, "Review", r.review_status);
+      detail(a, "Novelty", r.novelty_status);
+      const s = sources.get(r.source_id);
+      if (s) {
+        detail(a, "Source", `${s.id} · ${s.type} · ${s.access}`);
+        detail(a, "Source locator", s.edition_locator);
+        try {
+          const url = new URL(s.url);
+          if (url.protocol === "https:" || url.protocol === "http:") {
+            const link = add(a, "a", "Open referenced source");
+            link.href = url.href;
+            link.rel = "noopener noreferrer";
+          }
+        } catch (_) { detail(a, "Source URL", "Invalid URL"); }
+      }
+      $("records").appendChild(a);
+    }
+  }
+  for (const e of data.edges) {
+    const a = document.createElement("article");
+    add(a, "h3", `${titles.get(e.a)} — ${titles.get(e.b)}`);
+    detail(a, "Endpoints", `${e.a} · ${e.b}`);
+    detail(a, "Type", e.kind);
+    detail(a, "Lane", e.lane);
+    detail(a, "Rationale", e.note);
+    detail(a, "References", e.sources.join(", "));
+    $("edges").appendChild(a);
+  }
+  for (const e of data.exhibits) {
+    const a = document.createElement("article");
+    add(a, "h3", e.id);
+    detail(a, "Kind / lane", `${e.kind} / ${e.lane}`);
+    add(a, "p", e.original);
+    $("exhibits").appendChild(a);
+  }
+  $("q").addEventListener("input", render);
+  $("lane").addEventListener("change", render);
+  render();
+})();
+</script>
+</body>
+</html>

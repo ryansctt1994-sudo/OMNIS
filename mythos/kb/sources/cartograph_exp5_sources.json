@@ -1,0 +1,72 @@
+[
+  {
+    "id": "EXP5-S001",
+    "url": "https://plato.stanford.edu/archives/sum2026/entries/jaina-philosophy/",
+    "edition_locator": "Tattvārthasūtra 5.1–2; Umāsvāmin attribution, c.150–400 CE; translations in SEP",
+    "access": "retrieved web excerpt",
+    "type": "secondary source reproduces primary passage"
+  },
+  {
+    "id": "EXP5-S002",
+    "url": "https://dhammatalks.net/suttacentral/sc2016/sc/en/sn12.15.html",
+    "edition_locator": "SN 12.15, Bhikkhu Bodhi, Connected Discourses (2000)",
+    "access": "retrieved web excerpt",
+    "type": "primary translation"
+  },
+  {
+    "id": "EXP5-S003",
+    "url": "https://plato.stanford.edu/entries/chinese-metaphysics/",
+    "edition_locator": "Laozi 42, passage discussed in SEP Chinese Metaphysics",
+    "access": "retrieved web excerpt",
+    "type": "secondary source discussing primary passage"
+  },
+  {
+    "id": "EXP5-S004",
+    "url": "https://classics.mit.edu/Aristotle/metaphysics.12.xii.html",
+    "edition_locator": "Aristotle, Metaphysics XII.6–8, W. D. Ross translation",
+    "access": "retrieved web excerpt",
+    "type": "primary translation"
+  },
+  {
+    "id": "EXP5-S005",
+    "url": "https://classics.mit.edu/Plotinus/enneads.5.fifth.html",
+    "edition_locator": "Plotinus, Enneads V.2.1, V.4.1, MacKenna and Page",
+    "access": "retrieved web excerpt",
+    "type": "primary translation"
+  },
+  {
+    "id": "EXP5-S006",
+    "url": "https://classics.mit.edu/Plotinus/enneads.2.second.html",
+    "edition_locator": "Plotinus, Enneads II.1.1, MacKenna and Page",
+    "access": "retrieved web excerpt",
+    "type": "primary translation"
+  },
+  {
+    "id": "EXP5-S007",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/64/Alfred_North_Whitehead_-_Process_and_Reality_%281960_fifth_printing%2C_Macmillan%29.pdf#page=46",
+    "edition_locator": "Whitehead, Process and Reality, Category of the Ultimate, 1960 fifth printing p.32",
+    "access": "retrieved web excerpt",
+    "type": "primary text excerpt"
+  },
+  {
+    "id": "EXP5-S008",
+    "url": "https://plato.stanford.edu/entries/monism/",
+    "edition_locator": "SEP Monism, revision 2018, sections 1 and 3",
+    "access": "retrieved web excerpt",
+    "type": "secondary scholarly reference"
+  },
+  {
+    "id": "EXP5-S009",
+    "url": "https://plato.stanford.edu/entries/grounding/",
+    "edition_locator": "SEP Metaphysical Grounding, introduction",
+    "access": "retrieved web excerpt",
+    "type": "secondary scholarly reference"
+  },
+  {
+    "id": "EXP5-S010",
+    "url": "https://plato.stanford.edu/entries/process-philosophy/",
+    "edition_locator": "SEP Process Philosophy, revision 2022, introduction",
+    "access": "retrieved web excerpt",
+    "type": "secondary scholarly reference"
+  }
+]

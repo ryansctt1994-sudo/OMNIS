@@ -1,0 +1,99 @@
+{
+  "citation_count": 10,
+  "host_groups": {
+    "classics.mit.edu": [
+      "EXP5-S004",
+      "EXP5-S005",
+      "EXP5-S006"
+    ],
+    "dhammatalks.net": [
+      "EXP5-S002"
+    ],
+    "plato.stanford.edu": [
+      "EXP5-S001",
+      "EXP5-S003",
+      "EXP5-S008",
+      "EXP5-S009",
+      "EXP5-S010"
+    ],
+    "upload.wikimedia.org": [
+      "EXP5-S007"
+    ]
+  },
+  "recorded_work_count": 9,
+  "relationships": [
+    {
+      "a": "cartograph:EXP5-D004",
+      "b": "cartograph:EXP5-D006",
+      "citations": [
+        "EXP5-S004",
+        "EXP5-S006"
+      ],
+      "independence_status": "unassessed",
+      "kind": "structural_resemblance",
+      "shares_recorded_work": false,
+      "work_groups": [
+        "Aristotle Metaphysics, Ross translation",
+        "Plotinus Enneads, MacKenna and Page translation"
+      ]
+    },
+    {
+      "a": "cartograph:EXP5-D004",
+      "b": "cartograph:EXP5-D009",
+      "citations": [
+        "EXP5-S004",
+        "EXP5-S009"
+      ],
+      "independence_status": "unassessed",
+      "kind": "philosophical_compatibility",
+      "shares_recorded_work": false,
+      "work_groups": [
+        "Aristotle Metaphysics, Ross translation",
+        "SEP Metaphysical Grounding"
+      ]
+    }
+  ],
+  "source_review": {
+    "EXP5-S001": "unassessed",
+    "EXP5-S002": "unassessed",
+    "EXP5-S003": "unassessed",
+    "EXP5-S004": "unassessed",
+    "EXP5-S005": "unassessed",
+    "EXP5-S006": "unassessed",
+    "EXP5-S007": "unassessed",
+    "EXP5-S008": "unassessed",
+    "EXP5-S009": "unassessed",
+    "EXP5-S010": "unassessed"
+  },
+  "status": "bibliographic review only; independence unassessed",
+  "work_groups": {
+    "Aristotle Metaphysics, Ross translation": [
+      "EXP5-S004"
+    ],
+    "Laozi via SEP Chinese Metaphysics": [
+      "EXP5-S003"
+    ],
+    "Plotinus Enneads, MacKenna and Page translation": [
+      "EXP5-S005",
+      "EXP5-S006"
+    ],
+    "SEP Metaphysical Grounding": [
+      "EXP5-S009"
+    ],
+    "SEP Monism": [
+      "EXP5-S008"
+    ],
+    "SEP Process Philosophy": [
+      "EXP5-S010"
+    ],
+    "Samyutta Nikaya 12.15, Bodhi translation": [
+      "EXP5-S002"
+    ],
+    "Tattvarthasutra via SEP Jaina Philosophy": [
+      "EXP5-S001"
+    ],
+    "Whitehead Process and Reality, 1960 printing": [
+      "EXP5-S007"
+    ]
+  }
+}
