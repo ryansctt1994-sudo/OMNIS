@@ -6,8 +6,15 @@ RELATIONS = {"documented_influence", "structural_resemblance", "shared_terminolo
 def validate(records, sources, edges):
     """Validate references and lane constraints, not truth or source independence."""
     errors = []
+    if not isinstance(records, list) or not isinstance(edges, list):
+        return ["records and edges must be lists"]
+    if not isinstance(sources, (dict, set, list, tuple)) or any(not isinstance(s, str) for s in sources):
+        return ["sources must contain string identifiers"]
     ids = set()
     for r in records:
+        if not isinstance(r, dict):
+            errors.append("record must be an object")
+            continue
         key = r.get("id")
         if not isinstance(key, str) or ":" not in key or any(not x.strip() for x in key.split(":")):
             errors.append("missing namespaced record id")
@@ -15,7 +22,7 @@ def validate(records, sources, edges):
         if key in ids:
             errors.append("duplicate record: " + key)
         ids.add(key)
-        if r.get("lane") not in LANES:
+        if not isinstance(r.get("lane"), str) or r.get("lane") not in LANES:
             errors.append("invalid lane: " + key)
         refs = r.get("sources", [])
         if not isinstance(refs, list) or any(not isinstance(s, str) or s not in sources for s in refs):
@@ -26,7 +33,13 @@ def validate(records, sources, edges):
             errors.append("canonical status not explicitly false: " + key)
     seen = set()
     for e in edges:
+        if not isinstance(e, dict):
+            errors.append("edge must be an object")
+            continue
         a, b, kind, lane = (e.get(k) for k in ("a", "b", "kind", "lane"))
+        if not all(isinstance(x, str) for x in (a, b, kind, lane)):
+            errors.append("edge fields must be strings")
+            continue
         if a not in ids or b not in ids or a == b:
             errors.append("invalid edge endpoints")
         if kind not in RELATIONS or lane not in LANES:
