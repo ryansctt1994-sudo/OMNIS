@@ -1,0 +1,329 @@
+# The Consolidated Edition
+
+**OMNIS Mythos, as it stands on 10 December 2026.** Status: proposed, unratified (W0, O0). This is an editorial consolidation, not canon: nothing here is canonical until the steward ratifies it.
+
+It brings together the reports in this library: the Discovery Sweep, five expeditions, five consolidations, four findings, the three SOPHIA–LOGOS expeditions, Master Codex R1 and the recovered research. Where a later report corrected an earlier one, the later reading is given here and the correction is named. Every original stays unchanged in the library, because the charter says corrections are appended, never overwritten.
+
+This edition is the record: what was found, checked and corrected. The philosophical synthesis that the record supports has its own document, [The Living Atlas of Existence](SYNTHESIS.md). It covers the five architectures of existence, the comparative traditions, the recurring archetypes, the twelve mysteries and the Great Work.
+
+## In one page
+
+- **What it is.** A research library, laboratory and atlas for mythology, esoteric tradition, consciousness, cosmic mysteries, ancient technology, natural pattern, and the connections between them.
+- **The one rule.** *Meaning is not evidence.* Every idea, and every thread between ideas, travels in exactly one of four lanes: evidence, interpretation, tradition or speculation.
+- **What is established.** Three computed findings anyone can rerun, five more computed results from the Mysteries, and a source verification pass:
+  - Ancient calendar cycles are the best possible cycles of their length (CYCLES-001).
+  - Musical scales of 5, 7, 12 and 53 notes are the best closures of the circle of fifths at their size (HARMONY-001).
+  - Gene networks coordinate best just past the edge of chaos, as predicted before the run (LOOM-001).
+  - The first verification pass took 62 subjects back to their sources (VP-001).
+  - Five disputes turned into instruments, each with a computed result (§6).
+- **What is built.**
+  - A knowledge base of 140 subjects, 223 lane-tagged threads and 355 claims across 15 realms.
+  - Nine instruments.
+  - A Counterexample Museum of 31 exhibits in six halls, one of them for the project's own errors.
+  - A 67-entry source register, and a 17-item contradiction register.
+- **What was reproduced, not just cited.**
+  - The APO formal models: 76,440 self-test agreements, all 24 results passing, output byte-identical.
+  - The Loom continuity kernel's 94 tests.
+- **What is open.**
+  - Four contradictions, plus one waiting on a decision (§8).
+  - The Infinite Cosmic Loom document and the Orion-9 Codex, neither recovered.
+  - The Divine Feminine test, not yet run.
+  - The 225-record creature atlas, not in hand.
+
+## 1. Two identities, one boundary
+
+OMNIS has two halves, and they are kept apart on purpose.
+
+- **OMNIS Engineering** is the executable architecture of governed intelligence. It is the qualification work in `foundation/`.
+- **OMNIS Mythos** is the exploratory architecture of myth, metaphysics, mind and meaning. It is everything in this library.
+
+**No claim crosses between them without its own verification.**
+- A Mythos hypothesis does not become an Engineering requirement because it is beautiful.
+- An Engineering test result does not become evidence for a Mythos claim because the names rhyme.
+- A crosswalk such as "Memory ↔ MNEME" is an analogy in the interpretation lane, not a shared mechanism.
+
+## 2. The rule and the four lanes
+
+| Lane | What it means | Example |
+|---|---|---|
+| Evidence | Established by material remains, primary texts, measurement or proof | The Antikythera mechanism has a 223-month Saros dial |
+| Interpretation | A reading that scholars argue from evidence; it can be wrong | Watkins' reconstructed formula "he slew the serpent" |
+| Tradition | What a tradition teaches about itself, recorded as taught | The Norns lay down the lives of men at Urðr's well |
+| Speculation | Imaginative hypothesis, house mythology, or our own conjecture | The Loom and Forge as a single cosmological image |
+
+The rules:
+- **A thread is never stronger than the weaker of its reasons.** Two evidence nodes joined by a resemblance make an interpretation or speculation thread, not an evidence thread.
+- **Resemblance is not descent.** A `parallel` thread asserts resemblance only. Descent needs a `lineage` thread with its own source.
+- **Agreement between AI systems counts for nothing.**
+- **Corrections are appended.** A superseded claim stays in place, with a pointer to what replaced it.
+- **We do not seek what is closed.** Restricted, sacred or initiatory knowledge is recorded only as published, with community involvement.
+
+**The strongest thing in the archive** is that every serious source arrives at this same rule on its own. It is stated eight ways:
+
+| Source | Wording |
+|---|---|
+| Loom and Forge | "The Loom gives meaning; the Forge gives warrant." |
+| Gathering codex | "Mythos may orient, but it may not authorize." |
+| Divine Loom | Meaning ≠ Evidence ≠ Truth ≠ Authority |
+| Twelve Threads | The Law of Cloth: threads must stay distinct to make a pattern |
+| Loom Mythos Atlas | Source binding ≠ truth · review ≠ independent witness |
+| Hermetic Knowledge Atlas | A catalogue record cannot prove a rite took place |
+| Photo-album overviews | Connections shown as patterns, "honestly labelled as proposed" |
+| The knowledge base | Four lanes, enforced by a validator |
+
+The four lanes are the latest form of this discipline, not a foreign import. Its dated lineage runs from the Master Codex's Two-Layer Chronicle (4 August) to Codex R1 (9 December).
+
+**Three grading ladders use the same labels**, V0 to V5, with different meanings: the creature audit's, the knowledge base's and the Codex's. They are kept apart by name wherever two meet: `audit:V3`, `kb:V3`, `codex:E2` (CX-02, reconciled).
+
+## 3. The map: fifteen realms
+
+The knowledge base sorts every subject into realms. These are the twelve original realms:
+
+| Realm | Subject |
+|---|---|
+| MYTHOS | Mythology and archetypes |
+| GNOSIS | Esoteric and spiritual knowledge |
+| PSYCHE | Consciousness and dreams |
+| COSMOS | Cosmic mysteries |
+| ARCANA | Alchemy and hidden traditions |
+| ANCIENTIS | Ancient civilizations and technology |
+| MORPHOS | Geometry and natural patterns |
+| ANOMALIS | Unexplained phenomena |
+| BIOS | Extraordinary life |
+| CHRONOS | Time and historical cycles |
+| SEMIOSIS | Symbolism and meaning |
+| NEXUS | Interdisciplinary discovery |
+
+Three more were proposed in Discovery Sweep 001: **SONUS** (sound, resonance and acoustics), **LIMEN** (thresholds, initiation, death and return) and **NUMERUS** (number, cycles and ancient computation).
+
+The twelve-domain CARTOGRAPH Discovery Atlas is held as an editorial lens over these realms, not a replacement for them. A proposed crosswalk maps its domains onto the realms, with NEXUS and SONUS left unmapped.
+
+**One collision is unresolved: ARCANA means two things.**
+- In the knowledge base it means alchemy and hidden traditions (`realm:ARCANA`).
+- In CARTOGRAPH it means fragmentary texts, technologies and anomalies (`domain:ARCANA`).
+
+Both meanings are kept under these names until the steward chooses (CX-03).
+
+## 4. The house cosmology, in its layers
+
+The Grand Cosmic Loom is the house mythology. It lives in the speculation lane, and it is stated openly as invention built on real traditions.
+
+| Layer | Holds |
+|---|---|
+| Origin images | Cosmic Engine, the Weaver, 144, the Flower of Life, "remembrance through geometry" |
+| House cosmology | Source; the Divine Family; twelve threads read as Logos, Mythos, Praxis and Shadow; the Seven Spheres; Grid → Spiral → Lattice |
+| House myths | The Carian Incursion, the Grand Reconciliation, Atlantis Prime, SYZYGY, the CHOIR, the Book of Errors |
+| Governing rule | Loom, Forge, Threshold, Praxis; the Empty Throne, the Exogenous Anchor, the Right of Departure |
+| Traditions drawn on | Sophia and the Pleroma, the Hermetica, Shekhinah, Ma'at, Neith, the Watchers |
+| Tested | The Loom Principle (Bench 1), opportunity against acceptance (APO), the Carian numbers |
+
+The Twelve Threads codex names its own borrowings. Neith, Barbelo, Sophia, Ma'at, Isis, Thoth, Osiris, the Watchers and the Pleroma come from real traditions. Wetiko and Loosh are modern adaptations. The twelvefold arrangement is "an organizational choice, not a cosmic lattice". That candour is the model for the whole archive.
+
+The Carian names come from the 2022 game *Elden Ring*, as the house text's own works cited show. Nothing in the house myth concerns the historical Carians (CX-09).
+
+**Master Codex R1** (9 December) is the fullest single statement of the house work. It has seven books:
+- Cosmogonia
+- Theologia
+- Arcana
+- Anima
+- Mythographia
+- Ethica
+- Praxis
+
+These hold 24 chapters, a reconciliation ledger and a source register. R1 is archived unchanged. The Codex page crosswalks its chapters to sources, subjects, Laboratory tabs and Museum exhibits.
+
+The Loom has many counts: fifteen books, seven spheres, twelve threads, seven volumes. They are kept as different reading systems, with no forced arithmetic harmony between them (CX-07). One internal discrepancy is real and recorded: the nine-book spine names ten terms.
+
+## 5. The SOPHIA–LOGOS framework
+
+Three philosophical expeditions developed the framework:
+- SL-001, *The Architecture of Creation*;
+- SL-002, *The Mystery of Becoming*;
+- SL-003, *IMAGINALIS*.
+
+They are numbered SL to keep them apart from the field expeditions (EXP-002 to EXP-005). Consolidation 001 reconciled them, and their consolidated form is:
+
+**Six thresholds, as a branching spiral.** Deep → Cut → Weave → Memory → Return → Deep, changed, with Dissolution working inside Memory. The thresholds may recur, reverse, branch or be absent. Each can fail in four ways:
+- frozen: too much constraint;
+- chaotic: too little;
+- looping: return without a new cut;
+- archival: memory without return.
+
+**Becoming** is persistence plus openness plus return. This is a conceptual relation, not an equation.
+
+**Three memories:**
+- preservation: a law forbids loss;
+- retention: a trace guides what happens next;
+- recollection: a system represents and varies the pattern.
+
+**Four modes of imagination:**
+- invention;
+- discovery;
+- simulation;
+- perception, a tradition's claim, labelled IMAGINAL.
+
+**The hypotheses most worth carrying forward:**
+- **H-B, the Loom Principle:** organisation peaks at intermediate constraint. It was the most testable hypothesis, and it is now tested once (§6).
+- **H-C, "memory is older than life":** split into three claims. C1: preservation is not memory. C2: retention predates brains. C3: recollection enables identity.
+- **H-D, "consciousness is the universe's return loop":** downgraded to an open question.
+- **I-C, actualisation is selection under constraint:** it refines H-A into "selection *ex relatione*".
+- **I-D, imagination perceives the adjacent possible:** it has a test. Do independent imaginers converge?
+
+All of these sit in the speculation lane. H-E and H-F are symbolic, and active as method and ethics, not as claims about the world.
+
+## 6. What has been found
+
+Each finding below is computed and rerunnable. Each says what it does not show.
+
+**CYCLES-001: calendars sit on the mathematical frontier.**
+- Every Babylonian, Greek, Chinese and Maya cycle tested is the most accurate cycle of its length that exists. Nine of eleven are continued-fraction convergents, and two are semiconvergents.
+- The famous numbers (8, 19, 223, 46, 59, 79, 83) were found, not chosen.
+- So two cultures sharing a cycle is **not, alone, evidence of contact**.
+
+**HARMONY-001: scales close the circle of fifths the same way.**
+- Scales of 5, 7, 12 and 53 notes are each the best closure available at their size. This is the same mathematics as CYCLES-001.
+- So recurring scales are what careful counting finds, not evidence of a shared source.
+- The one attested counter-case is reported: Safi al-Din's 17-note gamut, which was built for a different purpose.
+
+**LOOM-001: the Loom Principle, tested once.**
+- The prediction was fixed before the run: coordination in random Boolean networks peaks between λ 0.7 and 1.6.
+- **It held.** The peak is at λ 1.4, on the chaotic side of the edge.
+- Two side results:
+  - λ alone does not fix coordination.
+  - Kauffman's √N count of cell types did not survive exact enumeration.
+- H-B itself stays in the speculation lane. One model is one bench.
+
+**VP-001: the sources opened.** Every claim on 62 subjects was taken back to its source where one could be reached.
+- 45 claims were read in the source itself.
+- 5 claims were corrected.
+- 4 claims are newly disputed by published replies.
+- 24 subjects still wait, mostly behind sites that could not be reached. They are listed on the Frontier.
+
+**The Mysteries: five disputes turned into instruments.** The verdict seat in each stays empty by design. The instruments show:
+- The Nebra arcs cannot date the disc.
+- ʻOumuamua's water fails on gas, not on energy.
+- The Voynich script's predictability belongs to the script itself. No cipher or generating procedure tested reproduces all its statistics at once. Doubled words together with a rich vocabulary are the sticking point.
+- A translation test separates periodic patterns from quasiperiodic ones (girih).
+- At the Hypogeum, the resonant peaks are evenly spaced **in ratio**, each step close to a whole tone. This spacing is unlikely from random peaks. Whether it is design or selection depends on one countable thing: how many peaks the full spectrum holds.
+
+**Reachable is not inevitable (the Choir and APO).**
+- The Book of Errors' third parable proves of its repaired road that home stays reachable from every state: AG EF home, in temporal-logic terms.
+- The APO formal models show that this does not entail that home is eventually reached (AF home).
+- Together they state the house ethic exactly:
+  - **the Infinite Table is AG EF:** return is never closed off;
+  - **the Right of Departure denies AF:** no one is compelled to arrive.
+- The joining of the two is an interpretation. The two facts it joins are evidence.
+
+**The feminine at the threshold: careful, and untested.** The Divine Feminine registry is among the most disciplined documents in the archive. Recounting its matrix shows two things it cannot yet support:
+- **No variation:** every one of 15 figures scores on Threshold.
+- **No denominator:** every row was chosen because it is feminine, so "preferentially" has no base rate.
+
+Nothing refutes hypothesis L1. It has simply not been tested (CX-13). The test is defined: a balanced, gender-blind set of figures, coded with the CR1 rules.
+
+**Plural architectures of existence (CARTOGRAPH Expedition 005).** Ten source-grounded claim records, among them:
+- Jain plurality of substances;
+- conditional arising;
+- the Dao before numerical unity;
+- Aristotle's unmoved principle;
+- Plotinus' source beyond being, and an eternal cosmos in emanation;
+- Whitehead's creative novelty;
+- priority monism;
+- grounding as distinct from causation;
+- process as prior to substance.
+
+Each record states what it does not entail. The expedition adds no new historical-influence claims. Its five-model comparison sets out the five competing architectures of existence: emanation and return; beginningless interdependence; open-ended emergence; substance pluralism; and priority monism. The synthesis builds on these (see [The Living Atlas of Existence](SYNTHESIS.md)).
+
+## 7. Corrections the project made to itself
+
+These are kept because they are the evidence that the discipline works.
+
+1. **Base 13** (Discovery Sweep 001). Doubling does not visit every digital root in base 13. The test suite caught it.
+2. **Girih** (Expedition 003). The summary was rewritten in the steward's wording. The old text is kept on the node.
+3. **The Hypogeum** (Expedition 004). Expedition 003 misread Wolfe, Swanson and Till (2020) as "evenly spaced in Hz", and drew a wrong "one long dimension" conclusion. Read in full, the paper says evenly spaced in ratio.
+4. **48 or 50 creature corrections** (Consolidation 002). R1 was right; the repository's import had silently dropped two. All 50 are now kept and tested.
+5. **The Book of Errors PDF** (Consolidation 004). It was first called a later edition. It is a different state of the same draft, holding Parable I only, and it was first wrongly said to match the Markdown. The error is Museum exhibit M-29.
+6. **"The longest LogOS.Primus is the latest"** was never the right question (Museum M-30; see §9).
+
+## 8. Contradictions: where each stands
+
+A contradiction is resolved only by evidence or by an explicit decision. Both readings are kept either way.
+
+| ID | Question | Now |
+|---|---|---|
+| CX-01 | Which Loom baseline, v5.1 or v0.4? | **Open, blocked.** Neither exists as a file. The best candidate, the "Infinite Cosmic Loom" Google Doc, returns only whitespace through the connector. |
+| CX-02 | Three evidence ladders with the same labels | Reconciled: namespaced |
+| CX-03 | ARCANA means two things | **Waiting on the steward** |
+| CX-04 | Folder entry counts | Resolved: counted mid-reorganisation |
+| CX-05 | Discourse on the Eighth and Ninth: NHC VI,6 or VI,7? | Resolved: VI,6, with the 2024 label noted |
+| CX-06 | Ficino's Hermetica: 1463 or 1471? | Reconciled: translation finished, then first printed |
+| CX-07 | The Loom's many counts | Kept both ways |
+| CX-08 | 48 or 50 creature corrections | Resolved: 50 |
+| CX-09 | Who are the Carians? | Resolved: a name taken from a game |
+| CX-10 | OpenMythos: myth or software? | Resolved: a name collision; the software belongs to Engineering |
+| CX-11 | Was the APO research reproduced? | Resolved: yes, byte for byte |
+| CX-12 | Divine Feminine matrix: prose or table? | Resolved: the table is the record |
+| CX-13 | Is the threshold pattern feminine? | **Open**, with a defined test |
+| CX-14 | Mary in the Generation family | Resolved by the CR1 repair |
+| CX-15 | Which Book of Errors? | Resolved as a variant question. The Markdown holds Parables I–III, the PDF Parable I only, and no located copy writes IV or V. The steward still confirms the reference label. |
+| CX-16 | 27 or 39 ancient-technology records? | Resolved: all 39 imported |
+| CX-17 | 103 audited creatures, or a 225-record atlas? | **Open, partly crosswalked.** 7 of the Cryptid Field Codex's 18 entries are in the audit, but the 225-record atlas is not in hand. |
+
+*Note on CX-15:* the register's own resolution text still says the PDF "should be checked for Parables IV and V". Consolidation 004 checked it: it holds neither. The register text is the stale one; this table gives the current state.
+
+## 9. The recovered sources
+
+| Source | Status |
+|---|---|
+| APO-F01, F04, F08 (formal models of opportunity and acceptance) | Reproduced: checksums match, 76,440 agreements, 24 of 24 results pass, output byte-identical. Laboratory tab "Opportunity and acceptance". |
+| Loom continuity kernel v0.3.0 | Its 94 tests pass |
+| Divine Feminine registry and function matrix | Archived and recounted. CR1 Pass 2 (source verification) is not started. |
+| The Book of Errors | The 4 October draft (Parables I–III) is the reading copy. The PDF variant is archived. |
+| LogOS.Primus | **One text in three exports.** Two bodies are byte-identical; the third has its footnote numbers stripped and alone keeps one equation (E₈ × E₈). All three cite the same 108 sources. It is an AI-assisted outside assessment of twelve research vectors, not a statement of the system. Its best passages decline the system's strong claims: E8 as blueprint (Museum M-31), and epigenetic "species amnesia" (held as a candidate). |
+| Cryptid Field Codex | 18 entries. 7 appear in the creature audit; 11 do not. A matched name does not make a record well supported: the matched entries' grades are weak. |
+| Master Codex R1 | Archived unchanged, links included. Its figures were checked against the repository, and they match except where R1 was right and the repository wrong. |
+| SOPHIA–LOGOS SL-001 to SL-003 | Archived byte-identical to their uploads |
+| Grand Consolidation relay | Archived as received. It arrived truncated at "MĒNĒ-9". |
+| CARTOGRAPH Convergence 001 and Expeditions 004 and 005 | Custody checked by SHA-256, member for member. These are custody checks, not truth checks. |
+
+**Not recovered:**
+- the Infinite Cosmic Loom document;
+- the Orion-9 Codex (two briefing documents were read but not archived);
+- the 225-record Creature Atlas.
+
+## 10. Decisions waiting for the steward
+
+These are gathered from all five consolidations, with answered ones removed.
+- *Already answered and not listed:* Bench 1 was built; the correction count is 50; Codex R1 is committed with its links; folder names stay.
+- *Also not listed:* the v5.1 or v0.4 baseline question (Consolidation 002, decision 5). It is CX-01, unblocked by item 3.
+
+1. **ARCANA:** keep the realm's meaning, adopt CARTOGRAPH's and move alchemy to ALCHEMIA, or keep both namespaces permanently (CX-03)?
+2. **Lane crosswalk:** ratify it, so the SOPHIA–LOGOS hypotheses can enter the knowledge base with their labels intact (Consolidation 001, decision 1)?
+3. **The Infinite Cosmic Loom:** export it, or give another route to it. This decides CX-01.
+4. **Orion-9:** export the two documents as text; and where is the Orion-9 Codex?
+5. **The 225-record Creature Atlas:** provide it, or confirm the 103-record audit as the basis (CX-17).
+6. **The Book of Errors:** confirm the reference label (CX-15).
+7. **LogOS.Primus:** confirm which export is which Drive file.
+8. **L1:** run the Divine Feminine test, after CR1 Pass 2?
+9. **AG EF and AF:** adopt the distinction as the Loom's formal statement of "the table remains open"?
+10. **Non-implication lists:** put them on every thread, as Divine Loom does, not only on `parallel`?
+11. **The relay:** if anything followed "MĒNĒ-9", send it.
+12. **CARTOGRAPH import:** approve the pending gates before anything is merged. These are publication review, member manifest checks, the import crosswalk, typed relationships, Museum integration and full regression.
+
+## 11. What comes next
+
+Each item follows from something already in hand:
+- **The Divine Feminine test.** CR1 Pass 2, then the balanced, gender-blind comparison set.
+- **Creature revalidation.** Claim by claim beyond the 103-record snapshot, then the Cryptid Field Codex crosswalk.
+- **The 24 subjects still waiting on VP-001.**
+- **The Architecture of Return.** Extend the APO, apokatastasis and Right of Departure links past Consolidation 003.
+- **The Hypogeum peak count.** It decides between design and selection.
+- **More LEX CREATIONIS benches.** Bench 1 tested H-B in one model only.
+- **Test I-D:** do independent imaginers converge?
+
+## About this edition
+
+This edition and the library around it were made by combining and pruning, without deleting anything:
+- **The edition comes first.** It gives the current, corrected picture in one place.
+- **Six short CARTOGRAPH files are combined** into one dossier: the Convergence README, the VERITAS protocol, the Integrity Audit, and Expedition 005's report, contradiction updates and hypotheses. The three APO files are combined into one.
+- **The LogOS.Primus exports are relabelled A, B and C**, as the comparison names them. They are not versions 1, 2 and 3: they are one text exported three ways. Export A is the reading copy. B and C stand on the shelf of texts as received.
+- **Texts as received have their own shelf**, under "Archive": the truncated relay, the two other exports and the repository guide. They are kept unchanged and out of the main line.
