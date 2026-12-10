@@ -43,6 +43,7 @@ Start here:
   (10 Dec) mapped onto this library. Its labels and the four lanes are separate axes; the Seven Symbols (canon) and
   the v5.1 baseline (steward-approved) replace two Line of Record choices. Applied by `tools/apply_canon_registry_001.py`.
 - [`canon/DECISION_DOSSIER_001.md`](canon/DECISION_DOSSIER_001.md): the open canon questions set out for the steward
+- [`canon/DECISION_DOCKET_002.md`](canon/DECISION_DOCKET_002.md): the successor docket, recovered sources and the updated discrepancy register
   (which nine movements, the two tables, Sophia's lists, the house hope), with an outside review's corrections checked,
   a source manifest and a verification report. Nothing ratified.
 - [`research/uploads-2026-12-10c/`](research/uploads-2026-12-10c/README.md): the third set of 10 Dec uploads:

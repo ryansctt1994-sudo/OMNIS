@@ -241,3 +241,23 @@ The full hashes of the archived sources (the first five rows) are checked by `to
 
 **Unchanged:** the steward's Master Edition (nothing written to it), every printing, every
 earlier choice, and every contradiction history. No canon label changed.
+
+## Part E. Corrections after the second review (appended 10 December 2026)
+
+Nothing above has been changed. These corrections answer the outside review of this dossier. The
+detail is in `canon/DECISION_DOCKET_002.md`.
+
+- **DD-001, on D11.** The sentence "Only the Latin nine has a movement for it, *Descensus Logoi*"
+  went beyond the evidence. The name means "the descent of the Logos". The recovered overview reads
+  that step as "embodiment" in its summary, but it never says the movement *is* Christos. Whether
+  it is stays an open question for the steward (Docket 002 §2.2).
+- **DD-003, on D22.** "The sources' natural split is *before* repair against *after* repair" is
+  Claude's inference from the glosses. No source says it.
+- **DD-006, on D12 and CRC-006.** The comparative families, all eight: Wisdom, Power, Ultimacy,
+  Generation, Expression, Mediation, Descent and Return, and Syzygy. Their figures are in Docket 002
+  §3.
+- **D12, on list (d).** The overview is now held read-only. Its five are Sophia Caelestis, Sophia
+  Praesens, Sophia Habitans, Regina Draconum, and "Khali, The Fierce Boundary". The September
+  source, Codex Sophia 1.0, numbers Khali as a fifth form "held in reserve".
+- **P-01** is withdrawn in favour of a list of claim types, `claim_types` (DD-007; Docket 002 §5).
+- **Part C.** Full hashes are in `canon/RECOVERED_SOURCE_MANIFEST_002.json` (DD-008).

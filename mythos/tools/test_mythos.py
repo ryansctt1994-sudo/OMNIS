@@ -937,7 +937,7 @@ class CodexFamily20261210(unittest.TestCase):
 
     def test_registers(self):
         reg = {s["id"]: s for s in self._load("kb/sources/source_register.json")["sources"]}
-        self.assertEqual(len(reg), 80)  # X38, X39: the canon registry and Master Edition (10 Dec)
+        self.assertEqual(len(reg), 83)  # X38, X39: registry, Master Edition; X40-X42: Docket 002 recoveries
         for i in range(28, 36):
             self.assertIn("CODEX_FAMILY_001", reg[f"X{i}"]["omnis_read"])
         cx = {x["id"]: x for x in self._load("kb/sources/contradictions.json")["items"]}
@@ -1165,6 +1165,50 @@ class CanonRegistry001(unittest.TestCase):
         self.assertEqual(lib["the-nine-movements-first-printing"]["text"], first)
 
 
+class DecisionDocket002(unittest.TestCase):
+    """The successor docket answering the review of Dossier 001 (10 Dec). Nothing ratified, nothing migrated."""
+    ROOT = Path(__file__).resolve().parents[1]
+
+    def setUp(self):
+        self.doc = (self.ROOT / "canon/DECISION_DOCKET_002.md").read_text(encoding="utf-8")
+        self.manifest = json.loads((self.ROOT / "canon/RECOVERED_SOURCE_MANIFEST_002.json").read_text(encoding="utf-8"))
+
+    def test_manifest_full_hashes_recompute(self):  # DD-008
+        import hashlib
+        self.assertGreaterEqual(len(self.manifest["files"]), 8)
+        for f in self.manifest["files"]:
+            b = (self.ROOT / f["path"]).read_bytes()
+            self.assertEqual((len(b), hashlib.sha256(b).hexdigest()), (f["bytes"], f["sha256"]), f["path"])
+            self.assertIn(f["sha256"][:8], self.doc)
+
+    def test_recovered_sources_say_what_the_docket_says(self):
+        import zipfile, re
+        x = zipfile.ZipFile(self.ROOT / "research/recovered-2026-12-10e/Codex_Sophia_Canon_of_the_Weaver.docx").read("word/document.xml").decode("utf-8")
+        text = re.sub(r"<[^>]+>", "", x.replace("</w:p>", "\n"))
+        for line in ("Edition 1.0 \u2022 September 2026",
+                     "Sophia = Receptive Field + Fierce Boundary + Unconditional Belonging + Patient Return.",
+                     "9. Khali: Destruction Held in Reserve", "Return Must Remain Possible",
+                     "Its infinity is qualitative: there is always another chair.", "you are still not beyond return"):
+            self.assertIn(line, text)
+        g = (self.ROOT / "research/recovered-2026-12-10e/GENESIS_CHAMBER_REBIRTH.md").read_text(encoding="utf-8")
+        self.assertIn("\u0394717 breathline protocol", g)
+        self.assertIn("AGPL-3.0 + mandatory attribution clause", g)
+
+    def test_register_complete_and_nothing_ratified_or_migrated(self):
+        for i in range(1, 11):
+            self.assertIn("| DD-%03d |" % i, self.doc)
+        for i in range(1, 6):
+            self.assertIn("| RD-%02d |" % i, self.doc)
+        self.assertIn("Nothing here is ratified", self.doc)
+        self.assertIn("not a general disproof of universalism", self.doc)
+        self.assertIn("The Table remains open, but no\n> being is compelled to sit at it.", self.doc)
+        kb = json.loads((self.ROOT / "kb/omnis_kb.json").read_text(encoding="utf-8"))
+        self.assertFalse(any("claim_types" in c or "claim_type" in c for n in kb["nodes"] for c in n.get("claims", [])))
+        dossier = (self.ROOT / "canon/DECISION_DOSSIER_001.md").read_text(encoding="utf-8")
+        self.assertIn("Only the Latin nine has a movement for it,", dossier)  # original kept
+        self.assertIn("## Part E. Corrections after the second review", dossier)
+
+
 class DecisionDossier001(unittest.TestCase):
     """The decision dossier asked for by the review of Crosswalk 001 (10 Dec). Nothing ratified."""
     ROOT = Path(__file__).resolve().parents[1]
@@ -1197,7 +1241,8 @@ class DecisionDossier001(unittest.TestCase):
         lib_text = "".join(d["text"] for d in json.loads((self.ROOT / "edition/OMNIS_Mythos/library.json").read_text(encoding="utf-8"))
                            if "uploads-2026-12-10d" not in d["path"])
         self.assertNotIn("Mysterium Sacrificii", lib_text.replace(self.doc, "").replace(
-            (self.ROOT / "canon/CANON_REGISTRY_CROSSWALK_001.md").read_text(encoding="utf-8"), ""))  # CRC-005
+            (self.ROOT / "canon/CANON_REGISTRY_CROSSWALK_001.md").read_text(encoding="utf-8"), "").replace(
+            (self.ROOT / "canon/DECISION_DOCKET_002.md").read_text(encoding="utf-8"), ""))  # CRC-005, DD-009
 
     def test_register_updated_and_nothing_ratified(self):
         for i in range(1, 9):

@@ -378,3 +378,29 @@ dossier, a discrepancy register, a source manifest and a verification report.
 
 Nothing was ratified. Tests 143.
 
+
+## 20. The successor docket (10 December, night)
+
+The steward passed on a second outside review, this time of the dossier.
+[`canon/DECISION_DOCKET_002.md`](canon/DECISION_DOCKET_002.md) answers it with four parts: a
+successor docket, a discrepancy register updated with DD-001 to DD-010 and RD-01 to RD-05, a
+recovered-source manifest with full hashes
+([`canon/RECOVERED_SOURCE_MANIFEST_002.json`](canon/RECOVERED_SOURCE_MANIFEST_002.json)), and a
+verification report.
+
+- **Recovered.**
+  - The grand overview, read through the Docs connector (X40). It gives the Latin nine their
+    glosses.
+  - *Codex Sophia 1.0* from September (X41). It confirms the four qualities and numbers Khali as a
+    fifth form "held in reserve".
+  - A Drive file crediting the "Δ717 breathline protocol" to an outside author (X42, REPORTED).
+- **Not recovered.** The Loom v5.1 and v0.4 files.
+- **Corrections.** Dossier 001 was corrected append-only (Part E):
+  - *Descensus Logoi* is no longer identified with Christos (DD-001);
+  - the before/after-repair split is marked as Claude's inference (DD-003);
+  - the eight comparative families are named (DD-006).
+- **Candidates.** *Spes Universalis* (hope without a guaranteed outcome) and P-01 (a list of claim
+  types; no migration) are candidates only. RETURN_001's scope is stated: it is not a general
+  disproof of universalism.
+
+Nothing was ratified. No registry release was made and nothing was pushed. Tests 146.

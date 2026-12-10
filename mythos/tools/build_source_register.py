@@ -207,6 +207,15 @@ ADDITIONS = [
     dict(id="X39", title="Codex Universalis: Master Edition (10 Dec 2026, Claude Docs)", url="https://claude.ai/artifact/YUMV1GYaJ9re3d43hmUcYH",
          use="Source of the registry's canon wording (sections 2 to 10); discrepancy register D09 to D32",
          omnis_read="Read through the Docs connector, rev 13: outline, section 5 Liber V, and the discrepancy table D09 to D32. Not copied into this repository; the steward's doc stays the original. See canon/CANON_REGISTRY_CROSSWALK_001.md."),
+    dict(id="X40", title="Codex Universalis: Grand Consolidated Overview, Concordia VII (10 Dec 2026, Claude Docs)", url="https://claude.ai/artifact/JqjGomXUd6B3xTKmHgbYmi",
+         use="The Latin nine and their glosses; five Latin-named appearances; guardian table (Breathline as continuity); Logos Incarnatus wording",
+         omnis_read="Read through the Docs connector, rev 9: the nine, the appearances, the guardian table and the summary sentence. Labels itself REPORTED, CANDIDATE_UNRATIFIED. Not copied. See canon/DECISION_DOCKET_002.md."),
+    dict(id="X41", title="Codex Sophia: Canon of the Weaver, Edition 1.0 (Sept 2026)", path='research/recovered-2026-12-10e/Codex_Sophia_Canon_of_the_Weaver.docx',
+         use="The September Sophia dossier: four qualities (canonical equation), five forms with Khali held in reserve, ten laws, the Infinite Picnic Table",
+         omnis_read="Read in full. Confirms the four qualities and the dated order of the appearances; numbers Khali as a fifth form, marked interpretive. See canon/DECISION_DOCKET_002.md section 2.4."),
+    dict(id="X42", title="GENESIS_CHAMBER_REBIRTH.md (Breathline attribution)", path='research/recovered-2026-12-10e/GENESIS_CHAMBER_REBIRTH.md',
+         use="Credits an outside author with the \u0394717 breathline protocol; AGPL-3.0 with an attribution clause",
+         omnis_read="Read in full (500 bytes). Archived unchanged. REPORTED; the public repository it names was not checked. See canon/DECISION_DOCKET_002.md section 2.3."),
 ]
 
 ROW = re.compile(r"^\| (S\d\d[a-d]?) \| \[(.+?)\]\((\S+?)\) \| (.+?) \|$")

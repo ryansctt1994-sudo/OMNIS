@@ -21,7 +21,7 @@ The Loom gives meaning; the Forge keeps the receipts. Every idea may join the ex
 
 **225** audited creatures
 
-**59** reports in the library
+**60** reports in the library
 
 ## Doorways
 
@@ -47,7 +47,7 @@ How the work was built, in order. Every step is proposed and unratified until th
 
 ## Library
 
-59 reports, 252,447 words. Search across all of them, or follow the links inside a report.
+60 reports, 255,615 words. Search across all of them, or follow the links inside a report.
 
 #### Start here
 
