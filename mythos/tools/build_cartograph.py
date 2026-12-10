@@ -9,6 +9,8 @@ from pathlib import Path
 from veritas import validate
 
 ROOT = Path(__file__).resolve().parents[1]
+# Digest of the original manifest extracted from the verified Expedition 005 ZIP.
+NATIVE_MANIFEST_SHA256 = "6f22b5da5583e2788a5e7857255fb73332ac75da1016392bae357b5899fd4375"
 
 
 def read_json(path):
@@ -18,7 +20,10 @@ def read_json(path):
 def payload(root):
     native = root / "research/cartograph/expedition-005"
     staged = root / "kb/sources"
-    manifest = read_json(native / "MANIFEST.json")
+    manifest_bytes = (native / "MANIFEST.json").read_bytes()
+    if hashlib.sha256(manifest_bytes).hexdigest() != NATIVE_MANIFEST_SHA256:
+        raise ValueError("native manifest checksum mismatch")
+    manifest = json.loads(manifest_bytes.decode("utf-8"))
     expected = {"MASTER_REPORT.md", "CONTRADICTION_UPDATES.md", "MODEL_COMPARISON.csv",
                 "HYPOTHESES.md", "SOURCE_REGISTER.json", "DISCOVERY_REGISTER.json"}
     if set(manifest["files"]) != expected or manifest["status"] != "noncanonical first tranche":
