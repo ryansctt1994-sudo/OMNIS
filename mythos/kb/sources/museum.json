@@ -216,6 +216,12 @@
    "counterexample": "Every V5 in the AT branch failed on independence: two papers reading the same CT data (AT-11-C1), two papers by the same author (AT-35-C2), a source for a different proposition counted twice (AT-01-C3), and a compound claim graded as one (AT-37-C1).",
    "exposed_by": "Grok's reported audit in the checkpoint 005 staging register; conceded by the AT owner in kb/sources/at_disputes.json.",
    "lesson": "Count evidence origins, not citations. Grade one proposition at a time.",
-   "nodes": [], "sources": []}
+   "nodes": [], "sources": []},
+  {"id": "M-33", "hall": "formal", "kind": "model", "title": "Once home, always home",
+   "belief": "Return is the end of the story: a model of reconciliation may treat acceptance as final.",
+   "counterexample": "The house's own Empty Loom grants the right to withdraw after return. In a model with departure open at every home state, fairness still guarantees arrival, but no state satisfies 'stays home for good'; final rest can be almost sure only if the pull to leave fades summably.",
+   "exposed_by": "The relapse models of tools/return_lab.py (Consolidation 004, track C), set against assumption S2 of the APO package.",
+   "lesson": "State what happens after the homecoming. Arrival, recurrence and rest are three different properties.",
+   "nodes": ["apo-opportunity-acceptance", "house-empty-throne"], "sources": []}
  ]
 }

@@ -830,5 +830,51 @@ class L1Preregistration(unittest.TestCase):
         self.assertIn("Not frozen", doc)
 
 
+class ReturnLab(unittest.TestCase):
+    ROOT = Path(__file__).resolve().parents[1]
+
+    @classmethod
+    def setUpClass(cls):
+        import return_lab
+        cls.R = return_lab
+        cls.d = json.loads((cls.ROOT / "kb/sources/return_lab.json").read_text(encoding="utf-8"))
+
+    def test_rebuilds_exactly(self):
+        self.assertEqual(self.R.render(), (self.ROOT / "kb/sources/return_lab.json").read_text(encoding="utf-8"))
+
+    def test_apo_rows_reproduced_by_an_independent_checker(self):
+        m = self.d["models"]
+        self.assertEqual([m["open"][k] for k in ("infinite_table_AG_EF_home", "arrival_AF_home")], [True, False])  # F01.1
+        for bridge in ("irresistible", "deadline", "fair"):
+            self.assertTrue(m[bridge]["arrival_AF_home"], bridge)
+        # only fairness keeps refusal open everywhere and still gives arrival
+        self.assertEqual([k for k, v in m.items() if v["arrival_AF_home"] and v["refusal_open_at_every_unreconciled_state"]
+                          and not v["departure_open_at_every_home_state"]], ["fair"])
+
+    def test_open_door_forbids_guaranteed_rest(self):
+        for k, v in self.d["models"].items():
+            self.assertTrue(v["infinite_table_AG_EF_home"], k)
+            if v["departure_open_at_every_home_state"]:
+                self.assertFalse(v["final_rest_AF_AG_home"], k)
+        self.assertTrue(self.d["models"]["relapse_fair_return"]["arrival_AF_home"])
+
+    def test_rest_is_the_mirror_of_refusal(self):
+        p = self.d["probability"]
+        self.assertTrue(p["identity_half_checked_n_1_200"] and p["identity_zero_checked_n_1_200"])
+        self.assertEqual(p["rest_when_each_stay_is_permanent_with_c_1_2"], {"P_final_rest": 1, "mean_departures_before_rest": "1"})
+        self.assertEqual(p["rest_when_c_0"]["P_final_rest"], 0)
+
+    def test_fairness_checker_on_a_case_where_it_matters(self):
+        S = self.R.System
+        # without fairness, U can loop forever; with strong fairness on (U, A), it cannot
+        e = {"U": [("R", "U"), ("A", "H")], "H": [("N", "H")]}
+        self.assertNotIn("U", self.R.AF(S("x", e, "U", ["H"]), {"H"}))
+        self.assertIn("U", self.R.AF(S("y", e, "U", ["H"], fair=[("U", "A")]), {"H"}))
+
+    def test_empty_throne_policy_claim(self):
+        self.assertEqual(self.d["empty_throne_policy"], {"permitting_combinations": 1, "of": 64,
+                                                         "after_dropping_each_conjunct": [2] * 6})
+
+
 if __name__ == "__main__":
     unittest.main()

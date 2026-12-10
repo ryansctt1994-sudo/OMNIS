@@ -205,3 +205,27 @@ a way for L1 to fail (NOT SUPPORTED: the interval lies below 0.5 points) and a r
 false-positive rate was checked at 1,000 simulations (0.047, 0.039). CX-13 stays open until the
 test is run. The steward is asked to confirm the eight traditions and the reference works, and
 to freeze the document.
+
+## 11. Track C: the Architecture of Return (10 December)
+
+`research/architecture-of-return/RETURN_001.md`, computed by `tools/return_lab.py`. It is laid
+out in four lanes: tradition, evidence, interpretation and speculation.
+
+- **Reproduced:** an independent CTL checker with strong fairness reproduces APO's rows. Every
+  model keeps the Infinite Table (AG EF home). Arrival (AF home) needs irresistibility, a deadline
+  or fairness, and only fairness keeps refusal open at every stage.
+- **New: the relapse model.** APO assumes acceptance is final. The house's Empty Loom grants
+  withdrawal after return. With departure open at every home state, fairness still gives
+  arrival, but final rest (AF AG home) is impossible in any branching model of that kind.
+- **New: rest as the mirror of refusal.** A stay is final with positive probability iff the
+  departure chances are summable. For q_s = 1/(s+2)², that chance is exactly 1/2: the same
+  telescoping as APO's chance of never accepting. With returns almost sure, final rest then has
+  probability 1 (mean one departure before it) while the door never closes. Almost sure, never
+  sure.
+- **The trilemma:** the house's own symbols cannot be held together with "all will certainly
+  arrive and remain". It must choose between hope as fairness, hope as probability one, or
+  hope left open (AG EF only). R1's wording is the third, the strongest position that needs no
+  extra premise.
+- **Side check:** the 6 Dec Codex's Empty Throne policy claim (1 of 64; 2 after dropping any
+  conjunct) is confirmed.
+- Museum **M-33** ("Once home, always home").
