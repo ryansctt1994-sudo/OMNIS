@@ -777,5 +777,58 @@ class Uploads20261209(unittest.TestCase):
         self.assertEqual(museum["M-32"]["hall"], "ours")
 
 
+class L1Preregistration(unittest.TestCase):
+    ROOT = Path(__file__).resolve().parents[1]
+
+    @classmethod
+    def setUpClass(cls):
+        import l1_test
+        cls.L = l1_test
+
+    def test_existing_matrix_is_inconclusive_by_the_ceiling_rule(self):
+        d = json.loads((self.ROOT / "kb/sources/divine_matrix.json").read_text(encoding="utf-8"))
+        rows = [{"tradition": "matrix", "gender": "M" if r["figure"].startswith("Logos") else "F",
+                 "threshold": r["scores"]["Threshold"]} for r in d["rows"]]
+        self.assertFalse(self.L.ceiling_check(rows)["discriminating"])          # DM-1
+        self.assertTrue(self.L.verdict(rows, coder_alpha=1.0).startswith("INCONCLUSIVE: non-discriminating"))
+
+    def test_alpha_gate_and_alpha_bounds(self):
+        a = [0, 1, 2, 3, 2, 1, 0, 3]
+        self.assertAlmostEqual(self.L.alpha_ordinal(a, a), 1.0)
+        self.assertLess(self.L.alpha_ordinal(a, list(reversed(a))), 0.2)
+        self.assertTrue(self.L.verdict([], coder_alpha=0.5).startswith("INCONCLUSIVE: coders disagree"))
+
+    def _rows(self, f_scores, m_scores, traditions=4):
+        rows = []
+        for t in range(traditions):
+            rows += [{"tradition": f"T{t}", "gender": "F", "threshold": v} for v in f_scores]
+            rows += [{"tradition": f"T{t}", "gender": "M", "threshold": v} for v in m_scores]
+        return rows
+
+    def test_clear_effect_is_supported_and_equal_groups_are_not(self):
+        up = self._rows([2, 3, 3, 2, 3], [0, 1, 1, 0, 2])
+        self.assertTrue(self.L.verdict(up, coder_alpha=0.9).startswith("SUPPORTED"))
+        same = self._rows([0, 1, 2, 3, 1], [0, 1, 2, 3, 1])
+        v = self.L.verdict(same, coder_alpha=0.9)
+        self.assertFalse(v.startswith("SUPPORTED"), v)
+        self.assertTrue(v.startswith("NOT SUPPORTED") or v.startswith("UNDETERMINED"), v)
+
+    def test_permutation_stays_within_tradition(self):
+        # tradition A is all high, B all low; genders balanced inside each: no within-tradition effect
+        rows = self._rows([3, 3], [3, 3], traditions=1) + [dict(r, tradition="B", threshold=0) for r in self._rows([0, 0], [0, 0], traditions=1)]
+        res = self.L.stratified_permutation(rows, n_perm=200)
+        self.assertEqual(res["estimate"], 0.0)
+        self.assertEqual(res["p_one_sided"], 1.0)
+
+    def test_preregistration_text_matches_the_code(self):
+        doc = (self.ROOT / "research/divine-feminine/L1_PREREGISTRATION_001.md").read_text(encoding="utf-8")
+        self.assertIn("0.667", doc)
+        self.assertEqual(self.L.MIN_ALPHA, 0.667)
+        self.assertEqual(self.L.SESOI, 0.5)
+        self.assertEqual(self.L.CEILING, 0.90)
+        self.assertIn(str(self.L.SEED), doc)
+        self.assertIn("Not frozen", doc)
+
+
 if __name__ == "__main__":
     unittest.main()

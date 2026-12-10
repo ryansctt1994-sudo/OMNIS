@@ -186,3 +186,22 @@ are left as proposals.
 **Steward decisions:** item 4 in §7 is done (the atlas arrived). Added: (7) approve sending AT-28..39 to the federation as the owner's
 export; (8) assign an independent auditor for the four withdrawn V5s; (9) whether the nine
 codex cryptids absent from the atlas should be proposed to the OMN owner.
+
+## 10. Track D: L1 preregistration (10 December)
+
+`research/divine-feminine/L1_PREREGISTRATION_001.md`, with its analysis fixed in advance in
+`tools/l1_test.py`. The three faults the matrix recount found become three design rules:
+
+- a frame balanced by gender within each tradition, with figures picked by index attestation,
+  not by function (answers DM-2);
+- masculine figures coded under the same rules (DM-3);
+- a ceiling rule that returns INCONCLUSIVE when more than 90% of figures score moderate or
+  above (DM-1). The existing matrix fails that rule, and a test holds it there.
+
+The primary test is a within-tradition permutation of gender labels. Its decision rules include
+a way for L1 to fail (NOT SUPPORTED: the interval lies below 0.5 points) and a refusal to read
+"not significant" as "false" (UNDETERMINED). A power simulation sets the size at 8 traditions ×
+5 feminine and 5 masculine figures, about 0.85 power at the smallest effect of interest. Its
+false-positive rate was checked at 1,000 simulations (0.047, 0.039). CX-13 stays open until the
+test is run. The steward is asked to confirm the eight traditions and the reference works, and
+to freeze the document.

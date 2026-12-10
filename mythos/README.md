@@ -25,6 +25,8 @@ Start here:
   hashes; plus the 6 Dec Master Codex in `codex/`.
 - [`kb/sources/federated_atlas.json`](kb/sources/federated_atlas.json): checkpoint 004 (257 records)
   compared with the KB, built from the archived zip by `tools/federated_atlas.py`. It closed CX-17.
+- [`research/divine-feminine/L1_PREREGISTRATION_001.md`](research/divine-feminine/L1_PREREGISTRATION_001.md):
+  the test for the Divine Feminine hypothesis L1 (CX-13), fixed before coding; analysis in `tools/l1_test.py`.
 - [`kb/sources/at_disputes.json`](kb/sources/at_disputes.json): the AT owner's response to the four
   staged V5 disputes (all four V5s withdrawn; grades unchanged pending independent audit).
 - [`kb/sources/realm_crosswalk.json`](kb/sources/realm_crosswalk.json): a proposed,
