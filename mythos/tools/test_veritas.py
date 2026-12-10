@@ -48,5 +48,14 @@ class VeritasTests(unittest.TestCase):
         self.records[0].update(lane="evidence", sources=[])
         self.assertTrue(self.check())
 
+    def test_malformed_inputs(self):
+        for records, sources, edges in [
+            (None, {}, []), ([None], {}, []), ([], {}, [None]),
+            ([], {}, [{"a": []}]), ([], [[]], []),
+            ([dict(id="x:y", lane=[], canonical=False)], {}, []),
+        ]:
+            with self.subTest(records=records, sources=sources, edges=edges):
+                self.assertTrue(validate(records, sources, edges))
+
 if __name__ == "__main__":
     unittest.main()
