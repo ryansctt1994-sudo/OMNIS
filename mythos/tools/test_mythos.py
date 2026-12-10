@@ -730,10 +730,51 @@ class Consolidation004(unittest.TestCase):
         self.assertIn("update_2026_12_09", cx15)
         self.assertIn("X18", cx15["sources"])
 
-    def test_cx17_stays_open_with_its_partial_crosswalk(self):
+    def test_cx17_reconciled_and_keeps_its_partial_crosswalk(self):
         items = {i["id"]: i for i in self._load("kb/sources/contradictions.json")["items"]}
-        self.assertEqual(items["CX-17"]["status"], "open")
+        self.assertEqual(items["CX-17"]["status"], "reconciled")  # was open until the 225 atlas arrived
         self.assertIn("cryptid_crosswalk.json", items["CX-17"]["update_2026_12_09"])
+        self.assertIn("0 mismatches", items["CX-17"]["update_2026_12_10"])
+        self.assertEqual(items["CX-01"]["status"], "open")
+
+
+class Uploads20261209(unittest.TestCase):
+    ROOT = Path(__file__).resolve().parents[1]
+
+    def test_federated_atlas_is_rebuilt_from_the_archived_zip(self):
+        import federated_atlas
+        self.assertEqual(federated_atlas.render(), (self.ROOT / "kb/sources/federated_atlas.json").read_text(encoding="utf-8"))
+
+    def test_atlas_counts_and_audit_subset(self):
+        d = json.loads((self.ROOT / "kb/sources/federated_atlas.json").read_text(encoding="utf-8"))
+        self.assertEqual(d["checkpoint_004"]["by_namespace"], {"AN": 5, "AT": 27, "OMN": 225})
+        self.assertEqual(d["creature_audit_vs_kb"]["grade_or_name_mismatches"], [])
+        self.assertTrue(d["creature_audit_vs_kb"]["all_in_checkpoint_004"])
+        self.assertEqual(d["creature_audit_vs_kb"]["unaudited_OMN"], 122)
+        self.assertEqual(len(d["checkpoint_lineage"]["added_after_001"]), 32)
+        self.assertEqual(d["at_branch"]["kb_only"], [f"AT-{n}" for n in range(28, 40)])
+        cc = d["cryptid_codex_vs_atlas"]
+        self.assertEqual((cc["in_atlas"], cc["in_atlas_audited"]), (9, 7))
+        self.assertEqual(d["meta"]["staging_manifest"]["canonical_changes"], 0)
+
+    def test_upload_hashes_match_the_readme(self):
+        import hashlib
+        base = self.ROOT / "research/uploads-2026-12-09"
+        readme = (base / "README.md").read_text(encoding="utf-8")
+        files = [p for p in base.iterdir() if p.name != "README.md"]
+        self.assertEqual(len(files), 5)
+        for p in files + [self.ROOT / "codex/GRAND_COSMIC_LOOM_MASTER_CODEX_2026-12-06.md"]:
+            self.assertIn(hashlib.sha256(p.read_bytes()).hexdigest(), readme, p.name)
+
+    def test_at_disputes_withdraw_without_editing_grades(self):
+        disp = json.loads((self.ROOT / "kb/sources/at_disputes.json").read_text(encoding="utf-8"))
+        ids = [r["claim_id"] for r in disp["responses"]]
+        self.assertEqual(ids, ["AT-01-C3", "AT-11-C1", "AT-35-C2", "AT-37-C1"])
+        at = json.loads((self.ROOT / "kb/sources/at_cp002.json").read_text(encoding="utf-8"))
+        claims = {c["id"]: c for r in at["records"] for c in r["claims"]}
+        self.assertEqual(sorted(k for k, c in claims.items() if c["v"] == "V5"), sorted(ids))  # originals kept
+        museum = {e["id"]: e for e in json.loads((self.ROOT / "kb/sources/museum.json").read_text(encoding="utf-8"))["exhibits"]}
+        self.assertEqual(museum["M-32"]["hall"], "ours")
 
 
 if __name__ == "__main__":

@@ -11,7 +11,8 @@
    "b": "'Cosmic Loom v0.4 baseline' (the four photo-album overviews of 3 Dec 2026, X04–X07)",
    "status": "open",
    "resolution": "Neither exists as a file in the swept folders. The Google Doc 'Infinite cosmic loom' (X14) is the best candidate and has not been opened. Until it is, the KB names both and asserts neither.",
-   "sources": ["X04", "X14"], "nodes": ["grand-cosmic-loom"]},
+   "sources": ["X04", "X14"], "nodes": ["grand-cosmic-loom"],
+   "update_2026_12_10": "Still open, narrowed. The Master Codex of 6 Dec (now in codex/) lists 'Grand Cosmic Loom v5.1, December 6' as a supplied excerpt: chat text, not a file. v0.4 is attested only by the photo-album overviews. The Infinite Cosmic Loom doc (X14) is still unreadable through the connector."},
   {"id": "CX-02", "topic": "Three evidence ladders with overlapping labels",
    "a": "Audit and R1 ladder: V0 lead … V5 independent cross-validation",
    "b": "KB ladder: V0 nothing located … V5 computed here",
@@ -107,9 +108,10 @@
   {"id": "CX-17", "topic": "103 audited creatures or a 225-record atlas?",
    "a": "Creature audit 002: 103 graded records",
    "b": "The federated Creature Atlas: about 225 records",
-   "status": "open",
+   "status": "reconciled",
    "resolution": "The audit covers an earlier snapshot. Claim-level revalidation of the rest is the next creature task; the Cryptid Field Codex (X15) is a further source to crosswalk.",
    "sources": ["S21", "S22", "X15"], "nodes": ["creature-atlas"],
-   "update_2026_12_09": "Partly crosswalked. The Cryptid Field Codex has 18 entries: 7 are in the 103-record audit (6 exact, plus Wendigo/Windigo), 11 are not (Bigfoot, Piasa Bird, Chupacabra, Skinwalker, Yeti, Ogopogo, Flatwoods Monster, Dover Demon, Beast of Bray Road, Kraken, Black Shuck). The 225-record atlas is not in this repository, so the comparison cannot close. See kb/sources/cryptid_crosswalk.json."}
+   "update_2026_12_09": "Partly crosswalked. The Cryptid Field Codex has 18 entries: 7 are in the 103-record audit (6 exact, plus Wendigo/Windigo), 11 are not (Bigfoot, Piasa Bird, Chupacabra, Skinwalker, Yeti, Ogopogo, Flatwoods Monster, Dover Demon, Beast of Bray Road, Kraken, Black Shuck). The 225-record atlas is not in this repository, so the comparison cannot close. See kb/sources/cryptid_crosswalk.json.",
+   "update_2026_12_10": "Reconciled. The 225-record atlas arrived in the steward's uploads (OMNIS_005_staging.zip, nested checkpoint 004: 257 records = 225 OMN + 27 AT + 5 AN). All 103 audited records are in the 225 with the same name and the same audit grade (0 mismatches): one atlas at two depths, 103 audited and 122 OMN not yet audited. Cryptid Field Codex against the full atlas: 9 of 18 present (the 7 audited, plus Bigfoot OMN-00180 and Chupacabra OMN-00181, unaudited); 9 absent. Claim-level audit of the 122 is still open work, but no longer a contradiction. See kb/sources/federated_atlas.json (tools/federated_atlas.py)."}
  ]
 }

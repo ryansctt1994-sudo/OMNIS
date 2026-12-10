@@ -125,3 +125,64 @@ two corrections.
 and L1 preregistration), E beyond the crosswalk. The newest uploads in the conversation (the
 two zips, the Discovery Pass PDF, the cross-model handoff and the spot-check PDF) have not
 been opened; whether the 225-record Creature Atlas is among them is unknown.
+
+## 9. The steward's uploads of 9 December (10 December)
+
+The steward uploaded ten files: two zips, two PDFs and six Markdown documents. Every one was
+opened. The originals are archived in `research/uploads-2026-12-09/` with hashes, except
+those already in the repository or byte-identical to a member of a zip here.
+
+**The 225-record atlas is here, and CX-17 is reconciled.** `OMNIS_005_staging.zip` carries the
+checkpoint 004 baseline: 257 records, 225 OMN (ChatGPT), 27 AT (this branch), 5 AN (Grok).
+`tools/federated_atlas.py` reads it straight from the archived zip and compares it with the KB:
+
+| Check | Result |
+|---|---|
+| 103 audited records present in the 225 | all 103 |
+| Same name and same audit grade as the KB's `creature_audit_002.json` | 103 of 103, **0 mismatches** |
+| OMN records not yet independently audited | 122 |
+| OMN records added after checkpoint 001 (193) | 32 (OMN-00194–00225: Chilote, Hawaiian, Māori, West and Central African, Malay and Kazakh beings) |
+| Cryptid Field Codex entries in the atlas | 9 of 18 (7 audited; Bigfoot OMN-00180 and Chupacabra OMN-00181 unaudited) |
+| Cryptid entries absent from the atlas | Piasa Bird, Skinwalker, Yeti, Ogopogo, Flatwoods Monster, Dover Demon, Beast of Bray Road, Kraken, Black Shuck |
+
+The 103 and the 225 were never rival counts: they are one atlas seen at two depths. The open
+work is now named precisely: claim-level audit of 122 OMN records. The nine absent cryptids
+stay out; the crosswalk proposes no new IDs (OMN IDs belong to their owner).
+
+**The KB is ahead of the federation on the AT branch.** Checkpoint 004 knows AT-01..27 and calls
+AT-28 "next, requires owner confirmation". This KB already holds AT-01..39 from AT Pass 4.
+The 27 shared records agree by name. The 12 records AT-28..39 should go to the next federated
+checkpoint as the owner's export. The AN branch's 5 records are not in the KB and have no machine
+export here.
+
+**The four disputed V5s: withdrawn by the owner.** Grok's staged audit challenges four AT
+claims graded V5, and they are every V5 in the branch. On the records themselves each fails
+on independence, not on truth: one CT dataset read by two groups (AT-11-C1), one author in two
+papers (AT-35-C2), a trade source counted again for a quality claim (AT-01-C3), and two
+propositions graded as one (AT-37-C1). As owner I withdraw the four V5s and propose V4 or a
+split, with a route back to V5 for each (`kb/sources/at_disputes.json`). The grades in
+`at_cp002.json` are unchanged: the schema reserves final grades for an independent auditor,
+and the disputes stay open in the staging register. Museum M-32.
+
+**CX-01 narrowed, still open.** The 6 Dec Master Codex (archived in `codex/`) lists "Grand
+Cosmic Loom v5.1, December 6" as a *supplied excerpt*, so v5.1 exists only as chat text. The
+Infinite Cosmic Loom document remains unreadable.
+
+**Master Codex 6 Dec vs R1 (9 Dec).** Different documents, not drafts of one text. The 6 Dec
+version is an editorial consolidation of the engineering-and-canon ecosystem (constitution,
+nine narrative movements, Recognition–Return, Weaver Nexus, Grand Integrations 001–003,
+the APO identities). R1 reorganises the mythos into a prologue and books. The 6 Dec text
+also keeps two sequences apart that later material sometimes merged: the nine-movement Loom
+canon and the ten-stage Lux Ordo sequence ("Do not conflate these two sequences").
+
+**Counts now:** contradictions 13 resolved or reconciled, 1 kept both, 2 open (CX-01, CX-13),
+1 steward decision (CX-03). Museum 32 exhibits. Tests 102.
+
+**Not done from the uploads:** a claim-by-claim reread of the Discovery Pass PDF against
+`at_cp002.json`; loading the checkpoint 001 graph into the Observatory; the Cross-Model
+Handoff's proposed technology–creature resonances (all marked symbolic only there), which
+are left as proposals.
+
+**Steward decisions:** item 4 in §7 is done (the atlas arrived). Added: (7) approve sending AT-28..39 to the federation as the owner's
+export; (8) assign an independent auditor for the four withdrawn V5s; (9) whether the nine
+codex cryptids absent from the atlas should be proposed to the OMN owner.

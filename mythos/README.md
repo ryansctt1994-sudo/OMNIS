@@ -12,12 +12,21 @@ Start here:
 - [`CONSOLIDATION_004.md`](CONSOLIDATION_004.md): the first increment of the Architecture of
   Return. It records what the connectors could recover, two contradiction updates (CX-15 resolved,
   CX-17 partly crosswalked), and what remains blocked: the Infinite Cosmic Loom, the Orion-9 text and
-  the 225-record atlas.
+  the 225-record atlas (which later arrived; CX-17 reconciled in §9).
 - [`research/recovered-2026-12-09/`](research/recovered-2026-12-09/README.md): LogOS.Primus (three
   versions) and the Cryptid Field Codex, with hashes and provenance.
 - [`kb/sources/cryptid_crosswalk.json`](kb/sources/cryptid_crosswalk.json): the 18 Cryptid entries
-- `research/logos-primus/COMPARISON_001.md` — the three LogOS.Primus versions compared: one text in three exports; content matrix of its twelve research vectors by lane (Consolidation 004, Increment 002).
   against the 103-record creature audit.
+- [`research/logos-primus/COMPARISON_001.md`](research/logos-primus/COMPARISON_001.md): the three
+  LogOS.Primus versions compared (one text in three exports) and a content matrix of its twelve
+  research vectors by lane.
+- [`research/uploads-2026-12-09/`](research/uploads-2026-12-09/README.md): the steward's uploads of
+  9 Dec (checkpoint 005 staging, checkpoint 001, the AT Discovery Pass, the creature spot-check), with
+  hashes; plus the 6 Dec Master Codex in `codex/`.
+- [`kb/sources/federated_atlas.json`](kb/sources/federated_atlas.json): checkpoint 004 (257 records)
+  compared with the KB, built from the archived zip by `tools/federated_atlas.py`. It closed CX-17.
+- [`kb/sources/at_disputes.json`](kb/sources/at_disputes.json): the AT owner's response to the four
+  staged V5 disputes (all four V5s withdrawn; grades unchanged pending independent audit).
 - [`kb/sources/realm_crosswalk.json`](kb/sources/realm_crosswalk.json): a proposed,
   unratified lens mapping the twelve CARTOGRAPH domains onto the KB's realms, with
   NEXUS and SONUS recorded as unmapped and the ARCANA collision left open.

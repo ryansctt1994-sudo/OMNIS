@@ -210,6 +210,12 @@
    "counterexample": "Lisi's E8 embedding cannot produce the observed chirality of the fermion generations; elegance did not carry over to the world. The LogOS.Primus report itself concludes the operative idea is symmetry breaking, not projection.",
    "exposed_by": "The physics literature on the E8 proposal (Distler and Garibaldi's 2010 no-go result), as cited in the LogOS.Primus report, section 1.2.",
    "lesson": "A perfect form can be the wrong form. Ask what breaks the symmetry, not only what the symmetry is.",
-   "nodes": [], "sources": ["X26"]}
+   "nodes": [], "sources": ["X26"]},
+  {"id": "M-32", "hall": "ours", "kind": "ours", "title": "Four V5s, no independence",
+   "belief": "Two or more sources that agree on a claim earn the top grade, V5 (multiple suitably independent sources).",
+   "counterexample": "Every V5 in the AT branch failed on independence: two papers reading the same CT data (AT-11-C1), two papers by the same author (AT-35-C2), a source for a different proposition counted twice (AT-01-C3), and a compound claim graded as one (AT-37-C1).",
+   "exposed_by": "Grok's reported audit in the checkpoint 005 staging register; conceded by the AT owner in kb/sources/at_disputes.json.",
+   "lesson": "Count evidence origins, not citations. Grade one proposition at a time.",
+   "nodes": [], "sources": []}
  ]
 }
