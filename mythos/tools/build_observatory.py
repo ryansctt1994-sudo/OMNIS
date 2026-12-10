@@ -42,6 +42,10 @@ def render(kb):
     at = json.loads((SOURCES / "at_cp002.json").read_text(encoding="utf-8"))
     at_reg = {k: at[k] for k in ("source", "disputes", "unresolved", "frontier")}
     beasts = json.loads((SOURCES / "creature_audit_002.json").read_text(encoding="utf-8"))
+    a003 = json.loads((SOURCES / "creature_audit_003.json").read_text(encoding="utf-8"))
+    beasts["records"] = beasts["records"] + a003["records"]  # audit 003 grades the 122 that audit 002 did not reach
+    beasts["source_003"] = a003["source"]
+    beasts["followups_003"] = a003["followups_to_audit_002"]
     voy = json.loads((SOURCES / "voynich_stats.json").read_text(encoding="utf-8"))
     mys = mysteries.summary()
     ciph = json.loads((SOURCES / "cipher_lab.json").read_text(encoding="utf-8"))

@@ -1014,5 +1014,49 @@ class LineOfRecord001(unittest.TestCase):
         self.assertEqual(self.by["lux-ordo"]["questions_answered_2026_12_10"][0][:6], "Choose")
 
 
+
+class CreatureAudit003(unittest.TestCase):
+    """Audit 003: the 122 OMN records audit 002 did not reach."""
+    ROOT = Path(__file__).resolve().parents[1]
+
+    def setUp(self):
+        self.a = json.loads((self.ROOT / "kb/sources/creature_audit_003.json").read_text(encoding="utf-8"))
+        self.by = {r["omn_id"]: r for r in self.a["records"]}
+
+    def test_register_is_current_and_covers_exactly_the_unaudited(self):
+        import subprocess
+        r = subprocess.run([sys.executable, str(self.ROOT / "tools/creature_audit_003.py"), "--check"], capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        fed = json.loads((self.ROOT / "kb/sources/federated_atlas.json").read_text(encoding="utf-8"))
+        self.assertEqual(set(self.by), set(fed["creature_audit_vs_kb"]["unaudited_OMN_ids"]))
+        self.assertEqual(self.a["summary"]["v_levels"], {"V0": 0, "V1": 40, "V2": 31, "V3": 29, "V4": 22, "V5": 0})
+
+    def test_audits_002_and_003_together_cover_all_225(self):
+        a2 = json.loads((self.ROOT / "kb/sources/creature_audit_002.json").read_text(encoding="utf-8"))["records"]
+        ids = {r["omn_id"] for r in a2} | set(self.by)
+        self.assertEqual(len(ids), 225)
+        self.assertFalse({r["omn_id"] for r in a2} & set(self.by))
+
+    def test_key_findings(self):
+        self.assertIn("river", self.by["OMN-00032"]["note"])          # Hesiod's Ladon is a river
+        self.assertEqual(self.by["OMN-00032"]["v_level"], "V2")
+        self.assertIn("distinctly separate", self.by["OMN-00053"]["note"])
+        self.assertIn("21st Dynasty", self.by["OMN-00016"]["note"])
+        self.assertEqual(self.by["OMN-00171"]["grade"], "Citation mismatch")
+        bestiary = ("OMN-00059", "OMN-00060", "OMN-00061", "OMN-00062", "OMN-00063", "OMN-00064", "OMN-00065", "OMN-00066", "OMN-00067")
+        self.assertEqual({self.by[i]["v_level"] for i in bestiary}, {"V2"})
+        self.assertEqual(self.by["OMN-00180"]["physical_existence"], "unsupported; reports only")
+
+    def test_followups_close_real_audit_002_items(self):
+        f = {x["followup_id"]: x for x in self.a["followups_to_audit_002"]}
+        self.assertEqual([f[k]["closes"] for k in ("CA003-F01", "CA003-F02", "CA003-F03")], ["CA002-005", "CA002-006", "CA002-007"])
+
+    def test_bestiary_shows_both_audits_and_museum_has_m35(self):
+        js = (self.ROOT / "observatory/kb.js").read_text(encoding="utf-8")
+        self.assertEqual(len(re.findall(r'"audit_batch":\s*"audit 003"', js)), 122)
+        museum = {e["id"]: e for e in json.loads((self.ROOT / "kb/sources/museum.json").read_text(encoding="utf-8"))["exhibits"]}
+        self.assertEqual(museum["M-35"]["hall"], "record")
+
+
 if __name__ == "__main__":
     unittest.main()

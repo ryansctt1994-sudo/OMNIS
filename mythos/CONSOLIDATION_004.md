@@ -301,3 +301,26 @@ decision; each item keeps its earlier status in `status_before_2026_12_10_decisi
 other version keeps a named role. The Loom summary it replaces is kept in `superseded_summary`.
 CX-13 (needs the L1 test) and the Grand Codex docket D1–D8 are not decided here.
 Contradictions: 14 resolved, 4 reconciled, 1 kept both, 1 open. Tests 127.
+
+## 16. Creature Atlas audit 003 (10 December, night)
+
+The three uploads that prompted this (the spot-check in two formats, and audit 002) are byte-identical
+to copies already held, so nothing new was archived. The open work they point to was the claim-level
+audit of the 122 unaudited OMN records named in §5, and that is now done:
+`research/creature-audit-003/AUDIT_003.md`.
+
+- 122 graded: V4 22, V3 29, V2 31, V1 40. That is 51 at V3 or better, and 62% of the pages that
+  could be read.
+- 82 corrections are proposed to the owner.
+- The 40 V1 records are pages that refused, rate-limited or timed out. Each needs a check in a browser.
+- Main findings:
+  - Hesiod's "Ladon" is a river, not the dragon (Museum M-35).
+  - Campbell separates the kelpie from the each-uisge.
+  - Medjed's image is 21st Dynasty only.
+  - Three records cite the wrong text.
+  - Nine bestiary records rest on an index page.
+- The Prose Edda page that audit 002 found dead is live again. That closes CA002-005, 006 and 007,
+  with three proposed V3 → V4 changes.
+- All 225 OMN records now have an independent grade: V3 or better 127, V0–V2 98.
+- The Bestiary shows all 225.
+- Museum 35. Tests 132.

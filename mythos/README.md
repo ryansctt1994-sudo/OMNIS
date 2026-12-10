@@ -30,6 +30,9 @@ Start here:
 - [`research/architecture-of-return/RETURN_001.md`](research/architecture-of-return/RETURN_001.md):
   the Architecture of Return in four lanes; seven models checked by `tools/return_lab.py`, including
   departure after return (the Empty Loom), which the APO package leaves out.
+- [`research/creature-audit-003/AUDIT_003.md`](research/creature-audit-003/AUDIT_003.md): Creature Atlas audit 003.
+  The 122 OMN records audit 002 did not reach, graded against their cited pages (V4 22, V3 29, V2 31, V1 40);
+  every one of the 225 OMN records now has an independent grade. Built by `tools/creature_audit_003.py`.
 - [`canon/LINE_OF_RECORD_001.md`](canon/LINE_OF_RECORD_001.md): the line of record. Every version of the
   story cycle, Sophia's forms, the sacred symbols, the Loom baseline and ARCANA compared; the most coherent
   kept, the rest kept with named roles (resolves CX-01, CX-03, CX-18, CX-20).

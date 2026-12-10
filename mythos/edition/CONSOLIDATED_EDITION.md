@@ -1,12 +1,12 @@
 # The Consolidated Edition
 
-**OMNIS Mythos, as it stands on 10 December 2026 (fifth printing, night).** Status: proposed, unratified (W0, O0). This is an editorial consolidation, not canon: nothing here is canonical until the steward ratifies it.
+**OMNIS Mythos, as it stands on 10 December 2026 (sixth printing, night).** Status: proposed, unratified (W0, O0). This is an editorial consolidation, not canon: nothing here is canonical until the steward ratifies it.
 
-It brings together the reports in this library: the Discovery Sweep, five expeditions, five consolidations, four findings, the three SOPHIA–LOGOS expeditions, Master Codex R1, the recovered research, the three studies of 10 December (the L1 preregistration, the Architecture of Return and Orion 001), the codex family: the master compendia from spring to November 2026 (Codex Family 001), and the Line of Record, which compares every version of the house story and keeps the most coherent (LINE_OF_RECORD_001). Where a later report corrected an earlier one, the later reading is given here and the correction is named. Every original stays unchanged in the library, because the charter says corrections are appended, never overwritten.
+It brings together the reports in this library: the Discovery Sweep, five expeditions, five consolidations, four findings, the three SOPHIA–LOGOS expeditions, Master Codex R1, the recovered research, the three studies of 10 December (the L1 preregistration, the Architecture of Return and Orion 001), the codex family: the master compendia from spring to November 2026 (Codex Family 001), the Line of Record, which compares every version of the house story and keeps the most coherent (LINE_OF_RECORD_001), and Creature Atlas audit 003, which grades the last 122 creature records against their sources (AUDIT_003). Where a later report corrected an earlier one, the later reading is given here and the correction is named. Every original stays unchanged in the library, because the charter says corrections are appended, never overwritten.
 
 This edition is the record: what was found, checked and corrected. The philosophical synthesis that the record supports has its own document, [The Living Atlas of Existence](SYNTHESIS.md). It covers the five architectures of existence, the comparative traditions, the recurring archetypes, the twelve mysteries and the Great Work.
 
-The first four printings of this edition, made earlier the same day, are on the Archive shelf unchanged. What changed in each is listed at the end.
+The first five printings of this edition, made earlier the same day, are on the Archive shelf unchanged. What changed in each is listed at the end.
 
 ## In one page
 
@@ -17,13 +17,14 @@ The first four printings of this edition, made earlier the same day, are on the 
   - Musical scales of 5, 7, 12 and 53 notes are the best closures of the circle of fifths at their size (HARMONY-001).
   - Gene networks coordinate best just past the edge of chaos, as predicted before the run (LOOM-001).
   - The first verification pass took 62 subjects back to their sources (VP-001).
+  - Every one of the creature atlas's 225 OMN records now has an independent source grade: 127 at V3 or better (audits 002 and 003).
   - Five disputes turned into instruments, each with a computed result (§6).
 - **What is built.**
   - A knowledge base of 140 subjects, 223 lane-tagged threads and 355 claims across 15 realms.
   - Nine instruments.
-  - A Counterexample Museum of 34 exhibits in six halls, one of them for the project's own errors.
+  - A Counterexample Museum of 35 exhibits in six halls, one of them for the project's own errors.
   - A 78-entry source register, and a 20-item contradiction register.
-  - 127 automated tests, all passing.
+  - 132 automated tests, all passing.
 - **What was reproduced, not just cited.**
   - The APO formal models: 76,440 self-test agreements, all 24 results passing, output byte-identical.
   - The Loom continuity kernel's 94 tests.
@@ -32,7 +33,7 @@ The first four printings of this edition, made earlier the same day, are on the 
   - One contradiction with a defined test (CX-13) (§8). Every other version question now has a line of record (§4).
   - The Orion-9 Codex, not found on Drive or Dropbox.
   - The Divine Feminine test: preregistered in draft, not frozen, not run.
-  - Claim-level audit of 122 creature-atlas records.
+  - 40 creature records whose cited pages refused or timed out: check them in a browser (AUDIT_003).
 
 ## 1. Two identities, one boundary
 
@@ -252,7 +253,24 @@ Nothing refutes hypothesis L1. It has simply not been tested (CX-13). The test i
 
 Each record states what it does not entail. The expedition adds no new historical-influence claims. Its five-model comparison sets out the five competing architectures of existence: emanation and return; beginningless interdependence; open-ended emergence; substance pluralism; and priority monism. The synthesis builds on these (see [The Living Atlas of Existence](SYNTHESIS.md)).
 
-**The 103 and the 225 were one atlas (CX-17).** The federated staging bundle carries checkpoint 004: 257 records, of which 225 are ChatGPT's (OMN), 27 this branch's (AT) and 5 Grok's (AN). All 103 audited creatures are in it, with the same name and grade: 0 mismatches. They were never rival counts, only one atlas seen at two depths. The work left is named exactly: 122 OMN records await claim-level audit. Of the Cryptid Field Codex's 18 entries, 9 are in the atlas and 9 are not.
+**The 103 and the 225 were one atlas (CX-17).** The federated staging bundle carries checkpoint 004: 257 records, of which 225 are ChatGPT's (OMN), 27 this branch's (AT) and 5 Grok's (AN). All 103 audited creatures are in it, with the same name and grade: 0 mismatches. They were never rival counts, only one atlas seen at two depths. The work left was named exactly: 122 OMN records awaiting claim-level audit. Audit 003 has now graded them (below). Of the Cryptid Field Codex's 18 entries, 9 are in the atlas and 9 are not.
+
+**Creature Atlas audit 003 (AUDIT_003).** The 122 OMN records that audit 002 did not reach were each checked against the page checkpoint 004 cites for them.
+
+| Level | V4 | V3 | V2 | V1 |
+|---|---|---|---|---|
+| Records | 22 | 29 | 31 | 40 |
+
+- **Coverage.** 51 reach V3 or better: 62% of the pages that could be read. Nothing is contradicted by its source.
+- **What could not be read.** The 40 at V1 are pages that refused, rate-limited or timed out. They need a check in a browser, not a verdict.
+- **Findings.**
+  - Hesiod's "Ladon" is a river, and the dragon is unnamed (Museum M-35).
+  - Campbell separates the kelpie from the each-uisge.
+  - Medjed's image belongs to the 21st Dynasty only.
+  - Three records cite the wrong text: Faust for Paracelsus, and one Vedic verse for two others.
+  - Nine bestiary records rest on an index that gives only names and folios.
+- **Audit 002, updated.** The Prose Edda page audit 002 found dead is live again, and it confirms three Norse details audit 002 had left open.
+- **The whole atlas.** All 225 OMN records now have an independent grade: V0 3, V1 45, V2 50, V3 80, V4 45, V5 2.
 
 **The trilemma of return (RETURN_001).** A model checker with fairness, applied to seven models of the house's commitments, shows that an always-open table, a right to refuse, and a right to leave after arriving cannot be held together with *"all will certainly arrive and remain"*. The house must say which hope it holds:
 
@@ -324,7 +342,7 @@ A contradiction is resolved only by evidence or by an explicit decision. Both re
 | CX-14 | Mary in the Generation family | Resolved by the CR1 repair |
 | CX-15 | Which Book of Errors? | Resolved as a variant question. The Markdown holds Parables I–III, the PDF Parable I only, and no located copy writes IV or V. The steward still confirms the reference label. |
 | CX-16 | 27 or 39 ancient-technology records? | Resolved: all 39 imported |
-| CX-17 | 103 audited creatures, or a 225-record atlas? | **Reconciled.** One atlas at two depths: all 103 are in checkpoint 004 with 0 mismatches; 122 OMN records await audit. |
+| CX-17 | 103 audited creatures, or a 225-record atlas? | **Reconciled.** One atlas at two depths: all 103 are in checkpoint 004 with 0 mismatches. The other 122 were graded in audit 003. |
 | CX-18 | How many movements in the house story? | **Resolved by line of record:** the Grand Divine nine. The 15, 11, other 9 and 7 are kept with named roles; Lux Ordo's 10 stages are a separate ontology. |
 | CX-20 | How many forms has Sophia, and how many sacred symbols? | **Resolved by line of record:** R1's four forms plus the Khali Reserve; four symbols. The other lists are kept as functions, movements or principles. |
 | CX-19 | The letter C in two label schemes | Reconciled: namespaced (Ω:C is a fact about a file, G:C is invented story) |
@@ -387,7 +405,7 @@ These are gathered from all consolidations, with answered ones removed.
 Each item follows from something already in hand:
 
 - **Run L1** once the protocol is frozen: CR1 Pass 2, select the figures, mask, code, then the gender shuffle.
-- **Audit the 122 unaudited creature-atlas records**, claim by claim.
+- **Check the 40 unreachable creature sources in a browser**, and transcribe the nine Aberdeen bestiary folios (AUDIT_003).
 - **The 24 subjects still waiting on VP-001.**
 - **The Architecture of Return, next step:** write the chosen hope into the Loom's formal statement, then test it against the remaining house symbols.
 - **The Hypogeum peak count.** It decides between design and selection.
@@ -434,3 +452,9 @@ This edition and the library around it were made by combining and pruning, witho
 - §8 resolves CX-01, CX-03, CX-18 and CX-20 by that decision. Every other reading is kept.
 - §10 drops the three questions the line of record answered.
 - Counts: 127 tests.
+
+### Changes in the sixth printing
+
+- §6 adds Creature Atlas audit 003. All 225 OMN creature records now have an independent grade.
+- §8 updates CX-17. §11 replaces "audit the 122" with the browser check of the 40 unreachable pages.
+- Counts: Museum 35 exhibits, 132 tests.
