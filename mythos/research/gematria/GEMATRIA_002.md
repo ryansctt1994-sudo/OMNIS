@@ -123,3 +123,17 @@ Traditional correspondences, such as אחד and אהבה (both 13, both in the s
 examples. They cannot count as predictions of the test.
 
 *Veritas non possidetur. Mysterium non clauditur.* (canon, item 9)
+
+## 5. Update, 11 December: draft domain lists (appended)
+
+The steward approved recommendations (a) to (e). Drafting the lists, value-blind, then showed that
+four corrections and a power problem must be settled before anything is frozen. All are in
+`GEMATRIA_002_LISTS_DRAFT.md`:
+- the test must be Hebrew only;
+- the unit must be the stem;
+- identical spellings and shared roots must be excluded;
+- four domains have a single root;
+- the twelve short lists give about one expected chance match in each half of the corpus.
+
+Recommendation (e) is therefore superseded by the options in that file. Nothing has been frozen or
+run.

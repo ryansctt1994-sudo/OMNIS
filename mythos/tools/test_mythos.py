@@ -1234,6 +1234,26 @@ class Gematria002PhaseI(unittest.TestCase):
         self.assertIn("CANDIDATE_UNRATIFIED. Nothing here is canon", doc)
 
 
+class Gematria002Lists(unittest.TestCase):
+    """GEMATRIA_002 draft lists: drafted value-blind, unfrozen, power stated."""
+    ROOT = Path(__file__).resolve().parents[1]
+
+    def test_draft_lists_are_unfrozen_and_complete(self):
+        doc = (self.ROOT / "research/gematria/GEMATRIA_002_LISTS_DRAFT.md").read_text(encoding="utf-8")
+        lists = json.loads((self.ROOT / "research/gematria/GEMATRIA_002/domain_lists_draft.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(lists), 12)
+        self.assertEqual(sum(len(v) for v in lists.values()), 44)
+        self.assertEqual(doc.count("\n| H"), 44)
+        for d in lists:
+            self.assertIn("### " + d + " (", doc)
+        self.assertIn("**not frozen**", doc)
+        self.assertIn("Expected matches", doc)
+        self.assertIn("Nothing will be frozen or run until these are answered.", doc)
+        # each lemma belongs to one domain only
+        flat = [l for v in lists.values() for l in v]
+        self.assertEqual(len(flat), len(set(flat)))
+
+
 class DecisionDocket002(unittest.TestCase):
     """The successor docket answering the review of Dossier 001 (10 Dec). Nothing ratified, nothing migrated."""
     ROOT = Path(__file__).resolve().parents[1]
