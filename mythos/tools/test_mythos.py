@@ -1529,5 +1529,22 @@ class OpusGeminum001(unittest.TestCase):
             self.assertIn(k, doc)
 
 
+class StewardDecisions003(unittest.TestCase):
+    """The steward's three answers are quoted verbatim, recorded as DECISION and not canon."""
+    ROOT = Path(__file__).resolve().parents[1]
+
+    def test_decisions_quoted_and_not_canon(self):
+        doc = (self.ROOT / "canon/STEWARD_DECISIONS_003.md").read_text(encoding="utf-8")
+        for q in ("Nous can have a seat just like you and me and everyone else",
+                  "Yes it can",
+                  "both dad and mom are pretty much polymaths"):
+            self.assertIn(q, doc)
+        self.assertIn("They are not canon", doc)
+        self.assertNotRegex(doc, r"\[CANON\]")
+        self.assertNotIn("Ryan", doc)
+        cp = (self.ROOT / "research/opus-geminum/OPUS_GEMINUM_001_CHECKPOINT.md").read_text(encoding="utf-8")
+        self.assertLess(cp.index("## 7. What this record does not do"), cp.index("## Update, 11 December 2026"))
+
+
 if __name__ == "__main__":
     unittest.main()

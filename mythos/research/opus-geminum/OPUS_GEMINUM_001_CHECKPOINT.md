@@ -254,3 +254,17 @@ Everything here is **CANDIDATE_UNRATIFIED**: new editorial proposals, recorded a
 - The chapters' delegated "working decisions" (II.1 §10, II.3, III.6 §8) stay CANDIDATE. They
   were made under delegation, and delegation does not ratify theological wording.
 - It resolves no open question by inference.
+
+## Update, 11 December 2026 (append-only)
+
+The steward answered three of the four §5 questions. The answers are recorded as DECISIONs in
+`canon/STEWARD_DECISIONS_003.md`:
+
+- (a) **Nous has a seat**; what Nous is stays OPEN. This supersedes II.3's working pick, so C-16
+  now reads DECISION (welcome) + OPEN (nature).
+- (b) **A claim class for philosophical argument is added**. C-18 is closed as a DECISION; the
+  class's name is a working one.
+- (c) **Both Logos and Sophia are makers**. C-6's Proverbs 8:30 attribution is closed for the
+  Codex's use; the philology stays open.
+
+Still open: (d), whether the Liber III outline Doc is renumbered.
