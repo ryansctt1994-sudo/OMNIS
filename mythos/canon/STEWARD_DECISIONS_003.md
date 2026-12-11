@@ -73,3 +73,16 @@ wording changes, and canon stays at nine items.
 > philosophical argument. (3) Logos and Sophia are both makers: Skillful Making stays principally
 > with Logos, Sophia keeps her own creative wisdom, and Proverbs 8:30 may be read of Wisdom as
 > craftsman without conflict; the philology of *'amon* stays open.
+
+## Addendum (append-only): the Grandfather article stays a mystery
+
+Asked about the Monad-as-Grandfather article and its link to Philo's distinction between cause
+and instrument, the steward said:
+
+> "Perhaps that is just part of the mystery"
+
+- **Effect:** the article stays OPEN, as Liber I and the Mysteria Incarnationis already hold it.
+- **For the manuscripts:** no chapter settles it or leans on it. Liber II chapter 4's Q4 stays
+  without a working pick.
+- **Status:** this is not a new decision. It confirms the open standing, in keeping with the
+  maxim: *Mysterium non clauditur.*
