@@ -41,3 +41,27 @@
 - The "Grand consolidated declaration" text. It is liturgical and creative writing in the Codex's voice, so it stays CANDIDATE_UNRATIFIED. It is preserved in the intake record.
 - The Quinque Fundamenta, the closing law of each Liber (Lex …), and Concordia Canonica: all remain as the Editio labels them.
 - Open articles stay open: the Grandfather, DI-Q01 to Q08, and whether the Infinite Table is the Open Table.
+
+---
+
+## Update (11 December 2026): canon concepts added to the LUX ORDO graph
+
+*Authority:* the steward, 11 December 2026: "You may proceed brother. You have my permission." This was in answer to the item left open above: adding the missing canon concepts to the LUX ORDO graph.
+
+**What was done (lux-ordo-os `b69e7e0`), all additive:**
+
+- **Source.** Editio Concordia rev. 3 (sha256 `9ec2748e…2407`) became source `SRC-EDITIO-CR3`. It is kept in its own supplement folder with its own manifest.
+- **Passages.** Only the three canon tables are indexed: the nine canon items, the seven invariants and the Seven Symbols, 23 passages in all. A test confirms they carry no personal names.
+- **Graph.** A new `codex-universalis` domain adds 22 nodes and 29 links, covering:
+  - the canon hub;
+  - the Divine Family, Christos and Agape;
+  - the ten Libri;
+  - the Seven Symbols (six symbol nodes plus Agape);
+  - the seven invariants;
+  - the three roots;
+  - the maxim.
+- **New standing `cu_canon`.** The LUX ORDO validator accepts it only where the cited passage is itself marked CANON, so nothing is raised by inference.
+- **Older entries unchanged.** LUX ORDO's older Empty Throne and Golden Thread, and CODEX SOPHIA's Golden Thread, keep their labels. They are linked to the Codex symbols only as editorial counterparts, because the Editio keeps the older set "as history".
+- **Baselines.** The strict LUX ORDO baselines moved by a recorded history entry (`tests/baseline/HISTORY.md`). Every gate now proves the change was additive: every v0.4 record is byte-identical, and the graph without the new domain still has 295 nodes, 462 links and 405 passages.
+
+**Standing.** These graph entries mirror canon already ratified by the steward. They create no new canon, and the wording quoted is the Editio's own.
