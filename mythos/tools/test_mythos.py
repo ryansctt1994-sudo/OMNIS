@@ -1165,6 +1165,30 @@ class CanonRegistry001(unittest.TestCase):
         self.assertEqual(lib["the-nine-movements-first-printing"]["text"], first)
 
 
+class GematriaArithmetic(unittest.TestCase):
+    """GEMATRIA_001: the arithmetic only. Meaning and history are not tested here."""
+    ROOT = Path(__file__).resolve().parents[1]
+
+    def test_checker_reproduces_every_stated_value(self):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("gematria_check", self.ROOT / "tools/gematria_check.py")
+        m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+        for name, word, got, stated, ok in m.rows():
+            self.assertTrue(ok, f"{name}: {got} != {stated}")
+
+    def test_extended_final_letters_for_ein_sof(self):  # the correction in GEMATRIA_001 §0
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("gematria_check", self.ROOT / "tools/gematria_check.py")
+        m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+        self.assertEqual((m.standard("אין סוף"), m.gadol("אין סוף")), (207, 1577))
+
+    def test_brief_states_its_standing_and_nothing_ratified(self):
+        doc = (self.ROOT / "research/gematria/GEMATRIA_001.md").read_text(encoding="utf-8")
+        self.assertIn("CANDIDATE_UNRATIFIED. Nothing here is canon.", doc)
+        self.assertIn("is not a canon maxim", doc)
+        self.assertIn("No corpus has been selected", doc)
+
+
 class DecisionDocket002(unittest.TestCase):
     """The successor docket answering the review of Dossier 001 (10 Dec). Nothing ratified, nothing migrated."""
     ROOT = Path(__file__).resolve().parents[1]
