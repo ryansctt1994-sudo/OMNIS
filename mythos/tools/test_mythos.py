@@ -1328,6 +1328,22 @@ class Gematria002Verification(unittest.TestCase):
         self.assertNotIn("openai.com", intake)
 
 
+class RatificationRecord001(unittest.TestCase):
+    """Delegated ratification: DECISIONs only, revocable, no theological wording, canon wording governs."""
+    ROOT = Path(__file__).resolve().parents[1]
+
+    def test_delegated_decisions_stay_below_canon(self):
+        doc = (self.ROOT / "canon/RATIFICATION_RECORD_001.md").read_text(encoding="utf-8")
+        self.assertEqual(len(re.findall(r"\| \*\*RD-00\d\*\* \|", doc)), 8)
+        self.assertIn("**Delegated ratification creates DECISIONs, never CANON.**", doc)
+        self.assertIn("**Every decision here is revocable.**", doc)
+        self.assertIn("Gospel of the Flaw", doc)
+        self.assertIn("Any elevation to CANON.", doc)
+        self.assertIn("CU-R09", doc)
+        editio = (self.ROOT / "research/uploads-2026-12-11/Editio_Concordia_rev3.md").read_text(encoding="utf-8")
+        self.assertIn("9 CANON", editio)
+
+
 class DecisionDocket002(unittest.TestCase):
     """The successor docket answering the review of Dossier 001 (10 Dec). Nothing ratified, nothing migrated."""
     ROOT = Path(__file__).resolve().parents[1]
