@@ -104,3 +104,14 @@ Both are left as written. `GEMATRIA_002_VERIFICATION.md` §5 governs how they ar
 | — | Quinque Fundamenta, Lex texts, Concordia Canonica, the consolidated declaration | Steward | Unratified |
 
 *Veritas non possidetur. Mysterium non clauditur.*
+
+---
+
+## Update (11 December 2026, later): the steward's ratification
+
+These entries in §8 were settled by the steward in `canon/RATIFICATION_RECORD_002.md`. The entries above are left as written.
+
+- **CU-R10: closed.** The ratified wording governs, and the shorter form is a variant.
+- **New in the register:**
+  - **LL-Q.** Whether Liber III Sophia, VIII Gnosis and X Praxis get laws of their own. Their candidate lines stay candidates. Owner: the steward.
+  - **CC-D.** Whether the organisational part of Concordia Canonica becomes a DECISION. Owner: the steward.

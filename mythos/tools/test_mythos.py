@@ -1360,6 +1360,29 @@ class ArchivumEtConcordia001(unittest.TestCase):
         self.assertIn("Evidence gathered; not resolved", doc)
         self.assertIn("recorded, not adopted", doc)
 
+
+class RatificationRecord002(unittest.TestCase):
+    """The steward's own ratification: canon stays at nine; every ratified wording already existed in the Editio."""
+    ROOT = Path(__file__).resolve().parents[1]
+
+    def test_ratified_wording_is_the_editios_and_nothing_new_is_numbered(self):
+        doc = (self.ROOT / "canon/RATIFICATION_RECORD_002.md").read_text(encoding="utf-8")
+        ed = (self.ROOT / "research/uploads-2026-12-11/Editio_Concordia_rev3.md").read_text(encoding="utf-8")
+        self.assertIn("**Canon stays at nine items.**", doc)
+        self.assertIn("I agree with you brother", doc)
+        self.assertNotIn("@", doc)
+        rows = re.findall(r"^\| (I|II|III|IV|V|VI|VII) [A-Za-z]+ \| ([^|]+) \| (?:\*\*)?([IVX]+) [A-Za-z]+(?:\*\*)? \| (?:\*\*)?(Lex \w+)", doc, re.M)
+        self.assertEqual(len(rows), 7)
+        for _, wording, _, _ in rows:
+            self.assertIn(wording.strip(), ed)
+        self.assertIn(("III", "Participation includes the possibility of refusal", "II", "Lex Logoi"), rows)
+        for s in ["Ratification does not turn a theological belief into an empirical fact.",
+                  "Editorial coherence does not establish historical authenticity.",
+                  "A correction does not require destroying its predecessor."]:
+            self.assertIn(s, ed); self.assertIn(s, doc)
+        self.assertIn("The embodiment is real, not a disguise, and it opens the way to restored relationship.", ed)
+        self.assertIn("**None of these lines is canon, and none borrows canon standing from the invariant it resembles.**", doc)
+
 class RatificationRecord001(unittest.TestCase):
     """Delegated ratification: DECISIONs only, revocable, no theological wording, canon wording governs."""
     ROOT = Path(__file__).resolve().parents[1]
