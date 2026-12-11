@@ -56,10 +56,10 @@ def units(wlc):
                     is_core = li == len(lp) - 1
                     stem = ''.join(ch for ch in segs[li] if ch in LETTERS) if is_core and li < len(segs) else ''
                     u.append(dict(L=lp[li] if li < len(lp) else '', aram=morph[:1] == 'A',
-                                  core=is_core, stem=stem, book=b, wid=w.get('id')))
+                                  core=is_core, stem=stem, book=b, wid=w.get('id'), morph=part))
                     li += 1
                     if part.startswith('Rd'):
-                        u.append(dict(L='ART', aram=False, core=False, stem='', book=b, wid=None))
+                        u.append(dict(L='ART', aram=False, core=False, stem='', book=b, wid=None, morph=''))
             U[(bi, int(c), int(vs))] = u
     return U
 

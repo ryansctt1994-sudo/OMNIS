@@ -1283,6 +1283,19 @@ class Gematria002Feasibility(unittest.TestCase):
         self.assertNotIn("STD", sem)
 
 
+class Gematria002Prereg(unittest.TestCase):
+    """The frozen protocol: code hashes recorded in the prereg must match the tools on disk."""
+    ROOT = Path(__file__).resolve().parents[1]
+
+    def test_frozen_code_matches_recorded_hashes(self):
+        import hashlib
+        doc = (self.ROOT / "research/gematria/GEMATRIA_002_PREREG.md").read_text(encoding="utf-8")
+        self.assertIn("**frozen**", doc)
+        for tool in ("gematria_feasibility.py", "gematria_confirm.py"):
+            h = hashlib.sha256((self.ROOT / "tools" / tool).read_bytes()).hexdigest()
+            self.assertIn(f"`tools/{tool}` | `{h}`", doc)
+
+
 class DecisionDocket002(unittest.TestCase):
     """The successor docket answering the review of Dossier 001 (10 Dec). Nothing ratified, nothing migrated."""
     ROOT = Path(__file__).resolve().parents[1]

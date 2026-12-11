@@ -135,3 +135,30 @@ The full table of 21 checks, including the 18 standard values, is in `tools/gema
 - The motto proposed in the draft ("Numerus illuminat, non dominatur") is a new candidate line. It is not a canon maxim, and it is not presented beside the canon maxim as if it were one.
 
 *Veritas non possidetur. Mysterium non clauditur.* (canon, item 9)
+
+## 11. Update (11 December): convention-dependence exhibit, the digit-name collapse
+
+*Lane:* mathematics, a recreational exhibit. It is not evidence about any text.
+
+**The procedure.**
+
+1. Write a number's decimal digits as Hebrew number words (0 = אפס, 1 = אחת, and so on).
+2. Sum their standard values.
+3. Repeat until the sequence loops.
+
+This was run for every starting number from 1 to 9,999, under two spellings of the number words.
+
+| Spelling | Attractors (number of starting values ending in each) |
+|---|---|
+| Defective (שלש, שמנה, שתים) | a 14-cycle through 1317… (7,236); a 4-cycle 1096→1920→2070→1404 (2,525); a 3-cycle 1378→1806→1545 (211); a 2-cycle 2298↔2665 (24); the fixed point 1100 (3) |
+| Plene (שלוש, שמונה, שתיים) | the fixed point 2153 (3,977); a 4-cycle 1692→2539→2514→1790 (4,743); 2-cycles 2202↔2421 (859) and 1682↔2170 (391); fixed points 2439 (24) and 1100 (5) |
+
+**Reading.** Adding a vav to three number words changes every attractor except 1100, which is אלף אפס אפס. So a "fixed point of the system" belongs to the spelling convention chosen, not to the numbers. This is a concrete case of the candidate motto *Numerus illuminat, non dominatur*.
+
+**Arithmetic re-verified** for the four traditional pairs from the 11 December list:
+- אהבה = אחד = 13
+- הטבע = אלהים = 86 (טבע without the article is 81)
+- נחש = משיח = 358
+- יין = סוד = 70
+
+They stay in the tradition lane.
