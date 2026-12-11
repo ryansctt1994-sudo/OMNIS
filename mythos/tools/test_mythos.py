@@ -1497,5 +1497,37 @@ class DecisionDossier001(unittest.TestCase):
         self.assertEqual(lib["decision-dossier-001"]["text"], self.doc)
 
 
+class OpusGeminum001(unittest.TestCase):
+    """Liber II/III recovery checkpoint: snapshots match their manifest; the record promotes nothing."""
+    ROOT = Path(__file__).resolve().parents[1]
+    D = ROOT / "research/opus-geminum"
+
+    def test_snapshots_match_manifest(self):
+        import hashlib
+        snap = self.D / "snapshots-2026-12-11"
+        man = json.loads((snap / "MANIFEST.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(man), 12)
+        self.assertEqual({m["key"] + ".md" for m in man}, {p.name for p in snap.glob("*.md")})
+        for m in man:
+            data = (snap / (m["key"] + ".md")).read_bytes()
+            self.assertEqual(hashlib.sha256(data).hexdigest(), m["md_sha256"], m["key"])
+            self.assertRegex(m["xml_sha256"], r"^[0-9a-f]{64}$")
+            self.assertNotIn(b"dropboxusercontent", data)
+            self.assertNotRegex(data.decode("utf-8"), r"[\w.+-]+@[\w-]+\.[\w.]+")
+
+    def test_checkpoint_inventory_and_standing(self):
+        doc = (self.D / "OPUS_GEMINUM_001_CHECKPOINT.md").read_text(encoding="utf-8")
+        man = json.loads((self.D / "snapshots-2026-12-11/MANIFEST.json").read_text(encoding="utf-8"))
+        for m in man:  # every manuscript is inventoried at the revision read
+            self.assertRegex(doc, r"\| %s \| [^|]+\| %d \|" % (m["key"], m["rev"]))
+        self.assertNotRegex(doc, r"\[CANON\]")
+        self.assertNotRegex(doc, r"[\w.+-]+@[\w-]+\.[\w.]+")
+        self.assertNotIn("Ryan", doc)
+        self.assertIn("CANDIDATE_UNRATIFIED", doc)
+        self.assertIn("## 7. What this record does not do", doc)
+        for k in ("ID-1", "ID-2", "ID-3", "ID-4", "C-4", "C-18"):
+            self.assertIn(k, doc)
+
+
 if __name__ == "__main__":
     unittest.main()
