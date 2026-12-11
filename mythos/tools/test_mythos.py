@@ -1254,6 +1254,35 @@ class Gematria002Lists(unittest.TestCase):
         self.assertEqual(len(flat), len(set(flat)))
 
 
+class Gematria002Feasibility(unittest.TestCase):
+    """Option B feasibility: SDBH qualified, protocol unfrozen, no value crossed with a domain."""
+    ROOT = Path(__file__).resolve().parents[1]
+
+    def test_report_is_unfrozen_and_value_blind(self):
+        doc = (self.ROOT / "research/gematria/GEMATRIA_002_FEASIBILITY.md").read_text(encoding="utf-8")
+        self.assertIn("**not frozen**", doc)
+        self.assertIn("**has not been run**", doc)
+        self.assertIn("CC BY-SA 4.0", doc)
+        summ = json.loads((self.ROOT / "research/gematria/GEMATRIA_002/feasibility_summary.json").read_text(encoding="utf-8"))
+        for split in ("discovery", "replication"):
+            s = summ["splits"][split]
+            self.assertIn(f"{s['M_equal_value_pairs']:,}", doc)
+            # no observed same-domain count among equal-value pairs anywhere
+            self.assertFalse(any("observed" in k for k in s))
+        man = json.loads((self.ROOT / "research/gematria/GEMATRIA_002/sdbh_manifest.json").read_text(encoding="utf-8"))
+        self.assertIn("CC BY-SA 4.0", man["licence"])
+        self.assertEqual(len(man["commit"]), 40)
+        # SDBH data itself is not committed
+        self.assertEqual(list((self.ROOT / "research").rglob("UBSHebrewDic*")), [])
+
+    def test_tool_keeps_numeric_and_semantic_sides_apart(self):
+        src = (self.ROOT / "tools/gematria_feasibility.py").read_text(encoding="utf-8")
+        num = src.split("def numeric_side")[1].split("\ndef ")[0]
+        sem = src.split("def semantic_side")[1].split("\ndef ")[0]
+        self.assertNotIn("domain", num.split('"""')[2])
+        self.assertNotIn("STD", sem)
+
+
 class DecisionDocket002(unittest.TestCase):
     """The successor docket answering the review of Dossier 001 (10 Dec). Nothing ratified, nothing migrated."""
     ROOT = Path(__file__).resolve().parents[1]
