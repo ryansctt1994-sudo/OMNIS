@@ -41,3 +41,13 @@
 - **Experimental standing.** GEMATRIA_002 is a **verified negative result**. Discovery gives R = 0.998 (90% CI 0.940–1.054), and replication gives R = 0.994 (0.942–1.045).
 - **Not canon.** The result belongs to the research lane (Liber IX / VERITAS).
 - **What it leaves untouched:** Gematria as a historical, devotional or symbolic practice, and the traditional correspondences, which were never evidence. It limits one empirical hypothesis only: that equal values between words of different roots signal shared meaning.
+
+## 5. Correction (append-only, 11 December 2026): the re-run was not independent
+
+§3 above labels the byte-identical re-run "Independent re-run". That overstates it. The original row stays as written; this section governs.
+
+- **What it was:** a *computational reproduction*. The same frozen script, the same pinned inputs and the same seeds were run again in the same container by the same agent that ran the original. It shows that the recorded output is deterministic, uncorrupted and produced by the frozen code. That is worth having, but it is the weakest form of reproduction.
+- **What it was not:** an *independent replication*. No second analyst, no second implementation and no second machine was involved. A bug shared by the run and the re-run (for example in the alignment, root assignment or stratification) would not be caught.
+- **The internal replication is a different matter.** The Writings partition (R = 0.994) is a held-out replication of the Torah + Prophets discovery result (R = 0.998) under the frozen protocol. It replicates the *finding*, not the *code*.
+- **What independent replication would take:** someone else rerunning `tools/gematria_confirm.py` from the pinned inputs on another machine; better, a separate implementation written from `GEMATRIA_002_PREREG.md` alone. Until then: verified negative result, computationally reproduced, not independently replicated.
+- **Effect on standing:** none on the verdict (NEGLIGIBLE). The claim of independence is withdrawn.

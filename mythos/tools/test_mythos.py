@@ -1328,6 +1328,38 @@ class Gematria002Verification(unittest.TestCase):
         self.assertNotIn("openai.com", intake)
 
 
+
+class ArchivumEtConcordia001(unittest.TestCase):
+    """Inputs pinned to immutable commits; the independence claim corrected append-only; the checkpoint promotes nothing."""
+    ROOT = Path(__file__).resolve().parents[1]
+
+    def test_input_lock_matches_the_manifests(self):
+        G = self.ROOT / "research/gematria/GEMATRIA_002"
+        lock = json.loads((G / "inputs_lock.json").read_text(encoding="utf-8"))
+        src = {s["name"]: s for s in lock["sources"]}
+        self.assertTrue(all(re.fullmatch(r"[0-9a-f]{40}", s["commit"]) for s in lock["sources"]))
+        wlc = json.loads((G / "manifest.json").read_text(encoding="utf-8"))["source_files"]
+        self.assertEqual(src["OSHB WLC"]["files"], {"wlc/" + f: v["sha256"] for f, v in wlc.items()})
+        sdbh = json.loads((G / "sdbh_manifest.json").read_text(encoding="utf-8"))
+        name = next(n for n in src if n.startswith("SDBH"))
+        self.assertEqual(src[name]["commit"], sdbh["commit"])
+        self.assertEqual(src[name]["files"], {k: v["sha256"] for k, v in sdbh["files"].items()})
+        prereg = (self.ROOT / "research/gematria/GEMATRIA_002_PREREG.md").read_text(encoding="utf-8")
+        self.assertIn(src["Strong's Hebrew lexicon"]["files"]["HebrewStrong.xml"], prereg)
+        self.assertEqual(sum(len(s["files"]) for s in lock["sources"]), 46)
+
+    def test_correction_is_appended_and_checkpoint_promotes_nothing(self):
+        v = (self.ROOT / "research/gematria/GEMATRIA_002_VERIFICATION.md").read_text(encoding="utf-8")
+        self.assertIn("| **Independent re-run** |", v)          # the original row stays
+        self.assertIn("## 5. Correction (append-only", v)
+        self.assertLess(v.index("| **Independent re-run** |"), v.index("## 5. Correction"))
+        doc = (self.ROOT / "canon/ARCHIVUM_ET_CONCORDIA_001.md").read_text(encoding="utf-8")
+        self.assertIn("CANDIDATE_UNRATIFIED", doc)
+        self.assertNotIn("@", doc)
+        self.assertNotRegex(doc, r"\[CANON\]")
+        self.assertIn("Evidence gathered; not resolved", doc)
+        self.assertIn("recorded, not adopted", doc)
+
 class RatificationRecord001(unittest.TestCase):
     """Delegated ratification: DECISIONs only, revocable, no theological wording, canon wording governs."""
     ROOT = Path(__file__).resolve().parents[1]
