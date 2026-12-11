@@ -1189,6 +1189,51 @@ class GematriaArithmetic(unittest.TestCase):
         self.assertIn("No corpus has been selected", doc)
 
 
+class Gematria002PhaseI(unittest.TestCase):
+    """GEMATRIA_002 Phase I: corpus outputs reconcile and the baseline recomputes. No correspondence test."""
+    ROOT = Path(__file__).resolve().parents[1]
+    OUT = "research/gematria/GEMATRIA_002"
+
+    def _rows(self):
+        import csv
+        with open(self.ROOT / self.OUT / "wlc_forms.tsv", encoding="utf-8") as fh:
+            return list(csv.DictReader(fh, delimiter="\t"))
+
+    def test_outputs_match_manifest_hashes(self):
+        import hashlib
+        m = json.loads((self.ROOT / self.OUT / "manifest.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(m["source_files"]), 39)
+        for name, rec in m["outputs"].items():
+            b = (self.ROOT / self.OUT / name).read_bytes()
+            self.assertEqual((len(b), hashlib.sha256(b).hexdigest()), (rec["bytes"], rec["sha256"]), name)
+
+    def test_counts_reconcile_and_values_recompute(self):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("gematria_wlc", self.ROOT / "tools/gematria_wlc.py")
+        g = importlib.util.module_from_spec(spec); spec.loader.exec_module(g)
+        rows = self._rows()
+        summary = json.loads((self.ROOT / self.OUT / "wlc_summary.json").read_text(encoding="utf-8"))
+        self.assertEqual((len(rows), sum(int(r["count"]) for r in rows)), (summary["distinct_forms"], summary["tokens"]))
+        self.assertEqual((summary["tokens"], summary["distinct_forms"]), (306785, 39956))
+        for r in rows[:2000]:
+            self.assertEqual((g.value(r["form"]), g.value(r["form"], g.EXTENDED)), (int(r["standard"]), int(r["extended"])))
+
+    def test_collision_baseline_recomputes(self):
+        import collections
+        rows = self._rows()
+        by_val = collections.Counter(int(r["standard"]) for r in rows)
+        n = len(rows)
+        p = sum(k * (k - 1) for k in by_val.values()) / (n * (n - 1))
+        summary = json.loads((self.ROOT / self.OUT / "wlc_summary.json").read_text(encoding="utf-8"))
+        self.assertAlmostEqual(p, summary["collision_probability_distinct_standard"], places=6)
+
+    def test_report_is_unfrozen_and_runs_no_correspondence_test(self):
+        doc = (self.ROOT / "research/gematria/GEMATRIA_002.md").read_text(encoding="utf-8")
+        self.assertIn("drafted but **not frozen**", doc)
+        self.assertIn("No correspondence result has been inspected.", doc)
+        self.assertIn("CANDIDATE_UNRATIFIED. Nothing here is canon", doc)
+
+
 class DecisionDocket002(unittest.TestCase):
     """The successor docket answering the review of Dossier 001 (10 Dec). Nothing ratified, nothing migrated."""
     ROOT = Path(__file__).resolve().parents[1]

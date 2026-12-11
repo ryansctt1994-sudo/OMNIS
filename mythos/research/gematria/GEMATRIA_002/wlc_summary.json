@@ -1,0 +1,11 @@
+{
+ "books": 39,
+ "tokens": 306785,
+ "distinct_forms": 39956,
+ "mean_length": 3.9215,
+ "distinct_standard_values": 1191,
+ "largest_value_class": 123,
+ "collision_probability_distinct_standard": 0.00142,
+ "collision_probability_distinct_extended": 0.000974,
+ "frequency_weighted_note": "token-level pairs are not a collision baseline: identical forms share a value by construction. The frequency-weighted dataset is for usage-weighted tests in Phase III, not for this probability."
+}
