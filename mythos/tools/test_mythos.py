@@ -1313,6 +1313,21 @@ class Gematria002Result(unittest.TestCase):
         self.assertTrue(all(v == 1.0 for v in d["codex_holm"].values()))
 
 
+class Gematria002Verification(unittest.TestCase):
+    """Provenance reconciled: the run hash in the record matches the stored output; the architecture intake stays a candidate."""
+    ROOT = Path(__file__).resolve().parents[1]
+
+    def test_run_hash_and_candidate_intake(self):
+        import hashlib
+        doc = (self.ROOT / "research/gematria/GEMATRIA_002_VERIFICATION.md").read_text(encoding="utf-8")
+        h = hashlib.sha256((self.ROOT / "research/gematria/GEMATRIA_002/confirmatory_run.json").read_bytes()).hexdigest()
+        self.assertIn(h, doc)
+        self.assertIn("**byte-identical**", doc)
+        intake = (self.ROOT / "research/proposals/LUX_ORDO_CODEX_ARCHITECTURE_2026-12-11.md").read_text(encoding="utf-8")
+        self.assertIn("**CANDIDATE_UNRATIFIED**", intake)
+        self.assertNotIn("openai.com", intake)
+
+
 class DecisionDocket002(unittest.TestCase):
     """The successor docket answering the review of Dossier 001 (10 Dec). Nothing ratified, nothing migrated."""
     ROOT = Path(__file__).resolve().parents[1]
