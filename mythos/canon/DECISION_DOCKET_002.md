@@ -288,3 +288,46 @@ them.
   - The steward's Master Edition and the overview (nothing written to either).
   - Registry Release 2, every printing, the KB, the contradiction register and every canon label.
 - **Not done:** no push, no registry release, no promotion of evidence, no migration.
+
+## 9. Update: steward decisions of 10 December (applied 11 December)
+
+Recorded from Editio Concordia Revision 3 and the canon registry upload of 11 December
+(`research/uploads-2026-12-11/`). These are the steward's decisions. They are recorded as
+DECISION. Nothing is canon, and no label has changed. Sections 2 to 8 above are unchanged and
+still show what was recommended before these decisions.
+
+**Spes Universalis (supersedes the draft wording in §4 as the adopted text).**
+- Standing: DECISION, as an ethical orientation, without compulsory reconciliation. The wording
+  is CANDIDATE_UNRATIFIED.
+- Adopted wording (Editio Concordia, Liber VII):
+
+  > We hold hope for the reconciliation of all without claiming certainty about the ultimate destiny of every being.
+  >
+  > Love may offer without compelling. Mercy may receive without erasing accountability. Relationship may endure without possession. Where immediate safety requires separation, boundaries shall be preserved.
+  >
+  > Belonging does not confer unrestricted access. Forgiveness does not automatically restore trust. Reconciliation does not erase responsibility.
+  >
+  > Let the Table remain open to all, but let no being be compelled to sit at it. The ultimate outcome of reconciliation remains within the Mystery (DI-Q07, OPEN).
+
+- Differences from the review's draft in §4: the boundary sentence, the access and trust sentences,
+  and the Table line ("Let the Table remain open to all, but let no being be compelled to sit at
+  it" in place of "The Table remains open, but no being is compelled to sit at it"). The review's
+  draft is kept in §4 as history.
+- Ultimate reconciliation stays open (DI-Q07).
+
+**Descensus Logoi (narrows §2.2).**
+- Standing: DECISION. A Christological reading is authorized, but it is not the only meaning.
+  Other readings stay possible.
+- §2.2 recommended leaving the identification open. That still holds for the canon question: the
+  steward has authorized the reading as one permitted reading, not as the meaning of movement VI.
+  The overview's own summary still does not identify movement VI as Christos. Whether
+  *Descensus Logoi* is conclusively the incarnation remains an interpretation, not a source
+  confirmation (DD-001).
+
+**Also confirmed by the same decisions (no change to the docket):**
+- P-01: approved in principle only. No implementation is authorized, and no claim is tagged (§5).
+- Nine Movements: all three sequences are kept side by side; none governs and none is merged (§2.1).
+- Editio Concordia is the principal reading edition. Adopting it ratifies none of its candidate passages.
+
+**Not applied:** the archived canon registry (`research/uploads-2026-12-10d/`) and the Editio
+upload are preserved as received. Registry labels are unchanged.

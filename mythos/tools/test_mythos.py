@@ -1194,6 +1194,14 @@ class DecisionDocket002(unittest.TestCase):
         self.assertIn("\u0394717 breathline protocol", g)
         self.assertIn("AGPL-3.0 + mandatory attribution clause", g)
 
+    def test_steward_decisions_recorded_without_changing_labels(self):
+        self.assertIn("## 9. Update: steward decisions of 10 December", self.doc)
+        self.assertIn("Where immediate safety requires separation, boundaries shall be preserved.", self.doc)
+        self.assertIn("Belonging does not confer unrestricted access.", self.doc)
+        self.assertIn("Standing: DECISION. A Christological reading is authorized", self.doc)
+        self.assertIn("The Table remains open, but no being is compelled to sit at it", self.doc)  # the draft kept as history
+        self.assertIn("Nothing is canon, and no label has changed.", self.doc)
+
     def test_register_complete_and_nothing_ratified_or_migrated(self):
         for i in range(1, 11):
             self.assertIn("| DD-%03d |" % i, self.doc)
