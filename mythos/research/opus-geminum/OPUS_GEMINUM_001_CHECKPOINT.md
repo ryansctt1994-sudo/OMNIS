@@ -268,3 +268,17 @@ The steward answered three of the four §5 questions. The answers are recorded a
   Codex's use; the philology stays open.
 
 Still open: (d), whether the Liber III outline Doc is renumbered.
+
+## Update 2, 11 December 2026 (append-only)
+
+On the steward's "You may proceed", Liber II chapter 4, "Philo: Wisdom, Word and the Mediator",
+was drafted as a new Claude Doc (draft 1, CANDIDATE_UNRATIFIED, DRAFTED, not REVIEWED). A
+Markdown snapshot of Doc rev 14 is in `drafts-2026-12-11/L2_ch4_rev14.md`.
+
+The chapter makes these additions:
+
+- claims L2-4-01 to L2-4-19;
+- correction LV-C33 (the Loom Registry's two Philo labels);
+- six questions with working picks.
+
+Liber II now has 4 of 10 chapters drafted.
