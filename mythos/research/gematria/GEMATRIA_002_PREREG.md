@@ -111,3 +111,63 @@ SDBH is © United Bible Societies, CC BY-SA 4.0. The run's output holds only agg
 ## 8. Run record
 
 *(appended after the run)*
+
+**Run conditions.**
+- Run on 11 December 2026, after freeze commit `d30180f`, on the steward's approval ("Proceed").
+- Before running: the working tree was clean, and the code hashes matched §1 (`04e4ecdb…`, `96f8485a…`).
+- Output: `GEMATRIA_002/confirmatory_run.json` (aggregate counts only).
+
+### Primary result
+
+| Half | Items | Equal-value pairs | Same domain, observed | Expected under null | R | 90% CI | 95% CI | p (one-sided) |
+|---|---|---|---|---|---|---|---|---|
+| Discovery (Torah + Prophets) | 15,408 | 174,543 | 12,912 | 12,943.6 | **0.998** | 0.940–1.054 | 0.933–1.067 | 0.60 |
+| Replication (Writings) | 10,851 | 92,316 | 6,836 | 6,880.2 | **0.994** | 0.942–1.045 | 0.934–1.054 | 0.71 |
+
+**Verdict under the §3 rule: NEGLIGIBLE.**
+- The discovery 90% interval (0.940–1.054) lies inside the pre-set band (0.91, 1.10).
+- The replication interval lies inside it too.
+- Same-value word pairs from different roots share an SDBH semantic domain at the rate that matched non-equal pairs would. Any enrichment larger than about 5% is excluded.
+
+### Sensitivity analyses (none changes the picture)
+
+| | Discovery R (90% CI) | Replication R (90% CI) |
+|---|---|---|
+| S1 level-4 domains | 1.002 (0.916–1.090) | 1.001 (0.938–1.070) |
+| S3 anagrams included | 0.997 (0.940–1.059) | 1.000 (0.952–1.051) |
+| S4 root-consonant guard | 0.998 (0.941–1.059) | 0.993 (0.942–1.044) |
+| S5a Strong's roots, original | 0.997 (0.941–1.059) | 0.993 (0.944–1.045) |
+| S5b Strong's roots, with overrides | 0.997 (0.941–1.059) | 0.993 (0.944–1.045) |
+| S6 unanimous-domain items | 1.011 (0.951–1.073) | 1.000 (0.948–1.055) |
+| S7 explicit-root items only | 0.959 (0.831–1.106) | 1.009 (0.862–1.164) |
+| S8 extended (Gadol) value | 1.012 (0.954–1.074) | 0.990 (0.936–1.047) |
+
+- **S5a and S5b are identical.** The two analytical overrides do not affect any eligible pair, so whether they are applied makes no difference to the result.
+- **No sensitivity analysis gives p < 0.05.**
+
+### Exploratory: the twelve Codex domains
+
+These are subsets, Holm-adjusted across the twelve domains.
+
+- **Discovery:** no domain is notable. The largest R are ORIGO 1.26 (raw p 0.26) and AGAPE 1.20 (raw p 0.11), and every Holm-adjusted p is 1.
+- **Replication:** three domains have raw p < 0.05:
+  - REDEMPTIO: R 1.55, p 0.020;
+  - LUX: R 1.61, p 0.023;
+  - VITA: R 1.37, p 0.043.
+
+  After Holm adjustment none survives (0.23, 0.25 and 0.43). In discovery the same three domains were below 1 (0.95, 0.77 and 0.87).
+- **Reading:** with twelve subsets per half, about one raw "hit" per half is expected by chance, and these three do not replicate across halves. They are recorded here because negative and noisy findings are reported. They are not evidence of anything.
+- AGAPE swung from 1.20 in discovery to 0.54 in replication, and SPIRITUS sat at 0.21 in discovery. This is the scale of noise in subsets of this size.
+
+### What this does and does not say
+
+**It says:** in the Hebrew Bible as classified by SDBH, sharing a standard (or extended) Gematria value carries no detectable information about shared meaning between words of different roots. This holds after controlling for length, part of speech, frequency, formative letters, root and dependence. Any enrichment above about 5–6% is excluded.
+
+**It does not say anything about:**
+- the traditional correspondences, which were never evidence and remain tradition;
+- the contemplative or devotional use of Gematria;
+- other semantic classifications, other corpora, or relationships other than equality, e.g. Atbash, or sums such as 13 + 13 = 26.
+
+Per the steward's §5, no inference about authorship, encoding or metaphysical cause is drawn, in either direction.
+
+*Numerus illuminat, non dominatur*: here the number illuminated a null.

@@ -1,0 +1,675 @@
+{
+ "mode": "run",
+ "discovery": {
+  "primary": {
+   "items": 15408,
+   "pairs": 174543,
+   "observed_same_domain": 12912,
+   "expected_under_null": 12943.6,
+   "R": 0.9976,
+   "p_one_sided": 0.59964,
+   "ci90": [
+    0.9396,
+    1.0537
+   ],
+   "ci95": [
+    0.9326,
+    1.0674
+   ],
+   "strata": 739,
+   "strata_level_use": {
+    "0": 13618,
+    "1": 1129,
+    "2": 431,
+    "3": 175,
+    "4": 42,
+    "5": 13
+   },
+   "n_perm": 10000,
+   "subsets": {
+    "ORIGO": {
+     "pairs": 171,
+     "observed": 17,
+     "expected": 13.54,
+     "R": 1.256,
+     "p_one_sided": 0.2576
+    },
+    "LOGOS": {
+     "pairs": 630,
+     "observed": 42,
+     "expected": 39.41,
+     "R": 1.066,
+     "p_one_sided": 0.3921
+    },
+    "SOPHIA": {
+     "pairs": 428,
+     "observed": 27,
+     "expected": 30.55,
+     "R": 0.884,
+     "p_one_sided": 0.6961
+    },
+    "VERITAS": {
+     "pairs": 624,
+     "observed": 52,
+     "expected": 48.7,
+     "R": 1.068,
+     "p_one_sided": 0.3719
+    },
+    "PATER": {
+     "pairs": 134,
+     "observed": 9,
+     "expected": 8.65,
+     "R": 1.041,
+     "p_one_sided": 0.4621
+    },
+    "MATER": {
+     "pairs": 66,
+     "observed": 4,
+     "expected": 6.35,
+     "R": 0.629,
+     "p_one_sided": 0.8654
+    },
+    "SPIRITUS": {
+     "pairs": 191,
+     "observed": 3,
+     "expected": 14.42,
+     "R": 0.208,
+     "p_one_sided": 0.9978
+    },
+    "VITA": {
+     "pairs": 808,
+     "observed": 54,
+     "expected": 61.99,
+     "R": 0.871,
+     "p_one_sided": 0.8059
+    },
+    "AGAPE": {
+     "pairs": 770,
+     "observed": 75,
+     "expected": 62.48,
+     "R": 1.2,
+     "p_one_sided": 0.1106
+    },
+    "LUX": {
+     "pairs": 423,
+     "observed": 22,
+     "expected": 28.56,
+     "R": 0.77,
+     "p_one_sided": 0.8351
+    },
+    "PAX": {
+     "pairs": 510,
+     "observed": 32,
+     "expected": 36.67,
+     "R": 0.873,
+     "p_one_sided": 0.7376
+    },
+    "REDEMPTIO": {
+     "pairs": 742,
+     "observed": 54,
+     "expected": 56.76,
+     "R": 0.951,
+     "p_one_sided": 0.6311
+    }
+   },
+   "codex_holm": {
+    "AGAPE": 1.0,
+    "ORIGO": 1.0,
+    "VERITAS": 1.0,
+    "LOGOS": 1.0,
+    "PATER": 1.0,
+    "REDEMPTIO": 1.0,
+    "SOPHIA": 1.0,
+    "PAX": 1.0,
+    "VITA": 1.0,
+    "LUX": 1.0,
+    "MATER": 1.0,
+    "SPIRITUS": 1.0
+   }
+  },
+  "S1_level4": {
+   "items": 15170,
+   "pairs": 169470,
+   "observed_same_domain": 2912,
+   "expected_under_null": 2906.0,
+   "R": 1.0021,
+   "p_one_sided": 0.45527,
+   "ci90": [
+    0.9161,
+    1.0903
+   ],
+   "ci95": [
+    0.9025,
+    1.1127
+   ],
+   "strata": 731,
+   "strata_level_use": {
+    "0": 13385,
+    "1": 1121,
+    "2": 441,
+    "3": 169,
+    "4": 43,
+    "5": 11
+   },
+   "n_perm": 2000
+  },
+  "S3_anagrams_included": {
+   "items": 15408,
+   "pairs": 184264,
+   "observed_same_domain": 13653,
+   "expected_under_null": 13691.9,
+   "R": 0.9972,
+   "p_one_sided": 0.61869,
+   "ci90": [
+    0.9398,
+    1.0589
+   ],
+   "ci95": [
+    0.9317,
+    1.0703
+   ],
+   "strata": 739,
+   "strata_level_use": {
+    "0": 13618,
+    "1": 1129,
+    "2": 431,
+    "3": 175,
+    "4": 42,
+    "5": 13
+   },
+   "n_perm": 2000
+  },
+  "S4_root_guard": {
+   "items": 15408,
+   "pairs": 173444,
+   "observed_same_domain": 12843,
+   "expected_under_null": 12873.2,
+   "R": 0.9977,
+   "p_one_sided": 0.5987,
+   "ci90": [
+    0.9407,
+    1.059
+   ],
+   "ci95": [
+    0.9307,
+    1.0727
+   ],
+   "strata": 739,
+   "strata_level_use": {
+    "0": 13618,
+    "1": 1129,
+    "2": 431,
+    "3": 175,
+    "4": 42,
+    "5": 13
+   },
+   "n_perm": 2000
+  },
+  "S5a_strongs_roots_original": {
+   "items": 15408,
+   "pairs": 174264,
+   "observed_same_domain": 12895,
+   "expected_under_null": 12935.1,
+   "R": 0.9969,
+   "p_one_sided": 0.62769,
+   "ci90": [
+    0.9412,
+    1.0593
+   ],
+   "ci95": [
+    0.9311,
+    1.0734
+   ],
+   "strata": 739,
+   "strata_level_use": {
+    "0": 13618,
+    "1": 1129,
+    "2": 431,
+    "3": 175,
+    "4": 42,
+    "5": 13
+   },
+   "n_perm": 2000
+  },
+  "S5b_strongs_roots_with_overrides": {
+   "items": 15408,
+   "pairs": 174264,
+   "observed_same_domain": 12895,
+   "expected_under_null": 12935.1,
+   "R": 0.9969,
+   "p_one_sided": 0.62769,
+   "ci90": [
+    0.9412,
+    1.0593
+   ],
+   "ci95": [
+    0.9311,
+    1.0734
+   ],
+   "strata": 739,
+   "strata_level_use": {
+    "0": 13618,
+    "1": 1129,
+    "2": 431,
+    "3": 175,
+    "4": 42,
+    "5": 13
+   },
+   "n_perm": 2000
+  },
+  "S6_unanimous_only": {
+   "items": 13360,
+   "pairs": 129822,
+   "observed_same_domain": 9778,
+   "expected_under_null": 9672.9,
+   "R": 1.0109,
+   "p_one_sided": 0.16442,
+   "ci90": [
+    0.9512,
+    1.0728
+   ],
+   "ci95": [
+    0.9419,
+    1.0866
+   ],
+   "strata": 617,
+   "strata_level_use": {
+    "0": 11898,
+    "1": 952,
+    "2": 252,
+    "3": 226,
+    "4": 21,
+    "5": 11
+   },
+   "n_perm": 2000
+  },
+  "S7_explicit_roots_only": {
+   "items": 3247,
+   "pairs": 9265,
+   "observed_same_domain": 668,
+   "expected_under_null": 696.8,
+   "R": 0.9587,
+   "p_one_sided": 0.87706,
+   "ci90": [
+    0.831,
+    1.1055
+   ],
+   "ci95": [
+    0.8072,
+    1.1348
+   ],
+   "strata": 282,
+   "strata_level_use": {
+    "0": 2361,
+    "1": 434,
+    "2": 319,
+    "3": 97,
+    "4": 30,
+    "5": 6
+   },
+   "n_perm": 2000
+  },
+  "S8_extended_value": {
+   "items": 15408,
+   "pairs": 132233,
+   "observed_same_domain": 10092,
+   "expected_under_null": 9973.9,
+   "R": 1.0118,
+   "p_one_sided": 0.14093,
+   "ci90": [
+    0.9535,
+    1.0743
+   ],
+   "ci95": [
+    0.9404,
+    1.0918
+   ],
+   "strata": 739,
+   "strata_level_use": {
+    "0": 13618,
+    "1": 1129,
+    "2": 431,
+    "3": 175,
+    "4": 42,
+    "5": 13
+   },
+   "n_perm": 2000
+  }
+ },
+ "replication": {
+  "primary": {
+   "items": 10851,
+   "pairs": 92316,
+   "observed_same_domain": 6836,
+   "expected_under_null": 6880.2,
+   "R": 0.9936,
+   "p_one_sided": 0.70693,
+   "ci90": [
+    0.9422,
+    1.0451
+   ],
+   "ci95": [
+    0.9338,
+    1.0544
+   ],
+   "strata": 557,
+   "strata_level_use": {
+    "0": 9475,
+    "1": 884,
+    "2": 244,
+    "3": 205,
+    "4": 28,
+    "5": 15
+   },
+   "n_perm": 10000,
+   "subsets": {
+    "ORIGO": {
+     "pairs": 124,
+     "observed": 9,
+     "expected": 9.77,
+     "R": 0.921,
+     "p_one_sided": 0.639
+    },
+    "LOGOS": {
+     "pairs": 663,
+     "observed": 42,
+     "expected": 57.15,
+     "R": 0.735,
+     "p_one_sided": 0.9781
+    },
+    "SOPHIA": {
+     "pairs": 481,
+     "observed": 31,
+     "expected": 32.12,
+     "R": 0.965,
+     "p_one_sided": 0.5843
+    },
+    "VERITAS": {
+     "pairs": 419,
+     "observed": 33,
+     "expected": 29.24,
+     "R": 1.129,
+     "p_one_sided": 0.2714
+    },
+    "PATER": {
+     "pairs": 85,
+     "observed": 6,
+     "expected": 5.65,
+     "R": 1.063,
+     "p_one_sided": 0.4884
+    },
+    "MATER": {
+     "pairs": 56,
+     "observed": 4,
+     "expected": 3.67,
+     "R": 1.09,
+     "p_one_sided": 0.4974
+    },
+    "SPIRITUS": {
+     "pairs": 79,
+     "observed": 3,
+     "expected": 4.3,
+     "R": 0.698,
+     "p_one_sided": 0.7516
+    },
+    "VITA": {
+     "pairs": 429,
+     "observed": 45,
+     "expected": 32.77,
+     "R": 1.373,
+     "p_one_sided": 0.0433
+    },
+    "AGAPE": {
+     "pairs": 361,
+     "observed": 14,
+     "expected": 25.93,
+     "R": 0.54,
+     "p_one_sided": 0.9926
+    },
+    "LUX": {
+     "pairs": 258,
+     "observed": 28,
+     "expected": 17.37,
+     "R": 1.612,
+     "p_one_sided": 0.0228
+    },
+    "PAX": {
+     "pairs": 415,
+     "observed": 26,
+     "expected": 35.7,
+     "R": 0.728,
+     "p_one_sided": 0.9247
+    },
+    "REDEMPTIO": {
+     "pairs": 339,
+     "observed": 35,
+     "expected": 22.58,
+     "R": 1.55,
+     "p_one_sided": 0.0195
+    }
+   },
+   "codex_holm": {
+    "REDEMPTIO": 0.234,
+    "LUX": 0.2508,
+    "VITA": 0.433,
+    "VERITAS": 1.0,
+    "PATER": 1.0,
+    "MATER": 1.0,
+    "SOPHIA": 1.0,
+    "ORIGO": 1.0,
+    "SPIRITUS": 1.0,
+    "PAX": 1.0,
+    "LOGOS": 1.0,
+    "AGAPE": 1.0
+   }
+  },
+  "S1_level4": {
+   "items": 10673,
+   "pairs": 89534,
+   "observed_same_domain": 2399,
+   "expected_under_null": 2396.2,
+   "R": 1.0012,
+   "p_one_sided": 0.46877,
+   "ci90": [
+    0.9377,
+    1.0697
+   ],
+   "ci95": [
+    0.9252,
+    1.0812
+   ],
+   "strata": 552,
+   "strata_level_use": {
+    "0": 9319,
+    "1": 862,
+    "2": 243,
+    "3": 211,
+    "4": 24,
+    "5": 14
+   },
+   "n_perm": 2000
+  },
+  "S3_anagrams_included": {
+   "items": 10851,
+   "pairs": 97416,
+   "observed_same_domain": 7303,
+   "expected_under_null": 7300.3,
+   "R": 1.0004,
+   "p_one_sided": 0.49325,
+   "ci90": [
+    0.9522,
+    1.0513
+   ],
+   "ci95": [
+    0.9411,
+    1.0617
+   ],
+   "strata": 557,
+   "strata_level_use": {
+    "0": 9475,
+    "1": 884,
+    "2": 244,
+    "3": 205,
+    "4": 28,
+    "5": 15
+   },
+   "n_perm": 2000
+  },
+  "S4_root_guard": {
+   "items": 10851,
+   "pairs": 91731,
+   "observed_same_domain": 6795,
+   "expected_under_null": 6843.9,
+   "R": 0.9929,
+   "p_one_sided": 0.72764,
+   "ci90": [
+    0.9424,
+    1.0444
+   ],
+   "ci95": [
+    0.9332,
+    1.0546
+   ],
+   "strata": 557,
+   "strata_level_use": {
+    "0": 9475,
+    "1": 884,
+    "2": 244,
+    "3": 205,
+    "4": 28,
+    "5": 15
+   },
+   "n_perm": 2000
+  },
+  "S5a_strongs_roots_original": {
+   "items": 10851,
+   "pairs": 92175,
+   "observed_same_domain": 6824,
+   "expected_under_null": 6872.6,
+   "R": 0.9929,
+   "p_one_sided": 0.72514,
+   "ci90": [
+    0.9439,
+    1.0453
+   ],
+   "ci95": [
+    0.9362,
+    1.0549
+   ],
+   "strata": 557,
+   "strata_level_use": {
+    "0": 9475,
+    "1": 884,
+    "2": 244,
+    "3": 205,
+    "4": 28,
+    "5": 15
+   },
+   "n_perm": 2000
+  },
+  "S5b_strongs_roots_with_overrides": {
+   "items": 10851,
+   "pairs": 92175,
+   "observed_same_domain": 6824,
+   "expected_under_null": 6872.6,
+   "R": 0.9929,
+   "p_one_sided": 0.72514,
+   "ci90": [
+    0.9439,
+    1.0453
+   ],
+   "ci95": [
+    0.9362,
+    1.0549
+   ],
+   "strata": 557,
+   "strata_level_use": {
+    "0": 9475,
+    "1": 884,
+    "2": 244,
+    "3": 205,
+    "4": 28,
+    "5": 15
+   },
+   "n_perm": 2000
+  },
+  "S6_unanimous_only": {
+   "items": 9510,
+   "pairs": 70193,
+   "observed_same_domain": 5457,
+   "expected_under_null": 5459.7,
+   "R": 0.9995,
+   "p_one_sided": 0.51174,
+   "ci90": [
+    0.9481,
+    1.055
+   ],
+   "ci95": [
+    0.9378,
+    1.0655
+   ],
+   "strata": 497,
+   "strata_level_use": {
+    "0": 8164,
+    "1": 894,
+    "2": 176,
+    "3": 240,
+    "4": 21,
+    "5": 15
+   },
+   "n_perm": 2000
+  },
+  "S7_explicit_roots_only": {
+   "items": 2419,
+   "pairs": 5513,
+   "observed_same_domain": 437,
+   "expected_under_null": 432.9,
+   "R": 1.0094,
+   "p_one_sided": 0.43028,
+   "ci90": [
+    0.8624,
+    1.1641
+   ],
+   "ci95": [
+    0.8349,
+    1.1994
+   ],
+   "strata": 221,
+   "strata_level_use": {
+    "0": 1582,
+    "1": 490,
+    "2": 190,
+    "3": 123,
+    "4": 27,
+    "5": 7
+   },
+   "n_perm": 2000
+  },
+  "S8_extended_value": {
+   "items": 10851,
+   "pairs": 68958,
+   "observed_same_domain": 5112,
+   "expected_under_null": 5165.5,
+   "R": 0.9896,
+   "p_one_sided": 0.78961,
+   "ci90": [
+    0.9358,
+    1.0468
+   ],
+   "ci95": [
+    0.9248,
+    1.0571
+   ],
+   "strata": 557,
+   "strata_level_use": {
+    "0": 9475,
+    "1": 884,
+    "2": 244,
+    "3": 205,
+    "4": 28,
+    "5": 15
+   },
+   "n_perm": 2000
+  }
+ }
+}

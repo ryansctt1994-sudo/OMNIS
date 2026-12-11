@@ -1296,6 +1296,23 @@ class Gematria002Prereg(unittest.TestCase):
             self.assertIn(f"`tools/{tool}` | `{h}`", doc)
 
 
+class Gematria002Result(unittest.TestCase):
+    """The confirmatory run, recorded as run: verdict follows the pre-set rule from the stored output."""
+    ROOT = Path(__file__).resolve().parents[1]
+
+    def test_recorded_verdict_matches_output(self):
+        doc = (self.ROOT / "research/gematria/GEMATRIA_002_PREREG.md").read_text(encoding="utf-8")
+        run = json.loads((self.ROOT / "research/gematria/GEMATRIA_002/confirmatory_run.json").read_text(encoding="utf-8"))
+        d, r = run["discovery"]["primary"], run["replication"]["primary"]
+        negligible = 0.91 < d["ci90"][0] and d["ci90"][1] < 1.10
+        positive = d["p_one_sided"] < 0.05 and r["p_one_sided"] < 0.05 and d["R"] > 1 and r["R"] > 1
+        self.assertTrue(negligible and not positive)
+        self.assertIn("**Verdict under the §3 rule: NEGLIGIBLE.**", doc)
+        self.assertIn(f"{d['observed_same_domain']:,}", doc)
+        self.assertIn(f"{r['observed_same_domain']:,}", doc)
+        self.assertTrue(all(v == 1.0 for v in d["codex_holm"].values()))
+
+
 class DecisionDocket002(unittest.TestCase):
     """The successor docket answering the review of Dossier 001 (10 Dec). Nothing ratified, nothing migrated."""
     ROOT = Path(__file__).resolve().parents[1]
