@@ -147,3 +147,23 @@ F-6 said the Shadow Archive strand was absent from "the December codex and the E
 - GCL v0.5 draft: about 72 matches (pattern: Shadow Archive, HÜLÜ, Cthülhu, Carian, Fifth Horseman, Tiamat).
 
 The strand therefore has an identifiable lineage from August to December 2026. It is in the codex as a sphere, and in the drafts as a strand, but not in the nine movements or the Editio. See research/renaissance/SHADOW_ARCHIVE_OVERVIEW_2026-12-27.md (overview, not canon).
+
+## Addendum to the F-6 correction (27 December 2026, append-only)
+
+The correction above has two defects. They are corrected here, not overwritten.
+
+1. **The counts were not tied to a stated pattern, and several do not reproduce.** Reproducible occurrence counts (`grep -o`, this session):
+
+| File | Exact "Shadow Archive" | Pattern `Shadow Archive\|HÜLÜ\|Cthülhu\|Carians?\|Fifth Horseman\|Tiamat` |
+|---|---:|---:|
+| Editio rev3 | 0 | 0 |
+| Master codex, 6 December | 1 | 1 |
+| R1 codex, 9 December | 1 | 4 |
+| Grand Divine Mythos Codex | 1 | 7 |
+| Mythos Loom Grand Codex v0.1 draft, 19 November | 1 | 14 |
+| Grand Master Mythos Codex gathering, 4 August | 1 | 12 |
+| GCL v0.5 draft (private Drive copy) | 7 | 83 |
+
+2. **"Not carried into the December canon" is wrong as worded.** The 6 December master codex lists the Shadow Archive as a sphere. The Editio does not use the name, but it carries the theme in a section headed "Logos: Shadow, Error and Sovereignty" (line 337, marked CANDIDATE\_UNRATIFIED), which covers alienation, ignorance, domination, epistemic closure, projection and the corruption of authority.
+
+The accurate statement is: the *name* "Shadow Archive" appears in the August to December codex and draft files and not in the Editio; the *theme* appears in the Editio under a different heading; the Shadow Archive is a sphere, not one of the nine movements in any of the lists compared in `LOOM_NINES_COMPARISON_2026-12-27.md`, except that the v0.5 §2 spine has a "Shadow" movement at VI.
