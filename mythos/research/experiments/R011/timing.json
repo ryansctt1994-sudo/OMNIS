@@ -1,0 +1,9 @@
+{
+  "determinism": {
+    "hash_run1": "a8937c358c259bf0aa547c26d48a866f8becfd4744823d1dd08a4924eb355a52",
+    "hash_run2": "a8937c358c259bf0aa547c26d48a866f8becfd4744823d1dd08a4924eb355a52",
+    "match": true
+  },
+  "note": "informational; machine-dependent; not used for any verdict",
+  "seconds_per_full_run": 11.755
+}

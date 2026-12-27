@@ -29,6 +29,7 @@ import divine_matrix  # noqa: E402
 import loom_bench  # noqa: E402
 import r009r_recurring_concept  # noqa: E402
 import r010_adaptive_memory  # noqa: E402
+import r011_phronesis  # noqa: E402
 from validate_kb import validate  # noqa: E402
 
 KB = json.loads((HERE.parent / "kb" / "omnis_kb.json").read_text(encoding="utf-8"))
@@ -1601,6 +1602,61 @@ class R010AdaptiveMemory(unittest.TestCase):
             text = (self.OUT / name).read_text(encoding="utf-8")
             self.assertNotIn("Ryan", text, name)
             self.assertNotIn("@", text, name)
+
+
+class R011Phronesis(unittest.TestCase):
+    """R011 and R011B: committed results reproduce from the script; receipts bind the files; seeds stay separate."""
+
+    OUT = Path(__file__).resolve().parent.parent / "research" / "experiments" / "R011"
+    OUT_B = OUT / "B"
+    PRIMARY = {"P1_E0_PH_minus_A2", "P2_E1_PH_minus_bestsimple", "P3_E2_PH_minus_A2", "P4_pooled_PH_minus_A4"}
+
+    def test_committed_results_reproduce_from_script(self):
+        results = r011_phronesis.confirmatory()
+        js = json.dumps(results, sort_keys=True, indent=2, ensure_ascii=False) + "\n"
+        self.assertEqual(js.encode("utf-8"), (self.OUT / "results.json").read_bytes())
+
+    def test_receipts_bind_results_files(self):
+        import hashlib
+        for d in (self.OUT, self.OUT_B):
+            digest = hashlib.sha256((d / "results.json").read_bytes()).hexdigest()
+            self.assertIn(f"results.json sha256: {digest}", (d / "results.md").read_text(encoding="utf-8"), str(d))
+            self.assertIn(f"results.json sha256: {digest}", (d / "pairwise.md").read_text(encoding="utf-8"), str(d))
+
+    def test_preregistered_verdicts_recorded(self):
+        for d in (self.OUT, self.OUT_B):
+            results = json.loads((d / "results.json").read_text(encoding="utf-8"))
+            self.assertEqual(set(results["verdicts"]), self.PRIMARY, str(d))
+
+    def test_recalibrated_setting_matches_dev_selection(self):
+        selected = json.loads((self.OUT_B / "dev_selected_B.json").read_text(encoding="utf-8"))
+        results = json.loads((self.OUT_B / "results.json").read_text(encoding="utf-8"))
+        self.assertEqual(results["settings"], {"m": selected["m"], "k": selected["k"], "u": selected["u"]})
+
+    def test_seed_sets_are_separate(self):
+        bases = {r011_phronesis.BASE_DEV, r011_phronesis.BASE_CONF, 20270201}
+        self.assertEqual(len(bases), 3)
+        results = json.loads((self.OUT / "results.json").read_text(encoding="utf-8"))
+        self.assertEqual(results["seeds"]["confirmatory_base"], r011_phronesis.BASE_CONF)
+        b = json.loads((self.OUT_B / "results.json").read_text(encoding="utf-8"))
+        self.assertEqual(b["seeds"]["confirmatory_base"], 20270201)
+
+    def test_world_generation_is_deterministic(self):
+        import numpy as np
+        for e in range(len(r011_phronesis.ENVS)):
+            a = r011_phronesis.make_world(e, r011_phronesis.BASE_CONF, 4)
+            b = r011_phronesis.make_world(e, r011_phronesis.BASE_CONF, 4)
+            for x, y in zip(a, b):
+                np.testing.assert_array_equal(x, y)
+
+    def test_no_prohibited_text(self):
+        names = ["PREREG.md", "PREREG_ADDENDUM_B.md", "results.md", "REPORT.md", "pairwise.md", "dev_grid.md"]
+        paths = [self.OUT / n for n in names] + [self.OUT_B / n for n in
+                                                 ("results.md", "pairwise.md", "dev_grid_B.md", "dev_selected_B.json")]
+        for p in paths:
+            text = p.read_text(encoding="utf-8")
+            self.assertNotIn("Ryan", text, str(p))
+            self.assertNotIn("@", text, str(p))
 
 
 if __name__ == "__main__":

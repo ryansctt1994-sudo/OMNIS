@@ -1,0 +1,7 @@
+{
+  "k": 20,
+  "m": 0.01,
+  "mean_diff_dev": 0.0023269838517583513,
+  "rule": "lowest mean over six environments of (PH - A2) on dev seeds; ties lexicographic (m,k,u)",
+  "u": 0.0005
+}
