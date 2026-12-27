@@ -28,6 +28,7 @@ import build_source_register  # noqa: E402
 import divine_matrix  # noqa: E402
 import loom_bench  # noqa: E402
 import r009r_recurring_concept  # noqa: E402
+import r010_adaptive_memory  # noqa: E402
 from validate_kb import validate  # noqa: E402
 
 KB = json.loads((HERE.parent / "kb" / "omnis_kb.json").read_text(encoding="utf-8"))
@@ -1564,6 +1565,39 @@ class R009RRecurringConcept(unittest.TestCase):
 
     def test_no_prohibited_text(self):
         for name in ("PREREG.md", "results.md"):
+            text = (self.OUT / name).read_text(encoding="utf-8")
+            self.assertNotIn("Ryan", text, name)
+            self.assertNotIn("@", text, name)
+
+
+class R010AdaptiveMemory(unittest.TestCase):
+    """R010: committed results reproduce from the script; receipts tie the files together; public text is clean."""
+
+    OUT = Path(__file__).resolve().parent.parent / "research" / "experiments" / "R010"
+    PRIMARY = {"H1_E0_ADAPTIVE_minus_HISTORICAL", "H2_E2_CHANGEPOINT_minus_HISTORICAL",
+               "H3_E1_ADAPTIVE_minus_FIXED_DUAL", "H4_E3_ADAPTIVE_minus_best_simple"}
+
+    def test_committed_results_reproduce_from_script(self):
+        results = r010_adaptive_memory.run_all()
+        js = r010_adaptive_memory.canonical_json(results)
+        self.assertEqual(js.encode("utf-8"), (self.OUT / "results.json").read_bytes())
+
+    def test_receipt_matches_results_file(self):
+        import hashlib
+        digest = hashlib.sha256((self.OUT / "results.json").read_bytes()).hexdigest()
+        self.assertIn(f"results.json sha256: {digest}", (self.OUT / "results.md").read_text(encoding="utf-8"))
+
+    def test_pairwise_is_bound_to_results_file(self):
+        import hashlib
+        digest = hashlib.sha256((self.OUT / "results.json").read_bytes()).hexdigest()
+        self.assertIn(f"results.json sha256: {digest}", (self.OUT / "pairwise.md").read_text(encoding="utf-8"))
+
+    def test_preregistered_verdicts_recorded(self):
+        results = json.loads((self.OUT / "results.json").read_text(encoding="utf-8"))
+        self.assertEqual(set(results["verdicts"]), self.PRIMARY)
+
+    def test_no_prohibited_text(self):
+        for name in ("PREREG.md", "results.md", "REPORT.md", "pairwise.md"):
             text = (self.OUT / name).read_text(encoding="utf-8")
             self.assertNotIn("Ryan", text, name)
             self.assertNotIn("@", text, name)
