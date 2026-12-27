@@ -46,3 +46,14 @@ The Drive search found more than this report recorded. The statements above rema
 - KNOWLEDGE_MASTER_INDEX (Drive): row ranges sum to about 285 before header removal; the atlas states 273. The exact total is not confirmed.
 - Cosmic Loom Consolidated v0.4 (Drive): located (not previously recorded), not read.
 - R009R (research/experiments/R009R): a new, pre-registered experiment on the same hypothesis. It does not reproduce the historical numbers.
+
+## Update, 27 December 2026 (append-only, Renaissance II round)
+
+- Cosmic Loom Consolidated v0.4 (Drive, pre-approval unified draft, 168,138 bytes): READ in full. Previously "located, not read". Source of GCL_EDITION_COMPARISON_001.
+- Cosmic Loom Consolidated v0.5 (Drive, working draft, 177,978 bytes): READ in full. Its nine-movement and Roman-numeral structure is compared in GCL_EDITION_COMPARISON_001 (F-4, F-5).
+- Approved GCL v0.4 (recorded hash prefix bd9fb286, 168,390 bytes): UNRECOVERED. Not among the located files.
+- Grand Cosmic Loom v5.1: NOT FOUND (Drive title and full-text search). Not evidence that it does not exist.
+- KJV Proverbs 8:30: SOURCE_CONFIRMED (the text was opened in a scratchpad copy of the public-domain KJV). Used in research/opus-geminum/drafts-2026-12-27/L2_ch5_rev1.md.
+- Codex Book III section 10: one structural sentence located and cited (VERIFIED for that sentence only). The rest was not read through, and the family passages are not quoted.
+- R010 (research/experiments/R010): pre-registered (e1ade5f) before any run; script committed (d02aa63) before the run; results d932065f… (results.json). Four pre-registered hypotheses supported with 98.75% bootstrap CIs. Simpler-method wins are reported; the sensitivity results and pairwise table are exploratory. Synthetic worlds only; no claim about real memory systems.
+- Mythos test suite: 175 tests pass at this commit (170 before the R010 tests were added).
