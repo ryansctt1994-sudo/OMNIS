@@ -27,6 +27,7 @@ import apo_lab  # noqa: E402
 import build_source_register  # noqa: E402
 import divine_matrix  # noqa: E402
 import loom_bench  # noqa: E402
+import r009r_recurring_concept  # noqa: E402
 from validate_kb import validate  # noqa: E402
 
 KB = json.loads((HERE.parent / "kb" / "omnis_kb.json").read_text(encoding="utf-8"))
@@ -1544,6 +1545,28 @@ class StewardDecisions003(unittest.TestCase):
         self.assertNotIn("Ryan", doc)
         cp = (self.ROOT / "research/opus-geminum/OPUS_GEMINUM_001_CHECKPOINT.md").read_text(encoding="utf-8")
         self.assertLess(cp.index("## 7. What this record does not do"), cp.index("## Update, 11 December 2026"))
+
+
+class R009RRecurringConcept(unittest.TestCase):
+    """R009R: determinism of the pre-registered run, and a receipt tying results.md to results.json."""
+
+    OUT = Path(__file__).resolve().parent.parent / "research" / "experiments" / "R009R"
+
+    def test_determinism_and_probability_range(self):
+        self.assertTrue(r009r_recurring_concept.check_determinism())
+
+    def test_receipt_matches_results_file(self):
+        import hashlib
+        results_json = (self.OUT / "results.json").read_bytes()
+        results_md = (self.OUT / "results.md").read_text(encoding="utf-8")
+        digest = hashlib.sha256(results_json).hexdigest()
+        self.assertIn(f"results.json sha256: {digest}", results_md)
+
+    def test_no_prohibited_text(self):
+        for name in ("PREREG.md", "results.md"):
+            text = (self.OUT / name).read_text(encoding="utf-8")
+            self.assertNotIn("Ryan", text, name)
+            self.assertNotIn("@", text, name)
 
 
 if __name__ == "__main__":
