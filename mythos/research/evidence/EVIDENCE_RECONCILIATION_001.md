@@ -1,0 +1,38 @@
+# Evidence reconciliation 001
+
+Date: 27 December 2026. Scope: the figures in the consolidated progress report supplied on 27 December 2026 (the "Philosophia Magna" overview and the "Grand Research Convergence" directive). Method: each figure was checked against the local files in this workspace. Nothing was added or changed in the originals.
+
+Labels: RECALCULATED (we recomputed it from a file here), HASH_VERIFIED (a file's sha256 matches its manifest), NOT_FOUND (no local file for the figure), CONFLICTS (a local file gives a different number), REPORTED (taken from the supplied report only).
+
+## Results
+
+| Figure in the report | Result | What was checked |
+|---|---|---|
+| 425 philosophical catalogue records | NOT_FOUND | No local file gives 425 as a catalogue count. observatory/kb.js has 140 nodes and 223 edges. dist/graph.json in lux-ordo-os reports 428 "extracts", a near but different number. Not identified as the same population. |
+| 273 Research Atlas records | NOT_FOUND | No local count. |
+| 530 cross-provider search candidates | NOT_FOUND | No local count. |
+| 82 mapped research assets | NOT_FOUND | No local count. |
+| 50/50 archive manifest hashes | CONFLICTS / partly reproduced | Recovery manifest RECOVERED_SOURCE_MANIFEST_002: 8/8 HASH_VERIFIED (sizes and sha256 match). Corpus manifests: archivum 2/2, handoff 18/18, supplement-2026-12-11 3/3, supplement 4/4, all OK. Opus Geminum snapshots: 12/12 md_sha256 match. Total checked here: 47 entries, 0 mismatches. The report's 50 is not reproduced; the 3 missing entries are unidentified. |
+| 9 MAGNA experimental stages (R001–R009) | NOT_FOUND | No file names R001–R009 with traces. The string "R009" appears only in unrelated hash or data strings. |
+| R009 recurring-concept experiment, Brier loss 0.13556 / 0.13365 / 0.08668; "36% lower loss" | NOT_FOUND, cannot recalculate | No saved experiment traces are present. The figure is REPORTED only. Recalculation was not possible. |
+| 6,912 policy evaluations; 41,472 held-out predictions | NOT_FOUND | No trace files. |
+| Liber II 4/10; Liber III 6/10 (report: 40% and 60%) | RECALCULATED | Opus Geminum checkpoint and snapshots: Liber II 4 chapters drafted (ch1–4); Liber III 6 chapters drafted (ch1–6). Consistent. Liber III ch7 is now a candidate draft (research/opus-geminum/drafts-2026-12-27/L3_ch7_rev1.md), so Liber III is 7/10 as a candidate, pending steward review. |
+| Last green tests 167/167 | REPORTED, re-run pending | Last run in the prior session: 167 OK. Re-run after this work: see the test receipts in the commit message. |
+| Commits pushed 30; existing PR #16 | RECALCULATED | Branch ccr-d2162b9b-13j3ia was pushed to origin on 27 December. PR #16 is an open draft against main (title "OMNIS Mythos: Discovery Sweep 001, knowledge base, instruments and Observatory"). Not merged. |
+
+## Classification of the original evidence
+
+- Original experiments (R001–R009): not located in this workspace. Cannot be classified.
+- Trace recalculations: none performed. The R009 figure remains REPORTED.
+- Independent reproduction: none.
+- Hash checks: reproduced (see above), with one unresolved count difference.
+
+## Unavailable evidence (recorded, not blocking)
+
+- The 425 / 273 / 530 / 82 catalogue and atlas populations. Likely in a source not in this workspace (another session's repository, or the Drive/Dropbox material outside this workspace).
+- R001–R009 experiment traces and the 6,912 / 41,472 result sets.
+- The 3 archive manifest entries that the report counts beyond the 47 reproduced here.
+
+## What this report does not do
+
+It does not add the populations together. It does not promote any figure to canon. It does not treat REPORTED figures as verified. The R009 claim should not appear in any chapter until its traces are found.
