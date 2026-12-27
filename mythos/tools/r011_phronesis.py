@@ -424,7 +424,7 @@ def dev_grid():
     lines = ["# R011 — Dev-seed grid (exploratory; BASE_DEV 20261228, 300 worlds per environment)", "",
              "Cannot change the confirmatory settings (PREREG §7). Entries: PH minus A2 on metric M, mean over the six "
              "environments (negative = PH better). c_sw fixed at 0.5.", "",
-             "| m | k | u | mean over envs (PH − A2) | " + " | ".join(f"{e} (PH − A2)" for e in ENVS) + " |",
+             "| m | k | u | mean over envs (PH − A2) | " + " | ".join(f"{e}: PH mean M" for e in ENVS) + " |",
              "|---:|---:|---:|---:|" + "---:|" * len(ENVS)]
     for m, k, u, md, ph in rows:
         lines.append(f"| {m} | {k} | {u} | {md:+.6f} | " + " | ".join(f"{ph[e]:.6f}" for e in ENVS) + " |")
