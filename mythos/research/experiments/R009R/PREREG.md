@@ -60,3 +60,14 @@ Reported in full, whichever way they fall. If H1 fails, the report says so. If D
 - It does not test general intelligence, consciousness, or the wider Sophia–Logos claims.
 - A positive result is for this environment and these predictors only.
 - Canon ratification and any claim beyond this artifact remain the steward's decisions.
+
+## Addendum, committed before the first run (27 December 2026)
+
+Details the protocol above did not fix, now fixed before any run:
+
+1. Initial latent values: θ_c(0) ~ N(0, 1), independently for each concept and seed.
+2. Order of draws within a step t: (a) drift, θ(t) ← θ(t−1) + σ·z for all concepts (skipped when σ = 0); (b) concept draw c_t uniform over K; (c) outcome y_t ~ Bernoulli(sigmoid(θ_{c_t}(t))). Predictors read their state before (c) is revealed, then update.
+3. Generator: numpy default_rng seeded with [20261227, condition_index]. Condition indices: 0 = σ 0.15 (primary), 1 = σ 0 (control), 2 = σ 0.02, 3 = σ 0.05, 4 = σ 0.15 with w 0.25, 5 = σ 0.15 with w 0.75.
+4. Scored steps: t ≥ 200 out of 2000, so 1800 per seed.
+5. Bootstrap: 10,000 resamples over seeds with replacement, generator seeded with [20261227, 999]. Intervals are the 2.5th and 97.5th percentiles.
+6. ORACLE score is the Brier loss of sigmoid(θ_{c_t}(t)) against y_t. It is reported only as a reference.
