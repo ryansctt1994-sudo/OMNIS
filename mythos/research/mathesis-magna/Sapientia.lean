@@ -102,10 +102,26 @@ theorem zero_stays_zero : ∀ l : List Nat, l.foldl (· * ·) 0 = 0
       simp only [List.foldl_cons, Nat.zero_mul]
       exact zero_stays_zero rest
 
+/-! 6. A closed company. Many agents share one state of views; in each round the views may
+be updated in any way at all, but only if someone finds attending worthwhile. If no one
+does, nothing changes, however freely they talk. One agent whose attention does not
+depend on its view breaks the hypothesis `h`. -/
+
+theorem closed_company {A E O : Type} (worth : A → E → Prop)
+    (round : (A → E) → O → (A → E))
+    (quiet : ∀ v o, (∀ a, ¬ worth a (v a)) → round v o = v)
+    (v : A → E) (h : ∀ a, ¬ worth a (v a)) :
+    ∀ evidence : List O, evidence.foldl round v = v
+  | [] => rfl
+  | o :: rest => by
+      simp only [List.foldl_cons, quiet v o h]
+      exact closed_company worth round quiet v h rest
+
 #print axioms symmetry_persists_forever
 #print axioms closed_ear
 #print axioms lead_survives
 #print axioms two_usable_groupings
 #print axioms zero_stays_zero
+#print axioms closed_company
 
 end Sapientia

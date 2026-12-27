@@ -35,3 +35,15 @@ Rule: a reconstruction is never presented as a recovered original. Each new edit
 - [Codex Universalis chapters](../codex-universalis/chapters-2026-12-27/README.md)
 - [Opus Geminum drafts](../opus-geminum/drafts-2026-12-27/)
 - [R011 report](../experiments/R011/REPORT.md)
+
+## Renaissance IV, Sapientia (27 December 2026)
+
+- [Report](RENAISSANCE_IV_REPORT_2026-12-27.md)
+- [PHILOSOPHIA MAGNA v0.7, Sapientia](PHILOSOPHIA_MAGNA_v0.7_SAPIENTIA.md)
+- [OPUS GEMINUM, complete candidate manuscript](../opus-geminum/OPUS_GEMINUM_MANUSCRIPT.md)
+- [Codex Universalis chapters](../codex-universalis/chapters-2026-12-27/README.md)
+- [Sophia Divina I](../sophia-divina/SOPHIA_DIVINA_001_WISDOM_THAT_CANNOT_BE_CLAIMED.md)
+- [Loom tale](../loom-tales/TALE_001_THE_GIRL_WHO_KEPT_THE_WELL.md) and [Shadow Archive tale](../shadow-archive/TALE_001_THE_ARCHIVIST_OF_MERCIES.md)
+- [Experiments R012 to R016](../experiments/SAPIENTIA/REPORT.md)
+- [Mathesis notes](../mathesis-magna/SAPIENTIA_NOTES.md)
+- [Noesis expedition 001](../noesis/EXPEDITION_001_CLOSED_EARS.md)

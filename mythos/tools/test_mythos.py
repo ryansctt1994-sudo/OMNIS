@@ -1659,5 +1659,55 @@ class R011Phronesis(unittest.TestCase):
             self.assertNotIn("@", text, str(p))
 
 
+class SapientiaSequence(unittest.TestCase):
+    """R012-R016, the closed-ears expedition, exact counts and the Opus Geminum build."""
+
+    ROOT = Path(__file__).resolve().parent.parent
+
+    def test_r012_r015_results_reproduce(self):
+        import sapientia_r012_r015 as m
+        d = json.loads((m.OUT / "results.json").read_text())
+        r = m.r015(m.EVAL, 20000)
+        for env, pol in d["means"]["R015"].items():
+            for k, v in pol.items():
+                self.assertAlmostEqual(float(r[env][k].mean()), v, places=5)
+
+    def test_verdicts_recorded(self):
+        import sapientia_r012_r015 as m
+        a = json.loads((m.OUT / "results.json").read_text())["tests"]
+        b = json.loads((m.OUT / "results_r012b_r016.json").read_text())["tests"]
+        self.assertEqual({k for k, v in a.items() if not v["supported"]}, {"D1", "D2", "N2"})
+        self.assertEqual(len(a) + len(b), 22)
+        self.assertTrue(all(v["supported"] for v in b.values()))
+
+    def test_seed_sets_are_separate(self):
+        import sapientia_r012_r015 as m
+        import sapientia_r016 as n
+        self.assertEqual(len({m.DEV, m.EVAL, n.EVAL2, 20280331}), 4)
+
+    def test_lead_loss_formula_matches_simulation(self):
+        import numpy as np
+        import sapientia_r012_r015 as m
+        rng = np.random.default_rng(5)
+        lead = np.cumsum(np.where(rng.random((20000, 400)) < 0.7, 1, -1), 1)
+        first = (np.abs(lead) >= 4).argmax(1)
+        loss = (lead[np.arange(20000), first] < 0) + m.COST * (first + 1)
+        self.assertAlmostEqual(float(loss.mean()), m.lead_loss(0.7, 4), delta=0.005)
+
+    def test_lean_file_has_no_gaps(self):
+        t = (self.ROOT / "research/mathesis-magna/Sapientia.lean").read_text()
+        self.assertNotIn("sorry", t)
+        self.assertNotIn("\naxiom ", t)
+
+    def test_manuscript_matches_its_chapters(self):
+        import importlib.util
+        d = self.ROOT / "research/opus-geminum"
+        spec = importlib.util.spec_from_file_location("build_manuscript", d / "build_manuscript.py")
+        b = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(b)
+        self.assertEqual([len(f) for _, f in b.ORDER], [10, 10])
+        self.assertEqual(b.build(), (d / "OPUS_GEMINUM_MANUSCRIPT.md").read_text())
+
+
 if __name__ == "__main__":
     unittest.main()
