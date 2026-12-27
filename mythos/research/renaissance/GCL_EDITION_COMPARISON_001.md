@@ -133,3 +133,17 @@ Where this comparison refers to the Divine Family, it refers to the change in st
 2. Obtain the approved v0.4 from the steward, or confirm that the pre-approval draft is the working copy.
 3. Ask the steward whether the Shadow Archive strand is kept, discarded, or to be carried forward (F-6, OPEN).
 4. Decide the nine-movement question in the Editio, or leave the three sequences side by side as the Editio does.
+
+## Correction to F-6 (27 December 2026, append-only)
+
+F-6 said the Shadow Archive strand was absent from "the December codex and the Editio (0 hits)". That is too broad, and the corrected status is:
+
+- Editio rev3: 0 matches. Not carried into the December canon.
+- Master codex, 6 December: 1 match. The Shadow Archive is one of the seven LUX ORDO spheres ("harm, error and accountability"). It is not one of the nine movements.
+- R1 codex, 9 December: 5 matches, including the Shadow Archive row in a table of symbolic categories.
+- The Grand Divine Mythos Codex (uploads-2026-12-10c): 6 matches, including a sphere row and a figure table that lists Carians, Fifth Horseman, HÜLÜ and Cthülhu.
+- Mythos Loom Grand Codex v0.1 draft (19 November): 15 matches. Section 18 tags the Carian and Pale Architect material as [HOUSE / APOCRYPHAL].
+- Grand Master Mythos Codex gathering (4 August): 9 matches, including a "Book XIII: Shadow Archive, Grimoire, and Horror".
+- GCL v0.5 draft: about 72 matches (pattern: Shadow Archive, HÜLÜ, Cthülhu, Carian, Fifth Horseman, Tiamat).
+
+The strand therefore has an identifiable lineage from August to December 2026. It is in the codex as a sphere, and in the drafts as a strand, but not in the nine movements or the Editio. See research/renaissance/SHADOW_ARCHIVE_OVERVIEW_2026-12-27.md (overview, not canon).
