@@ -21,7 +21,8 @@ Date: 27 December 2026. Branch: `ccr-d2162b9b-13j3ia`. Standing: CANDIDATE_UNRAT
 | e1ade5f | R010 pre-registration (before any R010 code) |
 | ebf5675 | GCL comparison; PHILOSOPHIA MAGNA v0.5 candidate; Liber II ch5 draft; CU development register; correction notes (RN-5, PHILOSOPHIA v0.4 §I) and classification update |
 | d02aa63 | R010 script (before any run) |
-| (next) | R010 results, REPORT, pairwise table, tests, evidence register, this report |
+| 31b5604 | R010 results, REPORT, pairwise table, pairwise script, tests |
+| 8054151 | this report and the evidence register update |
 
 ## 3. Standing figures, checked against the repository
 
