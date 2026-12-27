@@ -21,9 +21,9 @@ The Editio does not use the name. It carries a related theme as "Logos: Shadow, 
 | 18–19 November | GCL v0.4/v0.5 drafts; Mythos Loom v0.1 draft | v0.5 §2 spine has movement VI "The Shadow"; v0.1 draft §18 tags the Carian/Pale Architect material [HOUSE / APOCRYPHAL] |
 | 6 December | Master codex | A sphere; Demiurge, Archons, Black Cube, Void and Hollow defined as symbolic canon (line 106) |
 | 9 December | R1 codex | Sphere row; Carians inside the reconciliation story (line 99) |
-| 10 December | Grand Divine codex; Editio | Sphere and figure tables; the Editio keeps the theme under a new heading |
+| Grand Divine codex: undated file name, uploaded 10 December; Editio: uploaded 11 December | Grand Divine codex; Editio | Sphere and figure tables; the Editio keeps the theme under a new heading |
 
-The order of composition is inferred from the dates in the file names. It is not a record of who derived what from whom.
+The order is inferred from dates in file names where they exist, and otherwise from upload dates, which show when a file arrived and not when it was written. It is not a record of who derived what from whom.
 
 ## 3. Three layers that must not be mixed
 

@@ -24,3 +24,14 @@ Rule: a reconstruction is never presented as a recovered original. Each new edit
 - PHILOSOPHIA_MAGNA_v0.4_RENAISSANCE.md: the v0.4 edition (Preservation · Reconstruction · Discovery · Renewal).
 - sources/PHILOSOPHIA_MAGNA_overview_2026-12-27.md: the steward's supplied overview, preserved as received, with one personal name withheld for this public repository.
 - ../experiments/R009R/: a new reproducible experiment, pre-registered, that replaces the missing R009 traces as a test of the same hypothesis.
+
+## Renaissance III (27 December 2026)
+
+- [Consolidated report](RENAISSANCE_III_REPORT_2026-12-27.md)
+- [PHILOSOPHIA MAGNA v0.6](PHILOSOPHIA_MAGNA_v0.6_CANDIDATE.md)
+- [Expedition journal 001](expeditions-2026-12-27/JOURNAL_001_SEVEN_QUESTIONS.md)
+- [Shadow Archive overview](SHADOW_ARCHIVE_OVERVIEW_2026-12-27.md) (separate track)
+- [Loom nines comparison](LOOM_NINES_COMPARISON_2026-12-27.md)
+- [Codex Universalis chapters](../codex-universalis/chapters-2026-12-27/README.md)
+- [Opus Geminum drafts](../opus-geminum/drafts-2026-12-27/)
+- [R011 report](../experiments/R011/REPORT.md)

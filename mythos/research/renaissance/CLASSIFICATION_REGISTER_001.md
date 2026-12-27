@@ -76,3 +76,7 @@ Entries above are unchanged. Changes in status:
 | Cosmic Loom Consolidated v0.1, v0.3; Narrative Overview v0.3 | located | still LOCATED, not read | Not needed for the v0.4/v0.5 comparison; read only if a later question depends on them |
 
 No file in this table was moved, renamed or overwritten.
+
+## 7. Update, 27 December 2026 (append-only, Renaissance III round)
+
+New files, all CANDIDATE_UNRATIFIED: PHILOSOPHIA MAGNA v0.6; Shadow Archive overview (separate exploratory track, not Loom canon); Loom nines comparison; Expedition journal 001; Opus Geminum Liber II ch. 8–10, Liber III ch. 8–10 and Study 001; six Codex Universalis chapters. PHILOSOPHIA v0.4 and v0.5 are preserved. No source file was moved, renamed or overwritten.

@@ -117,3 +117,4 @@ Each plan says what exists, what is missing, and the first development step. Eac
 | Revision | Date | What changed |
 |---|---|---|
 | 1 | 27 December 2026 | First register. Ten volumes mapped to Editio sections and recovered manuscripts (pointers, not copies). Development plans for the eight underrepresented territories (PROPOSED). Blocking decisions listed. CANDIDATE_UNRATIFIED. |
+| 2 | 27 December 2026 | Append-only. First candidate chapters for Volumes I, IV, V, VI, VIII and X in `chapters-2026-12-27/`. Opus Geminum gains draft-1 chapters: Liber II ch. 8–10, Liber III ch. 8–10. File counts now: Liber II 8 of 10 drafted (6 and 7 unwritten); Liber III 9 of 10 drafted, with ch. 7 as the remaining candidate. None is reviewed or ratified. |

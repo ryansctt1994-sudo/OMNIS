@@ -57,3 +57,11 @@ The Drive search found more than this report recorded. The statements above rema
 - Codex Book III section 10: one structural sentence located and cited (VERIFIED for that sentence only). The rest was not read through, and the family passages are not quoted.
 - R010 (research/experiments/R010): pre-registered (e1ade5f) before any run; script committed (d02aa63) before the run; results d932065f… (results.json). Four pre-registered hypotheses supported with 98.75% bootstrap CIs. Simpler-method wins are reported; the sensitivity results and pairwise table are exploratory. Synthetic worlds only; no claim about real memory systems.
 - Mythos test suite: 175 tests pass at this commit (170 before the R010 tests were added).
+
+## Update, 27 December 2026 (append-only, Renaissance III round)
+
+- R011 and R011B (PHRONESIS selection): pre-registered; all four primary hypotheses UNSUPPORTED in both runs. R011B used settings chosen on development seeds and fresh evaluation seeds. See `research/experiments/R011/REPORT.md`. Synthetic worlds only.
+- Proverbs 8:30: Douay-Rheims, World English Bible and the UBS Semantic Dictionary of Biblical Hebrew v0.9.4 SOURCE_CONFIRMED. The dictionary files this occurrence of *'amon* under "skilled worker, artisan". The dispute among scholars stays open.
+- Tertullian, *Against Praxeas* (chapters 1, 2, 6, 7, 27, 29, 30, in part), Irenaeus, *Against Heresies* I.1, *Corpus Hermeticum* I (Mead) and Boehme, *Dialogues on the Supersensual Life* (selected passages): SOURCE_CONFIRMED for the passages quoted. Boehme's larger works: not opened.
+- Claim L2-5-06 (Skillful Making depends on the reading of Proverbs 8:30) is narrowed by Study 001, Finding A. Chapter 5 itself is unchanged.
+- The Grand Divine Codex's nine movements match the Great Weaving (18 November) list in names and order (VERIFIED at list level). This says nothing about which came first.
