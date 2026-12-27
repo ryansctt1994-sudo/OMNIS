@@ -109,3 +109,10 @@ SEED · Participatory Intelligibility. Definition (REPORTED): "Understanding inv
 - They do not restore any lost text.
 - They do not change canon. Any canon wording stays as the steward ratified it.
 - They do not treat the seeds as established philosophy. The seeds need the steward's direction before they are developed further.
+
+## Correction note (27 December 2026, append-only)
+
+Source: GCL_EDITION_COMPARISON_001.md §§2, 7.
+
+1. The nine movements in RN-5 are the master codex's sequence (6 December 2026). The Editio rev3 (Liber Quintus, Novem Motus, DECISION of 10 December) keeps three nine-movement sequences side by side: the Latin Novem Motus, the master codex of 6 December, and the Great Weaving of 18 November. None of them is designated as governing. RN-5 therefore describes one of three sequences, not "the nine movements" of the Loom. Its own text is unchanged.
+2. Status update in the table above: the Consolidated v0.4 (pre-approval unified draft) and v0.5 (working draft) were read in full on 27 December 2026 and are no longer "located, not read". The approved v0.4 (recorded hash bd9fb286…) was not located. A Drive title search found no v5.1.

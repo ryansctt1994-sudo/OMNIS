@@ -62,3 +62,17 @@ Note on Drive matches: the full-text search for the phrases above returned files
 ## 5. Preserved in place (not moved)
 
 Nothing was moved, renamed or overwritten. The Drive files are copies held by the steward's account. The two R009 zip archives were extracted only to a scratchpad (untrusted) folder and their code was not run. The zip hashes are recorded above so that the archives can be identified again later.
+
+## 6. Update, 27 December 2026 (append-only)
+
+Entries above are unchanged. Changes in status:
+
+| Item | Earlier status | Status now | How |
+|---|---|---|---|
+| GCL Consolidated v0.5 (working draft, Drive 1JpEZhBXgm24g17Izntey9ccP3OsC-v-6, 177,978 bytes, sha256 prefix 454d71bf079a1df5) | LOCATED, not read | READ in full | Copy in the scratchpad's untrusted folder, read with python3 -I; see GCL_EDITION_COMPARISON_001.md |
+| GCL Consolidated v0.4 unified draft, pre-approval (Drive 11lhfgKRtLJ5d4pbR8NDHokPpOTdf7M4A, 168,138 bytes, sha256 prefix ee07ac88e66fb662) | LOCATED, not read | READ; body equal to v0.5 except 71 changed lines | Diffed against v0.5 |
+| GCL approved v0.4 (recorded hash bd9fb286…, 168,390 bytes) | recorded only | UNRECOVERED | Not located in this pass |
+| Grand Cosmic Loom v5.1 | not searched | UNRECOVERED | Drive title search for "Grand Cosmic Loom", "COSMIC_LOOM", "Loom" with "5.1" or "v5": not found |
+| Cosmic Loom Consolidated v0.1, v0.3; Narrative Overview v0.3 | located | still LOCATED, not read | Not needed for the v0.4/v0.5 comparison; read only if a later question depends on them |
+
+No file in this table was moved, renamed or overwritten.

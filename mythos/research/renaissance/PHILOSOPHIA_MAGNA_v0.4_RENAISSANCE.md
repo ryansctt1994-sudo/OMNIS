@@ -103,3 +103,9 @@ Working proposals. Each is PROPOSED and needs a test or the steward's direction 
 - research/opus-geminum/OPUS_CONCORDANCE_002.md; drafts-2026-12-27/L3_ch7_rev1.md
 - canon/RECOVERED_SOURCE_MANIFEST_002.json; codex/GRAND_COSMIC_LOOM_MASTER_CODEX_2026-12-06.md; research/uploads-2026-12-11/Editio_Concordia_rev3.md
 - Drive (connector, located 27 December 2026): KNOWLEDGE_MASTER_INDEX; SOPHIA_LOGOS_RESEARCH_ATLAS_v1.0; AURORA_R009 package (zip sha256 e629cc97…); BASA_R009 package (zip sha256 9f320c08…); Cosmic Loom Consolidated v0.4 and v0.5 (not read).
+
+## Correction note (27 December 2026, append-only; §I is unchanged)
+
+Source: GCL_EDITION_COMPARISON_001.md §7.
+
+The sentence in §I that says the nine movements of the Grand Cosmic Loom "match the predecessor's list in name and order" (VERIFIED in the master codex) holds for the master codex's sequence of 6 December 2026 only. The Editio rev3 keeps three nine-movement sequences (Novem Motus, DECISION of 10 December 2026): the Latin Novem Motus, the master codex, and the Great Weaving of 18 November. Read "the nine movements" in §I as "the codex's nine movements". The v0.5 candidate (PHILOSOPHIA_MAGNA_v0.5_CANDIDATE.md) does not treat the nine as one list.
