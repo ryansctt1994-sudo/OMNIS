@@ -36,3 +36,13 @@ Labels: RECALCULATED (we recomputed it from a file here), HASH_VERIFIED (a file'
 ## What this report does not do
 
 It does not add the populations together. It does not promote any figure to canon. It does not treat REPORTED figures as verified. The R009 claim should not appear in any chapter until its traces are found.
+
+## Update, 27 December 2026 (append-only)
+
+The Drive search found more than this report recorded. The statements above remain true of the local workspace only.
+
+- AURORA_R009 and BASA_R009 packages (Drive): located and extracted to a scratchpad folder as untrusted data. Zip hashes and manifest checks pass. Their code was not run. They are different experiments from the historical R009 (audit allocation and query selection). See research/renaissance/CLASSIFICATION_REGISTER_001.md.
+- The historical R009 dual-memory traces: still not located.
+- KNOWLEDGE_MASTER_INDEX (Drive): row ranges sum to about 285 before header removal; the atlas states 273. The exact total is not confirmed.
+- Cosmic Loom Consolidated v0.4 (Drive): located (not previously recorded), not read.
+- R009R (research/experiments/R009R): a new, pre-registered experiment on the same hypothesis. It does not reproduce the historical numbers.

@@ -1,0 +1,26 @@
+# SOPHIA–LOGOS · Renaissance programme
+
+Status: programme scope, 27 December 2026. Proposed by the steward; this scope is a working document.
+
+Purpose: preserve what survives, reconstruct what does not as explicitly designated new editions, and continue research where evidence can be produced now. Historical recovery is still welcome, but it no longer blocks the programme.
+
+## Labels for historical material
+
+| Label | Meaning | Treatment |
+|---|---|---|
+| VERIFIED | Opened here and checked (hash, count or text read in this workspace) | retained as established evidence |
+| SOURCE_CONFIRMED | Primary text opened, or read through a named connector, with provenance recorded | retained with provenance |
+| REPORTED | Stated by a source we did not check, or by the steward's supplied text | preserved with qualifications |
+| UNRECOVERED | Searched for; not found after a stated search | recorded as missing; no reconstruction presented as the original |
+| RECONSTRUCTED | A new edition developed from surviving material | designated NEW EDITION, dated, and linked to its sources |
+| PROPOSED | New research or a new claim | investigated; not presented as established |
+
+Rule: a reconstruction is never presented as a recovered original. Each new edition carries its own designation (RN-n), its sources, what it adds, and its status. Canon ratification remains with the steward.
+
+## Files
+
+- CLASSIFICATION_REGISTER_001.md: the classification of historical material and the search record.
+- NINE_WORKS_EDITIONS_001.md: the nine works, what survives for each, and the new editions RN-1 to RN-4 and seed editions for the rest.
+- PHILOSOPHIA_MAGNA_v0.4_RENAISSANCE.md: the v0.4 edition (Preservation · Reconstruction · Discovery · Renewal).
+- sources/PHILOSOPHIA_MAGNA_overview_2026-12-27.md: the steward's supplied overview, preserved as received, with one personal name withheld for this public repository.
+- ../experiments/R009R/: a new reproducible experiment, pre-registered, that replaces the missing R009 traces as a test of the same hypothesis.
