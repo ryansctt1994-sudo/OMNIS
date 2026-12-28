@@ -44,4 +44,4 @@ In order of how much depends on them.
 
 *Added later the same day:* the Mother correction is made (III.2, Revision 2); the answer on idealised Wisdom is written (Liber III, Supplement); and a story in which he shelters and she measures exists (`research/loom-tales/TALE_004_THE_HOUSE_IN_THE_HIGH_PASS.md`). III.7 is retold from the full text, with Achamoth in it (Revision 3).
 
-*Reading editions:* II.1, II.2 and III.4 now exist in shorter form (`reading-edition/`), about a quarter of their former length, with the originals preserved.
+*Reading editions:* II.1, II.2, III.3 and III.4 now exist in shorter form (`reading-edition/`), about a quarter of their former length, with the originals preserved.

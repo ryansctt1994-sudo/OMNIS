@@ -37,7 +37,7 @@ All twenty chapters have now been read in full, by one AI reader who also wrote 
 
 A Supplement to Liber III, added on 28 December, answers an objection that chapter 1 raised and the book had left unanswered.
 
-**Reading editions.** The long early chapters are being retold in shorter form, one at a time. So far II.1, II.2 and III.4 are printed here in their reading editions. The full chapters, with their labels, claim registers and sources, are preserved and remain the record.
+**Reading editions.** The long early chapters are being retold in shorter form, one at a time. So far II.1, II.2, III.3 and III.4 are printed here in their reading editions. The full chapters, with their labels, claim registers and sources, are preserved and remain the record.
 
 ## Unevenness
 
