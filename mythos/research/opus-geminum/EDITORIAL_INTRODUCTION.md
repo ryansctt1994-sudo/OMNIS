@@ -37,6 +37,8 @@ All twenty chapters have now been read in full, by one AI reader who also wrote 
 
 A Supplement to Liber III, added on 28 December, answers an objection that chapter 1 raised and the book had left unanswered.
 
+**Reading editions.** The long early chapters are being retold in shorter form, one at a time. So far II.1 is printed here in its reading edition. The full chapter, with its labels, claim register and sources, is preserved and remains the record.
+
 ## Unevenness
 
 The earlier chapters run from 5,600 to 11,000 words, the later mostly from 1,000 to 3,000. The first are studies of sources; the second are essays. The difference in kind is partly intended. The difference in depth is not, and II.8, II.9 and III.8 would gain most from expansion.
