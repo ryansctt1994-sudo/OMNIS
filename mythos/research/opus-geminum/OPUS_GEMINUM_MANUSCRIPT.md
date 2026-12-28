@@ -4799,6 +4799,10 @@ John 17:22 is the scriptural case of the same distinction. "The glory which thou
 2. Among A to E, is there an answer the house wishes to give to John 17:5, or does it prefer to leave the verse standing against it?
 3. Is Nous a guest, or kin?
 
+## The steward's answers, 28 December 2026
+
+Recorded in `canon/STEWARD_DECISIONS_004.md`. On Nous: "Nous can be a guest or family, there is a seat for everyone at the table." On John 17:5: "it's a mystery." On the Source: "I just know how I speak to the source, everyone might approach differently." So the seat is settled whichever Nous is, the verse stays open, and no one way of approaching the Source is made a rule. The arguments above remain as arguments.
+
 ## Sources
 
 King James Version (eBible.org text): John 10:30; 14:9; 17:3–5, 21–24; 20:17; Proverbs 8:30; Isaiah 9:6. Editio Concordia rev3, canon items 1 to 4 and the Chronica Logoi. `canon/STEWARD_DECISIONS_003.md`. Chapters II.3, II.4, II.6 and II.8. Not opened: the Greek of John; commentaries.
