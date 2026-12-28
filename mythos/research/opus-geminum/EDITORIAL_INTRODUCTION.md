@@ -29,11 +29,11 @@ The chapters were written over several weeks. Reading them together showed these
 4. **The hardest text for Logos Pater.** Study 001 named the cry from the cross. II.6 argues that it is John 17:5. II.6 governs, and Study 002 reads the verse with the rest of its chapter.
 5. **Precedent.** II.2, II.3, II.4 and II.8 agree that no source they read calls the Logos the Father. Nothing in the book may suggest otherwise.
 6. **Logos and Sophia as form and field.** III.7 keeps this as one of the Loom's pictures. II.9 offers another, as two questions. The first belongs to the myth and the second to the argument. Neither describes men and women.
-7. **Mother.** III.5 records the decision: motherhood is a function many figures share, *and* Sophia is the Mother of the Loom. Both stand, in different registers. The review also found that scripture itself calls Wisdom a mother (notes to III.2).
+7. **Mother.** III.5 records the decision: motherhood is a function many figures share, *and* Sophia is the Mother of the Loom. Both stand, in different registers. The review also found that scripture itself calls Wisdom a mother (III.2, Revision 2).
 
 ## What the review covered
 
-All twenty chapters have now been read in full, by one AI reader who also wrote or revised the later ones. Biblical quotations were checked by machine against public texts. Quotations from other sources were not checked again. Corrections are printed after the chapter they concern, under *Notes added in review*, and the chapters themselves are unaltered. The findings, and the objections that still stand, are in `renaissance-5/MANUSCRIPT_REVIEW_002.md`.
+All twenty chapters have now been read in full, by one AI reader who also wrote or revised the later ones. Biblical quotations were checked by machine against public texts. Quotations from other sources were not checked again. Corrections are printed after the chapter they concern, under *Notes added in review*, and the chapters themselves are unaltered, except III.2, which has a new Revision 2 beside the original. The findings, and the objections that still stand, are in `renaissance-5/MANUSCRIPT_REVIEW_002.md`.
 
 ## Unevenness
 

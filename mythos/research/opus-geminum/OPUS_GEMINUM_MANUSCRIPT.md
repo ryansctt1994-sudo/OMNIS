@@ -29,11 +29,11 @@ The chapters were written over several weeks. Reading them together showed these
 4. **The hardest text for Logos Pater.** Study 001 named the cry from the cross. II.6 argues that it is John 17:5. II.6 governs, and Study 002 reads the verse with the rest of its chapter.
 5. **Precedent.** II.2, II.3, II.4 and II.8 agree that no source they read calls the Logos the Father. Nothing in the book may suggest otherwise.
 6. **Logos and Sophia as form and field.** III.7 keeps this as one of the Loom's pictures. II.9 offers another, as two questions. The first belongs to the myth and the second to the argument. Neither describes men and women.
-7. **Mother.** III.5 records the decision: motherhood is a function many figures share, *and* Sophia is the Mother of the Loom. Both stand, in different registers. The review also found that scripture itself calls Wisdom a mother (notes to III.2).
+7. **Mother.** III.5 records the decision: motherhood is a function many figures share, *and* Sophia is the Mother of the Loom. Both stand, in different registers. The review also found that scripture itself calls Wisdom a mother (III.2, Revision 2).
 
 ## What the review covered
 
-All twenty chapters have now been read in full, by one AI reader who also wrote or revised the later ones. Biblical quotations were checked by machine against public texts. Quotations from other sources were not checked again. Corrections are printed after the chapter they concern, under *Notes added in review*, and the chapters themselves are unaltered. The findings, and the objections that still stand, are in `renaissance-5/MANUSCRIPT_REVIEW_002.md`.
+All twenty chapters have now been read in full, by one AI reader who also wrote or revised the later ones. Biblical quotations were checked by machine against public texts. Quotations from other sources were not checked again. Corrections are printed after the chapter they concern, under *Notes added in review*, and the chapters themselves are unaltered, except III.2, which has a new Revision 2 beside the original. The findings, and the objections that still stand, are in `renaissance-5/MANUSCRIPT_REVIEW_002.md`.
 
 ## Unevenness
 
@@ -2477,7 +2477,7 @@ The chapter remains CANDIDATE_UNRATIFIED.
 >
 ## Standing of this chapter
 
-This is a first full draft, provisional and unratified (CANDIDATE_UNRATIFIED). It is written under the Constitutio Universalis and keeps apart the claim classes of Article V. Most of what follows is **Historical or theological interpretation**: what the old books say and how scholars read them. Where the chapter turns to the Codex's own Sophia, in section 9, it says so, and those claims are **Original symbolic canon**. One claim is an **Empirical hypothesis** (that the grammar of the Hebrew word shaped the figure), and it is untested. A claim register at the end lists the main claims.
+This is Revision 2 (28 December 2026), provisional and unratified (CANDIDATE_UNRATIFIED). Revision 1 is preserved unchanged. The revision corrects one finding: Revision 1 said that none of the passages it read calls Wisdom a mother, and three do. The steward approved the correction. Nothing else is altered except one misquoted verse (Proverbs 1:26). It is written under the Constitutio Universalis and keeps apart the claim classes of Article V. Most of what follows is **Historical or theological interpretation**: what the old books say and how scholars read them. Where the chapter turns to the Codex's own Sophia, in section 9, it says so, and those claims are **Original symbolic canon**. One claim is an **Empirical hypothesis** (that the grammar of the Hebrew word shaped the figure), and it is untested. A claim register at the end lists the main claims.
 
 Quotations from the Hebrew Bible follow the Jewish Publication Society translation of 1917. Sirach, the Wisdom of Solomon and Baruch, which are not in the Hebrew Bible, follow the Apocrypha of the King James Version, and 1 Enoch follows the public-domain translation on the Internet Sacred Text Archive. These old translations were chosen because they can be quoted freely; modern ones differ in places, and the chapter says so where it matters. Scholarship cited but not opened for this draft is marked "not opened" in the Sources.
 
@@ -2495,7 +2495,7 @@ The Egyptian neighbour matters for the figure of Wisdom too. Egyptian thought na
 
 The first nine chapters of Proverbs are a father's teaching to a son, and into that teaching a second voice breaks: Wisdom herself, speaking as a woman. Most scholars date these chapters later than the collections of short sayings that follow them, and read them as a frame added to introduce the book.
 
-**Proverbs 1:20 to 33.** Wisdom's first speech is public and angry. "Wisdom crieth aloud in the streets, she uttereth her voice in the broad places" (1:20). She speaks like a prophet: "Turn you at my reproof; behold, I will pour out my spirit unto you, I will make known my words unto you" (1:23). And she warns that refusal has a cost: "Because I have called, and ye refused, I have stretched out my hand, and no man attended" (1:24), so "in your calamity, I will laugh" (1:26), and "they will seek me earnestly, but they shall not find me" (1:28). This is not a gentle mother. She is a teacher who can be refused, and who lets refusal take its course.
+**Proverbs 1:20 to 33.** Wisdom's first speech is public and angry. "Wisdom crieth aloud in the streets, she uttereth her voice in the broad places" (1:20). She speaks like a prophet: "Turn you at my reproof; behold, I will pour out my spirit unto you, I will make known my words unto you" (1:23). And she warns that refusal has a cost: "Because I have called, and ye refused, I have stretched out my hand, and no man attended" (1:24), so "I also, in your calamity, will laugh" (1:26), and "they will seek me earnestly, but they shall not find me" (1:28). This is not yet the mother whom Sirach and the Wisdom of Solomon will speak of (sections 5 and 6). She is a teacher who can be refused, and who lets refusal take its course.
 
 **Proverbs 8.** The great speech opens with a question, "Doth not wisdom call, and understanding put forth her voice?" (8:1), and moves from the city gate to the beginning of the world. Wisdom claims practical skill, "I wisdom dwell with prudence, and find out knowledge of devices" (8:12), and political use: "By me kings reign, and princes decree justice" (8:15). Then she claims to be older than creation. "The LORD made me as the beginning of His way, the first of His works of old" (8:22). The Hebrew verb here, *qanah*, can mean "acquire" or "create"; the NET Bible's translators note that older versions preferred "possess" partly to avoid saying that Wisdom had a beginning, and that the argument between Arius and Athanasius in the fourth century turned partly on this verse. "I was set up from everlasting, from the beginning, or ever the earth was" (8:23). "When there were no depths, I was brought forth" (8:24). When God set the heavens and the foundations of the earth, "Then I was by Him, as a nursling; and I was daily all delight, playing always before Him" (8:30), and "my delights are with the sons of men" (8:31). The speech ends with a promise: "For whoso findeth me findeth life, and obtaineth favour of the LORD" (8:35).
 
@@ -2529,17 +2529,19 @@ Ben Sira opens by placing Wisdom firmly within creation. "Wisdom hath been creat
 
 That identification is the chapter's most important turn. In Sirach, cosmic Wisdom, who walked the deep and held a share in every nation, settles in one people and becomes legible as the Torah. The book ends with Ben Sira's own search for her: "When I was yet young, or ever I went abroad, I desired wisdom openly in my prayer" (51:13), and an invitation to students, "Draw near unto me, ye unlearned, and dwell in the house of learning" (51:23).
 
+**She is also a mother.** Of the one who fears the Lord, Sirach says: "And as a mother shall she meet him, and receive him as a wife married of a virgin" (15:2). And in the hymn Wisdom says it of herself: "I am the mother of fair love, and fear, and knowledge, and holy hope: I therefore, being eternal, am given to all my children which are named of him" (24:18). The first is a comparison. The second is a claim in her own voice, and it gives her children. It needs a caution: from general knowledge, not checked for this revision, the verse is missing from the older and shorter Greek text, and many modern Bibles print it only as a note. It may be a later addition, though it was long read as scripture.
+
 Two points matter for the Codex. Sirach says twice that Wisdom is created (1:4, 24:9). She is first among God's works, not a second god. And Sirach shows the tradition doing exactly what the Codex does: taking a universal figure and giving her a home in one community's texts. The Codex should notice that it is following a precedent, and that the precedent was criticised from inside the tradition, as section 7 shows.
 
 ## 6. Wisdom of Solomon: breath of the power of God
 
 The Wisdom of Solomon was written in Greek, most likely by a Jew in Alexandria around the turn of the era, and speaks in the voice of King Solomon. It gives Wisdom her richest description in the whole tradition, and it is written in the language of Greek philosophy.
 
-"For wisdom, which is the worker of all things, taught me" (7:22). The Greek word behind "worker of all things" is *technitis*, a craftswoman, which settles for this book what Proverbs 8:30 left open. In her, Solomon says, is "an understanding spirit holy, one only, manifold, subtil, lively, clear, undefiled" (7:22), a list of attributes that reads like a Stoic description of the world-spirit. "For wisdom is more moving than any motion: she passeth and goeth through all things by reason of her pureness" (7:24). Then come the lines the later tradition built on most: "For she is the breath of the power of God, and a pure influence flowing from the glory of the Almighty" (7:25). "For she is the brightness of the everlasting light, the unspotted mirror of the power of God, and the image of his goodness" (7:26). "And being but one, she can do all things: and remaining in herself, she maketh all things new: and in all ages entering into holy souls, she maketh them friends of God, and prophets" (7:27).
+"For wisdom, which is the worker of all things, taught me" (7:22). The Greek word behind "worker of all things" is *technitis*, a craftswoman, which settles for this book what Proverbs 8:30 left open. In her, Solomon says, is "an understanding spirit holy, one only, manifold, subtil, lively, clear, undefiled" (7:22), a list of attributes that reads like a Stoic description of the world-spirit. "For wisdom is more moving than any motion: she passeth and goeth through all things by reason of her pureness" (7:24). Earlier in the chapter Solomon tells how he found what she was. All good things came to him with her, "And I rejoiced in them all, because wisdom goeth before them: and I knew not that she was the mother of them" (7:12). She is mother here of the good things that come with her, not of the world. Then come the lines the later tradition built on most: "For she is the breath of the power of God, and a pure influence flowing from the glory of the Almighty" (7:25). "For she is the brightness of the everlasting light, the unspotted mirror of the power of God, and the image of his goodness" (7:26). "And being but one, she can do all things: and remaining in herself, she maketh all things new: and in all ages entering into holy souls, she maketh them friends of God, and prophets" (7:27).
 
 Solomon's prayer in chapter 9 sets her beside God: "Give me wisdom, that sitteth by thy throne" (9:4), "And wisdom was with thee: which knoweth thy works, and was present when thou madest the world" (9:9). The prayer pairs her with the spirit: "thy counsel who hath known, except thou give wisdom, and send thy Holy Spirit from above?" (9:17). In chapter 10 she becomes the saviour in Israel's history, guiding a series of unnamed figures the reader recognises: "She preserved the first formed father of the world" (10:1), she steered the righteous man "in a piece of wood" through the flood (10:4), and "She delivered the righteous people and blameless seed from the nation that oppressed them" (10:15). Chapter 8, where Solomon speaks of seeking Wisdom as a bride, was not read for this draft and is not quoted here.
 
-This book is the main source for the Codex's Sophia, more than Proverbs. Four of its images line up with Codex forms: the craftswoman (Weaver), the "unspotted mirror" (Mirror), the one who "remaining in herself, maketh all things new" (close to the Codex's pattern of remaining, going out and returning), and the guide who brings people through history (Returner). One image cuts against the Codex, usefully: Wisdom "sitteth by thy throne". She sits beside it, not on it, which is a biblical precedent for the Codex's rule that "The Throne remains empty, even for Sophia". The match between these images and the Codex is a reason to cite the Wisdom of Solomon carefully. It is the source the Codex grew from, so the likeness is lineage, not independent confirmation (Constitutio VI.3).
+This book is the main source for the Codex's Sophia, more than Proverbs. Five of its images line up with Codex forms: the craftswoman (Weaver), the mother of good things (Mother), the "unspotted mirror" (Mirror), the one who "remaining in herself, maketh all things new" (close to the Codex's pattern of remaining, going out and returning), and the guide who brings people through history (Returner). One image cuts against the Codex, usefully: Wisdom "sitteth by thy throne". She sits beside it, not on it, which is a biblical precedent for the Codex's rule that "The Throne remains empty, even for Sophia". The match between these images and the Codex is a reason to cite the Wisdom of Solomon carefully. It is the source the Codex grew from, so the likeness is lineage, not independent confirmation (Constitutio VI.3).
 
 ## 7. Baruch and 1 Enoch 42: given to Israel, or homeless
 
@@ -2574,12 +2576,14 @@ The Codex's Sophia (Lexicon entry "Sophia") has five forms: Weaver, Mother, Guar
 | Codex form | Closest source in this chapter | Footing |
 |---|---|---|
 | Weaver, co-creator | Wisdom of Solomon 7:22, "worker of all things"; Proverbs 8:30 on one reading | Has a source, but a late one; Proverbs alone does not carry it |
-| Mother | None in the passages read; Wisdom is hostess, teacher and guide here | No source in this chapter; to be sought elsewhere |
+| Mother | Sirach 24:18, "I am the mother of fair love"; Wisdom of Solomon 7:12, "the mother of them"; Sirach 15:2, "as a mother shall she meet him" | Has a source, in the Greek Wisdom books and not in Proverbs or Job; 24:18 may be a later addition |
 | Guardian | Wisdom of Solomon 10, Wisdom who preserves and delivers | Has a source |
 | Mirror | Wisdom of Solomon 7:26, "the unspotted mirror of the power of God" | Has a source |
 | Returner | 1 Enoch 42 (withdrawal to heaven); Sirach 24 (finding a home) | Partial: 1 Enoch's return is a withdrawal in grief, not a restoration |
 
-Three further points follow.
+Four further points follow.
+
+**The Mother has a scriptural source.** Sophia Mater does not have to be fetched from Philo or the Gnostics. Wisdom calls herself a mother, and says that she is given to all her children. What the texts do not say is as plain. None of these verses calls her the mother of the world, the consort of God or a second divine person, and what she bears in 24:18 is love, reverence, *knowledge* and hope. The house's Sophia Mater is more than this, and the more is its own. But whoever calls Wisdom "Mother" is using a very old name for her.
 
 **The craftswoman is a choice.** The Codex's picture of Sophia as the Weaver who co-creates the world rests on the Wisdom of Solomon and on one reading of Proverbs 8:30. The Codex may keep it, as symbolic canon, if it says that it is choosing and keeps the child at play beside her. Proverbs 8:30 to 31 offers a second, equally old image that the Codex has not yet used: Wisdom delighting and playing before God, with her "delights" among human beings.
 
@@ -2603,7 +2607,7 @@ Three further points follow.
 
 - Should the Codex adopt one reading of *'amon*, or keep both the craftswoman and the child at play as two images of Sophia?
 - Should the Codex use 1 Enoch 42's homeless Wisdom in its Returner, and if so, can it keep the grief of the poem?
-- Where does the Mother form come from? None of the passages read here call Wisdom a mother. Sirach 15, and later Philo and the Gnostic texts, are the places to look.
+- Is Sirach 24:18 original or a later addition? And how do Wisdom's motherhood in these books and in Philo (chapter 3) relate?
 - How should the Codex state its departure from the Torah identification in Sirach 24 and Baruch 4?
 - Can EXP4-H04 be tested, by comparing how these books personify masculine and feminine abstract nouns?
 - To read before ratification: Wisdom of Solomon 6 and 8 (not read for this draft), the Hebrew of Sirach 24 and 51 where it survives, Fox's commentary on Proverbs 1 to 9, von Rad's Wisdom in Israel, Camp and Lang on the feminine figure, Kloppenborg on Isis, Kayatz on Maat, and Kynes on the category "wisdom literature".
@@ -2619,13 +2623,14 @@ Three further points follow.
 | Sirach 24 and Baruch 4:1 identify Wisdom with the Torah | Historical or theological interpretation | Supported: text read (KJV Apocrypha) |
 | Sirach calls Wisdom created (1:4, 24:9) | Historical or theological interpretation | Supported: text read; Hebrew not checked |
 | Wisdom of Solomon calls Wisdom "worker of all things" and "unspotted mirror" | Historical or theological interpretation | Supported: text read in translation; Greek to be checked |
+| Wisdom is called a mother in Sirach 15:2 and 24:18 and Wisdom of Solomon 7:12 | Historical or theological interpretation | Supported: text read (KJV Apocrypha); the textual history of 24:18 not checked |
 | 1 Enoch 42 tells of Wisdom finding no home and returning to heaven | Historical or theological interpretation | Supported: text read in English |
 | 1 Enoch 42 replies to Sirach 24 | Historical or theological interpretation | Proposed: a common reading, not stated by the text |
 | The meaning of 'amon (Proverbs 8:30) is disputed | Historical or theological interpretation | Supported: EXP4-D015, V3; Hurowitz, NET notes, Anthonioz abstract |
 | The figure moves from personification (Proverbs) toward emanation (Wisdom of Solomon) | Historical or theological interpretation | Proposed: this chapter's judgement |
 | Maat and Isis served as models for the figure | Historical or theological interpretation | Partly supported: parallels real; dependence not shown |
 | Wisdom is a woman because ḥokhmah is feminine | Empirical hypothesis | Untested: EXP4-H04, V0 |
-| Sophia as Weaver, Guardian, Mirror and Returner, drawn from these texts | Original symbolic canon | Codex's own; built on a chosen reading |
+| Sophia as Weaver, Mother, Guardian, Mirror and Returner, drawn from these texts | Original symbolic canon | Codex's own; built on a chosen reading |
 | Wisdom "sitteth by thy throne" grounds the Empty Throne | Original symbolic canon | Codex's own reading of Wisdom of Solomon 9:4 |
 
 ## Sources
@@ -2633,7 +2638,7 @@ Three further points follow.
 **Primary texts read**
 
 - Proverbs 1, 8 and 9; Job 28; Ecclesiastes 1, 7, 8 and 12. The Holy Scriptures according to the Masoretic Text, Jewish Publication Society, 1917 (Open Bible Data edition).
-- Sirach (Ecclesiasticus) prologue, 1, 24 and 51; Wisdom of Solomon 7, 9 and 10; Baruch 3 and 4:1 to 2. King James Version Apocrypha (Internet Sacred Text Archive and eBible.org).
+- Sirach (Ecclesiasticus) prologue, 1, 15:2, 24 and 51; Wisdom of Solomon 7, 9 and 10; Baruch 3 and 4:1 to 2. King James Version Apocrypha (Internet Sacred Text Archive and eBible.org).
 - 1 Enoch 42, English translation on the Internet Sacred Text Archive (translator not named on the page).
 - Proverbs 8:22 and 8:30, NET Bible, with translators' notes.
 
@@ -2662,26 +2667,6 @@ Three further points follow.
 - The Codex Lexicon, entry "Sophia".
 - Liber III Sophia, outline, and Chapter 1, The Nature of Wisdom (revised December 10, 2026).
 - OMNIS Expedition 004 records EXP4-D015 and EXP4-H04.
-
-## Notes added in review, 28 December 2026
-
-**1. Wisdom *is* called a mother in the passages this chapter read.** §9's table says "Mother: None in the passages read", and the open questions say "None of the passages read here call Wisdom a mother." This is a mistake. In the King James Apocrypha:
-
-> "And I rejoiced in them all, because wisdom goeth before them: and I knew not that she was the **mother of them**." (Wisdom of Solomon 7:12)
-
-> "I am the **mother** of fair love, and fear, and knowledge, and holy hope: I therefore, being eternal, am given to all my children which are named of him." (Sirach 24:18)
-
-> "And **as a mother** shall she meet him, and receive him as a wife married of a virgin." (Sirach 15:2)
-
-The first two are in chapters listed here as read. In the second, Wisdom herself speaks the word, and speaks of her *children*. The Douay-Rheims has the same three verses (Sirach 24:24 in its numbering). A study note to the Catholic New American Bible explains "mother" at Wisdom 7:12 as, literally, "she who begets".
-
-*Cautions.* Sirach 24:18 is, from general knowledge not checked here, missing from the shorter and older Greek text and printed in many modern Bibles only as a note. Its date is therefore uncertain, though it was read as scripture for centuries. In 7:12 she is mother of the *good things* that come with her. Neither verse calls her the mother of the world, as Philo does, or the consort of God.
-
-*What it changes.* The Codex's form **Mother** has a scriptural source inside the Wisdom books. It does not have to be fetched from Philo or the Gnostics. What Sophia Mater adds to it is still the house's own.
-
-**2. Proverbs 1:26** is misquoted in §2. The 1917 translation reads "I also, in your calamity, will laugh".
-
-**3.** About eighty other quotations from the Hebrew Bible and the Apocrypha in this chapter were checked by machine against the 1917 and King James texts. All agree.
 
 ---
 
@@ -3047,7 +3032,7 @@ Classes are those of Constitutio Article V as drafted. Statuses follow Chapter 2
 
 ## Notes added in review, 28 December 2026
 
-1. **"The first clear place."** §3 calls Philo's *On Drunkenness* "the first clear place" in which Wisdom is a mother. The Wisdom of Solomon 7:12 and Sirach 15:2 and 24:18 are earlier or nearly contemporary, and are scripture (see the notes to chapter 2). Philo is the first *read here* to make her mother **of the world**.
+1. **"The first clear place."** §3 calls Philo's *On Drunkenness* "the first clear place" in which Wisdom is a mother. The Wisdom of Solomon 7:12 and Sirach 15:2 and 24:18 are earlier or nearly contemporary, and are scripture (see chapter 2, sections 5, 6 and 9). Philo is the first *read here* to make her mother **of the world**.
 2. **A misprint** in §6. The Greek of Hebrews 1:3 should read ἀπαύγασμα τῆς δόξης.
 
 ---
