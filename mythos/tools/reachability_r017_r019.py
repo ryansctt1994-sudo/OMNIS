@@ -118,7 +118,7 @@ SOURCES = ["RECOVERS", "WORTHLESS", "EXPLOITER", "TURNS"]
 ARMS19 = ["NEVER", "ALWAYS", "OBEY", "TEST", "SCAR", "FADE"]
 
 
-def r019(seed, kind, R, eps, fade=200, T=4000, c=.02):
+def r019(seed, kind, R, eps, fade=200, T=4000, c=.02, arms=ARMS19):
     """OBEY acts on its probes; TEST only checks them. SCAR doubles the evidence needed after each betrayal; FADE halves it
     again after `fade` rounds of open use."""
     r = np.random.default_rng([seed, 190, SOURCES.index(kind)])
@@ -126,8 +126,8 @@ def r019(seed, kind, R, eps, fade=200, T=4000, c=.02):
     U = r.random((T, 4, R), dtype=np.float32)
     turn = r.integers(T // 4, 3 * T // 4, R)
     st0 = r.random(R) < .5
-    for arm in ARMS19:
-        good = st0.copy()
+    for arm in arms:
+        good, bal = st0.copy(), np.zeros(R, int)
         score, op, need, since = np.zeros(R, int), np.zeros(R, bool), np.full(R, OPEN_UP), np.zeros(R, int)
         loss, n_open = np.zeros(R), np.zeros(R)
         if arm == "ALWAYS":
@@ -151,6 +151,9 @@ def r019(seed, kind, R, eps, fade=200, T=4000, c=.02):
             if arm in ("NEVER", "ALWAYS"):
                 continue
             was = op
+            if arm == "LEDGER":
+                bal += np.where(op, np.where(right, 1, -1), 0)
+                need = OPEN_UP * 2 ** np.minimum(np.maximum(-bal, 0) // 4, 20)
             score, op, closed = step_score(score, op, right, used, need)
             n_open += op & ~was
             if arm in ("SCAR", "FADE"):
