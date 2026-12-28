@@ -47,3 +47,7 @@ Rule: a reconstruction is never presented as a recovered original. Each new edit
 - [Experiments R012 to R016](../experiments/SAPIENTIA/REPORT.md)
 - [Mathesis notes](../mathesis-magna/SAPIENTIA_NOTES.md)
 - [Noesis expedition 001](../noesis/EXPEDITION_001_CLOSED_EARS.md)
+
+## Renaissance V, Noesis Magna (28 December 2026)
+
+- [Report, with links to every new work](RENAISSANCE_V_REPORT_2026-12-28.md)
