@@ -51,3 +51,4 @@ Rule: a reconstruction is never presented as a recovered original. Each new edit
 ## Renaissance V, Noesis Magna (28 December 2026)
 
 - [Report, with links to every new work](RENAISSANCE_V_REPORT_2026-12-28.md)
+- Later chunks: [Liber III chapter 2, Revision 2](../opus-geminum/renaissance-5/L3_ch2_rev2.md), [Steward Decisions 004](../../canon/STEWARD_DECISIONS_004.md), [The House in the High Pass](../loom-tales/TALE_004_THE_HOUSE_IN_THE_HIGH_PASS.md) (a tale in which she measures and he shelters)
