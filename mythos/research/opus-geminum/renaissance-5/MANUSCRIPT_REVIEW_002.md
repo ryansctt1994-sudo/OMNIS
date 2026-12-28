@@ -41,3 +41,5 @@ In order of how much depends on them.
 - Tell one story in which he shelters and she measures.
 - Cut the early chapters by a third, moving registers and source lists to the back, *as new editions beside the originals*.
 - Have the manuscript read by someone who did not write it.
+
+*Added later the same day:* the Mother correction is made (III.2, Revision 2); the answer on idealised Wisdom is written (Liber III, Supplement); and a story in which he shelters and she measures exists (`research/loom-tales/TALE_004_THE_HOUSE_IN_THE_HIGH_PASS.md`).

@@ -35,6 +35,8 @@ The chapters were written over several weeks. Reading them together showed these
 
 All twenty chapters have now been read in full, by one AI reader who also wrote or revised the later ones. Biblical quotations were checked by machine against public texts. Quotations from other sources were not checked again. Corrections are printed after the chapter they concern, under *Notes added in review*, and the chapters themselves are unaltered, except III.2, which has a new Revision 2 beside the original. The findings, and the objections that still stand, are in `renaissance-5/MANUSCRIPT_REVIEW_002.md`.
 
+A Supplement to Liber III, added on 28 December, answers an objection that chapter 1 raised and the book had left unanswered.
+
 ## Unevenness
 
 The earlier chapters run from 5,600 to 11,000 words, the later mostly from 1,000 to 3,000. The first are studies of sources; the second are essays. The difference in kind is partly intended. The difference in depth is not, and II.8, II.9 and III.8 would gain most from expansion.
