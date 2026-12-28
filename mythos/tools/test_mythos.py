@@ -1761,7 +1761,8 @@ class SapientiaSequence(unittest.TestCase):
         spec = importlib.util.spec_from_file_location("build_manuscript", d / "build_manuscript.py")
         b = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(b)
-        self.assertEqual([len(f) for _, f in b.ORDER], [10, 10])
+        self.assertEqual([sum("_ch" in x for x in f) for _, f in b.ORDER], [10, 10])
+        self.assertEqual([x for _, f in b.ORDER for x in f if "_ch" not in x], ["renaissance-5/L3_supplement_rev1.md"])
         self.assertEqual(b.build(), (d / "OPUS_GEMINUM_MANUSCRIPT.md").read_text())
 
 
