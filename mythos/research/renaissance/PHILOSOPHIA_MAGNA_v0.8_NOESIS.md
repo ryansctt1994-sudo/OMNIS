@@ -147,9 +147,17 @@ I was pleased with this and made a prediction from it, which was wrong. I said t
 
 When I looked, the reason was plain, and I am sorry not to have seen it. A rule that starts again small at every failure does not ask what kind of failure it was. A good friend forgets your birthday, gives you a wrong address, says something careless on a bad day. Each time, the rule goes back to lending pennies.
 
-**Nearly perfect protection from the deceiver is paid for by the honest and imperfect.** It is they who are kept waiting. And since almost no one is a deceiver and almost everyone is imperfect, a society that arranged its trust so that it could never be cheated would be a cold place, and its coldness would fall on people who had done nothing.
+I drew a gloomy moral from this: that perfect protection from the deceiver is paid for by the honest and imperfect, and that one must simply choose whom to fail. That was wrong too, or only half right. What had gone wrong was that the rule had *no memory for good*. After five years or after five days, three slips brought a person back to pennies.
 
-This gives content to something usually left to temperament. How trusting ought one to be? It depends on *what it would cost to be wrong about whom*. With a stranger who asks for your savings, begin with pennies. With a friend of twenty years, not to be cheated is worth less than not to have treated a slip as a treason. To be a friend is partly to have agreed to be cheatable.
+So we let it remember. What someone has given stays to their credit, up to some limit, and it is that credit which their errors draw upon. Against a stranger nothing changes, for a stranger has no credit to spend. The deceiver still gets almost nothing. And the honest friend who was served so badly before now receives very nearly all that full trust would have given them.
+
+There is a theorem behind this. If I am prepared to lose at most a certain amount to a friend who one day turns on me, then there is a least injustice I must do to friends who merely make mistakes. But that injustice shrinks *exponentially* as the amount grows. A small further readiness to be hurt buys a great deal of fairness.
+
+*Proposal.* **Being fair to those who fail us now and then takes a memory of the good they have done, and a willingness to lose what they themselves have given.** This is perhaps what an old friendship is. I am not taking a risk with what is mine. I am letting them spend what is theirs.
+
+It also gives content to something usually left to temperament. With a stranger who asks for your savings, begin with pennies. With a friend of twenty years, treating a slip as a treason is the greater error by far, and the sums agree.
+
+What credit does *not* mend is the long wait of someone who was bad for years and has truly changed. They have none. Someone must give them the first coin without its having been earned, and no rule of prudence will ever tell anyone to do it.
 
 **Three limits.** First, some trusts cannot be divided. One cannot have a tenth of an operation, or marry by degrees, or be a little pregnant. There the hard theorem holds, no method helps, and what is called for is courage, which is a virtue *because* the calculation runs out. Secondly, all this concerns relying on someone. It has nothing to say about loving them. Love given in proportion to performance is a wage. Thirdly, to forgive is not to trust. I may put down my anger today, and let the lending take as long as it takes.
 
@@ -215,7 +223,7 @@ But the shut doors are what the shape is made *against*, and it helps to know wh
 
 - keeps apart hearing, believing, acting and admitting;
 - closes what does harm or no good, without needing permission from what it closes;
-- gives trust by degrees where trust can be divided, and with courage where it cannot;
+- gives trust by degrees where trust can be divided, remembers the good, and has courage where trust cannot be divided;
 - and for each door that it closes can answer, or at least has asked, *how would I know if I were wrong?*
 
 If a shorter form is wanted: *close doors, and remember where they are.*
@@ -240,7 +248,8 @@ Given up in this version:
 - that a source once left is owed a remnant of our attention (0.7);
 - that listening more is at worst wasteful (0.7): it can be worse than deafness;
 - that a good rule of trust could be both safe and quick to forgive, if trust is all or nothing (refuted by proof);
-- that trust by degrees would serve us best with everyone (a prediction of ours; refuted by experiment).
+- that trust by degrees would serve us best with everyone (a prediction of ours; refuted by experiment);
+- that safety from deceivers must be paid for by honest friends (held for some hours, in this version; refuted by a theorem and a test).
 
 What would refute *this* version? Someone whom we should all call wise who lacks discrimination altogether: who hears all, admits all, trusts all without measure, and is not thereby a fool. Many traditions have such a figure. The holy innocent gives his coat to the thief and calls him back to take the cloak as well. I have written a treatise on selective openness, and he walks through the middle of it with every door open.
 
@@ -248,4 +257,4 @@ I can say that he has not failed to calculate, but has nothing left that anyone 
 
 ---
 
-*Where the results are:* threshold, over-listening, recovery times, the trade-off (Theorem 6), trust by degrees (Theorems 7 and 8) and the failed predictions: `research/epistemic-reachability/`. Earlier work by others on the hot stove effect, on communities that communicate less, and on repeated-game trust is credited there. Luke 16:10 is from the King James Version. The five cases of the prologue are invented.
+*Where the results are:* threshold, over-listening, recovery times, the trade-off (Theorem 6), trust by degrees (Theorems 7 to 9), the failed predictions of R021 and the test of credit in R022: `research/epistemic-reachability/`. Earlier work by others on the hot stove effect, on communities that communicate less, and on repeated-game trust is credited there. Luke 16:10 is from the King James Version. The five cases of the prologue are invented.

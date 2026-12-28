@@ -1693,6 +1693,15 @@ class ReachabilitySequence(unittest.TestCase):
         for k, v in m.play("RIGHT70", m.SEED).items():
             self.assertAlmostEqual(float(v[0].mean()), d[k], places=6)
 
+    def test_credit(self):
+        import reachability_credit as c, reachability_r022 as m
+        for q, K in ((.7, 2), (.7, 4), (.9, 3), (.6, 3)):
+            self.assertLessEqual(c.lower(q, K), c.best_rate(q, K)[1])
+        d = json.loads((self.OUT / "results_r022.json").read_text())
+        self.assertEqual([v["supported"] for v in d["predictions"].values()], [True] * 5)
+        for k, v in m.play("RIGHT70").items():
+            self.assertAlmostEqual(float(v[0].mean()), d["mean_total_payoff"]["RIGHT70"][k], places=6)
+
     def test_ledger_bound(self):
         import math
         for n, h in json.loads((self.OUT / "worst_case.json").read_text()).items():
@@ -1700,7 +1709,7 @@ class ReachabilitySequence(unittest.TestCase):
                 self.assertLessEqual(h if isinstance(h, (int, float)) else h["exact"], 4 * math.log2(int(n) / 3 + 1) + 4)
 
     def test_lean_files_have_no_gaps(self):
-        for f in ("Reachability.lean", "Tradeoff.lean"):
+        for f in ("Reachability.lean", "Tradeoff.lean", "Credit.lean"):
             t = (self.ROOT / "research/mathesis-magna" / f).read_text()
             self.assertNotIn("sorry", t)
             self.assertNotIn("\naxiom ", t)

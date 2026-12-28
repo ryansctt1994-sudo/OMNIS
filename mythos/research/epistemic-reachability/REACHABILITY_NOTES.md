@@ -91,8 +91,35 @@ Compare all-or-nothing trust at n = 4,000: 43 rounds to return would allow 90 be
 
 The assumptions carry real weight. Stakes must be divisible. Small stakes must be answered by the same source that answers large ones; a deceiver who behaves well at small stakes is allowed for, and is what the theorem beats. A right answer must be worth as much as a wrong one costs; if a right one gains g and a wrong one costs h, the purse grows by 1+g/2h each time and return is slower. And some stakes cannot be halved. One cannot marry someone by a sixteenth.
 
+**Theorem 9 (what it costs to be fair to a friend).** Let a friend be right with chance q > ½, independently each time, and write r = (1−q)/q. Call a rule *K-safe* if, whatever the source does, the running total never falls more than K below its best point so far. Then for every K-safe rule the long-run shortfall per round, compared with full trust, is at least
+
+> (2q−1)·A/(1+A), where A = r^K·(1−r)/ln(1/r).
+
+And the rule "stake half the credit, at most 1; keep up to K of credit" has a shortfall of order r^K when q > 0.631; for smaller q the share staked at low credit must be less than half.
+
+*So each further unit of loss one is willing to bear from a friend who turns divides by about q/(1−q) the injustice done to a friend who merely errs.*
+
+*Proof of the bound.* Let W be K minus the present fall. K-safety forces the stake s ≤ min(1, W), since the next answer may be wrong; and W moves to min(K, W+s) or W−s. Watch φ(W) = r^W, which lies between 0 and 1. Put g(s) = 1 − q r^s − (1−q) r^(−s). This is concave with g(0) = g(1) = 0, and its slope at 1 is −(2q−1) ln(1/r), so 0 ≤ g(s) ≤ (2q−1) ln(1/r)·(1−s). In one round φ changes on average by −r^W g(s), plus what is gained when W is cut off at K. If O is the amount cut off, that gain is q·r^K(1 − r^O) on average, and at least q·r^K(1−r)·O because 1−r^O is concave in O. Both φ and W stay bounded, so over a long run their average changes vanish. From W: (2q−1)·E[s] = q·E[O]. From φ: E[r^W g(s)] is the average gain, so (2q−1) ln(1/r)·E[1−s] ≥ r^K(1−r)(2q−1)·E[s]. With ρ = (2q−1)E[1−s] this says ρ ≥ A·((2q−1) − ρ). ∎
+
+*For the rule (outline).* At low credit, half-staking makes the logarithm of the credit grow on average exactly when q ln 1.5 > (1−q) ln 2, that is q > 0.631, so each visit below 2 is short on average. From the top, the chance of falling below 2 before returning to the top is of order r^K, by the same φ. The time below 2, which is all the shortfall there is, is therefore of order r^K.
+
+*Exact values.* Dynamic programming on a grid of sixteenths, with credit never below one sixteenth, gives the least possible shortfall per round. (The small floor is a gift the theorem does not allow, so the comparison is approximate.)
+
+| friend right | K | least shortfall | r^K | this rule | proved floor |
+|---|---|---|---|---|---|
+| 70% | 2 | 0.148 | 0.184 | 0.191 | 0.044 |
+| 70% | 4 | 0.0376 | 0.0337 | 0.0565 | 0.0089 |
+| 70% | 8 | 0.00138 | 0.00114 | 0.00214 | 0.00031 |
+| 90% | 2 | 0.0312 | 0.0123 | 0.0741 | 0.0040 |
+| 90% | 4 | 0.000401 | 0.000152 | 0.00102 | 0.00005 |
+
+**Corollary (Lean `never_more_than_the_credit`).** Under any stakes that never exceed the credit left, from any moment on a source can cost at most the credit it then has. The total loss of the purse of Theorem 8, at most 2, does not depend on K: the extra credit is money that the source itself brought in.
+
+This answers the second open question of the first draft of these notes, and overturns my guess there of "a √n law". Such laws concern a competition with the best of several experts. Here one of the two alternatives is certain (do nothing), and that makes a loss that is bounded for ever and a shortfall as small as one likes compatible. The method, an exponential function that is nearly constant under a fair game, is the standard treatment of the gambler's ruin.
+
 ## 5. What remains open
 
 - **Conjecture (costly checks).** The theorems of section 4 take learning as free. With a cost c per check, I expect silence to be forced again when the threshold in Theorem 2 fails, for *every* form of trust, and the purse to need a rate of checking near ε*.
-- **The price paid by imperfect friends.** R021 shows a purse losing half its value with an honest source that is right 70% of the time. What is the best trade between total loss to a deceiver and lost value with a friend of quality q? Known bounds for two experts suggest that the answer has the shape of a √n law. Not worked out here.
+- **An unknown friend.** The best share to stake at low credit depends on q. Is there one rule within a constant factor of best for every q > ½?
+- **Slow forgiveness.** Credit does not shorten the wait for a source long bad (R022, U5), and a source that changes every few hundred rounds is still served better by all-or-nothing trust. What is the exact trade between shortfall under change and safety against deceit?
 - **Groups with purses.** If members share one purse for a source, copies cannot inflate it. If each has their own, they can. Untested.
