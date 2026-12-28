@@ -7,7 +7,7 @@ S, A, B, R = "snapshots-2026-12-11", "drafts-2026-12-11", "drafts-2026-12-27", "
 N = H / "renaissance-5"  # notes printed after a chapter; the chapter files are never altered; a chapter revised here needs no note
 ORDER = [("De Veritate", ["renaissance-5/reading-edition/L2_ch1_reading.md", "renaissance-5/reading-edition/L2_ch2_reading.md", f"{S}/L2_ch3.md", f"{A}/L2_ch4_rev14.md", f"{B}/L2_ch5_rev1.md", f"{R}/L2_ch6_rev1.md",
                           f"{R}/L2_ch7_rev1.md", f"{B}/L2_ch8_rev1.md", f"{B}/L2_ch9_rev1.md", f"{B}/L2_ch10_rev1.md"]),
-         ("De Sapientia", [f"{S}/L3_ch1.md", "renaissance-5/L3_ch2_rev2.md"] + [f"{S}/L3_ch{n}.md" for n in range(3, 7)] + ["renaissance-5/L3_ch7_rev3.md"] + [f"{R}/L3_ch{n}_rev2.md" for n in range(8, 11)] + ["renaissance-5/L3_supplement_rev1.md"])]
+         ("De Sapientia", [f"{S}/L3_ch1.md", "renaissance-5/L3_ch2_rev2.md"] + [f"{S}/L3_ch3.md", "renaissance-5/reading-edition/L3_ch4_reading.md", f"{S}/L3_ch5.md", f"{S}/L3_ch6.md"] + ["renaissance-5/L3_ch7_rev3.md"] + [f"{R}/L3_ch{n}_rev2.md" for n in range(8, 11)] + ["renaissance-5/L3_supplement_rev1.md"])]
 
 
 def chapter(f):
