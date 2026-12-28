@@ -1,0 +1,2 @@
+1. **"The first clear place."** §3 calls Philo's *On Drunkenness* "the first clear place" in which Wisdom is a mother. The Wisdom of Solomon 7:12 and Sirach 15:2 and 24:18 are earlier or nearly contemporary, and are scripture (see chapter 2, sections 5, 6 and 9). Philo is the first *read here* to make her mother **of the world**.
+2. **A misprint** in §6. The Greek of Hebrews 1:3 should read ἀπαύγασμα τῆς δόξης.

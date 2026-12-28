@@ -1,0 +1,1 @@
+**A distinction that chapter 7 had lost (restored there in Revision 3).** §10 separates acting without a *consort* (an equal) from acting without *consent* (a higher authority), and §9 observes that the upper Sophia is healed by having part of herself cut away. Both points were blurred in Revision 2 of chapter 7. This chapter governs.

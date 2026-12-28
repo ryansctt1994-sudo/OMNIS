@@ -1,0 +1,134 @@
+[
+ {
+  "key": "L2_plan",
+  "doc": "7CwUZv9vkUmjY6tibtWktd",
+  "rev": 20,
+  "title": "Liber II De Veritate: Logos and Christos source recovery and plan",
+  "words": 4975,
+  "claim_rows": 0,
+  "xml_sha256": "9802220553449966044b7881735942ba43b0b4eaec94de78cf0175589708568d",
+  "md_sha256": "8d6e76cb00df63e951b4974959316ae1b52f6d9dd3da82d361d4ecf3dc77fc0b",
+  "md_bytes": 29294
+ },
+ {
+  "key": "L2_ch1",
+  "doc": "HYK9rxLfrAFh1BRDJynK8z",
+  "rev": 53,
+  "title": "Liber II De Veritate, Chapter 1: The Nature of Logos and of Truth",
+  "words": 8977,
+  "claim_rows": 26,
+  "xml_sha256": "ce406efc80bfc2ab8546905ec760254d27f1f252c219495dfbce4974b579babd",
+  "md_sha256": "a3a917e47aad17c17af0f25a8a1ff5ee929cc6a5ba70dcbdc98c1c00a8b6d78e",
+  "md_bytes": 53412
+ },
+ {
+  "key": "L2_ch2",
+  "doc": "G2gyQbpVD1jS8eiv3cL4ab",
+  "rev": 34,
+  "title": "Liber II De Veritate, Chapter 2: The Divine Word in Hebrew Scripture and Sacred Speech",
+  "words": 9829,
+  "claim_rows": 59,
+  "xml_sha256": "7212f3925bc0c259e57f2c00ce81686a844e6c51ccbf78d43cf4f2c3f74ef921",
+  "md_sha256": "f98bff601975b9133e92130d691ee7acf59b143c9949a9f0ac66c30369067df9",
+  "md_bytes": 57307
+ },
+ {
+  "key": "L2_ch3",
+  "doc": "GE5KMRRpNiHapgi3X71NsK",
+  "rev": 16,
+  "title": "Liber II, Chapter 3: Reason and Cosmic Order in Greek Philosophy",
+  "words": 7142,
+  "claim_rows": 19,
+  "xml_sha256": "82fbf92384113622a18a8c4d12300505e170ee175c29a40d2434e695fa4e2f53",
+  "md_sha256": "74a56cdb711eba00f98cabe77a3e9661ad017e5bee6ca9463b8fa9babf07c7b4",
+  "md_bytes": 42186
+ },
+ {
+  "key": "L3_plan",
+  "doc": "3zDZut8r88CqfQXG9zZV6U",
+  "rev": 1,
+  "title": "Liber III De Sapientia: reconciled chapter plan",
+  "words": 1453,
+  "claim_rows": 0,
+  "xml_sha256": "9f1c4a8922fd50e9bb210b3d2b277268b98ce2b5ea18f906609c8ecaa82f3d96",
+  "md_sha256": "36105735e5f294f47527ff53209158be746544cb868ccbc3d8d2571bcdf3e052",
+  "md_bytes": 8681
+ },
+ {
+  "key": "L3_outline",
+  "doc": "QeKrZda6JaXNLvzsaWHhXT",
+  "rev": 8,
+  "title": "Liber III Sophia: detailed outline",
+  "words": 2817,
+  "claim_rows": 0,
+  "xml_sha256": "246d25badaf88c53425c9de1f58ffc88ca6d8ef6e4451bc98e25c7f7c2fb02a0",
+  "md_sha256": "ec77d4ed6c89db2a9575ca9032c9dd5672ff47ce0ff1d9bdca61b31de8dbf585",
+  "md_bytes": 17289
+ },
+ {
+  "key": "L3_ch1",
+  "doc": "QNZnhnQEGGGayZbe63A2hq",
+  "rev": 22,
+  "title": "Liber III Sophia, Chapter 1: The Nature of Wisdom",
+  "words": 7743,
+  "claim_rows": 16,
+  "xml_sha256": "cb97be830b85785d936b9b24f58cfe56b0c8594231f7221c94efc647aa9db8ae",
+  "md_sha256": "e590311b9609d17fe3332eff5e74397b45cbfdecf51a0d2734025e855a773bb6",
+  "md_bytes": 45951
+ },
+ {
+  "key": "L3_ch2",
+  "doc": "Kj6R1RfaCGhsLfT1v6p7KB",
+  "rev": 11,
+  "title": "Liber III Sophia, Chapter 2: The Hebrew Wisdom Tradition",
+  "words": 5628,
+  "claim_rows": 15,
+  "xml_sha256": "360386cf5d2ff9ee0b3ff6bd0e57cf445c7dfd8bc15d34666308d7d11ee8aeed",
+  "md_sha256": "a8c47bd833c5b538e50b3e5aa2e0271a80e26766877e0c07f162c1d092519952",
+  "md_bytes": 32474
+ },
+ {
+  "key": "L3_ch3",
+  "doc": "DGvqCdcnMmJSFEG1br1P2u",
+  "rev": 18,
+  "title": "Liber III Sophia, Chapter 3: Wisdom Becomes Word: Philo, Paul and John",
+  "words": 10203,
+  "claim_rows": 28,
+  "xml_sha256": "a8a2574726d0bc2318ea92a5ca07a447778e936dca111cf7387add35a89b2fdd",
+  "md_sha256": "f072bca3cc0970801d0d5e33bda427d9ffc1f78f0719c28b309ee8c26b7ed570",
+  "md_bytes": 59758
+ },
+ {
+  "key": "L3_ch4",
+  "doc": "2PVLtiuxc2gdjuJMMn9rQZ",
+  "rev": 32,
+  "title": "Liber III Sophia, Chapter 4: The Gnostic Sophia: Fall, Achamoth and Restoration",
+  "words": 10960,
+  "claim_rows": 31,
+  "xml_sha256": "d0f7c51fe7422a3f1f297cba5de458defd02095f3da61cc173591472034b40f8",
+  "md_sha256": "ab5ba81c42caad39a1177f511e797a9a661bea83f6ce9dbccbf92162b612100c",
+  "md_bytes": 65036
+ },
+ {
+  "key": "L3_ch5",
+  "doc": "1TPibBQvZP3QNRo3ZNgPg4",
+  "rev": 17,
+  "title": "Liber III \u00b7 Chapter 5 \u00b7 Sophia and the Holy Spirit",
+  "words": 6937,
+  "claim_rows": 20,
+  "xml_sha256": "27627b24758ec2135dda482a3359a5eed6c82bf7592f59ce69961ac429e2718f",
+  "md_sha256": "0102a4ec75f9aee56f14d439f3341ef5b6b7e185da77ab352b7fcfbf110b3218",
+  "md_bytes": 42088
+ },
+ {
+  "key": "L3_ch6",
+  "doc": "X9pyi3CpLqt95th76AhWJo",
+  "rev": 17,
+  "title": "Liber III \u00b7 Chapter 6 \u00b7 The Faces of Sophia: Resemblance Without Identity",
+  "words": 6876,
+  "claim_rows": 36,
+  "xml_sha256": "2b3ff29204ff895d21a46eeadd7df6c160dd48d2c7525582aafcd8d56f30823e",
+  "md_sha256": "501dfee3d8d6f8f2405eeb6892b3efa1653a5218d80e0f383d6003083084ff0f",
+  "md_bytes": 42476
+ }
+]

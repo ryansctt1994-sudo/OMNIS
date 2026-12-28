@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Map of Cosmologies</title>
+<meta name="claude:search" content="A map of how twelve traditions say the world began: Babylonian, Hebrew, Greek, Egyptian, Vedic, Puranic, Norse, Chinese, Finnish, K'iche' Maya, Māori and Haudenosaunee, against eight creation motifs: primordial waters, the cosmic egg, a body that becomes the world, sky parted from earth, the world tree, the earth-diver, churning and creation by word. Each mark opens the passage it rests on, with its source and whether it was read. Compare any two traditions and weigh inheritance, contact and convergence as explanations for what they share.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.wrap{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}
+.main{padding:20px max(3vw,16px) 32px;border-right:1px solid var(--rule);display:flex;flex-direction:column;gap:14px;min-width:0}
+.side{padding:22px max(3vw,16px) 32px;background:var(--panel);display:flex;flex-direction:column;gap:12px}
+.side p,.main p{margin:0}
+.readout{color:var(--soft);font-size:15px}
+.big{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(26px,3.2vw,36px);line-height:1.1}
+.scroll{overflow-x:auto}
+table.mgrid{border-collapse:collapse;font-size:14px;min-width:640px;width:100%}
+.mgrid th,.mgrid td{border-top:1px solid var(--rule);padding:0;text-align:center}
+.mgrid thead th{font-weight:600;color:var(--soft);font-size:12.5px;padding:6px 4px;vertical-align:bottom;line-height:1.2}
+.mgrid tbody th{text-align:left;font-weight:600;padding:6px 10px 6px 0;white-space:nowrap}
+.mgrid tbody th span{display:block;font-weight:400;color:var(--soft);font-size:12.5px}
+.mgrid button{all:unset;cursor:pointer;display:grid;place-items:center;width:100%;min-height:40px;border-radius:6px}
+.mgrid button:focus-visible{outline:2px solid var(--brass)}
+.mgrid button[aria-pressed="true"]{background:color-mix(in srgb,var(--brass) 22%,transparent)}
+.mk{width:16px;height:16px;border-radius:50%;border:2px solid var(--tr)}
+.mk.read{background:var(--tr)}
+.key{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--soft);align-items:center}
+.key .mk{display:inline-block;vertical-align:middle;margin-right:6px}
+.ctl{display:grid;gap:4px}.ctl label{font-size:14px;color:var(--soft)}
+.poss{list-style:none;padding:0;margin:0}
+.poss li{display:grid;grid-template-columns:14px minmax(0,1fr);gap:10px;padding:8px 0;border-top:1px solid var(--rule)}
+.poss .dot{margin-top:7px}.poss b{font-weight:600}.poss span.s{display:block;color:var(--soft);font-size:13px}
+.seat{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;align-items:center;border:1px dashed var(--rule);border-radius:12px;padding:10px 12px}
+.seat p{font-size:14px;color:var(--soft)}.seat b{color:var(--ink)}
+.bars{display:grid;gap:6px}
+.bar{display:grid;grid-template-columns:minmax(110px,30%) minmax(0,1fr) 40px;gap:8px;align-items:center;font-size:14px}
+.bar i{display:block;height:12px;border-radius:6px;background:var(--in)}
+.bar em{font-style:normal;color:var(--soft);text-align:right;font-variant-numeric:tabular-nums}
+blockquote{margin:0;padding:10px 14px;border-left:3px solid var(--tr);background:var(--deep);border-radius:0 8px 8px 0}
+@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}.main{border-right:0}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>Map of Cosmologies</h1>
+    <p>How twelve traditions say the world began, read motif by motif from their own texts. A shared motif is a parallel, not proof of a shared origin: the right-hand panel weighs the explanations.</p>
+  </div>
+  <nav><a class="btn" href="index.html">Atlas</a><a class="btn" href="lab.html">Laboratory</a><a class="btn" href="mysteries.html">Mysteries</a><a class="btn" href="frontier.html">Frontier</a><a class="btn" href="bestiary.html">Bestiary</a><a class="btn" href="codex.html">Codex</a><a class="btn" href="museum.html">Museum</a></nav>
+</header>
+<div class="wrap">
+  <div class="main">
+    <div class="key"><span><span class="mk read"></span>Passage read this expedition (V3)</span><span><span class="mk"></span>Cited, not yet opened (V1)</span><span>Select a mark to see the passage.</span></div>
+    <div class="scroll"><table class="mgrid" id="grid"></table></div>
+    <div id="cell" aria-live="polite"></div>
+  </div>
+  <div class="side">
+    <h2>What do they share?</h2>
+    <div class="ctl"><label for="pick">Compare one tradition with the others</label><select id="pick"></select></div>
+    <div class="bars" id="bars"></div>
+    <p class="readout" id="pickread"></p>
+    <h3>Why would motifs recur?</h3>
+    <ul class="poss" id="explain"></ul>
+    <p class="readout"><b>What would decide it:</b> motifs differ in how much they prove. Sky above earth and water around land are what anyone sees, so sharing them proves little. An arbitrary detail, such as a muskrat diving for mud or a mountain used as a churning rod, is unlikely to be invented twice; if it maps as a continuous region, that points to contact or inheritance. That test needs a large, systematic motif index, not the twelve famous texts here.</p>
+    <p class="readout"><b>Limits of this map.</b> Twelve traditions chosen for well-known texts are not a sample of the world, so counts here cannot measure how common a motif is. Absence of a mark means only that it is not recorded here. Several traditions are known through late or outside writers (the Pangu accounts are from the 3rd century CE; the Haudenosaunee account was written down by Hewitt in 1903).</p>
+    <div class="seat" data-seat></div>
+    <p class="readout">Atlas: <a href="index.html#world-tree">The world tree</a> · <a href="index.html#tiamat">Tiamat</a> · <a href="index.html#chaoskampf">Storm god against the sea serpent</a> · <a href="index.html#cosmic-hunt">The Cosmic Hunt</a></p>
+  </div>
+</div>
+<footer class="foot">Lanes as in the Atlas. What each text says is tradition (ochre). Why texts share motifs is interpretation (blue). The data is <code>kb/sources/cosmologies.py</code>; levels: V3 read in the named edition during Expedition 004, V1 cited from general knowledge and not yet opened. The empty seat is the Empty Throne, a LUX ORDO house symbol, used here only as a design rule.</footer>
+
+<script src="kb.js"></script>
+<script>
+{
+const D = window.OMNIS_COSMOLOGIES, $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+const SEAT = `<svg viewBox="0 0 56 56" width="56" height="56" aria-hidden="true"><path d="M16 10v36M40 10v36M16 30h24M16 12c4-4 20-4 24 0M12 46h32" fill="none" stroke="var(--brass)" stroke-width="2.4" stroke-linecap="round"/><path d="M19 15h18v13H19z" fill="none" stroke="var(--rule)" stroke-dasharray="3 3"/></svg><p><b>The seat of the verdict is empty.</b> No explanation of the shared motifs is enthroned here until the evidence decides.</p>`;
+document.querySelectorAll("[data-seat]").forEach(el => el.innerHTML = SEAT);
+const has = (cu, m) => cu.cells.find(c => c.motif === m);
+let head = `<thead><tr><th scope="col"><span class="readout">Tradition</span></th>${D.motifs.map(m => `<th scope="col" title="${esc(m.gloss)}">${esc(m.name)}</th>`).join("")}</tr></thead><tbody>`;
+for (const cu of D.cultures) {
+  head += `<tr><th scope="row">${esc(cu.name)}<span>${esc(cu.text)}</span></th>`;
+  for (const m of D.motifs) {
+    const c = has(cu, m.id);
+    head += `<td>${c ? `<button type="button" data-c="${cu.id}" data-m="${m.id}" aria-pressed="false" aria-label="${esc(cu.name)}: ${esc(m.name)}, ${c.v === "V3" ? "read" : "not yet opened"}"><span class="mk${c.v === "V3" ? " read" : ""}"></span></button>` : ""}</td>`;
+  }
+  head += "</tr>";
+}
+$("grid").innerHTML = head + "</tbody>";
+function show(cid, mid) {
+  const cu = D.cultures.find(c => c.id === cid), m = D.motifs.find(x => x.id === mid), c = has(cu, mid);
+  document.querySelectorAll(".mgrid button").forEach(b => b.setAttribute("aria-pressed", b.dataset.c === cid && b.dataset.m === mid ? "true" : "false"));
+  $("cell").innerHTML = `<p class="big">${esc(cu.name)}: ${esc(m.name)}</p><p class="readout">${esc(m.gloss)}</p><blockquote>${esc(c.says)}</blockquote>
+    <p class="readout"><span class="dot l-tradition" style="display:inline-block;margin-right:6px"></span>Tradition · ${c.v} · ${esc(c.src)}${c.url ? ` · <a href="${esc(c.url)}" rel="noopener" target="_blank">open the edition read</a>` : " · not yet opened"}</p>`;
+}
+$("grid").addEventListener("click", e => { const b = e.target.closest("button[data-c]"); if (b) show(b.dataset.c, b.dataset.m); });
+$("pick").innerHTML = D.cultures.map(c => `<option value="${c.id}">${esc(c.name)}</option>`).join("");
+function compare() {
+  const me = D.cultures.find(c => c.id === $("pick").value), mine = new Set(me.cells.map(c => c.motif));
+  const rows = D.cultures.filter(c => c !== me).map(c => { const theirs = new Set(c.cells.map(x => x.motif)), both = [...mine].filter(x => theirs.has(x)), any = new Set([...mine, ...theirs]);
+    return {c, both, j: both.length / any.size}; }).sort((a, b) => b.j - a.j || a.c.name.localeCompare(b.c.name));
+  $("bars").innerHTML = rows.map(r => `<div class="bar"><span>${esc(r.c.name)}</span><i style="width:${(r.j * 100).toFixed(0)}%" title="${esc(r.both.map(x => D.motifs.find(m => m.id === x).name).join(", ") || "none")}"></i><em>${(r.j * 100).toFixed(0)}%</em></div>`).join("");
+  const top = rows[0];
+  $("pickread").textContent = `Overlap is the motifs both carry, out of all the motifs either carries. ${me.name} shares most with ${top.c.name} (${top.both.map(x => D.motifs.find(m => m.id === x).name.toLowerCase()).join(", ")}). Read the shared motifs, not the bar: a shared sky above the earth is weaker evidence of a link than one shared arbitrary detail.`;
+}
+$("pick").addEventListener("input", compare);
+$("explain").innerHTML = D.explanations.map(x => `<li><span class="dot l-${x.lane}"></span><span><b>${esc(x.name)}.</b> ${esc(x.says)} <span class="s">${esc(x.src)} · ${x.v}${x.url ? ` · <a href="${esc(x.url)}" rel="noopener" target="_blank">source</a>` : ""}</span></span></li>`).join("");
+$("pick").value = "norse"; compare(); show("norse", "body");
+}
+</script>
+</body>
+</html>

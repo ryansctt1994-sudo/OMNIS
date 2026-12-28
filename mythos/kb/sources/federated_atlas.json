@@ -1,0 +1,398 @@
+{
+ "meta": {
+  "built_by": "tools/federated_atlas.py",
+  "source": "research/uploads-2026-12-09/OMNIS_005_staging.zip -> Inputs/OMNIS_checkpoint_004.zip",
+  "staging_manifest": {
+   "checkpoint": "005",
+   "status": "staging_only",
+   "baseline": "004",
+   "canonical_changes": 0,
+   "approval": "pending"
+  },
+  "rule": "A comparison, not an import. No grade is changed here; checkpoint 005 is staging only."
+ },
+ "checkpoint_004": {
+  "records": 257,
+  "by_namespace": {
+   "AN": 5,
+   "AT": 27,
+   "OMN": 225
+  },
+  "independent_audit_v": {
+   "V0": 3,
+   "V1": 5,
+   "V2": 19,
+   "V3": 51,
+   "V4": 23,
+   "V5": 2,
+   "unaudited": 154
+  },
+  "original_labels_OMN": {
+   "core corroborated": 77,
+   "partially corroborated": 46,
+   "research candidate": 102
+  }
+ },
+ "creature_audit_vs_kb": {
+  "kb_audit_records": 103,
+  "all_in_checkpoint_004": true,
+  "grade_or_name_mismatches": [],
+  "unaudited_OMN": 122,
+  "unaudited_OMN_ids": [
+   "OMN-00007",
+   "OMN-00008",
+   "OMN-00010",
+   "OMN-00012",
+   "OMN-00013",
+   "OMN-00014",
+   "OMN-00015",
+   "OMN-00016",
+   "OMN-00019",
+   "OMN-00021",
+   "OMN-00027",
+   "OMN-00029",
+   "OMN-00031",
+   "OMN-00032",
+   "OMN-00033",
+   "OMN-00034",
+   "OMN-00035",
+   "OMN-00036",
+   "OMN-00037",
+   "OMN-00038",
+   "OMN-00039",
+   "OMN-00040",
+   "OMN-00044",
+   "OMN-00047",
+   "OMN-00048",
+   "OMN-00049",
+   "OMN-00050",
+   "OMN-00051",
+   "OMN-00052",
+   "OMN-00053",
+   "OMN-00054",
+   "OMN-00055",
+   "OMN-00056",
+   "OMN-00057",
+   "OMN-00059",
+   "OMN-00060",
+   "OMN-00061",
+   "OMN-00062",
+   "OMN-00063",
+   "OMN-00064",
+   "OMN-00065",
+   "OMN-00066",
+   "OMN-00067",
+   "OMN-00073",
+   "OMN-00074",
+   "OMN-00075",
+   "OMN-00076",
+   "OMN-00077",
+   "OMN-00078",
+   "OMN-00079",
+   "OMN-00080",
+   "OMN-00081",
+   "OMN-00082",
+   "OMN-00083",
+   "OMN-00084",
+   "OMN-00085",
+   "OMN-00092",
+   "OMN-00093",
+   "OMN-00095",
+   "OMN-00096",
+   "OMN-00097",
+   "OMN-00098",
+   "OMN-00099",
+   "OMN-00100",
+   "OMN-00104",
+   "OMN-00105",
+   "OMN-00106",
+   "OMN-00107",
+   "OMN-00108",
+   "OMN-00109",
+   "OMN-00110",
+   "OMN-00111",
+   "OMN-00113",
+   "OMN-00114",
+   "OMN-00115",
+   "OMN-00116",
+   "OMN-00117",
+   "OMN-00118",
+   "OMN-00119",
+   "OMN-00120",
+   "OMN-00121",
+   "OMN-00123",
+   "OMN-00126",
+   "OMN-00127",
+   "OMN-00128",
+   "OMN-00129",
+   "OMN-00130",
+   "OMN-00131",
+   "OMN-00132",
+   "OMN-00133",
+   "OMN-00134",
+   "OMN-00135",
+   "OMN-00136",
+   "OMN-00137",
+   "OMN-00138",
+   "OMN-00140",
+   "OMN-00141",
+   "OMN-00142",
+   "OMN-00143",
+   "OMN-00144",
+   "OMN-00147",
+   "OMN-00152",
+   "OMN-00153",
+   "OMN-00154",
+   "OMN-00156",
+   "OMN-00157",
+   "OMN-00158",
+   "OMN-00159",
+   "OMN-00168",
+   "OMN-00169",
+   "OMN-00170",
+   "OMN-00171",
+   "OMN-00172",
+   "OMN-00173",
+   "OMN-00174",
+   "OMN-00175",
+   "OMN-00176",
+   "OMN-00177",
+   "OMN-00180",
+   "OMN-00181",
+   "OMN-00188",
+   "OMN-00189"
+  ]
+ },
+ "checkpoint_lineage": {
+  "checkpoint_001_entities": 193,
+  "added_after_001": [
+   "OMN-00194",
+   "OMN-00195",
+   "OMN-00196",
+   "OMN-00197",
+   "OMN-00198",
+   "OMN-00199",
+   "OMN-00200",
+   "OMN-00201",
+   "OMN-00202",
+   "OMN-00203",
+   "OMN-00204",
+   "OMN-00205",
+   "OMN-00206",
+   "OMN-00207",
+   "OMN-00208",
+   "OMN-00209",
+   "OMN-00210",
+   "OMN-00211",
+   "OMN-00212",
+   "OMN-00213",
+   "OMN-00214",
+   "OMN-00215",
+   "OMN-00216",
+   "OMN-00217",
+   "OMN-00218",
+   "OMN-00219",
+   "OMN-00220",
+   "OMN-00221",
+   "OMN-00222",
+   "OMN-00223",
+   "OMN-00224",
+   "OMN-00225"
+  ]
+ },
+ "at_branch": {
+  "in_checkpoint_004": 27,
+  "in_kb": 39,
+  "kb_only": [
+   "AT-28",
+   "AT-29",
+   "AT-30",
+   "AT-31",
+   "AT-32",
+   "AT-33",
+   "AT-34",
+   "AT-35",
+   "AT-36",
+   "AT-37",
+   "AT-38",
+   "AT-39"
+  ],
+  "checkpoint_only": []
+ },
+ "an_branch": {
+  "in_checkpoint_004": [
+   "AN-00001 Potter County Nondescript",
+   "AN-00002 Vincennes Monster (1885)",
+   "AN-00003 Dingonek",
+   "AN-00004 Orang Pendek",
+   "AN-00005 Point Pleasant Winged Figure (1966–1967)"
+  ],
+  "in_kb": 0
+ },
+ "staging_registers": {
+  "disagreement_register.csv": [
+   {
+    "claim_id": "AT-01-C3",
+    "original_grade": "V5",
+    "proposal": "split V4/V3",
+    "status": "open",
+    "resolution": "",
+    "approval": ""
+   },
+   {
+    "claim_id": "AT-11-C1",
+    "original_grade": "V5",
+    "proposal": "V4",
+    "status": "open",
+    "resolution": "",
+    "approval": ""
+   },
+   {
+    "claim_id": "AT-35-C2",
+    "original_grade": "V5",
+    "proposal": "V4",
+    "status": "open",
+    "resolution": "",
+    "approval": ""
+   },
+   {
+    "claim_id": "AT-37-C1",
+    "original_grade": "V5",
+    "proposal": "split V4/V3",
+    "status": "open",
+    "resolution": "",
+    "approval": ""
+   }
+  ],
+  "duplicate_registry.csv": [
+   {
+    "id_a": "AN-00005",
+    "id_b": "OMN-00178",
+    "entity": "Mothman",
+    "status": "proposed; baseline checked; preserve both IDs"
+   },
+   {
+    "id_a": "AN-00012",
+    "id_b": "OMN-00187",
+    "entity": "Waitoreke",
+    "status": "reported by Grok; AN export pending; preserve both IDs"
+   }
+  ],
+  "approval_register.csv": [
+   {
+    "checkpoint": "005",
+    "status": "pending",
+    "architect": "Ryan",
+    "approved_manifest_hash": "",
+    "date": ""
+   }
+  ]
+ },
+ "cryptid_codex_vs_atlas": {
+  "entries": [
+   {
+    "name": "Bigfoot",
+    "atlas_id": "OMN-00180",
+    "audit_v": null
+   },
+   {
+    "name": "Mothman",
+    "atlas_id": "OMN-00178",
+    "audit_v": "V2"
+   },
+   {
+    "name": "Piasa Bird",
+    "atlas_id": null,
+    "audit_v": null
+   },
+   {
+    "name": "Loch Ness Monster",
+    "atlas_id": "OMN-00185",
+    "audit_v": "V2"
+   },
+   {
+    "name": "Chupacabra",
+    "atlas_id": "OMN-00181",
+    "audit_v": null
+   },
+   {
+    "name": "Jersey Devil",
+    "atlas_id": "OMN-00179",
+    "audit_v": "V2"
+   },
+   {
+    "name": "Wendigo",
+    "atlas_id": "OMN-00148",
+    "audit_v": "V0"
+   },
+   {
+    "name": "Kappa",
+    "atlas_id": "OMN-00112",
+    "audit_v": "V1"
+   },
+   {
+    "name": "Thunderbird",
+    "atlas_id": "OMN-00146",
+    "audit_v": "V1"
+   },
+   {
+    "name": "Skinwalker",
+    "atlas_id": null,
+    "audit_v": null
+   },
+   {
+    "name": "Yeti",
+    "atlas_id": null,
+    "audit_v": null
+   },
+   {
+    "name": "Ogopogo",
+    "atlas_id": null,
+    "audit_v": null
+   },
+   {
+    "name": "Flatwoods Monster",
+    "atlas_id": null,
+    "audit_v": null
+   },
+   {
+    "name": "Dover Demon",
+    "atlas_id": null,
+    "audit_v": null
+   },
+   {
+    "name": "Beast of Bray Road",
+    "atlas_id": null,
+    "audit_v": null
+   },
+   {
+    "name": "Mokele-mbembe",
+    "atlas_id": "OMN-00186",
+    "audit_v": "V0"
+   },
+   {
+    "name": "Kraken",
+    "atlas_id": null,
+    "audit_v": null
+   },
+   {
+    "name": "Black Shuck",
+    "atlas_id": null,
+    "audit_v": null
+   }
+  ],
+  "in_atlas": 9,
+  "in_atlas_audited": 7,
+  "not_in_atlas": [
+   "Piasa Bird",
+   "Skinwalker",
+   "Yeti",
+   "Ogopogo",
+   "Flatwoods Monster",
+   "Dover Demon",
+   "Beast of Bray Road",
+   "Kraken",
+   "Black Shuck"
+  ]
+ }
+}

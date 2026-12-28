@@ -1,0 +1,63 @@
+
+=== APO-F01 · Does universal opportunity entail universal acceptance? ===
+[F01.1-at] EXACT-MODEL  'at least one opportunity' does not entail eventual acceptance (no bridging assumption)
+      → entailment FAILS   countermodel u·v^ω = ε·(R)^ω, i.e. refusal at every opportunity
+[F01.1-infinitely] EXACT-MODEL  'infinitely many opportunities' does not entail eventual acceptance (no bridging assumption)
+      → entailment FAILS   countermodel u·v^ω = ε·(R)^ω, i.e. refusal at every opportunity
+[F01.1-an] EXACT-MODEL  'an opportunity at every step' does not entail eventual acceptance (no bridging assumption)
+      → entailment FAILS   countermodel u·v^ω = ε·(R)^ω, i.e. refusal at every opportunity
+[F01.2] EXACT-MODEL  universal opportunity is also consistent with acceptance
+      → consistent   model ε·(A)^ω
+[F01.3] EXACT-MODEL  Bridge 1, irresistibility (every offer accepted): entailment holds, local alternatives fail
+      → holds; LA violated   LA violations at ['start']
+[F01.4] EXACT-MODEL  Bridge 2, an eventual-acceptance (liveness) constraint on admissible histories: entailment holds AND local alternatives hold
+      → holds; LA holds   the constraint is assumed, not derived from opportunity; see F04 and F08 for what it costs
+[F01.5] PROOF        Bridge 3, a deadline (acceptance forced by opportunity T+1): entailment holds, local alternatives fail at the last refusal state
+      → holds; LA violated   proof: at the last state before the deadline refusing is not admissible (FINDINGS §F01)
+      scope: instances checked: T = 0..12
+[F01.6] EXACT-ARITH  Universal opportunity with a positive acceptance chance at EVERY opportunity, p_t = 1/(t+2)², leaves permanent refusal with probability exactly 1/2
+      → P(never accept) = 1/2   partial products equal (n+2)/(2(n+1)) exactly; limit 1/2 (telescoping proof in FINDINGS)
+      scope: exact identity checked for n ∈ {1,10,100,1000,10000}; the limit is proved
+[F01.7] PROOF        With a constant chance p > 0, eventual acceptance has probability 1, yet the all-refusal history remains a possible outcome (probability 0)
+      → probability one ≠ certainty   P(refuse first n) = (1−p)^n: {10: 0.3486784401, 100: 2.6561398887587476e-05, 1000: 1.7478712517226515e-46} for p = 1/10; R^ω is still in the outcome space
+[F01.8] PROOF        General criterion (independent chances 0 < p_t < 1): P(eventual acceptance) = 1 iff Σ p_t = ∞
+      → criterion   standard infinite-product result; F01.6 is a summable case, F01.7 a divergent one
+[F01.9] PROOF        Many creatures: if each reconciles with probability 1, all (countably many) do with probability 1; if each has probability q < 1 independently, all n do with probability qⁿ → 0
+      → universal acceptance is fragile under independence   q = 9/10: {1: '9/10', 2: '81/100', 10: '3486784401/10000000000'}
+
+=== APO-F04 · Can an infinite sequence of refusals remain admissible? ===
+[F04.1] EXACT-MODEL  Open model (no constraint beyond the choice structure): permanent refusal is admissible
+      → True   R^ω is a path of the open structure
+[F04.2] PROOF        Closure theorem: if admissible histories are limit-closed (every history all of whose finite stages are admissible is admissible) and refusal is a live option at every not-yet-reconciled stage, then permanent refusal is admissible
+      → holds   proof by König's lemma / induction on prefixes (FINDINGS §F04); the paths of any finite transition system form a limit-closed set
+      scope: bounded check: all 2854 structures with ≤3 unreconciled states, R/N labels, any transitions, satisfying LA with an R option at the start: none is a counterexample
+[F04.3] EXACT-MODEL  Without limit-closure, local alternatives at every finite stage are consistent with excluding permanent refusal
+      → permanent refusal NOT admissible; every finite refusal sequence IS admissible   the eventual-acceptance (liveness) model: each prefix Rⁿ extends to Rⁿ·A·…, so refusing is open at every stage, but R^ω itself is excluded
+[F04.4] PROOF        In that model every finite refusal sequence Rⁿ is admissible
+      → holds for all n   proof: Rⁿ·A·N^ω is an admissible history for every n
+      scope: instances n = 0..14 checked
+[F04.5] BOUNDED      LA + guaranteed reconciliation + a refusal option is achievable only with a non-closed (fairness/liveness) constraint
+      → 32 structures with a Büchi constraint; 0 without   consistent with F04.2: among limit-closed structures it is impossible
+      scope: all structures with ≤2 unreconciled states, with and without the constraint, whose start state has at least one admissible history (vacuous structures excluded)
+[F04.6] PROOF        Under a deadline, permanent refusal is not admissible, but then refusal is not open at the last stage
+      → not admissible; LA fails   see F01.5
+      scope: T = 0..12
+[F04.7] PROOF        Probabilistic models: the all-refusal history is an admissible outcome of probability 0 (Σp = ∞) or of positive probability (Σp < ∞)
+      → admissible in both   F01.6 gives probability exactly 1/2; F01.7 probability 0
+[F04.8] EXACT-MODEL  A3 read as ACTUAL (the actual history reconciles) is consistent with A5 (permanent refusal possible)
+      → consistent   S5 model: actual world R·A·N^ω, accessible world R^ω
+[F04.9] PROOF        A3 read as NECESSARY (every admissible history reconciles) is inconsistent with A5
+      → inconsistent   □F A and ◇G R cannot both hold (G R entails ¬F A); checked over every S5 model built from the two history types
+
+=== APO-F08 · Which conclusions change when the semantics change? ===
+[F08.1] BOUNDED      On finite traces, local alternatives and guaranteed reconciliation are inconsistent
+      → inconsistent   every horizon is a deadline (F01.5)
+      scope: every non-empty admissible set H ⊆ {A,R}ⁿ for n = 1..4; general proof in FINDINGS
+[F08.2] EXACT-MODEL  'The creature will be reconciled', evaluated at the start, in the open branching model
+      → Peircean False; supervaluation indeterminate; Ockhamist {'refuse forever': False, 'accept at once': True, 'refuse then accept': True}   the same sentence is false, indeterminate, or history-relative depending on the semantics of 'will'
+[F08.3] EXACT-MODEL  The same sentence in the fair (eventual-acceptance) model
+      → Peircean True; supervaluation true   determinately true once the liveness constraint is assumed
+[F08.4] DEFINITIONAL Claims whose status changes across the semantics compared
+      → ['C2', 'C3', 'C4', 'C6']   stable wherever expressible: {'C1': 'false', 'C5': 'false'}. C1 fails in every semantics without a bridging premise; C5 is expressible only probabilistically
+
+24 results, all assertions passed. Wrote RESULTS.json

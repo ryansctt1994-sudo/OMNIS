@@ -1,0 +1,2874 @@
+{
+ "source": {
+  "title": "OMNIS Creature Atlas audit 003",
+  "folder": "research/creature-audit-003/",
+  "date": "2026-12-10",
+  "note": "Grades and corrections only, as proposals to the atlas owner. Each cited page was fetched once on 10 Dec 2026; refusals and rate limits were not worked around."
+ },
+ "summary": {
+  "records": 122,
+  "v_levels": {
+   "V0": 0,
+   "V1": 40,
+   "V2": 31,
+   "V3": 29,
+   "V4": 22,
+   "V5": 0
+  },
+  "v3_or_better": 51,
+  "unreachable_or_unreadable": 40,
+  "corrections": 82,
+  "followups_to_audit_002": 5
+ },
+ "records": [
+  {
+   "omn_id": "OMN-00007",
+   "name": "Tiamat",
+   "original_tier": "research candidate",
+   "audit_batch": "audit 003",
+   "grade": "Supported",
+   "v_level": "V4",
+   "provisional_v_before": "V1",
+   "source_quality": "museum, library or institutional page",
+   "access": "read",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "not assessed; cultural attestation only",
+   "cited_url_status": "000",
+   "note": "ORACC (read via the web fetcher; it timed out to direct requests): 'a personification of the primordial sea from which the gods were first created', mother of all the gods (Enūma Eliš I 4), Marduk's main adversary; he kills her with an arrow and 'splits her in two, creating heaven and earth from her body'. No dragon form given, matching the record",
+   "kb_node": "tiamat",
+   "corrections": []
+  },
+  {
+   "omn_id": "OMN-00008",
+   "name": "Bašmu",
+   "original_tier": "research candidate",
+   "audit_batch": "audit 003",
+   "grade": "Source unreachable",
+   "v_level": "V1",
+   "provisional_v_before": "V1",
+   "source_quality": "scholarly article or reference work",
+   "access": "unreachable",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "not assessed; cultural attestation only",
+   "cited_url_status": "403",
+   "note": "Cited Academia.edu PDF refuses automated readers",
+   "kb_node": null,
+   "corrections": [
+    {
+     "correction_id": "CA003-001",
+     "type": "access",
+     "field": "sources",
+     "problem": "",
+     "proposed_fix": "Cite an open source for bašmu (e.g. Wiggermann, Mesopotamian Protective Spirits) with page",
+     "repair_status": "proposed"
+    }
+   ]
+  },
+  {
+   "omn_id": "OMN-00010",
+   "name": "Kulullû",
+   "original_tier": "research candidate",
+   "audit_batch": "audit 003",
+   "grade": "Source unreachable",
+   "v_level": "V1",
+   "provisional_v_before": "V1",
+   "source_quality": "scholarly article or reference work",
+   "access": "unreachable",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "not assessed; cultural attestation only",
+   "cited_url_status": "403",
+   "note": "Same Academia.edu source; refuses automated readers",
+   "kb_node": null,
+   "corrections": [
+    {
+     "correction_id": "CA003-002",
+     "type": "access",
+     "field": "sources",
+     "problem": "",
+     "proposed_fix": "Cite Wiggermann directly with page, as the locator already names it",
+     "repair_status": "proposed"
+    }
+   ]
+  },
+  {
+   "omn_id": "OMN-00012",
+   "name": "Apep",
+   "original_tier": "research candidate",
+   "audit_batch": "audit 003",
+   "grade": "Supported",
+   "v_level": "V3",
+   "provisional_v_before": "V1",
+   "source_quality": "museum, library or institutional page",
+   "access": "read",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "not assessed; cultural attestation only",
+   "cited_url_status": "200",
+   "note": "Global Egyptian Museum: Re's greatest enemy, giant snake, stops the sun god's bark daily; Bremner-Rhind 'Book of Overthrowing Apophis'; spells go back to Coffin Texts. Amduat and Book of Gates not on page",
+   "kb_node": null,
+   "corrections": [
+    {
+     "correction_id": "CA003-003",
+     "type": "locator",
+     "field": "sources",
+     "problem": "",
+     "proposed_fix": "Tag Amduat and Book of Gates locators unsourced or cite them",
+     "repair_status": "proposed"
+    }
+   ]
+  },
+  {
+   "omn_id": "OMN-00013",
+   "name": "Bennu",
+   "original_tier": "research candidate",
+   "audit_batch": "audit 003",
+   "grade": "Source unreachable",
+   "v_level": "V1",
+   "provisional_v_before": "V1",
+   "source_quality": "museum, library or institutional page",
+   "access": "unreachable",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "not assessed; cultural attestation only",
+   "cited_url_status": "429",
+   "note": "Met object 570599 (benu amulet): the Met returned 429 (rate limit) to direct requests and to the web fetcher on 10 Dec",
+   "kb_node": null,
+   "corrections": [
+    {
+     "correction_id": "CA003-004",
+     "type": "access",
+     "field": "sources",
+     "problem": "",
+     "proposed_fix": "Re-check in a browser",
+     "repair_status": "proposed"
+    }
+   ]
+  },
+  {
+   "omn_id": "OMN-00014",
+   "name": "Egyptian sphinx",
+   "original_tier": "research candidate",
+   "audit_batch": "audit 003",
+   "grade": "Source unreachable",
+   "v_level": "V1",
+   "provisional_v_before": "V2",
+   "source_quality": "museum, library or institutional page",
+   "access": "unreachable",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "not assessed; cultural attestation only",
+   "cited_url_status": "429",
+   "note": "Met object 558682 (scarab with sphinx): the Met returned 429 (rate limit) to direct requests and to the web fetcher on 10 Dec",
+   "kb_node": null,
+   "corrections": [
+    {
+     "correction_id": "CA003-005",
+     "type": "access",
+     "field": "sources",
+     "problem": "",
+     "proposed_fix": "Re-check in a browser",
+     "repair_status": "proposed"
+    }
+   ]
+  },
+  {
+   "omn_id": "OMN-00015",
+   "name": "Serpopard",
+   "original_tier": "research candidate",
+   "audit_batch": "audit 003",
+   "grade": "Supported",
+   "v_level": "V3",
+   "provisional_v_before": "V2",
+   "source_quality": "museum, library or institutional page",
+   "access": "read",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "not assessed; cultural attestation only",
+   "cited_url_status": "200",
+   "note": "Egyptian Museum Cairo: two 'serpopard' on the Narmer Palette verso, 'mix of serpent and leopard'. Long neck and 4th-millennium date not stated; page itself uses the modern label",
+   "kb_node": null,
+   "corrections": []
+  },
+  {
+   "omn_id": "OMN-00016",
+   "name": "Medjed",
+   "original_tier": "research candidate",
+   "audit_batch": "audit 003",
+   "grade": "Supported; period overstated",
+   "v_level": "V3",
+   "provisional_v_before": "V2",
+   "source_quality": "scholarly article or reference work",
+   "access": "read",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "not assessed; cultural attestation only",
+   "cited_url_status": "200",
+   "note": "Arts 14(4):87 (2025): Medjed's image is found only in the 21st Dynasty (one coffin, nine papyri), eight in Spell 17 contexts, including pGreenfield; 'unknown in the funerary art of the New Kingdom and Late Period'. Conical body with human legs",
+   "kb_node": null,
+   "corrections": [
+    {
+     "correction_id": "CA003-006",
+     "type": "unsupported_detail",
+     "field": "sources",
+     "problem": "",
+     "proposed_fix": "Period: image attested 21st Dynasty only (the spell itself is New Kingdom onward); add conical-body morphology from the article",
+     "repair_status": "proposed"
+    }
+   ]
+  },
+  {
+   "omn_id": "OMN-00019",
+   "name": "Orthrus",
+   "original_tier": "partially corroborated",
+   "audit_batch": "audit 003",
+   "grade": "Supported",
+   "v_level": "V3",
+   "provisional_v_before": "",
+   "source_quality": "primary text in translation",
+   "access": "read",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "not assessed; cultural attestation only",
+   "cited_url_status": "200",
+   "note": "Theogony 293, 306-309: Orthos, Geryon's hound, slain by Heracles; first child of Echidna and Typhaon; sire of the Sphinx and Nemean lion (326-327). 'Two-headed' not in Hesiod",
+   "kb_node": null,
+   "corrections": [
+    {
+     "correction_id": "CA003-007",
+     "type": "unsupported_detail",
+     "field": "sources",
+     "problem": "",
+     "proposed_fix": "Tag two-headed morphology as later iconography, unsourced here",
+     "repair_status": "proposed"
+    }
+   ]
+  },
+  {
+   "omn_id": "OMN-00021",
+   "name": "Lernaean Hydra",
+   "original_tier": "partially corroborated",
+   "audit_batch": "audit 003",
+   "grade": "Supported",
+   "v_level": "V3",
+   "provisional_v_before": "",
+   "source_quality": "primary text in translation",
+   "access": "read",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "not assessed; cultural attestation only",
+   "cited_url_status": "200",
+   "note": "Theogony 313-318: Lernaean Hydra reared by Hera, slain by Heracles with Iolaos and Athena's counsel. Multiple heads and regrowth not in Hesiod (record says they vary)",
+   "kb_node": null,
+   "corrections": [
+    {
+     "correction_id": "CA003-008",
+     "type": "unsupported_detail",
+     "field": "sources",
+     "problem": "",
+     "proposed_fix": "Read Apollodorus 2.5.2 for heads before V4",
+     "repair_status": "proposed"
+    }
+   ]
+  },
+  {
+   "omn_id": "OMN-00027",
+   "name": "Greek sphinx",
+   "original_tier": "partially corroborated",
+   "audit_batch": "audit 003",
+   "grade": "Partly supported",
+   "v_level": "V2",
+   "provisional_v_before": "",
+   "source_quality": "primary text in translation",
+   "access": "read",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "not assessed; cultural attestation only",
+   "cited_url_status": "200",
+   "note": "Theogony 326-327: the 'destructive Sphinx, a destruction to the Kadmeians', born of Orthos and Chimaera. Winged human-headed lion and riddle not on page; cited Met bronze foot (S10) was restituted in May 2025 (CA002-017) and rate-limited here",
+   "kb_node": null,
+   "corrections": [
+    {
+     "correction_id": "CA003-009",
+     "type": "unsupported_detail",
+     "field": "sources",
+     "problem": "",
+     "proposed_fix": "Replace S10 as in CA002-017; cite a source for the riddle and morphology",
+     "repair_status": "proposed"
+    }
+   ]
+  },
+  {
+   "omn_id": "OMN-00029",
+   "name": "Cyclopes",
+   "original_tier": "partially corroborated",
+   "audit_batch": "audit 003",
+   "grade": "Supported",
+   "v_level": "V3",
+   "provisional_v_before": "",
+   "source_quality": "primary text in translation",
+   "access": "read",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "not assessed; cultural attestation only",
+   "cited_url_status": "200",
+   "note": "Theogony 139-146: Brontes, Steropes, Arges, who gave Zeus thunder and forged lightning; a single eye mid-forehead. Homer's Cyclopes (Odyssey 9) not checked",
+   "kb_node": null,
+   "corrections": []
+  },
+  {
+   "omn_id": "OMN-00031",
+   "name": "Harpies",
+   "original_tier": "partially corroborated",
+   "audit_batch": "audit 003",
+   "grade": "Supported",
+   "v_level": "V4",
+   "provisional_v_before": "",
+   "source_quality": "primary text in translation",
+   "access": "read",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "not assessed; cultural attestation only",
+   "cited_url_status": "200",
+   "note": "Theogony 265-269: daughters of Thaumas and Electra, the fair-tressed Harpies Aello and Okypete, swift-winged, accompany the wind-blasts. Record defers Phineus correctly",
+   "kb_node": null,
+   "corrections": []
+  },
+  {
+   "omn_id": "OMN-00032",
+   "name": "Ladon",
+   "original_tier": "partially corroborated",
+   "audit_batch": "audit 003",
+   "grade": "Partly supported; name not in source",
+   "v_level": "V2",
+   "provisional_v_before": "",
+   "source_quality": "primary text in translation",
+   "access": "read",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "not assessed; cultural attestation only",
+   "cited_url_status": "200",
+   "note": "Theogony 333-336: a terrible serpent, youngest of Keto and Phorkys, guards the all-golden apples. Hesiod does not name it; the 'Ladon' at line 344 is a river",
+   "kb_node": null,
+   "corrections": [
+    {
+     "correction_id": "CA003-010",
+     "type": "unsupported_detail",
+     "field": "sources",
+     "problem": "",
+     "proposed_fix": "Note Hesiod's serpent is unnamed; cite Apollonius 4.1396 or Apollodorus 2.5.11 for the name Ladon",
+     "repair_status": "proposed"
+    }
+   ]
+  },
+  {
+   "omn_id": "OMN-00033",
+   "name": "Scylla",
+   "original_tier": "research candidate",
+   "audit_batch": "audit 003",
+   "grade": "Supported",
+   "v_level": "V4",
+   "provisional_v_before": "V1",
+   "source_quality": "primary text in translation",
+   "access": "read",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "not assessed; cultural attestation only",
+   "cited_url_status": "200",
+   "note": "Odyssey 12: cave facing Erebus, yelps like a new-born whelp, twelve feet, six long necks, snatches six men. Later canine art flagged as later",
+   "kb_node": null,
+   "corrections": []
+  },
+  {
+   "omn_id": "OMN-00034",
+   "name": "Charybdis",
+   "original_tier": "research candidate",
+   "audit_batch": "audit 003",
+   "grade": "Supported",
+   "v_level": "V4",
+   "provisional_v_before": "V1",
+   "source_quality": "primary text in translation",
+   "access": "read",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "not assessed; cultural attestation only",
+   "cited_url_status": "200",
+   "note": "Odyssey 12: beneath the fig-tree cliff, sucks down and belches forth the sea thrice a day",
+   "kb_node": null,
+   "corrections": []
+  },
+  {
+   "omn_id": "OMN-00035",
+   "name": "Sirens",
+   "original_tier": "research candidate",
+   "audit_batch": "audit 003",
+   "grade": "Supported",
+   "v_level": "V3",
+   "provisional_v_before": "V1",
+   "source_quality": "primary text in translation",
+   "access": "read",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "not assessed; cultural attestation only",
+   "cited_url_status": "200",
+   "note": "Odyssey 12: two Sirens beguile sailors with song; Odysseus bound to the mast. Bird-woman art and later fish-tails not on page (record assigns them to art)",
+   "kb_node": null,
+   "corrections": []
+  },
+  {
+   "omn_id": "OMN-00036",
+   "name": "Minotaur",
+   "original_tier": "research candidate",
+   "audit_batch": "audit 003",
+   "grade": "Supported",
+   "v_level": "V3",
+   "provisional_v_before": "V1",
+   "source_quality": "primary text in translation",
+   "access": "read",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "not assessed; cultural attestation only",
+   "cited_url_status": "200",
+   "note": "Apollodorus 3.1.4: Asterius 'called the Minotaur', face of a bull, rest human, shut in Daedalus' Labyrinth; Athenian youths as fodder (3.15.8). Theseus' killing is in Epitome 1, not on this page",
+   "kb_node": null,
+   "corrections": [
+    {
+     "correction_id": "CA003-011",
+     "type": "unsupported_detail",
+     "field": "sources",
+     "problem": "",
+     "proposed_fix": "Cite Epitome 1.7-9 for Theseus",
+     "repair_status": "proposed"
+    }
+   ]
+  },
+  {
+   "omn_id": "OMN-00037",
+   "name": "Talos",
+   "original_tier": "research candidate",
+   "audit_batch": "audit 003",
+   "grade": "Supported",
+   "v_level": "V4",
+   "provisional_v_before": "V1",
+   "source_quality": "scholarly-popular compendium (Theoi)",
+   "access": "read",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "not assessed; cultural attestation only",
+   "cited_url_status": "200",
+   "note": "Theoi Talos: giant bronze automaton guarding Crete, destroyed with Medea's magic as the Argonauts landed; variant deaths (Poeas, Dioskouroi)",
+   "kb_node": null,
+   "corrections": []
+  },
+  {
+   "omn_id": "OMN-00038",
+   "name": "Empousa",
+   "original_tier": "research candidate",
+   "audit_batch": "audit 003",
+   "grade": "Supported",
+   "v_level": "V4",
+   "provisional_v_before": "V1",
+   "source_quality": "scholarly-popular compendium (Theoi)",
+   "access": "read",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "not assessed; cultural attestation only",
+   "cited_url_status": "200",
+   "note": "Theoi: Aristophanes Frogs 288 ff and Suidas: shape-changing phantom of Hekate, one bronze leg (ass's leg), fiery face",
+   "kb_node": null,
+   "corrections": []
+  },
+  {
+   "omn_id": "OMN-00039",
+   "name": "Mormo",
+   "original_tier": "research candidate",
+   "audit_batch": "audit 003",
+   "grade": "Supported",
+   "v_level": "V4",
+   "provisional_v_before": "V1",
+   "source_quality": "scholarly-popular compendium (Theoi)",
+   "access": "read",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "not assessed; cultural attestation only",
+   "cited_url_status": "200",
+   "note": "Theoi (Smith's Dictionary): Mormo, a female spectre used to frighten little children (Aristophanes Acharnians 582, Peace 474); distinct entry for Mormolyce. Theocritus locator not on page",
+   "kb_node": null,
+   "corrections": []
+  },
+  {
+   "omn_id": "OMN-00040",
+   "name": "Keres",
+   "original_tier": "research candidate",
+   "audit_batch": "audit 003",
+   "grade": "Supported",
+   "v_level": "V3",
+   "provisional_v_before": "V1",
+   "source_quality": "scholarly-popular compendium (Theoi)",
+   "access": "read",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "not assessed; cultural attestation only",
+   "cited_url_status": "200",
+   "note": "Theoi underworld index: she-daemones of violent death and disease, presiding over battlefield carnage. Shield of Heracles locator not on this index page",
+   "kb_node": null,
+   "corrections": [
+    {
+     "correction_id": "CA003-012",
+     "type": "locator",
+     "field": "sources",
+     "problem": "",
+     "proposed_fix": "Cite Theoi's Keres page or Shield 248 ff. for the locator",
+     "repair_status": "proposed"
+    }
+   ]
+  },
+  {
+   "omn_id": "OMN-00044",
+   "name": "Níðhöggr",
+   "original_tier": "partially corroborated",
+   "audit_batch": "audit 003",
+   "grade": "Supported",
+   "v_level": "V4",
+   "provisional_v_before": "",
+   "source_quality": "primary text in translation",
+   "access": "read",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "not assessed; cultural attestation only",
+   "cited_url_status": "200",
+   "note": "Wikisource Brodeur, Gylfaginning XV-XVI: gnaws the root over Niflheim from below, Ratatoskr carries words between it and the eagle, countless serpents with it in Hvergelmir; LII: 'the cursed snake tears dead men's corpses'",
+   "kb_node": null,
+   "corrections": [
+    {
+     "correction_id": "CA003-013",
+     "type": "unsupported_detail",
+     "field": "sources",
+     "problem": "",
+     "proposed_fix": "S11 is live again on 10 Dec (it failed on 7 Dec, CA002-005)",
+     "repair_status": "proposed"
+    }
+   ]
+  },
+  {
+   "omn_id": "OMN-00047",
+   "name": "Garmr",
+   "original_tier": "partially corroborated",
+   "audit_batch": "audit 003",
+   "grade": "Supported",
+   "v_level": "V4",
+   "provisional_v_before": "",
+   "source_quality": "primary text in translation",
+   "access": "read",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "not assessed; cultural attestation only",
+   "cited_url_status": "200",
+   "note": "Gylfaginning LI: 'the dog Garmr be loosed, which is bound before Gnipa's Cave: he is the greatest monster'; he and Týr slay each other. Kept distinct from Fenrir, as the record says",
+   "kb_node": null,
+   "corrections": []
+  },
+  {
+   "omn_id": "OMN-00048",
+   "name": "Draugr",
+   "original_tier": "research candidate",
+   "audit_batch": "audit 003",
+   "grade": "Name attested",
+   "v_level": "V2",
+   "provisional_v_before": "V2",
+   "source_quality": "scholarly article or reference work",
+   "access": "read",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "not assessed; cultural attestation only",
+   "cited_url_status": "200",
+   "note": "Laurin 2020 abstract: the draugr as 'the uniquely Icelandic revenant', mainly in the Íslendingasögur. Physical attacks, grave mounds and the named sagas are not in the abstract",
+   "kb_node": null,
+   "corrections": [
+    {
+     "correction_id": "CA003-014",
+     "type": "source_quality",
+     "field": "sources",
+     "problem": "",
+     "proposed_fix": "Read the article body, or cite Grettis saga ch. 32-35 directly",
+     "repair_status": "proposed"
+    }
+   ]
+  },
+  {
+   "omn_id": "OMN-00049",
+   "name": "Fáfnir",
+   "original_tier": "research candidate",
+   "audit_batch": "audit 003",
+   "grade": "Supported",
+   "v_level": "V3",
+   "provisional_v_before": "V2",
+   "source_quality": "primary text in translation",
+   "access": "read",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "not assessed; cultural attestation only",
+   "cited_url_status": "200",
+   "note": "Völsunga saga (Morris and Magnússon): ch. XIV Regin's tale of Andvari's hoard; ch. XVIII 'Of the Slaying of the Worm Fafnir'. Fáfnismál not checked",
+   "kb_node": null,
+   "corrections": []
+  },
+  {
+   "omn_id": "OMN-00050",
+   "name": "Nøkk",
+   "original_tier": "research candidate",
+   "audit_batch": "audit 003",
+   "grade": "Supported",
+   "v_level": "V4",
+   "provisional_v_before": "V2",
+   "source_quality": "museum, library or institutional page",
+   "access": "read",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "not assessed; cultural attestation only",
+   "cited_url_status": "200",
+   "note": "Store norske leksikon (Lutro): water being of lakes, wells and tarns that lures people to drown; shifts into a horse, a handsome man or a log; loses power when named; its cry warns of a drowning. Norway-specific, matching the record's caution",
+   "kb_node": null,
+   "corrections": []
+  },
+  {
+   "omn_id": "OMN-00051",
+   "name": "Banshee",
+   "original_tier": "research candidate",
+   "audit_batch": "audit 003",
+   "grade": "Supported",
+   "v_level": "V4",
+   "provisional_v_before": "V2",
+   "source_quality": "primary text in translation",
+   "access": "read",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "not assessed; cultural attestation only",
+   "cited_url_status": "200",
+   "note": "Yeats 1888, 'The Banshee': an attendant fairy that follows the old families, 'and none but them, and wails before a death'",
+   "kb_node": null,
+   "corrections": [
+    {
+     "correction_id": "CA003-015",
+     "type": "locator",
+     "field": "sources",
+     "problem": "",
+     "proposed_fix": "Locator names Dúchas; the cited source is Yeats. Align the locator",
+     "repair_status": "proposed"
+    }
+   ]
+  },
+  {
+   "omn_id": "OMN-00052",
+   "name": "Dullahan",
+   "original_tier": "research candidate",
+   "audit_batch": "audit 003",
+   "grade": "Supported",
+   "v_level": "V3",
+   "provisional_v_before": "V2",
+   "source_quality": "primary text in translation",
+   "access": "read",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "not assessed; cultural attestation only",
+   "cited_url_status": "200",
+   "note": "Yeats notes: the coach-a-bower drawn by headless horses driven by a Dullahan, a death omen, 'according to Croker'; 'these headless phantoms'. A headless rider as such is not described",
+   "kb_node": null,
+   "corrections": []
+  },
+  {
+   "omn_id": "OMN-00053",
+   "name": "Kelpie",
+   "original_tier": "research candidate",
+   "audit_batch": "audit 003",
+   "grade": "Partly supported; source draws the distinction",
+   "v_level": "V2",
+   "provisional_v_before": "V1",
+   "source_quality": "primary text in translation",
+   "access": "read",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "not assessed; cultural attestation only",
+   "cited_url_status": "200",
+   "note": "Campbell 1900: 'The Kelpie that swells torrents and devours women and children has no representative in Gaelic superstition'; distinctly separate from the Water-horse. Horse form and luring riders are not given for the kelpie",
+   "kb_node": null,
+   "corrections": [
+    {
+     "correction_id": "CA003-016",
+     "type": "unsupported_detail",
+     "field": "sources",
+     "problem": "",
+     "proposed_fix": "Record Campbell's description and his separation of kelpie from each-uisge; cite a Lowland Scots source for the horse form",
+     "repair_status": "proposed"
+    }
+   ]
+  },
+  {
+   "omn_id": "OMN-00054",
+   "name": "Each-uisge",
+   "original_tier": "research candidate",
+   "audit_batch": "audit 003",
+   "grade": "Supported",
+   "v_level": "V4",
+   "provisional_v_before": "V1",
+   "source_quality": "primary text in translation",
+   "access": "read",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "not assessed; cultural attestation only",
+   "cited_url_status": "200",
+   "note": "Campbell ch. V 'The Water-Horse (Each Uisge)': tenant of lonely freshwater lochs, horse-shaped with flowing mane, changes shape and colour, as a man known by hooves and weeds in his hair; takes a rider into Loch Frisa and devours him",
+   "kb_node": null,
+   "corrections": [
+    {
+     "correction_id": "CA003-017",
+     "type": "unsupported_detail",
+     "field": "sources",
+     "problem": "",
+     "proposed_fix": "Habitat: Campbell gives freshwater lochs; 'sea' not on page",
+     "repair_status": "proposed"
+    }
+   ]
+  },
+  {
+   "omn_id": "OMN-00055",
+   "name": "Selkie",
+   "original_tier": "research candidate",
+   "audit_batch": "audit 003",
+   "grade": "Source unreachable",
+   "v_level": "V1",
+   "provisional_v_before": "V1",
+   "source_quality": "popular, journalistic or promotional site",
+   "access": "unreachable",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "not assessed; cultural attestation only",
+   "cited_url_status": "403",
+   "note": "Orkney ferries page refuses automated readers; it is also a weak source type for a folklore claim",
+   "kb_node": null,
+   "corrections": [
+    {
+     "correction_id": "CA003-018",
+     "type": "access",
+     "field": "sources",
+     "problem": "",
+     "proposed_fix": "Cite a folklore collection (e.g. Dennison, or the Orkney Archive) for the seal-skin narratives",
+     "repair_status": "proposed"
+    }
+   ]
+  },
+  {
+   "omn_id": "OMN-00056",
+   "name": "Púca",
+   "original_tier": "research candidate",
+   "audit_batch": "audit 003",
+   "grade": "Supported",
+   "v_level": "V3",
+   "provisional_v_before": "V2",
+   "source_quality": "primary text in translation",
+   "access": "read",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "not assessed; cultural attestation only",
+   "cited_url_status": "200",
+   "note": "Yeats: the pooka is abroad on November Eve; stories 'The Piper and the Puca' and 'The Kildare Pooka' (Croker and others); classed among solitary fairies. Misleading travellers not checked",
+   "kb_node": null,
+   "corrections": []
+  },
+  {
+   "omn_id": "OMN-00057",
+   "name": "Nuckelavee",
+   "original_tier": "research candidate",
+   "audit_batch": "audit 003",
+   "grade": "Supported, popular source",
+   "v_level": "V3",
+   "provisional_v_before": "V2",
+   "source_quality": "popular, journalistic or promotional site",
+   "access": "read",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "not assessed; cultural attestation only",
+   "cited_url_status": "200",
+   "note": "The Lore Archive, retelling Dennison: skinless horseman with veins and sinews visible, sea-dwelling, blamed for blight and sick stock, shies from fresh water; notes variants (one head or two; Marwick). A popular site, not Dennison himself",
+   "kb_node": null,
+   "corrections": [
+    {
+     "correction_id": "CA003-019",
+     "type": "source_quality",
+     "field": "sources",
+     "problem": "",
+     "proposed_fix": "Cite Dennison's 'Orcadian Sketch-Book' or Scottish Antiquary 1891 directly",
+     "repair_status": "proposed"
+    }
+   ]
+  },
+  {
+   "omn_id": "OMN-00059",
+   "name": "Bonnacon",
+   "original_tier": "partially corroborated",
+   "audit_batch": "audit 003",
+   "grade": "Name and folio attested",
+   "v_level": "V2",
+   "provisional_v_before": "",
+   "source_quality": "museum, library or institutional page",
+   "access": "read",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "not assessed; cultural attestation only",
+   "cited_url_status": "200",
+   "note": "Bestiary.ca Aberdeen MS 24 index: Bonnacon 12r, as the locator says. Caustic dung and horns need the folio",
+   "kb_node": null,
+   "corrections": [
+    {
+     "correction_id": "CA003-020",
+     "type": "unsupported_detail",
+     "field": "sources",
+     "problem": "",
+     "proposed_fix": "Transcribe or cite the Aberdeen f.12r text",
+     "repair_status": "proposed"
+    }
+   ]
+  },
+  {
+   "omn_id": "OMN-00060",
+   "name": "Yale",
+   "original_tier": "partially corroborated",
+   "audit_batch": "audit 003",
+   "grade": "Name and folio attested",
+   "v_level": "V2",
+   "provisional_v_before": "",
+   "source_quality": "museum, library or institutional page",
+   "access": "read",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "not assessed; cultural attestation only",
+   "cited_url_status": "200",
+   "note": "Index: Yale 16v. Movable horns not on page",
+   "kb_node": null,
+   "corrections": [
+    {
+     "correction_id": "CA003-021",
+     "type": "unsupported_detail",
+     "field": "sources",
+     "problem": "",
+     "proposed_fix": "Cite f.16v text",
+     "repair_status": "proposed"
+    }
+   ]
+  },
+  {
+   "omn_id": "OMN-00061",
+   "name": "Leucrota",
+   "original_tier": "partially corroborated",
+   "audit_batch": "audit 003",
+   "grade": "Name and folio attested",
+   "v_level": "V2",
+   "provisional_v_before": "",
+   "source_quality": "museum, library or institutional page",
+   "access": "read",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "not assessed; cultural attestation only",
+   "cited_url_status": "200",
+   "note": "Index: Leucrota 15v. Voice and jaws not on page",
+   "kb_node": null,
+   "corrections": [
+    {
+     "correction_id": "CA003-022",
+     "type": "unsupported_detail",
+     "field": "sources",
+     "problem": "",
+     "proposed_fix": "Cite f.15v text and Pliny 8.30",
+     "repair_status": "proposed"
+    }
+   ]
+  },
+  {
+   "omn_id": "OMN-00062",
+   "name": "Monocerus",
+   "original_tier": "partially corroborated",
+   "audit_batch": "audit 003",
+   "grade": "Name and folio attested",
+   "v_level": "V2",
+   "provisional_v_before": "",
+   "source_quality": "museum, library or institutional page",
+   "access": "read",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "not assessed; cultural attestation only",
+   "cited_url_status": "200",
+   "note": "Index: Monocerus 15r, listed separately from the unicorn, which supports the record's caution",
+   "kb_node": null,
+   "corrections": []
+  },
+  {
+   "omn_id": "OMN-00063",
+   "name": "Amphisbaena",
+   "original_tier": "partially corroborated",
+   "audit_batch": "audit 003",
+   "grade": "Name and folio attested",
+   "v_level": "V2",
+   "provisional_v_before": "",
+   "source_quality": "museum, library or institutional page",
+   "access": "read",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "not assessed; cultural attestation only",
+   "cited_url_status": "200",
+   "note": "Index: Amphisbaena 68v",
+   "kb_node": null,
+   "corrections": [
+    {
+     "correction_id": "CA003-023",
+     "type": "unsupported_detail",
+     "field": "sources",
+     "problem": "",
+     "proposed_fix": "Cite f.68v text for the two heads",
+     "repair_status": "proposed"
+    }
+   ]
+  },
+  {
+   "omn_id": "OMN-00064",
+   "name": "Scitalis",
+   "original_tier": "partially corroborated",
+   "audit_batch": "audit 003",
+   "grade": "Name and folio attested",
+   "v_level": "V2",
+   "provisional_v_before": "",
+   "source_quality": "museum, library or institutional page",
+   "access": "read",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "not assessed; cultural attestation only",
+   "cited_url_status": "200",
+   "note": "Index: Scitalis 68v",
+   "kb_node": null,
+   "corrections": [
+    {
+     "correction_id": "CA003-024",
+     "type": "unsupported_detail",
+     "field": "sources",
+     "problem": "",
+     "proposed_fix": "Cite f.68v text",
+     "repair_status": "proposed"
+    }
+   ]
+  },
+  {
+   "omn_id": "OMN-00065",
+   "name": "Seps",
+   "original_tier": "partially corroborated",
+   "audit_batch": "audit 003",
+   "grade": "Name and folio attested",
+   "v_level": "V2",
+   "provisional_v_before": "",
+   "source_quality": "museum, library or institutional page",
+   "access": "read",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "not assessed; cultural attestation only",
+   "cited_url_status": "200",
+   "note": "Index: Seps 69v",
+   "kb_node": null,
+   "corrections": [
+    {
+     "correction_id": "CA003-025",
+     "type": "unsupported_detail",
+     "field": "sources",
+     "problem": "",
+     "proposed_fix": "Cite f.69v text",
+     "repair_status": "proposed"
+    }
+   ]
+  },
+  {
+   "omn_id": "OMN-00066",
+   "name": "Phoenix",
+   "original_tier": "partially corroborated",
+   "audit_batch": "audit 003",
+   "grade": "Name and folio attested",
+   "v_level": "V2",
+   "provisional_v_before": "",
+   "source_quality": "museum, library or institutional page",
+   "access": "read",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "not assessed; cultural attestation only",
+   "cited_url_status": "200",
+   "note": "Index: Phoenix 55v and 56r. The Getty page (S13) does not name the phoenix",
+   "kb_node": null,
+   "corrections": [
+    {
+     "correction_id": "CA003-026",
+     "type": "unsupported_detail",
+     "field": "sources",
+     "problem": "",
+     "proposed_fix": "Drop S13 for this record or cite the Getty page that shows it",
+     "repair_status": "proposed"
+    }
+   ]
+  },
+  {
+   "omn_id": "OMN-00067",
+   "name": "Salamander (bestiary)",
+   "original_tier": "partially corroborated",
+   "audit_batch": "audit 003",
+   "grade": "Name and folio attested",
+   "v_level": "V2",
+   "provisional_v_before": "",
+   "source_quality": "museum, library or institutional page",
+   "access": "read",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "not assessed; cultural attestation only",
+   "cited_url_status": "200",
+   "note": "Index: Salamander 70r",
+   "kb_node": null,
+   "corrections": [
+    {
+     "correction_id": "CA003-027",
+     "type": "unsupported_detail",
+     "field": "sources",
+     "problem": "",
+     "proposed_fix": "Cite f.70r text for fire resistance",
+     "repair_status": "proposed"
+    }
+   ]
+  },
+  {
+   "omn_id": "OMN-00073",
+   "name": "Dīv",
+   "original_tier": "research candidate",
+   "audit_batch": "audit 003",
+   "grade": "Source unreachable",
+   "v_level": "V1",
+   "provisional_v_before": "V1",
+   "source_quality": "scholarly article or reference work",
+   "access": "unreachable",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "not assessed; cultural attestation only",
+   "cited_url_status": "403",
+   "note": "Iranica refuses automated readers from this session",
+   "kb_node": null,
+   "corrections": [
+    {
+     "correction_id": "CA003-028",
+     "type": "access",
+     "field": "sources",
+     "problem": "",
+     "proposed_fix": "Re-check in a browser; audit 002 reached other Iranica entries through stable aliases",
+     "repair_status": "proposed"
+    }
+   ]
+  },
+  {
+   "omn_id": "OMN-00074",
+   "name": "Parī",
+   "original_tier": "research candidate",
+   "audit_batch": "audit 003",
+   "grade": "Source unreachable",
+   "v_level": "V1",
+   "provisional_v_before": "V1",
+   "source_quality": "scholarly article or reference work",
+   "access": "unreachable",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "not assessed; cultural attestation only",
+   "cited_url_status": "403",
+   "note": "Iranica refuses automated readers from this session",
+   "kb_node": null,
+   "corrections": [
+    {
+     "correction_id": "CA003-029",
+     "type": "access",
+     "field": "sources",
+     "problem": "",
+     "proposed_fix": "As OMN-00073",
+     "repair_status": "proposed"
+    }
+   ]
+  },
+  {
+   "omn_id": "OMN-00075",
+   "name": "Jinn",
+   "original_tier": "research candidate",
+   "audit_batch": "audit 003",
+   "grade": "Name attested",
+   "v_level": "V2",
+   "provisional_v_before": "V2",
+   "source_quality": "primary text in translation",
+   "access": "read",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "not assessed; cultural attestation only",
+   "cited_url_status": "200",
+   "note": "Qur'an 27:39 (Quranic Arabic Corpus, seven translations): 'a powerful one from among the jinn'. Creation from fire (15:27, 55:15) and sura 72 are the record's locators but not the cited page",
+   "kb_node": null,
+   "corrections": [
+    {
+     "correction_id": "CA003-030",
+     "type": "unsupported_detail",
+     "field": "sources",
+     "problem": "",
+     "proposed_fix": "Cite 15:27 and 55:15 pages for the fire claim; 72:11 for 'not all are evil'",
+     "repair_status": "proposed"
+    }
+   ]
+  },
+  {
+   "omn_id": "OMN-00076",
+   "name": "ʿIfrīt",
+   "original_tier": "research candidate",
+   "audit_batch": "audit 003",
+   "grade": "Supported",
+   "v_level": "V4",
+   "provisional_v_before": "V2",
+   "source_quality": "primary text in translation",
+   "access": "read",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "not assessed; cultural attestation only",
+   "cited_url_status": "200",
+   "note": "Qur'an 27:39: 'an Ifrit of the jinn' (Yusuf Ali, Mohsin Khan) offers to bring the queen's throne to Solomon before he rises",
+   "kb_node": null,
+   "corrections": []
+  },
+  {
+   "omn_id": "OMN-00077",
+   "name": "Ghūl",
+   "original_tier": "research candidate",
+   "audit_batch": "audit 003",
+   "grade": "Partly supported; late source",
+   "v_level": "V2",
+   "provisional_v_before": "V1",
+   "source_quality": "primary text in translation",
+   "access": "read",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "not assessed; cultural attestation only",
+   "cited_url_status": "200",
+   "note": "Brewer, Character Sketches (1892): Aminê, wife of Sidi Nouman in the Arabian Nights, is a ghoul who feasts on the fresh-buried dead. That is the corpse-eating convention the record itself warns against generalising; no early Arabic source on the page",
+   "kb_node": null,
+   "corrections": [
+    {
+     "correction_id": "CA003-031",
+     "type": "unsupported_detail",
+     "field": "sources",
+     "problem": "",
+     "proposed_fix": "Cite an Arabic lexicographic or adab source (e.g. al-Jāḥiẓ) for the desert ghūl",
+     "repair_status": "proposed"
+    }
+   ]
+  },
+  {
+   "omn_id": "OMN-00078",
+   "name": "Nasnās",
+   "original_tier": "research candidate",
+   "audit_batch": "audit 003",
+   "grade": "Source unreadable",
+   "v_level": "V1",
+   "provisional_v_before": "V1",
+   "source_quality": "scholarly article or reference work",
+   "access": "unreachable",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "not assessed; cultural attestation only",
+   "cited_url_status": "200",
+   "note": "Cited PDF (isamveri.org) is a scanned image with no text layer; nothing could be read",
+   "kb_node": null,
+   "corrections": [
+    {
+     "correction_id": "CA003-032",
+     "type": "access",
+     "field": "sources",
+     "problem": "",
+     "proposed_fix": "OCR the PDF or cite al-Qazwīnī's ʿAjāʾib directly with folio",
+     "repair_status": "proposed"
+    }
+   ]
+  },
+  {
+   "omn_id": "OMN-00079",
+   "name": "Rukh",
+   "original_tier": "research candidate",
+   "audit_batch": "audit 003",
+   "grade": "Supported",
+   "v_level": "V4",
+   "provisional_v_before": "V1",
+   "source_quality": "primary text in translation",
+   "access": "read",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "not assessed; cultural attestation only",
+   "cited_url_status": "200",
+   "note": "Arabian Nights (Scott/Aldine ed.): 'a bird of a monstrous size, called a roc'; white, lifts elephants to the mountain tops; carries the sewn-in narrator. Indian Ocean travel geography consistent with the Sindbad tales",
+   "kb_node": null,
+   "corrections": [
+    {
+     "correction_id": "CA003-033",
+     "type": "locator",
+     "field": "sources",
+     "problem": "",
+     "proposed_fix": "Add the tale and page as locator",
+     "repair_status": "proposed"
+    }
+   ]
+  },
+  {
+   "omn_id": "OMN-00080",
+   "name": "Bahamut",
+   "original_tier": "research candidate",
+   "audit_batch": "audit 003",
+   "grade": "Supported",
+   "v_level": "V4",
+   "provisional_v_before": "V1",
+   "source_quality": "museum, library or institutional page",
+   "access": "read",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "not assessed; cultural attestation only",
+   "cited_url_status": "200",
+   "note": "LOC 'Prodigies of Cosmology': Qazwini's ʿAjāʾib shows the earth on a bull (al-Rayyan) standing on a vast fish, Bahamut, held up by an angel",
+   "kb_node": null,
+   "corrections": []
+  },
+  {
+   "omn_id": "OMN-00081",
+   "name": "Leviathan",
+   "original_tier": "research candidate",
+   "audit_batch": "audit 003",
+   "grade": "Source unreachable",
+   "v_level": "V1",
+   "provisional_v_before": "V2",
+   "source_quality": "scholarly article or reference work",
+   "access": "unreachable",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "not assessed; cultural attestation only",
+   "cited_url_status": "000",
+   "note": "Jewish Encyclopedia mirror timed out from this session; the host is outside this session's allowed network",
+   "kb_node": null,
+   "corrections": [
+    {
+     "correction_id": "CA003-034",
+     "type": "access",
+     "field": "sources",
+     "problem": "",
+     "proposed_fix": "Retry; Job 41, Ps 74:14 and Isa 27:1 can be cited directly",
+     "repair_status": "proposed"
+    }
+   ]
+  },
+  {
+   "omn_id": "OMN-00082",
+   "name": "Behemoth",
+   "original_tier": "research candidate",
+   "audit_batch": "audit 003",
+   "grade": "Source unreachable",
+   "v_level": "V1",
+   "provisional_v_before": "V2",
+   "source_quality": "scholarly article or reference work",
+   "access": "unreachable",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "not assessed; cultural attestation only",
+   "cited_url_status": "000",
+   "note": "Jewish Encyclopedia mirror timed out; the host is outside this session's allowed network",
+   "kb_node": null,
+   "corrections": [
+    {
+     "correction_id": "CA003-035",
+     "type": "access",
+     "field": "sources",
+     "problem": "",
+     "proposed_fix": "Cite Job 40:15-24 directly",
+     "repair_status": "proposed"
+    }
+   ]
+  },
+  {
+   "omn_id": "OMN-00083",
+   "name": "Cherubim",
+   "original_tier": "research candidate",
+   "audit_batch": "audit 003",
+   "grade": "Supported",
+   "v_level": "V3",
+   "provisional_v_before": "V1",
+   "source_quality": "primary text in translation",
+   "access": "read",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "not assessed; cultural attestation only",
+   "cited_url_status": "200",
+   "note": "Genesis 3:24 (NIV): cherubim and a flaming sword placed east of Eden to guard the way to the tree of life. Ezekiel 10 (the record's locator) is not in the cited passage set, which has Ezekiel 1:4-14",
+   "kb_node": null,
+   "corrections": [
+    {
+     "correction_id": "CA003-036",
+     "type": "unsupported_detail",
+     "field": "sources",
+     "problem": "",
+     "proposed_fix": "Cite Ezekiel 10 for the throne cherubim",
+     "repair_status": "proposed"
+    }
+   ]
+  },
+  {
+   "omn_id": "OMN-00084",
+   "name": "Seraphim",
+   "original_tier": "research candidate",
+   "audit_batch": "audit 003",
+   "grade": "Supported",
+   "v_level": "V3",
+   "provisional_v_before": "V1",
+   "source_quality": "primary text in translation",
+   "access": "read",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "not assessed; cultural attestation only",
+   "cited_url_status": "200",
+   "note": "Isaiah 6:6-7 (NIV): a seraph flies with a live coal from the altar and purges the prophet's guilt. The six wings are Isaiah 6:2, outside the cited range; Numbers 21 not cited",
+   "kb_node": null,
+   "corrections": [
+    {
+     "correction_id": "CA003-037",
+     "type": "locator",
+     "field": "sources",
+     "problem": "",
+     "proposed_fix": "Widen the citation to Isaiah 6:1-7",
+     "repair_status": "proposed"
+    }
+   ]
+  },
+  {
+   "omn_id": "OMN-00085",
+   "name": "Ziz",
+   "original_tier": "research candidate",
+   "audit_batch": "audit 003",
+   "grade": "Source unreachable",
+   "v_level": "V1",
+   "provisional_v_before": "V2",
+   "source_quality": "scholarly article or reference work",
+   "access": "unreachable",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "not assessed; cultural attestation only",
+   "cited_url_status": "000",
+   "note": "Jewish Encyclopedia mirror timed out; the host is outside this session's allowed network",
+   "kb_node": null,
+   "corrections": [
+    {
+     "correction_id": "CA003-038",
+     "type": "access",
+     "field": "sources",
+     "problem": "",
+     "proposed_fix": "Cite Bava Batra 73b on Sefaria",
+     "repair_status": "proposed"
+    }
+   ]
+  },
+  {
+   "omn_id": "OMN-00092",
+   "name": "Garuḍa",
+   "original_tier": "research candidate",
+   "audit_batch": "audit 003",
+   "grade": "Source unreachable",
+   "v_level": "V1",
+   "provisional_v_before": "V2",
+   "source_quality": "museum, library or institutional page",
+   "access": "unreachable",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "not assessed; cultural attestation only",
+   "cited_url_status": "429",
+   "note": "Met object 457730 (dagger with zoomorphic hilt): the Met returned 429 (rate limit) to direct requests and to the web fetcher on 10 Dec",
+   "kb_node": null,
+   "corrections": [
+    {
+     "correction_id": "CA003-039",
+     "type": "access",
+     "field": "sources",
+     "problem": "",
+     "proposed_fix": "Re-check in a browser",
+     "repair_status": "proposed"
+    }
+   ]
+  },
+  {
+   "omn_id": "OMN-00093",
+   "name": "Vṛtra",
+   "original_tier": "research candidate",
+   "audit_batch": "audit 003",
+   "grade": "Partly supported; locator mismatch",
+   "v_level": "V2",
+   "provisional_v_before": "V1",
+   "source_quality": "primary text in translation",
+   "access": "read",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "not assessed; cultural attestation only",
+   "cited_url_status": "200",
+   "note": "Cited page is Rigveda 10.152.3, not 1.32: 'fracture the jaws of Vṛtra', Indra slayer of Vṛtra. The release of the waters is not on the page",
+   "kb_node": null,
+   "corrections": [
+    {
+     "correction_id": "CA003-040",
+     "type": "citation_mismatch",
+     "field": "sources",
+     "problem": "",
+     "proposed_fix": "Cite RV 1.32 itself",
+     "repair_status": "proposed"
+    }
+   ]
+  },
+  {
+   "omn_id": "OMN-00095",
+   "name": "Rākṣasa",
+   "original_tier": "research candidate",
+   "audit_batch": "audit 003",
+   "grade": "Name attested; wrong text for the claim",
+   "v_level": "V2",
+   "provisional_v_before": "V1",
+   "source_quality": "primary text in translation",
+   "access": "read",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "not assessed; cultural attestation only",
+   "cited_url_status": "200",
+   "note": "RV 10.152.3: 'Destroy, Indra, the rākṣasas'. The record's claims are about the Rāmāyaṇa and Mahābhārata, which are not cited",
+   "kb_node": null,
+   "corrections": [
+    {
+     "correction_id": "CA003-041",
+     "type": "citation_mismatch",
+     "field": "sources",
+     "problem": "",
+     "proposed_fix": "Cite the epics for the range from violent to virtuous",
+     "repair_status": "proposed"
+    }
+   ]
+  },
+  {
+   "omn_id": "OMN-00096",
+   "name": "Piśāca",
+   "original_tier": "research candidate",
+   "audit_batch": "audit 003",
+   "grade": "Supported",
+   "v_level": "V3",
+   "provisional_v_before": "V2",
+   "source_quality": "dictionary aggregate",
+   "access": "read",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "not assessed; cultural attestation only",
+   "cited_url_status": "200",
+   "note": "Wisdomlib (41 definitions): a class of demon in the Atharvaveda and later, paired with Rakṣases and Asuras in the Taittirīya-saṃhitā; tantric texts tie piśācas to the charnel ground. A dictionary aggregate, not a primary text",
+   "kb_node": null,
+   "corrections": []
+  },
+  {
+   "omn_id": "OMN-00097",
+   "name": "Vetāla",
+   "original_tier": "research candidate",
+   "audit_batch": "audit 003",
+   "grade": "Source unreachable",
+   "v_level": "V1",
+   "provisional_v_before": "V1",
+   "source_quality": "scholarly article or reference work",
+   "access": "unreachable",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "not assessed; cultural attestation only",
+   "cited_url_status": "403",
+   "note": "Academia.edu refuses automated readers",
+   "kb_node": null,
+   "corrections": [
+    {
+     "correction_id": "CA003-042",
+     "type": "access",
+     "field": "sources",
+     "problem": "",
+     "proposed_fix": "Cite a Vetālapañcaviṃśati edition or translation",
+     "repair_status": "proposed"
+    }
+   ]
+  },
+  {
+   "omn_id": "OMN-00098",
+   "name": "Śarabha",
+   "original_tier": "research candidate",
+   "audit_batch": "audit 003",
+   "grade": "Source unreachable",
+   "v_level": "V1",
+   "provisional_v_before": "V1",
+   "source_quality": "museum, library or institutional page",
+   "access": "unreachable",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "not assessed; cultural attestation only",
+   "cited_url_status": "403",
+   "note": "Worcester Art Museum record refuses automated readers",
+   "kb_node": null,
+   "corrections": [
+    {
+     "correction_id": "CA003-043",
+     "type": "access",
+     "field": "sources",
+     "problem": "",
+     "proposed_fix": "Re-check in a browser",
+     "repair_status": "proposed"
+    }
+   ]
+  },
+  {
+   "omn_id": "OMN-00099",
+   "name": "Yali",
+   "original_tier": "research candidate",
+   "audit_batch": "audit 003",
+   "grade": "Source unreachable",
+   "v_level": "V1",
+   "provisional_v_before": "V2",
+   "source_quality": "museum, library or institutional page",
+   "access": "unreachable",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "not assessed; cultural attestation only",
+   "cited_url_status": "429",
+   "note": "Met object 457730 (dagger with zoomorphic hilt): the Met returned 429 (rate limit) to direct requests and to the web fetcher on 10 Dec",
+   "kb_node": null,
+   "corrections": [
+    {
+     "correction_id": "CA003-044",
+     "type": "access",
+     "field": "sources",
+     "problem": "",
+     "proposed_fix": "Re-check in a browser",
+     "repair_status": "proposed"
+    }
+   ]
+  },
+  {
+   "omn_id": "OMN-00100",
+   "name": "Navagunjara",
+   "original_tier": "research candidate",
+   "audit_batch": "audit 003",
+   "grade": "Name attested",
+   "v_level": "V2",
+   "provisional_v_before": "V2",
+   "source_quality": "museum, library or institutional page",
+   "access": "read",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "not assessed; cultural attestation only",
+   "cited_url_status": "200",
+   "note": "IGNCA Ganjifa 019: sandalwood card 'Navagunjara (Ath-Ranghi)', Puri, Orissa. Confirms the Odia visual tradition only; Sarala Dasa and the nine animals not on page",
+   "kb_node": null,
+   "corrections": [
+    {
+     "correction_id": "CA003-045",
+     "type": "unsupported_detail",
+     "field": "sources",
+     "problem": "",
+     "proposed_fix": "Cite the Sarala Mahābhārata episode",
+     "repair_status": "proposed"
+    }
+   ]
+  },
+  {
+   "omn_id": "OMN-00104",
+   "name": "Dìjiāng",
+   "original_tier": "research candidate",
+   "audit_batch": "audit 003",
+   "grade": "Source unreachable",
+   "v_level": "V1",
+   "provisional_v_before": "V1",
+   "source_quality": "primary text (not fetched)",
+   "access": "unreachable",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "not assessed; cultural attestation only",
+   "cited_url_status": "200",
+   "note": "ctext.org asks automated readers not to scrape; not fetched",
+   "kb_node": null,
+   "corrections": [
+    {
+     "correction_id": "CA003-046",
+     "type": "access",
+     "field": "sources",
+     "problem": "",
+     "proposed_fix": "Cite a printed Shanhaijing translation (e.g. Strassberg 2002) with page",
+     "repair_status": "proposed"
+    }
+   ]
+  },
+  {
+   "omn_id": "OMN-00105",
+   "name": "Hùndùn",
+   "original_tier": "research candidate",
+   "audit_batch": "audit 003",
+   "grade": "Source unreachable; citation mismatch",
+   "v_level": "V1",
+   "provisional_v_before": "V1",
+   "source_quality": "primary text (not fetched)",
+   "access": "unreachable",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "not assessed; cultural attestation only",
+   "cited_url_status": "200",
+   "note": "ctext not fetched. The cited page is Shanhaijing vol. 2, but the record's locator is Zhuangzi 7",
+   "kb_node": null,
+   "corrections": [
+    {
+     "correction_id": "CA003-047",
+     "type": "access",
+     "field": "sources",
+     "problem": "",
+     "proposed_fix": "Cite Zhuangzi 7 (Ying di wang)",
+     "repair_status": "proposed"
+    }
+   ]
+  },
+  {
+   "omn_id": "OMN-00106",
+   "name": "Bìfāng",
+   "original_tier": "research candidate",
+   "audit_batch": "audit 003",
+   "grade": "Source unreachable",
+   "v_level": "V1",
+   "provisional_v_before": "V1",
+   "source_quality": "primary text (not fetched)",
+   "access": "unreachable",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "not assessed; cultural attestation only",
+   "cited_url_status": "200",
+   "note": "ctext.org not fetched (asks automated readers not to scrape)",
+   "kb_node": null,
+   "corrections": [
+    {
+     "correction_id": "CA003-048",
+     "type": "access",
+     "field": "sources",
+     "problem": "",
+     "proposed_fix": "Cite a printed Shanhaijing translation with page",
+     "repair_status": "proposed"
+    }
+   ]
+  },
+  {
+   "omn_id": "OMN-00107",
+   "name": "Xiāngliǔ",
+   "original_tier": "research candidate",
+   "audit_batch": "audit 003",
+   "grade": "Source unreachable",
+   "v_level": "V1",
+   "provisional_v_before": "V1",
+   "source_quality": "primary text (not fetched)",
+   "access": "unreachable",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "not assessed; cultural attestation only",
+   "cited_url_status": "200",
+   "note": "ctext.org not fetched",
+   "kb_node": null,
+   "corrections": [
+    {
+     "correction_id": "CA003-049",
+     "type": "access",
+     "field": "sources",
+     "problem": "",
+     "proposed_fix": "As OMN-00106",
+     "repair_status": "proposed"
+    }
+   ]
+  },
+  {
+   "omn_id": "OMN-00108",
+   "name": "Lóng",
+   "original_tier": "partially corroborated",
+   "audit_batch": "audit 003",
+   "grade": "Source unreachable",
+   "v_level": "V1",
+   "provisional_v_before": "",
+   "source_quality": "museum, library or institutional page",
+   "access": "unreachable",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "not assessed; cultural attestation only",
+   "cited_url_status": "429",
+   "note": "Met press release rate-limited (429) from this session; the web fetcher was also refused (429)",
+   "kb_node": null,
+   "corrections": []
+  },
+  {
+   "omn_id": "OMN-00109",
+   "name": "Qílín",
+   "original_tier": "research candidate",
+   "audit_batch": "audit 003",
+   "grade": "Source unreachable",
+   "v_level": "V1",
+   "provisional_v_before": "V2",
+   "source_quality": "museum, library or institutional page",
+   "access": "unreachable",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "not assessed; cultural attestation only",
+   "cited_url_status": "000",
+   "note": "National Palace Museum page timed out; the web fetcher got 503 twice",
+   "kb_node": null,
+   "corrections": []
+  },
+  {
+   "omn_id": "OMN-00110",
+   "name": "Fènghuáng",
+   "original_tier": "research candidate",
+   "audit_batch": "audit 003",
+   "grade": "Source unreachable",
+   "v_level": "V1",
+   "provisional_v_before": "V2",
+   "source_quality": "museum, library or institutional page",
+   "access": "unreachable",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "not assessed; cultural attestation only",
+   "cited_url_status": "000",
+   "note": "National Palace Museum page timed out; the web fetcher got 503 twice",
+   "kb_node": null,
+   "corrections": []
+  },
+  {
+   "omn_id": "OMN-00111",
+   "name": "Zhúlóng",
+   "original_tier": "research candidate",
+   "audit_batch": "audit 003",
+   "grade": "Source unreachable",
+   "v_level": "V1",
+   "provisional_v_before": "V1",
+   "source_quality": "primary text (not fetched)",
+   "access": "unreachable",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "not assessed; cultural attestation only",
+   "cited_url_status": "200",
+   "note": "ctext.org not fetched",
+   "kb_node": null,
+   "corrections": [
+    {
+     "correction_id": "CA003-050",
+     "type": "access",
+     "field": "sources",
+     "problem": "",
+     "proposed_fix": "As OMN-00106",
+     "repair_status": "proposed"
+    }
+   ]
+  },
+  {
+   "omn_id": "OMN-00113",
+   "name": "Tengu",
+   "original_tier": "research candidate",
+   "audit_batch": "audit 003",
+   "grade": "Source unreachable",
+   "v_level": "V1",
+   "provisional_v_before": "",
+   "source_quality": "museum, library or institutional page",
+   "access": "unreachable",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "not assessed; cultural attestation only",
+   "cited_url_status": "403",
+   "note": "Nichibunken database landing page refuses automated readers; it is also only a landing page (see the spot-check on OMN-00112)",
+   "kb_node": null,
+   "corrections": [
+    {
+     "correction_id": "CA003-051",
+     "type": "access",
+     "field": "sources",
+     "problem": "",
+     "proposed_fix": "Cite a specific Nichibunken record or a dated text",
+     "repair_status": "proposed"
+    }
+   ]
+  },
+  {
+   "omn_id": "OMN-00114",
+   "name": "Oni",
+   "original_tier": "research candidate",
+   "audit_batch": "audit 003",
+   "grade": "Source unreachable",
+   "v_level": "V1",
+   "provisional_v_before": "",
+   "source_quality": "museum, library or institutional page",
+   "access": "unreachable",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "not assessed; cultural attestation only",
+   "cited_url_status": "403",
+   "note": "As OMN-00113",
+   "kb_node": null,
+   "corrections": [
+    {
+     "correction_id": "CA003-052",
+     "type": "access",
+     "field": "sources",
+     "problem": "",
+     "proposed_fix": "As OMN-00113",
+     "repair_status": "proposed"
+    }
+   ]
+  },
+  {
+   "omn_id": "OMN-00115",
+   "name": "Kitsune",
+   "original_tier": "research candidate",
+   "audit_batch": "audit 003",
+   "grade": "Source unreachable",
+   "v_level": "V1",
+   "provisional_v_before": "",
+   "source_quality": "museum, library or institutional page",
+   "access": "unreachable",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "not assessed; cultural attestation only",
+   "cited_url_status": "403",
+   "note": "As OMN-00113",
+   "kb_node": null,
+   "corrections": [
+    {
+     "correction_id": "CA003-053",
+     "type": "access",
+     "field": "sources",
+     "problem": "",
+     "proposed_fix": "As OMN-00113",
+     "repair_status": "proposed"
+    }
+   ]
+  },
+  {
+   "omn_id": "OMN-00116",
+   "name": "Bakeneko",
+   "original_tier": "research candidate",
+   "audit_batch": "audit 003",
+   "grade": "Source unreachable; repair found",
+   "v_level": "V1",
+   "provisional_v_before": "",
+   "source_quality": "museum, library or institutional page",
+   "access": "unreachable",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "not assessed; cultural attestation only",
+   "cited_url_status": "403",
+   "note": "Nichibunken refuses readers. YOKAI.JP 'Famous Yokai' (the source cited for OMN-00119-121) has a Bakeneko entry; not read for this record",
+   "kb_node": null,
+   "corrections": [
+    {
+     "correction_id": "CA003-054",
+     "type": "access",
+     "field": "sources",
+     "problem": "",
+     "proposed_fix": "Cite the YOKAI.JP Bakeneko entry",
+     "repair_status": "proposed"
+    }
+   ]
+  },
+  {
+   "omn_id": "OMN-00117",
+   "name": "Nekomata",
+   "original_tier": "research candidate",
+   "audit_batch": "audit 003",
+   "grade": "Source unreachable; repair found",
+   "v_level": "V1",
+   "provisional_v_before": "",
+   "source_quality": "museum, library or institutional page",
+   "access": "unreachable",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "not assessed; cultural attestation only",
+   "cited_url_status": "403",
+   "note": "Nichibunken refuses readers. YOKAI.JP names Nekomata, 'the old cat that gained supernatural powers'",
+   "kb_node": null,
+   "corrections": [
+    {
+     "correction_id": "CA003-055",
+     "type": "access",
+     "field": "sources",
+     "problem": "",
+     "proposed_fix": "Cite the YOKAI.JP Nekomata entry",
+     "repair_status": "proposed"
+    }
+   ]
+  },
+  {
+   "omn_id": "OMN-00118",
+   "name": "Nurikabe",
+   "original_tier": "research candidate",
+   "audit_batch": "audit 003",
+   "grade": "Source unreachable",
+   "v_level": "V1",
+   "provisional_v_before": "",
+   "source_quality": "museum, library or institutional page",
+   "access": "unreachable",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "not assessed; cultural attestation only",
+   "cited_url_status": "403",
+   "note": "As OMN-00113",
+   "kb_node": null,
+   "corrections": [
+    {
+     "correction_id": "CA003-056",
+     "type": "access",
+     "field": "sources",
+     "problem": "",
+     "proposed_fix": "As OMN-00113",
+     "repair_status": "proposed"
+    }
+   ]
+  },
+  {
+   "omn_id": "OMN-00119",
+   "name": "Mokumokuren",
+   "original_tier": "research candidate",
+   "audit_batch": "audit 003",
+   "grade": "Supported",
+   "v_level": "V4",
+   "provisional_v_before": "V1",
+   "source_quality": "museum, library or institutional page",
+   "access": "read",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "not assessed; cultural attestation only",
+   "cited_url_status": "200",
+   "note": "YOKAI.JP: depicted by Toriyama Sekien in Konjaku Hyakki Shūi; countless eyes on the paper screens of a ruined house; 'later encyclopedias call it a literary creation', which matches the record's caution",
+   "kb_node": null,
+   "corrections": []
+  },
+  {
+   "omn_id": "OMN-00120",
+   "name": "Wanyūdō",
+   "original_tier": "research candidate",
+   "audit_batch": "audit 003",
+   "grade": "Supported",
+   "v_level": "V4",
+   "provisional_v_before": "V1",
+   "source_quality": "museum, library or institutional page",
+   "access": "read",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "not assessed; cultural attestation only",
+   "cited_url_status": "200",
+   "note": "YOKAI.JP: drawn by Sekien in Konjaku gazu zoku hyakki (1779): a burning cart wheel with a monk's head; 'whoever sees it loses their soul'; a door charm keeps it away. Earlier Katawaguruma tale noted",
+   "kb_node": null,
+   "corrections": []
+  },
+  {
+   "omn_id": "OMN-00121",
+   "name": "Akaname",
+   "original_tier": "research candidate",
+   "audit_batch": "audit 003",
+   "grade": "Supported; locator dates corrected",
+   "v_level": "V4",
+   "provisional_v_before": "V1",
+   "source_quality": "museum, library or institutional page",
+   "access": "read",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "not assessed; cultural attestation only",
+   "cited_url_status": "200",
+   "note": "YOKAI.JP: Sekien, Gazu hyakki yagyō (1776): child-like figure with tongue out, leaning from a bathhouse door; an earlier text, Kokon hyakumonogatari hyōban (1686), explains it licks grime. Sekien gave no text",
+   "kb_node": null,
+   "corrections": [
+    {
+     "correction_id": "CA003-057",
+     "type": "unsupported_detail",
+     "field": "sources",
+     "problem": "",
+     "proposed_fix": "Add the 1686 text as the earliest witness",
+     "repair_status": "proposed"
+    }
+   ]
+  },
+  {
+   "omn_id": "OMN-00123",
+   "name": "Gumiho",
+   "original_tier": "research candidate",
+   "audit_batch": "audit 003",
+   "grade": "Supported",
+   "v_level": "V3",
+   "provisional_v_before": "V2",
+   "source_quality": "museum, library or institutional page",
+   "access": "read",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "not assessed; cultural attestation only",
+   "cited_url_status": "000",
+   "note": "Korean Ministry of Culture feature 'What is a gumiho?' (27 Jun 2022; read via the web fetcher): nine-tailed fox that often takes the form of a beautiful woman to lure men to their death; the fox bead absorbs a victim's energy. A culture-promotion piece that mixes folklore and pop culture",
+   "kb_node": null,
+   "corrections": [
+    {
+     "correction_id": "CA003-058",
+     "type": "unsupported_detail",
+     "field": "sources",
+     "problem": "",
+     "proposed_fix": "Add the Encyclopedia of Korean Folk Culture entry (used for OMN-00122) as a folklore source",
+     "repair_status": "proposed"
+    }
+   ]
+  },
+  {
+   "omn_id": "OMN-00126",
+   "name": "Manananggal",
+   "original_tier": "partially corroborated",
+   "audit_batch": "audit 003",
+   "grade": "Name attested",
+   "v_level": "V2",
+   "provisional_v_before": "",
+   "source_quality": "popular, journalistic or promotional site",
+   "access": "read",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "not assessed; cultural attestation only",
+   "cited_url_status": "200",
+   "note": "Aswang Project index: category 'Manananggal and Wakwak'; article notes historical male manananggal versus the modern female image. Self-segmentation and winged torso not on the index page; Lim 2015 returned no content",
+   "kb_node": null,
+   "corrections": [
+    {
+     "correction_id": "CA003-059",
+     "type": "unsupported_detail",
+     "field": "sources",
+     "problem": "",
+     "proposed_fix": "Cite a specific Aswang Project article or Ramos 1971",
+     "repair_status": "proposed"
+    }
+   ]
+  },
+  {
+   "omn_id": "OMN-00127",
+   "name": "Bakunawa",
+   "original_tier": "partially corroborated",
+   "audit_batch": "audit 003",
+   "grade": "Name attested",
+   "v_level": "V2",
+   "provisional_v_before": "",
+   "source_quality": "popular, journalistic or promotional site",
+   "access": "read",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "not assessed; cultural attestation only",
+   "cited_url_status": "200",
+   "note": "Aswang Project index: category 'Bakunawa and eclipse-eating beings'. Moon-swallowing and morphology not on the index page",
+   "kb_node": null,
+   "corrections": [
+    {
+     "correction_id": "CA003-060",
+     "type": "unsupported_detail",
+     "field": "sources",
+     "problem": "",
+     "proposed_fix": "Cite the category article",
+     "repair_status": "proposed"
+    }
+   ]
+  },
+  {
+   "omn_id": "OMN-00128",
+   "name": "Tikbalang",
+   "original_tier": "research candidate",
+   "audit_batch": "audit 003",
+   "grade": "Source unreachable",
+   "v_level": "V1",
+   "provisional_v_before": "V1",
+   "source_quality": "scholarly article or reference work",
+   "access": "unreachable",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "not assessed; cultural attestation only",
+   "cited_url_status": "403",
+   "note": "ResearchGate refuses automated readers",
+   "kb_node": null,
+   "corrections": []
+  },
+  {
+   "omn_id": "OMN-00129",
+   "name": "Kapre",
+   "original_tier": "research candidate",
+   "audit_batch": "audit 003",
+   "grade": "Source unreachable",
+   "v_level": "V1",
+   "provisional_v_before": "V1",
+   "source_quality": "scholarly article or reference work",
+   "access": "unreachable",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "not assessed; cultural attestation only",
+   "cited_url_status": "403",
+   "note": "ResearchGate refuses automated readers",
+   "kb_node": null,
+   "corrections": []
+  },
+  {
+   "omn_id": "OMN-00130",
+   "name": "Penanggalan",
+   "original_tier": "research candidate",
+   "audit_batch": "audit 003",
+   "grade": "Supported",
+   "v_level": "V4",
+   "provisional_v_before": "V1",
+   "source_quality": "primary text in translation",
+   "access": "read",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "not assessed; cultural attestation only",
+   "cited_url_status": "200",
+   "note": "Skeat, Malay Magic (1900): penanggalan a childbirth spirit (pp. 327-328), plate 7; notes quote Clifford: 'a fearful face and bust, with many feet of bloody, trailing entrails', and a drawing of 'a woman's head and neck only, with the intestines hanging down'",
+   "kb_node": null,
+   "corrections": []
+  },
+  {
+   "omn_id": "OMN-00131",
+   "name": "Krasue",
+   "original_tier": "research candidate",
+   "audit_batch": "audit 003",
+   "grade": "Source unreachable",
+   "v_level": "V1",
+   "provisional_v_before": "V1",
+   "source_quality": "scholarly article or reference work",
+   "access": "unreachable",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "not assessed; cultural attestation only",
+   "cited_url_status": "403",
+   "note": "Academia.edu refuses automated readers",
+   "kb_node": null,
+   "corrections": []
+  },
+  {
+   "omn_id": "OMN-00132",
+   "name": "Leyak",
+   "original_tier": "research candidate",
+   "audit_batch": "audit 003",
+   "grade": "Source unreachable",
+   "v_level": "V1",
+   "provisional_v_before": "V1",
+   "source_quality": "museum, library or institutional page",
+   "access": "unreachable",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "not assessed; cultural attestation only",
+   "cited_url_status": "000",
+   "note": "Spurlock Museum timed out; the web fetcher got 503 twice",
+   "kb_node": null,
+   "corrections": []
+  },
+  {
+   "omn_id": "OMN-00133",
+   "name": "Barong",
+   "original_tier": "research candidate",
+   "audit_batch": "audit 003",
+   "grade": "Source unreachable",
+   "v_level": "V1",
+   "provisional_v_before": "V1",
+   "source_quality": "museum, library or institutional page",
+   "access": "unreachable",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "not assessed; cultural attestation only",
+   "cited_url_status": "000",
+   "note": "Spurlock Museum timed out; the web fetcher got 503 twice",
+   "kb_node": null,
+   "corrections": []
+  },
+  {
+   "omn_id": "OMN-00134",
+   "name": "Rangda",
+   "original_tier": "research candidate",
+   "audit_batch": "audit 003",
+   "grade": "Source unreachable",
+   "v_level": "V1",
+   "provisional_v_before": "V1",
+   "source_quality": "museum, library or institutional page",
+   "access": "unreachable",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "not assessed; cultural attestation only",
+   "cited_url_status": "000",
+   "note": "Spurlock Museum timed out; the web fetcher got 503 twice",
+   "kb_node": null,
+   "corrections": []
+  },
+  {
+   "omn_id": "OMN-00135",
+   "name": "Nang Tani",
+   "original_tier": "research candidate",
+   "audit_batch": "audit 003",
+   "grade": "Supported, journalistic source",
+   "v_level": "V3",
+   "provisional_v_before": "V1",
+   "source_quality": "popular, journalistic or promotional site",
+   "access": "read",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "not assessed; cultural attestation only",
+   "cited_url_status": "200",
+   "note": "Harper's 'Spirit Guide' (2015): nang tani, spirits of banana or hardwood trees; can steal young men or cause traffic accidents, or bring luck if approached rightly",
+   "kb_node": null,
+   "corrections": [
+    {
+     "correction_id": "CA003-061",
+     "type": "source_quality",
+     "field": "sources",
+     "problem": "",
+     "proposed_fix": "Add a Thai folklore study",
+     "repair_status": "proposed"
+    }
+   ]
+  },
+  {
+   "omn_id": "OMN-00136",
+   "name": "Sasabonsam",
+   "original_tier": "research candidate",
+   "audit_batch": "audit 003",
+   "grade": "Supported",
+   "v_level": "V3",
+   "provisional_v_before": "V1",
+   "source_quality": "museum, library or institutional page",
+   "access": "read",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "not assessed; cultural attestation only",
+   "cited_url_status": "200",
+   "note": "Cambridge MAA 1936.205: carving by Osei Bonsu (Kumasi) of a sasa boa, 'the animal form of the vampire-like creature sasabonsam, with human head, animal body and bird's wings'. One object record; repairs CA002-049's failed Smithsonian lead",
+   "kb_node": null,
+   "corrections": [
+    {
+     "correction_id": "CA003-062",
+     "type": "unsupported_detail",
+     "field": "sources",
+     "problem": "",
+     "proposed_fix": "Note morphology as one carver's depiction",
+     "repair_status": "proposed"
+    }
+   ]
+  },
+  {
+   "omn_id": "OMN-00137",
+   "name": "Mmoatia",
+   "original_tier": "research candidate",
+   "audit_batch": "audit 003",
+   "grade": "Source unreachable",
+   "v_level": "V1",
+   "provisional_v_before": "V1",
+   "source_quality": "scholarly article or reference work",
+   "access": "unreachable",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "not assessed; cultural attestation only",
+   "cited_url_status": "403",
+   "note": "SAGE refuses automated readers",
+   "kb_node": null,
+   "corrections": []
+  },
+  {
+   "omn_id": "OMN-00138",
+   "name": "Adze",
+   "original_tier": "research candidate",
+   "audit_batch": "audit 003",
+   "grade": "Supported, popular source",
+   "v_level": "V3",
+   "provisional_v_before": "V1",
+   "source_quality": "popular, journalistic or promotional site",
+   "access": "read",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "not assessed; cultural attestation only",
+   "cited_url_status": "200",
+   "note": "The Lore Archive, retelling Spieth (1906) and a contemporary missionary dictionary: spirits dwelling in people, leaving the body at night 'flickering', entering by keyholes, drawing blood from sleepers, singling out children. Firefly form implied ('flickering'), not stated. Popular site retelling an ethnographer",
+   "kb_node": null,
+   "corrections": [
+    {
+     "correction_id": "CA003-063",
+     "type": "source_quality",
+     "field": "sources",
+     "problem": "",
+     "proposed_fix": "Cite Spieth, Die Religion der Eweer (1911), directly. Keep the record's warning about accusations",
+     "repair_status": "proposed"
+    }
+   ]
+  },
+  {
+   "omn_id": "OMN-00140",
+   "name": "Ìrókò spirit",
+   "original_tier": "research candidate",
+   "audit_batch": "audit 003",
+   "grade": "Supported",
+   "v_level": "V3",
+   "provisional_v_before": "V2",
+   "source_quality": "scholarly article or reference work",
+   "access": "read",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "not assessed; cultural attestation only",
+   "cited_url_status": "200",
+   "note": "IJIH article on sacred trees of South-west Nigeria: spirits 'known by different names including oluwere and iroko' live in Milicia excelsa, with abiku spirits; charms nailed to trunks; rituals offered",
+   "kb_node": null,
+   "corrections": [
+    {
+     "correction_id": "CA003-064",
+     "type": "unsupported_detail",
+     "field": "sources",
+     "problem": "",
+     "proposed_fix": "Record oluwere as an alternative name",
+     "repair_status": "proposed"
+    }
+   ]
+  },
+  {
+   "omn_id": "OMN-00141",
+   "name": "Tokoloshe",
+   "original_tier": "research candidate",
+   "audit_batch": "audit 003",
+   "grade": "Name attested (as tokolose)",
+   "v_level": "V2",
+   "provisional_v_before": "V2",
+   "source_quality": "scholarly article or reference work",
+   "access": "read",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "not assessed; cultural attestation only",
+   "cited_url_status": "200",
+   "note": "AfricaBib abstract (Niehaus): witch familiars, 'the apelike tokolose'. A bibliographic abstract only",
+   "kb_node": null,
+   "corrections": [
+    {
+     "correction_id": "CA003-065",
+     "type": "source_quality",
+     "field": "sources",
+     "problem": "",
+     "proposed_fix": "Add the spelling tokolose and the 'apelike familiar' role; read the article",
+     "repair_status": "proposed"
+    }
+   ]
+  },
+  {
+   "omn_id": "OMN-00142",
+   "name": "Mamlambo",
+   "original_tier": "research candidate",
+   "audit_batch": "audit 003",
+   "grade": "Name attested",
+   "v_level": "V2",
+   "provisional_v_before": "V2",
+   "source_quality": "scholarly article or reference work",
+   "access": "read",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "not assessed; cultural attestation only",
+   "cited_url_status": "200",
+   "note": "AfricaBib abstract: witch familiar, 'the snakelike mamlambo'. The water habitat and press narratives are not in it",
+   "kb_node": null,
+   "corrections": [
+    {
+     "correction_id": "CA003-066",
+     "type": "source_quality",
+     "field": "sources",
+     "problem": "",
+     "proposed_fix": "Read the article; cite a press archive item separately",
+     "repair_status": "proposed"
+    }
+   ]
+  },
+  {
+   "omn_id": "OMN-00143",
+   "name": "Grootslang",
+   "original_tier": "research candidate",
+   "audit_batch": "audit 003",
+   "grade": "Supported, early colonial source",
+   "v_level": "V3",
+   "provisional_v_before": "V2",
+   "source_quality": "primary text in translation",
+   "access": "read",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "not assessed; cultural attestation only",
+   "cited_url_status": "200",
+   "note": "Cornell, The Glamour of Prospecting (1920), ch. IX: the 'Groot Slang', a huge snake 'in which every Richtersfeldt Hottentot firmly believes', living in a rock in the river. Elephant features and treasure are not on these pages: they look like later retellings, as the record suspects",
+   "kb_node": null,
+   "corrections": [
+    {
+     "correction_id": "CA003-067",
+     "type": "unsupported_detail",
+     "field": "sources",
+     "problem": "",
+     "proposed_fix": "Date the composite elephant-serpent form to its first source",
+     "repair_status": "proposed"
+    }
+   ]
+  },
+  {
+   "omn_id": "OMN-00144",
+   "name": "Ninki Nanka",
+   "original_tier": "research candidate",
+   "audit_batch": "audit 003",
+   "grade": "Supported, interested source",
+   "v_level": "V3",
+   "provisional_v_before": "V1",
+   "source_quality": "popular, journalistic or promotional site",
+   "access": "read",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "not assessed; cultural attestation only",
+   "cited_url_status": "200",
+   "note": "Ninki Nanka Encounters (a heritage project): a mythical dragon of the quieter creeks of the River Gambia; descriptions vary from snake or dragon to crocodile-horse-giraffe; seeing it shortens life. A promotional site",
+   "kb_node": null,
+   "corrections": [
+    {
+     "correction_id": "CA003-068",
+     "type": "source_quality",
+     "field": "sources",
+     "problem": "",
+     "proposed_fix": "Add an oral-history or ethnographic source",
+     "repair_status": "proposed"
+    }
+   ]
+  },
+  {
+   "omn_id": "OMN-00147",
+   "name": "Underwater Panther",
+   "original_tier": "partially corroborated",
+   "audit_batch": "audit 003",
+   "grade": "Source unreachable",
+   "v_level": "V1",
+   "provisional_v_before": "",
+   "source_quality": "museum, library or institutional page",
+   "access": "unreachable",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "not assessed; cultural attestation only",
+   "cited_url_status": "403",
+   "note": "NMAI object record refuses automated readers (as on 7 Dec)",
+   "kb_node": null,
+   "corrections": [
+    {
+     "correction_id": "CA003-069",
+     "type": "access",
+     "field": "sources",
+     "problem": "",
+     "proposed_fix": "Re-check in a browser",
+     "repair_status": "proposed"
+    }
+   ]
+  },
+  {
+   "omn_id": "OMN-00152",
+   "name": "Cipactli",
+   "original_tier": "research candidate",
+   "audit_batch": "audit 003",
+   "grade": "Source unreachable",
+   "v_level": "V1",
+   "provisional_v_before": "V1",
+   "source_quality": "museum, library or institutional page",
+   "access": "unreachable",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "not assessed; cultural attestation only",
+   "cited_url_status": "429",
+   "note": "Met essay rate-limited; the web fetcher was also refused (429)",
+   "kb_node": null,
+   "corrections": []
+  },
+  {
+   "omn_id": "OMN-00153",
+   "name": "Ahuizotl",
+   "original_tier": "research candidate",
+   "audit_batch": "audit 003",
+   "grade": "Source unreadable",
+   "v_level": "V1",
+   "provisional_v_before": "V1",
+   "source_quality": "museum, library or institutional page",
+   "access": "unreachable",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "not assessed; cultural attestation only",
+   "cited_url_status": "200",
+   "note": "Digital Florentine Codex page is a script-driven viewer; only its cookie notice is served as text",
+   "kb_node": null,
+   "corrections": [
+    {
+     "correction_id": "CA003-070",
+     "type": "access",
+     "field": "sources",
+     "problem": "",
+     "proposed_fix": "Cite the Dibble and Anderson Book 11 translation with page",
+     "repair_status": "proposed"
+    }
+   ]
+  },
+  {
+   "omn_id": "OMN-00154",
+   "name": "Tzitzimime",
+   "original_tier": "research candidate",
+   "audit_batch": "audit 003",
+   "grade": "Name attested",
+   "v_level": "V2",
+   "provisional_v_before": "V1",
+   "source_quality": "museum, library or institutional page",
+   "access": "read",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "not assessed; cultural attestation only",
+   "cited_url_status": "200",
+   "note": "UNAM Gran Diccionario Náhuatl: tzitzimime, 'las que pinchan', with a Durán 1579 passage (bastions called tzitzimites) and CF Index entries. Skeletal forms and eclipse role not on page",
+   "kb_node": null,
+   "corrections": [
+    {
+     "correction_id": "CA003-071",
+     "type": "unsupported_detail",
+     "field": "sources",
+     "problem": "",
+     "proposed_fix": "Cite Florentine Codex Book 7 for the eclipse context",
+     "repair_status": "proposed"
+    }
+   ]
+  },
+  {
+   "omn_id": "OMN-00156",
+   "name": "El Silbón",
+   "original_tier": "research candidate",
+   "audit_batch": "audit 003",
+   "grade": "Name attested",
+   "v_level": "V2",
+   "provisional_v_before": "V1",
+   "source_quality": "popular, journalistic or promotional site",
+   "access": "read",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "not assessed; cultural attestation only",
+   "cited_url_status": "200",
+   "note": "Myth Map index: 'A Venezuelan plains revenant recognized by a deceptive whistle and burden of bones'. One line on an index page",
+   "kb_node": null,
+   "corrections": [
+    {
+     "correction_id": "CA003-072",
+     "type": "unsupported_detail",
+     "field": "sources",
+     "problem": "",
+     "proposed_fix": "Cite the Myth Map entry itself or a Llanos collection",
+     "repair_status": "proposed"
+    }
+   ]
+  },
+  {
+   "omn_id": "OMN-00157",
+   "name": "Curupira",
+   "original_tier": "partially corroborated",
+   "audit_batch": "audit 003",
+   "grade": "Supported",
+   "v_level": "V3",
+   "provisional_v_before": "",
+   "source_quality": "scholarly article or reference work",
+   "access": "read",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "not assessed; cultural attestation only",
+   "cited_url_status": "200",
+   "note": "Costa Neto et al. 2023: Curupira and Caipora as guardians of nature and game animals. Backward feet not checked on this pass",
+   "kb_node": null,
+   "corrections": []
+  },
+  {
+   "omn_id": "OMN-00158",
+   "name": "Mapinguari",
+   "original_tier": "research candidate",
+   "audit_batch": "audit 003",
+   "grade": "Name attested",
+   "v_level": "V2",
+   "provisional_v_before": "V1",
+   "source_quality": "popular, journalistic or promotional site",
+   "access": "read",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "not assessed; cultural attestation only",
+   "cited_url_status": "200",
+   "note": "Myth Map index: 'An Amazonian forest-monster tradition carried in oral history, education, and mythography'. Ground-sloth speculation correctly not asserted",
+   "kb_node": null,
+   "corrections": [
+    {
+     "correction_id": "CA003-073",
+     "type": "unsupported_detail",
+     "field": "sources",
+     "problem": "",
+     "proposed_fix": "Cite the entry itself",
+     "repair_status": "proposed"
+    }
+   ]
+  },
+  {
+   "omn_id": "OMN-00159",
+   "name": "Yacumama",
+   "original_tier": "research candidate",
+   "audit_batch": "audit 003",
+   "grade": "Name attested",
+   "v_level": "V2",
+   "provisional_v_before": "V2",
+   "source_quality": "museum, library or institutional page",
+   "access": "read",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "not assessed; cultural attestation only",
+   "cited_url_status": "200",
+   "note": "MINCETUR tourism inventory, Ucayali: 'Mito De Yacumama', code 12736. Serpent form not in the extracted text",
+   "kb_node": null,
+   "corrections": [
+    {
+     "correction_id": "CA003-074",
+     "type": "source_quality",
+     "field": "sources",
+     "problem": "",
+     "proposed_fix": "Read the full inventory sheet",
+     "repair_status": "proposed"
+    }
+   ]
+  },
+  {
+   "omn_id": "OMN-00168",
+   "name": "Bunyip",
+   "original_tier": "research candidate",
+   "audit_batch": "audit 003",
+   "grade": "Source unreachable",
+   "v_level": "V1",
+   "provisional_v_before": "V1",
+   "source_quality": "student folklore archive",
+   "access": "unreachable",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "not assessed; cultural attestation only",
+   "cited_url_status": "000",
+   "note": "USC folklore archive page timed out; the web fetcher got 503 twice",
+   "kb_node": null,
+   "corrections": [
+    {
+     "correction_id": "CA003-075",
+     "type": "access",
+     "field": "sources",
+     "problem": "",
+     "proposed_fix": "Trove newspapers, as the locator says",
+     "repair_status": "proposed"
+    }
+   ]
+  },
+  {
+   "omn_id": "OMN-00169",
+   "name": "Menehune",
+   "original_tier": "research candidate",
+   "audit_batch": "audit 003",
+   "grade": "Supported, weak source",
+   "v_level": "V3",
+   "provisional_v_before": "V1",
+   "source_quality": "student folklore archive",
+   "access": "read",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "not assessed; cultural attestation only",
+   "cited_url_status": "200",
+   "note": "Dartmouth student archive: small people, not wholly human, forest-dwelling master craftsmen credited with unexplained constructions. A single student entry, as with Duppy (CA002-029)",
+   "kb_node": null,
+   "corrections": [
+    {
+     "correction_id": "CA003-076",
+     "type": "evidence_class",
+     "field": "sources",
+     "problem": "",
+     "proposed_fix": "Mark evidence class 'single informant (student archive)'; add a Hawaiian-language newspaper source",
+     "repair_status": "proposed"
+    }
+   ]
+  },
+  {
+   "omn_id": "OMN-00170",
+   "name": "Golem",
+   "original_tier": "research candidate",
+   "audit_batch": "audit 003",
+   "grade": "Supported",
+   "v_level": "V3",
+   "provisional_v_before": "V1",
+   "source_quality": "museum, library or institutional page",
+   "access": "read",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "not assessed; cultural attestation only",
+   "cited_url_status": "200",
+   "note": "LOC 'Symbolism & Change': a golem is an inanimate figure given life by letters forming a sacred word; Rabbi Judah Löw of Prague's 16th-century version. Sanhedrin 65b not on page",
+   "kb_node": null,
+   "corrections": [
+    {
+     "correction_id": "CA003-077",
+     "type": "unsupported_detail",
+     "field": "sources",
+     "problem": "",
+     "proposed_fix": "Cite Sanhedrin 65b on Sefaria",
+     "repair_status": "proposed"
+    }
+   ]
+  },
+  {
+   "omn_id": "OMN-00171",
+   "name": "Homunculus",
+   "original_tier": "research candidate",
+   "audit_batch": "audit 003",
+   "grade": "Citation mismatch",
+   "v_level": "V2",
+   "provisional_v_before": "V1",
+   "source_quality": "primary text in translation",
+   "access": "read",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "not assessed; cultural attestation only",
+   "cited_url_status": "200",
+   "note": "Cited source is Goethe's Faust II (1832): Wagner's homunculus in a glass phial. The record's claim is the Paracelsian De natura rerum, which is not the cited text",
+   "kb_node": null,
+   "corrections": [
+    {
+     "correction_id": "CA003-078",
+     "type": "citation_mismatch",
+     "field": "sources",
+     "problem": "",
+     "proposed_fix": "Cite De natura rerum; keep Faust as a later literary witness",
+     "repair_status": "proposed"
+    }
+   ]
+  },
+  {
+   "omn_id": "OMN-00172",
+   "name": "Sylph",
+   "original_tier": "research candidate",
+   "audit_batch": "audit 003",
+   "grade": "Name attested",
+   "v_level": "V2",
+   "provisional_v_before": "V2",
+   "source_quality": "primary text in translation",
+   "access": "read",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "not assessed; cultural attestation only",
+   "cited_url_status": "200",
+   "note": "Wootton, Chronicles of Pharmacy (1910): Paracelsus believed in 'sylphs in the air'. Secondary, one sentence; Liber de nymphis not cited",
+   "kb_node": null,
+   "corrections": [
+    {
+     "correction_id": "CA003-079",
+     "type": "unsupported_detail",
+     "field": "sources",
+     "problem": "",
+     "proposed_fix": "Cite Liber de nymphis",
+     "repair_status": "proposed"
+    }
+   ]
+  },
+  {
+   "omn_id": "OMN-00173",
+   "name": "Undine",
+   "original_tier": "research candidate",
+   "audit_batch": "audit 003",
+   "grade": "Name attested",
+   "v_level": "V2",
+   "provisional_v_before": "V2",
+   "source_quality": "primary text in translation",
+   "access": "read",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "not assessed; cultural attestation only",
+   "cited_url_status": "200",
+   "note": "Wootton: 'undines in the seas', same sentence",
+   "kb_node": null,
+   "corrections": [
+    {
+     "correction_id": "CA003-080",
+     "type": "unsupported_detail",
+     "field": "sources",
+     "problem": "",
+     "proposed_fix": "As OMN-00172",
+     "repair_status": "proposed"
+    }
+   ]
+  },
+  {
+   "omn_id": "OMN-00174",
+   "name": "Gnome",
+   "original_tier": "research candidate",
+   "audit_batch": "audit 003",
+   "grade": "Name attested",
+   "v_level": "V2",
+   "provisional_v_before": "V2",
+   "source_quality": "primary text in translation",
+   "access": "read",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "not assessed; cultural attestation only",
+   "cited_url_status": "200",
+   "note": "Wootton: 'gnomes in the interior of the earth', same sentence",
+   "kb_node": null,
+   "corrections": [
+    {
+     "correction_id": "CA003-081",
+     "type": "unsupported_detail",
+     "field": "sources",
+     "problem": "",
+     "proposed_fix": "As OMN-00172",
+     "repair_status": "proposed"
+    }
+   ]
+  },
+  {
+   "omn_id": "OMN-00175",
+   "name": "Salamander (elemental)",
+   "original_tier": "research candidate",
+   "audit_batch": "audit 003",
+   "grade": "Name attested",
+   "v_level": "V2",
+   "provisional_v_before": "V2",
+   "source_quality": "primary text in translation",
+   "access": "read",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "not assessed; cultural attestation only",
+   "cited_url_status": "200",
+   "note": "Wootton: 'salamanders in fire', same sentence",
+   "kb_node": null,
+   "corrections": [
+    {
+     "correction_id": "CA003-082",
+     "type": "unsupported_detail",
+     "field": "sources",
+     "problem": "",
+     "proposed_fix": "As OMN-00172",
+     "repair_status": "proposed"
+    }
+   ]
+  },
+  {
+   "omn_id": "OMN-00176",
+   "name": "Buer",
+   "original_tier": "research candidate",
+   "audit_batch": "audit 003",
+   "grade": "Supported",
+   "v_level": "V4",
+   "provisional_v_before": "V1",
+   "source_quality": "primary text in translation",
+   "access": "read",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "not assessed; cultural attestation only",
+   "cited_url_status": "200",
+   "note": "Goetia (Mathers/Crowley): 'The Tenth Spirit is Buer, a Great President', appears in Sagittary, teaches moral and natural philosophy, logic and the virtues of herbs; heals. The radial illustration is the Dictionnaire infernal's, correctly flagged as later",
+   "kb_node": null,
+   "corrections": []
+  },
+  {
+   "omn_id": "OMN-00177",
+   "name": "Amon",
+   "original_tier": "research candidate",
+   "audit_batch": "audit 003",
+   "grade": "Supported",
+   "v_level": "V4",
+   "provisional_v_before": "V1",
+   "source_quality": "primary text in translation",
+   "access": "read",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "not assessed; cultural attestation only",
+   "cited_url_status": "200",
+   "note": "Goetia: 'The Seventh Spirit is Amon', a Marquis, appears as a wolf with a serpent's tail vomiting flame; then a man; tells past and future, reconciles friends",
+   "kb_node": null,
+   "corrections": []
+  },
+  {
+   "omn_id": "OMN-00180",
+   "name": "Bigfoot",
+   "original_tier": "partially corroborated",
+   "audit_batch": "audit 003",
+   "grade": "Supported",
+   "v_level": "V3",
+   "provisional_v_before": "",
+   "source_quality": "museum, library or institutional page",
+   "access": "read",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "unsupported; reports only",
+   "cited_url_status": "200",
+   "note": "LOC Family Day: Bigfoot the most recognised story (77 visitors), 'popularity across broader regions'; LOC cryptids guide: the Mogollon Monster as 'Arizona's version of Bigfoot'. Morphology not on page",
+   "kb_node": null,
+   "corrections": []
+  },
+  {
+   "omn_id": "OMN-00181",
+   "name": "Chupacabra",
+   "original_tier": "partially corroborated",
+   "audit_batch": "audit 003",
+   "grade": "Supported",
+   "v_level": "V3",
+   "provisional_v_before": "",
+   "source_quality": "museum, library or institutional page",
+   "access": "read",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "unsupported; reports only",
+   "cited_url_status": "200",
+   "note": "LOC Family Day: 'Story of the Chupacabra - Puerto Rico'; LOC guide: Latin American livestock fields. The 1990s date and the canid shift are not on page",
+   "kb_node": null,
+   "corrections": []
+  },
+  {
+   "omn_id": "OMN-00188",
+   "name": "Cthulhu",
+   "original_tier": "research candidate",
+   "audit_batch": "audit 003",
+   "grade": "Supported",
+   "v_level": "V4",
+   "provisional_v_before": "V2",
+   "source_quality": "primary text in translation",
+   "access": "read",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "fictional; literary invention",
+   "cited_url_status": "200",
+   "note": "Lovecraft, 'The Call of Cthulhu': idol with an octopus-like head of feelers, scaly body, claws and narrow wings; 'Cthulhu fhtagn'; R'lyeh. Fiction, as the record says",
+   "kb_node": null,
+   "corrections": []
+  },
+  {
+   "omn_id": "OMN-00189",
+   "name": "Jabberwock",
+   "original_tier": "research candidate",
+   "audit_batch": "audit 003",
+   "grade": "Supported",
+   "v_level": "V3",
+   "provisional_v_before": "V1",
+   "source_quality": "primary text in translation",
+   "access": "read",
+   "cultural_authority": "source-specific; not inferred",
+   "physical_existence": "fictional; literary invention",
+   "cited_url_status": "200",
+   "note": "Carroll 1871, 'Jabberwocky': jaws that bite, claws that catch, eyes of flame; slain with the vorpal sword. Tenniel's illustration not in the text",
+   "kb_node": null,
+   "corrections": []
+  }
+ ],
+ "followups_to_audit_002": [
+  {
+   "followup_id": "CA003-F01",
+   "omn_id": "OMN-00041",
+   "closes": "CA002-005",
+   "finding": "Wikisource Brodeur Gylfaginning (S11) is live again on 10 Dec (not found on 7 Dec). Ch. XXXIV gives the binding with the fetter Gleipnir and Týr's hand as pledge, so Fenrir's binding is now confirmed on the cited source.",
+   "proposed_v_change": "V3 -> V4"
+  },
+  {
+   "followup_id": "CA003-F02",
+   "omn_id": "OMN-00042",
+   "closes": "CA002-006",
+   "finding": "Ch. LI read on S11: 'Thor shall put to death the Midgard Serpent, and shall stride away nine paces' before falling. The Ragnarök locator 51 is verified.",
+   "proposed_v_change": "V3 -> V4"
+  },
+  {
+   "followup_id": "CA003-F03",
+   "omn_id": "OMN-00046",
+   "closes": "CA002-007",
+   "finding": "Ch. XLII on S11: a mare runs from the wood to Svadilfari, and 'Loki had such dealings with Svadilfari, that somewhat later he gave birth to a foal, which was gray and had eight feet'. Ch. XLIX: Hermóðr rides Sleipnir to Hel. Both open details confirmed.",
+   "proposed_v_change": "V3 -> V4"
+  },
+  {
+   "followup_id": "CA003-F04",
+   "omn_id": "OMN-00136",
+   "closes": "CA002-049",
+   "finding": "The failed Smithsonian lead is replaced: Cambridge MAA 1936.205, a carving by Osei Bonsu of a sasa boa, 'the animal form of the vampire-like creature sasabonsam, with human head, animal body and bird's wings'. Graded in audit 003 at V3.",
+   "proposed_v_change": "none (graded here)"
+  },
+  {
+   "followup_id": "CA003-F05",
+   "omn_id": "OMN-00169",
+   "closes": "CA002-050",
+   "finding": "Menehune is graded in audit 003 on the source checkpoint 004 cites for it (Dartmouth student archive), at V3 with an evidence-class note. CA002-050's point about the C18 landing page still stands.",
+   "proposed_v_change": "none (graded here)"
+  }
+ ]
+}

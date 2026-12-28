@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OMNIS Mythos</title>
+<meta name="claude:search" content="The front hall of a private research atlas of mythology, esoteric tradition, ancient technology, cosmic mysteries and natural pattern. A woven loom drawn from the knowledge base, the archive in numbers, doorways to nine instruments, the chronicle of expeditions and consolidations, and a searchable library of every report. Like a museum entrance hall and reading room in one.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+/* VOICE   the entrance hall and reading room of the Observatory: calm, scholarly, unhurried
+   IDEA    a loom on its frame: realms are the warp, every connection in the KB a weft thread
+   PICTURE the loom, drawn live from kb.js, one thread per edge in its lane colour
+   COLOUR and TYPE  inherited from the Observatory: Egyptian blue, chalk, brass; Cormorant + Plex
+   LAYOUT  hero (words left, loom right), numbers, doorways, chronicle, then library (list | reader) */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(20px,4vw,56px);align-items:center;padding:clamp(24px,4vw,56px) max(4vw,16px)}
+.hero blockquote{margin:0 0 18px;font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(30px,3.6vw,44px);line-height:1.08}
+.hero p{color:var(--soft);max-width:56ch;margin:0 0 14px}
+.lanes{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:8px}
+.lanes li{display:grid;grid-template-columns:14px 9em minmax(0,1fr);gap:10px;align-items:baseline;font-size:15px}
+.lanes b{font-weight:600}.lanes span:last-child{color:var(--soft)}
+.loom{margin:0;width:100%;min-height:0;aspect-ratio:5/4;background:var(--deep);border:1px solid var(--rule);border-radius:6px}
+.loom svg text{font-size:11px;stroke:var(--deep)}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));border-block:1px solid var(--rule);background:var(--deep)}
+.nums div{padding:16px max(2vw,14px);border-inline-end:1px solid var(--rule)}
+.nums b{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(30px,3vw,40px);line-height:1;font-variant-numeric:tabular-nums}
+.nums span{color:var(--soft);font-size:14px}
+.band{padding:clamp(28px,4vw,56px) max(4vw,16px)}
+.band>h2{margin-bottom:6px}.band>p.lede{color:var(--soft);margin:0 0 20px;max-width:64ch}
+.doors{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.doors a{display:block;text-decoration:none;color:var(--ink);background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:16px;min-height:44px}
+.doors a:hover{border-color:var(--brass)}
+.doors h3{margin-bottom:6px}.doors p{margin:0;color:var(--soft);font-size:14px}
+.chron{list-style:none;padding:0;margin:0;border-inline-start:2px solid var(--brass);margin-inline-start:6px}
+.chron li{position:relative;padding:4px 0 16px 22px}
+.chron li::before{content:"";position:absolute;inset-inline-start:-7px;top:12px;width:12px;height:12px;border-radius:50%;background:var(--brass);box-shadow:0 0 0 3px var(--bg)}
+.chron button{all:unset;cursor:pointer;font-family:"Cormorant Garamond",Georgia,serif;font-size:23px;line-height:1.15;min-height:32px}
+.chron button:hover{text-decoration:underline}.chron button:focus-visible{outline:2px solid var(--brass)}
+.chron p{margin:4px 0 0;color:var(--soft);font-size:15px;max-width:72ch}
+.lib{display:grid;grid-template-columns:minmax(220px,300px) minmax(0,1fr);border-top:1px solid var(--rule)}
+.shelf{background:var(--deep);border-inline-end:1px solid var(--rule);padding:16px;max-height:100svh;overflow:auto;position:sticky;top:0}
+.shelf input{width:100%;margin-bottom:12px}
+.shelf h4{font:600 13px "IBM Plex Sans",sans-serif;color:var(--brass);margin:14px 0 4px}
+.shelf button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;width:100%;padding:8px 8px;border-radius:6px;min-height:40px;font-size:14px;line-height:1.3}
+.shelf button:hover{background:var(--panel)}.shelf button[aria-current=true]{background:var(--ink);color:var(--deep)}
+.shelf button:focus-visible{outline:2px solid var(--brass)}
+.shelf small{color:var(--soft);font-variant-numeric:tabular-nums}.shelf button[aria-current=true] small{color:var(--deep)}
+.reader{padding:clamp(20px,3vw,40px) max(4vw,16px) 64px;background:var(--panel);min-height:70svh}
+.doc{max-width:74ch}.doc h1{font-size:clamp(30px,3.6vw,42px);margin:0 0 12px}.doc h2{margin:30px 0 8px}.doc h3{margin:22px 0 6px}
+.doc h4,.doc h5{font:600 16px "IBM Plex Sans",sans-serif;margin:18px 0 6px}
+.doc p,.doc li{max-width:70ch}.doc li{margin:3px 0}
+.doc blockquote{border-inline-start:3px solid var(--brass);margin:12px 0;padding:2px 0 2px 14px;color:var(--soft)}
+.doc code{background:var(--deep);padding:1px 5px;border-radius:4px;font-size:.92em}
+.doc pre{overflow-x:auto;max-width:100%;background:var(--deep);padding:12px;border-radius:6px;font-size:13px;line-height:1.45}.doc pre code{background:none;padding:0}
+.doc table{border-collapse:collapse;font-size:14px;margin:12px 0;display:block;overflow-x:auto;max-width:100%}
+.doc th,.doc td{border:1px solid var(--rule);padding:6px 9px;text-align:start;vertical-align:top}.doc th{background:var(--deep)}
+.doc hr{border:0;border-top:1px solid var(--rule);margin:24px 0}
+.doc mark{background:var(--brass);color:#1a1606}
+.dochead{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;color:var(--soft);font-size:14px;margin-bottom:18px}
+.dead{color:var(--soft);text-decoration:underline dotted}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.lib{grid-template-columns:minmax(0,1fr)}.shelf{position:static;max-height:46svh;border-inline-end:0;border-bottom:1px solid var(--rule)}}
+@media(max-width:600px){.lanes li{grid-template-columns:14px minmax(0,1fr)}.lanes span:last-child{grid-column:2}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>OMNIS Mythos</h1>
+    <p>The whole of the Mythos work in one place: the atlas, its instruments, the chronicle of every expedition and consolidation, and a library of the reports.</p>
+  </div>
+  <nav>
+    <a class="btn primary" href="#doc-consolidated-edition">Read the Consolidated Edition</a>
+    <a class="btn" href="#doc-synthesis">The Synthesis</a>
+    <a class="btn" href="atlas.html">Enter the Atlas</a>
+    <a class="btn" href="#library">Library</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div>
+    <blockquote>Meaning is not evidence.</blockquote>
+    <p>The Loom gives meaning; the Forge keeps the receipts. Every idea may join the exploration, but each one says which lane it travels in, and so does every connection between ideas.</p>
+    <ul class="lanes">
+      <li><i class="dot l-evidence"></i><b>Evidence</b><span>material remains, primary texts, measurement or proof</span></li>
+      <li><i class="dot l-interpretation"></i><b>Interpretation</b><span>a scholarly reading of evidence; can be wrong</span></li>
+      <li><i class="dot l-tradition"></i><b>Tradition</b><span>what a tradition teaches about itself, as taught</span></li>
+      <li><i class="dot l-speculation"></i><b>Speculation</b><span>hypothesis, house mythology, our own conjecture</span></li>
+    </ul>
+  </div>
+  <figure class="fig loom" id="loom" role="img" aria-label="A loom: one vertical warp thread per realm, and one horizontal weft thread for every connection in the knowledge base, coloured by lane"></figure>
+</section>
+
+<div class="nums" id="nums"></div>
+
+<section class="band">
+  <h2>Doorways</h2>
+  <p class="lede">Each instrument reads the same knowledge base. None needs a server.</p>
+  <div class="doors">
+    <a href="atlas.html"><h3>Atlas</h3><p>The wheel of realms. Every subject on the rim, every connection a thread in its lane.</p></a>
+    <a href="lab.html"><h3>Laboratory</h3><p>Calendar cycles, tuning, the edge of chaos, ciphers, coastlines, APO probabilities.</p></a>
+    <a href="mysteries.html"><h3>Mysteries</h3><p>Girih, ʻOumuamua, Nebra, the Voynich script and the Hypogeum, as instruments.</p></a>
+    <a href="cosmologies.html"><h3>Cosmologies</h3><p>Creation motifs compared across twelve traditions.</p></a>
+    <a href="bestiary.html"><h3>Bestiary</h3><p>The audited creatures, with the evidence for each.</p></a>
+    <a href="frontier.html"><h3>Frontier</h3><p>Where the knowledge base is thin: unexplored realm pairs and leads.</p></a>
+    <a href="codex.html"><h3>Codex</h3><p>Master Codex R1 crosswalked, with the source register.</p></a>
+    <a href="museum.html"><h3>Museum</h3><p>The Counterexample Museum and the contradiction register.</p></a>
+    <a href="cartograph.html"><h3>Living Atlas research</h3><p>CARTOGRAPH Expedition 005: plural architectures of existence.</p></a>
+  </div>
+</section>
+
+<section class="band" style="background:var(--deep);border-block:1px solid var(--rule)">
+  <h2>Chronicle</h2>
+  <p class="lede">How the work was built, in order. Every step is proposed and unratified until the steward decides.</p>
+  <ol class="chron" id="chron"></ol>
+</section>
+
+<section id="library">
+  <div class="band" style="padding-bottom:16px"><h2>Library</h2><p class="lede" id="libnote">Loading the reports…</p></div>
+  <div class="lib">
+    <aside class="shelf"><input type="search" id="lq" placeholder="Search every report" aria-label="Search every report"><div id="shelf"></div></aside>
+    <article class="reader" id="reader" tabindex="-1"><div class="doc"><p>Choose a report.</p></div></article>
+  </div>
+</section>
+
+<footer class="foot">Status of everything here: proposed, unratified (W0, O0). Mythos only; nothing here touches or cites the OMNIS Engineering work. Gathered from the mythos branch of the OMNIS repository.</footer>
+
+<script src="kb.js"></script>
+<script>
+{
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KB=window.OMNIS_KB||{nodes:[],edges:[],meta:{realms:{}}};
+const LANE={evidence:'var(--ev)',interpretation:'var(--in)',tradition:'var(--tr)',speculation:'var(--sp)'};
+const realms=Object.keys(KB.meta.realms||{});
+const home=new Map(KB.nodes.map(n=>[n.id,(n.realms||[])[0]]));
+
+/* the loom */
+const fig=document.getElementById('loom');
+const drawLoom=()=>{
+  const W=fig.clientWidth,H=fig.clientHeight;if(!W||!H)return;
+  const small=W<520,top=24,bot=small?24:44,padX=22,ix=(W-2*padX)/Math.max(1,realms.length-1);
+  const x=r=>padX+realms.indexOf(r)*ix;
+  const E=KB.edges.filter(e=>home.get(e.a)&&home.get(e.b));
+  const rowH=(H-top-bot)/Math.max(1,E.length);
+  let s=`<rect x="${padX-12}" y="${top-14}" width="${W-2*padX+24}" height="6" rx="3" fill="var(--brass)"/><rect x="${padX-12}" y="${H-bot+6}" width="${W-2*padX+24}" height="6" rx="3" fill="var(--brass)"/>`;
+  realms.forEach((r,i)=>{const c=KB.nodes.filter(n=>(n.realms||[]).includes(r)).length;s+=`<line x1="${padX+i*ix}" x2="${padX+i*ix}" y1="${top-8}" y2="${H-bot+6}" stroke="var(--soft)" stroke-opacity=".45" stroke-width="${1+Math.min(3,c/12)}"><title>${esc(r)}: ${c} subjects</title></line>`});
+  E.forEach((e,i)=>{let a=x(home.get(e.a)),b=x(home.get(e.b));if(a===b){a-=ix*.35;b+=ix*.35}const y=top+i*rowH+rowH/2;
+    s+=`<line x1="${Math.min(a,b)}" x2="${Math.max(a,b)}" y1="${y}" y2="${y}" stroke="${LANE[e.lane]||'var(--soft)'}" stroke-width="${Math.max(1,rowH*.7)}" stroke-linecap="round"><title>${esc(e.a)} · ${esc(e.kind)} · ${esc(e.b)} (${esc(e.lane)})</title></line>`});
+  if(!small)realms.forEach((r,i)=>{s+=`<text x="${padX+i*ix}" y="${H-12}" text-anchor="middle" transform="rotate(-35 ${padX+i*ix} ${H-12})">${esc(r[0]+r.slice(1).toLowerCase())}</text>`});
+  fig.innerHTML=`<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${s}</svg>`;
+};
+const loomRO=new ResizeObserver(drawLoom);loomRO.observe(fig);
+
+/* numbers, only from data that loaded */
+const len=v=>Array.isArray(v)?v.length:(v&&typeof v==='object'?(Array.isArray(v.records)?v.records.length:Array.isArray(v.entries)?v.entries.length:null):null);
+const nums=[[KB.nodes.length,'subjects'],[KB.edges.length,'threads between them'],[realms.length,'realms'],[len(window.OMNIS_BESTIARY),'audited creatures'],[len(window.OMNIS_SOURCES),'registered sources'],[len(window.OMNIS_CONTRADICTIONS),'contradictions tracked']].filter(([n])=>n);
+const numsEl=document.getElementById('nums');
+const paintNums=extra=>{numsEl.innerHTML=nums.concat(extra||[]).map(([n,l])=>`<div><b>${esc(n.toLocaleString())}</b><span>${esc(l)}</span></div>`).join('')};
+paintNums();
+
+/* a small, escaping markdown renderer */
+const inline=t=>esc(t)
+  .replace(/`([^`]+)`/g,(m,c)=>`<code>${c}</code>`)
+  .replace(/!\[([^\]]*)\]\([^)]*\)/g,'[image: $1]')
+  .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g,(m,txt,href)=>/^https?:/.test(href)?`<a href="${href}" rel="noopener" target="_blank">${txt}</a>`:`<a href="#" data-md="${href}">${txt}</a>`)
+  .replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/(^|[^*\w])\*([^*\n]+)\*(?!\w)/g,'$1<em>$2</em>').replace(/~~([^~]+)~~/g,'<del>$1</del>');
+const md=src=>{
+  const L=src.replace(/<!--[\s\S]*?-->/g,'').split('\n');let o='',i=0;
+  const isRow=l=>/^\s*\|.*\|\s*$/.test(l);
+  while(i<L.length){let l=L[i];
+    if(/^```/.test(l)){let b=[];i++;while(i<L.length&&!/^```/.test(L[i]))b.push(L[i++]);i++;o+=`<pre><code>${esc(b.join('\n'))}</code></pre>`;continue}
+    let h=l.match(/^(#{1,5})\s+(.*)$/);if(h){const n=h[1].length;o+=`<h${n}>${inline(h[2])}</h${n}>`;i++;continue}
+    if(/^\s*(-{3,}|\*{3,})\s*$/.test(l)){o+='<hr>';i++;continue}
+    if(isRow(l)&&i+1<L.length&&/^\s*\|[\s:|-]+\|\s*$/.test(L[i+1])){const cells=r=>r.trim().replace(/^\||\|$/g,'').split('|').map(c=>inline(c.trim()));
+      o+='<table><thead><tr>'+cells(l).map(c=>`<th>${c}</th>`).join('')+'</tr></thead><tbody>';i+=2;
+      while(i<L.length&&isRow(L[i]))o+='<tr>'+cells(L[i++]).map(c=>`<td>${c}</td>`).join('')+'</tr>';o+='</tbody></table>';continue}
+    if(/^>\s?/.test(l)){let b=[];while(i<L.length&&/^>\s?/.test(L[i]))b.push(L[i++].replace(/^>\s?/,''));o+=`<blockquote>${md(b.join('\n'))}</blockquote>`;continue}
+    if(/^\s*([-*+]|\d+[.)])\s+/.test(l)){const ord=/^\s*\d/.test(l);let items=[];
+      while(i<L.length&&(/^\s*([-*+]|\d+[.)])\s+/.test(L[i])||(/^\s{2,}\S/.test(L[i])&&items.length))){
+        if(/^\s*([-*+]|\d+[.)])\s+/.test(L[i])&&!/^\s{2,}/.test(L[i]))items.push(L[i].replace(/^\s*([-*+]|\d+[.)])\s+/,''));
+        else items[items.length-1]+='\n'+L[i].replace(/^\s{2,4}/,'');i++}
+      o+=`<${ord?'ol':'ul'}>`+items.map(t=>{const r=t.split('\n');let k=1;while(k<r.length&&r[k].trim()&&!/^\s*([-*+]|\d+[.)])\s|^\s*\||^```|^>/.test(r[k]))k++;return`<li>${inline(r.slice(0,k).join(' '))}${k<r.length?md(r.slice(k).join('\n')):''}</li>`}).join('')+`</${ord?'ol':'ul'}>`;continue}
+    if(!l.trim()){i++;continue}
+    let p=[];while(i<L.length&&L[i].trim()&&!/^(#{1,5}\s|```|>|\s*([-*+]|\d+[.)])\s)/.test(L[i])&&!isRow(L[i]))p.push(L[i++]);
+    if(!p.length){p.push(L[i++])}o+=`<p>${inline(p.join(' '))}</p>`}
+  return o};
+
+/* library */
+let DOCS=[],cur=null;
+const ALIAS=[['research/apo-research','research/apo-research/APO.md'],['research/cartograph','research/cartograph/DOSSIER.md'],['sophia_logos','sophia_logos/SL-001_ARCHITECTURE_OF_CREATION.md'],['codex','codex/GRAND_COSMIC_LOOM_MASTER_CODEX_R1_2026-12-09.md'],['research/recovered-2026-12-09','research/logos-primus/COMPARISON_001.md'],['research/logos-primus','research/logos-primus/COMPARISON_001.md']];
+const shelf=document.getElementById('shelf'),reader=document.getElementById('reader'),lq=document.getElementById('lq');
+const paintShelf=()=>{const q=lq.value.trim().toLowerCase();let g='',h='';
+  DOCS.forEach(d=>{let n=0;if(q){let t=d.lower,k=t.indexOf(q);while(k>-1&&n<999){n++;k=t.indexOf(q,k+q.length)}if(!n)return}
+    if(d.group!==g){g=d.group;h+=`<h4>${esc(g)}</h4>`}
+    h+=`<button type="button" data-id="${esc(d.id)}" aria-current="${cur===d.id}"><span>${esc(d.title)}</span><small>${q?esc(n)+' found':esc(Math.round(d.words/100)/10)+'k'}</small></button>`});
+  shelf.innerHTML=h||'<p>No report contains that.</p>'};
+const open=(id,scroll)=>{const d=DOCS.find(x=>x.id===id);if(!d)return;cur=id;
+  let html=md(d.text);const q=lq.value.trim();
+  if(q.length>2){const re=new RegExp('('+q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi');html=html.replace(/>([^<]+)</g,(m,t)=>'>'+t.replace(re,'<mark>$1</mark>')+'<')}
+  reader.innerHTML=`<div class="doc"><div class="dochead"><span>${esc(d.group)}</span><span>${esc(d.words.toLocaleString())} words</span><span>${esc(d.path)}</span></div>${html}</div>`;
+  reader.querySelectorAll('a[data-md]').forEach(a=>{const base=d.path.split('/').slice(0,-1);const parts=base.concat(a.dataset.md.split('#')[0].split('/'));const st=[];
+    parts.forEach(p=>{if(p==='..')st.pop();else if(p&&p!=='.')st.push(p)});let path=st.join('/').replace(/^mythos\//,'').replace(/\/$/,'');
+    const ob=path.match(/^observatory\/([a-z]+)\.html$/);if(ob){a.href=(ob[1]==='index'?'atlas':ob[1])+'.html'+(a.dataset.md.includes('#')?'#'+a.dataset.md.split('#')[1]:'');delete a.dataset.md;return}
+    for(const[k,v]of ALIAS)if(path===k||path.startsWith(k+'/'))path=v;
+    const t=DOCS.find(x=>x.path===path||x.path===path+'/README.md');
+    if(t)a.dataset.open=t.id;else{a.removeAttribute('href');a.className='dead';a.title='Not in this library'}});
+  paintShelf();if(location.hash!=='#doc-'+id)history.replaceState(null,'','#doc-'+id);
+  if(scroll){reader.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});reader.focus({preventScroll:true})}};
+shelf.addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(b)open(b.dataset.id,true)});
+reader.addEventListener('click',e=>{const a=e.target.closest('a[data-open]');if(a){e.preventDefault();open(a.dataset.open,true)}else if(e.target.closest('a[data-md]:not([data-open])'))e.preventDefault()});
+let qt;lq.addEventListener('input',()=>{clearTimeout(qt);qt=setTimeout(()=>{paintShelf();if(cur)open(cur,false)},150)});
+
+const chron=document.getElementById('chron');
+const NOTE={
+'DISCOVERY_SWEEP_001.md':'The archive recovered and mapped. The four lanes set out, and the first Atlas built.',
+'EXPEDITION_002.md':'Ancient Technology Checkpoint 002 and the 103-record creature audit recovered; the harmony finding; new instruments.',
+'EXPEDITION_003.md':'Five open disputes turned into instruments: girih, ʻOumuamua, Nebra, the Voynich script and the Hypogeum. The girih correction.',
+'EXPEDITION_004.md':'Sources read in full. The Hypogeum corrected (whole-tone ratios, not equal steps); the cipher laboratory and the Map of Cosmologies.',
+'CONSOLIDATION_001.md':'The SOPHIA–LOGOS expeditions and the Grand Consolidation relay reconciled: one ledger of figures, one label crosswalk, the taxonomy collision.',
+'CONSOLIDATION_002.md':'The Loom gathered: the archive swept and merged with Master Codex R1. Its figures checked, and one rule found stated eight ways.',
+'CONSOLIDATION_003.md':'Research recovered and reproduced (APO models byte for byte, the Loom kernel’s 94 tests); a contradiction register, a 66-entry source register, the Codex and the Museum.',
+'CONSOLIDATION_004.md':'The Architecture of Return: CX-15 resolved, the 225-record atlas verified (CX-17 reconciled), the four V5 grades withdrawn, L1 preregistered, the trilemma of return, Orion, and CX-01 kept both; then the codex family read in date order (CX-18, CX-19, CX-20); the line of record: every version compared, the most coherent kept; Creature Atlas audit 003, so all 225 creature records are graded; the nine movements told as one story; and the steward’s canon registry consolidated (the Seven Symbols canon, v5.1 the baseline).',
+'CONSOLIDATION_005.md':'The Living Atlas: archive custody by hash, CARTOGRAPH Expedition 004 matched byte for byte, VERITAS as a validation contract, not a truth oracle.',
+'ARCHIVE_SWEEP_001.md':'A read-only sweep of Drive and Dropbox for Mythos material: where everything lives, what each file is, and what was not opened.',
+'research/cartograph/DOSSIER.md':'The plural architectures of existence: ten claim records, five model comparisons, five contradiction updates, four untested hypotheses. No new influence claims.'};
+const firstLine=d=>NOTE[d.path]||'';
+const MOVED={'research-cartograph-expedition-005-master-report':'research-cartograph-dossier'};
+const onHash=()=>{const m=location.hash.match(/^#doc-(.+)$/);if(!m||!DOCS.length)return;let id=decodeURIComponent(m[1]);if(!DOCS.some(d=>d.id===id)){id=MOVED[id]||(DOCS.find(d=>id.startsWith(d.id.split('-').slice(0,3).join('-')))||{}).id||DOCS[0].id}open(id,true)};
+window.addEventListener('hashchange',onHash);
+
+fetch('library.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(list=>{
+  DOCS=list.map(d=>({...d,lower:d.text.toLowerCase()}));
+  const words=DOCS.reduce((a,d)=>a+d.words,0);
+  document.getElementById('libnote').textContent=`${DOCS.length} reports, ${words.toLocaleString()} words. Search across all of them, or follow the links inside a report.`;
+  paintNums([[DOCS.length,'reports in the library']]);
+  const steps=DOCS.filter(d=>d.group==='Chronicle');
+  chron.innerHTML=steps.map(d=>`<li><button type="button" data-id="${esc(d.id)}">${esc(d.title)}</button><p>${esc(firstLine(d))}</p></li>`).join('');
+  chron.addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(b)open(b.dataset.id,true)});
+  paintShelf();
+  if(/^#doc-/.test(location.hash))onHash();else open(DOCS[0].id,false);
+}).catch(()=>{document.getElementById('libnote').textContent='The library could not be loaded. The instruments above still work.'});
+}
+</script>
+</body>
+</html>

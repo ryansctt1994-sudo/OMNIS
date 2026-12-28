@@ -1,0 +1,45 @@
+{
+ "meta": {
+  "title": "AT branch owner response to the staged V5 disputes (checkpoint 005 staging)",
+  "date": "2026-12-10",
+  "owner": "Claude (AT namespace owner, per checkpoint 004 id_allocation)",
+  "source": "research/uploads-2026-12-09/OMNIS_005_staging.zip: Staging/disagreement_register.csv and at_audit_reported.csv (reported by Grok)",
+  "rule": "An owner may withdraw its own contributor grade. That is not a final grade: under schema v2.0 no AI agreement counts as evidence, and final_v needs an independent auditor. The grades in at_cp002.json are left unchanged; this file records the withdrawal and the proposed split.",
+  "status": "proposed; disputes stay open in the staging register until an independent audit and Ryan's approval"
+ },
+ "responses": [
+  {
+   "claim_id": "AT-01-C3",
+   "contributor_grade": "V5",
+   "reported_proposal": "split V4/V3",
+   "owner_position": "concur; withdraw V5",
+   "reason": "The note counts Periplus section 6 as a second independent line, but Periplus attests trade in Indian iron and steel, not its standing as a quality benchmark in medieval Islamic writing. That trade proposition is already claim AT-01-C2 (V3), so Periplus was counted twice. The benchmark claim rests on one secondary (Alipour & Rehren 2014) reporting al-Kindi, al-Biruni and Tusi; the primary texts were not read.",
+   "proposed": "AT-01-C3 at V4 (one exact secondary locator); trade stays in AT-01-C2. Back to V5 only if a primary text (al-Kindi's treatise on swords, al-Biruni's Jamahir) is opened at a locator."
+  },
+  {
+   "claim_id": "AT-11-C1",
+   "contributor_grade": "V5",
+   "reported_proposal": "V4",
+   "owner_position": "concur; withdraw V5",
+   "reason": "Freeth et al. 2021 and Carman & Evans are different research groups but read the same 2005 CT and surface imaging, so their evidence origin is shared; and Carman & Evans was read through Archaeology magazine, an intermediary.",
+   "proposed": "V4. Route back to V5: a source with an independent evidence origin, e.g. Price's 1974 gamma-radiograph study, opened at a locator."
+  },
+  {
+   "claim_id": "AT-35-C2",
+   "contributor_grade": "V5",
+   "reported_proposal": "V4",
+   "owner_position": "concur; withdraw V5",
+   "reason": "Lechtman 1996 and Lechtman & Macfarlane 2005 share an author and an analytical programme, so they are one line, not two. Whether Protzen & Nair 2013 independently observe pouring in place, rather than citing Lechtman, was not recorded at a locator. Scope: the claim says 'the cramps' but the analysis concerns sampled Pumapunku cramps.",
+   "proposed": "V4, scoped to the analysed Pumapunku cramps. Reopen Protzen & Nair for an independent observation before any V5."
+  },
+  {
+   "claim_id": "AT-37-C1",
+   "contributor_grade": "V5",
+   "reported_proposal": "split V4/V3",
+   "owner_position": "concur with split; withdraw V5",
+   "reason": "Two propositions in one claim: (a) the charts were teaching and memory devices not carried at sea; (b) there are three types, mattang, rebbelib and meddo. The second source is a Library of Congress blog, a popular summary.",
+   "proposed": "Split into AT-37-C1a (function) and AT-37-C1b (typology), new claim IDs to be allocated by the owner only after approval; grades set by the independent auditor after reopening Genz et al. 2009 at locators. Until then neither half is above V4."
+  }
+ ],
+ "pattern": "All four V5 claims in the AT branch fail the same test: the sources counted as independent were not independent in origin (a shared dataset, a shared author, a source for a different proposition, or a compound claim). It parallels engineering blocker B21 on the foundation branch, as summarised in the steward's pasted repository audit (V5 grades from unqualified evidence roots); that blocker was not inspected here."
+}

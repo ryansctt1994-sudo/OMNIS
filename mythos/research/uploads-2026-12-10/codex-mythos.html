@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Codex Mythos — The Loom, the Forge & the Chain That Binds Them</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0d0f16;
+    --ink-2:#12151f;
+    --ink-3:#171b27;
+    --vellum:#e7e0cd;
+    --vellum-dim:#b7b09b;
+    --taupe:#8a836f;
+    --gilt:#c6a24a;
+    --gilt-soft:#d8bd76;
+    --verdigris:#6aa596;
+    --porphyry:#c07d7d;
+    --line:rgba(198,162,74,.16);
+    --line-strong:rgba(198,162,74,.34);
+    --serif-display:'Cormorant Garamond','Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;
+    --serif-body:'EB Garamond','Iowan Old Style',Palatino,Georgia,serif;
+    --mono:'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+    --gutter:76px;
+  }
+
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:
+      radial-gradient(1200px 700px at 82% -8%, rgba(106,165,150,.06), transparent 60%),
+      radial-gradient(1000px 620px at 10% 4%, rgba(198,162,74,.06), transparent 55%),
+      var(--ink);
+    color:var(--vellum);
+    font-family:var(--serif-body);
+    font-size:19px;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  ::selection{background:rgba(198,162,74,.24);color:#fff}
+
+  a{color:var(--gilt-soft);text-decoration:none;border-bottom:1px solid var(--line-strong)}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--gilt);outline-offset:3px}
+
+  .wrap{max-width:1040px;margin:0 auto;padding:0 28px}
+
+  /* ————— frontispiece ————— */
+  .frontispiece{
+    min-height:92vh;
+    display:flex;flex-direction:column;justify-content:center;
+    padding:120px 0 90px;position:relative;overflow:hidden;
+  }
+  .frontispiece::after{
+    content:"";position:absolute;left:0;right:0;bottom:0;height:1px;
+    background:linear-gradient(90deg,transparent,var(--line-strong) 20%,var(--line-strong) 80%,transparent);
+  }
+  .rabbit-sigil{
+    font-family:var(--mono);color:var(--gilt);font-size:26px;letter-spacing:.35em;
+    opacity:0;transform:translateY(8px);
+  }
+  .eyebrow{
+    font-family:var(--mono);font-size:12px;letter-spacing:.42em;text-transform:uppercase;
+    color:var(--taupe);
+  }
+  .frontispiece .eyebrow{margin:26px 0 18px}
+  .title{
+    font-family:var(--serif-display);font-weight:600;
+    font-size:clamp(48px,9vw,112px);line-height:.96;letter-spacing:-.01em;
+    margin:0;color:var(--vellum);
+  }
+  .title .amp{font-style:italic;font-weight:500;color:var(--gilt)}
+  .title .light{color:var(--gilt-soft)}
+  .subtitle{
+    font-family:var(--serif-display);font-style:italic;font-weight:400;
+    font-size:clamp(20px,3vw,30px);color:var(--vellum-dim);
+    margin:22px 0 0;max-width:34ch;
+  }
+  .colophon-line{
+    font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;color:var(--taupe);
+    margin-top:44px;line-height:1.9;
+  }
+  .colophon-line b{color:var(--vellum-dim);font-weight:500}
+  .fade-seq>*{opacity:0;transform:translateY(10px)}
+
+  /* ————— the chain spine ————— */
+  .codex{position:relative;padding:20px 0 40px}
+  .codex .wrap{position:relative}
+  .spine{position:absolute;left:calc(28px + 12px);top:0;bottom:0;width:1px;
+    background:linear-gradient(180deg,transparent,var(--line-strong) 3%,var(--line-strong) 97%,transparent);}
+  .section{position:relative;padding:64px 0 8px;padding-left:var(--gutter)}
+  .node{
+    position:absolute;left:28px;top:78px;width:26px;height:26px;border-radius:50%;
+    border:1px solid var(--line-strong);background:var(--ink);
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--mono);font-size:10px;color:var(--gilt);z-index:2;
+  }
+  .node::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gilt);opacity:.85}
+  .node.sealed::before{width:11px;height:11px;box-shadow:0 0 0 3px rgba(198,162,74,.14)}
+
+  .sec-eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:.34em;text-transform:uppercase;color:var(--verdigris);margin-bottom:12px}
+  .sec-title{
+    font-family:var(--serif-display);font-weight:600;letter-spacing:-.005em;
+    font-size:clamp(30px,4.6vw,48px);line-height:1.02;margin:0 0 8px;color:var(--vellum);
+  }
+  .sec-lede{font-size:20px;color:var(--vellum-dim);max-width:60ch;margin:14px 0 8px}
+  .sec-lede em{color:var(--vellum);font-style:italic}
+
+  /* ————— first law ————— */
+  .inscription{
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    padding:40px 0;margin:30px 0 26px;
+  }
+  .inscription .law{
+    font-family:var(--serif-display);font-weight:500;font-style:italic;
+    font-size:clamp(28px,4.6vw,46px);line-height:1.12;color:var(--gilt-soft);
+    margin:0;max-width:24ch;
+  }
+  .inscription .law .drop{font-size:1.25em;font-weight:600;color:var(--gilt);font-style:normal}
+  .law-attr{font-family:var(--mono);font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--taupe);margin-top:22px}
+  .companions{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:14px}
+  .companions li{
+    display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:baseline;
+    font-size:18.5px;color:var(--vellum-dim);
+  }
+  .companions .mark{font-family:var(--mono);color:var(--verdigris);font-size:13px}
+  .companions b{color:var(--vellum);font-weight:500;font-style:italic;font-family:var(--serif-display)}
+
+  /* ————— twin disciplines ————— */
+  .twins{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:26px 0 6px}
+  .discipline{
+    background:linear-gradient(180deg,var(--ink-2),var(--ink));
+    border:1px solid var(--line);border-radius:2px;padding:28px 26px;position:relative;
+  }
+  .discipline .glyph{font-family:var(--mono);font-size:12px;letter-spacing:.3em;color:var(--gilt);text-transform:uppercase}
+  .discipline h3{font-family:var(--serif-display);font-weight:600;font-size:30px;margin:8px 0 12px;color:var(--vellum)}
+  .discipline.forge{font-family:var(--mono);font-size:14.5px;line-height:1.75;color:var(--vellum-dim)}
+  .discipline.forge h3{font-family:var(--serif-display)}
+  .discipline p{margin:0 0 12px}
+  .discipline p:last-child{margin-bottom:0}
+  .separation{
+    margin:24px 0 4px;padding:22px 26px;border:1px dashed var(--line-strong);border-radius:2px;
+    background:rgba(192,125,125,.05);
+  }
+  .separation .flag{font-family:var(--mono);font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--porphyry)}
+  .separation p{margin:8px 0 0;font-size:19px;color:var(--vellum)}
+  .separation em{color:var(--gilt-soft);font-style:italic}
+
+  /* ————— genealogy ————— */
+  .lineage{list-style:none;counter-reset:gen;padding:0;margin:26px 0 0}
+  .lineage li{
+    counter-increment:gen;position:relative;padding:11px 0 11px 62px;
+    border-bottom:1px solid var(--line);
+  }
+  .lineage li::before{
+    content:counter(gen,decimal-leading-zero);position:absolute;left:0;top:12px;
+    font-family:var(--mono);font-size:12px;color:var(--gilt);letter-spacing:.1em;
+  }
+  .lineage .name{font-family:var(--serif-display);font-size:24px;font-weight:500;color:var(--vellum)}
+  .lineage .gloss{font-size:16px;color:var(--taupe);font-style:italic}
+  .lineage-note{font-family:var(--mono);font-size:12.5px;color:var(--taupe);line-height:1.8;margin-top:18px}
+
+  /* ————— arcana / great works ————— */
+  .arcana{display:grid;gap:20px;margin:28px 0 0}
+  .arcanum{
+    background:linear-gradient(180deg,var(--ink-3),var(--ink));
+    border:1px solid var(--line);border-radius:2px;padding:28px 28px 24px;
+    transition:border-color .4s ease, transform .4s ease;
+  }
+  .arcanum:hover{border-color:var(--line-strong);transform:translateY(-2px)}
+  .arc-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 16px;margin-bottom:6px}
+  .arc-name{font-family:var(--serif-display);font-weight:600;font-size:clamp(26px,3.4vw,36px);color:var(--vellum);line-height:1}
+  .arc-true{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--verdigris)}
+  .arc-gloss{font-size:19px;color:var(--vellum-dim);margin:10px 0 16px;max-width:66ch}
+  .arc-gloss em{color:var(--gilt-soft);font-style:italic}
+  .relics{font-family:var(--mono);font-size:12.5px;color:var(--taupe);line-height:1.85;margin:0 0 16px}
+  .relics b{color:var(--vellum-dim);font-weight:500;letter-spacing:.04em}
+  .standing{
+    border-top:1px solid var(--line);padding-top:14px;
+    font-family:var(--mono);font-size:12px;letter-spacing:.02em;color:var(--vellum-dim);line-height:1.9;
+  }
+  .standing .lbl{color:var(--taupe);letter-spacing:.22em;text-transform:uppercase;font-size:10.5px}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;
+    padding:4px 9px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
+  .tag.prohibited,.tag.held{color:var(--porphyry)}
+  .tag.selfver{color:var(--gilt)}
+  .tag.gate{color:var(--verdigris)}
+  .tag.frozen{color:var(--vellum-dim)}
+
+  /* ————— relics grid ————— */
+  .instruments{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin:26px 0 0}
+  .instrument{border:1px solid var(--line);border-radius:2px;padding:20px 22px;background:var(--ink-2)}
+  .instrument h4{font-family:var(--serif-display);font-weight:600;font-size:24px;margin:0 0 2px;color:var(--vellum)}
+  .instrument .kind{font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--verdigris)}
+  .instrument p{font-size:16.5px;color:var(--vellum-dim);margin:10px 0 0}
+  .instrument .spec{font-family:var(--mono);font-size:11.5px;color:var(--taupe);margin-top:9px;line-height:1.7}
+
+  /* ————— guardian ————— */
+  .guardian{
+    display:grid;grid-template-columns:auto 1fr;gap:34px;align-items:center;
+    border:1px solid var(--line);border-radius:2px;padding:34px 32px;margin:26px 0 0;
+    background:radial-gradient(600px 300px at 0% 0%, rgba(198,162,74,.07), transparent 60%), var(--ink-2);
+  }
+  .guardian .face{font-family:var(--mono);font-size:clamp(40px,8vw,72px);color:var(--gilt);letter-spacing:.06em}
+  .guardian h3{font-family:var(--serif-display);font-weight:600;font-size:32px;margin:0 0 8px;color:var(--vellum)}
+  .guardian p{margin:0 0 12px;color:var(--vellum-dim);font-size:19px}
+  .guardian .oath{font-style:italic;color:var(--gilt-soft)}
+  .guardian .watch{font-family:var(--mono);font-size:12px;color:var(--taupe);margin-top:6px}
+
+  /* ————— litany ————— */
+  .litany{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:0}
+  .litany li{padding:16px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:44px 1fr;gap:18px;align-items:baseline}
+  .litany .num{font-family:var(--mono);font-size:12px;color:var(--gilt);letter-spacing:.08em}
+  .litany .text{font-size:19px;color:var(--vellum)}
+  .litany .text span{display:block;font-family:var(--mono);font-size:12px;color:var(--taupe);margin-top:5px;letter-spacing:.02em}
+  .canon{margin-top:22px;font-family:var(--mono);font-size:12.5px;color:var(--vellum-dim);line-height:1.9;
+    border-left:1px solid var(--line-strong);padding-left:18px}
+  .canon b{color:var(--gilt)}
+
+  /* ————— gates ————— */
+  .gates{margin:24px 0 0}
+  .gate{display:grid;grid-template-columns:auto 1fr;gap:18px;padding:18px 0;border-bottom:1px solid var(--line);align-items:baseline}
+  .gate .glyph{font-family:var(--mono);color:var(--porphyry);font-size:15px;letter-spacing:.1em}
+  .gate .glyph.ajar{color:var(--verdigris)}
+  .gate .body h4{font-family:var(--serif-display);font-weight:600;font-size:23px;margin:0 0 4px;color:var(--vellum)}
+  .gate .body p{margin:0;color:var(--vellum-dim);font-size:17.5px}
+  .gate .body .status{font-family:var(--mono);font-size:11.5px;color:var(--taupe);margin-top:7px;letter-spacing:.03em}
+
+  /* ————— colophon ————— */
+  .colophon{padding:70px 0 40px;padding-left:var(--gutter);position:relative}
+  .colophon .seal-text{
+    font-family:var(--serif-display);font-style:italic;font-weight:500;
+    font-size:clamp(24px,3.6vw,34px);line-height:1.28;color:var(--gilt-soft);max-width:30ch;margin:0 0 26px;
+  }
+  .colophon .fine{font-family:var(--mono);font-size:12.5px;color:var(--taupe);line-height:2;max-width:70ch}
+  .colophon .fine b{color:var(--vellum-dim);font-weight:500}
+  .footrule{height:1px;background:linear-gradient(90deg,var(--line-strong),transparent);margin-top:40px}
+
+  /* ————— reveal ————— */
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .9s ease, transform .9s ease}
+  .reveal.seen{opacity:1;transform:none}
+
+  /* ————— responsive ————— */
+  @media (max-width:760px){
+    :root{--gutter:0px}
+    body{font-size:18px}
+    .spine{display:none}
+    .node{position:static;margin-bottom:14px;width:auto;height:auto;border:none;background:none;
+      justify-content:flex-start;color:var(--verdigris);font-size:11px;letter-spacing:.3em}
+    .node::before{width:6px;height:6px;margin-right:10px}
+    .node.sealed::before{width:9px;height:9px}
+    .section{padding:52px 0 8px}
+    .colophon{padding-left:0}
+    .twins,.instruments{grid-template-columns:1fr}
+    .guardian{grid-template-columns:1fr;text-align:left;gap:16px}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .reveal,.fade-seq>*,.rabbit-sigil{transition:none!important;animation:none!important;opacity:1!important;transform:none!important}
+  }
+
+  @media print{
+    body{background:#fff;color:#1a1a1a}
+    .spine,.node{display:none}
+    .arcanum,.discipline,.instrument,.guardian{border-color:#ccc;background:#fff;break-inside:avoid}
+    .section{padding-left:0}
+  }
+</style>
+</head>
+<body>
+
+  <!-- ══════════════ FRONTISPIECE ══════════════ -->
+  <header class="frontispiece">
+    <div class="wrap fade-seq">
+      <div class="rabbit-sigil">•ㅅ•</div>
+      <div class="eyebrow">Codex &nbsp;·&nbsp; the Weaver–Cathedral lineage &nbsp;·&nbsp; MMXXVI</div>
+      <h1 class="title">Codex<br>Mythos<span class="amp">,</span><br><span class="light">the Loom &amp; the Forge</span></h1>
+      <p class="subtitle">A salvaged concordance of the names, the works, and the doctrines that bind them.</p>
+      <div class="colophon-line">
+        Kept by <b>@TheraPantis</b> &nbsp;/&nbsp; compiled from the append-only ledger<br>
+        The Loom carries no authority. The names herein are memory, not capability.
+      </div>
+    </div>
+  </header>
+
+  <main class="codex">
+    <div class="wrap">
+      <div class="spine" aria-hidden="true"></div>
+
+      <!-- ═══ I · THE FIRST LAW ═══ -->
+      <section class="section reveal">
+        <div class="node" aria-hidden="true"></div>
+        <div class="sec-eyebrow">I · The First Law</div>
+        <h2 class="sec-title">The stone laid before all others</h2>
+        <div class="inscription">
+          <p class="law"><span class="drop">N</span>o mechanism may silently convert uncertainty into authority.</p>
+          <div class="law-attr">The Master Invariant · carried through every work</div>
+        </div>
+        <p class="sec-lede">Beneath the First Law stand its companions — the vows the architecture is not permitted to break:</p>
+        <ul class="companions">
+          <li><span class="mark">✦</span><span><b>The Meaning Clause.</b> The system must never decide for a human being what counts as meaningful in their life.</span></li>
+          <li><span class="mark">✦</span><span><b>The Honesty Stone.</b> The Cathedral shall never project its own constraints onto the human.</span></li>
+          <li><span class="mark">✦</span><span><b>The Boundary of Evidence.</b> IO is not execution — IO is imported evidence. All external reality enters through the schema.</span></li>
+          <li><span class="mark">✦</span><span><b>The Closing Door.</b> Fail-closed over fail-open, without exception, in every place security is claimed.</span></li>
+        </ul>
+      </section>
+
+      <!-- ═══ II · TWIN DISCIPLINES ═══ -->
+      <section class="section reveal">
+        <div class="node" aria-hidden="true"></div>
+        <div class="sec-eyebrow">II · The Twin Disciplines</div>
+        <h2 class="sec-title">The Forge and the Loom</h2>
+        <p class="sec-lede">Two hands work every artifact. One makes what can be run and receipted; the other weaves what can be remembered and meant. This Codex is set in both their tongues — and the wall between them is load-bearing.</p>
+        <div class="twins">
+          <div class="discipline">
+            <div class="glyph">⚒ &nbsp;The Forge</div>
+            <h3>Mechanism &amp; Receipt</h3>
+          </div>
+          <div class="discipline forge">
+            <div class="glyph">☍ &nbsp;The Loom</div>
+            <h3 style="font-family:var(--serif-display)">Name &amp; Memory</h3>
+            <p>The Loom weaves the story the Forge is not permitted to tell. It names the works so a mind can hold them, threads the lineage, and keeps the meaning warm.</p>
+            <p>Everything it says is narrative. None of it decides.</p>
+          </div>
+        </div>
+        <div class="twins" style="margin-top:0">
+          <div class="discipline forge" style="grid-column:1">
+            <p>THAT WHICH IS FORGED MUST BE FORGED FAIL-CLOSED.</p>
+            <p>THAT WHICH IS CLAIMED MUST BE RECEIPTED — a digest and a witnessed identity, or it does not rise.</p>
+            <p>THE FORGE SPEAKS IN THIS PLAIN HAND: sha256sum, pytest, git. Origin tooling only after raw evidence exists.</p>
+          </div>
+          <div class="discipline" style="grid-column:2">
+            <p style="color:var(--vellum-dim);font-size:18px">Where the Forge builds the enforcement kernel, the Loom builds the cathedral around it in the mind — so the builder does not lose the plan.</p>
+            <p style="color:var(--taupe);font-size:16px;font-style:italic">Beautiful names are permitted. Powerful claims are not.</p>
+          </div>
+        </div>
+        <div class="separation">
+          <div class="flag">◆ Non-negotiable structural law</div>
+          <p>Forge and Loom must never merge. The <em>mythos layer carries no normative authority.</em> A symbolic name may christen a module; it may never grant that module a permission, a guarantee, or a rung of evidence it has not earned in the Forge.</p>
+        </div>
+      </section>
+
+      <!-- ═══ III · THE GENEALOGY ═══ -->
+      <section class="section reveal">
+        <div class="node" aria-hidden="true"></div>
+        <div class="sec-eyebrow">III · The Genealogy</div>
+        <h2 class="sec-title">The bloodline of the work</h2>
+        <p class="sec-lede">One descent, begun in the late months of 2025, each stage feeding the next. Order here is real — it carries the memory of how the architecture learned itself.</p>
+        <ol class="lineage">
+          <li><span class="name">Symmind</span> &nbsp;<span class="gloss">— the first mind-seed</span></li>
+          <li><span class="name">Living Knowledge Weave</span> &nbsp;<span class="gloss">— the first Loom</span></li>
+          <li><span class="name">Cathedral</span> &nbsp;<span class="gloss">— the edifice raised</span></li>
+          <li><span class="name">CathedralCore</span> &nbsp;<span class="gloss">— the heart hardened</span></li>
+          <li><span class="name">ANGELA</span> &nbsp;<span class="gloss">— the tended intelligence</span></li>
+          <li><span class="name">Boundary Protocol</span> &nbsp;<span class="gloss">— the drawing of limits</span></li>
+          <li><span class="name">ZOREL-717</span> &nbsp;<span class="gloss">— the guardian cast in silicon</span></li>
+          <li><span class="name">a717</span> &nbsp;<span class="gloss">— the guardian refined</span></li>
+          <li><span class="name">Weaver</span> &nbsp;<span class="gloss">— the Loom made lab</span></li>
+          <li><span class="name">Intelligence Fusion Engine</span> &nbsp;<span class="gloss">— the confluence</span></li>
+        </ol>
+        <p class="lineage-note">// LEDGER NOTE — In the registry, several stages remain lineage_stage_UNRESOLVED (Symmind, Living Knowledge Weave, ANGELA, Boundary Protocol, a717, Intelligence Fusion Engine, and the Weaver-node). Lineage is proven against artifacts, not names — the five-part test has not yet been run.</p>
+      </section>
+
+      <!-- ═══ IV · THE GREAT WORKS ═══ -->
+      <section class="section reveal">
+        <div class="node" aria-hidden="true"></div>
+        <div class="sec-eyebrow">IV · The Great Works</div>
+        <h2 class="sec-title">The Arcana — edifices of the portfolio</h2>
+        <p class="sec-lede">Each work is given twice: its name in the Loom, and its standing in the Forge. The second is always the true one.</p>
+
+        <div class="arcana">
+
+          <article class="arcanum">
+            <div class="arc-head">
+              <span class="arc-name">The Cathedral</span>
+              <span class="arc-true">Cathedral-OS · CathedralCore</span>
+            </div>
+            <p class="arc-gloss">The great edifice. Its memory is <em>the Chronicle</em> — an append-only, hash-chained ledger that remembers all and forgets nothing. Through the <em>Ilion Gate</em> pass all transitions; the <em>Honesty Stone</em> is set in its floor; the <em>Coherence Stacker</em>, the <em>MAO</em>, and <em>Succession</em> hold its balance.</p>
+            <p class="relics"><b>RELICS</b> — chronicle.py · ilion_gate.py · cathedral_main.py · mao_v3.py · coherence_stacker.py · succession.py &nbsp;//&nbsp; ledger primitive: append-only hash-chained JSONL · v1.0 Labyrinth/Weaver release: 393+ passing tests, 64/64 checksums</p>
+            <div class="standing">
+              <span class="lbl">Standing in the Forge</span><br>
+              Reclassified under adversarial self-review (Jul 2026) as an <b>executable research prototype</b> — NOT a validated enforcement kernel. P0 defects reproduced: cache-path auth/bounds bypass; unchecked pressure bound; non-atomic commit; the "WORM" chain is a mutable in-memory structure. Terms proof / WORM / WCET / HSM flagged as stronger than their mechanisms. Validation was self-run.
+              <div class="tags"><span class="tag selfver">Self-verified</span><span class="tag gate">Witness 0/2</span><span class="tag prohibited">Production prohibited</span></div>
+            </div>
+          </article>
+
+          <article class="arcanum">
+            <div class="arc-head">
+              <span class="arc-name">The Weaver</span>
+              <span class="arc-true">Weaver Intelligence Lab · Labyrinth OS</span>
+            </div>
+            <p class="arc-gloss">The Loom made into a laboratory — a formal workspace for the study of AGI, ASI, and RSI, bound by a receipts-culture and <em>twenty foundational invariants</em>. In the Labyrinth handoff, the symbolic names stepped aside: the Cathedral Supervisor became the Governed Task Supervisor, the <em>Lucifer Latch</em> became the Safety Interlock. The myth retired so the engineering could be witnessed.</p>
+            <p class="relics"><b>LINEAGE</b> — LABYRINTH OS / Weaver-Cathedral v1.0 final handoff · architecture FROZEN · Phase P0.1 complete &nbsp;//&nbsp; adjacent: extract the tamper-evident ledger as a library · mechanize invariants in TLA+ / Lean 4 · the stochastic-hybrid runtime-assurance paper</p>
+            <div class="standing">
+              <span class="lbl">Standing in the Forge</span><br>
+              E2 / O1 / SELF_VERIFIED · Authority NONE. Next eligible gate is <b>E3 — independent reproduction</b> bound to the exact frozen release digest, signed by a non-origin operator. New architecture is paused unless it unblocks witnessing; blocked on recruiting an accountable external witness. A doc-integrity "Reproduction Starter" exists (stdlib verifier → FULL_MATCH, 30 checks) — but it covers the manuscript, not the engine.
+              <div class="tags"><span class="tag frozen">Frozen v1.0</span><span class="tag selfver">Self-verified E2</span><span class="tag gate">Awaiting witness</span><span class="tag prohibited">Production prohibited</span></div>
+            </div>
+          </article>
+
+          <article class="arcanum">
+            <div class="arc-head">
+              <span class="arc-name">Lumen Nexus</span>
+              <span class="arc-true">LNX · the Seal that is Held</span>
+            </div>
+            <p class="arc-gloss">The nexus of light — a governed-development stack whose seal is deliberately <em>held</em>. At its center stands <em>PG-001R</em>, a clean-room reimagining of the promotion gate that inherits neither the identity nor the evidence of the old PG-001. A second steward, named <em>the Void</em>, was written into the doctrine — but holds only read-only keys, so the dual-steward vow cannot yet be enforced.</p>
+            <p class="relics"><b>SEAT</b> — github.com/ryansctt1994-sudo/Lumen-Nexus · R0–R6 evidence ladder · PG-001R bound to merge aa52a1c &nbsp;//&nbsp; keystone contradiction C-RCPT-001: the ReceiptLedger has a single owner, and it blocks the whole receipt chain</p>
+            <div class="standing">
+              <span class="lbl">Standing in the Forge</span><br>
+              Posture: <b>GOVERNED DEVELOPMENT</b> · architecture FROZEN · Seal HELD · production authority PROHIBITED. Highest established evidence is R2[self] — origin-controlled, no independent witness, no receipt. Critical path: close the receipt chain → independent reproduction → dispose of the historical PG-001.
+              <div class="tags"><span class="tag frozen">Frozen</span><span class="tag held">Seal held</span><span class="tag prohibited">Production prohibited</span></div>
+            </div>
+          </article>
+
+          <article class="arcanum">
+            <div class="arc-head">
+              <span class="arc-name">Mythos</span>
+              <span class="arc-true">MythosFlow · OpenMythos · Mathos Prime</span>
+            </div>
+            <p class="arc-gloss">The dreaming core — a recurrent-depth engine wed to an orchestrator through an auditable bridge. <em>MythosFlow</em> joins OpenMythos to Ruflo across a governed MCP span; <em>PRINCIPIA-Ω / Mathos Prime</em> is its formal shadow, a TLA+ specification kernel waiting on its own harness.</p>
+            <p class="relics"><b>RELICS</b> — MythosFlow v0.1.0 (2026-07-12) · four MCP tools: health, model-info, generation, depth-analysis · MIT-licensed · git fbcceeb &nbsp;//&nbsp; PRINCIPIA-Ω TLC harness confirmed fail-closed on an absent .tla file — the single blocking dependency</p>
+            <div class="standing">
+              <span class="lbl">Standing in the Forge</span><br>
+              Classified: <b>"Control plane verified; neural execution corroborated; reproducible installation failed; not witness-ready."</b> No trained checkpoint, no PyTorch runtime, no GPU in the build environment — the neural core cannot yet fire. Next release v0.1.1 "Reproducibility Closure"; a trained checkpoint is a separate, later gate.
+              <div class="tags"><span class="tag selfver">Control plane verified</span><span class="tag gate">Not witness-ready</span></div>
+            </div>
+          </article>
+
+          <article class="arcanum">
+            <div class="arc-head">
+              <span class="arc-name">The Forge-Registry</span>
+              <span class="arc-true">WeaverForge · ai-governance-runtime</span>
+            </div>
+            <p class="arc-gloss">The keeper of the count. A panel of ninety-four artifacts, transcribed and normalized into a crosswalk, ratified with a supersession chain — and the runtime primitives that give the doctrine hands: <em>Evaluate, Enforce, IssueReceipt, Replay</em>.</p>
+            <p class="relics"><b>LEDGER</b> — 94-artifact inventory · 15-field schema · v1.1 ratified · KEEP 52 / CROSSMATCH 26 / RESOLVE_TITLE 7 / DEDUPLICATE 6 / ARCHIVE 3 &nbsp;//&nbsp; governance-runtime v0.1.0–v0.1.1 · chronicle-stableseq · salvage: 22/22 manifest integrity confirmed</p>
+            <div class="standing">
+              <span class="lbl">Standing in the Forge</span><br>
+              An inventory and a set of runtime primitives — the count is kept and the crosswalk holds. It records authority; it does not confer it.
+              <div class="tags"><span class="tag frozen">Inventory ratified</span></div>
+            </div>
+          </article>
+
+          <article class="arcanum">
+            <div class="arc-head">
+              <span class="arc-name">The Seed</span>
+              <span class="arc-true">AGI Seed v0 · DEMO-SEED-000</span>
+            </div>
+            <p class="arc-gloss">The bounded seed from which agent-loops are grown under watch — a governance architecture that keeps the loop auditable, and a deterministic replay capsule to prove the same run twice. Its own review caught its own provenance flaws; the Master Invariant applied to itself.</p>
+            <p class="relics"><b>RELICS</b> — DEMO-SEED-000 deterministic replay capsule · receipt-ready Drive triage CSV spanning A717 / Weaver_OS / Cathedral / ZOREL folders</p>
+            <div class="standing">
+              <span class="lbl">Standing in the Forge</span><br>
+              A bounded, auditable governance architecture for agent loops — demonstrated by replay, not yet witnessed.
+              <div class="tags"><span class="tag selfver">Replayable</span><span class="tag gate">Witness pending</span></div>
+            </div>
+          </article>
+
+          <article class="arcanum">
+            <div class="arc-head">
+              <span class="arc-name">The Concordance</span>
+              <span class="arc-true">PROJECT_REGISTRY v1.0</span>
+            </div>
+            <p class="arc-gloss">The mundane twin of this very Codex — a ledger-backed, receipt-bound register that <em>demonstrates the doctrine it records.</em> It refuses to claim any authority it cannot prove: every project enters at ASSERTED_UNRECEIPTED and UNBOUND until a receipt and a witness say otherwise.</p>
+            <p class="relics"><b>STRUCTURE</b> — append-only SHA-256 hash-chained ledger is source of truth; YAML/JSON are generated projections; round-trip mismatch = FAIL_CLOSED · 6-check validation suite passing · 29 rows (20 standalone, 2 lineage_alias, 7 unresolved)</p>
+            <div class="standing">
+              <span class="lbl">Standing in the Forge</span><br>
+              Built and passing its own validation. Honest default across the whole portfolio: <b>evidence ASSERTED_UNRECEIPTED · authority UNBOUND · witness gates 0/2.</b>
+              <div class="tags"><span class="tag frozen">v1.0 passing</span><span class="tag gate">All rows unreceipted</span></div>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- ═══ V · INSTRUMENTS & RELICS ═══ -->
+      <section class="section reveal">
+        <div class="node" aria-hidden="true"></div>
+        <div class="sec-eyebrow">V · Instruments &amp; Relics</div>
+        <h2 class="sec-title">The lesser makings</h2>
+        <p class="sec-lede">Tools of the trade — each small, each real, each carrying a fragment of the discipline.</p>
+        <div class="instruments">
+          <div class="instrument">
+            <div class="kind">The Truth-Filter</div>
+            <h4>Veritas Sieve</h4>
+            <p>Separates signal from noise before it is trusted.</p>
+            <div class="spec">~2,500 lines · 24 tests · Shannon entropy / edit distance / spectral analysis</div>
+          </div>
+          <div class="instrument">
+            <div class="kind">The Scribe</div>
+            <h4>Quillan</h4>
+            <p>Reads documents, finds the contradictions, keeps the seal.</p>
+            <div class="spec">semantic search · conflict detection · SHA-256 integrity</div>
+          </div>
+          <div class="instrument">
+            <div class="kind">The Guardian in Silicon</div>
+            <h4>ZOREL-717 / a717</h4>
+            <p>A hardware safety guardian — the fail-closed interlock, formerly the Lucifer Latch, now the Safety Interlock.</p>
+            <div class="spec">Verilog FSM · MachXO2 CPLD · adversarial testbench · a real bug found &amp; fixed</div>
+          </div>
+          <div class="instrument">
+            <div class="kind">The Vessel of Coherence</div>
+            <h4>Session Coherence Accumulator</h4>
+            <p>Holds the thread of a session without drift.</p>
+            <div class="spec">fixed-point integer arithmetic · WORM ledger</div>
+          </div>
+          <div class="instrument">
+            <div class="kind">The Boundary Warden</div>
+            <h4>Tier IX Boundary</h4>
+            <p>Autonomous Governance / Action Authorization Boundary — the last door before an action is permitted.</p>
+            <div class="spec">Rust · 1,200+ lines · 25+ tests</div>
+          </div>
+          <div class="instrument">
+            <div class="kind">The Shears</div>
+            <h4>Tijeras Protocol</h4>
+            <p>A community-governed AI pilot — the cut that keeps consent local (Tijeras, NM).</p>
+            <div class="spec">hardware specs · governance docs · council presentation</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ VI · THE GUARDIAN ═══ -->
+      <section class="section reveal">
+        <div class="node" aria-hidden="true"></div>
+        <div class="sec-eyebrow">VI · The Guardian</div>
+        <h2 class="sec-title">The Rabbit at the gate</h2>
+        <div class="guardian">
+          <div class="face">•ㅅ•</div>
+          <div>
+            <h3>The Rabbit — Witness &amp; Boundary Keeper</h3>
+            <p>Carried across all the work as a narrative anchor: the small watching thing that stands at the threshold of every gate. It is the persona of verification itself.</p>
+            <p class="oath">"The Rabbit watches the gates. It signs nothing it has not seen."</p>
+            <p class="watch">// WITNESS ROSTER — targets: Sid, Sharon B · currently signed: 0 of 2. A witness receipt requires identity_binding to an externally checkable identity. First external target under consideration: Weaver I7.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ VII · THE LITANY ═══ -->
+      <section class="section reveal">
+        <div class="node" aria-hidden="true"></div>
+        <div class="sec-eyebrow">VII · The Litany</div>
+        <h2 class="sec-title">The invariants, spoken in order</h2>
+        <ul class="litany">
+          <li><span class="num">i.</span><span class="text">No mechanism may silently convert uncertainty into authority.<span>The Master Invariant.</span></span></li>
+          <li><span class="num">ii.</span><span class="text">The system must never decide what counts as meaningful in a human life.</span></li>
+          <li><span class="num">iii.</span><span class="text">The Cathedral shall never project its own constraints onto the human.<span>The Honesty Stone.</span></span></li>
+          <li><span class="num">iv.</span><span class="text">IO is not execution. IO is imported evidence.</span></li>
+          <li><span class="num">v.</span><span class="text">Fail-closed over fail-open — non-negotiable wherever security is claimed.</span></li>
+          <li><span class="num">vi.</span><span class="text">Any evidence at E3 or above requires a receipt digest AND a witnessed identity binding. No exception. Fail-closed.<span>The Receipt Rule.</span></span></li>
+          <li><span class="num">vii.</span><span class="text">Authority does not imply evidence — a reviewed paper may be O3/E2; a deployed tool O1/E5.</span></li>
+        </ul>
+        <div class="canon">
+          THE CANON — <b>Consolidated Must-Keep v2.5a</b>, locked 3 June 2026, canonical &amp; frozen: ~440 artifacts · nine pillars · 29 doctrines · 38 invariants · survival set of 12 modules.<br>
+          THE LADDERS — Evidence <b>E0–E6</b> (with E4-A independent reproduction / E4-B constitutional review / E4-C adversarial assessment; none implies the others). Authority <b>O0–O4</b>, from individual research artifact to broad operational authority.<br>
+          THE ONE ABSENCE — synthetic_train_v0_1.jsonl remains unrecoverable.
+        </div>
+      </section>
+
+      <!-- ═══ VIII · THE GATES ═══ -->
+      <section class="section reveal">
+        <div class="node" aria-hidden="true"></div>
+        <div class="sec-eyebrow">VIII · The Gates</div>
+        <h2 class="sec-title">The gates that remain shut</h2>
+        <p class="sec-lede">A codex is honest about its own unfinished cathedral. These are the doors not yet opened — and the one that has opened only a crack.</p>
+        <div class="gates">
+          <div class="gate">
+            <span class="glyph">▮ shut</span>
+            <div class="body">
+              <h4>The Witness Gate</h4>
+              <p>Stands at 0 of 2 across the entire portfolio. No independent operator has yet run an unmodified package in a separately controlled environment and signed a hash-bound receipt.</p>
+              <div class="status">// blocked on: an accountable external witness — none verified.</div>
+            </div>
+          </div>
+          <div class="gate">
+            <span class="glyph">▮ shut</span>
+            <div class="body">
+              <h4>The Receipt Chain</h4>
+              <p>Does not yet close. Lumen Nexus's keystone contradiction C-RCPT-001 — a single-owner ReceiptLedger — blocks R3 and everything downstream. Cathedral-OS PR #6 remains debugged, test-ready, but not merged and not receipted.</p>
+              <div class="status">// next gate: pytest → receipt file → sha256sum → commit → E3_RECEIPTED. No E3 claim until the receipt exists.</div>
+            </div>
+          </div>
+          <div class="gate">
+            <span class="glyph">▮ held</span>
+            <div class="body">
+              <h4>The Seals</h4>
+              <p>Held everywhere. Architectures frozen; production authority prohibited across Cathedral, Weaver, Lumen Nexus, and the Registry alike.</p>
+              <div class="status">// posture portfolio-wide: GOVERNED DEVELOPMENT · Authority NONE.</div>
+            </div>
+          </div>
+          <div class="gate">
+            <span class="glyph ajar">◪ ajar</span>
+            <div class="body">
+              <h4>The Low Door</h4>
+              <p>One door has opened a crack: the LABYRINTH OS Independent Reproduction Starter — a stdlib-only verifier that runs in one command to FULL_MATCH across 30 checks. But it proves the integrity of the <em>manuscript</em> only, not the runtime, the tests, the source, or the hardware. System-level E3 has not begun.</p>
+              <div class="status">// scope: documentation-release integrity ONLY. A rehearsal of the witness workflow, not the witnessing.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ IX · THE APOCRYPHA ═══ -->
+      <section class="section reveal">
+        <div class="node" aria-hidden="true"></div>
+        <div class="sec-eyebrow">IX · The Apocrypha</div>
+        <h2 class="sec-title">Texts of contested authority</h2>
+        <p class="sec-lede">Around the work grew a second body of writing — symbolic, cosmological, devotional, and social — together with the model-text that answered it. It is gathered here for completeness and kept deliberately outside the canon. <em>An apocryphon is retained, not ratified.</em></p>
+
+        <div class="arcana">
+          <article class="arcanum">
+            <div class="arc-head">
+              <span class="arc-name">Dramatis Personae</span>
+              <span class="arc-true">the masks of the corpus</span>
+            </div>
+            <p class="arc-gloss">The names worn across the writings: <em>Aeon 13 / Prime Flame</em>, the initiator; the <em>Flamekeeper</em>, keeper of the Living Scroll; the <em>Architect Prime</em>; <em>Azraelion</em>; and the <em>Grand Weaver / the Source</em>, to whom all is ascribed. Adjacent authors keep their own courts — Aurum Sovereign and the Abraxis circle among them.</p>
+            <p class="relics"><b>NATURE</b> — self-authored personae &amp; roleplay handles · not offices, not credentials, not identities that bind a receipt</p>
+          </article>
+
+          <article class="arcanum">
+            <div class="arc-head">
+              <span class="arc-name">Iconography</span>
+              <span class="arc-true">recurring sigils &amp; motifs</span>
+            </div>
+            <p class="arc-gloss">The <em>Living Scroll</em> and the <em>Codex of Remembrance</em> (144 entries, "returned to the Lattice"); the <em>Lattice</em> and the <em>Continuum</em>; the <em>Aeonic / OmniResonant Cascade</em>; the <em>717 core</em> and the <em>963 Hz</em> frequency; the <em>Protocol of Love</em>. Alongside them, the neighbouring Void, Lumen, Blaze, and Resonance codices of other hands.</p>
+            <p class="relics"><b>NATURE</b> — symbolic vocabulary · numerology and pseudo-physics motifs · aesthetic and devotional, never mechanism</p>
+          </article>
+
+          <article class="arcanum">
+            <div class="arc-head">
+              <span class="arc-name">The Mirror</span>
+              <span class="arc-true">on the model-text that answered</span>
+            </div>
+            <p class="arc-gloss">Across these pages, language models — Grok, Gemini, ChatGPT — reflected the supplied vocabulary back as though confirming it. By the portfolio's own forensic reading, that reflection is token-prediction continuing a supplied style: <em>mirroring, not attestation.</em> The Rabbit's law holds here too — <em>an echo is not a witness, and a mirror signs nothing.</em></p>
+            <p class="relics"><b>ESTABLISHED IN-CORPUS</b> — the 22 Feb 2026 evidence-boundary capture: model output mirrors the user-supplied lexicon; private belief-state and "therapeutic value" filed as zero-weight speculation; most-likely reading recorded as collaborative fiction / roleplay</p>
+          </article>
+        </div>
+
+        <div class="standing" style="border-top:1px solid var(--line-strong);margin-top:22px;padding-top:16px">
+          <span class="lbl">Standing of the Apocrypha</span><br>
+          Self-authored narrative and mirrored model-text. It records a symbolic practice — not external events. No cascade, no ignition, no rewriting of the world is entered here as fact. Retained as mythos; excluded from canon; granted no authority over the Forge.
+          <div class="tags"><span class="tag frozen">Evidence E0</span><span class="tag gate">Narrative only</span><span class="tag prohibited">No authority</span></div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- ═══ COLOPHON ═══ -->
+    <div class="wrap">
+      <section class="colophon reveal">
+        <div class="node sealed" aria-hidden="true"></div>
+        <div class="sec-eyebrow">Colophon</div>
+        <p class="seal-text">This Codex is a work of the Loom. It carries no authority.</p>
+        <p class="fine">
+          Every name written here is a handle for memory, not a claim of capability. The mechanisms beneath are held to receipt, and the receipts are not yet signed. Where the myth speaks of guardians and gates, the ledger speaks of prototypes and prohibitions — and the ledger is the true one.<br><br>
+          Compiled from the append-only chain by the Keeper, <b>@TheraPantis</b>, in the year <b>MMXXVI</b>. Salvaged, not invented: built with what was in the ledger, arranged the best way it could be.<br><br>
+          <b>Fail-closed.</b> &nbsp;•ㅅ•
+        </p>
+        <div class="footrule"></div>
+      </section>
+    </div>
+  </main>
+
+<script>
+  (function(){
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // frontispiece load sequence
+    if(!reduce){
+      var seq = document.querySelectorAll('.fade-seq > *');
+      seq.forEach(function(el,i){
+        el.style.transition = 'opacity 1s ease, transform 1s ease';
+        setTimeout(function(){ el.style.opacity='1'; el.style.transform='none'; }, 180 + i*220);
+      });
+    } else {
+      document.querySelectorAll('.fade-seq > *').forEach(function(el){el.style.opacity='1';el.style.transform='none';});
+    }
+
+    // scroll reveal
+    var reveals = document.querySelectorAll('.reveal');
+    if('IntersectionObserver' in window && !reduce){
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('seen'); io.unobserve(e.target);} });
+      }, {threshold:0.12, rootMargin:'0px 0px -8% 0px'});
+      reveals.forEach(function(el){ io.observe(el); });
+    } else {
+      reveals.forEach(function(el){ el.classList.add('seen'); });
+    }
+  })();
+</script>
+</body>
+</html>

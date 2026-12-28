@@ -1,0 +1,307 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Cryptid Field Codex</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=Spectral:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: cyanotype field archive. Index bar on top, filter rail, specimen cards in a responsive grid that expand in place. */
+:root{
+  --paper:#eef3f6;
+  --sheet:#f8fbfc;
+  --ink:#14324a;
+  --ink-soft:#4a6377;
+  --rule:#c9d6df;
+  --accent:#b8741a;
+  --accent-soft:#f3e3c8;
+  --st-tradition:#6a4c93;
+  --st-unverified:#3c6e91;
+  --st-misid:#7a6a1f;
+  --st-hoax:#a23b3b;
+  --st-real:#2f7a52;
+  --font-display:"IM Fell English SC", "Iowan Old Style", Georgia, serif;
+  --font-body:"Spectral", Georgia, "Times New Roman", serif;
+  --font-mono:"JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0c1c2a; --sheet:#11263a; --ink:#dbe8f0; --ink-soft:#93acbf; --rule:#24405a;
+    --accent:#e0a14a; --accent-soft:#3a2c17;
+    --st-tradition:#b49ae0; --st-unverified:#7fb4dc; --st-misid:#d4c160; --st-hoax:#ec8a8a; --st-real:#7fd3a4;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0c1c2a; --sheet:#11263a; --ink:#dbe8f0; --ink-soft:#93acbf; --rule:#24405a;
+  --accent:#e0a14a; --accent-soft:#3a2c17;
+  --st-tradition:#b49ae0; --st-unverified:#7fb4dc; --st-misid:#d4c160; --st-hoax:#ec8a8a; --st-real:#7fd3a4;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.55;padding-inline:16px;padding-block:28px 56px}
+.wrap{max-width:1120px;margin-inline:auto;display:grid;gap:28px}
+header{display:grid;gap:10px;border-bottom:1px solid var(--rule);padding-bottom:22px}
+.eyebrow{font-family:var(--font-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
+h1{font-family:var(--font-display);font-weight:400;font-size:clamp(2.4rem,7vw,4.2rem);line-height:1;margin:0;text-wrap:balance}
+.lede{margin:0;max-width:62ch;color:var(--ink-soft)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:6px}
+.legend span{display:inline-flex;align-items:center;gap:6px;font-family:var(--font-mono);font-size:12px;color:var(--ink-soft)}
+.dot{width:9px;height:9px;border-radius:50%;background:currentColor;display:inline-block}
+
+.controls{display:grid;gap:14px}
+.searchrow{display:flex;flex-wrap:wrap;gap:10px}
+.searchrow input,.searchrow select{font:inherit;font-size:15px;color:var(--ink);background:var(--sheet);border:1px solid var(--rule);border-radius:4px;padding:10px 12px}
+.searchrow input{flex:1 1 240px;min-width:0}
+.searchrow select{flex:0 1 auto}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-family:var(--font-mono);font-size:12px;letter-spacing:.04em;padding:6px 11px;border:1px solid var(--rule);border-radius:999px;background:transparent;color:var(--ink-soft);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.count{font-family:var(--font-mono);font-size:12px;color:var(--ink-soft)}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;align-items:start}
+.card{background:var(--sheet);border:1px solid var(--rule);border-radius:3px;display:grid;min-width:0}
+.card-head{all:unset;cursor:pointer;display:grid;gap:8px;padding:18px 18px 16px}
+.card-head:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.tagline{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-family:var(--font-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft)}
+.cat{color:var(--accent);font-weight:600}
+.name{font-family:var(--font-display);font-size:1.75rem;line-height:1.05;margin:0;text-wrap:balance}
+.alt{font-style:italic;color:var(--ink-soft);font-size:.92rem;margin:0}
+.summary{margin:0;font-size:.98rem}
+.meta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.status{display:inline-flex;align-items:center;gap:6px;font-family:var(--font-mono);font-size:11.5px;letter-spacing:.04em;padding:3px 9px;border-radius:999px;border:1px solid currentColor}
+.s-tradition{color:var(--st-tradition)} .s-unverified{color:var(--st-unverified)} .s-misid{color:var(--st-misid)} .s-hoax{color:var(--st-hoax)} .s-real{color:var(--st-real)}
+.where{font-family:var(--font-mono);font-size:11.5px;color:var(--ink-soft)}
+.more{font-family:var(--font-mono);font-size:11.5px;color:var(--accent)}
+.detail{border-top:1px dashed var(--rule);padding:14px 18px 18px;display:grid;gap:12px}
+.detail dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px}
+.detail dt{font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);padding-top:3px}
+.detail dd{margin:0;min-width:0}
+.detail h3{font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);margin:0 0 4px;font-weight:600}
+.detail p{margin:0}
+.explain{background:var(--accent-soft);padding:10px 12px;border-radius:3px}
+.respect{font-style:italic;color:var(--ink-soft);font-size:.92rem}
+.empty{grid-column:1/-1;text-align:center;color:var(--ink-soft);padding:40px 0;font-style:italic}
+footer{border-top:1px solid var(--rule);padding-top:18px;color:var(--ink-soft);font-size:.9rem;max-width:70ch}
+@media (max-width:420px){ .detail dl{grid-template-columns:1fr} .detail dt{padding-top:6px} }
+@media (prefers-reduced-motion:no-preference){ .card{transition:border-color .15s} .card:hover{border-color:var(--ink-soft)} }
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Field codex · real-world folklore</div>
+    <h1>Cryptid Field Codex</h1>
+    <p class="lede">Creatures and entities from folklore and modern sighting reports. Each entry gives the origin, the best-known cases, the strongest evidence anyone has put forward, and the most likely explanation where one exists.</p>
+    <div class="legend" aria-label="Status key">
+      <span class="s-tradition"><i class="dot"></i>Living tradition</span>
+      <span class="s-unverified"><i class="dot"></i>Unverified sightings</span>
+      <span class="s-misid"><i class="dot"></i>Misidentification likely</span>
+      <span class="s-hoax"><i class="dot"></i>Hoax documented</span>
+      <span class="s-real"><i class="dot"></i>Real animal behind it</span>
+    </div>
+  </header>
+
+  <section class="controls" aria-label="Filter entries">
+    <div class="searchrow">
+      <input id="q" type="search" placeholder="Search names, places, years…" aria-label="Search entries">
+      <select id="region" aria-label="Region"></select>
+      <select id="sort" aria-label="Sort order">
+        <option value="cat">Catalog order</option>
+        <option value="az">Name A–Z</option>
+        <option value="year">Oldest record first</option>
+      </select>
+    </div>
+    <div class="chips" id="classes" role="group" aria-label="Class"></div>
+    <div class="chips" id="statuses" role="group" aria-label="Status"></div>
+    <div class="count" id="count" aria-live="polite"></div>
+  </section>
+
+  <main class="grid" id="grid"></main>
+
+  <footer>Compiled October 2026. Entries marked <em>living tradition</em> belong to cultures that still hold them; they're described for context, not as sighting claims to test.</footer>
+</div>
+
+<script>
+const STATUS = {
+  tradition:"Living tradition", unverified:"Unverified sightings", misid:"Misidentification likely",
+  hoax:"Hoax documented", real:"Real animal behind it"
+};
+const DATA = [
+ {id:1,name:"Bigfoot",alt:"Sasquatch",cls:"Hominid",region:"North America",place:"Pacific Northwest, US & Canada",year:1958,status:"hoax",
+  summary:"A large, hair-covered, upright ape said to roam the forests of the Pacific Northwest.",
+  origin:"“Sasquatch” comes from sásq’ets in the Halkomelem language, popularized by teacher J. W. Burns in the 1920s. “Bigfoot” was coined in 1958 after a bulldozer crew found giant footprints at Bluff Creek, California.",
+  cases:"The 1967 Patterson–Gimlin film of a walking figure at Bluff Creek remains the most famous footage.",
+  evidence:"Film, footprint casts, hair samples. No body, bones, or confirmed DNA.",
+  explain:"After Ray Wallace died in 2002, his family said he faked the 1958 Bluff Creek tracks with carved wooden feet. Most other reports fit black bears standing upright, plus hoaxes."},
+ {id:2,name:"Mothman",cls:"Winged",region:"North America",place:"Point Pleasant, West Virginia",year:1966,status:"misid",
+  summary:"A tall winged figure with glowing red eyes reported around an old WWII munitions site.",
+  origin:"Two couples reported it near the “TNT area” on November 15, 1966, and dozens more sightings followed over the next year.",
+  cases:"The Silver Bridge collapse on December 15, 1967, which killed 46 people, got tied to the sightings by John Keel’s 1975 book <i>The Mothman Prophecies</i>.",
+  evidence:"Eyewitness testimony only.",
+  explain:"A local biologist suggested a sandhill crane at the time. A barred owl caught in headlights is the other common explanation. The town now holds an annual festival and has a steel statue."},
+ {id:3,name:"Piasa Bird",cls:"Winged",region:"North America",place:"Alton, Illinois (Mississippi River bluffs)",year:1673,status:"tradition",
+  summary:"A painted monster on the river bluffs: scaled, horned, bearded, with wings and a long tail.",
+  origin:"Jacques Marquette described painted monsters on the bluffs in 1673. The original painting was destroyed by limestone quarrying in the 1800s.",
+  cases:"The popular “man-eating bird” story comes from an 1836 piece by John Russell, which he later admitted was largely invented. A modern reproduction now sits on the bluff.",
+  evidence:"Historical accounts of a real Indigenous rock painting.",
+  explain:"The painting was real. The legend attached to it is mostly a 19th-century literary creation. It likely relates to Mississippian-era underwater panther or thunderbird imagery.",
+  respect:"The meaning the image held for the people who made it is not fully known."},
+ {id:4,name:"Loch Ness Monster",alt:"Nessie",cls:"Aquatic",region:"Europe",place:"Loch Ness, Scotland",year:565,status:"hoax",
+  summary:"A long-necked creature said to live in a deep Scottish freshwater loch.",
+  origin:"A 7th-century life of St Columba describes him driving off a beast in the River Ness around AD 565. The modern craze began in 1933, after a new road opened along the shore.",
+  cases:"The 1934 “Surgeon’s Photograph” of a head and neck was the iconic image for 60 years.",
+  evidence:"Photos, sonar contacts, and a 2018 environmental-DNA survey of the whole loch.",
+  explain:"The Surgeon’s Photograph was confessed as a hoax in 1994, made with a toy submarine. The 2018 eDNA survey found no reptile DNA but large amounts of eel DNA. Boat wakes, logs, and birds explain most other sightings."},
+ {id:5,name:"Chupacabra",cls:"Canid",region:"Latin America",place:"Puerto Rico; later Mexico & Texas",year:1995,status:"misid",
+  summary:"A livestock killer blamed for draining the blood of goats and chickens.",
+  origin:"Reports began in Puerto Rico in 1995. The first detailed eyewitness description closely matched the alien in the film <i>Species</i>, released that year.",
+  cases:"In the US Southwest, the name shifted to hairless, dog-like animals found dead or caught on camera.",
+  evidence:"Carcasses tested by labs.",
+  explain:"Tested carcasses have been coyotes, dogs, and foxes with severe sarcoptic mange, which causes hair loss and thick, wrinkled skin. Investigator Benjamin Radford traced the original description to the film."},
+ {id:6,name:"Jersey Devil",cls:"Winged",region:"North America",place:"Pine Barrens, New Jersey",year:1735,status:"misid",
+  summary:"A hooved, bat-winged creature with a horse-like head said to haunt the Pine Barrens.",
+  origin:"Legend says “Mother Leeds” cursed her 13th child in 1735 and it flew up the chimney as a devil.",
+  cases:"In January 1909, newspapers reported hundreds of sightings and strange tracks in a single week. Some schools and mills closed.",
+  evidence:"Eyewitness testimony and newspaper reports.",
+  explain:"Historian Brian Regal traces the legend to political attacks on the Leeds family, colonial almanac publishers whose crest showed wyverns. The 1909 wave fits press sensationalism and hoaxes."},
+ {id:7,name:"Wendigo",alt:"Windigo, Witiko",cls:"Spirit",region:"North America",place:"Algonquian peoples: Ojibwe, Cree, Innu and others",year:1636,status:"tradition",
+  summary:"A spirit of winter starvation, greed, and cannibalism that can possess or transform a person.",
+  origin:"Long-held belief among Algonquian-speaking peoples. Jesuit missionaries recorded it in the 1630s.",
+  cases:"Colonial-era records describe people accused of becoming wendigo during famine winters. “Wendigo psychosis” was proposed as a culture-bound syndrome, but scholars now dispute it.",
+  evidence:"Oral tradition and historical records.",
+  explain:"It works as a moral teaching about hunger, isolation, and taking more than you need. The antlered deer-skull creature in horror films is a modern pop-culture invention.",
+  respect:"This is a serious belief for living communities, not a monster to hunt."},
+ {id:8,name:"Kappa",cls:"Aquatic",region:"Asia",place:"Rivers and ponds of Japan",year:1700,status:"tradition",
+  summary:"A turtle-like water yōkai with a dish of water on its head that drags people and horses into rivers.",
+  origin:"Widespread in Japanese folklore and well established in Edo-period illustrated encyclopedias.",
+  cases:"Bow to a kappa and it bows back, spilling the water from its head dish and losing its strength. It loves cucumbers, which is why cucumber sushi rolls are called kappamaki.",
+  evidence:"Folklore and Edo-period artwork.",
+  explain:"It works as a warning to children about drowning. The Japanese giant salamander and soft-shell turtles may have shaped the image."},
+ {id:9,name:"Thunderbird",cls:"Winged",region:"North America",place:"Pacific Northwest, Plains, and Great Lakes peoples",year:1977,status:"tradition",
+  summary:"A powerful supernatural bird whose wingbeats make thunder and whose eyes flash lightning.",
+  origin:"Central to many Indigenous traditions across North America, often paired against an underwater power.",
+  cases:"Modern “big bird” reports borrow the name. In Lawndale, Illinois, on July 25, 1977, witnesses said a giant bird briefly lifted a 10-year-old boy.",
+  evidence:"Oral tradition; modern eyewitness accounts.",
+  explain:"Modern reports usually fit turkey vultures or other large raptors whose size is hard to judge in the air. Large birds cannot lift a child that size.",
+  respect:"In tradition, the Thunderbird is a sacred being, not a cryptid."},
+ {id:10,name:"Skinwalker",alt:"yee naaldlooshii",cls:"Spirit",region:"North America",place:"Diné (Navajo) and neighboring Southwest peoples",year:1900,status:"tradition",
+  summary:"A witch who has gained the power to take animal form through evil acts.",
+  origin:"A Diné belief tied to witchcraft. Many Diné people avoid discussing it.",
+  cases:"Internet stories and TV shows have spread a sensationalized version far from its cultural context.",
+  evidence:"Cultural belief.",
+  explain:"Best understood within Diné beliefs about harm and balance, not as a creature for outsiders to investigate.",
+  respect:"Discussing it casually is considered disrespectful by many in the community."},
+ {id:11,name:"Yeti",alt:"Abominable Snowman, Meh-teh",cls:"Hominid",region:"Asia",place:"Himalaya: Nepal, Tibet, Bhutan",year:1921,status:"real",
+  summary:"An ape-like creature of the high Himalayan snows.",
+  origin:"Sherpa and Tibetan traditions describe wild mountain beings. “Abominable Snowman” came from a journalist’s loose translation after a 1921 Everest expedition reported tracks.",
+  cases:"Eric Shipton’s 1951 photograph of a huge footprint near Everest set off decades of expeditions.",
+  evidence:"Hair, bone, teeth, and skin samples held as “yeti” relics.",
+  explain:"A 2017 DNA study of nine “yeti” samples found eight came from Himalayan brown, Tibetan blue, and Asian black bears. The ninth was a dog. Bears are the animal behind the legend."},
+ {id:12,name:"Ogopogo",alt:"N’ha-a-itk",cls:"Aquatic",region:"North America",place:"Okanagan Lake, British Columbia",year:1924,status:"misid",
+  summary:"A serpentine lake creature, often described as humped and log-like.",
+  origin:"Syilx (Okanagan) tradition tells of N’ha-a-itk, a lake spirit. The name “Ogopogo” comes from a 1924 British music-hall song.",
+  cases:"Dozens of photos and videos of humps and wakes have been taken since the 1960s.",
+  evidence:"Photos and video.",
+  explain:"Floating logs, otters swimming in a line, beavers, and standing waves on a long, narrow lake."},
+ {id:13,name:"Flatwoods Monster",cls:"Entity",region:"North America",place:"Braxton County, West Virginia",year:1952,status:"misid",
+  summary:"A ten-foot figure with a spade-shaped head and glowing eyes, reported after a light fell from the sky.",
+  origin:"On September 12, 1952, boys saw a bright object land on a hill. A group went up with a flashlight and met the figure, along with a pungent mist.",
+  cases:"Several witnesses reported nausea afterward. The story became a staple of 1950s UFO lore.",
+  evidence:"Eyewitness testimony.",
+  explain:"A bright meteor crossed the region that night. Investigator Joe Nickell argued the “monster” was a barn owl perched on a branch, with leaves forming the “skirt.”"},
+ {id:14,name:"Dover Demon",cls:"Entity",region:"North America",place:"Dover, Massachusetts",year:1977,status:"unverified",
+  summary:"A small, thin creature with a large melon-shaped head and glowing orange eyes.",
+  origin:"Three teenagers in separate sightings over two nights in April 1977 described it. Researcher Loren Coleman named it.",
+  cases:"The witnesses drew consistent sketches, and the sightings never recurred.",
+  evidence:"Eyewitness drawings only.",
+  explain:"Suggestions include a young moose or a foal. No explanation is confirmed."},
+ {id:15,name:"Beast of Bray Road",cls:"Canid",region:"North America",place:"Elkhorn, Wisconsin",year:1991,status:"misid",
+  summary:"A wolf-like creature that can walk upright, reported along a rural road.",
+  origin:"Reporter Linda Godfrey collected local sightings in a 1991 newspaper series.",
+  cases:"Witnesses described an animal kneeling and eating roadkill with its forepaws.",
+  evidence:"Eyewitness testimony.",
+  explain:"Wolves, coyotes, large dogs, or bears seen briefly at night."},
+ {id:16,name:"Mokele-mbembe",cls:"Reptilian",region:"Africa",place:"Congo River Basin",year:1909,status:"unverified",
+  summary:"A large, long-necked river animal said to block rivers and attack boats.",
+  origin:"Local accounts reached Europe in the early 1900s. Cryptozoologists later pushed the idea that it is a living sauropod dinosaur.",
+  cases:"Many expeditions since the 1980s have searched the Likouala swamps without result.",
+  evidence:"Testimony gathered through interpreters.",
+  explain:"Elephants, hippos, and rhinos, plus leading questions using dinosaur pictures. A sauropod surviving undetected is not biologically plausible."},
+ {id:17,name:"Kraken",cls:"Aquatic",region:"Europe",place:"North Sea and Norwegian Sea",year:1752,status:"real",
+  summary:"A sea monster large enough to drag ships under.",
+  origin:"Norse sailors’ tales, written up by Bishop Erik Pontoppidan in 1752.",
+  cases:"Carcasses of giant squid washed ashore for centuries before scientists accepted the animal.",
+  evidence:"Specimens, photos, and video.",
+  explain:"The giant squid, Architeuthis, which can exceed 12 meters. It was first photographed alive in 2004 and filmed in its habitat in 2012."},
+ {id:18,name:"Black Shuck",cls:"Canid",region:"Europe",place:"East Anglia, England",year:1577,status:"tradition",
+  summary:"A huge black dog with fiery eyes, an omen of death.",
+  origin:"One of many British “black dog” legends.",
+  cases:"On August 4, 1577, during a violent storm, it supposedly burst into churches at Bungay and Blythburgh, killing worshippers. Scorch marks on the Blythburgh church door are called its claw marks.",
+  evidence:"A 1577 pamphlet and marks on a church door.",
+  explain:"The 1577 deaths fit a lightning strike during the storm, retold through religious imagery."}
+];
+
+const $ = s => document.querySelector(s);
+const state = {q:"",region:"All regions",cls:"All",status:"All",sort:"cat",open:new Set()};
+try{ const saved = JSON.parse(localStorage.getItem("codex-state")||"{}"); if(saved.sort) state.sort=saved.sort; }catch(e){}
+
+const regions = ["All regions",...[...new Set(DATA.map(d=>d.region))].sort()];
+$("#region").innerHTML = regions.map(r=>`<option>${r}</option>`).join("");
+$("#sort").value = state.sort;
+
+function chipGroup(el,key,values,label){
+  el.innerHTML = values.map(v=>`<button class="chip" data-v="${v}" aria-pressed="${state[key]===v}">${label?label(v):v}</button>`).join("");
+  el.onclick = e=>{ const b=e.target.closest(".chip"); if(!b) return; state[key]=b.dataset.v;
+    el.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c.dataset.v===state[key])); render(); };
+}
+chipGroup($("#classes"),"cls",["All",...[...new Set(DATA.map(d=>d.cls))].sort()]);
+chipGroup($("#statuses"),"status",["All",...Object.keys(STATUS)],v=>v==="All"?"Any status":STATUS[v]);
+
+const fmtYear = y => y<1000 ? `c. AD ${y}` : (y===1700||y===1900 ? `${y}s` : y);
+const cat = id => "CX-"+String(id).padStart(3,"0");
+
+function card(d){
+  const open = state.open.has(d.id);
+  return `<article class="card">
+    <button class="card-head" aria-expanded="${open}" data-id="${d.id}">
+      <div class="tagline"><span class="cat">${cat(d.id)}</span><span>${d.cls} · ${fmtYear(d.year)}</span></div>
+      <h2 class="name">${d.name}</h2>
+      ${d.alt?`<p class="alt">${d.alt}</p>`:""}
+      <p class="summary">${d.summary}</p>
+      <div class="meta"><span class="status s-${d.status}"><i class="dot"></i>${STATUS[d.status]}</span><span class="where">${d.place}</span></div>
+      <span class="more">${open?"Close file −":"Open file +"}</span>
+    </button>
+    ${open?`<div class="detail">
+      <div><h3>Origin</h3><p>${d.origin}</p></div>
+      <div><h3>Notable cases</h3><p>${d.cases}</p></div>
+      <dl><dt>First record</dt><dd>${fmtYear(d.year)}</dd><dt>Strongest evidence</dt><dd>${d.evidence}</dd></dl>
+      <div class="explain"><h3>Most likely explanation</h3><p>${d.explain}</p></div>
+      ${d.respect?`<p class="respect">${d.respect}</p>`:""}
+    </div>`:""}
+  </article>`;
+}
+
+function render(){
+  const q = state.q.trim().toLowerCase();
+  let list = DATA.filter(d=>
+    (state.region==="All regions"||d.region===state.region) &&
+    (state.cls==="All"||d.cls===state.cls) &&
+    (state.status==="All"||d.status===state.status) &&
+    (!q || [d.name,d.alt,d.place,d.summary,d.origin,d.cases,String(d.year)].join(" ").toLowerCase().includes(q)));
+  if(state.sort==="az") list.sort((a,b)=>a.name.localeCompare(b.name));
+  else if(state.sort==="year") list.sort((a,b)=>a.year-b.year);
+  else list.sort((a,b)=>a.id-b.id);
+  $("#grid").innerHTML = list.length ? list.map(card).join("") : `<p class="empty">No entries match. Clear a filter or try another search.</p>`;
+  $("#count").textContent = `${list.length} of ${DATA.length} entries`;
+}
+
+$("#q").oninput = e=>{state.q=e.target.value;render();};
+$("#region").onchange = e=>{state.region=e.target.value;render();};
+$("#sort").onchange = e=>{state.sort=e.target.value; try{localStorage.setItem("codex-state",JSON.stringify({sort:state.sort}))}catch(err){} render();};
+$("#grid").onclick = e=>{ const h=e.target.closest(".card-head"); if(!h) return; const id=+h.dataset.id;
+  state.open.has(id)?state.open.delete(id):state.open.add(id); render();
+  const nh=document.querySelector(`.card-head[data-id="${id}"]`); if(nh) nh.focus({preventScroll:true}); };
+
+state.open.add(3);
+render();
+</script>
+
+</body></html>

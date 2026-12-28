@@ -1,0 +1,4 @@
+1. **An inconsistency left by revision** (§6). The text still says that "only the Indian sources in section 5 stand outside" the Mediterranean line. Section 5 now also has sources from China, central Mexico and West Africa, which stand outside it too, and which mostly *agree* with the three marks.
+2. **The Hebrew *'amon*** appears twice among the open questions (first and fifth). They are one question.
+3. **A promise not kept.** §9 says that chapters 4 and 8 return to the criticism that turning wisdom into an idealised woman does harm. Neither does so directly. The nearest treatment is Liber II, chapter 9, §5. The Supplement at the end of Liber III now answers it, as far as it can.
+4. **A promise kept.** The argument that wisdom confers no right to rule, asked of chapter 10 without relying on the house's own invariants, is given there in §3.

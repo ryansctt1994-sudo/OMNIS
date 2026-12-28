@@ -1,0 +1,116 @@
+{
+ "meta": {
+  "built_by": "tools/return_lab.py",
+  "lane": "evidence for the computed facts about these models; the mapping to house symbols is interpretation",
+  "properties": {
+   "infinite_table": "AG EF home",
+   "arrival": "AF home (under the model's strong fairness, if any)",
+   "final_rest": "AF AG home"
+  }
+ },
+ "models": {
+  "open": {
+   "infinite_table_AG_EF_home": true,
+   "arrival_AF_home": false,
+   "final_rest_AF_AG_home": false,
+   "refusal_open_at_every_unreconciled_state": true,
+   "departure_open_at_every_home_state": false
+  },
+  "irresistible": {
+   "infinite_table_AG_EF_home": true,
+   "arrival_AF_home": true,
+   "final_rest_AF_AG_home": true,
+   "refusal_open_at_every_unreconciled_state": false,
+   "departure_open_at_every_home_state": false
+  },
+  "deadline": {
+   "infinite_table_AG_EF_home": true,
+   "arrival_AF_home": true,
+   "final_rest_AF_AG_home": true,
+   "refusal_open_at_every_unreconciled_state": false,
+   "departure_open_at_every_home_state": false
+  },
+  "fair": {
+   "infinite_table_AG_EF_home": true,
+   "arrival_AF_home": true,
+   "final_rest_AF_AG_home": true,
+   "refusal_open_at_every_unreconciled_state": true,
+   "departure_open_at_every_home_state": false
+  },
+  "relapse": {
+   "infinite_table_AG_EF_home": true,
+   "arrival_AF_home": false,
+   "final_rest_AF_AG_home": false,
+   "refusal_open_at_every_unreconciled_state": true,
+   "departure_open_at_every_home_state": true
+  },
+  "relapse_fair_return": {
+   "infinite_table_AG_EF_home": true,
+   "arrival_AF_home": true,
+   "final_rest_AF_AG_home": false,
+   "refusal_open_at_every_unreconciled_state": true,
+   "departure_open_at_every_home_state": true
+  },
+  "relapse_fair_both": {
+   "infinite_table_AG_EF_home": true,
+   "arrival_AF_home": true,
+   "final_rest_AF_AG_home": false,
+   "refusal_open_at_every_unreconciled_state": true,
+   "departure_open_at_every_home_state": true
+  }
+ },
+ "probability": {
+  "stays": [
+   {
+    "schedule": "q_s = 1/(s+2)^2 (fading, summable)",
+    "P_stay_survives_n": "101/201",
+    "n": 200,
+    "closed_form": "(n+2)/(2(n+1)) -> 1/2",
+    "float": 0.502488
+   },
+   {
+    "schedule": "q_s = 1/(s+2) (fading, not summable)",
+    "P_stay_survives_n": "1/201",
+    "n": 200,
+    "closed_form": "1/(n+1) -> 0",
+    "float": 0.004975
+   },
+   {
+    "schedule": "q_s = 1/10 (constant)",
+    "P_stay_survives_n": 7.055079108655332e-10,
+    "n": 200,
+    "closed_form": "(9/10)^n -> 0",
+    "float": 0.0
+   },
+   {
+    "schedule": "q_s = 0 (confirmed rest)",
+    "P_stay_survives_n": "1/1",
+    "n": 200,
+    "closed_form": "1",
+    "float": 1.0
+   }
+  ],
+  "identity_half_checked_n_1_200": true,
+  "identity_zero_checked_n_1_200": true,
+  "rest_when_each_stay_is_permanent_with_c_1_2": {
+   "P_final_rest": 1,
+   "mean_departures_before_rest": "1"
+  },
+  "rest_when_c_0": {
+   "P_final_rest": 0,
+   "mean_departures_before_rest": null
+  }
+ },
+ "empty_throne_policy": {
+  "permitting_combinations": 1,
+  "of": 64,
+  "after_dropping_each_conjunct": [
+   2,
+   2,
+   2,
+   2,
+   2,
+   2
+  ]
+ }
+}

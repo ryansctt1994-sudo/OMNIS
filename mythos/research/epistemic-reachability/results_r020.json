@@ -1,0 +1,110 @@
+{
+ "means": {
+  "LEDGER": 0.249267,
+  "SCAR": 0.297818,
+  "TEST": 0.256617,
+  "OBEY": 0.255579,
+  "NO_TEST": 0.417861,
+  "EGREEDY": 0.264137,
+  "THOMPSON": 0.277432,
+  "MAJORITY": 0.403071
+ },
+ "single_source": {
+  "RECOVERS": {
+   "NEVER": 0.499898,
+   "TEST": 0.375308,
+   "SCAR": 0.454833,
+   "LEDGER": 0.375743
+  },
+  "WORTHLESS": {
+   "NEVER": 0.499661,
+   "TEST": 0.503299,
+   "SCAR": 0.501833,
+   "LEDGER": 0.502573
+  },
+  "EXPLOITER": {
+   "NEVER": 0.499971,
+   "TEST": 0.54923,
+   "SCAR": 0.504953,
+   "LEDGER": 0.505282
+  },
+  "TURNS": {
+   "NEVER": 0.500004,
+   "TEST": 0.348044,
+   "SCAR": 0.368056,
+   "LEDGER": 0.348044
+  }
+ },
+ "tests": {
+  "N1": {
+   "mean": -0.048551,
+   "lo": -0.051256,
+   "hi": -0.045922,
+   "margin": 0.0,
+   "supported": true
+  },
+  "N2": {
+   "mean": -0.007349,
+   "lo": -0.008562,
+   "hi": -0.006112,
+   "margin": 0.0,
+   "supported": true
+  },
+  "N3": {
+   "mean": -0.006312,
+   "lo": -0.007507,
+   "hi": -0.005078,
+   "margin": 0.0,
+   "supported": true
+  },
+  "N4": {
+   "mean": -0.168594,
+   "lo": -0.173639,
+   "hi": -0.163478,
+   "margin": 0.0,
+   "supported": true
+  },
+  "N5": {
+   "mean": -0.01487,
+   "lo": -0.016605,
+   "hi": -0.013161,
+   "margin": 0.0,
+   "supported": true
+  },
+  "N6": {
+   "mean": -0.028165,
+   "lo": -0.029296,
+   "hi": -0.027065,
+   "margin": 0.0,
+   "supported": true
+  },
+  "N7": {
+   "mean": -0.153804,
+   "lo": -0.155712,
+   "hi": -0.151931,
+   "margin": 0.0,
+   "supported": true
+  },
+  "L1": {
+   "mean": 0.000435,
+   "lo": 0.000318,
+   "hi": 0.000566,
+   "margin": 0.01,
+   "supported": true
+  },
+  "L2": {
+   "mean": 0.000328,
+   "lo": 0.00029,
+   "hi": 0.000368,
+   "margin": 0.005,
+   "supported": true
+  },
+  "L3": {
+   "mean": -0.079089,
+   "lo": -0.080911,
+   "hi": -0.077296,
+   "margin": 0.0,
+   "supported": true
+  }
+ }
+}

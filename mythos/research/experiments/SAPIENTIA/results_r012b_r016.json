@@ -1,0 +1,98 @@
+{
+ "seed": 20280215,
+ "tuned": {
+  "FULL": 0.002,
+  "RANDOM": 0.02,
+  "NARROW": 0.002,
+  "FIXED": 24,
+  "PLAIN": 32
+ },
+ "R012B": {
+  "FIXED": {
+   "FLOOR": 0.12822,
+   "FIX": 0.12635,
+   "ORACLE": 0.12635
+  },
+  "VARYING": {
+   "FLOOR": 0.22062,
+   "FIX": 0.22702,
+   "ORACLE": 0.20462
+  }
+ },
+ "R016": {
+  "FULL": {
+   "loss": 0.04956,
+   "queries": 22.75,
+   "narrow_truth": 0.04206,
+   "wide_truth": 0.05707
+  },
+  "RANDOM": {
+   "loss": 0.10504,
+   "queries": 30.8,
+   "narrow_truth": 0.07853,
+   "wide_truth": 0.13156
+  },
+  "NARROW": {
+   "loss": 0.1013,
+   "queries": 18.7,
+   "narrow_truth": 0.02879,
+   "wide_truth": 0.1738
+  },
+  "FIXED": {
+   "loss": 0.05714,
+   "queries": 24.0,
+   "narrow_truth": 0.04863,
+   "wide_truth": 0.06566
+  },
+  "PLAIN": {
+   "loss": 0.14447,
+   "queries": 32.0,
+   "narrow_truth": 0.09259,
+   "wide_truth": 0.19634
+  }
+ },
+ "tests": {
+  "B1": {
+   "mean": -0.006402,
+   "lo": -0.007082,
+   "hi": -0.005725,
+   "margin": 0.0,
+   "supported": true
+  },
+  "B2": {
+   "mean": 0.001868,
+   "lo": 0.001687,
+   "hi": 0.002055,
+   "margin": 0.003,
+   "supported": true
+  },
+  "Y1": {
+   "mean": -0.05548,
+   "lo": -0.063031,
+   "hi": -0.048062,
+   "margin": 0.0,
+   "supported": true
+  },
+  "Y2": {
+   "mean": -0.051734,
+   "lo": -0.062515,
+   "hi": -0.041327,
+   "margin": 0.0,
+   "supported": true
+  },
+  "Y3": {
+   "mean": -0.007578,
+   "lo": -0.010465,
+   "hi": -0.005032,
+   "margin": 0.0,
+   "supported": true
+  },
+  "Y4": {
+   "mean": -0.094906,
+   "lo": -0.103674,
+   "hi": -0.086039,
+   "margin": 0.0,
+   "supported": true
+  }
+ }
+}

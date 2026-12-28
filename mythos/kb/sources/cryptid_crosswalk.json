@@ -1,0 +1,235 @@
+{
+  "meta": {
+    "name": "Cryptid Field Codex crosswalk (CX-17)",
+    "status": "crosswalk of the 18 codex entries; CX-17 remains open",
+    "created": "2026-12-09",
+    "codex_source": "Dropbox /WEAVER_NEXUS/07_MYTHOS_AND_LOOM/CREATURES/Cryptid Field Codex.html (archived in research/recovered-2026-12-09/cryptid-field-codex/)",
+    "comparison": "kb/sources/creature_audit_002.json (103 graded records)",
+    "not_compared": "The federated Creature Atlas (about 225 records) is not in this repository, so no comparison was possible.",
+    "rule": "A codex status is the Codex's own label. It is not a grade and is not verified here."
+  },
+  "summary": {
+    "entries": 18,
+    "in_audit_103": 7,
+    "not_in_audit": 11,
+    "kb_nodes": 1
+  },
+  "entries": [
+    {
+      "codex_id": 1,
+      "name": "Bigfoot",
+      "class": "Hominid",
+      "region": "North America",
+      "year": 1958,
+      "codex_status": "Hoax documented",
+      "audit_match": null,
+      "kb_node": null
+    },
+    {
+      "codex_id": 2,
+      "name": "Mothman",
+      "class": "Winged",
+      "region": "North America",
+      "year": 1966,
+      "codex_status": "Misidentification likely",
+      "audit_match": {
+        "omn_id": "OMN-00178",
+        "audit_name": "Mothman",
+        "grade": "Partly supported",
+        "v_level": "V2"
+      },
+      "kb_node": null
+    },
+    {
+      "codex_id": 3,
+      "name": "Piasa Bird",
+      "class": "Winged",
+      "region": "North America",
+      "year": 1673,
+      "codex_status": "Living tradition",
+      "audit_match": null,
+      "kb_node": "piasa"
+    },
+    {
+      "codex_id": 4,
+      "name": "Loch Ness Monster",
+      "class": "Aquatic",
+      "region": "Europe",
+      "year": 565,
+      "codex_status": "Hoax documented",
+      "audit_match": {
+        "omn_id": "OMN-00185",
+        "audit_name": "Loch Ness Monster",
+        "grade": "Partly supported",
+        "v_level": "V2"
+      },
+      "kb_node": null
+    },
+    {
+      "codex_id": 5,
+      "name": "Chupacabra",
+      "class": "Canid",
+      "region": "Latin America",
+      "year": 1995,
+      "codex_status": "Misidentification likely",
+      "audit_match": null,
+      "kb_node": null
+    },
+    {
+      "codex_id": 6,
+      "name": "Jersey Devil",
+      "class": "Winged",
+      "region": "North America",
+      "year": 1735,
+      "codex_status": "Misidentification likely",
+      "audit_match": {
+        "omn_id": "OMN-00179",
+        "audit_name": "Jersey Devil",
+        "grade": "Partly supported",
+        "v_level": "V2"
+      },
+      "kb_node": null
+    },
+    {
+      "codex_id": 7,
+      "name": "Wendigo",
+      "class": "Spirit",
+      "region": "North America",
+      "year": 1636,
+      "codex_status": "Living tradition",
+      "audit_match": {
+        "omn_id": "OMN-00148",
+        "audit_name": "Windigo",
+        "grade": "No checkable lead",
+        "v_level": "V0"
+      },
+      "kb_node": null,
+      "note": "Spelling variant: the codex says Wendigo, the audit says Windigo."
+    },
+    {
+      "codex_id": 8,
+      "name": "Kappa",
+      "class": "Aquatic",
+      "region": "Asia",
+      "year": 1700,
+      "codex_status": "Living tradition",
+      "audit_match": {
+        "omn_id": "OMN-00112",
+        "audit_name": "Kappa",
+        "grade": "Lead exists",
+        "v_level": "V1"
+      },
+      "kb_node": null
+    },
+    {
+      "codex_id": 9,
+      "name": "Thunderbird",
+      "class": "Winged",
+      "region": "North America",
+      "year": 1977,
+      "codex_status": "Living tradition",
+      "audit_match": {
+        "omn_id": "OMN-00146",
+        "audit_name": "Thunderbird",
+        "grade": "Source unreachable",
+        "v_level": "V1"
+      },
+      "kb_node": null
+    },
+    {
+      "codex_id": 10,
+      "name": "Skinwalker",
+      "class": "Spirit",
+      "region": "North America",
+      "year": 1900,
+      "codex_status": "Living tradition",
+      "audit_match": null,
+      "kb_node": null
+    },
+    {
+      "codex_id": 11,
+      "name": "Yeti",
+      "class": "Hominid",
+      "region": "Asia",
+      "year": 1921,
+      "codex_status": "Real animal behind it",
+      "audit_match": null,
+      "kb_node": null
+    },
+    {
+      "codex_id": 12,
+      "name": "Ogopogo",
+      "class": "Aquatic",
+      "region": "North America",
+      "year": 1924,
+      "codex_status": "Misidentification likely",
+      "audit_match": null,
+      "kb_node": null
+    },
+    {
+      "codex_id": 13,
+      "name": "Flatwoods Monster",
+      "class": "Entity",
+      "region": "North America",
+      "year": 1952,
+      "codex_status": "Misidentification likely",
+      "audit_match": null,
+      "kb_node": null
+    },
+    {
+      "codex_id": 14,
+      "name": "Dover Demon",
+      "class": "Entity",
+      "region": "North America",
+      "year": 1977,
+      "codex_status": "Unverified sightings",
+      "audit_match": null,
+      "kb_node": null
+    },
+    {
+      "codex_id": 15,
+      "name": "Beast of Bray Road",
+      "class": "Canid",
+      "region": "North America",
+      "year": 1991,
+      "codex_status": "Misidentification likely",
+      "audit_match": null,
+      "kb_node": null
+    },
+    {
+      "codex_id": 16,
+      "name": "Mokele-mbembe",
+      "class": "Reptilian",
+      "region": "Africa",
+      "year": 1909,
+      "codex_status": "Unverified sightings",
+      "audit_match": {
+        "omn_id": "OMN-00186",
+        "audit_name": "Mokele-mbembe",
+        "grade": "No checkable lead",
+        "v_level": "V0"
+      },
+      "kb_node": null
+    },
+    {
+      "codex_id": 17,
+      "name": "Kraken",
+      "class": "Aquatic",
+      "region": "Europe",
+      "year": 1752,
+      "codex_status": "Real animal behind it",
+      "audit_match": null,
+      "kb_node": null
+    },
+    {
+      "codex_id": 18,
+      "name": "Black Shuck",
+      "class": "Canid",
+      "region": "Europe",
+      "year": 1577,
+      "codex_status": "Living tradition",
+      "audit_match": null,
+      "kb_node": null
+    }
+  ]
+}

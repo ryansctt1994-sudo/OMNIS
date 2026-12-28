@@ -1,0 +1,3 @@
+1. **GLC-026** (§2) is described more widely than its words allow. It rejects *Neoplatonic* Nous as the Christian Logos, not nous in general (LV-C26, recorded in chapter 3).
+2. **The hardest scripture.** §8 treats the cry from the cross as the main difficulty for a Father who is embodied. Chapter 6 argues that John 17:5 is harder, and Study 002 that 17:3, 17:24 and 20:17 belong with it.
+3. **Promises made here.** Whether reason is made masculine is taken up in chapter 9 §5 and stays open. Aquinas's formula and the words for truth in other languages (Sanskrit *satya*) were promised for chapter 10 and are not treated there. Whether the Divine can err was offered to chapter 5 or 10 and is treated in neither. These are gaps in the book.

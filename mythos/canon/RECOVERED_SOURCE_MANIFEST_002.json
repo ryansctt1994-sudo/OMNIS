@@ -1,0 +1,103 @@
+{
+ "manifest": "RECOVERED_SOURCE_MANIFEST_002",
+ "date": "2026-12-10",
+ "docket": "canon/DECISION_DOCKET_002.md",
+ "standing": "Record of custody only. Nothing here is ratified or promoted to evidence.",
+ "files": [
+  {
+   "id": "X41",
+   "path": "research/recovered-2026-12-10e/Codex_Sophia_Canon_of_the_Weaver.docx",
+   "title": "Codex Sophia: Canon of the Weaver, Edition 1.0, September 2026",
+   "origin": "Drive file 19IM0cuRbZRHndPEKIv5ncVSspnQhKqVe (created 2026-09-05); same-size copies: Drive 1Vvj2Wdh670JoGjmiedgRFy87fawYCpWm; Dropbox /WEAVER_NEXUS/07_MYTHOS_AND_LOOM/LUX_ORDO/ and /00_CONSOLIDATED/05_SOPHIA_DIVINE_FEMININE/",
+   "role": "recovered",
+   "bytes": 45719,
+   "sha256": "5428fa4cf41166875f6445aa2f9d986bf0b383d611f8589ddbbfead490f9c842"
+  },
+  {
+   "id": "X42",
+   "path": "research/recovered-2026-12-10e/GENESIS_CHAMBER_REBIRTH.md",
+   "title": "GENESIS CHAMBER, REBIRTH (Breathline attribution, REPORTED)",
+   "origin": "Drive file 1Dgie7Ny3seyD86qh8QeR5mlT_5dcUZja",
+   "role": "recovered",
+   "bytes": 500,
+   "sha256": "279236240565e8b4e86676718422725f140a89466c281bf20032709f806a36c8"
+  },
+  {
+   "id": "X38",
+   "path": "research/uploads-2026-12-10d/Codex_Universalis_canon_registry.md",
+   "title": "Codex Universalis canon registry",
+   "origin": "upload",
+   "role": "relied_on",
+   "bytes": 17985,
+   "sha256": "687e925f783fdff1d0dd73f0252a34a944079b1ce7e477938344c089d43033dd"
+  },
+  {
+   "id": null,
+   "path": "codex/GRAND_COSMIC_LOOM_MASTER_CODEX_2026-12-06.md",
+   "title": "Grand Cosmic Loom Master Codex, 6 Dec 2026",
+   "origin": "archive",
+   "role": "relied_on",
+   "bytes": 30313,
+   "sha256": "6acccdb3843ed6dc82b923e3f99bd885b8fdfec0a408fda3f28c78b761a9a991"
+  },
+  {
+   "id": null,
+   "path": "codex/GRAND_COSMIC_LOOM_MASTER_CODEX_R1_2026-12-09.md",
+   "title": "Master Codex R1",
+   "origin": "archive",
+   "role": "relied_on",
+   "bytes": 49731,
+   "sha256": "48982c6354e0d729a1d4428fbdb1ef72034fc9974a10a2242d756cc1ea419dc4"
+  },
+  {
+   "id": "X36",
+   "path": "research/uploads-2026-12-10c/The_Grand_Divine__Mythos_Codex.md",
+   "title": "The Grand Divine & Mythos Codex",
+   "origin": "upload",
+   "role": "relied_on",
+   "bytes": 33227,
+   "sha256": "aefecf7fc46da6101ecce15449a1fa8034f4027151c0261a29afc85976a69ca7"
+  },
+  {
+   "id": "X33",
+   "path": "research/uploads-2026-12-10/Mythos_Loom_Grand_Codex_v0.1_DRAFT_2026-11-19.md",
+   "title": "Mythos / Loom Grand Codex v0.1 draft",
+   "origin": "upload",
+   "role": "relied_on",
+   "bytes": 75868,
+   "sha256": "b696419b36039ef13e38290a66a904755ae6d59ca2d421a58bf562168e85ab95"
+  },
+  {
+   "id": null,
+   "path": "research/architecture-of-return/RETURN_001.md",
+   "title": "The Architecture of Return 001",
+   "origin": "this library",
+   "role": "relied_on",
+   "bytes": 9277,
+   "sha256": "b3fb7b8f6128a094ad53901ef722617b718e90a5de613567424b7d724c80c71e"
+  }
+ ],
+ "read_only": [
+  {
+   "id": "X40",
+   "title": "Codex Universalis: Grand Consolidated Overview (Concordia Universalis VII)",
+   "url": "https://claude.ai/artifact/JqjGomXUd6B3xTKmHgbYmi",
+   "revision": 9,
+   "held": "not copied; read through the Claude Docs connector"
+  },
+  {
+   "id": "X39",
+   "title": "Codex Universalis: Master Edition",
+   "url": "https://claude.ai/artifact/YUMV1GYaJ9re3d43hmUcYH",
+   "revision": 13,
+   "held": "not copied; read through the Claude Docs connector"
+  }
+ ],
+ "not_recovered": [
+  "Grand Cosmic Loom v5.1 file",
+  "Cosmic Loom consolidated v0.4 file",
+  "Codex Latticis text",
+  "Gospel of the Flaw text (house version)",
+  "Registry Release 2 (another session's local repository)"
+ ]
+}

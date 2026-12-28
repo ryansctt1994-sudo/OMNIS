@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OMNIS Mythos Laboratory</title>
+<meta name="claude:search" content="Ten live experiments where mythology meets mathematics: a hand-cranked Antikythera mechanism with its Metonic and Saros spirals, a spiral of stacked musical fifths you can listen to, sand settling on a vibrating Chladni plate, a chart showing that ancient calendar cycles such as the Metonic and Saros sit on the frontier of best possible approximations, a generator of the geometric hallucination patterns the visual cortex produces, a sunflower seed spiral with an adjustable divergence angle, a digital-root wheel that shows why doubling skips 3, 6 and 9, two hundred oscillators falling into step under the Kuramoto model, and Turing reaction-diffusion growing spots and stripes, a fractal coastline whose dimension is measured with shrinking rulers, and random Boolean gene networks tuned from frozen to chaotic, with the reference sweep that tests whether coordination peaks at the edge of chaos, and creatures offered reconciliation at every step, showing that opportunity does not entail acceptance and that the chance of refusing forever can be exactly one half. Sliders and presets drive each drawing.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.tabs{display:flex;gap:8px;flex-wrap:wrap;padding:12px max(4vw,16px);border-bottom:1px solid var(--rule)}
+.exp{display:none}
+.exp.on{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
+.exp .fig{min-height:min(620px,80vw);border-right:1px solid var(--rule)}
+.side{padding:22px max(3vw,16px) 32px;background:var(--panel);display:flex;flex-direction:column;gap:12px}
+.side p{margin:0}
+.ctl{display:grid;gap:4px}
+.ctl label{font-size:14px;color:var(--soft)}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.big{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(30px,4vw,44px);line-height:1.05}
+.readout{font-variant-numeric:tabular-nums;color:var(--soft);font-size:15px}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0;position:absolute;inset:0}
+.pair>div{position:relative}
+.pair canvas{position:absolute;inset:0;width:100%;height:100%}
+.cap{position:absolute;left:12px;top:10px;font-size:14px;color:var(--soft);background:color-mix(in srgb,var(--bg) 75%,transparent);padding:2px 8px;border-radius:6px}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:6px 8px;border-top:1px solid var(--rule)}
+th{color:var(--soft);font-weight:600}
+td.n{text-align:right;white-space:nowrap}
+.att{color:var(--brass);font-weight:600}
+.tblwrap{overflow-x:auto}
+@media(min-width:861px){#lofig{position:sticky;top:0;height:min(100vh,1000px);min-height:640px;align-self:start}}
+@media(max-width:860px){#lofig{min-height:160vw}}
+@media(min-width:861px){#apfig{position:sticky;top:0;height:min(100vh,900px);min-height:600px;align-self:start}}
+@media(max-width:860px){#apfig{min-height:130vw}}
+@media(max-width:860px){.exp.on{grid-template-columns:minmax(0,1fr)}.exp .fig{border-right:0;min-height:92vw}.pair{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,2fr)}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>OMNIS Mythos Laboratory</h1>
+    <p>Experiments where the sky, the eye, the seed head and the number wheel are run, not just described. Every drawing is computed live in this page.</p>
+  </div>
+  <nav><a class="btn" href="index.html">Atlas</a><a class="btn" href="mysteries.html">Mysteries</a><a class="btn" href="cosmologies.html">Cosmologies</a><a class="btn" href="frontier.html">Frontier</a><a class="btn" href="bestiary.html">Bestiary</a><a class="btn" href="codex.html">Codex</a><a class="btn" href="museum.html">Museum</a></nav>
+</header>
+<nav class="tabs" aria-label="Experiments">
+  <a class="btn" href="#cycles">Calendar cycles</a>
+  <a class="btn" href="#form">Form constants</a>
+  <a class="btn" href="#phyllotaxis">Golden angle</a>
+  <a class="btn" href="#numbers">Number wheel</a>
+  <a class="btn" href="#antikythera">Antikythera</a>
+  <a class="btn" href="#fifths">Spiral of fifths</a>
+  <a class="btn" href="#chladni">Chladni plate</a>
+  <a class="btn" href="#sync">Falling into step</a>
+  <a class="btn" href="#turing">Turing patterns</a>
+  <a class="btn" href="#fractal">Coastline</a>
+  <a class="btn" href="#loom">Edge of chaos</a>
+  <a class="btn" href="#apo">Opportunity and acceptance</a>
+</nav>
+
+<section class="exp" id="x-cycles">
+  <div class="fig" id="cyfig"><svg id="cysvg" role="img" aria-label="Accuracy of every possible cycle against its length"></svg></div>
+  <div class="side">
+    <h2>Ancient cycles sit on the frontier</h2>
+    <p>Each dot is the best whole-number cycle of a given length. Higher is more accurate. The stepped edge is the frontier: the continued-fraction convergents. Gold marks cycles that real calendars used.</p>
+    <div class="ctl"><label for="cyratio">Ratio of periods</label><select id="cyratio"></select></div>
+    <div class="row">
+      <div class="ctl" style="flex:1"><label for="cynum">Longer period, days</label><input type="number" id="cynum" step="any"></div>
+      <div class="ctl" style="flex:1"><label for="cyden">Shorter period, days</label><input type="number" id="cyden" step="any"></div>
+    </div>
+    <div class="big" id="cybig"></div>
+    <p class="readout" id="cycf"></p>
+    <div class="scroll"><table><thead><tr><th>Cycle</th><th>Meaning</th><th class="n">Drift, days</th></tr></thead><tbody id="cytab"></tbody></table></div>
+    <p class="readout">Periods are mean modern values from tools/cycles.py. Across all 11 distinct attested cycles, every one is the most accurate available at its length.</p>
+  </div>
+</section>
+
+<section class="exp" id="x-form">
+  <div class="fig"><div class="pair">
+    <div><canvas id="fcortex"></canvas><span class="cap">Activity in V1</span></div>
+    <div><canvas id="fseen"></canvas><span class="cap">What is seen</span></div>
+  </div></div>
+  <div class="side">
+    <h2>The eye's own geometry</h2>
+    <p>Klüver's four form constants (tunnels, spirals, lattices, cobwebs) appear when the visual cortex makes its own patterns. The retina maps onto V1 by a near-logarithmic warp, so plain stripes of cortical activity are seen as rings, rays and spirals (Bressloff et al. 2001).</p>
+    <div class="ctl"><label for="fpat">Cortical pattern</label><select id="fpat">
+      <option value="rings">Vertical stripes: tunnel of rings</option>
+      <option value="rays">Horizontal stripes: funnel of rays</option>
+      <option value="spiral" selected>Oblique stripes: spiral</option>
+      <option value="hex">Hexagonal lattice: honeycomb tunnel</option>
+      <option value="check">Square lattice: checkerboard funnel</option>
+    </select></div>
+    <div class="ctl"><label for="fk">Stripe frequency <span id="fkv"></span></label><input type="range" id="fk" min="4" max="24" step="1" value="12"></div>
+    <div class="ctl"><label for="fn">Arms or sectors <span id="fnv"></span></label><input type="range" id="fn" min="3" max="24" step="1" value="8"></div>
+    <p class="readout">Lane: the mapping is evidence (cortical anatomy); that it explains drug and migraine imagery is interpretation; that it explains sacred geometry is OMNIS speculation, hypothesis geometry-in-the-eye.</p>
+  </div>
+</section>
+
+<section class="exp" id="x-phyllotaxis">
+  <div class="fig"><canvas id="pcan" role="img" aria-label="Seed head"></canvas></div>
+  <div class="side">
+    <h2>One angle packs a seed head</h2>
+    <p>Each new seed turns by a fixed angle and sits a little further out (Vogel 1979). Only the golden angle, about 137.51°, never lines seeds up into spokes, because its ratio to a full turn is the hardest number to approximate by fractions.</p>
+    <div class="ctl"><label for="pang">Divergence angle, degrees</label><input type="range" id="pang" min="130" max="145" step="0.01" value="137.51"></div>
+    <div class="row" id="ppre"></div>
+    <div class="ctl"><label for="pn">Seeds <span id="pnv"></span></label><input type="range" id="pn" min="100" max="1500" step="50" value="700"></div>
+    <div class="big" id="pbig"></div>
+    <p class="readout" id="pread"></p>
+  </div>
+</section>
+
+<section class="exp" id="x-numbers">
+  <div class="fig"><svg id="nsvg" role="img" aria-label="Digital root wheel"></svg></div>
+  <div class="side">
+    <h2>Why doubling skips 3, 6 and 9</h2>
+    <p>Digital roots in base b work modulo b − 1. Multiplying by m can only reach roots that share no factor with b − 1 that m lacks. In base 10, 9 = 3 × 3 and 2 has no factor 3, so 3, 6 and 9 are never reached.</p>
+    <div class="ctl"><label for="nb">Base <span id="nbv"></span></label><input type="range" id="nb" min="4" max="17" step="1" value="10"></div>
+    <div class="ctl"><label for="nm">Multiplier <span id="nmv"></span></label><input type="range" id="nm" min="2" max="9" step="1" value="2"></div>
+    <div class="big" id="nbig"></div>
+    <p class="readout" id="nread"></p>
+    <p class="readout">The famous Tesla line about 3, 6 and 9 has no located primary source. The arithmetic needs no borrowed authority.</p>
+  </div>
+</section>
+
+<section class="exp" id="x-antikythera">
+  <div class="fig" id="akfig"><svg id="aksvg" role="img" aria-label="Antikythera mechanism dials: front zodiac with Sun and Moon, back Metonic and Saros spirals"></svg></div>
+  <div class="side">
+    <h2>Turn the Antikythera crank</h2>
+    <p>One turn of the main wheel is one year. The front shows the Sun and the Moon on the zodiac; the back counts months on two spirals: 235 cells in 5 turns (the Metonic cycle) and 223 cells in 4 turns (the Saros eclipse cycle). Both numbers are convergent cycles, so the crank is turning the same arithmetic as the calendar chart.</p>
+    <div class="ctl"><label for="akday">Days since the start of a Saros <span id="akdayv"></span></label><input type="range" id="akday" min="0" max="6940" step="1" value="0"></div>
+    <div class="row"><button class="btn primary" type="button" id="akplay" aria-pressed="false">Turn the crank</button><button class="btn" type="button" id="akmonth">+1 month</button><button class="btn" type="button" id="akyear">+1 year</button></div>
+    <div class="big" id="akbig"></div>
+    <p class="readout" id="akread"></p>
+    <p class="readout">Lanes. Evidence: the spirals, their 235 and 223 cells, the 4-year games dial and the 3-turn exeligmos dial survive in the fragments (AT-11, Freeth et al. 2021). The Moon's speed-up comes from a pin-and-slot gear pair (Freeth et al. 2006; not yet opened in this pass). Hypothetical: the planets on the front (AT-11-C2), not drawn here. Computed: the eclipse marks come from modern mean elements and approximate eclipse limits, not from the mechanism's own glyphs.</p>
+  </div>
+</section>
+
+<section class="exp" id="x-fifths">
+  <div class="fig" id="fffig"><svg id="ffsvg" role="img" aria-label="Spiral of stacked fifths around the octave circle"></svg></div>
+  <div class="side">
+    <h2>The circle of fifths does not close</h2>
+    <p>Each step adds a pure fifth (3:2) and folds the result back into one octave, which is the full circle. The spiral never returns to its start. The best places to stop are the continued-fraction convergents of log2(3/2): the same mathematics that fixed the Metonic and Saros cycles.</p>
+    <div class="ctl"><label for="ffn">Fifths stacked <span id="ffnv"></span></label><input type="range" id="ffn" min="1" max="60" step="1" value="12"></div>
+    <div class="row" id="ffpre"></div>
+    <div class="big" id="ffbig"></div>
+    <p class="readout" id="ffread"></p>
+    <div class="row"><button class="btn" type="button" id="ffplay">Hear the gap</button></div>
+    <p class="readout" id="ffaudio">Plays the starting note, then the note reached after the fifths, brought back into the same octave. Quiet sine tones, under two seconds.</p>
+    <div class="scroll"><table><thead><tr><th>Scale</th><th class="n">Notes</th><th>Kind</th><th class="n">Gap, cents</th></tr></thead><tbody id="fftab"></tbody></table></div>
+    <p class="readout">Lanes. Evidence: the arithmetic (tools/tuning.py). Tradition, unchecked: the attributions to Han China, Greece, Jing Fang and Safi al-Din. Finding HARMONY-001.</p>
+  </div>
+</section>
+
+<section class="exp" id="x-chladni">
+  <div class="fig" id="chfig"><canvas id="chcan" role="img" aria-label="Sand gathering on the nodal lines of a vibrating square plate"></canvas></div>
+  <div class="side">
+    <h2>Sound draws its own geometry</h2>
+    <p>Sand on a vibrating plate is thrown off the parts that move and comes to rest on the still lines. Chladni showed the figures in 1787. Here the plate is an idealised square whose modes add two crossed standing waves.</p>
+    <div class="row">
+      <div class="ctl" style="flex:1"><label for="chn">n <span id="chnv"></span></label><input type="range" id="chn" min="1" max="9" step="1" value="3"></div>
+      <div class="ctl" style="flex:1"><label for="chm">m <span id="chmv"></span></label><input type="range" id="chm" min="0" max="9" step="1" value="1"></div>
+    </div>
+    <div class="ctl"><label for="chs">Mixing of the two waves</label><select id="chs"><option value="-1">Opposite: diagonal figures</option><option value="1">Same: cross figures</option></select></div>
+    <div class="row"><button class="btn primary" type="button" id="chgo">Sprinkle again</button></div>
+    <div class="big" id="chbig"></div>
+    <p class="readout" id="chread"></p>
+    <p class="readout">Lanes. Evidence: that sand marks nodal lines (Chladni 1787). Model: the formula is the textbook approximation for a square plate, not an exact free-plate solution (Ritz 1909); real plates bend the lines. Speculation: that such figures underlie sacred geometry (hypothesis geometry-in-the-eye has the better-tested version).</p>
+  </div>
+</section>
+<section class="exp" id="x-sync">
+  <div class="fig" id="syfig"><canvas id="sycan" role="img" aria-label="Oscillators moving around a circle, with the history of how closely they move together"></canvas></div>
+  <div class="side">
+    <h2>Falling into step</h2>
+    <p>Two hundred oscillators run around the circle, each at its own natural speed, like fireflies that each flash at their own rate. Each is pulled a little toward the others. Below a certain pull they stay scattered. Above it a crowd forms and moves as one. Kuramoto's model gives the threshold exactly.</p>
+    <div class="ctl"><label for="syk">Pull toward the others (coupling K) <span id="sykv"></span></label><input type="range" id="syk" min="0" max="4" step="0.05" value="1.6"></div>
+    <div class="ctl"><label for="syg">Spread of natural speeds <span id="sygv"></span></label><input type="range" id="syg" min="0.1" max="1" step="0.05" value="0.5"></div>
+    <div class="row"><button class="btn primary" type="button" id="sygo">Scatter them again</button></div>
+    <div class="big" id="sybig"></div>
+    <p class="readout" id="syread"></p>
+    <p class="readout">Lanes. Evidence: the model and its threshold, K = 2 × spread for this spread of speeds (Kuramoto 1975; review by Strogatz 2000). Interpretation: that fireflies, heart pacemaker cells and clapping crowds follow it, which holds approximately and has been tested case by case. Speculation: the old image of the cosmos in concert (harmony-of-spheres).</p>
+  </div>
+</section>
+
+<section class="exp" id="x-turing">
+  <div class="fig" id="tufig"><canvas id="tucan" role="img" aria-label="Two chemicals reacting and spreading, forming spots or stripes"></canvas></div>
+  <div class="side">
+    <h2>Patterns that draw themselves</h2>
+    <p>Two chemicals spread across a dish. One feeds the other, and they spread at different speeds. From an almost uniform start, spots, stripes and coral appear with no plan. Turing proposed this in 1952 as how an embryo could mark itself; the Gray-Scott version here was mapped by Pearson in 1993.</p>
+    <div class="ctl"><label for="tup">Feed and removal rates</label><select id="tup">
+      <option value="0.0367,0.0649">Dividing spots</option>
+      <option value="0.029,0.057">Maze of stripes</option>
+      <option value="0.0545,0.062">Coral</option>
+      <option value="0.039,0.058">Leopard spots</option>
+      <option value="0.014,0.054">Waves</option>
+    </select></div>
+    <div class="row"><button class="btn primary" type="button" id="tugo">Start again</button></div>
+    <p class="readout">Or select a point in the dish to add a drop of the second chemical there.</p>
+    <div class="big" id="tubig"></div>
+    <p class="readout" id="turead"></p>
+    <p class="readout">Lanes. Evidence: the mathematics (Turing 1952; Pearson 1993), and reaction-diffusion patterns made in real chemical gels. Interpretation: that particular animal markings, such as zebrafish stripes and digit spacing, arise this way, which is supported for some cases and argued for others. Speculation: that the same rule draws sacred ornament.</p>
+  </div>
+</section>
+<section class="exp" id="x-fractal">
+  <div class="fig" id="frfig"><canvas id="frcan" role="img" aria-label="A fractal coastline, and a log-log plot of its measured length against the ruler size"></canvas></div>
+  <div class="side">
+    <h2>How long is a coastline?</h2>
+    <p>Measure a coast with a shorter ruler and it gets longer, because the ruler now follows smaller bays. Richardson found the length grows as a power of the ruler; Mandelbrot read the power as a dimension between 1 (a smooth line) and 2 (a line so wrinkled it fills the page). Here the ruler is walked along the line live, and the dimension is read from the slope.</p>
+    <div class="ctl"><label for="frk">Line</label><select id="frk"><option value="koch">Koch curve (exact dimension known: calibration)</option><option value="coast">Random coastline</option></select></div>
+    <div class="ctl" id="frhc"><label for="frh">Wrinkle: the dimension the coast is built to have <span id="frhv"></span></label><input type="range" id="frh" min="1.05" max="1.6" step="0.01" value="1.25"></div>
+    <div class="row"><button class="btn primary" type="button" id="frgo">New coastline</button></div>
+    <div class="big" id="frbig"></div>
+    <p class="readout" id="frread"></p>
+    <p class="readout">Lanes. Evidence: the ruler method and the dimension (Richardson 1961; Mandelbrot 1967, Science); the Koch curve's dimension log 4 / log 3 is exact. Interpretation: that natural coasts, rivers, lungs and ferns are fractal over a limited range of scales, which holds approximately and only between a smallest and largest size. Interpretation: that some African village layouts and textiles were designed with self-similar scaling (Eglash 1999, African Fractals; argued from fieldwork and still debated). Speculation: that fractal self-similarity is the "as above, so below" of the hermetic tradition.</p>
+  </div>
+</section>
+<section class="exp" id="x-loom">
+  <div class="fig" id="lofig"><canvas id="locan" role="img" aria-label="A gene network's states over time with one flipped gene's spreading effect, and the reference curves of frozen share, damage and coordination against sensitivity"></canvas></div>
+  <div class="side">
+    <h2>The loom at the edge of chaos</h2>
+    <p>Ninety-six genes each read K others and switch on or off by a random rule. Time runs down the picture: each row is the whole network one step later. A twin network starts identical except for one flipped gene, and the cells where the twins differ are drawn in red. With few inputs or one-sided rules the flip dies out and most genes freeze. With many inputs it spreads through everything. Between the two lies a critical line, where one flip disturbs on average one other gene.</p>
+    <div class="ctl"><label for="lok">Inputs each gene reads (K) <span id="lokv"></span></label><input type="range" id="lok" min="1" max="5" step="1" value="2"></div>
+    <div class="ctl"><label for="lop">How often a rule says "on" (bias p) <span id="lopv"></span></label><input type="range" id="lop" min="0.02" max="0.5" step="0.001" value="0.5"></div>
+    <div class="row"><button class="btn primary" type="button" id="logo">New network</button><button class="btn" type="button" id="loedge">Set to the edge</button></div>
+    <div class="big" id="lobig"></div>
+    <p class="readout" id="loread"></p>
+    <h3>The test</h3>
+    <p class="readout" id="lopred"></p>
+    <h3>Counting attractors exactly</h3>
+    <div class="tblwrap"><table id="loatt"></table></div>
+    <p class="readout" id="loattread"></p>
+    <p class="readout">Lanes. Evidence: the model (Kauffman 1969), the sensitivity &lambda; = 2p(1&minus;p)K (Derrida and Pomeau 1986), and everything measured here (tools/loom_bench.py, seed 369). Evidence from abstracts read: for finite networks coordination peaks near the edge, slightly on the chaotic side (Ribeiro and others 2008); attractor numbers do not grow as &radic;N (Bilke and Sjunnesson 2001; Samuelsson and Troein 2003). Interpretation: Kauffman's reading of cell types as attractors. Contested: that computation peaks at the edge of chaos (Mitchell, Hraber and Crutchfield 1993). Speculation: the Loom Principle itself (SOPHIA&ndash;LOGOS H-B). This model rhymes with it; it proves nothing about creation.</p>
+  </div>
+</section>
+<section class="exp" id="x-apo">
+  <div class="fig" id="apfig"><canvas id="apcan" role="img" aria-label="Simulated creatures offered reconciliation at every step, and the probability of never accepting as the number of offers grows"></canvas></div>
+  <div class="side">
+    <h2>Every offer, and still no</h2>
+    <p>Each row is one creature. At every step it is offered reconciliation and accepts with chance p<sub>t</sub>; red is refusal so far, pale is accepted. Below, the exact chance of never having accepted after n offers: the product of (1 &minus; p<sub>t</sub>). Opportunity at every step does not make acceptance certain. Whether the curve falls to zero depends on one thing: whether the chances add up to infinity.</p>
+    <div class="ctl"><label for="apfam">Chances at each offer</label><select id="apfam">
+      <option value="pow">p_t = c / (t+2)^s</option>
+      <option value="const">p_t = c (constant)</option>
+      <option value="geo">p_t = c &middot; 2^&minus;t</option>
+    </select></div>
+    <div class="ctl" id="apsrow"><label for="aps">Exponent s <span id="apsv"></span></label><input type="range" id="aps" min="0.5" max="3" step="0.01" value="2"></div>
+    <div class="ctl"><label for="apc">Scale c <span id="apcv"></span></label><input type="range" id="apc" min="0.01" max="1" step="0.01" value="1"></div>
+    <div class="row"><button class="btn primary" type="button" id="aphalf">Exactly one half</button><button class="btn" type="button" id="apharm">Harmonic</button><button class="btn" type="button" id="apgo">New creatures</button></div>
+    <div class="big" id="apbig"></div>
+    <p class="readout" id="apread"></p>
+    <h3>What the research package proves</h3>
+    <div class="tblwrap"><table id="aptab"></table></div>
+    <p class="readout" id="apnote"></p>
+  </div>
+</section>
+<footer class="foot">OMNIS Mythos Laboratory, Discovery Sweep 001, Expeditions 002 to 004 and LEX CREATIONIS Bench 1. For order without period, see the girih test in the <a href="mysteries.html#girih">Observatory of Mysteries</a>. Lanes as in the Atlas: what is computed here is evidence; what it is said to mean is marked as interpretation or speculation.</footer>
+
+<script src="kb.js"></script>
+<script>
+{
+const C = window.OMNIS_CYCLES;
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+const $ = id => document.getElementById(id);
+const fit = cv => { const r = Math.min(devicePixelRatio || 1, 1.5), w = cv.clientWidth, h = cv.clientHeight; cv.width = Math.max(1, Math.round(w * r)); cv.height = Math.max(1, Math.round(h * r)); return {w: cv.width, h: cv.height, r}; };
+
+/* ---------- calendar cycles ---------- */
+const LABEL = {tropical_year: "year", sidereal_year: "year", synodic_month: "synodic month", draconic_month: "draconic month", anomalistic_month: "anomalistic month", mercury_synodic: "Mercury cycle", venus_synodic: "Venus cycle", mars_synodic: "Mars cycle", jupiter_synodic: "Jupiter cycle", saturn_synodic: "Saturn cycle"};
+const PRESETS = [];
+for (const a of C.attested) { const k = a.num + "/" + a.den; if (!PRESETS.some(p => p.k === k)) PRESETS.push({k, num: a.num, den: a.den}); }
+$("cyratio").innerHTML = PRESETS.map((p, i) => `<option value="${i}">${esc(LABEL[p.num])} against ${esc(LABEL[p.den])}</option>`).join("") + `<option value="custom">Custom periods</option>`;
+function setPreset(i) { const p = PRESETS[i]; $("cynum").value = C.periods[p.num]; $("cyden").value = C.periods[p.den]; }
+function cf(x, n) { const a = []; for (let i = 0; i < n; i++) { const t = Math.floor(x); a.push(t); const f = x - t; if (f < 1e-12) break; x = 1 / f; } return a; }
+function convs(a) { let h0 = 0, h1 = 1, k0 = 1, k1 = 0; const o = []; for (const t of a) { [h0, h1] = [h1, t * h1 + h0]; [k0, k1] = [k1, t * k1 + k0]; o.push([h1, k1]); } return o; }
+const gcd = (a, b) => b ? gcd(b, a % b) : a;
+function cycles() {
+  const num = +$("cynum").value, den = +$("cyden").value;
+  const sel = $("cyratio").value, preset = sel === "custom" ? null : PRESETS[+sel];
+  const svg = $("cysvg"), W = svg.clientWidth, H = svg.clientHeight;
+  if (!(num > 0 && den > 0) || !W) return;
+  const x = num / den, small = W < 520;
+  const att = preset ? C.attested.filter(a => a.num === preset.num && a.den === preset.den) : [];
+  const Q = Math.max(60, ...att.map(a => a.q * 1.6));
+  const pts = [];
+  let best = Infinity;
+  for (let d = 1; d <= Q; d++) { const n = Math.max(1, Math.round(x * d)); const err = Math.abs(x - n / d); const acc = -Math.log10(Math.max(err, 1e-9)); const fr = err < best; if (fr) best = err; pts.push({d, n, acc, fr}); }
+  const cs = convs(cf(x, 12)).filter(([p, q]) => q >= 1 && q <= Q);
+  const m = {l: small ? 40 : 56, r: 20, t: 24, b: 44};
+  const maxA = Math.ceil(Math.max(...pts.map(p => p.acc)) + .3);
+  const X = d => m.l + Math.log(d) / Math.log(Q) * (W - m.l - m.r);
+  const Y = a => H - m.b - a / maxA * (H - m.t - m.b);
+  let o = "";
+  for (let a = 0; a <= maxA; a++) o += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(a)}" y2="${Y(a)}" stroke="var(--rule)"/><text x="${m.l - 8}" y="${Y(a)}" dy=".35em" text-anchor="end" font-size="12">${a === 0 ? "1" : "1e-" + a}</text>`;
+  for (const t of [1, 2, 5, 10, 20, 50, 100, 200, 500].filter(t => t <= Q)) o += `<text x="${X(t)}" y="${H - m.b + 18}" text-anchor="middle" font-size="12">${t}</text>`;
+  o += `<text x="${(W + m.l) / 2}" y="${H - 6}" text-anchor="middle" font-size="12">cycle length, in ${esc(preset ? LABEL[preset.num] + "s" : "longer periods")} (log scale)</text>`;
+  o += `<text x="${m.l}" y="${m.t - 8}" font-size="12">error of the cycle, as a fraction</text>`;
+  for (const p of pts) o += `<circle cx="${X(p.d)}" cy="${Y(p.acc)}" r="${p.fr ? 3.5 : 2}" fill="${p.fr ? "var(--ink)" : "var(--soft)"}" opacity="${p.fr ? 1 : .35}"/>`;
+  const fr = pts.filter(p => p.fr);
+  o += `<path d="${fr.map((p, i) => (i ? "L" : "M") + X(p.d) + " " + Y(p.acc)).join("")}" fill="none" stroke="var(--in)" stroke-width="1.5"/>`;
+  const used = new Set();
+  att.forEach((a, i) => {
+    const g = gcd(a.p, a.q), qq = a.q / g, pp = a.p / g; if (used.has(qq)) return; used.add(qq);
+    const acc = -Math.log10(Math.max(Math.abs(x - pp / qq), 1e-9)), cx = X(a.q), cy = Y(acc);
+    o += `<circle cx="${cx}" cy="${cy}" r="7" fill="none" stroke="var(--brass)" stroke-width="2.5"/>`;
+    const lab = small ? `${a.p}/${a.q}` : `${a.name.replace(/ \(.*\)/, "")} ${a.p}/${a.q}`;
+    o += `<text x="${cx + (cx > W * .7 ? -11 : 11)}" y="${cy - 12 - (i % 2) * 14}" text-anchor="${cx > W * .7 ? "end" : "start"}" font-size="13" style="fill:var(--brass);font-weight:600">${esc(lab)}</text>`;
+  });
+  svg.innerHTML = o;
+  const head = att.length ? att.reduce((b, a) => Math.abs(x - a.p / a.q) < Math.abs(x - b.p / b.q) ? a : b) : null;
+  $("cybig").textContent = head ? `${head.p}/${head.q}: drift ${Math.abs(head.q * num - head.p * den).toFixed(2)} days per cycle` : `x = ${x.toFixed(6)}`;
+  $("cycf").textContent = `Ratio ${x.toFixed(6)} = [${cf(x, 9).join(", ")}] as a continued fraction. Convergents: ${cs.slice(0, 7).map(([p, q]) => p + "/" + q).join(", ")}.`;
+  $("cytab").innerHTML = cs.slice(0, 7).map(([p, q]) => {
+    const a = att.find(t => t.p * q === t.q * p);
+    const mean = preset ? `${q} ${LABEL[preset.num]}${q > 1 ? "s" : ""} ≈ ${p} ${LABEL[preset.den]}${p > 1 ? "s" : ""}` : `${q} : ${p}`;
+    return `<tr><td class="${a ? "att" : ""}">${p}/${q}${a ? " · " + esc(a.name) : ""}</td><td>${esc(mean)}</td><td class="n">${(q * num - p * den).toFixed(2)}</td></tr>`;
+  }).join("");
+}
+$("cyratio").addEventListener("change", e => { if (e.target.value !== "custom") setPreset(+e.target.value); cycles(); });
+for (const id of ["cynum", "cyden"]) $(id).addEventListener("input", () => { $("cyratio").value = "custom"; cycles(); });
+setPreset(0);
+
+/* ---------- form constants ---------- */
+function formField(kind, k, n) {
+  const s3 = Math.sqrt(3) / 2;
+  return (u, v) => {
+    switch (kind) {
+      case "rings": return Math.cos(k * u);
+      case "rays": return Math.cos(n * v);
+      case "spiral": return Math.cos(k * u + n * v);
+      case "hex": return (Math.cos(k * u) + Math.cos(-k / 2 * u + n * v) + Math.cos(-k / 2 * u - n * v)) / 1.5;
+      default: return Math.cos(k * u) * Math.cos(n * v) * 1.6;
+    }
+  };
+}
+function paint(cv, f, mapper) {
+  const {w, h} = fit(cv), ctx = cv.getContext("2d"), img = ctx.createImageData(w, h), D = img.data;
+  const lo = [15, 47, 120], hi = [244, 239, 226], ac = [216, 180, 90];
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const uv = mapper(x, y, w, h), i = (y * w + x) * 4;
+    if (!uv) { D[i] = lo[0]; D[i + 1] = lo[1]; D[i + 2] = lo[2]; D[i + 3] = 255; continue; }
+    const v = f(uv[0], uv[1]), t = Math.min(1, Math.max(0, (v + .15) * 2.2)), c = v > .85 ? ac : hi;
+    D[i] = lo[0] + (c[0] - lo[0]) * t; D[i + 1] = lo[1] + (c[1] - lo[1]) * t; D[i + 2] = lo[2] + (c[2] - lo[2]) * t; D[i + 3] = 255;
+  }
+  ctx.putImageData(img, 0, 0);
+}
+function form() {
+  const k = +$("fk").value, n = +$("fn").value;
+  $("fkv").textContent = k; $("fnv").textContent = n;
+  const f = formField($("fpat").value, k, n);
+  paint($("fcortex"), f, (x, y, w, h) => [x / w * Math.PI, (y / h - .5) * 2 * Math.PI]);
+  paint($("fseen"), f, (x, y, w, h) => {
+    const cx = w / 2, cy = h / 2, R = Math.min(w, h) / 2, dx = x - cx, dy = y - cy, r = Math.hypot(dx, dy) / R;
+    if (r < .02) return null;
+    return [Math.log(r / .02) / Math.log(1 / .02) * Math.PI, Math.atan2(dy, dx)];
+  });
+}
+for (const id of ["fpat", "fk", "fn"]) $(id).addEventListener("input", form);
+
+/* ---------- phyllotaxis ---------- */
+const GOLD = 180 * (3 - Math.sqrt(5));
+const PP = [["Golden", GOLD], ["137.0°", 137.0], ["137.3°", 137.3], ["137.6°", 137.6], ["8/21 turn", 360 * 8 / 21], ["5/13 turn", 360 * 5 / 13]];
+$("ppre").innerHTML = PP.map(([l, a], i) => `<button class="btn" type="button" data-i="${i}">${l}</button>`).join("");
+$("ppre").addEventListener("click", e => { const b = e.target.closest("[data-i]"); if (!b) return; $("pang").value = PP[+b.dataset.i][1].toFixed(4); phyllo(); });
+function phyllo() {
+  const ang = +$("pang").value, N = +$("pn").value, cv = $("pcan"), {w, h, r} = fit(cv), ctx = cv.getContext("2d");
+  $("pnv").textContent = N;
+  ctx.fillStyle = css("--bg"); ctx.fillRect(0, 0, w, h);
+  const R = Math.min(w, h) / 2 - 12 * r, c = R / Math.sqrt(N), th = ang * Math.PI / 180, P = [];
+  for (let i = 0; i < N; i++) { const rr = c * Math.sqrt(i + .5), a = i * th; P.push([w / 2 + rr * Math.cos(a), h / 2 + rr * Math.sin(a)]); }
+  const near = P.map((p, i) => { let m = Infinity; for (let j = 0; j < N; j++) if (j !== i) { const d = (p[0] - P[j][0]) ** 2 + (p[1] - P[j][1]) ** 2; if (d < m) m = d; } return Math.sqrt(m); });
+  const inner = near.slice(Math.floor(N * .2)), mean = inner.reduce((s, v) => s + v, 0) / inner.length, sd = Math.sqrt(inner.reduce((s, v) => s + (v - mean) ** 2, 0) / inner.length);
+  const ink = css("--ink"), gold = css("--brass");
+  P.forEach((p, i) => { ctx.beginPath(); ctx.arc(p[0], p[1], Math.max(1.5, c * .42), 0, 2 * Math.PI); ctx.fillStyle = i % 21 === 0 ? gold : ink; ctx.fill(); });
+  const off = ang - GOLD;
+  $("pbig").textContent = Math.abs(off) < .005 ? "Golden angle: no spokes" : `${off > 0 ? "+" : "−"}${Math.abs(off).toFixed(2)}° from golden`;
+  $("pread").textContent = `${ang.toFixed(3)}°. Evenness of spacing (outer 80%): nearest-neighbour spread ${(sd / mean * 100).toFixed(1)}% of the mean gap. Lower is more even. Every 21st seed is gold so parastichies show.`;
+}
+for (const id of ["pang", "pn"]) $(id).addEventListener("input", phyllo);
+
+/* ---------- number wheel ---------- */
+function numbers() {
+  const b = +$("nb").value, mlt = +$("nm").value, M = b - 1, svg = $("nsvg"), W = svg.clientWidth, H = svg.clientHeight;
+  $("nbv").textContent = b; $("nmv").textContent = mlt;
+  if (!W) return;
+  const orbit = []; let x = 1 % M;
+  while (!orbit.includes(x)) { orbit.push(x); x = (x * mlt) % M; }
+  const root = v => v === 0 ? M : v, seen = new Set(orbit.map(root));
+  const cx = W / 2, cy = H / 2, R = Math.min(W, H) / 2 - 40, P = k => { const a = -Math.PI / 2 + (k % M) / M * 2 * Math.PI; return [cx + R * Math.cos(a), cy + R * Math.sin(a)]; };
+  let o = `<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="var(--rule)"/>`;
+  const back = x, path = orbit.concat([back]).map((v, i) => (i ? "L" : "M") + P(v).join(" ")).join("");
+  o += `<path d="${path}" fill="none" stroke="var(--in)" stroke-width="2.2" stroke-linejoin="round"/>`;
+  const fixed = [...Array(M).keys()].map(i => i + 1).filter(r => !seen.has(r));
+  if (fixed.length > 2) o += `<path d="${fixed.concat([fixed[0]]).map((r, i) => (i ? "L" : "M") + P(r).join(" ")).join("")}" fill="none" stroke="var(--sp)" stroke-width="1.5" stroke-dasharray="5 5"/>`;
+  for (let r = 1; r <= M; r++) {
+    const [px, py] = P(r), on = seen.has(r), [lx, ly] = [cx + (R + 22) * (px - cx) / R, cy + (R + 22) * (py - cy) / R];
+    o += `<circle cx="${px}" cy="${py}" r="9" fill="${on ? "var(--in)" : "var(--sp)"}"/><text x="${lx}" y="${ly}" dy=".35em" text-anchor="middle" font-size="15" style="fill:var(--ink);font-weight:600">${r.toString(b).toUpperCase()}</text>`;
+  }
+  svg.innerHTML = o;
+  const g = gcd(mlt, M);
+  $("nbig").textContent = fixed.length ? `Never reached: ${fixed.map(r => r.toString(b).toUpperCase()).join(", ")}` : "Every root is reached";
+  $("nread").textContent = `Base ${b}, roots modulo ${M}. Orbit from 1: ${orbit.map(v => root(v).toString(b).toUpperCase()).join(" → ")} → back to ${root(back).toString(b).toUpperCase()}. Starting from 1, the orbit is the powers of ${mlt}${g > 1 ? `, and ${mlt} shares the factor ${g} with ${M}, so the orbit falls into a short loop` : `. Powers of ${mlt} share no factor with ${M}, so every root that does (and ${M} itself) stays out of reach`}.`;
+}
+for (const id of ["nb", "nm"]) $(id).addEventListener("input", numbers);
+
+
+/* ---------- Antikythera ---------- */
+const P = C.periods, SYN = P.synodic_month, DRA = P.draconic_month, ANO = P.anomalistic_month, YR = P.tropical_year;
+const SIGNS = ["Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo", "Libra", "Scorpio", "Sagittarius", "Capricorn", "Aquarius", "Pisces"];
+const mod = (a, n) => ((a % n) + n) % n;
+// eclipse possibilities in the 223 months of one Saros, from mean elements (epoch: new moon at a node)
+const SOLAR_LIM = 16.5, LUNAR_LIM = 11;
+const nodeDist = d => { const f = mod(d, 180); return Math.min(f, 180 - f); };
+const ECL = [...Array(223).keys()].map(k => ({
+  sun: nodeDist(360 * k * SYN / DRA) < SOLAR_LIM,
+  moon: nodeDist(360 * (k + .5) * SYN / DRA) < LUNAR_LIM}));
+let akTimer = null;
+function antikythera() {
+  const t = +$("akday").value, svg = $("aksvg"), W = svg.clientWidth, H = svg.clientHeight;
+  $("akdayv").textContent = t;
+  if (!W) return;
+  const months = Math.floor(t / SYN), lun = mod(t / SYN, 1);
+  const sunL = mod(360 * t / YR, 360), anom = 360 * t / ANO, eq = 6.289 * Math.sin(anom * Math.PI / 180);
+  const moonL = mod(sunL + 360 * lun + eq, 360);
+  const met = mod(months, 235), sar = mod(months, 223), exe = mod(Math.floor(months / 223), 3), cal = mod(Math.floor(months / 235), 4), games = mod(Math.floor(t / YR), 4);
+  // leave room under each dial for its caption
+  const wide = W > H * 1.2, R = wide ? Math.min(W / 4.3, (H - 60) / 2.1) : Math.min(W / 2.2, (H - 80) / 4.5);
+  const F = wide ? [W * .27, (H - 30) / 2] : [W / 2, 20 + R], B = wide ? [W * .73, (H - 30) / 2] : [W / 2, H - 40 - R * 1.02];
+  const pol = (c, r, deg) => [c[0] + r * Math.cos((deg - 90) * Math.PI / 180), c[1] + r * Math.sin((deg - 90) * Math.PI / 180)];
+  let o = "";
+  // front dial
+  o += `<circle cx="${F[0]}" cy="${F[1]}" r="${R}" fill="var(--deep)" stroke="var(--rule)" stroke-width="2"/>`;
+  for (let i = 0; i < 12; i++) {
+    const [x1, y1] = pol(F, R, i * 30), [x2, y2] = pol(F, R * .78, i * 30), [tx, ty] = pol(F, R * .89, i * 30 + 15);
+    o += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--rule)"/>`;
+    if (R > 120) o += `<text x="${tx}" y="${ty}" dy=".35em" text-anchor="middle" font-size="${R > 180 ? 12 : 10}">${SIGNS[i].slice(0, R > 180 ? 9 : 3)}</text>`;
+  }
+  o += `<circle cx="${F[0]}" cy="${F[1]}" r="${R * .78}" fill="none" stroke="var(--rule)"/>`;
+  const [sx, sy] = pol(F, R * .7, sunL), [mx, my] = pol(F, R * .52, moonL);
+  o += `<line x1="${F[0]}" y1="${F[1]}" x2="${sx}" y2="${sy}" stroke="var(--brass)" stroke-width="3"/><circle cx="${sx}" cy="${sy}" r="${R * .06}" fill="var(--brass)"/>`;
+  o += `<line x1="${F[0]}" y1="${F[1]}" x2="${mx}" y2="${my}" stroke="var(--ink)" stroke-width="2.5"/>`;
+  // moon phase ball: lit fraction from elongation
+  const pr = R * .085, ph = lun * 2 * Math.PI, k = Math.cos(ph), lit = lun < .5 ? 1 : -1;
+  o += `<circle cx="${mx}" cy="${my}" r="${pr}" fill="#0b1f50" stroke="var(--ink)"/>`;
+  o += `<path d="M ${mx} ${my - pr} A ${pr} ${pr} 0 0 ${lit > 0 ? 1 : 0} ${mx} ${my + pr} A ${Math.abs(k) * pr} ${pr} 0 0 ${(k > 0) === (lit > 0) ? 0 : 1} ${mx} ${my - pr}" fill="var(--ink)"/>`;
+  o += `<text x="${F[0]}" y="${F[1] + R + 22}" text-anchor="middle" font-size="13">Front: zodiac, Sun (gold), Moon and its phase</text>`;
+  // back spirals
+  const spiral = (c, r0, r1, turns, cells, cur, label, marks) => {
+    let s = "";
+    const steps = turns * 120;
+    let d = "";
+    for (let i = 0; i <= steps; i++) { const f = i / steps, [x, y] = pol(c, r0 + (r1 - r0) * f, f * turns * 360); d += (i ? "L" : "M") + x.toFixed(1) + " " + y.toFixed(1); }
+    s += `<path d="${d}" fill="none" stroke="var(--rule)" stroke-width="1.2"/>`;
+    if (marks) marks.forEach((m, i) => { if (!m.sun && !m.moon) return; const f = (i + .5) / cells, [x, y] = pol(c, r0 + (r1 - r0) * f, f * turns * 360); s += `<circle cx="${x}" cy="${y}" r="2.6" fill="${m.sun ? "var(--brass)" : "var(--in)"}"/>`; });
+    const f = (cur + .5) / cells, [px, py] = pol(c, r0 + (r1 - r0) * f, f * turns * 360);
+    s += `<line x1="${c[0]}" y1="${c[1]}" x2="${px}" y2="${py}" stroke="var(--ink)" stroke-width="2"/><circle cx="${px}" cy="${py}" r="5" fill="var(--ink)"/>`;
+    s += `<text x="${c[0]}" y="${c[1]}" dy=".35em" text-anchor="middle" font-size="12" style="fill:var(--ink)">${label}</text>`;
+    return s;
+  };
+  const top = [B[0], B[1] - R * .52], bot = [B[0], B[1] + R * .52], rr = R * .47;
+  o += `<rect x="${B[0] - R}" y="${B[1] - R * 1.02}" width="${2 * R}" height="${R * 2.04}" rx="14" fill="var(--deep)" stroke="var(--rule)" stroke-width="2"/>`;
+  o += spiral(top, rr * .25, rr, 5, 235, met, "Metonic", null);
+  o += spiral(bot, rr * .25, rr, 4, 223, sar, "Saros", ECL);
+  o += `<text x="${B[0]}" y="${B[1] + R * 1.02 + 22}" text-anchor="middle" font-size="13">Back: Metonic (235 cells) above, Saros (223) below</text>`;
+  svg.innerHTML = o;
+  const e = ECL[sar], here = lun < .5 ? (e.sun ? "a solar eclipse is possible at this new moon" : "") : (e.moon ? "a lunar eclipse is possible at this full moon" : "");
+  $("akbig").textContent = `Month ${met + 1} of 235 · ${sar + 1} of 223`;
+  $("akread").textContent = `Sun in ${SIGNS[Math.floor(sunL / 30)]} ${(sunL % 30).toFixed(1)}°, Moon in ${SIGNS[Math.floor(moonL / 30)]} ${(moonL % 30).toFixed(1)}° (anomaly correction ${eq >= 0 ? "+" : "−"}${Math.abs(eq).toFixed(1)}°). Games dial year ${games + 1} of 4; exeligmos turn ${exe + 1} of 3; Callippic quarter ${cal + 1} of 4. Eclipse marks on the Saros spiral: ${ECL.filter(m => m.sun).length} solar (gold) and ${ECL.filter(m => m.moon).length} lunar (blue) possibilities in 223 months${here ? "; " + here : ""}.`;
+}
+$("akday").addEventListener("input", antikythera);
+$("akmonth").addEventListener("click", () => { $("akday").value = Math.min(6940, Math.round(+$("akday").value + SYN)); antikythera(); });
+$("akyear").addEventListener("click", () => { $("akday").value = Math.min(6940, Math.round(+$("akday").value + YR)); antikythera(); });
+$("akplay").addEventListener("click", () => {
+  const b = $("akplay");
+  if (akTimer) { clearInterval(akTimer); akTimer = null; b.setAttribute("aria-pressed", "false"); b.textContent = "Turn the crank"; return; }
+  b.setAttribute("aria-pressed", "true"); b.textContent = "Stop";
+  akTimer = setInterval(() => { const v = +$("akday").value + 2; $("akday").value = v > 6940 ? 0 : v; antikythera(); }, matchMedia("(prefers-reduced-motion: reduce)").matches ? 400 : 40);
+});
+
+/* ---------- spiral of fifths ---------- */
+const T = window.OMNIS_TUNING, X5 = T.value;
+const FPRE = [5, 7, 12, 17, 41, 53];
+$("ffpre").innerHTML = FPRE.map(n => `<button class="btn" type="button" data-n="${n}">${n}</button>`).join("");
+$("ffpre").addEventListener("click", e => { const b = e.target.closest("[data-n]"); if (!b) return; $("ffn").value = b.dataset.n; fifths(); });
+const BEST = new Set(T.best_approximations.map(f => +f.split("/")[1]));
+const CONV = new Set(T.convergents.map(f => +f.split("/")[1]));
+$("fftab").innerHTML = T.attested.map(a => `<tr><td>${esc(a.name)}</td><td class="n">${a.q}</td><td>${a.convergent ? "convergent" : a.semiconvergent ? "semiconvergent" : "neither"}${a.best_first_kind ? ", best of its size" : ", not best"}</td><td class="n">${a.comma_cents.toFixed(2)}</td></tr>`).join("");
+function fifths() {
+  const N = +$("ffn").value, svg = $("ffsvg"), W = svg.clientWidth, H = svg.clientHeight;
+  $("ffnv").textContent = N;
+  if (!W) return;
+  const cx = W / 2, cy = H / 2, R = Math.min(W, H) / 2 - 36, r0 = R * .35;
+  const at = (k) => { const a = mod(k * X5, 1) * 360 - 90, r = r0 + (R - r0) * k / Math.max(N, 1); return [cx + r * Math.cos(a * Math.PI / 180), cy + r * Math.sin(a * Math.PI / 180)]; };
+  let o = `<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="var(--rule)"/><circle cx="${cx}" cy="${cy}" r="${r0}" fill="none" stroke="var(--rule)" stroke-dasharray="3 5"/>`;
+  for (let i = 0; i < 12; i++) { const a = (i / 12 * 360 - 90) * Math.PI / 180; o += `<line x1="${cx + r0 * .8 * Math.cos(a)}" y1="${cy + r0 * .8 * Math.sin(a)}" x2="${cx + R * 1.04 * Math.cos(a)}" y2="${cy + R * 1.04 * Math.sin(a)}" stroke="var(--rule)" stroke-width=".7"/>`; }
+  let d = "";
+  for (let k = 0; k <= N; k++) { const [x, y] = at(k); d += (k ? "L" : "M") + x.toFixed(1) + " " + y.toFixed(1); }
+  o += `<path d="${d}" fill="none" stroke="var(--in)" stroke-width="1.4" opacity=".75"/>`;
+  for (let k = 0; k <= N; k++) { const [x, y] = at(k); o += `<circle cx="${x}" cy="${y}" r="${k === 0 || k === N ? 6 : 3.2}" fill="${k === 0 ? "var(--brass)" : k === N ? "var(--sp)" : "var(--ink)"}"/>`; }
+  const [ex, ey] = at(N), [sx0, sy0] = [cx + R * 1.0 * Math.cos(-Math.PI / 2), cy - R];
+  svg.innerHTML = o + `<text x="${cx}" y="${cy - R - 12}" text-anchor="middle" font-size="13">start (gold) · after ${N} fifths (red) · one full circle = one octave</text>`;
+  const p = Math.round(N * X5), gap = 1200 * (N * X5 - p);
+  $("ffbig").textContent = `${N} fifths ≈ ${p} octaves: ${gap >= 0 ? "+" : "−"}${Math.abs(gap).toFixed(2)} cents`;
+  const tag = CONV.has(N) ? "a convergent, and the best stopping place of its size" : BEST.has(N) ? "a semiconvergent, and the best stopping place of its size" : "not a best approximation: some smaller number of fifths closes more nearly";
+  $("ffread").textContent = `${N} is ${tag}. A cent is 1/100 of an equal-tempered semitone; most listeners notice about 5 to 10 cents.`;
+}
+$("ffn").addEventListener("input", fifths);
+let audio = null;
+$("ffplay").addEventListener("click", () => {
+  try {
+    audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+    const N = +$("ffn").value, p = Math.round(N * X5), f0 = 293.66, f1 = f0 * Math.pow(2, N * X5 - p);
+    const beep = (f, at) => { const o = audio.createOscillator(), g = audio.createGain(); o.type = "sine"; o.frequency.value = f; g.gain.setValueAtTime(0, audio.currentTime + at); g.gain.linearRampToValueAtTime(.08, audio.currentTime + at + .05); g.gain.linearRampToValueAtTime(0, audio.currentTime + at + .75); o.connect(g).connect(audio.destination); o.start(audio.currentTime + at); o.stop(audio.currentTime + at + .8); };
+    beep(f0, 0); beep(f1, .85);
+    $("ffaudio").textContent = `Played ${f0.toFixed(2)} Hz, then ${f1.toFixed(2)} Hz.`;
+  } catch (_) { $("ffaudio").textContent = "Sound is not available in this browser frame."; }
+});
+
+/* ---------- Chladni plate ---------- */
+let chGrains = null, chRaf = null;
+function chField(n, m, s) { const PI = Math.PI; return (x, y) => Math.cos(n * PI * x) * Math.cos(m * PI * y) + s * Math.cos(m * PI * x) * Math.cos(n * PI * y); }
+function chladni(reset) {
+  const n = +$("chn").value, m = +$("chm").value, s = +$("chs").value, cv = $("chcan"), {w, h, r} = fit(cv), ctx = cv.getContext("2d");
+  $("chnv").textContent = n; $("chmv").textContent = m;
+  const f = chField(n, m, s), side = Math.min(w, h) - 24 * r, ox = (w - side) / 2, oy = (h - side) / 2;
+  const degenerate = n === m && s === -1;
+  if (reset || !chGrains) { chGrains = []; let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647; for (let i = 0; i < 9000; i++) chGrains.push([rnd(), rnd()]); }
+  const step = () => {
+    const e = 1e-3;
+    for (const g of chGrains) {
+      const v = f(g[0], g[1]), gx = (Math.abs(f(g[0] + e, g[1])) - Math.abs(f(g[0] - e, g[1]))) / (2 * e), gy = (Math.abs(f(g[0], g[1] + e)) - Math.abs(f(g[0], g[1] - e))) / (2 * e);
+      const amp = Math.min(1, Math.abs(v));
+      g[0] = Math.min(1, Math.max(0, g[0] - .004 * gx / (1 + n + m) + (Math.random() - .5) * .01 * amp));
+      g[1] = Math.min(1, Math.max(0, g[1] - .004 * gy / (1 + n + m) + (Math.random() - .5) * .01 * amp));
+    }
+  };
+  const draw = () => {
+    ctx.fillStyle = css("--bg"); ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = "#0b2a6e"; ctx.fillRect(ox, oy, side, side);
+    ctx.strokeStyle = css("--rule"); ctx.strokeRect(ox, oy, side, side);
+    ctx.fillStyle = css("--brass");
+    const sz = Math.max(1.2, r * 1.3);
+    for (const g of chGrains) ctx.fillRect(ox + g[0] * side, oy + g[1] * side, sz, sz);
+  };
+  cancelAnimationFrame(chRaf);
+  if (degenerate) { chGrains = chGrains.map(() => [Math.random(), Math.random()]); draw(); $("chbig").textContent = "This mix cancels itself"; $("chread").textContent = "With n = m, opposite mixing gives zero everywhere: the plate does not move, so the sand never settles. Choose different n and m."; return; }
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce) { for (let i = 0; i < 160; i++) step(); draw(); }
+  else { let k = 0; const run = () => { for (let i = 0; i < 3; i++) step(); draw(); if (++k < 70) chRaf = requestAnimationFrame(run); }; run(); }
+  $("chbig").textContent = `Mode (${n}, ${m}), ${s < 0 ? "opposite" : "same"} mixing`;
+  $("chread").textContent = `In this idealised model the pitch rises with n² + m² = ${n * n + m * m}: higher modes ring higher and draw finer figures. Swapping n and m gives the same pitch, which is why the two waves can mix at all.`;
+}
+for (const id of ["chn", "chm", "chs"]) $(id).addEventListener("input", () => chladni(true));
+$("chgo").addEventListener("click", () => chladni(true));
+
+/* ---------- Kuramoto synchronization ---------- */
+let anim = null;
+const stopAnim = () => { cancelAnimationFrame(anim); anim = null; };
+const reduceMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+let sy = null;
+function syInit() {
+  const g = +$("syg").value; let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const N = 200, th = [], om = [];
+  for (let i = 0; i < N; i++) { th.push(rnd() * 2 * Math.PI); om.push(g * Math.tan(Math.PI * ((i + .5) / N - .5))); }
+  sy = {th, om, hist: [], g};
+}
+function syStep(K) {
+  const {th, om} = sy, N = th.length, dt = .05;
+  let c = 0, s = 0; for (const t of th) { c += Math.cos(t); s += Math.sin(t); } c /= N; s /= N;
+  const r = Math.hypot(c, s), psi = Math.atan2(s, c);
+  for (let i = 0; i < N; i++) th[i] += dt * (om[i] + K * r * Math.sin(psi - th[i]));
+  sy.hist.push(r); if (sy.hist.length > 600) sy.hist.shift();
+  return [r, psi];
+}
+function sync(reset) {
+  const K = +$("syk").value, g = +$("syg").value, Kc = 2 * g;
+  $("sykv").textContent = K.toFixed(2); $("sygv").textContent = g.toFixed(2);
+  if (reset === true || !sy || sy.g !== g) syInit();
+  const cv = $("sycan"), ctx = cv.getContext("2d");
+  const frame = () => {
+    const {w, h, r} = fit(cv); let rr = 0, psi = 0;
+    for (let i = 0; i < 4; i++) [rr, psi] = syStep(K);
+    const top = h * .68, cx = w / 2, cy = top / 2, R = Math.min(w, top) * .38;
+    ctx.fillStyle = css("--bg"); ctx.fillRect(0, 0, w, h);
+    ctx.strokeStyle = css("--rule"); ctx.lineWidth = r; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 2 * Math.PI); ctx.stroke();
+    ctx.fillStyle = css("--in");
+    for (const t of sy.th) { ctx.beginPath(); ctx.arc(cx + R * Math.cos(t), cy + R * Math.sin(t), 3.2 * r, 0, 2 * Math.PI); ctx.fill(); }
+    ctx.strokeStyle = css("--brass"); ctx.lineWidth = 3 * r; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + R * rr * Math.cos(psi), cy + R * rr * Math.sin(psi)); ctx.stroke();
+    const x0 = 40 * r, x1 = w - 16 * r, y0 = h - 28 * r, y1 = top + 18 * r;
+    ctx.strokeStyle = css("--rule"); ctx.lineWidth = r; ctx.strokeRect(x0, y1, x1 - x0, y0 - y1);
+    if (K > Kc) { const rt = Math.sqrt(1 - Kc / K), yt = y0 - rt * (y0 - y1); ctx.setLineDash([4 * r, 4 * r]); ctx.strokeStyle = css("--soft"); ctx.beginPath(); ctx.moveTo(x0, yt); ctx.lineTo(x1, yt); ctx.stroke(); ctx.setLineDash([]); }
+    ctx.strokeStyle = css("--brass"); ctx.lineWidth = 2 * r; ctx.beginPath();
+    sy.hist.forEach((v, i) => { const x = x0 + (x1 - x0) * i / 599, y = y0 - v * (y0 - y1); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }); ctx.stroke();
+    ctx.fillStyle = css("--soft"); ctx.font = `${12 * r}px "IBM Plex Sans",sans-serif`;
+    ctx.fillText("togetherness over time (1 = all in step; dashed = theory)", x0, y1 - 6 * r); ctx.fillText("1", 22 * r, y1 + 10 * r); ctx.fillText("0", 22 * r, y0);
+    $("sybig").textContent = `Togetherness ${rr.toFixed(2)}`;
+    $("syread").textContent = K < Kc
+      ? `The pull ${K.toFixed(2)} is below the threshold ${Kc.toFixed(2)} (twice the spread). Theory: they stay scattered, apart from chance clumps of a finite crowd.`
+      : `The pull ${K.toFixed(2)} is above the threshold ${Kc.toFixed(2)}. Theory predicts togetherness ${Math.sqrt(1 - Kc / K).toFixed(2)}: the slow and fast outliers keep running free while the middle locks.`;
+  };
+  stopAnim();
+  if (reduceMotion()) { for (let i = 0; i < 300; i++) syStep(K); frame(); return; }
+  const loop = () => { frame(); anim = requestAnimationFrame(loop); }; loop();
+}
+for (const id of ["syk", "syg"]) $(id).addEventListener("input", () => sync(false));
+$("sygo").addEventListener("click", () => sync(true));
+
+/* ---------- Gray-Scott morphogenesis ---------- */
+const TN = 160; let tu = null;
+function tuSeed(x, y, rad) { for (let j = -rad; j <= rad; j++) for (let i = -rad; i <= rad; i++) { const a = ((y + j + TN) % TN) * TN + (x + i + TN) % TN; if (i * i + j * j <= rad * rad) { tu.u[a] = .5; tu.v[a] = .25; } } }
+function tuInit() {
+  tu = {u: new Float32Array(TN * TN).fill(1), v: new Float32Array(TN * TN), n: 0};
+  let seed = 5; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  for (let k = 0; k < 14; k++) tuSeed(Math.floor(rnd() * TN), Math.floor(rnd() * TN), 3 + Math.floor(rnd() * 4));
+}
+function tuStep(F, k) {
+  const {u, v} = tu, U = new Float32Array(u), V = new Float32Array(v);
+  for (let y = 0; y < TN; y++) { const ym = ((y + TN - 1) % TN) * TN, yp = ((y + 1) % TN) * TN, yc = y * TN;
+    for (let x = 0; x < TN; x++) { const xm = (x + TN - 1) % TN, xp = (x + 1) % TN, a = yc + x;
+      const lu = .2 * (U[ym + x] + U[yp + x] + U[yc + xm] + U[yc + xp]) + .05 * (U[ym + xm] + U[ym + xp] + U[yp + xm] + U[yp + xp]) - U[a];
+      const lv = .2 * (V[ym + x] + V[yp + x] + V[yc + xm] + V[yc + xp]) + .05 * (V[ym + xm] + V[ym + xp] + V[yp + xm] + V[yp + xp]) - V[a];
+      const uvv = U[a] * V[a] * V[a];
+      u[a] = U[a] + lu - uvv + F * (1 - U[a]); v[a] = V[a] + .5 * lv + uvv - (F + k) * V[a]; } }
+  tu.n++;
+}
+const hex = c => { c = c.replace("#", ""); if (c.length === 3) c = [...c].map(x => x + x).join(""); return [0, 2, 4].map(i => parseInt(c.slice(i, i + 2), 16) || 0); };
+function turing(reset) {
+  const [F, k] = $("tup").value.split(",").map(Number), cv = $("tucan"), ctx = cv.getContext("2d");
+  if (reset === true || !tu) tuInit();
+  const img = new ImageData(TN, TN), off = document.createElement("canvas"); off.width = off.height = TN;
+  const draw = () => {
+    const {w, h} = fit(cv), lo = hex(css("--bg") || "#0b2a6e"), hi = hex(css("--brass") || "#d9b45a");
+    for (let a = 0; a < TN * TN; a++) { const t = Math.min(1, tu.v[a] * 3); for (let c = 0; c < 3; c++) img.data[4 * a + c] = lo[c] + (hi[c] - lo[c]) * t; img.data[4 * a + 3] = 255; }
+    off.getContext("2d").putImageData(img, 0, 0);
+    const side = Math.min(w, h) - 24; ctx.fillStyle = css("--bg"); ctx.fillRect(0, 0, w, h); ctx.imageSmoothingEnabled = true;
+    ctx.drawImage(off, (w - side) / 2, (h - side) / 2, side, side); tu.box = [(w - side) / 2, (h - side) / 2, side];
+    $("tubig").textContent = `Feed ${F}, removal ${k}`;
+    $("turead").textContent = `Step ${tu.n}. Every pixel follows the same two local rules; nothing in the code describes a spot or a stripe. Small changes in the two rates switch the pattern family, which is why Pearson could map them as regions of one diagram.`;
+  };
+  stopAnim();
+  if (reduceMotion()) { while (tu.n < 4000) tuStep(F, k); draw(); return; }
+  const loop = () => { for (let i = 0; i < 12; i++) tuStep(F, k); draw(); if (tu.n < 20000) anim = requestAnimationFrame(loop); }; loop();
+}
+$("tup").addEventListener("input", () => turing(true));
+$("tugo").addEventListener("click", () => turing(true));
+$("tucan").addEventListener("click", e => {
+  if (!tu || !tu.box) return; const b = $("tucan").getBoundingClientRect(), r = $("tucan").width / b.width, [ox, oy, side] = tu.box;
+  const x = Math.floor(((e.clientX - b.left) * r - ox) / side * TN), y = Math.floor(((e.clientY - b.top) * r - oy) / side * TN);
+  if (x >= 0 && y >= 0 && x < TN && y < TN) { tuSeed(x, y, 4); if (!anim) turing(false); }
+});
+
+/* ---------- fractal coastline ---------- */
+let frPts = null, frSeed = 3;
+function kochPts(n) { let p = [[0, 0], [1, 0]]; for (let k = 0; k < n; k++) { const q = []; for (let i = 0; i < p.length - 1; i++) { const [ax, ay] = p[i], [bx, by] = p[i + 1], dx = (bx - ax) / 3, dy = (by - ay) / 3, c = Math.cos(Math.PI / 3), s = Math.sin(Math.PI / 3); q.push([ax, ay], [ax + dx, ay + dy], [ax + dx + dx * c + dy * s, ay + dy + dy * c - dx * s], [ax + 2 * dx, ay + 2 * dy]); } q.push(p[p.length - 1]); p = q; } return p; }
+function coastPts(D, levels, seed) {
+  // each midpoint pushed out by a fixed fraction a of its segment, to a random side:
+  // two pieces of length sqrt(1/4 + a^2) replace one, so the dimension is exactly ln 2 / -ln sqrt(1/4 + a^2)
+  let s = seed; const side = () => ((s = (s * 16807) % 2147483647) / 2147483647 < .5 ? -1 : 1);
+  const a = Math.sqrt(Math.pow(2, -2 / D) - .25);
+  let p = [[0, 0], [1, 0]];
+  for (let k = 0; k < levels; k++) { const q = []; for (let i = 0; i < p.length - 1; i++) { const [ax, ay] = p[i], [bx, by] = p[i + 1], d = side() * a; q.push(p[i], [(ax + bx) / 2 - (by - ay) * d, (ay + by) / 2 + (bx - ax) * d]); } q.push(p[p.length - 1]); p = q; }
+  return p;
+}
+function walk(p, eps) {
+  let n = 0, cx = p[0][0], cy = p[0][1], i = 1;
+  while (i < p.length) {
+    const [x, y] = p[i];
+    if (Math.hypot(x - cx, y - cy) < eps) { i++; continue; }
+    const [ax, ay] = p[i - 1], dx = x - ax, dy = y - ay, fx = ax - cx, fy = ay - cy, A = dx * dx + dy * dy, B = 2 * (fx * dx + fy * dy), Cc = fx * fx + fy * fy - eps * eps, t = (-B + Math.sqrt(Math.max(0, B * B - 4 * A * Cc))) / (2 * A);
+    cx = ax + t * dx; cy = ay + t * dy; n++;
+  }
+  return n * eps + Math.hypot(p[p.length - 1][0] - cx, p[p.length - 1][1] - cy);
+}
+function fractal(fresh) {
+  const kind = $("frk").value, H = +$("frh").value; $("frhv").textContent = H.toFixed(2); $("frhc").hidden = kind === "koch";
+  if (fresh === true) frSeed += 1;
+  frPts = kind === "koch" ? kochPts(7) : coastPts(H, 13, frSeed * 7919);
+  const cv = $("frcan"), {w, h, r} = fit(cv), ctx = cv.getContext("2d");
+  ctx.fillStyle = css("--bg"); ctx.fillRect(0, 0, w, h);
+  const top = h * .55, xs = frPts.map(p => p[0]), ys = frPts.map(p => p[1]), mnx = Math.min(...xs), mxx = Math.max(...xs), mny = Math.min(...ys), mxy = Math.max(...ys);
+  const sc = Math.min((w - 40 * r) / (mxx - mnx), (top - 30 * r) / ((mxy - mny) || 1)), ox = (w - sc * (mxx - mnx)) / 2, oy = 15 * r + ((top - 30 * r) - sc * (mxy - mny)) / 2;
+  ctx.strokeStyle = css("--brass"); ctx.lineWidth = 1.2 * r; ctx.beginPath();
+  frPts.forEach(([x, y], i) => { const X = ox + (x - mnx) * sc, Y = oy + (mxy - y) * sc; i ? ctx.lineTo(X, Y) : ctx.moveTo(X, Y); }); ctx.stroke();
+  const eps = [], L = []; for (let k = 0; k < 9; k++) { const e = Math.pow(3, -1.5 - k * .5); eps.push(e); L.push(walk(frPts, e)); }
+  const lx = eps.map(Math.log), ly = L.map(Math.log), mx = lx.reduce((a, b) => a + b) / lx.length, my = ly.reduce((a, b) => a + b) / ly.length;
+  const slope = lx.reduce((a, x, i) => a + (x - mx) * (ly[i] - my), 0) / lx.reduce((a, x) => a + (x - mx) ** 2, 0), D = 1 - slope;
+  const px0 = 60 * r, px1 = w - 20 * r, py0 = h - 30 * r, py1 = top + 25 * r, minx = Math.min(...lx), maxx = Math.max(...lx), miny = Math.min(...ly) - .1, maxy = Math.max(...ly) + .1;
+  const PX = x => px1 - (x - minx) / (maxx - minx) * (px1 - px0), PY = y => py0 - (y - miny) / (maxy - miny) * (py0 - py1);
+  ctx.strokeStyle = css("--rule"); ctx.lineWidth = r; ctx.strokeRect(px0, py1, px1 - px0, py0 - py1);
+  ctx.strokeStyle = css("--in"); ctx.beginPath(); ctx.moveTo(PX(minx), PY(my + slope * (minx - mx))); ctx.lineTo(PX(maxx), PY(my + slope * (maxx - mx))); ctx.stroke();
+  ctx.fillStyle = css("--ink"); lx.forEach((x, i) => { ctx.beginPath(); ctx.arc(PX(x), PY(ly[i]), 3.5 * r, 0, 2 * Math.PI); ctx.fill(); });
+  ctx.fillStyle = css("--soft"); ctx.font = `${12 * r}px "IBM Plex Sans",sans-serif`;
+  ctx.fillText("measured length (log) as the ruler shrinks to the right", px0, py1 - 6 * r);
+  const theory = kind === "koch" ? Math.log(4) / Math.log(3) : H;
+  $("frbig").textContent = `Dimension ${D.toFixed(3)}`;
+  $("frread").textContent = kind === "koch"
+    ? `Exact value log 4 / log 3 = ${theory.toFixed(4)}. The ruler method recovers it to ${Math.abs(D - theory).toFixed(3)}, which is the method's own error. Each ruler a third shorter makes the curve ${Math.pow(4 / 3, 1).toFixed(3)} times longer.`
+    : `Built to have dimension ${theory.toFixed(2)}; the rulers measure ${D.toFixed(3)}. Mandelbrot read Richardson\'s data for the west coast of Britain as about 1.25, and a smooth coast such as South Africa\'s as about 1.02. Every new coastline differs in shape but shares the dimension.`;
+}
+$("frk").addEventListener("input", () => fractal(false));
+$("frh").addEventListener("input", () => fractal(false));
+$("frgo").addEventListener("click", () => fractal(true));
+
+/* ---------- LEX CREATIONIS Bench 1: random Boolean networks ---------- */
+const LOOM = window.OMNIS_LOOM, LN = 96, LT = 120;
+let loSeed = 1, lo = null;
+const mulberry = a => () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const loLam = (K, p) => 2 * p * (1 - p) * K;
+function loNet(N, K, p, rnd) {
+  const inp = new Int32Array(N * K), tab = new Uint8Array(N << K), pool = new Int32Array(N);
+  for (let i = 0; i < N; i++) { for (let j = 0; j < N; j++) pool[j] = j; for (let k = 0; k < K; k++) { const j = k + Math.floor(rnd() * (N - k)), t = pool[k]; pool[k] = pool[j]; pool[j] = t; inp[i * K + k] = pool[k]; } }
+  for (let a = 0; a < tab.length; a++) tab[a] = rnd() < p ? 1 : 0;
+  return {N, K, inp, tab};
+}
+function loStep(net, x, y) { const {N, K, inp, tab} = net; for (let i = 0; i < N; i++) { let idx = 0; for (let k = 0; k < K; k++) idx |= x[inp[i * K + k]] << k; y[i] = tab[(i << K) + idx]; } }
+function loBuild(K, p) {
+  const rnd = mulberry(loSeed * 7919 + K * 131 + Math.round(p * 1000)), net = loNet(LN, K, p, rnd), N = LN;
+  const x = new Uint8Array(N).map(() => rnd() < .5 ? 1 : 0), y = x.slice(), flip = 24 + Math.floor(rnd() * 48); y[flip] ^= 1;
+  const A = [x.slice()], B = [y.slice()];
+  for (let t = 1; t < LT; t++) { const a = new Uint8Array(N), b = new Uint8Array(N); loStep(net, A[t - 1], a); loStep(net, B[t - 1], b); A.push(a); B.push(b); }
+  let dsum = 0; const S = 300, u = new Uint8Array(N), v = new Uint8Array(N), ua = new Uint8Array(N), va = new Uint8Array(N);
+  for (let s = 0; s < S; s++) { for (let i = 0; i < N; i++) u[i] = rnd() < .5 ? 1 : 0; v.set(u); v[Math.floor(rnd() * N)] ^= 1; loStep(net, u, ua); loStep(net, v, va); for (let i = 0; i < N; i++) dsum += ua[i] !== va[i]; }
+  let frozen = 0; const R = 30;
+  for (let r = 0; r < R; r++) {
+    let c = new Uint8Array(N).map(() => rnd() < .5 ? 1 : 0), d = new Uint8Array(N);
+    for (let t = 0; t < 300; t++) { loStep(net, c, d); [c, d] = [d, c]; }
+    const first = c.slice(), still = new Uint8Array(N).fill(1);
+    for (let t = 0; t < 39; t++) { loStep(net, c, d); [c, d] = [d, c]; for (let i = 0; i < N; i++) if (c[i] !== first[i]) still[i] = 0; }
+    for (let i = 0; i < N; i++) frozen += still[i];
+  }
+  const diff = A.map((a, t) => a.reduce((n, ai, i) => n + (ai !== B[t][i]), 0));
+  let died = -1; for (let t = 1; t < LT; t++) if (diff[t] === 0) { died = t; break; }
+  return {K, p, seed: loSeed, A, B, flip, diff, died, derrida: dsum / S, frozen: frozen / (R * N)};
+}
+const loFit = (ctx, texts, maxW) => texts.find(t => ctx.measureText(t).width <= maxW) || texts[texts.length - 1];
+function loLegend(ctx, items, x0, y, maxX, r) {
+  let x = x0; ctx.font = `${12 * r}px "IBM Plex Sans",sans-serif`;
+  for (const [col, text] of items) { const w = ctx.measureText(text).width + 22 * r; if (x + w > maxX && x > x0) { x = x0; y += 16 * r; } ctx.fillStyle = col; ctx.fillRect(x, y - 8 * r, 12 * r, 3 * r); ctx.fillStyle = css("--soft"); ctx.fillText(text, x + 16 * r, y - 3 * r); x += w; }
+  return y;
+}
+function loom(fresh) {
+  const K = +$("lok").value, p = +$("lop").value, L = loLam(K, p);
+  $("lokv").textContent = K; $("lopv").textContent = p.toFixed(3);
+  if (fresh === true) loSeed += 1;
+  if (!lo || lo.K !== K || lo.p !== p || lo.seed !== loSeed) lo = loBuild(K, p);
+  const cv = $("locan"), {w, h, r} = fit(cv), ctx = cv.getContext("2d");
+  ctx.fillStyle = css("--bg"); ctx.fillRect(0, 0, w, h);
+  /* space-time picture */
+  const top = Math.round(h * .5), pad = 14 * r, off = document.createElement("canvas"); off.width = LN; off.height = LT;
+  const img = new ImageData(LN, LT), cOff = hex(css("--deep") || "#0f2f78"), cOn = hex(css("--soft") || "#c9d3ec"), cHit = hex(css("--sp") || "#f2613f");
+  for (let t = 0; t < LT; t++) for (let i = 0; i < LN; i++) { const q = 4 * (t * LN + i), col = lo.A[t][i] !== lo.B[t][i] ? cHit : lo.A[t][i] ? cOn : cOff; img.data[q] = col[0]; img.data[q + 1] = col[1]; img.data[q + 2] = col[2]; img.data[q + 3] = 255; }
+  off.getContext("2d").putImageData(img, 0, 0);
+  const capH = 20 * r, boxW = w - 2 * pad, boxH = top - pad - capH;
+  ctx.imageSmoothingEnabled = false; ctx.drawImage(off, pad, pad + capH, boxW, boxH);
+  ctx.fillStyle = css("--soft"); ctx.font = `${12 * r}px "IBM Plex Sans",sans-serif`;
+  ctx.fillText(loFit(ctx, [`96 genes across, ${LT} steps down; red = where the twin with gene ${lo.flip + 1} flipped differs`, `Time runs down; red = where the flipped twin differs`, `Red = where the twins differ`], boxW), pad, pad + 12 * r);
+  const fx = pad + (lo.flip + .5) * boxW / LN; ctx.fillStyle = css("--sp"); ctx.beginPath(); ctx.moveTo(fx - 5 * r, pad + capH - 7 * r); ctx.lineTo(fx + 5 * r, pad + capH - 7 * r); ctx.lineTo(fx, pad + capH - 1 * r); ctx.fill();
+  /* reference curves */
+  const B = LOOM.bias_sweep, KS = LOOM.k_sweep, cmax = Math.max(...B.map(q => q.coord), ...KS.map(q => q.coord));
+  const x0 = 44 * r, x1 = w - 16 * r, legendY = loLegend(ctx, [[css("--ink"), "frozen share"], [css("--in"), "damage where the flip survived (dashed: theory)"], [css("--brass"), "coordination, scaled to its highest"], [css("--sp"), "this network"]], x0, top + 30 * r, x1, r);
+  const y1 = legendY + 14 * r, y0 = h - 44 * r, XM = 2.6;
+  const X = l => x0 + (x1 - x0) * l / XM, Y = v => y0 - (y0 - y1) * v;
+  ctx.strokeStyle = css("--rule"); ctx.lineWidth = r; ctx.strokeRect(x0, y1, x1 - x0, y0 - y1);
+  ctx.setLineDash([4 * r, 4 * r]); ctx.beginPath(); ctx.moveTo(X(1), y1); ctx.lineTo(X(1), y0); ctx.stroke(); ctx.setLineDash([]);
+  ctx.fillStyle = css("--soft"); ctx.fillText("edge", X(1) + 5 * r, y0 - 6 * r);
+  ctx.textAlign = "center"; for (const l of [0, .5, 1, 1.5, 2, 2.5]) ctx.fillText(String(l), X(l), y0 + 15 * r); ctx.textAlign = "start";
+  ctx.fillText("1", x0 - 14 * r, y1 + 10 * r); ctx.fillText("0", x0 - 14 * r, y0);
+  ctx.textAlign = "center"; ctx.fillText(loFit(ctx, [`sensitivity λ: lines vary the bias at K = ${LOOM.k_for_bias_sweep}; dots are K = 1 to 5 at p = ½`, `λ: lines K = ${LOOM.k_for_bias_sweep}, bias varied; dots K = 1 to 5`, "sensitivity λ"], w - 8 * r), w / 2, y0 + 32 * r); ctx.textAlign = "start";
+  const line = (key, col, scale = 1, dash = false) => { ctx.strokeStyle = col; ctx.lineWidth = 2 * r; ctx.setLineDash(dash ? [5 * r, 4 * r] : []); ctx.beginPath(); B.forEach((q, i) => { const xx = X(q.lambda), yy = Y(q[key] / scale); i ? ctx.lineTo(xx, yy) : ctx.moveTo(xx, yy); }); ctx.stroke(); ctx.setLineDash([]); };
+  line("frozen", css("--ink")); line("damage_if_alive", css("--in")); line("damage_annealed", css("--in"), 1, true); line("coord", css("--brass"), cmax);
+  ctx.strokeStyle = css("--brass"); ctx.lineWidth = r; for (const q of B) { ctx.beginPath(); ctx.moveTo(X(q.lambda), Y((q.coord - q.coord_se) / cmax)); ctx.lineTo(X(q.lambda), Y((q.coord + q.coord_se) / cmax)); ctx.stroke(); }
+  for (const q of KS) { ctx.fillStyle = css("--ink"); ctx.beginPath(); ctx.arc(X(q.lambda), Y(q.frozen), 3.5 * r, 0, 2 * Math.PI); ctx.fill(); ctx.strokeStyle = css("--brass"); ctx.lineWidth = 1.5 * r; ctx.beginPath(); ctx.arc(X(q.lambda), Y(q.coord / cmax), 4 * r, 0, 2 * Math.PI); ctx.stroke(); }
+  if (L <= XM) { ctx.strokeStyle = css("--sp"); ctx.lineWidth = 2 * r; ctx.beginPath(); ctx.moveTo(X(L), y1); ctx.lineTo(X(L), y0); ctx.stroke(); }
+  /* readouts */
+  const regime = L < .85 ? "Ordered" : L <= 1.15 ? "At the edge" : "Chaotic";
+  $("lobig").textContent = `${regime}: λ = ${L.toFixed(2)}`;
+  const last = lo.diff[LT - 1];
+  $("loread").textContent = `λ = 2p(1−p)K = ${L.toFixed(2)}: the expected number of genes one flip disturbs in the next step. Measured on this network: ${lo.derrida.toFixed(2)}. After the network settles, ${Math.round(lo.frozen * 100)}% of its genes never change. ` +
+    (lo.died > 0 ? `The flipped gene's effect died out after ${lo.died} step${lo.died === 1 ? "" : "s"}.` : `After ${LT} steps the twins still differ in ${last} of 96 genes.`) +
+    (K === 1 ? " With one input per gene, λ cannot pass ½: these networks are always ordered." : "");
+  const v = LOOM.verdict, pk = v.coordination_peak, k2 = KS.find(q => q.k === 2), kb1 = B.find(q => Math.abs(q.lambda - 1) < 1e-9);
+  $("lopred").textContent = `Written before the run: ${LOOM.prediction.coordination} It fails if ${LOOM.prediction.fails_if}. ` +
+    `Result (${LOOM.nets_per_point} networks of ${LOOM.n} genes per point): coordination is highest at λ ${pk.lambda} (${pk.value.toFixed(2)} ± ${pk.se.toFixed(2)}), and every point within one error of it lies between ${pk.band[0]} and ${pk.band[1]}. ` +
+    `${v.peak_inside_band && v.peak_is_interior ? "The prediction held" : "The prediction failed"}, on the chaotic side of the edge, as Ribeiro and others report. The frozen share falls throughout, and where a flip survives its damage matches the Derrida–Pomeau theory. ` +
+    `One caution: λ is not the whole story. At λ = 1, unbiased networks with K = 2 reach ${k2.coord.toFixed(2)}, against ${kb1.coord.toFixed(2)} for biased ones with K = 4.`;
+  const A = LOOM.attractors;
+  $("loatt").innerHTML = `<tr><th>Genes</th><th>Exact (mean)</th><th>Median</th><th>Found by ${A[0].starts} starts</th><th>Missed</th></tr>` +
+    A.map(a => `<tr><td class="n">${a.n}</td><td class="n">${a.exact_mean.toFixed(2)}</td><td class="n">${a.exact_median}</td><td class="n">${a.found_mean.toFixed(2)}</td><td class="n">${Math.round(a.missed_share * 100)}%</td></tr>`).join("");
+  const a0 = A[0], aN = A[A.length - 1], amax = Math.max(...A.map(a => a.exact_max));
+  $("loattread").textContent = `For small networks at K = 2, every one of the 2^N states is followed to the cycle it ends in, so attractors are counted exactly (${A.map(a => a.nets).join(", ")} networks at the sizes listed). Following ${a0.starts} random starts, as Kauffman did, misses ${Math.round(a0.missed_share * 100)}% of them at ${a0.n} genes and ${Math.round(aN.missed_share * 100)}% at ${aN.n}, because some attractors drain very few states. ` +
+    `The mean sits above the median: the typical network has two attractors, and a few have many (up to ${amax}). These sizes are too small to tell √N growth from linear; enumerations to 32 genes found linear growth, and the mean has been proved to outgrow any power of N.`;
+}
+for (const id of ["lok", "lop"]) $(id).addEventListener("input", () => loom(false));
+$("logo").addEventListener("click", () => loom(true));
+$("loedge").addEventListener("click", () => { let K = +$("lok").value; if (K < 2) { K = 2; $("lok").value = 2; } $("lop").value = ((1 - Math.sqrt(1 - 2 / K)) / 2).toFixed(3); loom(false); });
+
+/* ---------- opportunity and acceptance (APO) ---------- */
+const APO = window.OMNIS_APO;
+let apSeed = 1;
+const apP = (fam, c, s) => fam === "const" ? () => c : fam === "geo" ? t => c * Math.pow(2, -t) : t => c / Math.pow(t + 2, s);
+function apNever(p, n) { let lg = 0; for (let t = 0; t < n; t++) { const q = p(t); if (q >= 1) return 0; lg += Math.log1p(-q); } return Math.exp(lg); }
+function apo() {
+  const fam = $("apfam").value, s = +$("aps").value, c = +$("apc").value, p = apP(fam, c, s);
+  $("apsrow").hidden = fam !== "pow"; $("apsv").textContent = s.toFixed(2); $("apcv").textContent = c.toFixed(2);
+  const cv = $("apcan"), {w, h, r} = fit(cv), ctx = cv.getContext("2d");
+  ctx.fillStyle = css("--bg"); ctx.fillRect(0, 0, w, h);
+  /* creatures */
+  const NC = 48, T = 200, pad = 14 * r, top = Math.round(h * .46), capH = 20 * r;
+  let x = apSeed * 2654435761 >>> 0; const rnd = () => { x ^= x << 13; x >>>= 0; x ^= x >> 17; x ^= x << 5; x >>>= 0; return x / 4294967296; };
+  const off = document.createElement("canvas"); off.width = T; off.height = NC; const img = new ImageData(T, NC);
+  const cR = hex(css("--sp") || "#f2613f"), cA = hex(css("--soft") || "#c9d3ec");
+  let still = 0;
+  for (let k = 0; k < NC; k++) { let acc = -1; for (let t = 0; t < T; t++) { if (acc < 0 && rnd() < p(t)) acc = t; const col = acc >= 0 ? cA : cR, q = 4 * (k * T + t); img.data[q] = col[0]; img.data[q + 1] = col[1]; img.data[q + 2] = col[2]; img.data[q + 3] = 255; } if (acc < 0) still++; }
+  off.getContext("2d").putImageData(img, 0, 0);
+  ctx.imageSmoothingEnabled = false; ctx.drawImage(off, pad, pad + capH, w - 2 * pad, top - pad - capH);
+  ctx.fillStyle = css("--soft"); ctx.font = `${12 * r}px "IBM Plex Sans",sans-serif`;
+  ctx.fillText(loFit(ctx, [`${NC} creatures across ${T} offers; red = still refusing; ${still} of ${NC} never accepted here`, `${still} of ${NC} still refusing after ${T} offers`, `${still}/${NC} refusing`], w - 2 * pad), pad, pad + 12 * r);
+  /* exact curve, n from 1 to 100,000 on a log axis */
+  const x0 = 44 * r, x1 = w - 16 * r, y1 = top + 34 * r, y0 = h - 44 * r, LX = 5;
+  const X = n => x0 + (x1 - x0) * Math.log10(n) / LX, Y = v => y0 - (y0 - y1) * v;
+  ctx.strokeStyle = css("--rule"); ctx.lineWidth = r; ctx.strokeRect(x0, y1, x1 - x0, y0 - y1);
+  ctx.fillStyle = css("--soft"); ctx.textAlign = "center";
+  for (let e = 0; e <= LX; e++) ctx.fillText(e < 4 ? String(10 ** e) : "10^" + e, X(10 ** e), y0 + 15 * r);
+  ctx.fillText(loFit(ctx, ["offers made, n (log scale)", "offers n"], w - 8 * r), w / 2, y0 + 32 * r); ctx.textAlign = "start";
+  ctx.fillText("1", x0 - 14 * r, y1 + 10 * r); ctx.fillText("½", x0 - 14 * r, Y(.5) + 4 * r); ctx.fillText("0", x0 - 14 * r, y0);
+  ctx.setLineDash([4 * r, 4 * r]); ctx.beginPath(); ctx.moveTo(x0, Y(.5)); ctx.lineTo(x1, Y(.5)); ctx.stroke(); ctx.setLineDash([]);
+  ctx.fillText("P(never accepted by n)", x0 + 6 * r, y1 + 14 * r);
+  ctx.strokeStyle = css("--brass"); ctx.lineWidth = 2 * r; ctx.beginPath();
+  let lg = 0, t = 0, sum = 0; const pts = [];
+  for (let i = 0; i <= 200; i++) { const n = Math.round(10 ** (LX * i / 200)); while (t < n) { const q = p(t); sum += q; lg += q >= 1 ? -Infinity : Math.log1p(-q); t++; } pts.push([n, Math.exp(lg)]); }
+  pts.forEach(([n, v], i) => i ? ctx.lineTo(X(n), Y(v)) : ctx.moveTo(X(n), Y(v))); ctx.stroke();
+  const at200 = apNever(p, T); ctx.fillStyle = css("--sp"); ctx.beginPath(); ctx.arc(X(T), Y(at200), 4.5 * r, 0, 2 * Math.PI); ctx.fill();
+  /* readouts */
+  const last = pts[pts.length - 1][1], diverges = fam === "const" || (fam === "pow" && s <= 1);
+  $("apbig").textContent = diverges ? "Almost sure, not sure" : `Refusal forever ≈ ${last.toFixed(4)}`;
+  const exact = fam === "pow" && Math.abs(s - 2) < 1e-9 && Math.abs(c - 1) < 1e-9;
+  $("apread").textContent = `After 100,000 offers the chance of never accepting is ${last < 1e-6 ? last.toExponential(2) : last.toFixed(6)}; the chances offered so far add to ${sum.toFixed(3)}. ` +
+    (diverges ? "These chances add up to infinity, so acceptance has probability one. The history that refuses every time is still possible; it has probability zero (F01.7, F01.8)."
+              : "These chances add up to a finite total, so refusing forever keeps a positive probability however many offers are made (F01.8).") +
+    (exact ? " With p_t = 1/(t+2)² the product telescopes to (n+2)/(2(n+1)), so the limit is exactly ½ (F01.6)." : "") +
+    ` In this run ${still} of ${NC} simulated creatures were still refusing after ${T} offers; the exact chance at ${T} is ${at200.toFixed(3)}.`;
+  if (!$("aptab").rows.length) {
+    const rows = APO.package_results.filter(q => ["F01.1-an", "F01.3", "F01.4", "F01.5", "F01.6", "F01.7", "F01.8", "F04.2", "F04.5", "F08.2"].includes(q.id));
+    $("aptab").innerHTML = `<tr><th>Result</th><th>Kind</th><th>Claim</th></tr>` + rows.map(q => `<tr><td>${esc(q.id)}</td><td>${esc(q.kind)}</td><td>${esc(q.claim)} <b>${esc(q.value)}</b></td></tr>`).join("");
+    $("apnote").textContent = `Ten of the package's ${APO.package_results.length} results. Standing: ${APO.standing}. Lanes: the models, proofs and numbers here are evidence about the models (computed; the package was re-run and reproduced byte for byte). Whether any model describes persons, freedom or the eschaton is not settled by them; the theological question stays open (see the Atlas node Apokatastasis). The curve is recomputed in this page; tools/apo_lab.py checks the closed forms in exact arithmetic.`;
+  }
+}
+for (const id of ["apfam", "aps", "apc"]) $(id).addEventListener("input", apo);
+$("aphalf").addEventListener("click", () => { $("apfam").value = "pow"; $("aps").value = 2; $("apc").value = 1; apo(); });
+$("apharm").addEventListener("click", () => { $("apfam").value = "pow"; $("aps").value = 1; $("apc").value = 1; apo(); });
+$("apgo").addEventListener("click", () => { apSeed += 1; apo(); });
+
+/* ---------- routing ---------- */
+const DRAW = {cycles, form, phyllotaxis: phyllo, numbers, antikythera, fifths, chladni: () => chladni(false), sync: () => sync(false), turing: () => turing(false), fractal: () => fractal(false), loom: () => loom(false), apo};
+function route() {
+  stopAnim();
+  const h = (location.hash || "#cycles").slice(1), key = DRAW[h] ? h : "cycles";
+  for (const k of Object.keys(DRAW)) $("x-" + k).classList.toggle("on", k === key);
+  document.querySelectorAll(".tabs a").forEach(a => a.setAttribute("aria-current", a.getAttribute("href") === "#" + key ? "page" : "false"));
+  document.querySelectorAll(".tabs a").forEach(a => a.classList.toggle("primary", a.getAttribute("href") === "#" + key));
+  requestAnimationFrame(DRAW[key]);
+  return key;
+}
+let current = route();
+window.addEventListener("hashchange", () => { current = route(); });
+const ro = new ResizeObserver(() => { if (current !== "sync" && current !== "turing") DRAW[current](); });
+for (const id of ["cyfig", "nsvg", "pcan", "fseen", "aksvg", "ffsvg", "chcan", "frcan", "locan", "apcan"]) ro.observe($(id));
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Grand Cosmic Loom Codex</title>
+<meta name="claude:search" content="The Grand Cosmic Loom Master Codex R1 crosswalked to the OMNIS Mythos Atlas: its seven volumes and twenty-four chapters linked to the sources they cite, the knowledge-base nodes, Laboratory experiments and Museum exhibits that now hold their material, and the full source register of 66 Dropbox, Google Drive and local sources with what OMNIS read in each.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+main{padding:8px max(4vw,16px) 40px}
+.lead{max-width:72ch;color:var(--soft)}
+.vol{margin-top:26px}
+.vol h2{margin-bottom:8px}
+.ch{border-top:1px solid var(--rule);padding:12px 0;display:grid;grid-template-columns:52px minmax(0,1fr);gap:4px 14px}
+.ch .n{font-family:"Cormorant Garamond",Georgia,serif;font-size:30px;line-height:1;color:var(--brass)}
+.ch h3{font-size:22px}
+.ch p{margin:4px 0 0}
+.ch .om{color:var(--ink)}
+.ch .refs{color:var(--soft);font-size:14px;display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:6px}
+.chip{border:1px solid var(--rule);border-radius:999px;padding:1px 9px;font-size:13px;text-decoration:none;color:var(--ink)}
+a.chip:hover{border-color:var(--brass)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px;border-top:1px solid var(--rule);vertical-align:top}
+th{color:var(--soft);font-weight:600}
+td.path{font-size:12px;color:var(--soft);word-break:break-all}
+.read-none{color:var(--soft)}
+#reg{margin-top:34px}
+code{word-break:break-all}
+@media(max-width:700px){table,tbody,tr,td{display:block;width:100%}table tr:first-child{display:none}td{border-top:0;padding:4px 0}tr{border-top:1px solid var(--rule);padding:10px 0}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>The Codex</h1>
+    <p>Master Codex R1, chapter by chapter, linked to the sources it cites and to where its material now lives in the Atlas, the Laboratory and the Museum.</p>
+  </div>
+  <nav><a class="btn" href="index.html">Atlas</a><a class="btn" href="lab.html">Laboratory</a><a class="btn" href="mysteries.html">Mysteries</a><a class="btn" href="cosmologies.html">Cosmologies</a><a class="btn" href="frontier.html">Frontier</a><a class="btn" href="bestiary.html">Bestiary</a><a class="btn" href="museum.html">Museum</a></nav>
+</header>
+<div class="tools">
+  <input type="search" id="q" placeholder="Search chapters and sources" aria-label="Search chapters and sources">
+  <a class="btn" href="#reg">Source register</a>
+</div>
+<main>
+  <p class="lead" id="lead"></p>
+  <div id="vols"></div>
+  <section id="reg">
+    <h2>Source register</h2>
+    <p class="lead" id="regnote"></p>
+    <div class="tools" style="padding:8px 0;border:0">
+      <select id="who" aria-label="Registered by"><option value="">All sources</option><option value="R1">Registered by R1</option><option value="OMNIS">Added by OMNIS</option></select>
+      <label><input type="checkbox" id="opened"> Opened by OMNIS</label>
+    </div>
+    <div class="scroll"><table id="regtab"></table></div>
+  </section>
+</main>
+<footer class="foot" id="foot"></footer>
+<script src="kb.js"></script>
+<script>
+{
+const C = window.OMNIS_CODEX, R = window.OMNIS_SOURCES, KB = window.OMNIS_KB, MU = window.OMNIS_MUSEUM;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+const node = Object.fromEntries(KB.nodes.map(n => [n.id, n]));
+const src = Object.fromEntries(R.sources.map(s => [s.id, s]));
+const url = s => s.url || s.alt_url || "";
+const opened = s => !/^(Not opened|Located; not opened|Located$)/.test(s.omnis_read || "");
+const sChip = id => { const s = src[id]; if (!s) return `<span class="chip">${esc(id)}</span>`; return url(s) ? `<a class="chip" href="${esc(url(s))}" rel="noopener" target="_blank" title="${esc(s.title)}">${esc(id)}</a>` : `<a class="chip" href="#src-${esc(id)}" title="${esc(s.title)}">${esc(id)}</a>`; };
+$("lead").innerHTML = `${esc(C.meta.rule)} The codex itself is archived unchanged at <code>mythos/${esc(C.meta.codex)}</code> (SHA-256 <code>${esc(C.meta.sha256.slice(0, 16))}…</code>).`;
+const museumFor = ch => MU.exhibits.filter(e => e.nodes.some(n => ch.nodes.includes(n)));
+function drawVols() {
+  const q = $("q").value.trim().toLowerCase();
+  $("vols").innerHTML = C.volumes.map(v => {
+    const chs = v.chapters.filter(ch => !q || [ch.title, ch.omnis, ...ch.nodes.map(n => node[n] ? node[n].title : n), ...ch.sources.map(s => src[s] ? src[s].title : s)].join(" ").toLowerCase().includes(q));
+    if (!chs.length) return "";
+    return `<section class="vol"><h2>${esc(v.title)}</h2>${chs.map(ch => {
+      const ex = museumFor(ch);
+      return `<div class="ch"><span class="n">${esc(ch.n)}</span><div>
+        <h3>${esc(ch.title)}</h3>
+        <p class="om">${esc(ch.omnis)}</p>
+        <div class="refs">
+          ${ch.sources.length ? `<span>Sources</span>${ch.sources.map(sChip).join("")}` : ""}
+          ${ch.nodes.filter(n => node[n]).length ? `<span>Atlas</span>${ch.nodes.filter(n => node[n]).map(n => `<a class="chip" href="index.html#${encodeURIComponent(n)}"><span class="dot l-${esc(node[n].lane)}"></span> ${esc(node[n].title)}</a>`).join("")}` : ""}
+          ${ex.length ? `<span>Museum</span>${ex.map(e => `<a class="chip" href="museum.html#${esc(e.id)}">${esc(e.title)}</a>`).join("")}` : ""}
+        </div></div></div>`;
+    }).join("")}</section>`;
+  }).join("") || `<p class="lead">No chapter matches.</p>`;
+}
+function drawReg() {
+  const q = $("q").value.trim().toLowerCase(), who = $("who").value, op = $("opened").checked;
+  const rows = R.sources.filter(s => (!who || s.registered_by === who) && (!op || opened(s)) && (!q || [s.id, s.title, s.use, s.omnis_read, s.path || ""].join(" ").toLowerCase().includes(q)));
+  $("regnote").textContent = `${R.meta.counts.R1} sources registered by R1 (S01–S33 with S15a–d, and L01–L05) and ${R.meta.counts.OMNIS} added by the OMNIS consolidations (X01 on). ${R.meta.rule} Showing ${rows.length}.`;
+  $("regtab").innerHTML = `<tr><th>ID</th><th>Source</th><th>Used for</th><th>What OMNIS did with it</th></tr>` + rows.map(s => `<tr id="src-${esc(s.id)}">
+    <td>${esc(s.id)}</td>
+    <td>${url(s) ? `<a href="${esc(url(s))}" rel="noopener" target="_blank">${esc(s.title)}</a>` : esc(s.title)}${s.path ? `<div class="path">Dropbox ${esc(s.path)}</div>` : ""}${s.sha256 ? `<div class="path">SHA-256 ${esc(s.sha256)}</div>` : ""}${s.note ? `<div class="path">${esc(s.note)}</div>` : ""}</td>
+    <td>${esc(s.use)}</td>
+    <td class="${opened(s) ? "" : "read-none"}">${esc(s.omnis_read)}</td></tr>`).join("");
+}
+function draw() { drawVols(); drawReg(); }
+for (const id of ["q", "who", "opened"]) $(id).addEventListener("input", draw);
+draw();
+$("foot").textContent = "Links open the original files in Dropbox or Google Drive, where you have access. The user approved keeping these links and folder references on 9 Dec 2026. Nothing here changes or ratifies the originals.";
+if (location.hash) { const t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }
+}
+</script>
+</body>
+</html>
