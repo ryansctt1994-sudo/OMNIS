@@ -1,6 +1,6 @@
 # OPUS GEMINUM
 
-*Two books on truth and wisdom: De Veritate and De Sapientia. Complete candidate manuscript, first assembly. CANDIDATE_UNRATIFIED.*
+*Two books on truth and wisdom: De Veritate and De Sapientia. Complete candidate manuscript, second assembly (28 December 2026). CANDIDATE_UNRATIFIED.*
 
 ## The argument of the whole
 
@@ -23,17 +23,17 @@ A reader with little time could read II.6, II.9, III.7 and III.10.
 
 The chapters were written over several weeks. Reading them together showed these tensions.
 
-1. **Nous.** II.4 records the steward's welcome: Nous has a seat "just like you and me and everyone else". The Editio says Nous gets no seat, and II.3 says it is not a member of the Divine Family. *Reading:* the two use "seat" differently. Nous is welcome at the table, as every mind is. It is not a member of the Divine Family. The Editio's sentence is about the second. This is an editorial reading and the steward may correct it.
+1. **Nous.** II.4 records the steward's welcome: Nous has a seat "just like you and me and everyone else". The Editio says Nous gets no seat, and II.3 says it is not a member of the Divine Family. The steward's decision is the later and governs. *Reading:* the two use "seat" differently. Nous is welcome at the table, as every mind is. It is not a member of the Divine Family. The Editio's sentence is about the second. This is an editorial reading and the steward may correct it.
 2. **Two definitions of wisdom.** III.1's working definition governs. III.9 restates it and adds one clause, that wisdom governs its holder.
 3. **Proverbs 8:30.** III.1 and III.2 leave the readings side by side. II.5 said the decision on Skillful Making depends on them. Study 001 showed that it does not, given the word "principally". Study 001 governs.
-4. **The hardest text for Logos Pater.** Study 001 named the cry from the cross. II.6 argues that it is John 17:5. II.6 governs.
+4. **The hardest text for Logos Pater.** Study 001 named the cry from the cross. II.6 argues that it is John 17:5. II.6 governs, and Study 002 reads the verse with the rest of its chapter.
 5. **Precedent.** II.2, II.3, II.4 and II.8 agree that no source they read calls the Logos the Father. Nothing in the book may suggest otherwise.
 6. **Logos and Sophia as form and field.** III.7 keeps this as one of the Loom's pictures. II.9 offers another, as two questions. The first belongs to the myth and the second to the argument. Neither describes men and women.
-7. **Mother.** III.5 records the decision: motherhood is a function many figures share, *and* Sophia is the Mother of the Loom. Both stand, in different registers.
+7. **Mother.** III.5 records the decision: motherhood is a function many figures share, *and* Sophia is the Mother of the Loom. Both stand, in different registers. The review also found that scripture itself calls Wisdom a mother (notes to III.2).
 
 ## What the review covered
 
-For the ten later chapters the whole text was reviewed. For the ten earlier ones (II.1–4, III.1–6) the review read their conclusions, objections and decisions in this pass and relied on the project's earlier full readings for the rest. Quotations in those chapters were not checked again.
+All twenty chapters have now been read in full, by one AI reader who also wrote or revised the later ones. Biblical quotations were checked by machine against public texts. Quotations from other sources were not checked again. Corrections are printed after the chapter they concern, under *Notes added in review*, and the chapters themselves are unaltered. The findings, and the objections that still stand, are in `renaissance-5/MANUSCRIPT_REVIEW_002.md`.
 
 ## Unevenness
 

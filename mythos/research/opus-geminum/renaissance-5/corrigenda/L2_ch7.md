@@ -1,0 +1,1 @@
+**A gap.** The chapter says that the incarnation, "if true", enters the sufferer's isolation. It does not say why the *Father's* presence there should reach other sufferers, who are not he. Study 002, Part A points to a possible bridge in John 17:22 ("the glory which thou gavest me I have given them"), which the chapter could use.

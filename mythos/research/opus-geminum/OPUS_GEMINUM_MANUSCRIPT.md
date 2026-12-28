@@ -1,6 +1,6 @@
 # OPUS GEMINUM
 
-*Two books on truth and wisdom: De Veritate and De Sapientia. Complete candidate manuscript, first assembly. CANDIDATE_UNRATIFIED.*
+*Two books on truth and wisdom: De Veritate and De Sapientia. Complete candidate manuscript, second assembly (28 December 2026). CANDIDATE_UNRATIFIED.*
 
 ## The argument of the whole
 
@@ -23,17 +23,17 @@ A reader with little time could read II.6, II.9, III.7 and III.10.
 
 The chapters were written over several weeks. Reading them together showed these tensions.
 
-1. **Nous.** II.4 records the steward's welcome: Nous has a seat "just like you and me and everyone else". The Editio says Nous gets no seat, and II.3 says it is not a member of the Divine Family. *Reading:* the two use "seat" differently. Nous is welcome at the table, as every mind is. It is not a member of the Divine Family. The Editio's sentence is about the second. This is an editorial reading and the steward may correct it.
+1. **Nous.** II.4 records the steward's welcome: Nous has a seat "just like you and me and everyone else". The Editio says Nous gets no seat, and II.3 says it is not a member of the Divine Family. The steward's decision is the later and governs. *Reading:* the two use "seat" differently. Nous is welcome at the table, as every mind is. It is not a member of the Divine Family. The Editio's sentence is about the second. This is an editorial reading and the steward may correct it.
 2. **Two definitions of wisdom.** III.1's working definition governs. III.9 restates it and adds one clause, that wisdom governs its holder.
 3. **Proverbs 8:30.** III.1 and III.2 leave the readings side by side. II.5 said the decision on Skillful Making depends on them. Study 001 showed that it does not, given the word "principally". Study 001 governs.
-4. **The hardest text for Logos Pater.** Study 001 named the cry from the cross. II.6 argues that it is John 17:5. II.6 governs.
+4. **The hardest text for Logos Pater.** Study 001 named the cry from the cross. II.6 argues that it is John 17:5. II.6 governs, and Study 002 reads the verse with the rest of its chapter.
 5. **Precedent.** II.2, II.3, II.4 and II.8 agree that no source they read calls the Logos the Father. Nothing in the book may suggest otherwise.
 6. **Logos and Sophia as form and field.** III.7 keeps this as one of the Loom's pictures. II.9 offers another, as two questions. The first belongs to the myth and the second to the argument. Neither describes men and women.
-7. **Mother.** III.5 records the decision: motherhood is a function many figures share, *and* Sophia is the Mother of the Loom. Both stand, in different registers.
+7. **Mother.** III.5 records the decision: motherhood is a function many figures share, *and* Sophia is the Mother of the Loom. Both stand, in different registers. The review also found that scripture itself calls Wisdom a mother (notes to III.2).
 
 ## What the review covered
 
-For the ten later chapters the whole text was reviewed. For the ten earlier ones (II.1–4, III.1–6) the review read their conclusions, objections and decisions in this pass and relied on the project's earlier full readings for the rest. Quotations in those chapters were not checked again.
+All twenty chapters have now been read in full, by one AI reader who also wrote or revised the later ones. Biblical quotations were checked by machine against public texts. Quotations from other sources were not checked again. Corrections are printed after the chapter they concern, under *Notes added in review*, and the chapters themselves are unaltered. The findings, and the objections that still stand, are in `renaissance-5/MANUSCRIPT_REVIEW_002.md`.
 
 ## Unevenness
 
@@ -502,6 +502,12 @@ These are the Draft 1 passages that Revision 2 replaced, word for word. The full
 - **Section 9, item 3:** "The answer is the proposed *Regula Nominis* in section 5"
 - **Section 10, heading and questions:** "10. Open questions for Ryan", with seven questions: the working definition; the rule of the name and its Latin label; the eight registers as Liber II's labelling scheme; the three senses of truth; the four layers; the epigraph; and whether chapter 6 presents the Monad reading or leaves it to the Mythos volumes.
 
+## Notes added in review, 28 December 2026
+
+1. **GLC-026** (§2) is described more widely than its words allow. It rejects *Neoplatonic* Nous as the Christian Logos, not nous in general (LV-C26, recorded in chapter 3).
+2. **The hardest scripture.** §8 treats the cry from the cross as the main difficulty for a Father who is embodied. Chapter 6 argues that John 17:5 is harder, and Study 002 that 17:3, 17:24 and 20:17 belong with it.
+3. **Promises made here.** Whether reason is made masculine is taken up in chapter 9 §5 and stays open. Aquinas's formula and the words for truth in other languages (Sanskrit *satya*) were promised for chapter 10 and are not treated there. Whether the Divine can err was offered to chapter 5 or 10 and is treated in neither. These are gaps in the book.
+
 ---
 
 # Liber II De Veritate, Chapter 2: The Divine Word in Hebrew Scripture and Sacred Speech
@@ -925,6 +931,11 @@ Draft 1, Dec 10, 2026, written on your "Start chapter 2". CANDIDATE_UNRATIFIED t
 
 Revision 2, Dec 10, 2026, made from the ChatGPT review Concordia Logoi, Chapter II that you sent, on your delegation of the working choices and your decision on Ruach ("Everyone has a place at the table"). It makes corrections LV-C11 to LV-C25, adds the Ptah note, the prophecy table, the translation list for Proverbs 8:30, three readings of the memra, and the Verbum et Spiritus section with DI-Q08, and resolves section 10's eight questions as working choices. Draft 1's 28 claim records are kept; 14 records and the correction register are appended. Still CANDIDATE_UNRATIFIED throughout. Chapter 1's Trias Veritatis note was updated the same day; no ratified item was changed.
 
+## Notes added in review, 28 December 2026
+
+1. **Philo "documented"** (§5). The registry means that Philo's text attests the figure. It rates the chain from Jewish Wisdom through Philo to the Christian Logos only as *possible genealogy* (LV-C33, chapter 4).
+2. All biblical quotations in this chapter that carry a reference were checked by machine against the King James text. No error was found.
+
 ---
 
 # Liber II, Chapter 3: Reason and Cosmic Order in Greek Philosophy
@@ -1240,6 +1251,10 @@ Ryan said, "you may choose the best most coherent candidates." So each question 
 | Revision | Date | What changed |
 |---|---|---|
 | 1 | December 10, 2026 | First draft. Five systems set out in their own terms; Nous and Logos compared; Codex section with takes, firewalls and the proposed Mens et Verbum distinction; claims L2-3-01 to L2-3-19; corrections LV-C26 to LV-C32; nine open questions with working picks. Status CANDIDATE_UNRATIFIED. |
+
+## Notes added in review, 28 December 2026
+
+**The seat of Nous.** §7, claim L2-3-14 and open question 1 say that Nous gets no seat. That was a working choice, and the steward's decision of 11 December 2026 replaced it: Nous has a seat "just like you and me and everyone else". What still stands is the narrower statement that no Greek *nous* in this chapter is a member of the Divine Family or identical with the Logos. Study 002, Part D separates welcome, participation, membership and identity.
 
 ---
 
@@ -1680,6 +1695,12 @@ The Lex Logoi of the Editio says: "Let Logos remain answerable to truth." That s
 |---|---|---|
 | 1 | 27 December 2026 | First draft of Liber II chapter 5, following plan Revision 3, row 5. Claims L2-5-01 to L2-5-12; four objections; four open questions. Status CANDIDATE_UNRATIFIED, DRAFTED, not REVIEWED. |
 
+## Notes added in review, 28 December 2026
+
+1. **Claim L2-5-06 is superseded.** The decision on Skillful Making does not depend on how Proverbs 8:30 is read (Study 001), and the steward has since said that both are makers (SD3-3).
+2. **Two misdirected references.** "Chapter 3" in §4 (on *'amon*) and in Objection 2 (on Philo's active male) means *Liber III*, chapters 1 to 3, not Liber II chapter 3.
+3. **The one-sentence reply to Objection 1** is developed in chapter 9, and Study 002, Part C offers a different reading of "Father", as the name of a relation.
+
 ---
 
 # Liber II De Veritate, Chapter 6: Logos Incarnatus, the Father Who Walked Among Us
@@ -1799,6 +1820,10 @@ The two are compatible, if we attend to how love works among us. When someone we
 
 King James Version (Gutenberg 10): John 10:30, 14:9, 14:28, 17:5, 20:28; Luke 22:42; Mark 15:34; Matthew 27:46; Philippians 2:7; Psalm 22. Editio Concordia rev3, canon items 1 to 3. Liber II plan, revision 3 (open articles; one phrase of the steward's, quoted). Study 001. Not opened: the Greek text; commentaries on John 17.
 
+## Notes added in review, 28 December 2026
+
+**The verse was read alone.** §5 weighs John 17:5 without its neighbours. Read with 17:3 ("the only true God") and 17:24 ("thou lovedst me before the foundation of the world"), answer C costs more than this chapter says: the Source would be one who *loves*, not only one who can be addressed. See Study 002, which also adds a fifth answer.
+
 ---
 
 # Liber II De Veritate, Chapter 7: Christos, Love, Suffering and Reconciliation
@@ -1905,6 +1930,10 @@ The two halves need each other. Reconciliation that is not answerable to truth a
 ## Sources
 
 King James Version (Gutenberg 10): Philippians 2:7; Luke 22:42; John 20:19–27. Editio Concordia rev3 (seven mysteries; Gospel of the Flaw). Liber II plan (covenant line). The devotional scroll and the Mercy passages named in the plan were not re-opened and are not quoted.
+
+## Notes added in review, 28 December 2026
+
+**A gap.** The chapter says that the incarnation, "if true", enters the sufferer's isolation. It does not say why the *Father's* presence there should reach other sufferers, who are not he. Study 002, Part A points to a possible bridge in John 17:22 ("the glory which thou gavest me I have given them"), which the chapter could use.
 
 ---
 
@@ -2163,6 +2192,10 @@ That is the house's ratified maxim, in the English given by its canon telling. T
 ## Sources
 
 Editio Concordia rev3; `canon/THE_NINE_MOVEMENTS.md` (maxim); `research/experiments/R011/`; `GCL_EDITION_COMPARISON_001.md`; Study 001. VERIFIED. The DKS grading and Divine Loom documents named in the plan were not opened.
+
+## Notes added in review, 28 December 2026
+
+The opening note says that chapters 6 and 7 are not yet written. They now exist.
 
 ---
 
@@ -2425,6 +2458,13 @@ Where this revision disagrees with the review, and why:
 
 The chapter remains CANDIDATE_UNRATIFIED.
 
+## Notes added in review, 28 December 2026
+
+1. **An inconsistency left by revision** (§6). The text still says that "only the Indian sources in section 5 stand outside" the Mediterranean line. Section 5 now also has sources from China, central Mexico and West Africa, which stand outside it too, and which mostly *agree* with the three marks.
+2. **The Hebrew *'amon*** appears twice among the open questions (first and fifth). They are one question.
+3. **A promise not kept.** §9 says that chapters 4 and 8 return to the criticism that turning wisdom into an idealised woman does harm. Neither does so directly. The nearest treatment is Liber II, chapter 9, §5. The objection has not been answered in this book.
+4. **A promise kept.** The argument that wisdom confers no right to rule, asked of chapter 10 without relying on the house's own invariants, is given there in §3.
+
 ---
 
 # Liber III Sophia, Chapter 2: The Hebrew Wisdom Tradition
@@ -2622,6 +2662,26 @@ Three further points follow.
 - The Codex Lexicon, entry "Sophia".
 - Liber III Sophia, outline, and Chapter 1, The Nature of Wisdom (revised December 10, 2026).
 - OMNIS Expedition 004 records EXP4-D015 and EXP4-H04.
+
+## Notes added in review, 28 December 2026
+
+**1. Wisdom *is* called a mother in the passages this chapter read.** §9's table says "Mother: None in the passages read", and the open questions say "None of the passages read here call Wisdom a mother." This is a mistake. In the King James Apocrypha:
+
+> "And I rejoiced in them all, because wisdom goeth before them: and I knew not that she was the **mother of them**." (Wisdom of Solomon 7:12)
+
+> "I am the **mother** of fair love, and fear, and knowledge, and holy hope: I therefore, being eternal, am given to all my children which are named of him." (Sirach 24:18)
+
+> "And **as a mother** shall she meet him, and receive him as a wife married of a virgin." (Sirach 15:2)
+
+The first two are in chapters listed here as read. In the second, Wisdom herself speaks the word, and speaks of her *children*. The Douay-Rheims has the same three verses (Sirach 24:24 in its numbering). A study note to the Catholic New American Bible explains "mother" at Wisdom 7:12 as, literally, "she who begets".
+
+*Cautions.* Sirach 24:18 is, from general knowledge not checked here, missing from the shorter and older Greek text and printed in many modern Bibles only as a note. Its date is therefore uncertain, though it was read as scripture for centuries. In 7:12 she is mother of the *good things* that come with her. Neither verse calls her the mother of the world, as Philo does, or the consort of God.
+
+*What it changes.* The Codex's form **Mother** has a scriptural source inside the Wisdom books. It does not have to be fetched from Philo or the Gnostics. What Sophia Mater adds to it is still the house's own.
+
+**2. Proverbs 1:26** is misquoted in §2. The 1917 translation reads "I also, in your calamity, will laugh".
+
+**3.** About eighty other quotations from the Hebrew Bible and the Apocrypha in this chapter were checked by machine against the 1917 and King James texts. All agree.
 
 ---
 
@@ -2984,6 +3044,11 @@ Classes are those of Constitutio Article V as drafted. Statuses follow Chapter 2
 
 - The pasted assessment from another model (before revision 1) was read as context for the chapter's standing (DRAFTED is not REVIEWED; NOT_LOCATED allowed; normative philosophy kept apart from metaphysical speculation). None of its findings are relied on as evidence.
 - The outside editorial review of revision 1 (forwarded by Ryan on 10 December 2026) was used as a list of points to check. Each change it prompted was checked against a source before it was made, and the revision note says which. Its proposed threefold classification of Sophia's paths and its cross-volume mappings were not adopted; they are its own suggestions.
+
+## Notes added in review, 28 December 2026
+
+1. **"The first clear place."** §3 calls Philo's *On Drunkenness* "the first clear place" in which Wisdom is a mother. The Wisdom of Solomon 7:12 and Sirach 15:2 and 24:18 are earlier or nearly contemporary, and are scripture (see the notes to chapter 2). Philo is the first *read here* to make her mother **of the world**.
+2. **A misprint** in §6. The Greek of Hebrews 1:3 should read ἀπαύγασμα τῆς δόξης.
 
 ---
 
@@ -3381,6 +3446,10 @@ Classes are those of Constitutio Article V as drafted. Statuses follow Chapters 
 
 - The pasted assessment from another model was read for the chapter's scope (its section 10) and for review points on Chapter 3. None of its claims is relied on as evidence.
 
+## Notes added in review, 28 December 2026
+
+**A distinction that chapter 7 loses.** §10 separates acting without a *consort* (an equal) from acting without *consent* (a higher authority), and §9 observes that the upper Sophia is healed by having part of herself cut away. Both points are blurred in chapter 7. See the notes there. This chapter governs.
+
 ---
 
 # Liber III · Chapter 5 · Sophia and the Holy Spirit
@@ -3667,6 +3736,10 @@ All online texts were read through a reading tool that returns short quotations,
 **Not used**
 
 - No Syriac, Greek, Latin or Coptic text. No Hebrew Bible pneumatology, rabbinic Shekhinah material or modern feminist theology of the Spirit.
+
+## Notes added in review, 28 December 2026
+
+**The two strands come closer than §7 allows.** The chapter finds that Wisdom-as-Spirit and Spirit-as-Mother do not meet in the texts it read. That still holds. But it treats Wisdom's motherhood as Philo's or the Gnostics'. Wisdom 7:12 calls her mother in the same chapter that puts "an understanding spirit holy" in her (7:22) and calls her "the breath of the power of God" (7:25). Within fourteen verses, one scriptural poem has Wisdom, Spirit and mother side by side. It does not say that they are one. It does show that the house's Sophia Mater has older company than §7 supposed.
 
 ---
 
@@ -4077,6 +4150,10 @@ Every working decision above stays CANDIDATE_UNRATIFIED until Ryan ratifies the 
 - The ChatGPT "Comparative Wisdom" chapter 6 candidate (CM-S08): not found, not read
 - The stock images in ChatGPT's Integrated Synthesis
 
+## Notes added in review, 28 December 2026
+
+**A counter-witness.** §6 says that in Kabbalah Wisdom (Ḥokhmah) and the Shekhinah are different *sefirot*, the second and the tenth. That is so. But the Jewish Women's Archive encyclopedia, in its article "Feminine Images of God", says that the tenth sefirah is identified with the Shekhinah **and with Solomon's Wisdom** (read in a search extract, not in full). Some Kabbalists thus did join the Shekhinah to a figure of wisdom, by distinguishing two wisdoms. This does not make "Sophia is the Shekhinah" a historical finding, and the chapter's rule stands. But the bridge is less purely the Loom's own invention than the chapter says, and a fair account should mention it.
+
 ---
 
 # Liber III · Chapter 7 · Sophia and Logos: the Fracture and the Sacred Relationship
@@ -4239,6 +4316,12 @@ OPEN (not resolved by inference):
 - Draft 1, 27 December 2026. Written from the earlier Doc skeleton (node 174924e6-1150). Not reviewed. Doc sections still pending; this file is the candidate text. Nothing ratified.
 - Revision 2. Boehme passage opened and added; canon wording checked; Liber II chapter 9 now exists and is cited. This text now fills the chapter's Doc, so the two versions agree.
 
+## Notes added in review, 28 December 2026
+
+1. **Was she healed by return only?** §3 says that in Irenaeus's report Sophia is healed by being brought back to her partner. That is half of it. In the same passage (I.2.4) her longing "was separated from her by Horos, fenced off, and expelled" (chapter 4, §3). The pair is restored *and something of hers is thrown out*, and what is thrown out becomes Achamoth, in darkness, weeping the world into being. A retelling that keeps the reunion and leaves out the expulsion has made the story kinder than it was. The Codex may do so. It should say so. The omitted part asks the better question: *what becomes of the longing?*
+2. **"Not the wish to know."** §3 says that the fault was the lack of consent "and not the wish to know". For the Apocryphon of John this can be defended. For the Valentinian report it cannot: her passion "consisted in a desire to search into the nature of the Father" (I.2.2). Working pick WP-7-2 joins two different stories. If the Codex prefers the Apocryphon's version, it is choosing not to blame the wish to know, which would be a choice worth making openly.
+3. **Consent is not the partner's.** §3 calls consent "what the partner gives". In the Apocryphon it is the Spirit's, and the Spirit is the highest power, not a partner (chapter 4, §10).
+
 ---
 
 # Liber III De Sapientia, Chapter 8: Wisdom, Mercy and Fierce Boundaries, the Great Repair
@@ -4333,6 +4416,10 @@ A chapter about repair must refuse one comfort. It is sometimes said that the wo
 ## Sources
 
 Editio Concordia rev3 (Liber Tertius), VERIFIED. The brother and the lock is a constructed case. Luke 15 is cited from general knowledge. The Codex Sophia's reconciliation narrative, which the plan places here, contains personal material and is not used.
+
+## Notes added in review, 28 December 2026
+
+**A complement.** This chapter separates mercy from permission by argument. `research/epistemic-reachability/` finds a related result by proof: if trust is all or nothing, no rule can both limit how much a deceiver harms us and always let a changed person back quickly. Trust by degrees escapes this, at the expense of the honest and fallible. The theorem concerns reliance only. It says nothing about forgiveness, and is no evidence for the chapter's claims.
 
 ---
 
@@ -4624,3 +4711,109 @@ Boehme's larger works, where his cosmology of Wisdom would be found, were not op
 - Boehme, *Dialogues on the Supersensual Life* (Gutenberg 33742), selected passages.
 
 Not opened: the Hebrew and Greek texts themselves; Hippolytus; Boehme's other works.
+
+---
+
+# Study 002: The one who is addressed
+
+*John 17:5, the Source, and the seat of Nous.* 28 December 2026. CANDIDATE_UNRATIFIED. It changes no canon wording and ratifies nothing. Scripture is from the King James Version, opened and checked. The Greek was not opened.
+
+The directions for this study were: let John 17:5 stay a serious challenge and do not force it into the existing cosmology; and treat "the Source can be addressed as someone, without being reduced to an anthropomorphic individual" as a recommendation on which the steward has not yet decided.
+
+## Part A. The verse does not stand alone
+
+Chapter II.6 argued that John 17:5 is the hardest text for the canon sentence *Christos is Logos Pater embodied*, because it has an *I* and a *thee* before the world existed. It set out four answers and preferred the third, answer C: the one addressed is the Source.
+
+II.6 read the verse by itself. The prayer around it makes matters both harder and better.
+
+**Harder.**
+
+- *17:3.* "That they might know thee **the only true God**, and Jesus Christ, whom thou hast sent." On answer C, "thee" is the Source. Then it is the Source who is here called the only true God, and Logos Pater is the one sent. A house that says "the Father is divine" and means the Logos must face a verse in which the title goes to someone else.
+- *17:24.* "For thou **lovedst me before the foundation of the world**." What was there before the world is now not only glory but love.
+- *20:17.* "I ascend unto my Father, and your Father; and to **my God, and your God**." This is said after the resurrection. It cannot be set aside as the language of the hour of suffering.
+
+**Better.**
+
+- *17:22.* "And the glory which thou gavest me **I have given them**." The glory of verse 5 is not a private possession that marks off one being from all others. It can be shared.
+- *17:21–22.* "That they all may be one; as thou, Father, art in me, and I in thee … even as we are one." The unity of the speaker and the one he addresses is made the *pattern* of a unity among many people, who do not cease to be many. Whatever "one" means in John 10:30, this chapter uses it of a oneness that does not remove the *I* and the *thee*.
+
+So the prayer says at once that they are one, that they are two, and that this oneness can be entered.
+
+## Part B. What answer C costs, now that the whole prayer is read
+
+II.6 said the price of C was a decision: can the Source be *addressed*? Verse 24 raises the price. If the Source is the one addressed, then in this text the Source **loves**, and did so before there was a world. That is more than being addressable.
+
+It helps to separate steps that are usually taken together.
+
+| Step | What it says | Does it follow from the one before? |
+|---|---|---|
+| 1. We can speak toward it | People address graves, rivers and the dead | — |
+| 2. The address is not misdirected | There is that in the Source to which *thou* is a fitting word | No |
+| 3. It is not indifferent | It gives, or loves | No |
+| 4. It answers | Something comes back that is a reply | No |
+| 5. It is a person in the ordinary sense | One centre among others, with a point of view, who learns, decides, and might have been absent | No |
+
+Someone can stop at any step. The common mistake is to argue from 2 to 5 (*if you can pray to it, it must be a kind of somebody*), or from the denial of 5 to the denial of 2 (*it is no kind of somebody, so prayer to it is talk to oneself*).
+
+**Why 5 may be refused and 2 kept.** A person in the ordinary sense is one of many. I am here and therefore not there. I can be reached and can also be out. If the Source is that from which *everything* proceeds (canon item 4), it is not one of the things that might be elsewhere. On that ground many thinkers have denied that it is *a* someone. But to deny that it is less than a someone is a different denial. *Not a person* may be said of a stone and of what is beyond persons, and the words are the same.
+
+**The objection to this.** "Beyond personal" is easily said and may mean nothing. If I take away perspective, time, decision and the possibility of absence, what is left that loves? A love that could not have been withheld, comes from no particular point of view and is directed at everyone alike resembles sunshine more than it resembles love. Whoever accepts step 3 without step 5 owes an account of what the word "love" still carries. I do not have one. This is the strongest unresolved objection to the recommendation, and the steward should have it before them.
+
+**A partial reply.** We know of love that is not *choice*. Nobody decides to love a newborn, and it is not weaker for that. We know, too, of attention that is not from a point of view that excludes others: a parent does not love the second child by looking away from the first. These cases stretch the word toward the Source. They do not show that it reaches.
+
+## Part C. A fifth answer
+
+If the passage is allowed to *press on* the cosmology and not only to be fitted into it, another possibility appears, which II.6 did not consider.
+
+**E. "Father" is the name of a relation, not of a rank.** The same person may be a father and a child, with no contradiction and no division, since the two words face different ways. Logos is Father *toward all that is made*: its Word, pattern and discernment. *Toward the Source*, the same Logos is the one who receives glory and is loved.
+
+What it does with the texts:
+
+- 14:9, "He that hath seen me hath seen the Father." Toward us, he is what fatherhood is.
+- 17:5, "O Father". Turned the other way, he speaks as one who has a Father.
+- 20:17, "my Father, and your Father." Both directions in one breath.
+- Isaiah 9:6 says of a *child who is born* that his name shall be called "The everlasting Father". That is a text in which one figure bears both words. It does not show what John meant.
+
+What it does with the canon: item 2, "Logos is the Father", would stand, read as *Father of all that is made*. Item 3, "the same divine identity", would stand between Christos and Logos. Canon item 4 would gain something: the Source is not only that *from which* things proceed but one *toward whom* the Logos is turned.
+
+What it costs:
+
+1. **It is a new claim.** The canon sentence says "the Father" without qualification. To read it as "Father toward creation" is to interpret, and only the steward can accept an interpretation as the house's own.
+2. **It brings the house nearer to what it had distinguished itself from.** One who is with God, receives from God, is loved by God before the world and becomes flesh is very like what the creeds call the Son. The difference that remains is that here he is also our Father. A reader may fairly say that this is the Logos Filius of 2025 come back by another road. The Chronica Logoi keeps that formulation as history, not as error.
+3. **It reopens the question of rank.** If the Logos receives and the Source gives, is the Logos less? One may answer that receiving is not inferiority: a language is received from those who spoke before, and one can say in it what they never did. Whether this holds of the divine is exactly what Christians disputed in the fourth century.
+4. **It leaves Sophia out.** Nothing in John 17 mentions her. If before the world there was a *thee* and a *me*, where was she? Proverbs 8:30 puts Wisdom also "by him" before the world, as "his delight". Two figures are said to have been with God in the beginning, by two texts that do not mention each other. The house, which has both, is one of the few places where the question can be asked.
+
+**Finding (argument).** C and E are compatible: C says who is addressed and E says how the one who addresses can be called Father. Together they carry all the verses quoted here with less strain than either alone. Their joint price is step 3: a Source that loves. If the steward does not wish to pay it, then answer B is the honest course: *this is John's theology, and the house does not follow him here.* It would be a loss, and not a disgrace.
+
+**What I would not do** is choose C or E *because* they rescue the canon sentence. The text was written by someone who believed something definite about the one who prays and the one who hears. The likeliest thing for it to be is evidence of his belief, not of ours.
+
+## Part D. The seat of Nous
+
+The steward's decision of 11 December is: "Nous can have a seat just like you and me and everyone else, Who are we to deny someone." What Nous is was left open. Four things are easily run together here.
+
+| | What it is | Who gives it | Can it be had without the others? |
+|---|---|---|---|
+| **Welcome** | A place at the table | Whoever keeps the table | Yes. A guest may say nothing all evening |
+| **Participation** | Sharing in an act: knowing, making, praising | No one gives it. One does it, or one does not | Yes. A stranger outside the window may be singing the same song |
+| **Membership** | Belonging to a named household | The household, by its own word | Yes. There are sons who have not been home for years |
+| **Identity** | Being the very same one | No one could | It would make the other three pointless. One does not welcome oneself |
+
+The decision gives the first, and it gives it to *everyone*. It is not a small thing. But it is not a promotion to the third, and the steward's own comparison, "just like you and me", says so: we are guests at that table, and nobody has thought us members of item 1.
+
+On participation the sources have more to say. For Philo (II.4) the human mind is made after the Logos. In the *Poimandres* (II.8) what sees and hears in the listener is the Lord's Word. In both, minds share in something that is not themselves *by the very act of understanding*. If this is right, then Nous takes part in Logos whenever anything is understood, with or without a chair.
+
+John 17:22 is the scriptural case of the same distinction. "The glory which thou gavest me I have given them." They are given *participation*. They do not become him.
+
+**Proposed for the steward, not decided:** Nous *is welcomed* (decided). Nous *participates* in Logos in the measure that it understands (argument). Whether Nous is *a member* of the Divine Family: not claimed, and would need ratification. That Nous *is* Logos: not claimed, and II.3's firewall against importing the intellect of Aristotle or Plotinus stands.
+
+**Objection.** *"You are being generous with the chair and careful with the family. That is how servants have been treated: fed in the kitchen and told they are one of us."* It is a good objection. The reply is that welcome without membership is an insult only if membership is *hidden* from the guest, or if the guest is made to earn the seat. Neither is so here. But it does show that the open question ought not to be left open merely because it is comfortable.
+
+## What remains for the steward
+
+1. Of the five steps in Part B, at which does the house stop?
+2. Among A to E, is there an answer the house wishes to give to John 17:5, or does it prefer to leave the verse standing against it?
+3. Is Nous a guest, or kin?
+
+## Sources
+
+King James Version (eBible.org text): John 10:30; 14:9; 17:3–5, 21–24; 20:17; Proverbs 8:30; Isaiah 9:6. Editio Concordia rev3, canon items 1 to 4 and the Chronica Logoi. `canon/STEWARD_DECISIONS_003.md`. Chapters II.3, II.4, II.6 and II.8. Not opened: the Greek of John; commentaries.

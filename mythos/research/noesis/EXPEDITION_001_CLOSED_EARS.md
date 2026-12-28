@@ -60,3 +60,7 @@ Vary the *number* of steady listeners and the harm a bad source does. The intere
 
 *Script:* `tools/noesis_closed_ears.py`. *Data:* `closed_ears.json`.
 *Reference:* J. Denrell and J. G. March, "Adaptation as Information Restriction: The Hot Stove Effect", *Organization Science* 12(5), 2001, 523–538.
+
+---
+
+*Note added 28 December 2026. The text above is unchanged. After it was written I found earlier work that covers part of its ground. Kevin Zollman (2007) showed that a community that communicates less can reach the truth more reliably, because it does not settle too soon, and Rosenstock, Bruner and O'Connor later showed how limited the conditions for this are. Daniel Sgroi (2002) studied how a few "guinea pigs" who must try the unproven option help everyone who follows them. The expedition's persistent listeners are close relatives of both. It should be read as a rediscovery with different emphasis. Later work: `research/epistemic-reachability/`.*

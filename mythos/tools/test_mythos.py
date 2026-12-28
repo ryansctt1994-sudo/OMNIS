@@ -1658,6 +1658,53 @@ class R011Phronesis(unittest.TestCase):
             self.assertNotIn("Ryan", text, str(p))
             self.assertNotIn("@", text, str(p))
 
+class ReachabilitySequence(unittest.TestCase):
+    """R017-R021 and the exact results on recovery and trust."""
+
+    ROOT = Path(__file__).resolve().parent.parent
+    OUT = ROOT / "research/epistemic-reachability"
+
+    def test_verdicts_recorded(self):
+        def verdicts(name, key="tests"):
+            return {k: v["supported"] for k, v in json.loads((self.OUT / name).read_text())[key].items()}
+        a, b = verdicts("results_r017_r019.json"), verdicts("results_r020.json")
+        c = verdicts("results_r021.json", "predictions")
+        self.assertEqual((len(a), len(b), len(c)), (16, 10, 6))
+        self.assertTrue(all(a.values()) and all(b.values()))
+        self.assertEqual({k for k, v in c.items() if not v}, {"T3", "T4"})
+
+    def test_no_free_forgiveness_is_exact(self):
+        import reachability_tradeoff as m
+        for n in range(0, 25):
+            for M in range(0, 6):
+                self.assertEqual(m.best_rule_value(n, M), n // (M + 1))
+        self.assertEqual(m.brute(8, 2), 8 // 3)
+
+    def test_ladder_is_best_and_purse_is_safe(self):
+        import reachability_r021 as m
+        self.assertTrue(m.ladder_check())
+        for s in ("BETRAYS_AT_0.05", "BETRAYS_AT_0.5", "RIGHT50"):
+            low = m.play(s, 1, R=50, T=1500)["PURSE"][1]
+            self.assertGreaterEqual(float(low.min()), -2)
+
+    def test_r021_reproduces(self):
+        import reachability_r021 as m
+        d = json.loads((self.OUT / "results_r021.json").read_text())["mean_total_payoff"]["RIGHT70"]
+        for k, v in m.play("RIGHT70", m.SEED).items():
+            self.assertAlmostEqual(float(v[0].mean()), d[k], places=6)
+
+    def test_ledger_bound(self):
+        import math
+        for n, h in json.loads((self.OUT / "worst_case.json").read_text()).items():
+            if n.isdigit():
+                self.assertLessEqual(h if isinstance(h, (int, float)) else h["exact"], 4 * math.log2(int(n) / 3 + 1) + 4)
+
+    def test_lean_files_have_no_gaps(self):
+        for f in ("Reachability.lean", "Tradeoff.lean"):
+            t = (self.ROOT / "research/mathesis-magna" / f).read_text()
+            self.assertNotIn("sorry", t)
+            self.assertNotIn("\naxiom ", t)
+
 
 class SapientiaSequence(unittest.TestCase):
     """R012-R016, the closed-ears expedition, exact counts and the Opus Geminum build."""

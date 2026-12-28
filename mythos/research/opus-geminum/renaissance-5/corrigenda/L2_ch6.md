@@ -1,0 +1,1 @@
+**The verse was read alone.** §5 weighs John 17:5 without its neighbours. Read with 17:3 ("the only true God") and 17:24 ("thou lovedst me before the foundation of the world"), answer C costs more than this chapter says: the Source would be one who *loves*, not only one who can be addressed. See Study 002, which also adds a fifth answer.

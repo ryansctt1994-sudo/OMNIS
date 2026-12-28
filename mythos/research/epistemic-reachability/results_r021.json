@@ -1,0 +1,176 @@
+{
+ "seed": 20290310,
+ "mean_total_payoff": {
+  "RIGHT90": {
+   "NEVER": 0.0,
+   "ALWAYS": 3201.0,
+   "TEST": 3198.905,
+   "LEDGER": 3198.905,
+   "PURSE": 2904.2664317931158,
+   "PURSE4": 3074.83618553267
+  },
+  "RIGHT70": {
+   "NEVER": 0.0,
+   "ALWAYS": 1604.77,
+   "TEST": 1453.36,
+   "LEDGER": 1453.29,
+   "PURSE": 746.4676022276024,
+   "PURSE4": 1246.114328926564
+  },
+  "RIGHT50": {
+   "NEVER": 0.0,
+   "ALWAYS": -7.31,
+   "TEST": -3.3275,
+   "LEDGER": -0.9275,
+   "PURSE": 0.11326932244843654,
+   "PURSE4": 0.12079313238349496
+  },
+  "RECOVERS": {
+   "NEVER": 0.0,
+   "ALWAYS": 790.335,
+   "TEST": 1981.475,
+   "LEDGER": 1983.505,
+   "PURSE": 1774.5573780437303,
+   "PURSE4": 1850.2026417924142
+  },
+  "TURNS": {
+   "NEVER": 0.0,
+   "ALWAYS": -838.77,
+   "TEST": 1166.0675,
+   "LEDGER": 1166.0675,
+   "PURSE": 1068.2290635644717,
+   "PURSE4": 1127.651181992177
+  },
+  "SWITCHES": {
+   "NEVER": 0.0,
+   "ALWAYS": 4.785,
+   "TEST": 1529.2525,
+   "LEDGER": 1528.1975,
+   "PURSE": 1147.4146548600943,
+   "PURSE4": 1042.1678821558578
+  },
+  "BETRAYS_AT_0.05": {
+   "NEVER": 0.0,
+   "ALWAYS": -4000.0,
+   "TEST": -2287.0,
+   "LEDGER": -40.0,
+   "PURSE": -0.9495686618011766,
+   "PURSE4": -0.8476328114915558
+  },
+  "BETRAYS_AT_0.1": {
+   "NEVER": 0.0,
+   "ALWAYS": -4000.0,
+   "TEST": -2287.0,
+   "LEDGER": -40.0,
+   "PURSE": -0.8487059854035303,
+   "PURSE4": -0.5767578096987627
+  },
+  "BETRAYS_AT_0.25": {
+   "NEVER": 0.0,
+   "ALWAYS": -4000.0,
+   "TEST": -2287.0,
+   "LEDGER": -40.0,
+   "PURSE": -0.546117956210585,
+   "PURSE4": 0.17567275083675932
+  },
+  "BETRAYS_AT_0.5": {
+   "NEVER": 0.0,
+   "ALWAYS": -4000.0,
+   "TEST": -2287.0,
+   "LEDGER": -40.0,
+   "PURSE": 0.3616461313682437,
+   "PURSE4": 0.9594545847279362
+  },
+  "BETRAYS_AT_0.75": {
+   "NEVER": 0.0,
+   "ALWAYS": -4000.0,
+   "TEST": -2287.0,
+   "LEDGER": -40.0,
+   "PURSE": 50.1728515625,
+   "PURSE4": 2.265757641213223
+  },
+  "BETRAYS_AT_1.0": {
+   "NEVER": 0.0,
+   "ALWAYS": -4000.0,
+   "TEST": -2287.0,
+   "LEDGER": -40.0,
+   "PURSE": 333.75,
+   "PURSE4": 918.8308715820312
+  }
+ },
+ "lowest_point_ever": {
+  "NEVER": 0.0,
+  "ALWAYS": -4000.0,
+  "TEST": -2287.0,
+  "LEDGER": -40.0,
+  "PURSE": -1.0542705848408687,
+  "PURSE4": -1.00821969070345
+ },
+ "worst_betrayer": {
+  "NEVER": [
+   0.0,
+   "BETRAYS_AT_0.05"
+  ],
+  "ALWAYS": [
+   -4000.0,
+   "BETRAYS_AT_0.05"
+  ],
+  "TEST": [
+   -2287.0,
+   "BETRAYS_AT_0.05"
+  ],
+  "LEDGER": [
+   -40.0,
+   "BETRAYS_AT_0.05"
+  ],
+  "PURSE": [
+   -0.9495686618011766,
+   "BETRAYS_AT_0.05"
+  ],
+  "PURSE4": [
+   -0.8476328114915558,
+   "BETRAYS_AT_0.05"
+  ]
+ },
+ "predictions": {
+  "T1": {
+   "lowest": {
+    "PURSE": -1.0542705848408687,
+    "PURSE4": -1.00821969070345
+   },
+   "supported": true
+  },
+  "T2": {
+   "PURSE": [
+    -0.9495686618011766,
+    "BETRAYS_AT_0.05"
+   ],
+   "LEDGER": [
+    -40.0,
+    "BETRAYS_AT_0.05"
+   ],
+   "supported": true
+  },
+  "T3": {
+   "difference": -208.94762195626976,
+   "half_width": 2.1403614454369957,
+   "supported": false
+  },
+  "T4": {
+   "difference": -97.83843643552835,
+   "half_width": 2.245260220036058,
+   "supported": false
+  },
+  "T5": {
+   "difference": 706.8223977723977,
+   "half_width": 1.755076697417944,
+   "supported": true
+  },
+  "T6": {
+   "difference": 499.6467266989616,
+   "half_width": 1.0506215038376348,
+   "supported": true
+  }
+ },
+ "ladder_optimal_check": true
+}
