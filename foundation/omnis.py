@@ -41,6 +41,9 @@ class Ledger:
         self.db = sqlite3.connect(path)
         self.db.row_factory = sqlite3.Row
         try:
+            # The default (FULL) does not sync the directory after deleting the rollback
+            # journal, so a power cut can bring it back and undo a finished commit.
+            self.db.execute("PRAGMA synchronous=EXTRA")
             # Refuse an unsupported database before creating any table in it. One read
             # transaction keeps the version and table checks on a single snapshot.
             self.db.execute("BEGIN")
