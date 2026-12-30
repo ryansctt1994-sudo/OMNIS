@@ -33,6 +33,7 @@ class Journal:
             raise ValueError('separate journal required')
         self.stage = sqlite3.connect(source.as_uri() + '?mode=ro', uri=True)
         self.db = sqlite3.connect(dest)
+        self.db.execute('PRAGMA synchronous=EXTRA')  # see Ledger.__init__ in omnis.py
         self.db.executescript('''CREATE TABLE IF NOT EXISTS proposals(
             seq INTEGER PRIMARY KEY, id TEXT UNIQUE NOT NULL, body TEXT NOT NULL,
             recorded_at TEXT NOT NULL, previous TEXT NOT NULL, hash TEXT NOT NULL);
