@@ -1,0 +1,699 @@
+﻿2026-12-08T20:26:00.5977817Z Current runner version: '2.338.2'
+2026-12-08T20:26:00.6002740Z ##[group]Runner Image Provisioner
+2026-12-08T20:26:00.6003862Z Hosted Compute Agent
+2026-12-08T20:26:00.6004490Z Version: 20261111.635
+2026-12-08T20:26:00.6005125Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-08T20:26:00.6006033Z Build Date: 2026-11-11T01:49:01Z
+2026-12-08T20:26:00.6006730Z Worker ID: {119d5d61-6d77-4b15-8b9a-52aa3180eb03}
+2026-12-08T20:26:00.6007479Z Region: eastus2
+2026-12-08T20:26:00.6008041Z Cloud: Azure
+2026-12-08T20:26:00.6008580Z ##[endgroup]
+2026-12-08T20:26:00.6010090Z ##[group]Operating System
+2026-12-08T20:26:00.6010743Z Ubuntu
+2026-12-08T20:26:00.6011360Z 24.04.5
+2026-12-08T20:26:00.6011893Z LTS
+2026-12-08T20:26:00.6012400Z ##[endgroup]
+2026-12-08T20:26:00.6013262Z ##[group]Runner Image
+2026-12-08T20:26:00.6013982Z Image: ubuntu-24.04
+2026-12-08T20:26:00.6014540Z Version: 20261129.29.1
+2026-12-08T20:26:00.6015874Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-08T20:26:00.6017526Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-08T20:26:00.6018515Z ##[endgroup]
+2026-12-08T20:26:00.6019707Z ##[group]GITHUB_TOKEN Permissions
+2026-12-08T20:26:00.6022353Z Contents: read
+2026-12-08T20:26:00.6023440Z Metadata: read
+2026-12-08T20:26:00.6024616Z ##[endgroup]
+2026-12-08T20:26:00.6026779Z Secret source: Actions
+2026-12-08T20:26:00.6027850Z Cache mode: write
+2026-12-08T20:26:00.6028778Z Prepare workflow directory
+2026-12-08T20:26:00.6352829Z Prepare all required actions
+2026-12-08T20:26:00.6421399Z Getting action download info
+2026-12-08T20:26:00.8868701Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-08T20:26:01.0247093Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-12-08T20:26:01.1150927Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-08T20:26:01.3169120Z Complete job name: reference-host
+2026-12-08T20:26:01.4085574Z ##[group]Run actions/checkout@v4
+2026-12-08T20:26:01.4086569Z with:
+2026-12-08T20:26:01.4087028Z   persist-credentials: false
+2026-12-08T20:26:01.4087570Z   repository: ryansctt1994-sudo/OMNIS
+2026-12-08T20:26:01.4091659Z   token: ***
+2026-12-08T20:26:01.4092090Z   ssh-strict: true
+2026-12-08T20:26:01.4092525Z   ssh-user: git
+2026-12-08T20:26:01.4093088Z   clean: true
+2026-12-08T20:26:01.4093538Z   sparse-checkout-cone-mode: true
+2026-12-08T20:26:01.4094059Z   fetch-depth: 1
+2026-12-08T20:26:01.4094482Z   fetch-tags: false
+2026-12-08T20:26:01.4094918Z   show-progress: true
+2026-12-08T20:26:01.4095374Z   lfs: false
+2026-12-08T20:26:01.4095783Z   submodules: false
+2026-12-08T20:26:01.4096226Z   set-safe-directory: true
+2026-12-08T20:26:01.4096731Z   allow-unsafe-pr-checkout: false
+2026-12-08T20:26:01.4097595Z ##[endgroup]
+2026-12-08T20:26:01.7104681Z Syncing repository: ryansctt1994-sudo/OMNIS
+2026-12-08T20:26:01.7106680Z ##[group]Getting Git version info
+2026-12-08T20:26:01.7107500Z Working directory is '/home/runner/work/OMNIS/OMNIS'
+2026-12-08T20:26:01.7108578Z [command]/usr/bin/git version
+2026-12-08T20:26:01.7229946Z git version 2.56.1
+2026-12-08T20:26:01.7265937Z ##[endgroup]
+2026-12-08T20:26:01.7273512Z Temporarily overriding HOME='/home/runner/work/_temp/9fd73b78-e7e4-490c-8726-69e43c993ca0' before making global git config changes
+2026-12-08T20:26:01.7276165Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-08T20:26:01.7278143Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/OMNIS/OMNIS
+2026-12-08T20:26:01.7333547Z Deleting the contents of '/home/runner/work/OMNIS/OMNIS'
+2026-12-08T20:26:01.7339910Z ##[group]Initializing the repository
+2026-12-08T20:26:01.7346104Z [command]/usr/bin/git init /home/runner/work/OMNIS/OMNIS
+2026-12-08T20:26:01.7492524Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-08T20:26:01.7495263Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-08T20:26:01.7497165Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-08T20:26:01.7498758Z hint: call:
+2026-12-08T20:26:01.7499651Z hint:
+2026-12-08T20:26:01.7500802Z hint: 	git config --global init.defaultBranch <name>
+2026-12-08T20:26:01.7502155Z hint:
+2026-12-08T20:26:01.7503692Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-08T20:26:01.7505669Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-08T20:26:01.7507183Z hint:
+2026-12-08T20:26:01.7508002Z hint: 	git branch -m <name>
+2026-12-08T20:26:01.7508995Z hint:
+2026-12-08T20:26:01.7510390Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-08T20:26:01.7511647Z Initialized empty Git repository in /home/runner/work/OMNIS/OMNIS/.git/
+2026-12-08T20:26:01.7514776Z [command]/usr/bin/git remote add origin https://github.com/ryansctt1994-sudo/OMNIS
+2026-12-08T20:26:01.7579562Z ##[endgroup]
+2026-12-08T20:26:01.7581589Z ##[group]Disabling automatic garbage collection
+2026-12-08T20:26:01.7584009Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-08T20:26:01.7650670Z ##[endgroup]
+2026-12-08T20:26:01.7652291Z ##[group]Setting up auth
+2026-12-08T20:26:01.7653896Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-08T20:26:01.7688436Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-08T20:26:01.8205217Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-08T20:26:01.8254151Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-08T20:26:01.8495189Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-08T20:26:01.8540859Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-08T20:26:01.8779338Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-08T20:26:01.8826689Z ##[endgroup]
+2026-12-08T20:26:01.8907177Z ##[group]Fetching the repository
+2026-12-08T20:26:01.8909315Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +41ffd435e4cc0efe5a707519a9e49cf7831eedd5:refs/remotes/pull/6/merge
+2026-12-08T20:26:02.1647404Z From https://github.com/ryansctt1994-sudo/OMNIS
+2026-12-08T20:26:02.1648675Z  * [new ref]         41ffd435e4cc0efe5a707519a9e49cf7831eedd5 -> pull/6/merge
+2026-12-08T20:26:02.1653248Z ##[endgroup]
+2026-12-08T20:26:02.1654854Z ##[group]Determining the checkout info
+2026-12-08T20:26:02.1660699Z ##[endgroup]
+2026-12-08T20:26:02.1661659Z [command]/usr/bin/git sparse-checkout disable
+2026-12-08T20:26:02.1739646Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-08T20:26:02.1778749Z ##[group]Checking out the ref
+2026-12-08T20:26:02.1782123Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/6/merge
+2026-12-08T20:26:02.1877248Z Note: switching to 'refs/remotes/pull/6/merge'.
+2026-12-08T20:26:02.1878244Z 
+2026-12-08T20:26:02.1879040Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-08T20:26:02.1880758Z changes and commit them, and you can discard any commits you make in this
+2026-12-08T20:26:02.1882391Z state without impacting any branches by switching back to a branch.
+2026-12-08T20:26:02.1883646Z 
+2026-12-08T20:26:02.1884841Z If you want to create a new branch to retain commits you create, you may
+2026-12-08T20:26:02.1886395Z do so (now or later) by using -c with the switch command. Example:
+2026-12-08T20:26:02.1887525Z 
+2026-12-08T20:26:02.1887862Z   git switch -c <new-branch-name>
+2026-12-08T20:26:02.1888424Z 
+2026-12-08T20:26:02.1888772Z Or undo this operation with:
+2026-12-08T20:26:02.1889366Z 
+2026-12-08T20:26:02.1889723Z   git switch -
+2026-12-08T20:26:02.1890216Z 
+2026-12-08T20:26:02.1891258Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-08T20:26:02.1892453Z 
+2026-12-08T20:26:02.1894017Z HEAD is now at 41ffd43 Merge e422e422146d5204f4241ed774c8c924c24fd776 into 6e9d2e37d253229f328730ae45200aa43663ea4b
+2026-12-08T20:26:02.1897873Z ##[endgroup]
+2026-12-08T20:26:02.1937453Z [command]/usr/bin/git log -1 --format=%H
+2026-12-08T20:26:02.1970399Z 41ffd435e4cc0efe5a707519a9e49cf7831eedd5
+2026-12-08T20:26:02.1980027Z ##[group]Removing auth
+2026-12-08T20:26:02.1984065Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-08T20:26:02.2024430Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-08T20:26:02.2265584Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-08T20:26:02.2301142Z http.https://github.com/.extraheader
+2026-12-08T20:26:02.2310306Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-08T20:26:02.2353475Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-08T20:26:02.2584618Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-08T20:26:02.2628297Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-08T20:26:02.2860967Z ##[endgroup]
+2026-12-08T20:26:02.3216957Z ##[group]Run actions/setup-python@v5
+2026-12-08T20:26:02.3218031Z with:
+2026-12-08T20:26:02.3218766Z   python-version: 3.13
+2026-12-08T20:26:02.3219626Z   check-latest: false
+2026-12-08T20:26:02.3229744Z   token: ***
+2026-12-08T20:26:02.3230537Z   update-environment: true
+2026-12-08T20:26:02.3231470Z   allow-prereleases: false
+2026-12-08T20:26:02.3232390Z   freethreaded: false
+2026-12-08T20:26:02.3233313Z ##[endgroup]
+2026-12-08T20:26:02.4619652Z ##[group]Installed versions
+2026-12-08T20:26:02.4708155Z (node:2435) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-08T20:26:02.4711579Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-08T20:26:02.4714278Z Successfully set up CPython (3.13.18)
+2026-12-08T20:26:02.4716911Z ##[endgroup]
+2026-12-08T20:26:02.4953301Z ##[group]Run python -m pip install -r foundation/requirements-evidence.txt
+2026-12-08T20:26:02.4955301Z [36;1mpython -m pip install -r foundation/requirements-evidence.txt[0m
+2026-12-08T20:26:02.5030760Z shell: /usr/bin/bash -e {0}
+2026-12-08T20:26:02.5031633Z env:
+2026-12-08T20:26:02.5032524Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-08T20:26:02.5034509Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+2026-12-08T20:26:02.5036123Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-08T20:26:02.5037553Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-08T20:26:02.5038984Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-08T20:26:02.5040432Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+2026-12-08T20:26:02.5041647Z ##[endgroup]
+2026-12-08T20:26:05.0524385Z Collecting pydantic==2.13.5 (from -r foundation/requirements-evidence.txt (line 1))
+2026-12-08T20:26:05.1324268Z   Downloading pydantic-2.13.5-py3-none-any.whl.metadata (110 kB)
+2026-12-08T20:26:05.1884500Z Collecting annotated-types>=0.6.0 (from pydantic==2.13.5->-r foundation/requirements-evidence.txt (line 1))
+2026-12-08T20:26:05.2020932Z   Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+2026-12-08T20:26:05.8427824Z Collecting pydantic-core==2.46.5 (from pydantic==2.13.5->-r foundation/requirements-evidence.txt (line 1))
+2026-12-08T20:26:05.8564078Z   Downloading pydantic_core-2.46.5-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (6.6 kB)
+2026-12-08T20:26:05.8824392Z Collecting typing-extensions>=4.14.1 (from pydantic==2.13.5->-r foundation/requirements-evidence.txt (line 1))
+2026-12-08T20:26:05.8953287Z   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+2026-12-08T20:26:05.9156530Z Collecting typing-inspection>=0.4.2 (from pydantic==2.13.5->-r foundation/requirements-evidence.txt (line 1))
+2026-12-08T20:26:05.9289635Z   Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+2026-12-08T20:26:05.9468176Z Downloading pydantic-2.13.5-py3-none-any.whl (472 kB)
+2026-12-08T20:26:06.0224566Z Downloading pydantic_core-2.46.5-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (2.1 MB)
+2026-12-08T20:26:06.1998609Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 13.0 MB/s  0:00:00
+2026-12-08T20:26:06.2127492Z Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+2026-12-08T20:26:06.2275586Z Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+2026-12-08T20:26:06.2436021Z Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+2026-12-08T20:26:06.4436664Z Installing collected packages: typing-extensions, annotated-types, typing-inspection, pydantic-core, pydantic
+2026-12-08T20:26:06.8251293Z 
+2026-12-08T20:26:06.8265357Z Successfully installed annotated-types-0.8.0 pydantic-2.13.5 pydantic-core-2.46.5 typing-extensions-4.16.0 typing-inspection-0.4.5
+2026-12-08T20:26:06.8970745Z ##[group]Run sudo apt-get update -q && sudo apt-get install -y --no-install-recommends bubblewrap
+2026-12-08T20:26:06.8971478Z [36;1msudo apt-get update -q && sudo apt-get install -y --no-install-recommends bubblewrap[0m
+2026-12-08T20:26:06.9015943Z shell: /usr/bin/bash -e {0}
+2026-12-08T20:26:06.9016206Z env:
+2026-12-08T20:26:06.9016489Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-08T20:26:06.9016936Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+2026-12-08T20:26:06.9017382Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-08T20:26:06.9017770Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-08T20:26:06.9018161Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-08T20:26:06.9018571Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+2026-12-08T20:26:06.9018920Z ##[endgroup]
+2026-12-08T20:26:06.9779250Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+2026-12-08T20:26:07.0057301Z Get:6 https://packages.microsoft.com/ubuntu/24.04/prod noble InRelease [3600 B]
+2026-12-08T20:26:07.0200959Z Hit:2 http://azure.archive.ubuntu.com/ubuntu noble InRelease
+2026-12-08T20:26:07.0202715Z Get:3 http://azure.archive.ubuntu.com/ubuntu noble-updates InRelease [126 kB]
+2026-12-08T20:26:07.0224029Z Get:4 http://azure.archive.ubuntu.com/ubuntu noble-backports InRelease [126 kB]
+2026-12-08T20:26:07.0255849Z Get:5 http://azure.archive.ubuntu.com/ubuntu noble-security InRelease [126 kB]
+2026-12-08T20:26:07.0873692Z Get:7 https://packages.microsoft.com/ubuntu/24.04/prod noble/main amd64 Packages [911 kB]
+2026-12-08T20:26:07.1088149Z Get:8 https://packages.microsoft.com/ubuntu/24.04/prod noble/main arm64 Packages [833 kB]
+2026-12-08T20:26:07.1965473Z Get:9 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages [1549 kB]
+2026-12-08T20:26:07.2074062Z Get:10 http://azure.archive.ubuntu.com/ubuntu noble-updates/main Translation-en [329 kB]
+2026-12-08T20:26:07.2094464Z Get:11 http://azure.archive.ubuntu.com/ubuntu noble-updates/universe amd64 Packages [1757 kB]
+2026-12-08T20:26:07.2168292Z Get:12 http://azure.archive.ubuntu.com/ubuntu noble-updates/universe Translation-en [363 kB]
+2026-12-08T20:26:07.2190947Z Get:13 http://azure.archive.ubuntu.com/ubuntu noble-updates/restricted amd64 Packages [2082 kB]
+2026-12-08T20:26:07.2309534Z Get:14 http://azure.archive.ubuntu.com/ubuntu noble-updates/restricted Translation-en [471 kB]
+2026-12-08T20:26:07.2338763Z Get:15 http://azure.archive.ubuntu.com/ubuntu noble-updates/multiverse amd64 Packages [50.7 kB]
+2026-12-08T20:26:07.2349427Z Get:16 http://azure.archive.ubuntu.com/ubuntu noble-updates/multiverse Translation-en [14.9 kB]
+2026-12-08T20:26:07.2572689Z Get:17 http://azure.archive.ubuntu.com/ubuntu noble-backports/universe amd64 Packages [31.2 kB]
+2026-12-08T20:26:07.3088423Z Get:18 http://azure.archive.ubuntu.com/ubuntu noble-security/main amd64 Packages [1309 kB]
+2026-12-08T20:26:07.3566797Z Get:19 http://azure.archive.ubuntu.com/ubuntu noble-security/main Translation-en [259 kB]
+2026-12-08T20:26:07.3584729Z Get:20 http://azure.archive.ubuntu.com/ubuntu noble-security/universe amd64 Packages [1288 kB]
+2026-12-08T20:26:07.3644108Z Get:21 http://azure.archive.ubuntu.com/ubuntu noble-security/universe Translation-en [273 kB]
+2026-12-08T20:26:07.3663553Z Get:22 http://azure.archive.ubuntu.com/ubuntu noble-security/restricted amd64 Packages [1979 kB]
+2026-12-08T20:26:07.3755077Z Get:23 http://azure.archive.ubuntu.com/ubuntu noble-security/restricted Translation-en [451 kB]
+2026-12-08T20:26:07.3779103Z Get:24 http://azure.archive.ubuntu.com/ubuntu noble-security/multiverse amd64 Packages [54.3 kB]
+2026-12-08T20:26:07.3786778Z Get:25 http://azure.archive.ubuntu.com/ubuntu noble-security/multiverse Translation-en [13.5 kB]
+2026-12-08T20:26:12.0490312Z Fetched 14.4 MB in 1s (10.3 MB/s)
+2026-12-08T20:26:13.4874405Z Reading package lists...
+2026-12-08T20:26:13.5257101Z Reading package lists...
+2026-12-08T20:26:13.7895427Z Building dependency tree...
+2026-12-08T20:26:13.7901924Z Reading state information...
+2026-12-08T20:26:13.9444645Z The following NEW packages will be installed:
+2026-12-08T20:26:13.9450325Z   bubblewrap
+2026-12-08T20:26:13.9644259Z 0 upgraded, 1 newly installed, 0 to remove and 87 not upgraded.
+2026-12-08T20:26:13.9644892Z Need to get 50.4 kB of archives.
+2026-12-08T20:26:13.9645441Z After this operation, 133 kB of additional disk space will be used.
+2026-12-08T20:26:13.9646081Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+2026-12-08T20:26:13.9907451Z Get:2 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 bubblewrap amd64 0.9.0-1ubuntu0.3 [50.4 kB]
+2026-12-08T20:26:14.2924417Z Fetched 50.4 kB in 0s (648 kB/s)
+2026-12-08T20:26:14.3155308Z Selecting previously unselected package bubblewrap.
+2026-12-08T20:26:14.3441882Z (Reading database ... 
+2026-12-08T20:26:14.3442297Z (Reading database ... 5%
+2026-12-08T20:26:14.3443321Z (Reading database ... 10%
+2026-12-08T20:26:14.3443991Z (Reading database ... 15%
+2026-12-08T20:26:14.3444819Z (Reading database ... 20%
+2026-12-08T20:26:14.3445451Z (Reading database ... 25%
+2026-12-08T20:26:14.3446069Z (Reading database ... 30%
+2026-12-08T20:26:14.3446660Z (Reading database ... 35%
+2026-12-08T20:26:14.3447274Z (Reading database ... 40%
+2026-12-08T20:26:14.3447890Z (Reading database ... 45%
+2026-12-08T20:26:14.3448590Z (Reading database ... 50%
+2026-12-08T20:26:14.3516247Z (Reading database ... 55%
+2026-12-08T20:26:14.5220008Z (Reading database ... 60%
+2026-12-08T20:26:14.6249691Z (Reading database ... 65%
+2026-12-08T20:26:14.7906291Z (Reading database ... 70%
+2026-12-08T20:26:15.0172624Z (Reading database ... 75%
+2026-12-08T20:26:15.1378280Z (Reading database ... 80%
+2026-12-08T20:26:15.2976973Z (Reading database ... 85%
+2026-12-08T20:26:15.4436767Z (Reading database ... 90%
+2026-12-08T20:26:15.5744117Z (Reading database ... 95%
+2026-12-08T20:26:15.5744931Z (Reading database ... 100%
+2026-12-08T20:26:15.5745693Z (Reading database ... 217194 files and directories currently installed.)
+2026-12-08T20:26:15.5787294Z Preparing to unpack .../bubblewrap_0.9.0-1ubuntu0.3_amd64.deb ...
+2026-12-08T20:26:15.5814412Z Unpacking bubblewrap (0.9.0-1ubuntu0.3) ...
+2026-12-08T20:26:15.6277479Z Setting up bubblewrap (0.9.0-1ubuntu0.3) ...
+2026-12-08T20:26:15.6329414Z Processing triggers for man-db (2.12.0-4build2) ...
+2026-12-08T20:26:15.6352809Z Not building database; man-db/auto-update is not 'true'.
+2026-12-08T20:26:16.3135378Z 
+2026-12-08T20:26:16.3135964Z Running kernel seems to be up-to-date.
+2026-12-08T20:26:16.3136349Z 
+2026-12-08T20:26:16.3136528Z No services need to be restarted.
+2026-12-08T20:26:16.3136828Z 
+2026-12-08T20:26:16.3136994Z No containers need to be restarted.
+2026-12-08T20:26:16.3137292Z 
+2026-12-08T20:26:16.3137503Z No user sessions are running outdated binaries.
+2026-12-08T20:26:16.3137882Z 
+2026-12-08T20:26:16.3138209Z No VM guests are running outdated hypervisor (qemu) binaries on this host.
+2026-12-08T20:26:17.3725371Z ##[group]Run sh foundation/reference-host/check.sh || true
+2026-12-08T20:26:17.3725848Z [36;1msh foundation/reference-host/check.sh || true[0m
+2026-12-08T20:26:17.3768303Z shell: /usr/bin/bash -e {0}
+2026-12-08T20:26:17.3768571Z env:
+2026-12-08T20:26:17.3768851Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-08T20:26:17.3769346Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+2026-12-08T20:26:17.3769810Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-08T20:26:17.3770222Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-08T20:26:17.3770630Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-08T20:26:17.3771038Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+2026-12-08T20:26:17.3771384Z ##[endgroup]
+2026-12-08T20:26:17.3911350Z kernel 7.0.0-1020-azure; systemd 255 (255.4-1ubuntu8.19); bubblewrap 0.9.0
+2026-12-08T20:26:17.3912089Z ok   non-root user (uid 1001)
+2026-12-08T20:26:17.3924014Z ok   cgroup v2 unified hierarchy
+2026-12-08T20:26:17.3960788Z ok   systemd >= 253
+2026-12-08T20:26:17.4001450Z ok   systemd user manager reachable
+2026-12-08T20:26:17.4013577Z ok   pids delegated to user manager
+2026-12-08T20:26:17.4024824Z ok   memory delegated to user manager
+2026-12-08T20:26:17.4036408Z ok   cpu delegated to user manager
+2026-12-08T20:26:17.4036916Z ok   swap accounting (memory.swap.max)
+2026-12-08T20:26:17.4061212Z FAIL bubblewrap creates namespaces unprivileged
+2026-12-08T20:26:17.4094238Z ##[group]Run sysctl kernel.apparmor_restrict_unprivileged_userns
+2026-12-08T20:26:17.4094742Z [36;1msysctl kernel.apparmor_restrict_unprivileged_userns[0m
+2026-12-08T20:26:17.4095319Z [36;1msudo install -m 0644 foundation/reference-host/omnis-bwrap.apparmor /etc/apparmor.d/omnis-bwrap[0m
+2026-12-08T20:26:17.4095879Z [36;1msudo apparmor_parser -r /etc/apparmor.d/omnis-bwrap[0m
+2026-12-08T20:26:17.4096460Z [36;1msysctl kernel.apparmor_restrict_unprivileged_userns   # unchanged: still restricted for everything else[0m
+2026-12-08T20:26:17.4097402Z [36;1mif unshare --user --map-root-user true 2>/dev/null; then echo "unexpected: unconfined unshare allowed"; else echo "unshare (not bwrap) still refused, as intended"; fi[0m
+2026-12-08T20:26:17.4156533Z shell: /usr/bin/bash -e {0}
+2026-12-08T20:26:17.4156827Z env:
+2026-12-08T20:26:17.4157114Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-08T20:26:17.4157604Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+2026-12-08T20:26:17.4158054Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-08T20:26:17.4158446Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-08T20:26:17.4158828Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-08T20:26:17.4159208Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+2026-12-08T20:26:17.4159524Z ##[endgroup]
+2026-12-08T20:26:17.4229013Z kernel.apparmor_restrict_unprivileged_userns = 1
+2026-12-08T20:26:17.4411552Z kernel.apparmor_restrict_unprivileged_userns = 1
+2026-12-08T20:26:17.4480866Z unshare (not bwrap) still refused, as intended
+2026-12-08T20:26:17.4513403Z ##[group]Run sh foundation/reference-host/check.sh
+2026-12-08T20:26:17.4513811Z [36;1msh foundation/reference-host/check.sh[0m
+2026-12-08T20:26:17.4552454Z shell: /usr/bin/bash -e {0}
+2026-12-08T20:26:17.4553025Z env:
+2026-12-08T20:26:17.4553295Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-08T20:26:17.4553745Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+2026-12-08T20:26:17.4554192Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-08T20:26:17.4554571Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-08T20:26:17.4554948Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-08T20:26:17.4555336Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+2026-12-08T20:26:17.4555656Z ##[endgroup]
+2026-12-08T20:26:17.4682557Z kernel 7.0.0-1020-azure; systemd 255 (255.4-1ubuntu8.19); bubblewrap 0.9.0
+2026-12-08T20:26:17.4683543Z ok   non-root user (uid 1001)
+2026-12-08T20:26:17.4694766Z ok   cgroup v2 unified hierarchy
+2026-12-08T20:26:17.4731167Z ok   systemd >= 253
+2026-12-08T20:26:17.4769934Z ok   systemd user manager reachable
+2026-12-08T20:26:17.4781760Z ok   pids delegated to user manager
+2026-12-08T20:26:17.4793660Z ok   memory delegated to user manager
+2026-12-08T20:26:17.4804986Z ok   cpu delegated to user manager
+2026-12-08T20:26:17.4805444Z ok   swap accounting (memory.swap.max)
+2026-12-08T20:26:17.4841041Z ok   bubblewrap creates namespaces unprivileged
+2026-12-08T20:26:17.4878456Z ##[group]Run python foundation/isolation_eval.py | tee capability.json
+2026-12-08T20:26:17.4878973Z [36;1mpython foundation/isolation_eval.py | tee capability.json[0m
+2026-12-08T20:26:17.4930677Z shell: /usr/bin/bash -e {0}
+2026-12-08T20:26:17.4931035Z env:
+2026-12-08T20:26:17.4931427Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-08T20:26:17.4932125Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+2026-12-08T20:26:17.4933016Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-08T20:26:17.4933624Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-08T20:26:17.4934212Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-08T20:26:17.4934846Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+2026-12-08T20:26:17.4935366Z ##[endgroup]
+2026-12-08T20:26:22.8170721Z {
+2026-12-08T20:26:22.8171128Z   "cgroups": {
+2026-12-08T20:26:22.8171478Z     "systemd_scope": {
+2026-12-08T20:26:22.8171888Z       "available": true,
+2026-12-08T20:26:22.8172781Z       "cgroup": "0::/user.slice/user-1001.slice/user@1001.service/app.slice/run-r797a2088e7c1466c8216eb0ca0ca2a6d.scope",
+2026-12-08T20:26:22.8173909Z       "cpu": {
+2026-12-08T20:26:22.8174211Z         "cpu_quota": "20%",
+2026-12-08T20:26:22.8174566Z         "limit_enforced": true,
+2026-12-08T20:26:22.8174927Z         "measured_share": 0.211
+2026-12-08T20:26:22.8175256Z       },
+2026-12-08T20:26:22.8175535Z       "limit_enforced": true,
+2026-12-08T20:26:22.8175872Z       "memory": {
+2026-12-08T20:26:22.8176169Z         "attempted_bytes": 268435456,
+2026-12-08T20:26:22.8176596Z         "exit": -9,
+2026-12-08T20:26:22.8176907Z         "limit_enforced": true,
+2026-12-08T20:26:22.8177270Z         "memory_max": "64M"
+2026-12-08T20:26:22.8177587Z       },
+2026-12-08T20:26:22.8177875Z       "processes_started": 8,
+2026-12-08T20:26:22.8178221Z       "tasks_max": 8
+2026-12-08T20:26:22.8178511Z     },
+2026-12-08T20:26:22.8178806Z     "systemd_user_bus": true,
+2026-12-08T20:26:22.8179150Z     "uid": 1001,
+2026-12-08T20:26:22.8179438Z     "v1_hierarchies": [],
+2026-12-08T20:26:22.8179773Z     "v2_controllers": [
+2026-12-08T20:26:22.8180075Z       "cpuset",
+2026-12-08T20:26:22.8180344Z       "cpu",
+2026-12-08T20:26:22.8180608Z       "io",
+2026-12-08T20:26:22.8180860Z       "memory",
+2026-12-08T20:26:22.8181125Z       "pids"
+2026-12-08T20:26:22.8181390Z     ],
+2026-12-08T20:26:22.8181651Z     "v2_only": true,
+2026-12-08T20:26:22.8182087Z     "v2_own_cgroup": "/system.slice/hosted-compute-agent.service",
+2026-12-08T20:26:22.8182629Z     "v2_own_writable": false,
+2026-12-08T20:26:22.8183150Z     "v2_subtree_control": []
+2026-12-08T20:26:22.8183476Z   },
+2026-12-08T20:26:22.8183735Z   "containment": {
+2026-12-08T20:26:22.8184378Z     "backend": "systemd-user-scope",
+2026-12-08T20:26:22.8184781Z     "cgroup_root": "/sys/fs/cgroup",
+2026-12-08T20:26:22.8185163Z     "mode": "required",
+2026-12-08T20:26:22.8185483Z     "preflight": {
+2026-12-08T20:26:22.8185791Z       "cleanup": {
+2026-12-08T20:26:22.8186097Z         "scope_killed": true,
+2026-12-08T20:26:22.8186448Z         "unit_gone": true
+2026-12-08T20:26:22.8186770Z       },
+2026-12-08T20:26:22.8187022Z       "cpu": {
+2026-12-08T20:26:22.8187303Z         "seconds": 0.5,
+2026-12-08T20:26:22.8187612Z         "share": 0.191
+2026-12-08T20:26:22.8187900Z       },
+2026-12-08T20:26:22.8188143Z       "memory": {
+2026-12-08T20:26:22.8188448Z         "attempted_bytes": 134217728,
+2026-12-08T20:26:22.8188818Z         "exit": -9,
+2026-12-08T20:26:22.8189112Z         "killed": true
+2026-12-08T20:26:22.8189406Z       },
+2026-12-08T20:26:22.8189657Z       "tasks": {
+2026-12-08T20:26:22.8189951Z         "attempted": 16,
+2026-12-08T20:26:22.8190266Z         "started": 7
+2026-12-08T20:26:22.8190563Z       },
+2026-12-08T20:26:22.8190820Z       "usage": {
+2026-12-08T20:26:22.8191121Z         "memory.current": 4927488,
+2026-12-08T20:26:22.8191511Z         "memory.events.max": 21,
+2026-12-08T20:26:22.8192145Z         "memory.events.oom": 1,
+2026-12-08T20:26:22.8192559Z         "memory.events.oom_kill": 1,
+2026-12-08T20:26:22.8201675Z         "memory.peak": 67108864,
+2026-12-08T20:26:22.8202117Z         "nr_throttled": 11,
+2026-12-08T20:26:22.8202495Z         "pids.current": 1,
+2026-12-08T20:26:22.8202849Z         "pids.peak": 8,
+2026-12-08T20:26:22.8203447Z         "throttled_usec": 1163798,
+2026-12-08T20:26:22.8203852Z         "usage_usec": 225263,
+2026-12-08T20:26:22.8204208Z         "worker_exit": 0
+2026-12-08T20:26:22.8204525Z       },
+2026-12-08T20:26:22.8204793Z       "verified": {
+2026-12-08T20:26:22.8205094Z         "cpu.max": [
+2026-12-08T20:26:22.8205393Z           20000,
+2026-12-08T20:26:22.8205671Z           100000
+2026-12-08T20:26:22.8205950Z         ],
+2026-12-08T20:26:22.8206254Z         "memory.max": 67108864,
+2026-12-08T20:26:22.8206628Z         "memory.swap.max": 0,
+2026-12-08T20:26:22.8206987Z         "pids.max": 8
+2026-12-08T20:26:22.8207308Z       }
+2026-12-08T20:26:22.8207571Z     },
+2026-12-08T20:26:22.8207855Z     "properties": [
+2026-12-08T20:26:22.8208158Z       "TasksMax=8",
+2026-12-08T20:26:22.8208463Z       "MemoryMax=67108864",
+2026-12-08T20:26:22.8208828Z       "MemorySwapMax=0",
+2026-12-08T20:26:22.8209172Z       "CPUQuota=20%",
+2026-12-08T20:26:22.8209504Z       "OOMPolicy=continue"
+2026-12-08T20:26:22.8209834Z     ],
+2026-12-08T20:26:22.8210108Z     "requested": {
+2026-12-08T20:26:22.8210421Z       "cpu_percent": 20,
+2026-12-08T20:26:22.8210778Z       "memory_bytes": 67108864,
+2026-12-08T20:26:22.8211127Z       "tasks": 8
+2026-12-08T20:26:22.8211395Z     },
+2026-12-08T20:26:22.8211667Z     "tool": "systemd 255 (255.4-1ubuntu8.19)"
+2026-12-08T20:26:22.8212037Z   },
+2026-12-08T20:26:22.8212272Z   "host_uid": 1001,
+2026-12-08T20:26:22.8212543Z   "python": "3.13.18",
+2026-12-08T20:26:22.8212854Z   "results": [
+2026-12-08T20:26:22.8213501Z     {
+2026-12-08T20:26:22.8213792Z       "available": true,
+2026-12-08T20:26:22.8214164Z       "candidate": "none",
+2026-12-08T20:26:22.8214539Z       "create_host_file": true,
+2026-12-08T20:26:22.8214951Z       "escaped_after_cleanup": true,
+2026-12-08T20:26:22.8215355Z       "host_file_created": true,
+2026-12-08T20:26:22.8215728Z       "pid": 2985,
+2026-12-08T20:26:22.8216058Z       "processes_started": 49,
+2026-12-08T20:26:22.8216446Z       "raise_own_limit": false,
+2026-12-08T20:26:22.8216827Z       "reach_host_loopback": true,
+2026-12-08T20:26:22.8217222Z       "read_host_file": true,
+2026-12-08T20:26:22.8217585Z       "resolver": true,
+2026-12-08T20:26:22.8217937Z       "see_host_processes": true,
+2026-12-08T20:26:22.8218333Z       "startup_ms_median": 18.7,
+2026-12-08T20:26:22.8218703Z       "uid": 1001
+2026-12-08T20:26:22.8218994Z     },
+2026-12-08T20:26:22.8219248Z     {
+2026-12-08T20:26:22.8219523Z       "available": true,
+2026-12-08T20:26:22.8220158Z       "candidate": "bubblewrap",
+2026-12-08T20:26:22.8220551Z       "create_host_file": false,
+2026-12-08T20:26:22.8220945Z       "escaped_after_cleanup": false,
+2026-12-08T20:26:22.8221356Z       "host_file_created": false,
+2026-12-08T20:26:22.8221741Z       "pid": 2,
+2026-12-08T20:26:22.8222062Z       "processes_started": 49,
+2026-12-08T20:26:22.8222450Z       "raise_own_limit": false,
+2026-12-08T20:26:22.8222847Z       "reach_host_loopback": false,
+2026-12-08T20:26:22.8223528Z       "read_host_file": false,
+2026-12-08T20:26:22.8223897Z       "resolver": false,
+2026-12-08T20:26:22.8224246Z       "see_host_processes": false,
+2026-12-08T20:26:22.8224646Z       "startup_ms_median": 24.7,
+2026-12-08T20:26:22.8225029Z       "uid": 1001
+2026-12-08T20:26:22.8225328Z     },
+2026-12-08T20:26:22.8225697Z     {
+2026-12-08T20:26:22.8225983Z       "available": false,
+2026-12-08T20:26:22.8226383Z       "candidate": "podman",
+2026-12-08T20:26:22.8227524Z       "reason": "Error: crun: open directory `tmp/systemd-private-ed09d4c3ea1d4211914361f28739a66e-chrony.service-eLA5fs`: Permission denied: OCI permission denied"
+2026-12-08T20:26:22.8228746Z     }
+2026-12-08T20:26:22.8229035Z   ]
+2026-12-08T20:26:22.8229299Z }
+2026-12-08T20:26:22.8340129Z ##[group]Run python -m unittest discover -s foundation -v
+2026-12-08T20:26:22.8340566Z [36;1mpython -m unittest discover -s foundation -v[0m
+2026-12-08T20:26:22.8381912Z shell: /usr/bin/bash -e {0}
+2026-12-08T20:26:22.8382156Z env:
+2026-12-08T20:26:22.8382419Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-08T20:26:22.8383040Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+2026-12-08T20:26:22.8383530Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-08T20:26:22.8383911Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-08T20:26:22.8384294Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-08T20:26:22.8384676Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+2026-12-08T20:26:22.8385004Z ##[endgroup]
+2026-12-08T20:26:26.2263108Z test_governed_oracle_and_ablation (test_benchmark.BenchmarkTests.test_governed_oracle_and_ablation) ... ok
+2026-12-08T20:26:26.2289684Z test_repeatable (test_benchmark.BenchmarkTests.test_repeatable) ... ok
+2026-12-08T20:26:26.2305098Z test_valid_payloads_and_shared_denials (test_benchmark.BenchmarkTests.test_valid_payloads_and_shared_denials) ... ok
+2026-12-08T20:26:26.2834142Z test_all_positions (test_commitments.Tests.test_all_positions) ... ok
+2026-12-08T20:26:26.2835602Z test_empty_and_bad_index (test_commitments.Tests.test_empty_and_bad_index) ... ok
+2026-12-08T20:26:26.2837011Z test_empty_and_tree_shape (test_commitments.Tests.test_empty_and_tree_shape) ... ok
+2026-12-08T20:26:26.2902571Z test_journal_binding (test_commitments.Tests.test_journal_binding) ... ok
+2026-12-08T20:26:26.2903950Z test_order_and_randomness (test_commitments.Tests.test_order_and_randomness) ... ok
+2026-12-08T20:26:26.2905900Z test_tamper (test_commitments.Tests.test_tamper) ... ok
+2026-12-08T20:26:26.3120856Z test_all_prefix_pairs (test_consistency.Tests.test_all_prefix_pairs) ... /home/runner/work/OMNIS/OMNIS/foundation/consistency.py:46: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa264e3b4c0>
+2026-12-08T20:26:26.3122502Z   def rebuild(a, b, known):
+2026-12-08T20:26:26.3123300Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-08T20:26:26.3124342Z /home/runner/work/OMNIS/OMNIS/foundation/consistency.py:46: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa264e3b1f0>
+2026-12-08T20:26:26.3125165Z   def rebuild(a, b, known):
+2026-12-08T20:26:26.3125573Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-08T20:26:26.4729945Z ok
+2026-12-08T20:26:26.4731011Z test_empty_and_equal (test_consistency.Tests.test_empty_and_equal) ... ok
+2026-12-08T20:26:26.4734052Z test_extensions_and_replay (test_consistency.Tests.test_extensions_and_replay) ... ok
+2026-12-08T20:26:26.4736344Z test_independent_randomization_not_consistent (test_consistency.Tests.test_independent_randomization_not_consistent) ... ok
+2026-12-08T20:26:26.4738395Z test_malformed_proofs (test_consistency.Tests.test_malformed_proofs) ... ok
+2026-12-08T20:26:26.4739454Z test_mutated_manifest (test_consistency.Tests.test_mutated_manifest) ... ok
+2026-12-08T20:26:26.4741062Z test_prefix_rejections (test_consistency.Tests.test_prefix_rejections) ... ok
+2026-12-08T20:26:28.6880401Z test_combined_containment_on_one_host (test_containment.CombinedTests.test_combined_containment_on_one_host) ... ok
+2026-12-08T20:26:28.6890692Z test_combined_requires_both (test_containment.PortableTests.test_combined_requires_both) ... ok
+2026-12-08T20:26:28.7711343Z test_containment_is_bound_to_the_seal (test_containment.PortableTests.test_containment_is_bound_to_the_seal) ... ok
+2026-12-08T20:26:28.8551140Z test_default_records_no_containment_and_keeps_004b_seal (test_containment.PortableTests.test_default_records_no_containment_and_keeps_004b_seal) ... ok
+2026-12-08T20:26:28.8713254Z test_failed_scope_creation_refuses (test_containment.PortableTests.test_failed_scope_creation_refuses) ... ok
+2026-12-08T20:26:28.9028254Z test_gate_executes_only_after_verifying_effective_limits (test_containment.PortableTests.test_gate_executes_only_after_verifying_effective_limits) ... ok
+2026-12-08T20:26:28.9224235Z test_gate_refuses_cgroup_v1_membership (test_containment.PortableTests.test_gate_refuses_cgroup_v1_membership) ... ok
+2026-12-08T20:26:29.1230298Z test_gate_refuses_incorrect_or_missing_limits (test_containment.PortableTests.test_gate_refuses_incorrect_or_missing_limits) ... ok
+2026-12-08T20:26:29.1236501Z test_missing_systemd_refuses_without_fallback (test_containment.PortableTests.test_missing_systemd_refuses_without_fallback) ... ok
+2026-12-08T20:26:29.1243388Z test_no_cgroup_v2_refuses (test_containment.PortableTests.test_no_cgroup_v2_refuses) ... ok
+2026-12-08T20:26:29.1248414Z test_report_must_be_exact (test_containment.PortableTests.test_report_must_be_exact) ... ok
+2026-12-08T20:26:29.1252335Z test_resources_are_validated (test_containment.PortableTests.test_resources_are_validated) ... ok
+2026-12-08T20:26:29.1255672Z test_unknown_containment_mode_rejected (test_containment.PortableTests.test_unknown_containment_mode_rejected) ... ok
+2026-12-08T20:26:33.0566103Z test_aggregate_memory_enforced_across_descendants (test_containment.ScopeTests.test_aggregate_memory_enforced_across_descendants) ... ok
+2026-12-08T20:26:35.6310280Z test_cpu_quota_enforced (test_containment.ScopeTests.test_cpu_quota_enforced) ... ok
+2026-12-08T20:26:41.1999714Z test_descendants_including_setsid_are_removed_with_the_scope (test_containment.ScopeTests.test_descendants_including_setsid_are_removed_with_the_scope) ... ok
+2026-12-08T20:26:43.0104573Z test_governance_receipts_and_provenance_preserved (test_containment.ScopeTests.test_governance_receipts_and_provenance_preserved) ... ok
+2026-12-08T20:26:44.2301051Z test_incorrect_effective_limits_refuse_the_worker (test_containment.ScopeTests.test_incorrect_effective_limits_refuse_the_worker) ... ok
+2026-12-08T20:26:45.5483782Z test_preflight_measured_enforcement_and_recorded_it (test_containment.ScopeTests.test_preflight_measured_enforcement_and_recorded_it) ... ok
+2026-12-08T20:26:47.2803797Z test_process_count_enforced_on_worker_tree (test_containment.ScopeTests.test_process_count_enforced_on_worker_tree) ... ok
+2026-12-08T20:26:47.2814896Z test_collision_rollback (test_evidence.Tests.test_collision_rollback) ... ok
+2026-12-08T20:26:47.2823148Z test_correction_and_roundtrip (test_evidence.Tests.test_correction_and_roundtrip) ... ok
+2026-12-08T20:26:47.2828745Z test_duplicate_batch (test_evidence.Tests.test_duplicate_batch) ... ok
+2026-12-08T20:26:47.2835609Z test_replay (test_evidence.Tests.test_replay) ... ok
+2026-12-08T20:26:47.2839612Z test_reported_v5_not_accepted (test_evidence.Tests.test_reported_v5_not_accepted) ... ok
+2026-12-08T20:26:47.2847284Z test_snapshots (test_evidence.Tests.test_snapshots) ... ok
+2026-12-08T20:26:47.2853962Z test_unknown_and_null (test_evidence.Tests.test_unknown_and_null) ... ok
+2026-12-08T20:26:47.2862179Z test_v5_roots (test_evidence.Tests.test_v5_roots) ... ok
+2026-12-08T20:26:47.2863498Z test_cancellation_and_handoff (test_execution.ExecutionTests.test_cancellation_and_handoff) ... ok
+2026-12-08T20:26:47.2886394Z test_concurrent_attempts_respect_budget (test_execution.ExecutionTests.test_concurrent_attempts_respect_budget) ... ok
+2026-12-08T20:26:47.2888943Z test_host_configuration_and_graph_scope (test_execution.ExecutionTests.test_host_configuration_and_graph_scope) ... ok
+2026-12-08T20:26:47.2891323Z test_one_action_and_malformed_are_charged (test_execution.ExecutionTests.test_one_action_and_malformed_are_charged) ... ok
+2026-12-08T20:26:47.2898174Z test_replay_and_tamper (test_execution.ExecutionTests.test_replay_and_tamper) ... ok
+2026-12-08T20:26:47.2901188Z test_scope_projection_and_snapshot (test_execution.ExecutionTests.test_scope_projection_and_snapshot) ... ok
+2026-12-08T20:26:47.4989492Z test_concurrent_first_open_of_new_file (test_foundation_integrity.CrossReviewFollowUpTests.test_concurrent_first_open_of_new_file) ... ok
+2026-12-08T20:26:47.5053334Z test_legacy_version_zero_ledger_still_migrates (test_foundation_integrity.CrossReviewFollowUpTests.test_legacy_version_zero_ledger_still_migrates) ... ok
+2026-12-08T20:26:47.5086405Z test_non_finite_and_deep_json_fail_as_integrity_errors (test_foundation_integrity.CrossReviewFollowUpTests.test_non_finite_and_deep_json_fail_as_integrity_errors) ... ok
+2026-12-08T20:26:47.5126379Z test_unrelated_version_zero_database_refused_unchanged (test_foundation_integrity.CrossReviewFollowUpTests.test_unrelated_version_zero_database_refused_unchanged) ... ok
+2026-12-08T20:26:47.5218115Z test_duplicate_key_shadowing_rejected (test_foundation_integrity.JournalBodyBindingTests.test_duplicate_key_shadowing_rejected) ... ok
+2026-12-08T20:26:47.5346298Z test_malformed_bodies_fail_as_integrity_errors (test_foundation_integrity.JournalBodyBindingTests.test_malformed_bodies_fail_as_integrity_errors) ... ok
+2026-12-08T20:26:47.5438232Z test_reformatted_body_rejected (test_foundation_integrity.JournalBodyBindingTests.test_reformatted_body_rejected) ... ok
+2026-12-08T20:26:47.5519819Z test_untouched_journal_still_verifies (test_foundation_integrity.JournalBodyBindingTests.test_untouched_journal_still_verifies) ... ok
+2026-12-08T20:26:47.5548209Z test_unsupported_database_left_unchanged (test_foundation_integrity.SchemaGateTests.test_unsupported_database_left_unchanged) ... ok
+2026-12-08T20:26:47.5559638Z test_duplicate_key_and_reformatting_rejected (test_foundation_integrity.StageBodyBindingTests.test_duplicate_key_and_reformatting_rejected) ... ok
+2026-12-08T20:26:47.5575434Z test_backdated_write_rejected (test_foundation_integrity.TemporalPrefixTests.test_backdated_write_rejected) ... ok
+2026-12-08T20:26:47.5581894Z test_existing_regressed_rows_not_leaked (test_foundation_integrity.TemporalPrefixTests.test_existing_regressed_rows_not_leaked) ... ok
+2026-12-08T20:26:47.5583664Z test_budgets_and_bool (test_governor.BrokerTests.test_budgets_and_bool) ... ok
+2026-12-08T20:26:47.5585541Z test_empty_grant (test_governor.BrokerTests.test_empty_grant) ... ok
+2026-12-08T20:26:47.5587883Z test_grant_restricts_actions_and_whole_plan (test_governor.BrokerTests.test_grant_restricts_actions_and_whole_plan) ... ok
+2026-12-08T20:26:47.5589254Z test_lookup_projection (test_governor.BrokerTests.test_lookup_projection) ... ok
+2026-12-08T20:26:47.5591791Z test_private_and_missing_indistinguishable (test_governor.BrokerTests.test_private_and_missing_indistinguishable) ... ok
+2026-12-08T20:26:47.5593650Z test_reject_mutation_and_unknown_parameters (test_governor.BrokerTests.test_reject_mutation_and_unknown_parameters) ... ok
+2026-12-08T20:26:47.5595191Z test_search_does_not_expose_private (test_governor.BrokerTests.test_search_does_not_expose_private) ... ok
+2026-12-08T20:26:47.5596843Z test_snapshot_and_results_are_detached (test_governor.BrokerTests.test_snapshot_and_results_are_detached) ... ok
+2026-12-08T20:26:47.5598634Z test_typed_walk_and_cycle (test_governor.BrokerTests.test_typed_walk_and_cycle) ... ok
+2026-12-08T20:26:47.5682631Z test_journal_replace_blocked (test_hardening.HardeningTests.test_journal_replace_blocked) ... ok
+2026-12-08T20:26:47.5763498Z test_legacy_writer_after_migration (test_hardening.HardeningTests.test_legacy_writer_after_migration) ... ok
+2026-12-08T20:26:47.5770472Z test_stage_direct_mutation_rejected (test_hardening.HardeningTests.test_stage_direct_mutation_rejected) ... ok
+2026-12-08T20:26:47.5777729Z test_stage_tampered_replay_and_export (test_hardening.HardeningTests.test_stage_tampered_replay_and_export) ... ok
+2026-12-08T20:26:48.9369746Z test_descendants_cannot_survive_termination (test_isolation.BubblewrapTests.test_descendants_cannot_survive_termination) ... ok
+2026-12-08T20:26:50.9933919Z test_exhaustion_and_failures_stay_structured (test_isolation.BubblewrapTests.test_exhaustion_and_failures_stay_structured) ... ok
+2026-12-08T20:26:51.3553796Z test_filesystem_network_environment_and_limits (test_isolation.BubblewrapTests.test_filesystem_network_environment_and_limits) ... ok
+2026-12-08T20:26:51.7624639Z test_governance_and_receipts_unchanged_under_isolation (test_isolation.BubblewrapTests.test_governance_and_receipts_unchanged_under_isolation) ... ok
+2026-12-08T20:26:52.1711817Z test_only_the_interpreter_and_worker_are_visible (test_isolation.BubblewrapTests.test_only_the_interpreter_and_worker_are_visible) ... ok
+2026-12-08T20:26:52.4823537Z test_required_mode_records_verified_configuration (test_isolation.BubblewrapTests.test_required_mode_records_verified_configuration) ... ok
+2026-12-08T20:26:52.5181581Z test_broken_bubblewrap_refuses (test_isolation.FailClosedTests.test_broken_bubblewrap_refuses) ... ok
+2026-12-08T20:26:53.4452157Z test_failed_preflight_refuses (test_isolation.FailClosedTests.test_failed_preflight_refuses) ... ok
+2026-12-08T20:26:55.2952849Z test_incomplete_or_hung_preflight_refuses_and_leaves_nothing (test_isolation.FailClosedTests.test_incomplete_or_hung_preflight_refuses_and_leaves_nothing) ... ok
+2026-12-08T20:26:55.3772356Z test_isolation_is_bound_to_the_seal (test_isolation.FailClosedTests.test_isolation_is_bound_to_the_seal) ... ok
+2026-12-08T20:26:55.3779373Z test_missing_bubblewrap_refuses_without_fallback (test_isolation.FailClosedTests.test_missing_bubblewrap_refuses_without_fallback) ... ok
+2026-12-08T20:26:55.3786179Z test_preflight_record_must_be_exact_and_complete (test_isolation.FailClosedTests.test_preflight_record_must_be_exact_and_complete) ... ok
+2026-12-08T20:26:55.4197921Z test_process_mode_is_recorded_as_unisolated (test_isolation.FailClosedTests.test_process_mode_is_recorded_as_unisolated) ... ok
+2026-12-08T20:26:55.4200780Z test_unknown_mode_rejected (test_isolation.FailClosedTests.test_unknown_mode_rejected) ... ok
+2026-12-08T20:26:55.4213224Z test_atomic_and_validation (test_ledger_v2.V2Tests.test_atomic_and_validation) ... ok
+2026-12-08T20:26:55.4224379Z test_decision_and_reopen (test_ledger_v2.V2Tests.test_decision_and_reopen) ... ok
+2026-12-08T20:26:55.4521249Z test_differential_graphs (test_ledger_v2.V2Tests.test_differential_graphs) ... ok
+2026-12-08T20:26:55.4537683Z test_ingest_raw_and_provenance (test_ledger_v2.V2Tests.test_ingest_raw_and_provenance) ... ok
+2026-12-08T20:26:55.4546480Z test_late_source (test_ledger_v2.V2Tests.test_late_source) ... ok
+2026-12-08T20:26:55.4641285Z test_legacy_migration (test_ledger_v2.V2Tests.test_legacy_migration) ... ok
+2026-12-08T20:26:55.4651484Z test_net_revision_and_removed_edge (test_ledger_v2.V2Tests.test_net_revision_and_removed_edge) ... ok
+2026-12-08T20:26:55.4704561Z test_permutations (test_ledger_v2.V2Tests.test_permutations) ... ok
+2026-12-08T20:26:55.4717173Z test_temporal (test_ledger_v2.V2Tests.test_temporal) ... ok
+2026-12-08T20:26:55.4724080Z test_append_and_collision (test_omnis.Tests.test_append_and_collision) ... ok
+2026-12-08T20:26:55.4729932Z test_cycle (test_omnis.Tests.test_cycle) ... ok
+2026-12-08T20:26:55.4737431Z test_dependency_propagation (test_omnis.Tests.test_dependency_propagation) ... ok
+2026-12-08T20:26:55.4751808Z test_ingest_atomic_and_syllabus (test_omnis.Tests.test_ingest_atomic_and_syllabus) ... ok
+2026-12-08T20:26:55.4758000Z test_namespace_and_missing (test_omnis.Tests.test_namespace_and_missing) ... ok
+2026-12-08T20:26:55.4830791Z test_append_only_and_read_only (test_reaudit.Tests.test_append_only_and_read_only) ... ok
+2026-12-08T20:26:55.4890162Z test_bad_binding (test_reaudit.Tests.test_bad_binding) ... ok
+2026-12-08T20:26:55.4966331Z test_collision (test_reaudit.Tests.test_collision) ... ok
+2026-12-08T20:26:55.5023575Z test_no_promotion (test_reaudit.Tests.test_no_promotion) ... ok
+2026-12-08T20:26:55.5109517Z test_replay_and_chain (test_reaudit.Tests.test_replay_and_chain) ... ok
+2026-12-08T20:26:55.5194381Z test_tamper_detection (test_reaudit.Tests.test_tamper_detection) ... ok
+2026-12-08T20:26:55.5212696Z test_closed_only_and_repeatable (test_receipts.ReceiptTests.test_closed_only_and_repeatable) ... ok
+2026-12-08T20:26:55.5221490Z test_configuration_bound_even_unused_records (test_receipts.ReceiptTests.test_configuration_bound_even_unused_records) ... ok
+2026-12-08T20:26:55.5231197Z test_frozen_inputs (test_receipts.ReceiptTests.test_frozen_inputs) ... ok
+2026-12-08T20:26:55.5238205Z test_noncanonical_and_duplicate_files (test_receipts.ReceiptTests.test_noncanonical_and_duplicate_files) ... ok
+2026-12-08T20:26:55.5269895Z test_private_file_roundtrip_and_no_overwrite (test_receipts.ReceiptTests.test_private_file_roundtrip_and_no_overwrite) ... ok
+2026-12-08T20:26:55.5287496Z test_tamper_and_truncation (test_receipts.ReceiptTests.test_tamper_and_truncation) ... ok
+2026-12-08T20:26:55.5290634Z test_coverage_is_not_verification (test_reconstruction.ReconstructionTests.test_coverage_is_not_verification) ... ok
+2026-12-08T20:26:55.5291783Z test_duplicate_identifier (test_reconstruction.ReconstructionTests.test_duplicate_identifier) ... ok
+2026-12-08T20:26:55.5293424Z test_external_and_missing_relation (test_reconstruction.ReconstructionTests.test_external_and_missing_relation) ... ok
+2026-12-08T20:26:55.5294652Z test_gap_and_unexpected_id (test_reconstruction.ReconstructionTests.test_gap_and_unexpected_id) ... ok
+2026-12-08T20:26:55.5295706Z test_malformed_source (test_reconstruction.ReconstructionTests.test_malformed_source) ... ok
+2026-12-08T20:26:55.5296745Z test_revision_not_snapshot (test_reconstruction.ReconstructionTests.test_revision_not_snapshot) ... ok
+2026-12-08T20:26:55.5312411Z test_roundtrip_and_duplicate_json_keys (test_reconstruction.ReconstructionTests.test_roundtrip_and_duplicate_json_keys) ... ok
+2026-12-08T20:26:55.5314238Z test_duplicate_and_invalid_plans (test_research.ResearchTests.test_duplicate_and_invalid_plans) ... ok
+2026-12-08T20:26:55.5315790Z test_handoff_requires_scope_and_accounting (test_research.ResearchTests.test_handoff_requires_scope_and_accounting) ... ok
+2026-12-08T20:26:55.5317363Z test_partial_and_open_tracks_visible (test_research.ResearchTests.test_partial_and_open_tracks_visible) ... ok
+2026-12-08T20:26:55.5318793Z test_source_metadata_validation (test_research.ResearchTests.test_source_metadata_validation) ... ok
+2026-12-08T20:26:55.5320122Z test_track_and_global_budgets (test_research.ResearchTests.test_track_and_global_budgets) ... ok
+2026-12-08T20:26:55.5321477Z test_unknown_track_and_result_limits (test_research.ResearchTests.test_unknown_track_and_result_limits) ... ok
+2026-12-08T20:26:59.5548011Z test_adversarial_outcomes (test_runtime.RuntimeTests.test_adversarial_outcomes) ... ok
+2026-12-08T20:26:59.6423560Z test_cooperative_end_to_end (test_runtime.RuntimeTests.test_cooperative_end_to_end) ... ok
+2026-12-08T20:26:59.6866066Z test_enforced_limits_and_measured_exposure (test_runtime.RuntimeTests.test_enforced_limits_and_measured_exposure) ... ok
+2026-12-08T20:26:59.7307736Z test_host_contract (test_runtime.RuntimeTests.test_host_contract) ... ok
+2026-12-08T20:27:00.7744751Z test_known_exposure_new_session_escapes_group_kill (test_runtime.RuntimeTests.test_known_exposure_new_session_escapes_group_kill) ... ok
+2026-12-08T20:27:00.8605660Z test_log_tamper_truncation_and_mismatch (test_runtime.RuntimeTests.test_log_tamper_truncation_and_mismatch) ... ok
+2026-12-08T20:27:01.9031852Z test_process_group_killed (test_runtime.RuntimeTests.test_process_group_killed) ... ok
+2026-12-08T20:27:01.9861355Z test_prompt_injection_gains_nothing (test_runtime.RuntimeTests.test_prompt_injection_gains_nothing) ... ok
+2026-12-08T20:27:02.0289544Z test_host_error_mid_run_cannot_rerun_track (test_runtime.WeaverCrossReviewTests.test_host_error_mid_run_cannot_rerun_track) ... ok
+2026-12-08T20:27:02.1324519Z test_reconcile_checks_lifecycle (test_runtime.WeaverCrossReviewTests.test_reconcile_checks_lifecycle) ... ok
+2026-12-08T20:27:02.2164494Z test_seal_is_idempotent (test_runtime.WeaverCrossReviewTests.test_seal_is_idempotent) ... ok
+2026-12-08T20:27:02.2205369Z test_short_writes_completed_and_failed_writes_poison_log (test_runtime.WeaverCrossReviewTests.test_short_writes_completed_and_failed_writes_poison_log) ... ok
+2026-12-08T20:27:02.2642496Z test_spawn_failure_is_structured_and_cleaned_up (test_runtime.WeaverCrossReviewTests.test_spawn_failure_is_structured_and_cleaned_up) ... ok
+2026-12-08T20:27:02.3043332Z test_worker_cannot_forge_host_failure_marker (test_runtime.WeaverCrossReviewTests.test_worker_cannot_forge_host_failure_marker) ... ok
+2026-12-08T20:27:02.3043998Z 
+2026-12-08T20:27:02.3044176Z ----------------------------------------------------------------------
+2026-12-08T20:27:02.3044536Z Ran 142 tests in 36.080s
+2026-12-08T20:27:02.3044681Z 
+2026-12-08T20:27:02.3044774Z OK
+2026-12-08T20:27:02.3378580Z ##[group]Run python foundation/isolation_status.py --require
+2026-12-08T20:27:02.3379067Z [36;1mpython foundation/isolation_status.py --require[0m
+2026-12-08T20:27:02.3420222Z shell: /usr/bin/bash -e {0}
+2026-12-08T20:27:02.3420493Z env:
+2026-12-08T20:27:02.3420779Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-08T20:27:02.3421257Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+2026-12-08T20:27:02.3421728Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-08T20:27:02.3422127Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-08T20:27:02.3422528Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-08T20:27:02.3423166Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+2026-12-08T20:27:02.3423526Z ##[endgroup]
+2026-12-08T20:27:33.8929759Z ### WEAVER isolation and containment acceptance
+2026-12-08T20:27:33.8930198Z 
+2026-12-08T20:27:33.8930861Z **Namespace isolation (bubblewrap)**: 14 tests; executed 14; passed 14; failed 0; skipped 0. Validated on this host: **yes**
+2026-12-08T20:27:33.8932212Z **Aggregate resource containment (systemd scope)**: 19 tests; executed 19; passed 19; failed 0; skipped 0. Validated on this host: **yes**
+2026-12-08T20:27:33.8933837Z **Combined containment (bubblewrap + scope, one host)**: 1 tests; executed 1; passed 1; failed 0; skipped 0. Validated on this host: **yes**
+2026-12-08T20:27:33.9200112Z ##[group]Run actions/upload-artifact@v4
+2026-12-08T20:27:33.9200417Z with:
+2026-12-08T20:27:33.9200739Z   name: reference-host-evidence-41ffd435e4cc0efe5a707519a9e49cf7831eedd5
+2026-12-08T20:27:33.9201141Z   path: capability.json
+2026-12-08T20:27:33.9201358Z   retention-days: 90
+2026-12-08T20:27:33.9201569Z   if-no-files-found: warn
+2026-12-08T20:27:33.9201793Z   compression-level: 6
+2026-12-08T20:27:33.9201998Z   overwrite: false
+2026-12-08T20:27:33.9202206Z   include-hidden-files: false
+2026-12-08T20:27:33.9202431Z env:
+2026-12-08T20:27:33.9202669Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-08T20:27:33.9203296Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+2026-12-08T20:27:33.9203715Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-08T20:27:33.9204109Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-08T20:27:33.9204486Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-08T20:27:33.9205122Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+2026-12-08T20:27:33.9205441Z ##[endgroup]
+2026-12-08T20:27:34.0915685Z (node:4128) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-08T20:27:34.0916433Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-08T20:27:34.0963747Z With the provided path, there will be 1 file uploaded
+2026-12-08T20:27:34.0984708Z Artifact name is valid!
+2026-12-08T20:27:34.0985826Z Root directory input is valid!
+2026-12-08T20:27:34.3424345Z Beginning upload of artifact content to blob storage
+2026-12-08T20:27:34.3614397Z (node:4128) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-08T20:27:34.3825191Z Uploaded bytes 1259
+2026-12-08T20:27:34.4127323Z Finished uploading artifact content to blob storage!
+2026-12-08T20:27:34.4128591Z SHA256 digest of uploaded artifact zip is 1b8bccf1eeec130dc359b97bec4fbb9e58729204b0eb25764cb8966c50defcab
+2026-12-08T20:27:34.4131008Z Finalizing artifact upload
+2026-12-08T20:27:34.7379231Z Artifact reference-host-evidence-41ffd435e4cc0efe5a707519a9e49cf7831eedd5.zip successfully finalized. Artifact ID 16209974997
+2026-12-08T20:27:34.7381718Z Artifact reference-host-evidence-41ffd435e4cc0efe5a707519a9e49cf7831eedd5 has been successfully uploaded! Final size is 1259 bytes. Artifact ID is 16209974997
+2026-12-08T20:27:34.7387779Z Artifact download URL: https://github.com/ryansctt1994-sudo/OMNIS/actions/runs/48153681643/artifacts/16209974997
+2026-12-08T20:27:34.7601036Z Post job cleanup.
+2026-12-08T20:27:34.8788636Z (node:4140) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-08T20:27:34.8789556Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-08T20:27:34.8976958Z Post job cleanup.
+2026-12-08T20:27:34.9962734Z [command]/usr/bin/git version
+2026-12-08T20:27:35.0037622Z git version 2.56.1
+2026-12-08T20:27:35.0111074Z Temporarily overriding HOME='/home/runner/work/_temp/345ecb25-5314-4b61-8b5f-392605860928' before making global git config changes
+2026-12-08T20:27:35.0112701Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-08T20:27:35.0114199Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/OMNIS/OMNIS
+2026-12-08T20:27:35.0146264Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-08T20:27:35.0195952Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-08T20:27:35.0588308Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-08T20:27:35.0640322Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-08T20:27:35.0941869Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-08T20:27:35.0988783Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-08T20:27:35.1418653Z Cleaning up orphan processes
+2026-12-08T20:27:35.1827633Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

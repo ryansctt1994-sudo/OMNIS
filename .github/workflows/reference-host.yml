@@ -1,0 +1,51 @@
+name: Reference-host validation (combined containment)
+# WEAVER 004C same-host validation on a disposable GitHub-hosted VM, authorized by the founder.
+# The only host change is the operator step from WEAVER_004.md: an AppArmor profile that lets
+# /usr/bin/bwrap (and nothing else) create user namespaces. The system-wide restriction stays on.
+# All tests run as the unprivileged runner user. Separate from the regression workflow, which
+# keeps measuring the default runner unchanged.
+on:
+  pull_request:
+    branches: [main, 'foundation/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reference-host:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install evidence dependencies
+        run: python -m pip install -r foundation/requirements-evidence.txt
+      - name: Install bubblewrap
+        run: sudo apt-get update -q && sudo apt-get install -y --no-install-recommends bubblewrap
+      - name: Capability checks before operator configuration (expected to fail on bubblewrap)
+        run: sh foundation/reference-host/check.sh || true
+      - name: Operator configuration (bubblewrap-only AppArmor userns profile)
+        run: |
+          sysctl kernel.apparmor_restrict_unprivileged_userns
+          sudo install -m 0644 foundation/reference-host/omnis-bwrap.apparmor /etc/apparmor.d/omnis-bwrap
+          sudo apparmor_parser -r /etc/apparmor.d/omnis-bwrap
+          sysctl kernel.apparmor_restrict_unprivileged_userns   # unchanged: still restricted for everything else
+          if unshare --user --map-root-user true 2>/dev/null; then echo "unexpected: unconfined unshare allowed"; else echo "unshare (not bwrap) still refused, as intended"; fi
+      - name: Reference-host capability checks (must all pass)
+        run: sh foundation/reference-host/check.sh
+      - name: Capability report
+        run: python foundation/isolation_eval.py | tee capability.json
+      - name: Full regression suite
+        run: python -m unittest discover -s foundation -v
+      - name: Require every isolation and containment acceptance test to run and pass
+        run: python foundation/isolation_status.py --require
+      - name: Keep evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reference-host-evidence-${{ github.sha }}
+          path: capability.json
+          retention-days: 90

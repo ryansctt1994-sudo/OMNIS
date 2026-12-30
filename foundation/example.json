@@ -1,0 +1,41 @@
+[
+  {
+    "id": "G9001",
+    "title": "Synthetic source observation",
+    "status": "provisional",
+    "revision": 1,
+    "provenance": {
+      "branch": "demo"
+    }
+  },
+  {
+    "id": "H9001",
+    "title": "Synthetic dependent hypothesis",
+    "status": "provisional",
+    "revision": 1,
+    "provenance": {
+      "branch": "demo"
+    },
+    "relations": [
+      {
+        "type": "depends_on",
+        "target": "G9001"
+      }
+    ]
+  },
+  {
+    "id": "LS9001",
+    "title": "A correction triggers review, not automatic retraction",
+    "status": "provisional",
+    "revision": 1,
+    "provenance": {
+      "branch": "demo"
+    },
+    "relations": [
+      {
+        "type": "related",
+        "target": "H9001"
+      }
+    ]
+  }
+]
