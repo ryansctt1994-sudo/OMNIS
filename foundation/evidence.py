@@ -73,6 +73,7 @@ def fingerprint(value):
 class Stage:
     def __init__(self, path):
         self.db = sqlite3.connect(path)
+        self.db.execute('PRAGMA synchronous=EXTRA')  # see Ledger.__init__ in omnis.py
         self.db.execute('CREATE TABLE IF NOT EXISTS staged(kind TEXT, namespace TEXT, id TEXT, digest TEXT NOT NULL, body TEXT NOT NULL, recorded_at TEXT NOT NULL, PRIMARY KEY(kind,namespace,id))')
 
         self.db.executescript("""CREATE TRIGGER IF NOT EXISTS staged_no_update BEFORE UPDATE ON staged
